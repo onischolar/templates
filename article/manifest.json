@@ -1,0 +1,50 @@
+{
+  "id": "article",
+  "name": {
+    "en": "Article",
+    "zh": "文章"
+  },
+  "description": {
+    "en": "A clean single-column layout for Chinese or English research articles, with an abstract, figures, tables and references.",
+    "zh": "适合中英文研究文章的简洁单栏排版，支持摘要、图表和参考文献。"
+  },
+  "class": "article",
+  "version": "2.0.0",
+  "category": "general",
+  "status": "verified",
+  "updatedAt": "2026-08-08",
+  "reference": {
+    "label": "OniScholar",
+    "url": "https://onischolar.com/desktop"
+  },
+  "params": {
+    "author": {
+      "type": "string",
+      "label": { "en": "Author", "zh": "作者" },
+      "setup": true,
+      "description": "Shown under the title."
+    },
+    "date": {
+      "type": "string",
+      "label": { "en": "Date", "zh": "日期" },
+      "setup": true,
+      "description": "Shown under the author."
+    },
+    "abstract": {
+      "type": "string",
+      "label": { "en": "Abstract", "zh": "摘要" },
+      "description": "Rendered as a 摘要 / Abstract block before the body."
+    },
+    "keywords": {
+      "type": "string",
+      "label": { "en": "Keywords", "zh": "关键词" },
+      "description": "Rendered as a 关键词 / Keywords line; a YAML list is joined with semicolons."
+    },
+    "toc": {
+      "type": "boolean",
+      "label": { "en": "Table of contents", "zh": "生成目录" },
+      "default": false,
+      "description": "Insert a table of contents before the body."
+    }
+  }
+}

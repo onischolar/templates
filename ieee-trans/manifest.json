@@ -1,0 +1,41 @@
+{
+  "id": "ieee-trans",
+  "name": {
+    "en": "IEEE Transactions",
+    "zh": "IEEE 汇刊"
+  },
+  "description": {
+    "en": "Two-column journal layout with spanning figures and author biographies.",
+    "zh": "双栏期刊排版，支持通栏图表和作者简介。"
+  },
+  "class": "article",
+  "version": "2.0.0",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "status": "verified",
+  "featured": true,
+  "reference": {
+    "label": "IEEE Author Center",
+    "url": "https://journals.ieeeauthorcenter.ieee.org/"
+  },
+  "params": {
+    "author": { "type": "string", "label": { "en": "Author", "zh": "作者" }, "setup": true },
+    "abstract": { "type": "string", "label": { "en": "Abstract", "zh": "摘要" }, "setup": true },
+    "keywords": { "type": "string", "label": { "en": "Keywords", "zh": "关键词" }, "setup": true },
+    "mode": {
+      "type": "string",
+      "options": ["final", "review"],
+      "optionLabels": {
+        "final": { "en": "Final", "zh": "终稿" },
+        "review": { "en": "Blind review", "zh": "双盲审稿" }
+      },
+      "default": "final",
+      "label": {
+        "en": "Publication mode",
+        "zh": "发表模式"
+      },
+      "setup": true
+    }
+  }
+}

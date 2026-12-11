@@ -1,0 +1,29 @@
+name: 模板需求 / Template request
+description: 希望增加的学校或期刊排版模板 · A thesis or journal template you need
+labels: [template]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 学校或期刊 / University or journal
+      placeholder: 示例大学 硕士学位论文
+    validations:
+      required: true
+  - type: input
+    id: guide
+    attributes:
+      label: 格式规范链接 / Style guide
+      description: 学校研究生院或期刊官网发布的撰写规范，注明年份
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明 / Notes
+      description: 封面、页眉页脚、参考文献等特别要求；可附官方 Word 模板截图
+  - type: checkboxes
+    id: help
+    attributes:
+      label: 参与 / Contribute
+      options:
+        - label: 我愿意参与制作或校对这个模板 · I can help build or review it

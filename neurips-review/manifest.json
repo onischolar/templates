@@ -1,0 +1,42 @@
+{
+  "id": "neurips-review",
+  "name": {
+    "en": "NeurIPS conference paper",
+    "zh": "NeurIPS 会议论文"
+  },
+  "description": {
+    "en": "Anonymous reviews with numbered lines, preprints and final papers.",
+    "zh": "支持匿名审稿行号、预印本和终稿。"
+  },
+  "class": "article",
+  "version": "2.0.0",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "status": "verified",
+  "featured": true,
+  "reference": {
+    "label": "NeurIPS",
+    "url": "https://neurips.cc/"
+  },
+  "params": {
+    "author": { "type": "string", "label": { "en": "Author", "zh": "作者" }, "setup": true },
+    "abstract": { "type": "string", "label": { "en": "Abstract", "zh": "摘要" }, "setup": true },
+    "keywords": { "type": "string", "label": { "en": "Keywords", "zh": "关键词" }, "setup": true },
+    "mode": {
+      "type": "string",
+      "options": ["review", "preprint", "final"],
+      "optionLabels": {
+        "review": { "en": "Blind review", "zh": "双盲审稿" },
+        "preprint": { "en": "Preprint", "zh": "预印本" },
+        "final": { "en": "Camera-ready", "zh": "终稿" }
+      },
+      "default": "preprint",
+      "label": {
+        "en": "Publication mode",
+        "zh": "发表模式"
+      },
+      "setup": true
+    }
+  }
+}

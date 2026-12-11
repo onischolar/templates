@@ -1,0 +1,32 @@
+name: 模板问题 / Template issue
+description: 排版结果与格式规范不符 · The typeset output doesn't match the style guide
+labels: [template, bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        截图请用示例文稿，或先遮盖未公开的内容。
+        Please use a sample manuscript for screenshots, or hide unpublished text first.
+  - type: dropdown
+    id: template
+    attributes:
+      label: 模板 / Template
+      options: [thesis-zh-gb, ieee-trans, neurips-review, article, apa-7-student-2026, mla-9-paper-2026, 其他 / Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 哪里不对 / What looks wrong
+      description: 对照的格式规范条目，以及实际排版效果 · The style guide rule and what you got
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: 截图 / Screenshots
+  - type: input
+    id: version
+    attributes:
+      label: OniScholar 版本 / Version
+      description: 设置 → 关于 · Settings → About

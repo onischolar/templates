@@ -1,0 +1,111 @@
+{
+  "id": "thesis-zh-gb",
+  "name": {
+    "en": "Chinese thesis (GB style)",
+    "zh": "中文学位论文（GB 风格）"
+  },
+  "description": {
+    "en": "A general Chinese thesis layout with a cover, bilingual abstracts, contents and chapter numbering. Adapt it to your university's requirements.",
+    "zh": "通用中文学位论文排版，包含封面、中英文摘要、目录和章节编号，可按学校要求调整。"
+  },
+  "class": "thesis",
+  "version": "2.0.0",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "status": "verified",
+  "featured": true,
+  "updatedAt": "2026-08-08",
+  "reference": {
+    "label": "GB/T 7714—2015",
+    "url": "https://openstd.samr.gov.cn/"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": { "en": "English title", "zh": "英文标题" },
+      "setup": true,
+      "description": "English title on the cover."
+    },
+    "author": {
+      "type": "string",
+      "label": { "en": "Author", "zh": "姓名" },
+      "setup": true,
+      "description": "姓名"
+    },
+    "student_id": {
+      "type": "string",
+      "label": { "en": "Student ID", "zh": "学号" },
+      "setup": true,
+      "description": "学号"
+    },
+    "university": {
+      "type": "string",
+      "label": { "en": "University", "zh": "学校" },
+      "setup": true,
+      "description": "学校名称（封面顶部）"
+    },
+    "school": {
+      "type": "string",
+      "label": { "en": "School", "zh": "学院" },
+      "setup": true,
+      "description": "学院"
+    },
+    "major": {
+      "type": "string",
+      "label": { "en": "Major", "zh": "专业" },
+      "setup": true,
+      "description": "专业"
+    },
+    "degree": {
+      "type": "string",
+      "options": ["学士", "硕士", "博士"],
+      "label": { "en": "Degree", "zh": "学位" },
+      "setup": true,
+      "description": "学位，例如「硕士」「博士」"
+    },
+    "supervisor": {
+      "type": "string",
+      "label": { "en": "Supervisor", "zh": "指导教师" },
+      "setup": true,
+      "description": "指导教师"
+    },
+    "date": {
+      "type": "string",
+      "label": { "en": "Date", "zh": "日期" },
+      "setup": true,
+      "description": "封面日期"
+    },
+    "abstract": {
+      "type": "string",
+      "label": { "en": "Chinese abstract", "zh": "中文摘要" },
+      "description": "中文摘要"
+    },
+    "keywords": {
+      "type": "string",
+      "label": { "en": "Chinese keywords", "zh": "中文关键词" },
+      "description": "中文关键词"
+    },
+    "abstract_en": {
+      "type": "string",
+      "label": { "en": "English abstract", "zh": "英文摘要" },
+      "description": "English abstract"
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": { "en": "English keywords", "zh": "英文关键词" },
+      "description": "English keywords"
+    },
+    "cover_pdf": { "type": "string", "kind": "asset-pdf", "label": { "en": "Cover PDF", "zh": "封面 PDF" } },
+    "statement_pdf": { "type": "string", "kind": "asset-pdf", "label": { "en": "Statement PDF", "zh": "声明页 PDF" } },
+    "twoside": { "type": "boolean", "default": false, "label": { "en": "Two-sided printing", "zh": "双面打印" } },
+    "list_of_figures": { "type": "boolean", "default": false, "label": { "en": "List of figures", "zh": "插图目录" } },
+    "list_of_tables": { "type": "boolean", "default": false, "label": { "en": "List of tables", "zh": "表格目录" } },
+    "toc": {
+      "type": "boolean",
+      "label": { "en": "Table of contents", "zh": "生成目录" },
+      "default": true,
+      "description": "目录页"
+    }
+  }
+}
