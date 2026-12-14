@@ -3,7 +3,7 @@ name: Build template catalog
 on:
   push:
     branches: [main]
-    paths-ignore: ['catalog.json', 'packages/**', '**.md']
+    paths-ignore: ['**.md']
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,10 @@ jobs:
       - name: Publish
         run: |
           git add -A -- packages catalog.json
-          if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='OniScholar' -c user.email='support@onischolar.com' commit -m 'Update template catalog'
-          git push origin HEAD:main
+          if ! git diff --cached --quiet; then
+            git -c user.name='OniScholar' -c user.email='support@onischolar.com' commit -m 'Update template catalog'
+            git push origin HEAD:main
+          fi
+      # OniScholar reads the catalog through jsDelivr first, which caches main for up to 12 hours.
+      - name: Refresh the jsDelivr copy
+        run: curl -fsS https://purge.jsdelivr.net/gh/onischolar/templates@main/catalog.json
