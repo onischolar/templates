@@ -147,8 +147,6 @@ OniScholar 把文稿拆成几块（slots）交给模板，模板决定每一块�
 4. 提交 Pull Request，附上排版后的 PDF 截图。
 5. 合并后，到 [onischolar/onischolar](https://github.com/onischolar/onischolar) 的 [`community-templates.json`](https://github.com/onischolar/onischolar/blob/main/community-templates.json) 登记，模板即出现在社区目录中。
 
-模板中请勿放入学校徽标等无权分发的素材。需要徽标时，在 `params` 中留一个图片路径字段，由使用者自行填写。
-
 有问题或想认领某所学校的模板，欢迎到 [Discussions](https://github.com/onischolar/onischolar/discussions) 交流。
 
 模板默认采用 MIT 许可证，模板目录另有说明的除外。

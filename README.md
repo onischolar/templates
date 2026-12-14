@@ -147,8 +147,6 @@ University thesis templates are the most needed.
 4. Open a pull request with a screenshot of the typeset PDF.
 5. Once merged, register it in [`community-templates.json`](https://github.com/onischolar/onischolar/blob/main/community-templates.json) in [onischolar/onischolar](https://github.com/onischolar/onischolar), and it will appear in the community directory.
 
-Do not include school logos or other material you have no right to redistribute. If a cover needs a logo, add an image path field in `params` and let users fill it in themselves.
-
 Questions, or want to take on a school's template? Join the conversation in [Discussions](https://github.com/onischolar/onischolar/discussions).
 
 Licensed under MIT unless a template folder says otherwise.

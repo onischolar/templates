@@ -147,8 +147,6 @@ OniScholar 把文稿拆成幾塊（slots）交給範本，範本決定每一塊�
 4. 提交 Pull Request，附上排版後的 PDF 截圖。
 5. 合併後，到 [onischolar/onischolar](https://github.com/onischolar/onischolar) 的 [`community-templates.json`](https://github.com/onischolar/onischolar/blob/main/community-templates.json) 登記，範本即會出現在社群目錄中。
 
-範本中請勿放入學校校徽等無權散布的素材。需要校徽時，在 `params` 中保留一個圖片路徑欄位，由使用者自行填寫。
-
 有問題或想認領某所學校的範本，歡迎到 [Discussions](https://github.com/onischolar/onischolar/discussions) 交流。
 
 範本預設採用 MIT 授權條款，範本目錄另有說明者除外。
