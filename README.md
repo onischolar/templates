@@ -31,7 +31,7 @@ Write in Markdown in OniScholar, pick a template, and export a typeset PDF. This
 | [APA 7 student paper](apa-7-student-2026) | Coursework | APA | APA Student Paper Setup Guide |
 | [MLA 9 research paper](mla-9-paper-2026) | Coursework | MLA | MLA Style Center |
 
-All six ship with OniScholar; pick them in the manuscript settings. The IEEE Transactions and NeurIPS templates switch between a final version and a double-blind review version, and the review version hides author information automatically.
+All six ship with OniScholar; pick them in the manuscript settings. Turn on **Blind review** in the manuscript settings and the typeset paper hides authors, affiliations, acknowledgements and whatever else the template lists, ready to submit for review.
 
 ## Use a community template
 
@@ -86,7 +86,7 @@ OniScholar splits a manuscript into several blocks (slots) and hands them to the
 | `biography`, `publications` | Author biography, publications |
 | `symbols`, `highlights` | List of symbols, research highlights |
 
-For special sections a school requires, define a custom block with `::: slot:name`. In double-blind review mode, acknowledgements, biography, publications and declaration are hidden automatically.
+For special sections a school requires, define a custom block with `::: slot:name`. Which blocks a blind review hides is set by `review` in `manifest.json`.
 
 **meta**: the settings from the YAML at the top of the manuscript, plus these fields:
 
@@ -96,11 +96,11 @@ For special sections a school requires, define a custom block with `::: slot:nam
 | `authors` | Author list; each author has `name` and `affiliation` |
 | `keywords_list`, `keywords_en_list` | Chinese and English keyword lists |
 | `lang`, `lang_code`, `is_cjk` | Manuscript language |
-| `is_blind` | Whether this is a double-blind review (`mode: review`) |
+| `is_blind` | Whether this is a blind review; author details are already removed from `meta` |
 
 Fields declared in `params` in `manifest.json` also appear in `meta`, with their default values when left blank.
 
-**Standard library**: `/__oni__/prelude.typ` provides the academic default style `oni-academic-defaults`, the font fallback lists `zh-serif`, `zh-sans`, `zh-kai`, `latin-serif` and `latin-sans`, and the figure helper `oni-figure`; `/__oni__/bib.typ` provides the bibliography renderer `render-bib`.
+**Standard library**: `/__oni__/prelude.typ` provides the academic default style `oni-academic-defaults`, the font fallback lists `zh-serif`, `zh-sans`, `zh-kai`, `latin-serif` and `latin-sans`, figures and subfigures `oni-figure` and `oni-subfigures`, theorem-style environments `oni-env`, chapter numbering `oni-chapter-numbering`, and `oni-embed-pdf-pages` for embedding PDF pages such as a university-supplied cover; `/__oni__/bib.typ` provides the bibliography renderer `render-bib`.
 
 **Typst packages**: templates can import `@preview` packages from [Typst Universe](https://typst.app/universe). Place a package in `packages/preview/<name>/<version>/` so the template still compiles offline.
 
@@ -117,8 +117,10 @@ Fields declared in `params` in `manifest.json` also appear in `meta`, with their
 | `version`, `updatedAt` | Template version and update date |
 | `reference` | The formatting guide it follows: `{ "label": "...", "url": "..." }` |
 | `params` | Settings fields the template reads; OniScholar shows them as a form in the manuscript settings |
+| `slotOrder` | The order of blocks in the finished paper; must include `body`. Footnotes and the like are numbered in this order |
+| `review` | What a blind review hides: `privateFields` lists `meta` fields, `privateSlots` lists blocks. Authors, affiliations, emails and similar fields are always hidden |
 
-Each `params` entry has a `type` (`string`, `boolean` or `number`), a `label` and an optional `default`. When `options` and `optionLabels` are provided, it appears as a dropdown; fields marked `"setup": true` ask the author to fill them in when a new manuscript is created. For review mode, see [`ieee-trans/manifest.json`](ieee-trans/manifest.json); for thesis cover fields, see [`thesis-zh-gb/manifest.json`](thesis-zh-gb/manifest.json).
+Each `params` entry has a `type` (`string`, `boolean` or `number`), a `label` and an optional `default`. When `options` and `optionLabels` are provided, it appears as a dropdown; fields marked `"setup": true` ask the author to fill them in when a new manuscript is created. For `slotOrder` and `review`, see [`ieee-trans/manifest.json`](ieee-trans/manifest.json); for thesis cover fields, see [`thesis-zh-gb/manifest.json`](thesis-zh-gb/manifest.json).
 
 The smallest manifest that loads:
 

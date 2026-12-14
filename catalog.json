@@ -1,0 +1,566 @@
+{
+  "templates": [
+    {
+      "id": "apa-7-student-2026",
+      "name": {
+        "en": "APA 7 student paper",
+        "zh": "APA 7 学生论文"
+      },
+      "description": {
+        "en": "A student paper with a title page, double-spaced body and APA references.",
+        "zh": "适合课程论文，包含标题页、双倍行距正文和 APA 参考文献。"
+      },
+      "class": "article",
+      "version": "2026.2",
+      "category": "coursework",
+      "lang": "en-US",
+      "citationStyle": "apa",
+      "status": "verified",
+      "featured": true,
+      "updatedAt": "2026-08-08",
+      "reference": {
+        "label": "APA Style: Student Paper Setup Guide",
+        "url": "https://apastyle.apa.org/instructional-aids/student-paper-setup-guide.pdf"
+      },
+      "params": {
+        "author": {
+          "type": "string",
+          "label": {
+            "en": "Author",
+            "zh": "作者"
+          },
+          "setup": true
+        },
+        "affiliation": {
+          "type": "string",
+          "label": {
+            "en": "Department and institution",
+            "zh": "院系与学校"
+          },
+          "setup": true
+        },
+        "course": {
+          "type": "string",
+          "label": {
+            "en": "Course",
+            "zh": "课程"
+          },
+          "setup": true
+        },
+        "instructor": {
+          "type": "string",
+          "label": {
+            "en": "Instructor",
+            "zh": "教师"
+          },
+          "setup": true
+        },
+        "date": {
+          "type": "string",
+          "label": {
+            "en": "Due date",
+            "zh": "提交日期"
+          },
+          "setup": true
+        },
+        "abstract": {
+          "type": "string",
+          "label": {
+            "en": "Abstract",
+            "zh": "摘要"
+          },
+          "description": "Optional abstract."
+        },
+        "keywords": {
+          "type": "string",
+          "label": {
+            "en": "Keywords",
+            "zh": "关键词"
+          },
+          "description": "Optional keywords."
+        }
+      },
+      "packagePath": "packages/apa-7-student-2026.zip",
+      "sha256": "8ea4eb1719dd93ca4542bba5f6647f9b09ec8bf9c7ea39d225f6b8082d933295"
+    },
+    {
+      "id": "article",
+      "name": {
+        "en": "Article",
+        "zh": "文章"
+      },
+      "description": {
+        "en": "A clean single-column layout for Chinese or English research articles, with an abstract, figures, tables and references.",
+        "zh": "适合中英文研究文章的简洁单栏排版，支持摘要、图表和参考文献。"
+      },
+      "class": "article",
+      "version": "2.0.0",
+      "category": "general",
+      "status": "verified",
+      "updatedAt": "2026-08-08",
+      "reference": {
+        "label": "OniScholar",
+        "url": "https://onischolar.com/desktop"
+      },
+      "params": {
+        "author": {
+          "type": "string",
+          "label": {
+            "en": "Author",
+            "zh": "作者"
+          },
+          "setup": true,
+          "description": "Shown under the title."
+        },
+        "date": {
+          "type": "string",
+          "label": {
+            "en": "Date",
+            "zh": "日期"
+          },
+          "setup": true,
+          "description": "Shown under the author."
+        },
+        "abstract": {
+          "type": "string",
+          "label": {
+            "en": "Abstract",
+            "zh": "摘要"
+          },
+          "description": "Rendered as a 摘要 / Abstract block before the body."
+        },
+        "keywords": {
+          "type": "string",
+          "label": {
+            "en": "Keywords",
+            "zh": "关键词"
+          },
+          "description": "Rendered as a 关键词 / Keywords line; a YAML list is joined with semicolons."
+        },
+        "toc": {
+          "type": "boolean",
+          "label": {
+            "en": "Table of contents",
+            "zh": "生成目录"
+          },
+          "default": false,
+          "description": "Insert a table of contents before the body."
+        }
+      },
+      "packagePath": "packages/article.zip",
+      "sha256": "ed2173617e1b325b851cfd69f937fabce447f1f898e35949f4173e296db79d52"
+    },
+    {
+      "id": "ieee-trans",
+      "name": {
+        "en": "IEEE Transactions",
+        "zh": "IEEE 汇刊"
+      },
+      "description": {
+        "en": "Two-column journal layout with spanning figures and author biographies.",
+        "zh": "双栏期刊排版，支持通栏图表和作者简介。"
+      },
+      "class": "article",
+      "version": "2.0.0",
+      "category": "journal",
+      "lang": "en-US",
+      "citationStyle": "ieee",
+      "status": "verified",
+      "featured": true,
+      "reference": {
+        "label": "IEEE Author Center",
+        "url": "https://journals.ieeeauthorcenter.ieee.org/"
+      },
+      "params": {
+        "author": {
+          "type": "string",
+          "label": {
+            "en": "Author",
+            "zh": "作者"
+          },
+          "setup": true
+        },
+        "abstract": {
+          "type": "string",
+          "label": {
+            "en": "Abstract",
+            "zh": "摘要"
+          },
+          "setup": true
+        },
+        "keywords": {
+          "type": "string",
+          "label": {
+            "en": "Keywords",
+            "zh": "关键词"
+          },
+          "setup": true
+        },
+        "mode": {
+          "type": "string",
+          "options": [
+            "final",
+            "review"
+          ],
+          "optionLabels": {
+            "final": {
+              "en": "Final",
+              "zh": "终稿"
+            },
+            "review": {
+              "en": "Blind review",
+              "zh": "双盲审稿"
+            }
+          },
+          "default": "final",
+          "label": {
+            "en": "Publication mode",
+            "zh": "发表模式"
+          },
+          "setup": true
+        }
+      },
+      "packagePath": "packages/ieee-trans.zip",
+      "sha256": "ff4b607bfce0c461cbf4c994d39a3047cb3ab97145e48380a057cc7ce4af78c1"
+    },
+    {
+      "id": "mla-9-paper-2026",
+      "name": {
+        "en": "MLA 9 research paper",
+        "zh": "MLA 9 研究论文"
+      },
+      "description": {
+        "en": "A research paper with first-page course details, double-spaced body and a surname page header.",
+        "zh": "适合研究论文，包含首页课程信息、双倍行距正文和姓氏页眉。"
+      },
+      "class": "article",
+      "version": "2026.2",
+      "category": "coursework",
+      "lang": "en-US",
+      "citationStyle": "modern-language-association",
+      "status": "verified",
+      "featured": true,
+      "updatedAt": "2026-08-08",
+      "reference": {
+        "label": "MLA Style Center: Formatting a Research Paper",
+        "url": "https://style.mla.org/formatting-papers/"
+      },
+      "params": {
+        "author": {
+          "type": "string",
+          "label": {
+            "en": "Author",
+            "zh": "作者"
+          },
+          "setup": true
+        },
+        "last_name": {
+          "type": "string",
+          "label": {
+            "en": "Surname for page header",
+            "zh": "页眉姓氏"
+          },
+          "setup": true
+        },
+        "instructor": {
+          "type": "string",
+          "label": {
+            "en": "Instructor",
+            "zh": "教师"
+          },
+          "setup": true
+        },
+        "course": {
+          "type": "string",
+          "label": {
+            "en": "Course",
+            "zh": "课程"
+          },
+          "setup": true
+        },
+        "date": {
+          "type": "string",
+          "label": {
+            "en": "Date",
+            "zh": "日期"
+          },
+          "setup": true
+        }
+      },
+      "packagePath": "packages/mla-9-paper-2026.zip",
+      "sha256": "bef5a7da2436144db687d1aa4214a5603750dfd4a43d51878989780f60f359cf"
+    },
+    {
+      "id": "neurips-review",
+      "name": {
+        "en": "NeurIPS conference paper",
+        "zh": "NeurIPS 会议论文"
+      },
+      "description": {
+        "en": "Anonymous reviews with numbered lines, preprints and final papers.",
+        "zh": "支持匿名审稿行号、预印本和终稿。"
+      },
+      "class": "article",
+      "version": "2.0.0",
+      "category": "journal",
+      "lang": "en-US",
+      "citationStyle": "apa",
+      "status": "verified",
+      "featured": true,
+      "reference": {
+        "label": "NeurIPS",
+        "url": "https://neurips.cc/"
+      },
+      "params": {
+        "author": {
+          "type": "string",
+          "label": {
+            "en": "Author",
+            "zh": "作者"
+          },
+          "setup": true
+        },
+        "abstract": {
+          "type": "string",
+          "label": {
+            "en": "Abstract",
+            "zh": "摘要"
+          },
+          "setup": true
+        },
+        "keywords": {
+          "type": "string",
+          "label": {
+            "en": "Keywords",
+            "zh": "关键词"
+          },
+          "setup": true
+        },
+        "mode": {
+          "type": "string",
+          "options": [
+            "review",
+            "preprint",
+            "final"
+          ],
+          "optionLabels": {
+            "review": {
+              "en": "Blind review",
+              "zh": "双盲审稿"
+            },
+            "preprint": {
+              "en": "Preprint",
+              "zh": "预印本"
+            },
+            "final": {
+              "en": "Camera-ready",
+              "zh": "终稿"
+            }
+          },
+          "default": "preprint",
+          "label": {
+            "en": "Publication mode",
+            "zh": "发表模式"
+          },
+          "setup": true
+        }
+      },
+      "packagePath": "packages/neurips-review.zip",
+      "sha256": "ea72e3e82cc10e9975e688097dc232f463dd51c0b830973fcc18baf331bc65eb"
+    },
+    {
+      "id": "thesis-zh-gb",
+      "name": {
+        "en": "Chinese thesis (GB style)",
+        "zh": "中文学位论文（GB 风格）"
+      },
+      "description": {
+        "en": "A general Chinese thesis layout with a cover, bilingual abstracts, contents and chapter numbering. Adapt it to your university's requirements.",
+        "zh": "通用中文学位论文排版，包含封面、中英文摘要、目录和章节编号，可按学校要求调整。"
+      },
+      "class": "thesis",
+      "version": "2.0.0",
+      "category": "thesis",
+      "lang": "zh-CN",
+      "citationStyle": "gb-t-7714-2025-numeric",
+      "status": "verified",
+      "featured": true,
+      "updatedAt": "2026-08-08",
+      "reference": {
+        "label": "GB/T 7714—2015",
+        "url": "https://openstd.samr.gov.cn/"
+      },
+      "params": {
+        "title_en": {
+          "type": "string",
+          "label": {
+            "en": "English title",
+            "zh": "英文标题"
+          },
+          "setup": true,
+          "description": "English title on the cover."
+        },
+        "author": {
+          "type": "string",
+          "label": {
+            "en": "Author",
+            "zh": "姓名"
+          },
+          "setup": true,
+          "description": "姓名"
+        },
+        "student_id": {
+          "type": "string",
+          "label": {
+            "en": "Student ID",
+            "zh": "学号"
+          },
+          "setup": true,
+          "description": "学号"
+        },
+        "university": {
+          "type": "string",
+          "label": {
+            "en": "University",
+            "zh": "学校"
+          },
+          "setup": true,
+          "description": "学校名称（封面顶部）"
+        },
+        "school": {
+          "type": "string",
+          "label": {
+            "en": "School",
+            "zh": "学院"
+          },
+          "setup": true,
+          "description": "学院"
+        },
+        "major": {
+          "type": "string",
+          "label": {
+            "en": "Major",
+            "zh": "专业"
+          },
+          "setup": true,
+          "description": "专业"
+        },
+        "degree": {
+          "type": "string",
+          "options": [
+            "学士",
+            "硕士",
+            "博士"
+          ],
+          "label": {
+            "en": "Degree",
+            "zh": "学位"
+          },
+          "setup": true,
+          "description": "学位，例如「硕士」「博士」"
+        },
+        "supervisor": {
+          "type": "string",
+          "label": {
+            "en": "Supervisor",
+            "zh": "指导教师"
+          },
+          "setup": true,
+          "description": "指导教师"
+        },
+        "date": {
+          "type": "string",
+          "label": {
+            "en": "Date",
+            "zh": "日期"
+          },
+          "setup": true,
+          "description": "封面日期"
+        },
+        "abstract": {
+          "type": "string",
+          "label": {
+            "en": "Chinese abstract",
+            "zh": "中文摘要"
+          },
+          "description": "中文摘要"
+        },
+        "keywords": {
+          "type": "string",
+          "label": {
+            "en": "Chinese keywords",
+            "zh": "中文关键词"
+          },
+          "description": "中文关键词"
+        },
+        "abstract_en": {
+          "type": "string",
+          "label": {
+            "en": "English abstract",
+            "zh": "英文摘要"
+          },
+          "description": "English abstract"
+        },
+        "keywords_en": {
+          "type": "string",
+          "label": {
+            "en": "English keywords",
+            "zh": "英文关键词"
+          },
+          "description": "English keywords"
+        },
+        "cover_pdf": {
+          "type": "string",
+          "kind": "asset-pdf",
+          "label": {
+            "en": "Cover PDF",
+            "zh": "封面 PDF"
+          }
+        },
+        "statement_pdf": {
+          "type": "string",
+          "kind": "asset-pdf",
+          "label": {
+            "en": "Statement PDF",
+            "zh": "声明页 PDF"
+          }
+        },
+        "twoside": {
+          "type": "boolean",
+          "default": false,
+          "label": {
+            "en": "Two-sided printing",
+            "zh": "双面打印"
+          }
+        },
+        "list_of_figures": {
+          "type": "boolean",
+          "default": false,
+          "label": {
+            "en": "List of figures",
+            "zh": "插图目录"
+          }
+        },
+        "list_of_tables": {
+          "type": "boolean",
+          "default": false,
+          "label": {
+            "en": "List of tables",
+            "zh": "表格目录"
+          }
+        },
+        "toc": {
+          "type": "boolean",
+          "label": {
+            "en": "Table of contents",
+            "zh": "生成目录"
+          },
+          "default": true,
+          "description": "目录页"
+        }
+      },
+      "packagePath": "packages/thesis-zh-gb.zip",
+      "sha256": "4767ae3821bb51df8d3a4feab115968902b0d2c561ea360a1ea8e35efb6e54f6"
+    }
+  ]
+}

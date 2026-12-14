@@ -95,14 +95,8 @@
   show link: set text(fill: rgb("#1a4fa0"))
   show raw: set text(font: mono-stack, size: 0.88 * body-size)
   show raw.where(block: true): set par(justify: false, leading: 0.5em)
-  show raw.where(block: true): it => block(
-    width: 100%,
-    fill: luma(248),
-    stroke: (left: 1.5pt + luma(205)),
-    inset: (x: 0.9em, y: 0.65em),
-    spacing: pitch,
-    it
-  )
+  show raw.where(block: true): set block(spacing: pitch)
+  show raw.where(block: true): oni-raw-block
 
   show emph: set text(font: zh-kai)
   show strong: set text(font: zh-strong)

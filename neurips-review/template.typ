@@ -4,7 +4,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let mode = meta.at("mode", default: "preprint")
-  let review = mode == "review"
+  let review = meta.at("is_blind", default: false)
   let title = meta.at("title", default: "")
   let abstract = slots.at("abstract", default: meta.at("abstract", default: ""))
   let authors = if review { () } else { meta.at("authors", default: ()) }

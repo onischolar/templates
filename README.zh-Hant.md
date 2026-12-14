@@ -31,7 +31,7 @@
 | [APA 7 學生論文](apa-7-student-2026) | 課程論文 | APA | APA Student Paper Setup Guide |
 | [MLA 9 研究論文](mla-9-paper-2026) | 課程論文 | MLA | MLA Style Center |
 
-這六款已內建於 OniScholar，在文稿設定裡直接選擇即可。IEEE 與 NeurIPS 範本可在終稿與雙盲審稿之間切換，審稿稿自動隱去作者資訊。
+這六款已內建於 OniScholar，在文稿設定裡直接選擇即可。在文稿設定中開啟「匿名評審」，排出的稿件會依範本的規定隱去作者、單位、致謝等資訊，方便直接投稿送審。
 
 ## 使用社群範本
 
@@ -86,7 +86,7 @@ OniScholar 把文稿拆成幾塊（slots）交給範本，範本決定每一塊�
 | `biography`、`publications` | 作者簡介、發表成果 |
 | `symbols`、`highlights` | 符號表、研究要點 |
 
-學校有特殊部分時，用 `::: slot:名稱` 自訂一個區塊。雙盲審稿模式下，致謝、作者簡介、發表成果與聲明會自動隱去。
+學校有特殊部分時，用 `::: slot:名稱` 自訂一個區塊。匿名評審時要隱去哪些區塊，由 `manifest.json` 的 `review` 決定。
 
 **meta**：文稿開頭 YAML 設定的內容，另外整理好了這些欄位：
 
@@ -96,11 +96,11 @@ OniScholar 把文稿拆成幾塊（slots）交給範本，範本決定每一塊�
 | `authors` | 作者列表，每位作者含 `name` 與 `affiliation` |
 | `keywords_list`、`keywords_en_list` | 中英文關鍵字列表 |
 | `lang`、`lang_code`、`is_cjk` | 文稿語言 |
-| `is_blind` | 是否為雙盲審稿（`mode: review`） |
+| `is_blind` | 是否為匿名評審稿，此時作者等資訊已從 `meta` 中隱去 |
 
 `manifest.json` 裡 `params` 宣告的欄位也會出現在 `meta` 中，未填寫時取預設值。
 
-**標準函式庫**：`/__oni__/prelude.typ` 提供學術排版預設樣式 `oni-academic-defaults`、字型回退清單 `zh-serif`、`zh-sans`、`zh-kai`、`latin-serif`、`latin-sans`，以及圖表函式 `oni-figure`；`/__oni__/bib.typ` 提供參考文獻排版 `render-bib`。
+**標準函式庫**：`/__oni__/prelude.typ` 提供學術排版預設樣式 `oni-academic-defaults`、字型回退清單 `zh-serif`、`zh-sans`、`zh-kai`、`latin-serif`、`latin-sans`，圖表與子圖 `oni-figure`、`oni-subfigures`，定理等學術環境 `oni-env`，章節編號 `oni-chapter-numbering`，以及嵌入 PDF 頁面（例如學校提供的封面）的 `oni-embed-pdf-pages`；`/__oni__/bib.typ` 提供參考文獻排版 `render-bib`。
 
 **Typst 套件**：範本可以引用 [Typst Universe](https://typst.app/universe) 的 `@preview` 套件。把套件放進 `packages/preview/<名稱>/<版本>/`，範本離線時也能排版。
 
@@ -117,8 +117,10 @@ OniScholar 把文稿拆成幾塊（slots）交給範本，範本決定每一塊�
 | `version`、`updatedAt` | 範本版本與更新日期 |
 | `reference` | 依據的格式規範：`{ "label": "...", "url": "..." }` |
 | `params` | 範本讀取的設定欄位，OniScholar 據此在文稿設定中顯示表單 |
+| `slotOrder` | 各區塊在成稿中的先後順序，必須包含 `body`；註腳等依此順序編號 |
+| `review` | 匿名評審時隱去的內容：`privateFields` 列出 `meta` 欄位，`privateSlots` 列出區塊。作者、單位、電子郵件等常見欄位一律會隱去 |
 
-`params` 的每一項包含 `type`（`string`、`boolean` 或 `number`）、`label` 和可選的 `default`。提供 `options` 與 `optionLabels` 時顯示為下拉選單，`"setup": true` 的欄位會在新建文稿時請作者填寫。審稿模式的寫法見 [`ieee-trans/manifest.json`](ieee-trans/manifest.json)，學位論文封面欄位見 [`thesis-zh-gb/manifest.json`](thesis-zh-gb/manifest.json)。
+`params` 的每一項包含 `type`（`string`、`boolean` 或 `number`）、`label` 和可選的 `default`。提供 `options` 與 `optionLabels` 時顯示為下拉選單，`"setup": true` 的欄位會在新建文稿時請作者填寫。`slotOrder` 與 `review` 的寫法見 [`ieee-trans/manifest.json`](ieee-trans/manifest.json)，學位論文封面欄位見 [`thesis-zh-gb/manifest.json`](thesis-zh-gb/manifest.json)。
 
 能直接載入的最小 manifest：
 

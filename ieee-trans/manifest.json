@@ -19,23 +19,14 @@
     "label": "IEEE Author Center",
     "url": "https://journals.ieeeauthorcenter.ieee.org/"
   },
+  "slotOrder": ["abstract", "body", "appendix", "acknowledgements", "bibliography", "biography"],
+  "review": {
+    "privateFields": ["author", "authors", "affiliation", "affiliations", "email"],
+    "privateSlots": ["acknowledgements", "biography"]
+  },
   "params": {
     "author": { "type": "string", "label": { "en": "Author", "zh": "作者" }, "setup": true },
     "abstract": { "type": "string", "label": { "en": "Abstract", "zh": "摘要" }, "setup": true },
-    "keywords": { "type": "string", "label": { "en": "Keywords", "zh": "关键词" }, "setup": true },
-    "mode": {
-      "type": "string",
-      "options": ["final", "review"],
-      "optionLabels": {
-        "final": { "en": "Final", "zh": "终稿" },
-        "review": { "en": "Blind review", "zh": "双盲审稿" }
-      },
-      "default": "final",
-      "label": {
-        "en": "Publication mode",
-        "zh": "发表模式"
-      },
-      "setup": true
-    }
+    "keywords": { "type": "string", "label": { "en": "Keywords", "zh": "关键词" }, "setup": true }
   }
 }
