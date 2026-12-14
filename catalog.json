@@ -22,6 +22,23 @@
         "label": "APA Style: Student Paper Setup Guide",
         "url": "https://apastyle.apa.org/instructional-aids/student-paper-setup-guide.pdf"
       },
+      "slotOrder": [
+        "abstract",
+        "body",
+        "bibliography"
+      ],
+      "review": {
+        "privateFields": [
+          "author",
+          "authors",
+          "affiliation",
+          "affiliations",
+          "email",
+          "course",
+          "instructor"
+        ],
+        "privateSlots": []
+      },
       "params": {
         "author": {
           "type": "string",
@@ -81,7 +98,7 @@
         }
       },
       "packagePath": "packages/apa-7-student-2026.zip",
-      "sha256": "8ea4eb1719dd93ca4542bba5f6647f9b09ec8bf9c7ea39d225f6b8082d933295"
+      "sha256": "a61a48d8560c803667b7212fd9f7385393ad33f7e2ce56a600bcb8d78c84e542"
     },
     {
       "id": "article",
@@ -101,6 +118,25 @@
       "reference": {
         "label": "OniScholar",
         "url": "https://onischolar.com/desktop"
+      },
+      "slotOrder": [
+        "abstract",
+        "body",
+        "bibliography",
+        "appendix",
+        "acknowledgements"
+      ],
+      "review": {
+        "privateFields": [
+          "author",
+          "authors",
+          "affiliation",
+          "affiliations",
+          "email"
+        ],
+        "privateSlots": [
+          "acknowledgements"
+        ]
       },
       "params": {
         "author": {
@@ -148,7 +184,7 @@
         }
       },
       "packagePath": "packages/article.zip",
-      "sha256": "ed2173617e1b325b851cfd69f937fabce447f1f898e35949f4173e296db79d52"
+      "sha256": "06c31332edb8a7d68160a3501c9d81ddee54a4e2f59834f762cb2d8430b0d8db"
     },
     {
       "id": "ieee-trans",
@@ -170,6 +206,27 @@
       "reference": {
         "label": "IEEE Author Center",
         "url": "https://journals.ieeeauthorcenter.ieee.org/"
+      },
+      "slotOrder": [
+        "abstract",
+        "body",
+        "appendix",
+        "acknowledgements",
+        "bibliography",
+        "biography"
+      ],
+      "review": {
+        "privateFields": [
+          "author",
+          "authors",
+          "affiliation",
+          "affiliations",
+          "email"
+        ],
+        "privateSlots": [
+          "acknowledgements",
+          "biography"
+        ]
       },
       "params": {
         "author": {
@@ -195,33 +252,10 @@
             "zh": "关键词"
           },
           "setup": true
-        },
-        "mode": {
-          "type": "string",
-          "options": [
-            "final",
-            "review"
-          ],
-          "optionLabels": {
-            "final": {
-              "en": "Final",
-              "zh": "终稿"
-            },
-            "review": {
-              "en": "Blind review",
-              "zh": "双盲审稿"
-            }
-          },
-          "default": "final",
-          "label": {
-            "en": "Publication mode",
-            "zh": "发表模式"
-          },
-          "setup": true
         }
       },
       "packagePath": "packages/ieee-trans.zip",
-      "sha256": "ff4b607bfce0c461cbf4c994d39a3047cb3ab97145e48380a057cc7ce4af78c1"
+      "sha256": "d70044b0485182ed6bd0c98d2b51f348a68313cb998d5a601e006ee9c981b7bd"
     },
     {
       "id": "mla-9-paper-2026",
@@ -244,6 +278,23 @@
       "reference": {
         "label": "MLA Style Center: Formatting a Research Paper",
         "url": "https://style.mla.org/formatting-papers/"
+      },
+      "slotOrder": [
+        "body",
+        "bibliography"
+      ],
+      "review": {
+        "privateFields": [
+          "author",
+          "authors",
+          "affiliation",
+          "affiliations",
+          "email",
+          "course",
+          "instructor",
+          "last_name"
+        ],
+        "privateSlots": []
       },
       "params": {
         "author": {
@@ -288,7 +339,7 @@
         }
       },
       "packagePath": "packages/mla-9-paper-2026.zip",
-      "sha256": "bef5a7da2436144db687d1aa4214a5603750dfd4a43d51878989780f60f359cf"
+      "sha256": "28f7792651801bfe170707201837adbeb3268526b422465ce948da7feacdc3ec"
     },
     {
       "id": "neurips-review",
@@ -310,6 +361,25 @@
       "reference": {
         "label": "NeurIPS",
         "url": "https://neurips.cc/"
+      },
+      "slotOrder": [
+        "abstract",
+        "body",
+        "acknowledgements",
+        "bibliography",
+        "appendix"
+      ],
+      "review": {
+        "privateFields": [
+          "author",
+          "authors",
+          "affiliation",
+          "affiliations",
+          "email"
+        ],
+        "privateSlots": [
+          "acknowledgements"
+        ]
       },
       "params": {
         "author": {
@@ -339,15 +409,10 @@
         "mode": {
           "type": "string",
           "options": [
-            "review",
             "preprint",
             "final"
           ],
           "optionLabels": {
-            "review": {
-              "en": "Blind review",
-              "zh": "双盲审稿"
-            },
             "preprint": {
               "en": "Preprint",
               "zh": "预印本"
@@ -366,7 +431,7 @@
         }
       },
       "packagePath": "packages/neurips-review.zip",
-      "sha256": "ea72e3e82cc10e9975e688097dc232f463dd51c0b830973fcc18baf331bc65eb"
+      "sha256": "b3cc80854c3a687242cdfece106c89c86eeceaa07b391ffd227c230524392892"
     },
     {
       "id": "thesis-zh-gb",
@@ -389,6 +454,39 @@
       "reference": {
         "label": "GB/T 7714—2015",
         "url": "https://openstd.samr.gov.cn/"
+      },
+      "slotOrder": [
+        "abstract",
+        "abstract-en",
+        "body",
+        "bibliography",
+        "appendix",
+        "acknowledgements",
+        "publications"
+      ],
+      "review": {
+        "privateFields": [
+          "author",
+          "authors",
+          "affiliation",
+          "affiliations",
+          "email",
+          "student_id",
+          "university",
+          "school",
+          "major",
+          "degree",
+          "supervisor",
+          "cover_pdf",
+          "cover_pages",
+          "statement_pdf",
+          "statement_pages"
+        ],
+        "privateSlots": [
+          "acknowledgements",
+          "publications",
+          "declaration"
+        ]
       },
       "params": {
         "title_en": {
@@ -560,7 +658,7 @@
         }
       },
       "packagePath": "packages/thesis-zh-gb.zip",
-      "sha256": "4767ae3821bb51df8d3a4feab115968902b0d2c561ea360a1ea8e35efb6e54f6"
+      "sha256": "ab505f987cd8fda63eecad2908e632f99505956855ebfad4cd86686245a1bc01"
     }
   ]
 }
