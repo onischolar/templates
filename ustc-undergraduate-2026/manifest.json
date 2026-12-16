@@ -1,0 +1,121 @@
+{
+  "id": "ustc-undergraduate-2026",
+  "name": {
+    "zh": "中国科学技术大学本科毕业论文（设计）",
+    "en": "University of Science and Technology of China undergraduate thesis"
+  },
+  "description": {
+    "zh": "依教务处2026届本科论文格式式样；签署后的学术诚信承诺书需单独提供。匿名导出用于去身份。",
+    "en": "Based on the teaching office’s 2026 undergraduate specimen. Attach your signed academic integrity form as required. Anonymous export removes identity."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "中国科学技术大学本科毕业论文（设计）",
+    "url": "https://www.teach.ustc.edu.cn/?attachment_id=13867"
+  },
+  "params": {
+    "discipline": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Discipline"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "导师姓名与职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "deposit_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "完成／提交日期",
+        "en": "Completion / submission date"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "正式统一内封 PDF（可选）",
+        "en": "Official inner cover PDF (optional)"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签原件成组 PDF（用 statement_pages 选择实际声明页）",
+        "en": "Signed official forms PDF (select the relevant pages with statement_pages)"
+      },
+      "kind": "asset-pdf"
+    },
+    "heading_style": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "标题编号：chinese、arabic、decimal",
+        "en": "Heading numbering: chinese, arabic or decimal"
+      }
+    },
+    "serial_numbering": {
+      "type": "boolean",
+      "setup": true,
+      "label": {
+        "zh": "全篇连编号（图、表、公式）",
+        "en": "Continuous document numbering for figures, tables and equations"
+      }
+    },
+    "small_tables": {
+      "type": "boolean",
+      "setup": true,
+      "label": {
+        "zh": "表内五号宋体（否则小四）",
+        "en": "Use 10.5 pt table text (instead of 12 pt)"
+      }
+    },
+    "outer_cover_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "纸本统一外封 PDF（电子存档一般不附）",
+        "en": "Official outer cover PDF (normally omitted from electronic archive)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "supervisor_en",
+      "practice_supervisor",
+      "practice_supervisor_en",
+      "school",
+      "school_en",
+      "author_en",
+      "cover_pdf",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  }
+}

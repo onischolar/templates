@@ -1,0 +1,20 @@
+{
+  "id":"unimelb-research-thesis",
+  "name":{"zh":"墨尔本大学研究型研究生学位论文","en":"University of Melbourne Graduate Research Thesis"},
+  "description":{"zh":"墨尔本大学研究型硕博共用结构（2026 研究生院现行流程）。含联合学位、重送、创作成果、获批外语论文英语概要和有／无 RTP 资助等分支。作者自行填报研究贡献、资助、前言、许可及署名元数据，不生成校徽或签字。可在研究前言用 incorporated-keys 列出已纳入论文而不应列入末尾参考文献的引用键。匿名仅供内部。","en":"The 2026 University of Melbourne thesis process for research masters and doctorates, including applicable joint award, resubmission, creative-output and Australian RTP branches. Authors supply contributions, funding and copyright facts; no signature or university logo is generated. The incorporated-keys preface slot lists incorporated publication citation keys to exclude from the end bibliography. Anonymous mode is for internal review."},
+  "reference":{"label":"Preparation of Graduate Research Theses Process","url":"https://gradresearch.unimelb.edu.au/processes/preparation-of-graduate-research-theses"},
+  "class":"thesis","category":"thesis","lang":"en-AU","citationStyle":"apa",
+  "params":{
+    "orcid":{"type":"string","label":{"zh":"作者 ORCID 标识符","en":"Author’s ORCID identifier"}},
+    "degree":{"type":"string","label":{"zh":"学位全名","en":"Degree"}},
+    "submission_date":{"type":"string","label":{"zh":"提交月和年","en":"Month and year of submission"}},
+    "resubmission_date":{"type":"string","label":{"zh":"重送月和年（如有）","en":"Month and year of resubmission"}},
+    "faculty":{"type":"string","label":{"zh":"研究所在学院","en":"Research faculty"}},
+    "department":{"type":"string","label":{"zh":"研究所在系／学部","en":"Research department or school"}},
+    "joint_institution":{"type":"string","label":{"zh":"共同授予学位的机构（如有）","en":"Joint awarding institution, if applicable"}},
+    "partial_fulfilment":{"type":"boolean","default":false,"label":{"zh":"部分满足学位资格（未选为全部）","en":"Partial fulfilment (off for total)"}},
+    "rtp_scholarship":{"type":"boolean","default":false,"label":{"zh":"接受澳大利亚 RTP 奖学金（含费用减免）","en":"Australian RTP award (including fee offset)"}},
+    "list_exhibits":{"type":"boolean","default":false,"label":{"zh":"生成图表和插图目录","en":"List illustrations, figures and tables"}}
+  },
+  "review":{"privateFields":["orcid","faculty","department","joint_institution","rtp_scholarship"],"privateSlots":["acknowledgements","funding","preface","preface-contributions","preface-prior-work","preface-digital-assistance","preface-human-assistance","preface-publications"]}
+}

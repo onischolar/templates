@@ -1,0 +1,51 @@
+{
+  "id": "utoronto-sgs-thesis",
+  "name": {
+    "zh": "多伦多大学研究生学位论文",
+    "en": "University of Toronto SGS Graduate Thesis"
+  },
+  "description": {
+    "zh": "SGS 硕博通用 Word 样式。标题与姓名须和校务记录一致；摘要由作者限制至硕士150／博士350词。提交文件另按校方命名，匿名只用于内部。图版可用带 Plate supplement 的 Typst figure（kind: \"plate\"）。",
+    "en": "SGS Word-based master’s or doctoral thesis. Use the registered name and full degree; prepare a master’s abstract up to 150 words or doctoral up to 350. Rename the output to the SGS convention separately. Anonymous mode is internal. Use a Typst figure with kind \"plate\" and supplement Plate for photographic plates."
+  },
+  "reference": {
+    "label": "University of Toronto SGS Producing Your Thesis and official Word template",
+    "url": "https://www.sgs.utoronto.ca/current-students/program-completion/producing-your-thesis/"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "完整学位名称",
+        "en": "Full official degree title"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院系全称",
+        "en": "Full graduate department name"
+      }
+    },
+    "convocation_year": {
+      "type": "string",
+      "label": {
+        "zh": "授予学位年份（四位）",
+        "en": "Year of convocation (four digits)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "copyright-acknowledgements"
+    ]
+  }
+}

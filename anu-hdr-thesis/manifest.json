@@ -1,0 +1,72 @@
+{
+  "id": "anu-hdr-thesis",
+  "name": {
+    "zh": "澳大利亚国立大学研究型学位论文",
+    "en": "Australian National University Higher Degree by Research Thesis"
+  },
+  "description": {
+    "zh": "ANU 2026-08-05 研究型学位正式电子稿，支持 A4（有批准理由可用 ISO B4）与 1.5／双倍行距。作者提供真实共同贡献、字数或批准的替代指标、签字、编辑／AI 与资助说明。不是考官另索取的特定纸本版；匿名仅内部。",
+    "en": "ANU 5 August 2026 standard electronic HDR thesis, A4 or approved ISO B4 and 1.5 or double spacing. The author supplies true contributions and word count or approved equivalent, genuine candidate signature, editorial or AI disclosures and funding. Not for specially requested print copies. Anonymous mode is for internal review."
+  },
+  "reference": {
+    "label": "ANU HDR Submission and Examination Procedure, 5 August 2026",
+    "url": "https://policies.anu.edu.au/ppl/document/ANUP_012815"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-AU",
+  "citationStyle": "apa",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位（如 Doctor of Philosophy）",
+        "en": "Degree (for example Doctor of Philosophy)"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月（年份使用四位数字）",
+        "en": "Submission month and four-digit year"
+      }
+    },
+    "paper_b4": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "使用 ISO B4（需图表不适合 A4）",
+        "en": "ISO B4 (for material unsuitable for A4)"
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "正文双倍行距",
+        "en": "Double line spacing"
+      }
+    },
+    "rtp": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "获政府 RTP 资助（含学费减免）",
+        "en": "Australian RTP scholarship or fee offset"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "rtp"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "candidate-signature",
+      "funding",
+      "acknowledgements",
+      "editorial-assistance",
+      "ai-disclosure"
+    ]
+  }
+}

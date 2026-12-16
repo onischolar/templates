@@ -1,0 +1,55 @@
+{
+  "id": "cambridge-pgr-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "剑桥大学研究学位论文（电子版）",
+    "en": "University of Cambridge Research Degree Thesis (Electronic)"
+  },
+  "description": {
+    "zh": "依据 2026 年 3 月剑桥研究生论文官方检查表。姓名用法定全称，只填学院不填院系。原文声明由作者按官网确认后提供。送审独立声明与研究影响材料不得嵌入；馆藏电子稿不包括硬装的 Deposit & Copying 表。学院规则另查；匿名仅内部。 送审与归档共用相同前置页。",
+    "en": "Cambridge March 2026 research thesis checklist. Use full legal name, College (not department), proper month/year, and the author-confirmed exact declaration. This is for electronic examination or doctoral deposit, without separate signed upload / hardbound deposit forms. Degree committee rules may further apply. Anonymous mode is internal. Examination and deposit retain identical front matter."
+  },
+  "reference": {
+    "label": "Cambridge Students Research Degree Thesis Submission Checklist, March 2026",
+    "url": "https://www.cambridgestudents.cam.ac.uk/files/pgr_thesis_submission_checklist.pdf"
+  },
+  "params": {
+    "degree": {
+      "label": {
+        "zh": "拟授正式学位",
+        "en": "Official degree"
+      },
+      "type": "string"
+    },
+    "college": {
+      "label": {
+        "zh": "学院全称（不是院系）",
+        "en": "College (not department)"
+      },
+      "type": "string"
+    },
+    "submission_date": {
+      "label": {
+        "zh": "正式送审或重送月份和年份",
+        "en": "Month and year of examination or resubmission"
+      },
+      "type": "string"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college"
+    ],
+    "privateSlots": [
+      "declaration",
+      "collaboration",
+      "genai-disclosure",
+      "ethics-review",
+      "preface",
+      "acknowledgements"
+    ]
+  }
+}

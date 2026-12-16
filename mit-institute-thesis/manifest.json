@@ -1,0 +1,93 @@
+{
+  "id": "mit-institute-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "麻省理工学院 MIT 学位论文",
+    "en": "Massachusetts Institute of Technology Thesis"
+  },
+  "description": {
+    "zh": "MIT Libraries 当期规范与 2026-11 正式 LaTeX 样稿。封面和摘要所需字段一一对应，支持双学位／跨院／多作者／更换导师、撤除独立签名页。请将校方授权原文填入 mit-permission-legend，另转验 PDF/A-1 及按校名命名文件。匿名仅内部。",
+    "en": "Current MIT Libraries specification and November 2026 institutional LaTeX exemplars, including joint authors, dual degrees/departments and supervisor changes. Supply the official permission legend in mit-permission-legend; separate signed page is not included. Convert and validate PDF/A-1 separately. Anonymous mode is internal."
+  },
+  "reference": {
+    "label": "MIT Libraries Specifications for Thesis Preparation and current institutional examples",
+    "url": "https://libraries.mit.edu/distinctive-collections/thesis-specs/"
+  },
+  "params": {
+    "degree": {
+      "label": {
+        "zh": "授予的正式学位",
+        "en": "Official degree"
+      },
+      "type": "string"
+    },
+    "second_degree": {
+      "label": {
+        "zh": "批准的第二学位（如有）",
+        "en": "Second approved degree"
+      },
+      "type": "string"
+    },
+    "department": {
+      "label": {
+        "zh": "正式院系",
+        "en": "Department"
+      },
+      "type": "string"
+    },
+    "second_department": {
+      "label": {
+        "zh": "正式第二院系（如有）",
+        "en": "Second department"
+      },
+      "type": "string"
+    },
+    "degree_date": {
+      "label": {
+        "zh": "授予年份及月份（五月／六月、九月、二月）",
+        "en": "Degree-conferral month/year (May or June, September, February)"
+      },
+      "type": "string"
+    },
+    "submission_date": {
+      "label": {
+        "zh": "向院系呈交的完整日期",
+        "en": "Complete submission date to department"
+      },
+      "type": "string"
+    },
+    "cc_license": {
+      "label": {
+        "zh": "批准的 CC 代码（留空为保留权利）",
+        "en": "Selected CC identifier (empty for All rights reserved)"
+      },
+      "type": "string"
+    },
+    "spacing": {
+      "label": {
+        "zh": "正文行距 single／onehalf／double",
+        "en": "Main line spacing: single, onehalf or double"
+      },
+      "type": "string"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department",
+      "second_department"
+    ],
+    "privateSlots": [
+      "previous-degrees",
+      "certified-by",
+      "accepted-by",
+      "abstract-supervisors",
+      "supervisor-change",
+      "acknowledgements",
+      "biography",
+      "mit-permission-legend"
+    ]
+  }
+}

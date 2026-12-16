@@ -1,0 +1,105 @@
+{
+  "id": "ubc-okanagan-graduate-thesis",
+  "name": {
+    "zh": "英属哥伦比亚大学奥肯那根校区学位论文",
+    "en": "University of British Columbia Okanagan Graduate Thesis"
+  },
+  "description": {
+    "zh": "奥肯那根研究生院单独委员会、证书与版权前言版。作者按学校规则提供通俗摘要、真实 AI 声明、版权／伦理和已经隐去签名的素材，按一级标题开始各附录。含网址的参考资料请填写实际访问日期。匿名仅内部。",
+    "en": "UBC Okanagan-specific thesis and committee form. Supply true GenAI, ethics and copyright details, no visible signatures, and a lay summary; use level-one headings at each appendix. Provide actual accessed dates for reference URLs. Anonymous mode is internal."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "UBC Okanagan College of Graduate Studies, Thesis Preparation and Committee Recommendation Form",
+    "url": "https://gradstudies.ok.ubc.ca/academics/thesis-and-dissertation/preparation/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "完整学位名称",
+        "en": "Full official degree title"
+      }
+    },
+    "degree_program": {
+      "type": "string",
+      "label": {
+        "zh": "学生记录课程名称（不用院系字样；可依法省略）",
+        "en": "Graduate program (omit for eligible degrees)"
+      }
+    },
+    "interdisciplinary_disciplines": {
+      "type": "string",
+      "label": {
+        "zh": "跨学科的各学科名称",
+        "en": "Disciplines for Interdisciplinary Studies"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "送审或终稿实际提交英文年月",
+        "en": "Month and year of examination or final submission"
+      }
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士论文委员会格式",
+        "en": "Doctoral dissertation committee format"
+      },
+      "default": false
+    },
+    "no_genai": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者确认研究和写作均没有刻意使用生成式 AI",
+        "en": "Author confirms no deliberate generative AI use"
+      },
+      "default": false
+    },
+    "binding": {
+      "type": "boolean",
+      "label": {
+        "zh": "装订用左边距 1.25 英寸",
+        "en": "Binding left margin 1.25 inches"
+      },
+      "default": false
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "正文双倍行距",
+        "en": "Double body spacing"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "degree_program",
+      "interdisciplinary_disciplines",
+      "no_genai"
+    ],
+    "privateSlots": [
+      "previous-degrees",
+      "committee-supervisor",
+      "committee-co-supervisors",
+      "committee-supervisory-members",
+      "committee-university-examiners",
+      "committee-external-examiner",
+      "committee-additional-examiner",
+      "committee-additional-members",
+      "preface",
+      "genai-disclosure",
+      "preface-dissemination",
+      "preface-ethics",
+      "acknowledgements",
+      "dedication",
+      "preface-copyright"
+    ]
+  }
+}

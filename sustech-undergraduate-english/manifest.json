@@ -1,0 +1,157 @@
+{
+  "id": "sustech-undergraduate-english",
+  "name": {
+    "zh": "南方科技大学英文本科毕业设计（论文）",
+    "en": "SUSTech English-language undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于按南方科技大学校级规范用英文撰写的本科毕业设计（论文）。英文摘要在前、中文摘要在后；英文摘要用正文主摘要，中文摘要用 abstract-zh 插槽。英文关键词字段填英文，主关键词字段填中文。具名诚信页可载入作者提供的真实签署文件。引文格式近似：采用国标顺序编码，中文样例的部分标点及文献标志有差异。",
+    "en": "For SUSTech undergraduate theses written in English. Use the main abstract for English and abstract-zh for Chinese, and put the English keywords in the English keyword field. The numeric CSL follows GB/T with minor punctuation and type differences from the university samples."
+  },
+  "reference": {
+    "label": "南方科技大学本科生毕业设计（论文）撰写规范与英文封面",
+    "url": "https://sustech.edu.cn/zh/investigate-and-treat.html#graduation-project"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "params": {
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题名",
+        "en": "Chinese title"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题",
+        "en": "English subtitle"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Cohort"
+      }
+    },
+    "class_group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导老师",
+        "en": "Thesis advisor"
+      }
+    },
+    "advisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "指导老师职称",
+        "en": "Advisor title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "定稿日期",
+        "en": "Date of final copy"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "国际十进分类",
+        "en": "UDC"
+      }
+    },
+    "doc_number": {
+      "type": "string",
+      "label": {
+        "zh": "编号",
+        "en": "Number"
+      }
+    },
+    "available": {
+      "type": "string",
+      "label": {
+        "zh": "可供参考（yes 或 no）",
+        "en": "Available for reference (yes or no)"
+      },
+      "options": [
+        "yes",
+        "no"
+      ]
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署诚信承诺书",
+        "en": "Genuine signed integrity statement"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pages": {
+      "type": "number",
+      "label": {
+        "zh": "承诺书原件页数",
+        "en": "Number of statement pages"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_rank",
+      "class_group",
+      "cohort",
+      "date",
+      "department",
+      "doc_number",
+      "program",
+      "statement_pages",
+      "statement_pdf",
+      "student_id"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "identity"
+    ]
+  }
+}
