@@ -1,0 +1,59 @@
+{
+  "id": "cmu-engineering-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "harvard-cite-them-right",
+  "name": {
+    "zh": "卡内基梅隆大学工程学院学位论文",
+    "en": "Carnegie Mellon University College of Engineering Thesis"
+  },
+  "description": {"zh": "适用于卡内基梅隆大学工程学院硕士和博士学位论文。","en": "For master’s theses and doctoral dissertations at Carnegie Mellon University’s College of Engineering."},
+  "reference": {
+    "label": "CMU College of Engineering Thesis and Dissertation Standards and exact title page sample",
+    "url": "https://engineering.cmu.edu/education/academic-policies/graduate-policies/thesis-dissertation.html"
+  },
+  "params": {
+    "degree": {
+      "label": {
+        "zh": "正式学位",
+        "en": "Official degree"
+      },
+      "type": "string"
+    },
+    "department": {
+      "label": {
+        "zh": "正式院系名称",
+        "en": "Official department"
+      },
+      "type": "string"
+    },
+    "award_date": {
+      "label": {
+        "zh": "授予月份及年份（五月、八月、十二月）",
+        "en": "Conferral month/year (May, August, December)"
+      },
+      "type": "string"
+    },
+    "no_copyright_page": {
+      "label": {
+        "zh": "已在外部提交清单注明不声明版权",
+        "en": "Copyright opt-out recorded on separate checklist"
+      },
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department"
+    ],
+    "privateSlots": [
+      "previous-degrees",
+      "committee-chair",
+      "committee-members",
+      "funding",
+      "acknowledgements"
+    ]
+  }
+}

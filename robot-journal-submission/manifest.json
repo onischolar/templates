@@ -1,0 +1,55 @@
+{
+  "id": "robot-journal-submission",
+  "name": {
+    "zh": "《机器人》具名投稿与双盲稿",
+    "en": "ROBOT Journal Named and Double-Blind Submission"
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "description": {"zh": "适用于《机器人》的双栏投稿，包括具名稿和双盲评审稿。","en": "For two-column submissions to ROBOT, including named manuscripts and manuscripts for double-blind review."},
+  "reference": {
+    "label": "中国科学院沈阳自动化所《机器人》投稿指南和官方 Word / LaTeX 下载",
+    "url": "https://robot.sia.cn/xiazaizhongxin"
+  },
+  "params": {
+    "article_doi": {
+      "type": "string",
+      "label": {
+        "zh": "正式分配的 DOI",
+        "en": "Assigned DOI"
+      }
+    },
+    "article_cstr": {
+      "type": "string",
+      "label": {
+        "zh": "正式分配的 CSTR",
+        "en": "Assigned CSTR"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "data-availability",
+    "bibliography",
+    "appendix",
+    "product-information"
+  ],
+  "review": {
+    "privateFields": [
+      "article_doi",
+      "article_cstr",
+      "funding_items",
+      "preprints"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding-statement",
+      "preprint-statement"
+    ]
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B0%B4%E7%A7%91%E5%AD%A6%E8%BF%9B%E5%B1%95/%E6%B0%B4%E7%A7%91%E5%AD%A6%E8%BF%9B%E5%B1%95.csl",
+  "class": "article"
+}

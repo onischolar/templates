@@ -1,0 +1,100 @@
+{
+  "id": "manchester-pgr-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "曼彻斯特大学 PGR 研究型学位论文",
+    "en": "University of Manchester PGR Research Thesis"
+  },
+  "description": {"zh": "适用于曼彻斯特大学采用通用格式的研究型学位论文。","en": "For postgraduate research theses that follow the University of Manchester’s standard format."},
+  "reference": {
+    "label": "University of Manchester Presentation of Theses Policy, March 2026 §§6–9",
+    "url": "https://documents.manchester.ac.uk/display.aspx?DocID=7420"
+  },
+  "params": {
+    "degree": {
+      "label": {
+        "zh": "学位全称",
+        "en": "Full degree title"
+      },
+      "type": "string"
+    },
+    "faculty": {
+      "label": {
+        "zh": "学院正式名称",
+        "en": "Official faculty"
+      },
+      "type": "string"
+    },
+    "department": {
+      "label": {
+        "zh": "学校／分部／系",
+        "en": "Official school, division or department"
+      },
+      "type": "string"
+    },
+    "presentation_year": {
+      "label": {
+        "zh": "提交年份",
+        "en": "Year of presentation"
+      },
+      "type": "string"
+    },
+    "native_name": {
+      "label": {
+        "zh": "本人另一种文字名字（可选）",
+        "en": "Optional registered name in original script"
+      },
+      "type": "string"
+    },
+    "word_count": {
+      "label": {
+        "zh": "最终字数（按政策含脚注和尾注计）",
+        "en": "Final policy word count (include footnotes and endnotes)"
+      },
+      "type": "string"
+    },
+    "double_spacing": {
+      "label": {
+        "zh": "正文双倍行距",
+        "en": "Double main spacing"
+      },
+      "type": "boolean",
+      "default": false
+    },
+    "final_copy": {
+      "label": {
+        "zh": "终稿（去疫情和重送变动页）",
+        "en": "Final copy (without COVID or revision statements)"
+      },
+      "type": "boolean",
+      "default": false
+    },
+    "no_prior_degree_use": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "作者确认未曾用于其他学位或资格申请",
+        "en": "Author confirms no prior use for another degree or qualification"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "native_name",
+      "faculty",
+      "department"
+    ],
+    "privateSlots": [
+      "thesis-revisions",
+      "covid-impact",
+      "prior-degree",
+      "acknowledgements",
+      "dedication",
+      "about-author",
+      "genai-disclosure"
+    ]
+  }
+}

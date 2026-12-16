@@ -1,0 +1,19 @@
+{
+  "id":"uq-hdr-thesis",
+  "name":{"zh":"昆士兰大学研究型学位论文","en":"University of Queensland HDR Thesis"},
+  "description":{"zh": "适用于昆士兰大学研究型学位论文。","en": "For higher degree research theses at the University of Queensland."},
+  "reference":{"label":"UQ Thesis Preliminary Pages and current format rules","url":"https://my.uq.edu.au/node/1707/5"},
+  "class":"thesis","category":"thesis","lang":"en-AU","citationStyle":"apa",
+  "params":{
+    "previous_degrees":{"type":"string","label":{"zh":"已获得的大学学位","en":"Previously awarded tertiary degrees"}},
+    "degree":{"type":"string","label":{"zh":"学位全名","en":"Degree"}},
+    "submission_year":{"type":"string","label":{"zh":"提交年份","en":"Submission year"}},
+    "orcid":{"type":"string","label":{"zh":"ORCID 标识符","en":"ORCID identifier"}},
+    "enrolling_unit":{"type":"string","label":{"zh":"注册院系或学部","en":"Enrolling unit"}},
+    "other_unit":{"type":"string","label":{"zh":"其他所在研究组（可选）","en":"Non-enrolling unit, if applicable"}},
+    "rtp":{"type":"boolean","default":false,"label":{"zh":"获得澳大利亚 RTP 奖学金或学费奖助","en":"Australian RTP stipend or tuition fee scholarship"}},
+    "list_tables":{"type":"boolean","default":false,"label":{"zh":"生成表目录","en":"List of Tables"}},
+    "list_figures":{"type":"boolean","default":false,"label":{"zh":"生成图目录","en":"List of Figures"}}
+  },
+  "review":{"privateFields":["orcid","enrolling_unit","other_unit","previous_degrees","rtp"],"privateSlots":["title-image","publications-included","publications-other","contributions","ai-use","editorial-assistance","funding","prior-degree-work","research-ethics","acknowledgements","dedication"]}
+}

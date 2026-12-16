@@ -1,0 +1,52 @@
+{
+  "id": "cambridge-pgr-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "剑桥大学研究学位论文（电子版）",
+    "en": "University of Cambridge Research Degree Thesis (Electronic)"
+  },
+  "description": {"zh": "适用于剑桥大学研究型学位论文的电子送审稿和归档稿。","en": "For electronic research degree theses submitted for examination or deposit at the University of Cambridge."},
+  "reference": {
+    "label": "Cambridge Students Research Degree Thesis Submission Checklist, March 2026",
+    "url": "https://www.cambridgestudents.cam.ac.uk/files/pgr_thesis_submission_checklist.pdf"
+  },
+  "params": {
+    "degree": {
+      "label": {
+        "zh": "拟授正式学位",
+        "en": "Official degree"
+      },
+      "type": "string"
+    },
+    "college": {
+      "label": {
+        "zh": "学院全称（不是院系）",
+        "en": "College (not department)"
+      },
+      "type": "string"
+    },
+    "submission_date": {
+      "label": {
+        "zh": "正式送审或重送月份和年份",
+        "en": "Month and year of examination or resubmission"
+      },
+      "type": "string"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college"
+    ],
+    "privateSlots": [
+      "declaration",
+      "collaboration",
+      "genai-disclosure",
+      "ethics-review",
+      "preface",
+      "acknowledgements"
+    ]
+  }
+}

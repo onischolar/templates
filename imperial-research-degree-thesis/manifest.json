@@ -1,0 +1,69 @@
+{
+  "id": "imperial-research-degree-thesis",
+  "name": {
+    "zh": "帝国理工学院研究型学位论文",
+    "en": "Imperial College London Research Degree Thesis"
+  },
+  "description": {"zh": "适用于帝国理工学院 PhD、MPhil、MD(Res) 和 EngD 学位论文送审稿。","en": "For PhD, MPhil, MD(Res), and EngD theses submitted for examination at Imperial College London."},
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Imperial College Research Degrees Thesis Submission Checklist",
+    "url": "https://www.imperial.ac.uk/media/imperial-college/administration-and-support-services/registry/academic-governance/public/academic-policy/research-degree-examinations/Thesis-Submission-Checklist.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位（PhD／MPhil／MD(Res)／EngD）",
+        "en": "Degree (PhD, MPhil, MD(Res) or EngD)"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "帝国理工学院院系名称",
+        "en": "Imperial department name"
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "双倍行距",
+        "en": "Double line spacing"
+      },
+      "default": false
+    },
+    "cc_license": {
+      "type": "string",
+      "label": {
+        "zh": "CC 版本标识（默认 by-nc）",
+        "en": "CC licence code (defaults to by-nc)"
+      }
+    },
+    "archive_layout": {
+      "type": "boolean",
+      "label": {
+        "zh": "馆藏版式：去除疫情说明；PDF/A 须另行转换",
+        "en": "Archive layout: removes COVID statement; convert PDF/A separately"
+      },
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department"
+    ],
+    "privateSlots": [
+      "originality",
+      "author-contributions",
+      "genai-disclosure",
+      "copyright-statement",
+      "acknowledgements",
+      "covid-impact",
+      "permission-documents"
+    ]
+  }
+}

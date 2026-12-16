@@ -1,0 +1,93 @@
+{
+  "id": "ubc-vancouver-graduate-thesis",
+  "name": {
+    "zh": "英属哥伦比亚大学温哥华校区研究生学位论文",
+    "en": "University of British Columbia Vancouver Graduate Thesis"
+  },
+  "description": {"zh": "适用于英属哥伦比亚大学温哥华校区硕士和博士学位论文。","en": "For master’s theses and doctoral dissertations at the University of British Columbia’s Vancouver campus."},
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UBC Vancouver current Graduate and Postdoctoral Studies formatting; Sample Thesis V4, 27 March 2026",
+    "url": "https://www.grad.ubc.ca/current-students/dissertation-thesis-preparation/formatting-requirements"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "完整学位名称",
+        "en": "Full official degree title"
+      }
+    },
+    "degree_program": {
+      "type": "string",
+      "label": {
+        "zh": "学生记录课程名称（不用院系字样；可依法省略）",
+        "en": "Graduate program (omit for eligible degrees)"
+      }
+    },
+    "interdisciplinary_disciplines": {
+      "type": "string",
+      "label": {
+        "zh": "跨学科的各学科名称",
+        "en": "Disciplines for Interdisciplinary Studies"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "送审或终稿实际提交英文年月",
+        "en": "Month and year of examination or final submission"
+      }
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士论文委员会格式",
+        "en": "Doctoral dissertation committee format"
+      },
+      "default": false
+    },
+    "no_genai": {
+      "type": "boolean",
+      "label": {
+        "zh": "作者确认研究和写作均没有刻意使用生成式 AI",
+        "en": "Author confirms no deliberate generative AI use"
+      },
+      "default": false
+    },
+    "binding": {
+      "type": "boolean",
+      "label": {
+        "zh": "装订用左边距 1.25 英寸",
+        "en": "Binding left margin 1.25 inches"
+      },
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "degree_program",
+      "interdisciplinary_disciplines",
+      "no_genai"
+    ],
+    "privateSlots": [
+      "previous-degrees",
+      "committee-supervisor",
+      "committee-co-supervisors",
+      "committee-supervisory-members",
+      "committee-university-examiners",
+      "committee-external-examiner",
+      "committee-additional-examiner",
+      "committee-additional-members",
+      "preface",
+      "genai-disclosure",
+      "preface-dissemination",
+      "preface-ethics",
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id":"unimelb-research-thesis",
+  "name":{"zh":"墨尔本大学研究型研究生学位论文","en":"University of Melbourne Graduate Research Thesis"},
+  "description":{"zh": "适用于墨尔本大学研究型硕士和博士学位论文。","en": "For graduate research master’s and doctoral theses at the University of Melbourne."},
+  "reference":{"label":"Preparation of Graduate Research Theses Process","url":"https://gradresearch.unimelb.edu.au/processes/preparation-of-graduate-research-theses"},
+  "class":"thesis","category":"thesis","lang":"en-AU","citationStyle":"apa",
+  "params":{
+    "orcid":{"type":"string","label":{"zh":"作者 ORCID 标识符","en":"Author’s ORCID identifier"}},
+    "degree":{"type":"string","label":{"zh":"学位全名","en":"Degree"}},
+    "submission_date":{"type":"string","label":{"zh":"提交月和年","en":"Month and year of submission"}},
+    "resubmission_date":{"type":"string","label":{"zh":"重送月和年（如有）","en":"Month and year of resubmission"}},
+    "faculty":{"type":"string","label":{"zh":"研究所在学院","en":"Research faculty"}},
+    "department":{"type":"string","label":{"zh":"研究所在系／学部","en":"Research department or school"}},
+    "joint_institution":{"type":"string","label":{"zh":"共同授予学位的机构（如有）","en":"Joint awarding institution, if applicable"}},
+    "partial_fulfilment":{"type":"boolean","default":false,"label":{"zh":"部分满足学位资格（未选为全部）","en":"Partial fulfilment (off for total)"}},
+    "rtp_scholarship":{"type":"boolean","default":false,"label":{"zh":"接受澳大利亚 RTP 奖学金（含费用减免）","en":"Australian RTP award (including fee offset)"}},
+    "list_exhibits":{"type":"boolean","default":false,"label":{"zh":"生成图表和插图目录","en":"List illustrations, figures and tables"}}
+  },
+  "review":{"privateFields":["orcid","faculty","department","joint_institution","rtp_scholarship"],"privateSlots":["acknowledgements","funding","preface","preface-contributions","preface-prior-work","preface-digital-assistance","preface-human-assistance","preface-publications"]}
+}

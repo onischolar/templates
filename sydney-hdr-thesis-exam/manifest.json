@@ -1,0 +1,16 @@
+{
+  "id":"sydney-hdr-thesis-exam",
+  "name":{"zh":"悉尼大学研究型学位论文（送审稿）","en":"University of Sydney Higher Degree by Research Thesis (Examination)"},
+  "description":{"zh": "适用于悉尼大学研究型硕士和博士学位论文送审稿。","en": "For research master’s and doctoral theses submitted for examination at the University of Sydney."},
+  "reference":{"label":"University of Sydney – Preparing your thesis","url":"https://www.sydney.edu.au/research/graduate-research/current-students/thesis-and-examination/preparing-your-thesis.html"},
+  "class":"thesis","category":"thesis","lang":"en-AU","citationStyle":"apa",
+  "params":{
+    "degree":{"type":"string","label":{"zh":"学位全称","en":"Degree title"}},
+    "faculty":{"type":"string","label":{"zh":"学院或学部","en":"Faculty or school"}},
+    "submission_year":{"type":"string","label":{"zh":"最终提交年份","en":"Year of final submission"}},
+    "creative":{"type":"boolean","default":false,"label":{"zh":"包含创作成果（部分满足学位要求）","en":"Thesis includes a creative component"}},
+    "rtp":{"type":"boolean","default":false,"label":{"zh":"获得澳大利亚 RTP 奖学金或学费减免","en":"Australian RTP scholarship or fee offset"}},
+    "list_exhibits":{"type":"boolean","default":false,"label":{"zh":"显示图表清单","en":"Lists of illustrations and tables"}}
+  },
+  "review":{"privateFields":["faculty","rtp"],"privateSlots":["acknowledgements","funding","authorship-attribution","candidate-attribution-signature","supervisor-attribution-signature","originality-signature"]}
+}

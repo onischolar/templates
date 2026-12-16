@@ -1,0 +1,208 @@
+{
+  "id": "ecnu-academic-dissertation",
+  "name": {
+    "zh": "华东师范大学学术学位论文",
+    "en": "East China Normal University academic thesis"
+  },
+  "description": {"zh": "适用于华东师范大学学术学位硕士和博士论文。","en": "For academic master’s theses and doctoral dissertations at East China Normal University."},
+  "reference": {
+    "label": "华东师范大学研究生院学位论文基本格式",
+    "url": "https://yjsy.ecnu.edu.cn/10/67/c42087a69735/page.htm"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-note",
+  "params": {
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "届次或年度",
+        "en": "Cohort year"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "Classification"
+      }
+    },
+    "confidential": {
+      "type": "string",
+      "label": {
+        "zh": "涉密级别",
+        "en": "Confidentiality"
+      }
+    },
+    "confidential_until": {
+      "type": "string",
+      "label": {
+        "zh": "保密期限",
+        "en": "Confidentiality term"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号或资格审查编号",
+        "en": "Official student number"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Field of research"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师及职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文院系名",
+        "en": "Department (English)"
+      }
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业名",
+        "en": "Major (English)"
+      }
+    },
+    "research_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文研究方向",
+        "en": "Field (English)"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文名及职称",
+        "en": "Supervisor (English)"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文名",
+        "en": "Author (English)"
+      }
+    },
+    "submitted_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文提交年月",
+        "en": "Date (English)"
+      }
+    },
+    "application_year": {
+      "type": "string",
+      "label": {
+        "zh": "学位申请年份",
+        "en": "Year applied"
+      }
+    },
+    "signed_statement": {
+      "type": "string",
+      "label": {
+        "zh": "已签署真声明",
+        "en": "Genuine signed declaration"
+      },
+      "kind": "asset-pdf"
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位",
+        "en": "Doctoral degree"
+      }
+    },
+    "equivalent": {
+      "type": "boolean",
+      "label": {
+        "zh": "同等学力",
+        "en": "Equivalent academic qualifications"
+      }
+    },
+    "spine_only": {
+      "type": "boolean",
+      "label": {
+        "zh": "另导印刷书脊",
+        "en": "Separate print spine"
+      }
+    },
+    "spine_width_mm": {
+      "type": "number",
+      "label": {
+        "zh": "印厂实际书脊净宽（毫米）",
+        "en": "Actual spine width in mm"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "supervisor_en",
+      "author_en",
+      "confidential",
+      "confidential_until",
+      "signed_statement",
+      "committee_rows"
+    ],
+    "privateSlots": [
+      "committee",
+      "acknowledgements",
+      "biography",
+      "publications",
+      "identity",
+      "confidential_approval",
+      "foreign-title-page"
+    ]
+  }
+}
