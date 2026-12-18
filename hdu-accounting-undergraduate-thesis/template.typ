@@ -78,6 +78,7 @@
     v(20pt);block({set par(first-line-indent:0pt,justify:false);text(tag,font:f,size:12pt,weight:"bold");x.join(sep)})
   }
   let clean(s)=if s.func()==[].func(){s.children.map(clean).join()}else if (figure,table,image,footnote,math.equation).contains(s.func()){[]}else{s}
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let body=nodes(slots.body)
   set page(..front-sheet,header:if ce{none}else{hdr},header-ascent:10mm,footer:none,numbering:none)
   if "abstract" in slots{title([摘　要],{clean(slots.abstract);kw([关键词：],meta.keywords_list,"；",zh-sans)},listed:false)}
@@ -179,5 +180,4 @@
   if not anonymous and not ce and p("process_pdf")!=""{
     new();oni-embed-pdf-pages(p("process_pdf"),pages:range(1,calc.max(1,meta.at("process_pages",default:1))+1))
   }
-  if not anonymous{leaf([])}
 }

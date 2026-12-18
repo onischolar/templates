@@ -1,0 +1,174 @@
+{
+  "id": "nefu-undergraduate-thesis",
+  "name": {
+    "zh": "东北林业大学本科毕业设计和毕业论文",
+    "en": "Northeast Forestry University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于东北林业大学统招本科毕业论文和毕业设计说明书。",
+    "en": "For regular undergraduate theses and design reports at Northeast Forestry University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%9C%E5%8C%97%E6%9E%97%E4%B8%9A%E5%A4%A7%E5%AD%A6/%E4%B8%9C%E5%8C%97%E6%9E%97%E4%B8%9A%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "东北林业大学本科生毕业设计（论文）撰写规范",
+    "url": "https://civil.nefu.edu.cn/info/2400/2538.htm"
+  },
+  "params": {
+    "design": {
+      "type": "boolean",
+      "label": {
+        "zh": "选择毕业设计说明书（默认毕业论文）",
+        "en": "Use graduation design report layout"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题，不需要可留空",
+        "en": "Optional Chinese subtitle"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English thesis title"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "Official college name"
+      }
+    },
+    "student_class": {
+      "type": "string",
+      "label": {
+        "zh": "专业、年级与班级全称",
+        "en": "Full program, cohort and class designation"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名与职称",
+        "en": "Advisor name and academic title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "工作完成日期，用阿拉伯数字写年月",
+        "en": "Completion date in year and month"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校封面PDF第一页",
+        "en": "Official cover PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "task_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签任务书PDF第一页",
+        "en": "Signed assignment form PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "task_details": {
+      "type": "string",
+      "label": {
+        "zh": "任务书填写内容，包括任务、工作量与计划",
+        "en": "Task, workload and schedule for the assignment form"
+      }
+    },
+    "review_a_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师评语A表PDF第一页",
+        "en": "Signed advisor assessment PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "review_b_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人评语B表PDF第一页",
+        "en": "Signed reviewer assessment PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "review_c_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会评语PDF第一页",
+        "en": "Signed defense committee assessment PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "symbols": {
+      "type": "string",
+      "label": {
+        "zh": "主要符号及说明，逐行填写",
+        "en": "Optional symbols and definitions (one per line)"
+      }
+    },
+    "illustration_lists": {
+      "type": "boolean",
+      "label": {
+        "zh": "论文图表较多时另列图、表清单",
+        "en": "Include separate lists of figures and tables"
+      }
+    },
+    "project_source": {
+      "type": "string",
+      "label": {
+        "zh": "源自教师科研课题时填课题类别及名称（正文首页脚注）",
+        "en": "Category and name of advisor research project, if applicable"
+      }
+    },
+    "heading_scheme": {
+      "type": "number",
+      "label": {
+        "zh": "标题编号方案：1 默认，2 一、，3 章—一、，4 章—节，5 篇—章—节",
+        "en": "Heading numbering (1–5 per university guide)"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "student_class",
+      "advisor",
+      "date",
+      "cover_pdf",
+      "task_pdf",
+      "review_a_pdf",
+      "review_b_pdf",
+      "review_c_pdf",
+      "task_details",
+      "project_source"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18"
+}

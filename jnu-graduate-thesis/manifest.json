@@ -1,0 +1,173 @@
+{
+  "id": "jnu-graduate-thesis",
+  "name": {
+    "zh": "暨南大学硕士和博士学位论文",
+    "en": "Jinan University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于暨南大学采用学校通用格式的硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations that use Jinan University’s standard format."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "暨南大学研究生学位论文格式要求及硕博士首页样式",
+    "url": "https://gs.jnu.edu.cn/2016/0419/c11870a131006/page.psp"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English thesis title"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校封面 PDF（可留空）",
+        "en": "University cover PDF (optional)"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的声明 PDF（第一页）",
+        "en": "Signed declaration PDF, first page"
+      },
+      "kind": "asset-pdf"
+    },
+    "back_cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校封底 PDF（可留空）",
+        "en": "University back cover PDF (optional)"
+      },
+      "kind": "asset-pdf"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Full name of major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名和职称",
+        "en": "Advisor name and title"
+      }
+    },
+    "chinese_numbering": {
+      "type": "boolean",
+      "label": {
+        "zh": "采用中文层级序号（如“一、”“（一）”）",
+        "en": "Use Chinese-style section numbering"
+      }
+    },
+    "lists": {
+      "type": "boolean",
+      "label": {
+        "zh": "附图表清单",
+        "en": "Include separate lists of figures and tables"
+      }
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位（未选为硕士）",
+        "en": "Doctoral dissertation instead of master’s thesis"
+      }
+    },
+    "applicant_kind": {
+      "type": "string",
+      "label": {
+        "zh": "作者资格或生源地（例如「同等学力申请」；可不填）",
+        "en": "Applicant category or origin (optional)"
+      }
+    },
+    "degree_category": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型（学术学位或专业学位）",
+        "en": "Academic or professional degree"
+      }
+    },
+    "submit_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文提交日期（年月日）",
+        "en": "Submission date"
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期（年月日）",
+        "en": "Defense date"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会主席姓名",
+        "en": "Examination committee chair"
+      }
+    },
+    "reviewers": {
+      "type": "string",
+      "label": {
+        "zh": "学位论文评阅人姓名",
+        "en": "Thesis reviewers"
+      }
+    },
+    "degree_date": {
+      "type": "string",
+      "label": {
+        "zh": "学位授予单位和年月（博士填年月日）",
+        "en": "Degree-granting institution and date"
+      }
+    },
+    "disclose_date": {
+      "type": "string",
+      "label": {
+        "zh": "涉及内部事项的获批公开日期（年月）",
+        "en": "Approved disclosure year and month, if applicable"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "index",
+    "publications",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "cover_pdf",
+      "statement_pdf",
+      "back_cover_pdf",
+      "advisor",
+      "applicant_kind",
+      "defense_date",
+      "chair",
+      "reviewers",
+      "disclose_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18"
+}

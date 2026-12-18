@@ -1,0 +1,374 @@
+{
+  "id": "zjgsu-graduate-thesis",
+  "name": {
+    "zh": "浙江工商大学研究生学位论文",
+    "en": "Zhejiang Gongshang University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于浙江工商大学博士、学术型硕士和专业学位硕士学位论文。",
+    "en": "For doctoral, academic master’s, and professional master’s theses at Zhejiang Gongshang University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "研究生院：《浙江工商大学研究生学位论文格式规范》及当期封面、声明",
+    "url": "https://yjs.zjgsu.edu.cn/2019/1127/c3843a151616/page.htm"
+  },
+  "review": {
+    "privateFields": [
+      "author_en",
+      "advisor",
+      "advisor_en",
+      "school_en",
+      "date",
+      "date_en",
+      "classification",
+      "secrecy",
+      "statement_pdf",
+      "ai_pdf",
+      "ai_tool",
+      "ai_purpose"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "biography",
+      "publications"
+    ]
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "研究生学位类别",
+        "en": "Graduate degree track"
+      },
+      "setup": true,
+      "options": [
+        "academic",
+        "professional",
+        "doctor"
+      ],
+      "default": "academic",
+      "optionLabels": {
+        "academic": {
+          "zh": "学术型硕士",
+          "en": "Academic master"
+        },
+        "professional": {
+          "zh": "专业学位硕士",
+          "en": "Professional master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "attendance": {
+      "type": "string",
+      "label": {
+        "zh": "专业学位硕士的学习形式",
+        "en": "Mode of study for professional master"
+      },
+      "setup": true,
+      "options": [
+        "blank",
+        "fulltime",
+        "parttime"
+      ],
+      "default": "blank",
+      "optionLabels": {
+        "blank": {
+          "zh": "未勾选",
+          "en": "Not selected"
+        },
+        "fulltime": {
+          "zh": "全日制",
+          "en": "Full-time"
+        },
+        "parttime": {
+          "zh": "非全日制",
+          "en": "Part-time"
+        }
+      }
+    },
+    "headings": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号体例",
+        "en": "Heading sequence"
+      },
+      "setup": true,
+      "options": [
+        "science",
+        "humanities"
+      ],
+      "default": "science",
+      "optionLabels": {
+        "science": {
+          "zh": "自然科学（或社会科学）",
+          "en": "Science or social science, decimal"
+        },
+        "humanities": {
+          "zh": "社会科学（章、节与中文序号）",
+          "en": "Social science, Chinese hierarchy"
+        }
+      }
+    },
+    "ai_state": {
+      "type": "string",
+      "label": {
+        "zh": "2027年春季起授予学位须签AI声明（据实选择，签署PDF也可直接上传）",
+        "en": "AI disclosure is required for awards from spring 2027; choose the truthful form or upload it signed"
+      },
+      "setup": true,
+      "options": [
+        "blank",
+        "used",
+        "none_used"
+      ],
+      "default": "blank",
+      "optionLabels": {
+        "blank": {
+          "zh": "未选择，不排声明",
+          "en": "Not selected; omit page"
+        },
+        "used": {
+          "zh": "使用了工具",
+          "en": "Used AI tools"
+        },
+        "none_used": {
+          "zh": "未使用工具",
+          "en": "Did not use AI tools"
+        }
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese classification"
+      },
+      "setup": true
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "密级（公开或内部）",
+        "en": "Confidentiality"
+      },
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题（不必填分隔线）",
+        "en": "Chinese subtitle"
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题名",
+        "en": "English title"
+      },
+      "setup": true
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "学位英文名称",
+        "en": "Degree name in English"
+      },
+      "setup": true
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者姓名",
+        "en": "Author in English"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师中文姓名",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师英文名及职称",
+        "en": "Supervisor and title in English"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业；专业硕士则填专业学位类别",
+        "en": "Discipline or professional degree category"
+      },
+      "setup": true
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "专业硕士的专业学位领域",
+        "en": "Professional degree field"
+      },
+      "setup": true
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业英文；专业硕士则填类别英文",
+        "en": "Discipline or professional degree category in English"
+      },
+      "setup": true
+    },
+    "subject_en": {
+      "type": "string",
+      "label": {
+        "zh": "专业学位领域英文名",
+        "en": "Professional degree field in English"
+      },
+      "setup": true
+    },
+    "school_en": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院英文名（含 School of）",
+        "en": "School in English"
+      },
+      "setup": true
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research area"
+      },
+      "setup": true
+    },
+    "code": {
+      "type": "string",
+      "label": {
+        "zh": "盲审封面学科专业代码或专业类别代码",
+        "en": "Discipline or professional category code for review cover"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月（初稿当前，终稿授予学位年月）",
+        "en": "Month and year of submission or award"
+      },
+      "setup": true
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月英文（如 Dec. 2027）",
+        "en": "Month and year in English"
+      },
+      "setup": true
+    },
+    "ai_tool": {
+      "type": "string",
+      "label": {
+        "zh": "使用的生成式人工智能工具名称",
+        "en": "Generative AI tool names"
+      },
+      "setup": true
+    },
+    "ai_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "使用生成式人工智能工具的具体用途",
+        "en": "Specific AI uses"
+      },
+      "setup": true
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "作者和导师亲笔签署的独创声明及授权书（一页PDF）",
+        "en": "Signed originality and authorization form (one PDF page)"
+      },
+      "setup": true,
+      "kind": "asset-pdf"
+    },
+    "ai_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "作者亲笔签署的AI工具声明（一页PDF）",
+        "en": "Signed AI disclosure (one PDF page)"
+      },
+      "setup": true,
+      "kind": "asset-pdf"
+    },
+    "show_cover_color": {
+      "type": "boolean",
+      "label": {
+        "zh": "电子稿显示中文封面纸色（纸本采用指定彩纸时不选）",
+        "en": "Show cover paper tint in electronic copy"
+      },
+      "setup": true,
+      "default": false
+    },
+    "show_header": {
+      "type": "boolean",
+      "label": {
+        "zh": "显示仅含论文题目的页眉",
+        "en": "Show page header with thesis title only"
+      },
+      "setup": true,
+      "default": false
+    },
+    "lof": {
+      "type": "boolean",
+      "label": {
+        "zh": "插图清单",
+        "en": "List of figures"
+      },
+      "setup": true,
+      "default": false
+    },
+    "lot": {
+      "type": "boolean",
+      "label": {
+        "zh": "附表清单",
+        "en": "List of tables"
+      },
+      "setup": true,
+      "default": false
+    },
+    "chapter_word": {
+      "type": "boolean",
+      "label": {
+        "zh": "数字制一级标题加「第…章」",
+        "en": "Prefix decimal chapter titles with chapter word"
+      },
+      "setup": true,
+      "default": false
+    },
+    "center_chapter": {
+      "type": "boolean",
+      "label": {
+        "zh": "数字制一级标题居中",
+        "en": "Centre decimal chapter headings"
+      },
+      "setup": true,
+      "default": false
+    }
+  }
+}

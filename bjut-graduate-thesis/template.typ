@@ -117,11 +117,12 @@
       above:(5pt,8pt,7pt,6pt).at(l - 1,default:6pt),below:(22pt,8pt,7pt,6pt).at(l - 1,default:6pt),sticky:true,it))
   }
   let recto()=pagebreak(weak:true)
-  let chapter-start()=pagebreak(weak:true,to:"odd")
+  let chapter-start()=pagebreak(weak:true)
   let section(t,c,listed:true)={recto();heading(t,numbering:none,outlined:listed);c}
   let kw(t,x,sep)=if x.len()>0{
     v(2em);block({set par(first-line-indent:0pt);[#strong(t)#x.join(sep)]})
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:3.6pt,spacing:3.6pt,justify:true)
   let body=nodes(slots.body)
   show outline.entry:it=>link(it.element.location(),it.indented(it.prefix(),[
     #text(it.body(),font:if it.level==1 and it.element.func()==heading{sans}else{face})

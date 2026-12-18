@@ -16,7 +16,7 @@
     set par(first-line-indent:0pt,spacing:0pt,leading:6pt,justify:false)
     text([#body],size:n,font:font,weight:w)
   })
-  let leaf(c,head:none)=page(..sheet,header:head,header-ascent:12.43mm,footer:none,numbering:none,c)
+  let leaf(c,head:none)=page(..sheet,header:head,header-ascent:12.43mm,footer:none,numbering:none,{set par(spacing:0pt);c})
   let back()=leaf(box(width:0pt,height:0pt))
   let card-fields(rows)={
     let cells=rows.filter(x=>x.last()!="" and x.last()!=none)
@@ -36,7 +36,7 @@
   show: oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let line-field(x)=block(width:100%,inset:(bottom:4pt),stroke:(bottom:.45pt),[#x])
   let field(rows)=align(center,block(width:91%,grid(columns:(7em,1fr),column-gutter:6pt,row-gutter:15pt,
     ..rows.map(((k,v))=>(text(k,font:zh-sans,weight:"bold",size:15pt),line-field(text([#v],size:15pt)))).flatten())))

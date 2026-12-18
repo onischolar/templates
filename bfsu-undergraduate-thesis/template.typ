@@ -25,7 +25,7 @@
   }
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt,lang:meta.lang_code)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   if not blind and g("cover_pdf")!="" { oni-embed-pdf-pages(g("cover_pdf"),pages:(1,)) }
   if not blind and g("foreign_cover_pdf")!="" { oni-embed-pdf-pages(g("foreign_cover_pdf"),pages:(1,)) } else {leaf({
     let lang=if cn{"en"}else{meta.lang_code}

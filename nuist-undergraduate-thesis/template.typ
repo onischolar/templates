@@ -18,7 +18,7 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:names)
   set text(font:face,size:10.5pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:10.5pt * .25,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:10.5pt * .25,spacing:10.5pt * .25,justify:true)
   set footnote(numbering:i=>[#i〕])
   set footnote.entry(indent:0pt)
   show footnote.entry:set text(font:face,size:9pt)

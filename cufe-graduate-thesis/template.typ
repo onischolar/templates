@@ -26,7 +26,7 @@
   show: oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let degree=if g("doctoral")==true{"博士"}else{"硕士"}
   let cover-name=if anonymous{g("anon_no")}else{author}
   let cover-en=if anonymous{g("anon_no")}else{g("student_en")}

@@ -19,15 +19,8 @@
   show math.equation: set text(size:10.5pt)
   show math.equation.where(block:true): set block(above:7pt,below:7pt)
   show figure.where(kind:image): set figure(supplement:[图])
-  let fit-art(cap)=im=>layout(sz=>{
-    let measured=measure(im,width:sz.width)
-    let factor=if measured.height > cap {cap/measured.height} else {1}
-    if factor < 1 {scale(x:factor*100%,y:factor*100%,reflow:true,im)} else {im}
-  })
   show figure.where(kind:image): f=>{
     set par(first-line-indent:0pt,leading:4pt,spacing:6pt)
-    show image: fit-art(550pt)
-    show grid: g=>{show image: fit-art(218pt);g}
     f
   }
 

@@ -1,0 +1,106 @@
+{
+  "id": "cczu-fine-arts-undergraduate",
+  "lang": "zh-CN",
+  "category": "thesis",
+  "class": "thesis",
+  "name": {
+    "zh": "常州大学美术与书法类本科毕业创作报告",
+    "en": "Changzhou University Fine Arts and Calligraphy Undergraduate Creative Report"
+  },
+  "description": {
+    "zh": "适用于常州大学美术与书法类本科毕业创作报告。",
+    "en": "For undergraduate creative reports in fine arts and calligraphy at Changzhou University."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%941987%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%941987%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "常州大学美术与设计类规范及模板（2025修订），附件1 美术与书法类毕业创作报告书排版细则",
+    "url": "https://jwc.cczu.edu.cn/2025/1119/c14599a404901/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "major_class": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级",
+        "en": "Major and class"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届别（如 2027）",
+        "en": "Graduation cohort, e.g. 2027"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师姓名",
+        "en": "On-campus supervisor"
+      }
+    },
+    "rank": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师专业技术职务",
+        "en": "On-campus supervisor’s academic title"
+      }
+    },
+    "external": {
+      "type": "string",
+      "label": {
+        "zh": "校外指导教师姓名",
+        "en": "External supervisor"
+      }
+    },
+    "rank_ext": {
+      "type": "string",
+      "label": {
+        "zh": "校外指导教师专业技术职务",
+        "en": "External supervisor’s academic title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面中文年月",
+        "en": "Cover month and year in Chinese"
+      }
+    },
+    "print_cover": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "呈现浅蓝色印制封面（在浅蓝纸上印刷时不选）",
+        "en": "Show light blue cover; leave off when printing on light blue stock"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "rank",
+      "external",
+      "rank_ext",
+      "date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ]
+}

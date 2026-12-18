@@ -61,6 +61,7 @@
     if listed{heading(t,outlined:true,numbering:none)}else{cen(t)}
     v(12pt);c
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:2pt,spacing:2pt,justify:true)
   let body=nodes(slots.body)
   set page(..sheet,numbering:none,header:none,footer:context align(center,text(counter(page).display("1"),size:10.5pt)))
   counter(page).update(1)

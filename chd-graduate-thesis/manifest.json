@@ -1,0 +1,194 @@
+{
+  "id": "chd-graduate-thesis",
+  "name": {
+    "zh": "长安大学硕士及博士学位论文",
+    "en": "Chang’an University master’s theses and doctoral dissertations"
+  },
+  "description": {
+    "zh": "适用于长安大学硕士及博士学位论文。",
+    "en": "For Chang’an University master’s theses and doctoral dissertations."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "长安大学长大研〔2014〕58号",
+    "url": "https://graduate.chd.edu.cn/xwgz/2014/0709/c10039a215016/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "完整学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业或专业领域全称",
+        "en": "Major or discipline"
+      }
+    },
+    "print_duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "为双面印刷保留前置单面页的空白背面",
+        "en": "Retain blank versos for duplex printing"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "Thesis title in English"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Classification"
+      }
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "密级／暂缓公开及期限（公开则留空）",
+        "en": "Secrecy/postponement and period"
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位类别全称",
+        "en": "Full name of degree type"
+      }
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor title"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "Candidate name in English"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名及职称",
+        "en": "Supervisor name and title in English"
+      }
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "论文提交日期",
+        "en": "Submission date"
+      }
+    },
+    "defended": {
+      "type": "string",
+      "label": {
+        "zh": "论文答辩日期",
+        "en": "Examination date"
+      }
+    },
+    "doctor": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士论文（关闭为硕士）",
+        "en": "Doctoral dissertation (off for master’s thesis)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "硕士专业学位（关闭为学术学位）",
+        "en": "Professional master’s degree"
+      }
+    },
+    "humanities": {
+      "type": "boolean",
+      "label": {
+        "zh": "文史社科中文层级：一、（一）、1、",
+        "en": "Chinese numbering for the humanities and social sciences"
+      }
+    },
+    "indexes": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成图和表的清单",
+        "en": "Include illustration and table lists"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署独创性和权属声明（单页 PDF）",
+        "en": "Signed originality and IP declarations (one PDF page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "committee_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学院定版答辩委员会名单（单页 PDF）",
+        "en": "Official defense committee list (one PDF page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "spine": {
+      "type": "boolean",
+      "label": {
+        "zh": "另附装订书脊页",
+        "en": "Add a separate binding-spine page"
+      }
+    }
+  },
+  "slotOrder": [
+    "committee",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_title",
+      "author_en",
+      "advisor_en",
+      "submitted",
+      "defended",
+      "statement_pdf",
+      "committee_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications",
+      "biography",
+      "committee"
+    ]
+  },
+  "class": "thesis"
+}

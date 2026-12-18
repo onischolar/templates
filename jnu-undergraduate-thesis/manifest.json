@@ -1,0 +1,151 @@
+{
+  "id": "jnu-undergraduate-thesis",
+  "name": {
+    "zh": "暨南大学本科毕业论文（设计）",
+    "en": "Jinan University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于暨南大学普通本科毕业论文（设计）。",
+    "en": "For standard undergraduate theses and graduation projects at Jinan University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "暨南大学2027届本科毕业论文撰写规范及原始模板",
+    "url": "https://zhjw.jnu.edu.cn/2026/1102/c7164a865867/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English thesis title"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校封面 PDF（可留空）",
+        "en": "University cover PDF (optional)"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的声明 PDF（第一页）",
+        "en": "Signed declaration PDF, first page"
+      },
+      "kind": "asset-pdf"
+    },
+    "back_cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校封底 PDF（可留空）",
+        "en": "University back cover PDF (optional)"
+      },
+      "kind": "asset-pdf"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Full name of major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名和职称",
+        "en": "Advisor name and title"
+      }
+    },
+    "chinese_numbering": {
+      "type": "boolean",
+      "label": {
+        "zh": "采用中文层级序号（如“一、”“（一）”）",
+        "en": "Use Chinese-style section numbering"
+      }
+    },
+    "lists": {
+      "type": "boolean",
+      "label": {
+        "zh": "附图表清单",
+        "en": "Include separate lists of figures and tables"
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "School name"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学系全称",
+        "en": "Department name"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student number"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期（年、月、日）",
+        "en": "Cover date"
+      }
+    },
+    "grade_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的成绩评定表 PDF（第一页）",
+        "en": "Signed final assessment PDF, first page"
+      },
+      "kind": "asset-pdf"
+    },
+    "print_duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "在目录前补空白背页以便双面印刷",
+        "en": "Include any blank reverse page needed before contents"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "cover_pdf",
+      "statement_pdf",
+      "back_cover_pdf",
+      "advisor",
+      "school",
+      "department",
+      "student_id",
+      "date",
+      "grade_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18"
+}

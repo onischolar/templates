@@ -99,5 +99,5 @@
       *Explanation* #parbreak() #slots.at("ai-explanation")
     ])
   }
-  if "bibliography" in slots { sect("Bibliography", render-bib(slots.bibliography)) }
+  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots { sect("Bibliography", render-bib(slots.bibliography)) }
 }

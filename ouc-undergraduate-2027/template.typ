@@ -52,7 +52,6 @@
     mid([中 国 海 洋 大 学],n:18pt)
     v(.15fr)
   })
-  page(paper:"a4",margin:m,header:none,footer:none,numbering:none,[])
   set page(paper:"a4",margin:m,header:none,numbering:"1",
     footer:context align(center,text(counter(page).display("1"),font:latin-serif,size:9pt)),footer-descent:26pt)
   counter(page).update(1)

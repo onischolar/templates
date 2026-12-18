@@ -12,7 +12,7 @@
   let word(k,f)=if g(k)==""{f}else{g(k)}
   let title-en=word("title_en",meta.title)
   let new()=pagebreak(weak:true)
-  let leaf(x)=page(..sheet,numbering:none,header:none,footer:none,x)
+  let leaf(x)=page(..sheet,numbering:none,header:none,footer:none,{set par(spacing:0pt);x})
   let c(x,n:15pt,w:"regular")=align(center,{
     set par(first-line-indent:0pt,justify:false,spacing:0pt,leading:5pt)
     text([#x],size:n,weight:w)
@@ -27,7 +27,7 @@
   set document(title:meta.title,author:a)
   set page(..sheet,numbering:none,header:none,footer:none)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:6pt,spacing:0pt)
+  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:6pt,spacing:6pt)
   insert("cover_pdf")
   leaf({
     set text(font:face)

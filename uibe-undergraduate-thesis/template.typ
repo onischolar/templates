@@ -193,5 +193,5 @@
       slots.at("biography",default:[]);parbreak();slots.at("publications",default:[])
     })
   }
-  if ug and not blind{if g("back_pdf")!=""{oni-embed-pdf-pages(g("back_pdf"),pages:(1,))}else{leaf([])}}
+  if ug and not blind and g("back_pdf")!=""{oni-embed-pdf-pages(g("back_pdf"),pages:(1,))}
 }

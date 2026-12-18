@@ -110,18 +110,12 @@
   show figure.where(kind: image): set figure.caption(position: bottom)
   show figure.where(kind: image): set block(breakable: true)
   show figure.where(kind: image): it => context {
-    let panel(img) = layout(area => {
-      let h = measure(img, width: area.width).height
-      let ratio = calc.min(1, 125mm / calc.max(h, 1pt))
-      if ratio < 1 { align(center, scale(x: ratio * 100%, y: ratio * 100%, reflow: true, box(width: area.width, img))) } else { img }
-    })
     let grids = it.body.at("children", default: ()).filter(n => n.func() == grid)
     let split = it.caption != none and it.numbering != none and grids.any(g => {
-      let sized = { show image: panel; g }; measure(sized, width: 150mm).height > 187mm
+      measure(g, width: 150mm).height > 187mm
     })
     show figure.caption: x => if not split { x }
     show grid: g => {
-      show image: panel
       if split and not g.children.any(x => x.func() == grid.footer) {
         let foot = context {
           let first = here().page() == it.location().page()
@@ -167,7 +161,7 @@
     }; item
   }
   let running = context {
-    let physical = here().page(); let roots = query(heading.where(level: 1)).filter(h => h.location().page() <= physical)
+    let physical = here().page(); let roots = query(heading.where(level: 1)).filter(h => h.location().page() <= physical and (h.outlined or h.numbering != none))
     let fixed = [#school#thesis]; let label = if phd and calc.odd(physical) and roots.len() > 0 {
       let h = roots.last()
       if h.numbering == none { h.body }
@@ -199,8 +193,9 @@
   }
   show outline.entry: set par(first-line-indent: 0pt); show outline.entry: set text(font: zh-serif, size: 12pt)
   show outline.entry.where(level: 1): set text(font: zh-strong)
-  section([目　录], outline(title: none, depth: 3, indent: auto), listed: false)
-  {
+  let body-headings = if slots.body.func() == [].func() { slots.body.children } else { (slots.body,) }
+  if body-headings.any(h => h.func() == heading) {
+    section([目　录], outline(title: none, depth: 3, indent: auto), listed: false)
     set text(font: latin-serif, lang: "en")
     show heading: set text(font: latin-serif)
     show outline.entry: it => {
@@ -216,7 +211,7 @@
     section([Contents], outline(title: none, depth: 3, indent: auto), listed: false)
   }
   if "symbols" in slots { section([物理量名称及符号表], slots.symbols) }
-  pagebreak(weak: true, to: if not meta.at("electronic_final", default: false) { "odd" } else { none })
+  pagebreak(weak: true)
   set page(numbering: "1", footer: folio("1"))
   counter(page).update(1); counter(heading).update(0)
   let content(doc, appendix: false) = {

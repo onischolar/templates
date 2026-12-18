@@ -1,0 +1,152 @@
+{
+  "id": "nenu-humanities-undergraduate-thesis",
+  "name": {
+    "zh": "东北师范大学哲学人文社会学科本科毕业论文",
+    "en": "Northeast Normal University Humanities and Social Sciences Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于东北师范大学哲学、人文与社会学科本科毕业论文。",
+    "en": "For undergraduate theses in philosophy, humanities and social sciences at Northeast Normal University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "东北师范大学文学院：2025本科管理办法及附件5–7、10",
+    "url": "https://chinese.nenu.edu.cn/wjxz.htm"
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "school",
+      "field",
+      "statement_pdf",
+      "archive_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "所学专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research field"
+      },
+      "setup": true
+    },
+    "writing_language": {
+      "type": "string",
+      "label": {
+        "zh": "撰写语种",
+        "en": "Writing language"
+      },
+      "setup": true,
+      "default": "中文"
+    },
+    "thesis_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型（例如研究性论文、文献综述、调查报告）",
+        "en": "Thesis type (research paper, literature review or survey report)"
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      },
+      "setup": true
+    },
+    "completion": {
+      "type": "string",
+      "label": {
+        "zh": "论文完成年月",
+        "en": "Month and year of completion"
+      },
+      "setup": true
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "亲笔签署的独创性声明（单页 PDF）",
+        "en": "Signed originality declaration (single PDF page)"
+      },
+      "setup": true,
+      "kind": "asset-pdf"
+    },
+    "archive_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "按学校顺序合并的开题、审核、中期、答辩、指导、检测存档材料 PDF（不含封面、声明、论文和封底）",
+        "en": "Combined archive forms in the school’s order, without cover, declaration, thesis or back cover"
+      },
+      "setup": true,
+      "kind": "asset-pdf"
+    },
+    "archive_pages": {
+      "type": "number",
+      "label": {
+        "zh": "存档材料 PDF 的页数",
+        "en": "Number of archive PDF pages"
+      },
+      "setup": true,
+      "default": 1
+    },
+    "ai_note": {
+      "type": "string",
+      "label": {
+        "zh": "人工智能工具使用情况；需逐项记录时可在正文一级标题「关于人工智能（AI）工具使用的说明」下填写表格",
+        "en": "AI use disclosure; put detailed entries under a level-one AI disclosure heading"
+      },
+      "setup": true
+    },
+    "ai_table": {
+      "type": "boolean",
+      "label": {
+        "zh": "没有另填说明表时保留空白记录表",
+        "en": "Include a blank AI disclosure table when no separate table is supplied"
+      },
+      "setup": true,
+      "default": true
+    }
+  }
+}

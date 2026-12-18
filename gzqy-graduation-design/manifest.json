@@ -1,0 +1,90 @@
+{
+  "id": "gzqy-graduation-design",
+  "name": {
+    "zh": "贵州轻工职业技术学院毕业设计（论文）",
+    "en": "Guizhou Light Industry Technical College Graduation Project"
+  },
+  "description": {
+    "zh": "适用于贵州轻工职业技术学院毕业设计（论文）。",
+    "en": "For graduation projects and theses at Guizhou Light Industry Technical College."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "贵州轻工职业技术学院毕业设计论文维护版",
+    "url": "https://typst.app/universe/package/community-gzqy-thesis/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "params": {
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导老师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届次及封面日期年份（四位数字）",
+        "en": "Graduation and cover year"
+      },
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期月份",
+        "en": "Cover month"
+      },
+      "setup": true
+    },
+    "signed_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的原创及使用授权声明（同一张 PDF）",
+        "en": "One-page signed declaration and authorization PDF"
+      },
+      "setup": true,
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "student_id",
+      "signed_declaration"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications"
+    ]
+  }
+}

@@ -114,15 +114,16 @@
   }
   let section(t,c,listed:true)={recto();heading(t,numbering:none,outlined:listed);c}
   let kw(t,x)=if x.len()>0{v(12pt);strong(t);x.join("；")}
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let body=nodes(slots.body)
   set page(..sheet,header:header,header-ascent:10.4mm,footer:folio,footer-descent:7.9mm,numbering:none)
   counter(page).update(1)
   if "abstract" in slots{
-    section([摘　要],{set text(size:14pt);set par(leading:6pt);slots.abstract;kw([关键词：],meta.keywords_list)})
+    section([摘　要],{set text(size:14pt);set par(leading:6pt,spacing:6pt);slots.abstract;kw([关键词：],meta.keywords_list)})
   }
   if "abstract-en" in slots{
     set text(lang:"en")
-    section([ABSTRACT],{set text(size:14pt);set par(leading:6pt);slots.at("abstract-en");kw([KEY WORDS: ],meta.keywords_en_list)})
+    section([ABSTRACT],{set text(size:14pt);set par(leading:6pt,spacing:6pt);slots.at("abstract-en");kw([KEY WORDS: ],meta.keywords_en_list)})
   }
   if body.any(root){
     show outline.entry:it=>link(it.element.location(),it.indented(it.prefix(),[

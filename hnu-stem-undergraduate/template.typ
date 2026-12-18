@@ -19,25 +19,10 @@
     let start=query(<hnu-body>).at(0,default:none)
     if start!=none and loc.page()>=start.location().page(){"1"}else{"I"}
   }
-  let display(loc)={
-    let n=counter(page).at(loc).first()
-    let pattern=fmt(loc)
-    let start=query(<hnu-body>).at(0,default:none)
-    let skipped=if pattern=="1"{
-      query(<hnu-before-recto>).filter(x=>{
-        let i=x.location().page()
-        i>=start.location().page() and i + 1 < loc.page() and calc.odd(i)
-      }).len()
-    }else{0}
-    numbering(pattern,calc.max(1,n - skipped))
-  }
-  let is-verso(loc)=calc.even(loc.page()) and query(<hnu-before-recto>).any(
-    x=>x.location().page()+1==loc.page())
-  let header=context if not is-verso(here()){
-    stack(dir:ttb,spacing:1pt,block(width:100%,cen([湖南大学本科生毕业论文（设计）],n:9pt)),
+  let display(loc)=numbering(fmt(loc),..counter(page).at(loc))
+  let header=stack(dir:ttb,spacing:1pt,block(width:100%,cen([湖南大学本科生毕业论文（设计）],n:9pt)),
       line(length:100%,stroke:1.5pt),line(length:100%,stroke:.5pt))
-  }
-  let folio=context if not is-verso(here()){cen(display(here()),n:10.5pt)}
+  let folio=context cen(display(here()),n:10.5pt)
   show: oni-academic-defaults
   set document(title:meta.title,author:names)
   set text(size:12pt,font:face,top-edge:1em,bottom-edge:0pt)
@@ -75,13 +60,9 @@
     set par(first-line-indent:0pt,leading:5pt,spacing:0pt,justify:false)
     align(if it.numbering==none and l==1{center}else{left},block(above:(0pt,7.5pt,7.5pt,6pt).at(l - 1,default:6pt),below:(2pt,7.5pt,7.5pt,6pt).at(l - 1,default:6pt),sticky:true,it))
   }
-  let recto()={
-    [#metadata(none)<hnu-before-recto>]
-    pagebreak(weak:true,to:"odd")
-  }
   let new()=pagebreak(weak:true)
-  let title(t,c,listed:true,on-recto:false)={
-    if on-recto{recto()}else{new()}
+  let title(t,c,listed:true)={
+    new()
     heading(t,numbering:none,outlined:listed);c
   }
   let kw(tag,x,sep,font:zh-sans)=if x.len()>0{
@@ -133,7 +114,7 @@
     title([插图索引],outline(title:none,target:figure.where(kind:image)))
     title([附表索引],outline(title:none,target:figure.where(kind:table)))
   }
-  recto();counter(page).update(1);[#metadata(none)<hnu-body>]
+  new();counter(page).update(1);[#metadata(none)<hnu-body>]
   counter(heading).update(0)
   set figure.caption(separator:h(1em))
   show figure.caption:set align(center)
@@ -189,9 +170,9 @@
   if slots.bibliography!=none and slots.bibliography!=[]{
     title([参考文献],render-bib(slots.bibliography,size:12pt,leading:11pt,entry-spacing:0pt))
   }
-  if not anonymous and "acknowledgements" in slots{title([致　谢],slots.acknowledgements,on-recto:true)}
+  if not anonymous and "acknowledgements" in slots{title([致　谢],slots.acknowledgements)}
   if "appendix" in slots{
-    recto()
+    new()
     let xs=nodes(slots.appendix)
     if not xs.any(root){title([附　录],[]);reset()}
     series(xs,appendix:true)

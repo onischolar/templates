@@ -9,7 +9,7 @@
   let mood=(浅黄:rgb("#fff8d7"),浅绿:rgb("#eef8e8"),浅蓝:rgb("#eef7fe")).at(g("cover_color"),default:white)
   let face=zh-serif
   let sheet=(paper:"a4",margin:(top:20mm,bottom:20mm,left:25mm,right:20mm))
-  let leaf(c,fill:white)=page(..sheet,fill:fill,header:none,footer:none,numbering:none,c)
+  let leaf(c,fill:white)=page(..sheet,fill:fill,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let cen(c,size:16pt,font:face,weight:"bold")=align(center,{
     set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:0pt)
     text(c,font:font,size:size,weight:weight)
@@ -42,7 +42,7 @@
   show: oni-academic-defaults
   set document(title:meta.title,author:name)
   set text(font:if en{latin-serif+face}else{face},size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:6pt,spacing:0pt)
+  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:6pt,spacing:6pt)
   if not blind and g("cover_pdf")!=""{oni-embed-pdf-pages(g("cover_pdf"),pages:(1,))}
   else{leaf({
     set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:0pt)

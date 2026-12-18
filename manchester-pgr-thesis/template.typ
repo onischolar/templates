@@ -101,7 +101,7 @@
 
   pagebreak(weak: true)
   {
-    set par(leading: if meta.at("double_spacing", default: false) { 12pt } else { 6pt })
+    set par(leading: if meta.at("double_spacing", default: false) { 12pt } else { 6pt }, spacing: if meta.at("double_spacing", default: false) { 12pt } else { 9pt })
     set heading(numbering: "1.1")
     show heading.where(level: 1): x => { pagebreak(weak: true); x }
     slots.body

@@ -42,14 +42,6 @@
   }
   show figure: set par.line(numbering:none)
   show figure: it=>{show regex("\\([a-z]\\)"): t=>upper(t.text); it}
-  show figure.where(kind:image): it=>context {
-    let w=488.85pt
-    let h0=measure(it,width:w).height
-    if h0>666pt {
-      let f=666pt/h0
-      align(center,scale(x:f*100%,y:f*100%,reflow:true,block(width:w,it)))
-    } else {it}
-  }
   show figure.where(kind:table): set figure.caption(position:top)
   show figure.where(kind:image): set figure(numbering:"1",supplement:[Supplementary Figure]) if supp
   show figure.where(kind:table): set figure(numbering:"1",supplement:[Supplementary Table]) if supp

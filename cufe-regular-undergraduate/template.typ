@@ -73,7 +73,7 @@
     cen([目　　录],n:16pt,w:"bold");v(12pt)
     show outline.entry:it=>block(above:8pt,below:0pt,{
       set text(size:14pt,weight:if it.level==1{"bold"}else{"regular"})
-      set par(leading:8pt,spacing:0pt,first-line-indent:0pt)
+      set par(leading:8pt,spacing:8pt,first-line-indent:0pt)
       link(it.element.location(),it.indented(it.prefix(),[
         #it.body()#h(.3em)#box(width:1fr,it.fill)#h(.3em)#context counter(page).at(it.element.location()).first()
       ]))

@@ -24,8 +24,8 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:names)
   set text(font:face,lang:"en",size:12pt,top-edge:1em,bottom-edge:0pt,hyphenate:false)
-  set par(first-line-indent:(amount:12.7mm,all:true),leading:6pt,spacing:0pt,justify:true)
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  set par(first-line-indent:(amount:12.7mm,all:true),leading:6pt,spacing:6pt,justify:true)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   leaf({
     v(.6fr);cen([本科生毕业论文（设计）],n:26pt,font:sans,w:"bold")
     v(1fr);cen(if g("title_zh")==""{meta.title}else{g("title_zh")},n:18pt,font:face,w:"bold")

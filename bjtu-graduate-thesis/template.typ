@@ -142,6 +142,7 @@
     v(5mm)
     block({set par(first-line-indent:0pt);strong(tag);x.join(sep)})
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let body=nodes(slots.body)
   set page(..sheet,header:header,header-ascent:15mm,footer:folio,footer-descent:10mm,numbering:none)
   if "abstract" in slots or "abstract-en" in slots or body.any(root){
@@ -242,7 +243,7 @@
       })
     }
     if g("statement_pdf")!=""{recto();oni-embed-pdf-pages(g("statement_pdf"),pages:(1,))}
-    else{title([独创性声明],{
+    else{set par(spacing:0pt);title([独创性声明],{
       [本人声明所呈交的学位论文是本人在导师指导下进行的研究工作和取得的研究成果，除了文中特别加以标注和致谢之处外，论文中不包含其他人已经发表或撰写过的研究成果，也不包含为获得北京交通大学或其他教育机构的学位或证书而使用过的材料。与我一同工作的同志对本研究所做的任何贡献均已在论文中作了明确的说明并表示了谢意。]
       v(20pt);[学位论文作者签名：　　　　　　　　签字日期：　　　　　　　]
     })}

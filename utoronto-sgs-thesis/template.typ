@@ -27,7 +27,7 @@
   set page(paper: "us-letter", margin: (left: 1.25in, right: .75in, top: 1in, bottom: .75in),
     numbering: none, footer-descent: 0pt)
   set text(font: latin-serif + zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
-  set par(leading: 6pt, spacing: 12pt, first-line-indent: 0pt)
+  set par(leading: 8.7pt, spacing: 20.7pt, first-line-indent: 0pt)
   show quote.where(block: true): set par(leading: 0pt)
   show footnote.entry: set par(leading: 0pt)
   show footnote.entry: set text(size: 10pt)
@@ -39,6 +39,7 @@
   show heading.where(level: 1): set text(size: 16pt, weight: "regular")
   show heading.where(level: 2): set text(size: 18pt, weight: "bold")
   show heading.where(level: 3): set text(size: 16pt, weight: "regular")
+  show heading.where(level: 4): set text(size: 14pt, weight: "regular")
   align(center, {
     set text(font: sans)
     v(1fr)
@@ -91,7 +92,7 @@
     show image: none
     show table: none
     show emph: x => x.body
-    set par(leading: 12pt)
+    set par(leading: 15.6pt, spacing: 27.6pt)
     slots.at("abstract", default: [])
   }
   if named and "acknowledgements" in slots { front("Acknowledgments", slots.acknowledgements) }

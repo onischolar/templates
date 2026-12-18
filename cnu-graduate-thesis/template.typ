@@ -65,13 +65,14 @@
     let l=it.level
     set text(font:face,weight:"bold",size:(22pt,16pt,12pt).at(l - 1,default:12pt))
     set par(first-line-indent:0pt,leading:4pt,spacing:0pt,justify:false)
-    align(if l==1{center}else{left},block(above:8pt,below:8pt,sticky:true,it))
+    align(if l==1{center}else{left},block(above:(17pt,13pt,12pt).at(l - 1,default:8pt),below:(16.5pt,13pt,3.2pt).at(l - 1,default:8pt),sticky:true,it))
   }
   let new()=pagebreak(weak:true)
   let title(t,c,listed:true)={new();heading(t,numbering:none,outlined:listed);c}
   let kw(tag,x,sep)=if x.len()>0{
     v(9pt);block({set par(first-line-indent:0pt,justify:false);tag;x.join(sep)})
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let body=nodes(slots.body)
   set page(..sheet,header:none,footer:folio,footer-descent:3mm,numbering:none)
   counter(page).update(1)

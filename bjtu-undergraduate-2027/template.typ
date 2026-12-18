@@ -17,7 +17,6 @@
     text([#body],size:n,font:font,weight:w)
   })
   let leaf(c,head:none)=page(..sheet,header:head,header-ascent:15mm,footer:none,numbering:none,c)
-  let back()=leaf(box(width:0pt,height:0pt))
   let card-fields(rows)={
     let cells=rows.filter(x=>x.last()!="" and x.last()!=none)
     if cells.len()>0{
@@ -60,7 +59,7 @@
     v(12mm)
     if not anonymous{cen([北京交通大学],n:15pt,w:"bold")}
     cen(g("date"),n:15pt)
-  });back()
+  })
   if not anonymous{
     if g("integrity_pdf")!=""{oni-embed-pdf-pages(g("integrity_pdf"),pages:(1,))}
     else{leaf({
@@ -71,7 +70,6 @@
       v(30mm)
       grid(columns:(1fr,1fr),[本人签名：　　　　　　　　],[日期：　　　　　　　　])
     },head:running([论文诚信声明]))}
-    back()
     if g("authorization_pdf")!=""{oni-embed-pdf-pages(g("authorization_pdf"),pages:(1,))}
     else{leaf({
       cen([学士论文版权使用授权书],n:18pt,font:zh-sans,w:"bold")
@@ -81,7 +79,6 @@
       v(30mm)
       grid(columns:(1fr,1fr),row-gutter:15pt,[学位论文作者签名：],[指导教师签名：],[签字日期：],[签字日期：])
     },head:running([版权使用说明书]))}
-    back()
   }
   set heading(numbering:chapter,supplement:[章])
   show heading: it=>{
@@ -98,7 +95,7 @@
     }
     running(if on-body(here()){[正文]}else if title==[ABSTRACT]{[英文摘要]}else{title})
   }
-  let recto()=pagebreak(weak:true,to:"odd")
+  let recto()=pagebreak(weak:true)
   let title(t,c,listed:true)={
     recto();heading(t,numbering:none,outlined:listed);c
   }
@@ -106,6 +103,7 @@
     v(5mm)
     block({set par(first-line-indent:0pt);strong(tag);x.join(sep)})
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let body=nodes(slots.body)
   set page(..sheet,header:header,header-ascent:15mm,footer:folio,footer-descent:6.6mm,numbering:none)
   counter(page).update(1)

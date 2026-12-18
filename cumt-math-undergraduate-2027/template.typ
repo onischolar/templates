@@ -127,16 +127,16 @@
     else{
       let (zh,en)=split-caption(it.body)
       if en==none{
-        align(if it.level==1{center}else{left},block(above:6pt,below:7pt,sticky:true,
-          text(it,font:sans,size:if it.level==1{18pt}else{15pt},weight:if it.level==1{"bold"}else{"regular"})))
+        align(if it.level==1{center}else{left},block(above:if it.level==1{11pt}else{7.5pt},below:if it.level==1{0pt}else{7.5pt},sticky:true,
+          text(it,font:sans,size:if it.level==1{22pt}else{15pt},weight:if it.level==1{"bold"}else{"regular"})))
       }else{
         let v0=it.numbering
         let tag=context if v0!=none{numbering(v0,..counter(heading).at(it.location()))}
-        align(if it.level==1{center}else{left},block(above:6pt,below:7pt,sticky:true,{
-          set par(first-line-indent:0pt,justify:false,leading:5pt)
-          text([#tag #zh],font:sans,size:if it.level==1{18pt}else{15pt})
+        align(if it.level==1{center}else{left},block(above:if it.level==1{11pt}else{7.5pt},below:if it.level==1{0pt}else{7.5pt},sticky:true,{
+          set par(first-line-indent:0pt,justify:false,leading:if it.level==1{0pt}else{5pt})
+          text([#tag #zh],font:sans,size:if it.level==1{22pt}else{15pt},weight:if it.level==1{"bold"}else{"regular"})
           linebreak()
-          text([#tag #en],font:latin-serif,size:if it.level==1{18pt}else{15pt},weight:if it.level==1{"bold"}else{"regular"})
+          text([#tag #en],font:latin-serif,size:if it.level==1{22pt}else{15pt},weight:if it.level==1{"bold"}else{"regular"})
         }))
       }
     }
@@ -158,6 +158,7 @@
     }
     outline(title:none,depth:2,indent:2em)
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   set page(..sheet,header:none,footer:folio,footer-descent:7.7mm,numbering:none)
   counter(page).update(1)
   if "abstract" in slots{section([摘　要],toc-key:"zh-abs",{slots.abstract;kw([关键词：],meta.keywords_list,"；")})}

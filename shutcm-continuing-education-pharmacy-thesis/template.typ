@@ -9,7 +9,7 @@
   let face=zh-serif
   let hei=zh-sans
   let sheet=(paper:"a4",margin:(top:27mm,bottom:23mm,left:if nrs{30mm}else{32mm},right:if nrs{25mm}else{32mm}))
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let next()=pagebreak(weak:true)
   let cen(c,n:12pt,font:face,w:"regular")=align(center,{
     set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:0pt)
@@ -27,7 +27,7 @@
   show: oni-academic-defaults
   set document(title:meta.title,author:names)
   set text(font:face,size:if nrs{10.5pt}else{12pt},top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:if nrs{9pt}else{11.5pt},spacing:0pt)
+  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:if nrs{9pt}else{11.5pt},spacing:if nrs{9pt}else{11.5pt})
   if not hide and q("cover_pdf")!=""{oni-embed-pdf-pages(q("cover_pdf"),pages:(1,))}
   else{leaf({
     set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:0pt)

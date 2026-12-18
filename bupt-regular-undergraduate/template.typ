@@ -45,6 +45,7 @@
       v(28pt);[本人签名：　　　　　　日期：]
     })}
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:3.7pt,spacing:3.7pt,justify:true)
   if "abstract" in slots{leaf({
     cen(meta.title);v(12pt);cen([摘　要],n:15pt);v(12pt)
     slots.abstract

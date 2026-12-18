@@ -25,16 +25,6 @@
   show math.equation: set text(size:10.5pt)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
-  let art(cap)=im=>layout(sz=>{
-    let m=measure(im,width:sz.width)
-    let r=if m.height > cap {cap/m.height} else {1}
-    if r < 1 {scale(x:r*100%,y:r*100%,reflow:true,im)} else {im}
-  })
-  show figure.where(kind:image): f=>{
-    show image:art(585pt)
-    show grid:g=>{show image:art(240pt);g}
-    f
-  }
   show figure.caption: set text(size:9pt)
   show figure.caption: set par(first-line-indent:0pt,justify:false,leading:4.5pt)
   show figure.where(kind:table):set figure.caption(position:top)

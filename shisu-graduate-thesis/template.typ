@@ -14,7 +14,7 @@
     set par(first-line-indent:0pt,leading:6pt,spacing:0pt,justify:false)
     text([#body],size:size,weight:w)
   })
-  let leaf(body)=page(..sheet,numbering:none,header:none,footer:none,body)
+  let leaf(body)=page(..sheet,numbering:none,header:none,footer:none,{set par(spacing:0pt);body})
   let new()=pagebreak(weak:true)
   let nodes(x)=if x.func()==[].func(){x.children}else{(x,)}
   let root(x)=x.func()==heading and x.depth==1
@@ -27,7 +27,7 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:a)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt,fill:black)
-  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   show link:set text(fill:black)
   insert("cover_pdf")
   leaf({

@@ -1,0 +1,135 @@
+{
+  "id": "hunnu-natural-sciences-graduate-thesis",
+  "name": {
+    "zh": "湖南师范大学自然科学硕博学位论文",
+    "en": "Hunan Normal University Natural Sciences graduate thesis"
+  },
+  "description": {
+    "zh": "适用于湖南师范大学自然科学硕士和博士学位论文。",
+    "en": "For natural sciences master's theses and doctoral dissertations at Hunan Normal University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B9%96%E5%8D%97%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6/%E6%B9%96%E5%8D%97%E5%B8%88%E8%8C%83%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "湖南师范大学研究生学位论文的撰写格式",
+    "url": "https://yjsy.hunnu.edu.cn/__local/3/04/8A/26688DAF90A1EDD477ADBE21D15_88680BF7_56B1F.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "培养类别及学位（例：博士、硕士、教育硕士、同等学力硕士）",
+        "en": "Degree type and level, e.g. 博士 or 教育硕士"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "按《中国图书资料分类法》填写分类号",
+        "en": "Chinese Library Classification number"
+      }
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "经确认的密级（公开论文留空）",
+        "en": "Approved secrecy level (blank for public theses)"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "与中文题目一致的英文题目",
+        "en": "English equivalent of the thesis title"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题（如有）",
+        "en": "Subtitle (if applicable)"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "备案的指导教师姓名、职称",
+        "en": "Registered supervisor name and title"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "归档学号（匿名稿不显示）",
+        "en": "Archive student ID (omitted in blind review)"
+      }
+    },
+    "review_id": {
+      "type": "string",
+      "label": {
+        "zh": "匿名评阅论文编号（不要填学号）",
+        "en": "Anonymous review number (not the student ID)"
+      }
+    },
+    "archive_id": {
+      "type": "string",
+      "label": {
+        "zh": "归档封面的论文编号",
+        "en": "Archive cover thesis number"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline or field"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research area"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交论文年月，请用中文数字（如二〇二七年六月）",
+        "en": "Submission year and month in Chinese numerals"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的原创性声明和版权使用授权书同页 PDF",
+        "en": "Single signed page with the originality and permission declarations"
+      },
+      "kind": "asset-pdf"
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位（不选为学术学位）",
+        "en": "Professional degree (otherwise academic degree)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "student_id",
+      "archive_id",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "declaration",
+      "biography",
+      "defense-resolution"
+    ]
+  }
+}

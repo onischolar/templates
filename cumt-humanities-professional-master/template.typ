@@ -109,16 +109,16 @@
     else{
       let (zh,en)=split-caption(it.body)
       if en==none{
-        align(left,block(above:6pt,below:7pt,sticky:true,
-          text(it,font:sans,size:if it.level==1{18pt}else{15pt},weight:if it.level==1{"bold"}else{"regular"})))
+        align(left,block(above:6pt,below:if it.level==1{0pt}else{6pt},sticky:true,
+          text(it,font:sans,size:if it.level==1{22pt}else{15pt},weight:if it.level==1{"bold"}else{"regular"})))
       }else{
         let v0=it.numbering
         let tag=context if v0!=none{numbering(v0,..counter(heading).at(it.location()))}
-        align(left,block(above:6pt,below:7pt,sticky:true,{
-          set par(first-line-indent:0pt,justify:false,leading:5pt)
-          text([#tag #zh],font:sans,size:if it.level==1{18pt}else{15pt})
+        align(left,block(above:6pt,below:if it.level==1{0pt}else{6pt},sticky:true,{
+          set par(first-line-indent:0pt,justify:false,leading:if it.level==1{0pt}else{5pt})
+          text([#tag #zh],font:sans,size:if it.level==1{22pt}else{15pt},weight:if it.level==1{"bold"}else{"regular"})
           linebreak()
-          text([#tag #en],font:latin-serif,size:if it.level==1{18pt}else{15pt},weight:if it.level==1{"bold"}else{"regular"})
+          text([#tag #en],font:latin-serif,size:if it.level==1{22pt}else{15pt},weight:if it.level==1{"bold"}else{"regular"})
         }))
       }
     }
@@ -140,6 +140,7 @@
     }
     outline(title:none,depth:2,indent:2em)
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   set page(..sheet,header:none,footer:folio,footer-descent:7.7mm,numbering:none)
   counter(page).update(1)
   if "abstract" in slots{section([摘　要],toc-key:"zh-abs",{slots.abstract;kw([关键词：],meta.keywords_list,"；")})}
@@ -240,7 +241,10 @@
       let signed=g("originality_pdf")
       place(top+left,dx:-31.7mm,dy:-25.4mm,image("/"+signed,page:1,width:210mm,height:297mm,fit:"contain"))
       v(1pt)
-    }else{section([学位论文原创性声明],toc-key:"decl",slots.at("declaration",default:[本人郑重声明：所呈交的学位论文《#meta.title》，是本人在导师指导下，在中国矿业大学攻读学位期间进行的研究工作所取得的成果。据我所知，除文中已经标明引用的内容外，本论文不包含任何其他个人或集体已经发表或撰写过的研究成果。对本文的研究做出贡献的个人和集体，均已在文中以明确方式标明。本人完全意识到本声明的法律结果由本人承担。#par([作者签名：　　　　　　　日期：])]))}
+    }else{
+      show heading: it=>align(center,block(above:6pt,below:0pt,sticky:true,text(it,font:sans,weight:"bold",size:22pt)))
+      section([学位论文原创性声明],toc-key:"decl",slots.at("declaration",default:[本人郑重声明：所呈交的学位论文《#meta.title》，是本人在导师指导下，在中国矿业大学攻读学位期间进行的研究工作所取得的成果。据我所知，除文中已经标明引用的内容外，本论文不包含任何其他个人或集体已经发表或撰写过的研究成果。对本文的研究做出贡献的个人和集体，均已在文中以明确方式标明。本人完全意识到本声明的法律结果由本人承担。#v(32pt)#align(right,[学位论文作者签名：　　　　　　　　　])#v(14pt)#align(right,[年　　　月　　　日])] ))
+    }
     section([学位论文数据集],toc-key:"data",if "dataset" in slots{slots.dataset}else{
       let rows=(
         ("关键词*",meta.keywords_list.join("；")),("密级*",g("classification")),("中图分类号*",g("class_code")),("UDC",g("udc")),("论文资助",g("funding")),

@@ -39,13 +39,6 @@
   set math.equation(numbering:"(1)",number-align:end,supplement:[式])
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
   show footnote.entry:set text(size:9pt)
-  show image:it=>context {
-    let d=measure(it)
-    if d.width>140mm or d.height>180mm {
-      let r=calc.min(1,140mm/d.width,180mm/d.height)
-      scale(x:r*100%,y:r*100%,reflow:true,it)
-    }else{it}
-  }
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)

@@ -1,0 +1,103 @@
+{
+  "id": "swpu-masters-thesis",
+  "name": {
+    "zh": "西南石油大学硕士学位论文",
+    "en": "Southwest Petroleum University master’s theses"
+  },
+  "description": {
+    "zh": "适用于西南石油大学硕士学位论文。",
+    "en": "For Southwest Petroleum University master’s theses."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "西南石油大学论文写作规范",
+    "url": "https://www.swpu.edu.cn/gs/info/1084/6910.htm"
+  },
+  "params": {
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业全称",
+        "en": "Discipline"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "completed": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "图书分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "profession": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位（关闭为学术学位）",
+        "en": "Professional degree (off for academic degree)"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署知识产权/版权授权和独创性声明（单页PDF）",
+        "en": "Signed IP, authorization and originality declarations (one PDF page)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "publications"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "student_id",
+      "completed",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

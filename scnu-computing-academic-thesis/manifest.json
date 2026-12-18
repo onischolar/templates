@@ -1,0 +1,200 @@
+{
+  "id": "scnu-computing-academic-thesis",
+  "name": {
+    "zh": "华南师范大学计算机学科学术学位论文",
+    "en": "South China Normal University Computing Academic Thesis"
+  },
+  "description": {
+    "zh": "适用于华南师范大学计算机科学与技术学术型硕士、博士学位论文。",
+    "en": "For academic master’s and doctoral theses in computer science and technology at South China Normal University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "华南师范大学研究生院 0812 计算机科学与技术规范及模板",
+    "url": "https://statics.scnu.edu.cn/pics/yjsy/2026/0710/1783666256542032.zip"
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_en",
+      "candidate_en",
+      "defense_pdf",
+      "statement_pdf",
+      "ai_pdf",
+      "secrecy"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业（如计算机科学与技术）",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "论文研究方向",
+        "en": "Research direction"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "setup": true
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "密级和保密期限（公开留空）",
+        "en": "Confidentiality"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor and title"
+      },
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名及职称",
+        "en": "Supervisor in English"
+      },
+      "setup": true
+    },
+    "candidate_en": {
+      "type": "string",
+      "label": {
+        "zh": "申请人英文姓名（姓在前，名在后）",
+        "en": "Candidate in English"
+      },
+      "setup": true
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业英文名称",
+        "en": "Major in English"
+      },
+      "setup": true
+    },
+    "direction_en": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向英文名称",
+        "en": "Research direction in English"
+      },
+      "setup": true
+    },
+    "school_en": {
+      "type": "string",
+      "label": {
+        "zh": "院系英文名称",
+        "en": "School in English"
+      },
+      "setup": true
+    },
+    "completed": {
+      "type": "string",
+      "label": {
+        "zh": "完成年月（用汉字书写）",
+        "en": "Completion date in Chinese"
+      },
+      "setup": true
+    },
+    "completed_en": {
+      "type": "string",
+      "label": {
+        "zh": "完成年月（英文）",
+        "en": "Completion date in English"
+      },
+      "setup": true
+    },
+    "defense_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "上传盖章的答辩合格证明 PDF",
+        "en": "Stamped defense certificate PDF"
+      },
+      "setup": true,
+      "kind": "asset-pdf"
+    },
+    "ai_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "上传签署的人工智能工具声明 PDF",
+        "en": "Signed AI disclosure PDF"
+      },
+      "setup": true,
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "上传同页签署的原创性及授权声明 PDF",
+        "en": "Signed originality and authorization PDF"
+      },
+      "setup": true,
+      "kind": "asset-pdf"
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位（硕士不选）",
+        "en": "Doctoral degree"
+      },
+      "default": false,
+      "setup": true
+    },
+    "spine": {
+      "type": "boolean",
+      "label": {
+        "zh": "附加纸本书脊打印页",
+        "en": "Append a spine print strip"
+      },
+      "default": false
+    },
+    "season": {
+      "type": "string",
+      "label": {
+        "zh": "书脊提交季（如 2026年冬季）",
+        "en": "Spine submission season"
+      }
+    }
+  }
+}

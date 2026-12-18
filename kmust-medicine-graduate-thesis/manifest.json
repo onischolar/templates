@@ -1,0 +1,156 @@
+{
+  "id": "kmust-medicine-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "昆明理工大学医学部硕博学位论文",
+    "en": "Kunming University of Science and Technology Faculty of Medicine Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于昆明理工大学医学部硕士和博士学位论文。",
+    "en": "For master’s and doctoral theses in the Faculty of Medicine at Kunming University of Science and Technology."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%89.csl",
+  "reference": {
+    "label": "昆明理工大学医学部博士硕士通用学位论文版式与 Word 批注摘录（维护者项目）",
+    "url": "https://github.com/nasus9527/KUST_Thesis_Latex"
+  },
+  "params": {
+    "class_code": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "批准的密级；无保密要求留空",
+        "en": "Approved classification, blank when not applicable"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "国际十进制分类号",
+        "en": "Universal Decimal Classification"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名、职称",
+        "en": "Supervisor name and academic title"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline or programme"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Field of research"
+      }
+    },
+    "work_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文工作起止年月",
+        "en": "Start and end dates of research"
+      }
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "doctorate": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（关闭为硕士）",
+        "en": "Doctoral thesis (off for master’s)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位（关闭为学术学位）",
+        "en": "Professional degree (off for academic degree)"
+      }
+    },
+    "figure_list": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成插图和附表清单",
+        "en": "Include figure and table lists"
+      },
+      "default": true
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的声明与授权 PDF",
+        "en": "Signed declaration and authorization PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pages": {
+      "type": "number",
+      "label": {
+        "zh": "已签署的声明与授权 PDF 页数",
+        "en": "Signed declaration and authorization PDF pages"
+      },
+      "default": 1
+    },
+    "anonymous_cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校下发的无署名送审封面 PDF",
+        "en": "University-issued anonymized review cover PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "anonymous_cover_pages": {
+      "type": "number",
+      "label": {
+        "zh": "学校下发的无署名送审封面 PDF 页数",
+        "en": "University-issued anonymized review cover PDF pages"
+      },
+      "default": 1
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "work_date",
+      "submitted",
+      "statement_pdf",
+      "statement_pages"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "publications"
+  ]
+}

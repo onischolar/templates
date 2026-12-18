@@ -33,7 +33,7 @@
     set par(first-line-indent:0pt,spacing:0pt,leading:6pt,justify:false)
     text([#body],size:n,font:font,weight:w)
   })
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let stamp(loc)={
     let start=query(<njau-body>).at(0,default:none)
     let front=query(<njau-abstract>).at(0,default:none)
@@ -46,7 +46,7 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let phd=g("doctoral")==true
   let pro=g("professional")==true
   let degree=if phd{"博士"}else{"硕士"}
@@ -135,6 +135,7 @@
   }
   let body=nodes(slots.body)
   let header=context {
+    set par(spacing:0pt)
     let hs=query(heading.where(level:1))
     let a=query(<njau-appendices>).at(0,default:none)
     let recent=hs.filter(x=>x.location().page()<=here().page()).at(-1,default:none)

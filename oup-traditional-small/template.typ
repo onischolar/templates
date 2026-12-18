@@ -12,7 +12,7 @@
   let named=not meta.is_blind; let au=if named {meta.authors} else {()}
   let serif=latin-serif.slice(4); let sans=latin-sans
   let bodyfont=if modern {sans} else {serif}; let frontfont=if traditional {serif} else {sans}
-  let sz=if contemporary {8pt} else {9pt}
+  let sz=if contemporary {7.5pt} else if modern {if small or medium {8.5pt} else {8pt}} else if small {10.5pt} else if medium {8.5pt} else {9pt}
   let bodyw=dims.w - dims.inside - dims.outside
   let rule(stroke:.45pt+gray)=line(length:100%,stroke:stroke)
   let cover-space=if contemporary {33pt} else if modern and small {37pt} else if modern {26pt} else if medium or small {30pt} else {47pt}
@@ -52,18 +52,15 @@
       }
     })
   set text(font:bodyfont,size:sz,lang:meta.lang_code,top-edge:.8em,bottom-edge:0pt)
-  set par(leading:if contemporary {5.1pt} else if modern {4.3pt} else {4.55pt},spacing:3pt,
-    first-line-indent:(amount:if contemporary {8.5pt} else if modern {12pt} else {8pt},all:false),justify:true)
+  let pitch=if contemporary {10.5pt} else if modern {if small {12pt} else if medium {11.5pt} else {11pt}} else if small {12.5pt} else if medium {10pt} else {11.5pt}; let lead=pitch - .8 * sz
+  set par(leading:lead,spacing:lead,first-line-indent:(amount:12pt,all:false),justify:true)
   show regex("\\S{33,}"): t=>t.text.clusters().chunks(6).map(c=>c.join("")).join(sym.zws)
-  let secnums=meta.at("number_sections",default:false)
-  set heading(numbering:if secnums {"1.1"} else {none})
-  show heading: set text(font:frontfont,size:if modern {15.5pt} else if traditional {11.5pt} else {10.5pt},weight:"bold")
-  show heading: set par(first-line-indent:0pt,justify:false)
-  show heading: set block(above:14pt,below:11pt,sticky:true)
-  show heading: set align(if modern {left} else {center})
-  show heading.where(level:2): set text(size:if modern {13pt} else if traditional {10.5pt} else {10pt},weight:if contemporary {"regular"} else {"bold"})
-  show heading.where(level:3): set text(size:if modern {10.5pt} else if traditional {9.75pt} else {9.5pt},style:if modern {"normal"} else {"italic"},weight:if contemporary {"regular"} else {"bold"})
-  show heading.where(level:4): set text(size:9pt,style:"italic")
+  let secnums=meta.at("number_sections",default:false); set heading(numbering:if secnums {"1.1"} else {none})
+  show heading: set text(font:frontfont,size:if contemporary or (modern and small) {11pt} else if traditional and medium {9pt} else {10pt},weight:"bold"); show heading: set par(first-line-indent:0pt,justify:false)
+  show heading: set block(above:16pt,below:if contemporary {5pt} else if traditional and not small {if medium {6.5pt} else {3pt}} else {4pt},sticky:true); show heading: set align(if traditional {center} else {left})
+  show heading.where(level:2): set text(size:if modern {9pt} else if traditional and not small and not medium {11pt} else {10pt},weight:if modern {"regular"} else {"bold"}); show heading.where(level:3): set text(size:if contemporary {9pt} else if traditional and small {10pt} else {sz},style:if contemporary {"italic"} else {"normal"},weight:if contemporary or (traditional and medium) {"regular"} else {"bold"})
+  show heading.where(level:2): set block(above:11pt,below:if traditional {3pt} else {2pt}); show heading.where(level:3): set block(above:11pt,below:3pt)
+  show heading.where(level:4): set block(above:6pt,below:3pt); show heading.where(level:4): set text(size:sz,weight:"regular")
   set math.equation(numbering:"(1)")
   show ref: it=>context {
     let e=it.element

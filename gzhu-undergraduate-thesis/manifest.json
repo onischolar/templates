@@ -1,0 +1,110 @@
+{
+  "id": "gzhu-undergraduate-thesis",
+  "name": {
+    "zh": "广州大学普通本科毕业论文（设计）",
+    "en": "Guangzhou University undergraduate theses and capstone reports"
+  },
+  "description": {
+    "zh": "适用于广州大学普通本科毕业论文（设计）。",
+    "en": "For Guangzhou University undergraduate theses and capstone reports."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "广州大学官方排版规范",
+    "url": "https://maths.gzhu.edu.cn/info/1197/4281.htm"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "论文副标题（可留空）",
+        "en": "Optional subtitle"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Major"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级名称",
+        "en": "Class name"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor"
+      }
+    },
+    "completed": {
+      "type": "string",
+      "label": {
+        "zh": "论文完成日期",
+        "en": "Completion date"
+      }
+    },
+    "han_numbering": {
+      "type": "boolean",
+      "label": {
+        "zh": "使用一、（一）、1.式标题编号",
+        "en": "Use Chinese outline numbering"
+      }
+    },
+    "pledge": {
+      "type": "string",
+      "label": {
+        "zh": "另行提交的已签署诚信保证书（如学院要求合订）",
+        "en": "Signed integrity commitment, if bound with the thesis"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "college",
+      "major",
+      "class_name",
+      "student_id",
+      "advisor",
+      "completed",
+      "pledge"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

@@ -88,6 +88,7 @@
     v(5mm)
     block({set par(first-line-indent:0pt);strong(tag);x.join(sep)})
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:3pt,spacing:3pt,justify:true)
   let body=nodes(slots.body)
   set page(..sheet,header:header,header-ascent:15mm,footer:folio,footer-descent:5.5mm,numbering:none)
   counter(page).update(1)

@@ -89,7 +89,7 @@
   }
   set page(..page-setup,footer:context cen(counter(page).display("1"),n:10.5pt,font:latin-serif),footer-descent:8mm)
   counter(page).update(1)
-  set par(leading:247mm / 30 - 10.5pt)
+  set par(leading:247mm / 30 - 10.5pt,spacing:247mm / 30 - 10.5pt)
   set text(tracking:(170mm - 46*10.5pt) / 45 - .01pt)
   set figure.caption(separator:h(1em))
   show figure.caption:set align(center)

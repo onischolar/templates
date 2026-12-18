@@ -40,7 +40,7 @@
   }
   set document(title:meta.title,author:names)
   set text(size:12pt,font:zh-serif,top-edge:12pt,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   leaf({
     v(3.25fr)
     title(meta.title)
@@ -160,9 +160,9 @@
   show heading.where(level:1):set align(center)
   show heading.where(level:1):set block(above:24pt,below:18pt)
   show heading.where(level:2):set text(font:zh-serif,size:15pt,weight:"bold",top-edge:15pt,bottom-edge:0pt)
-  show heading.where(level:2):set block(above:18pt,below:12pt)
+  show heading.where(level:2):set block(above:18pt,below:12pt); show heading.where(level:2):set par(leading:5pt)
   show heading.where(level:3):set text(font:zh-serif,size:14pt,weight:"bold",top-edge:14pt,bottom-edge:0pt)
-  show heading.where(level:3):set block(above:12pt,below:6pt,inset:(left:28pt))
+  show heading.where(level:3):set block(above:12pt,below:6pt); show heading.where(level:3):set par(leading:6pt); show heading.where(level:3): it=>pad(left:28pt,it)
   show heading.where(level:4):set block(inset:(left:24pt))
   let front(t,b,listed:true)={
     rectify()
@@ -176,7 +176,7 @@
   if "abstract-en" in slots {
     show heading:set text(font:latin-serif)
     set text(font:latin-serif,lang:"en")
-    set par(first-line-indent:0pt,leading:8pt,spacing:20pt)
+    set par(first-line-indent:0pt,leading:8pt,spacing:28pt)
     front([ABSTRACT],{slots.at("abstract-en");words([Keywords: ],meta.keywords_en_list,", ")})
   }
   context {

@@ -86,8 +86,8 @@
     start()
     align(center, s("frontispiece"))
   }
-  start()
-  if named {
+  if named and (names.len() > 0 or ("legal_name","umich_email","orcid").any(k => g(k) != "")) {
+    start()
     align(center, {
       let legal = if g("legal_name") == "" { names.join(", ") } else { g("legal_name") }
       block(legal)
@@ -95,7 +95,7 @@
       if g("orcid") != "" { block[ORCID iD: #link("https://orcid.org/" + g("orcid"), g("orcid"))] }
       if g("copyright_year") != "" { v(24pt); block[© #legal #g("copyright_year")] }
     })
-  } else { block(height: 1pt, []) }
+  }
   next()
   set page(numbering: "i")
   counter(page).update(2)

@@ -119,6 +119,7 @@
     cen(head-text,n:10.5pt,f:if head-text==[Abstract]{latin-serif}else{face})
     if grad{v(2pt);line(length:100%,stroke:.55pt)}
   }
+  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:if grad{8pt}else{12pt*.35},spacing:if grad{8pt}else{12pt*.35})
   set page(..sheet,header:head,header-ascent:if grad{8mm}else{10.4mm},footer:context cen(pg(here()),n:10.5pt,f:latin-serif),footer-descent:if grad{8mm}else{7.9mm},numbering:none)
   set heading(numbering:chapter)
   show heading: it=>{

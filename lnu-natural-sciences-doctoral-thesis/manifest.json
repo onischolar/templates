@@ -1,0 +1,131 @@
+{
+  "id": "lnu-natural-sciences-doctoral-thesis",
+  "name": {
+    "zh": "辽宁大学自然科学类博士学位论文",
+    "en": "Liaoning University natural sciences doctoral dissertation"
+  },
+  "description": {
+    "zh": "适用于辽宁大学自然科学类博士学位论文。",
+    "en": "For natural sciences doctoral dissertations at Liaoning University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "辽宁大学自然科学类博士论文格式要求",
+    "url": "https://grs.lnu.edu.cn/info/12194/63798.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English dissertation title"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称（中间空一汉字）",
+        "en": "Supervisor name and rank"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "研究生学号",
+        "en": "Student number"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图法分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "保密级别（默认为公开）",
+        "en": "Classification level, open if blank"
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类和学位级别（如理学博士）",
+        "en": "Full degree designation"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "School or research unit"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业全称",
+        "en": "Major name"
+      }
+    },
+    "finished": {
+      "type": "string",
+      "label": {
+        "zh": "论文完成年月",
+        "en": "Completion year and month"
+      }
+    },
+    "defense": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间（如已确定）",
+        "en": "Defence date, if set"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校统一印制封面（已填具名单页 PDF）",
+        "en": "Completed official university cover, one-page PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已亲签原创性声明和版权使用授权书（单页 PDF）",
+        "en": "Signed originality and copyright form, one-page PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "single_side": {
+      "type": "boolean",
+      "label": {
+        "zh": "单面印刷（默认双面）",
+        "en": "One-sided printing; default is two-sided"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "student_id",
+      "department",
+      "finished",
+      "defense",
+      "cover_pdf",
+      "declaration_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications",
+      "biography"
+    ]
+  }
+}

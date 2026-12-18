@@ -84,6 +84,7 @@
   {
     set heading(numbering: "1.1")
     show heading.where(level: 1): h => { pagebreak(weak: true); h }
+    set par(spacing: if meta.at("double_spacing", default: false) { 12pt } else { 10pt })
     slots.body
   }
   if slots.bibliography != none { front("Bibliography", render-bib(slots.bibliography)) }

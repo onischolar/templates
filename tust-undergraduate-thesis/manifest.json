@@ -1,0 +1,213 @@
+{
+  "id": "tust-undergraduate-thesis",
+  "name": {
+    "zh": "天津科技大学本科毕业设计（论文）",
+    "en": "Tianjin University of Science and Technology Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于天津科技大学本科毕业设计和毕业论文。",
+    "en": "For undergraduate theses and graduation design projects at Tianjin University of Science and Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "天津科技大学普通本科生毕业设计（论文）撰写规范",
+    "url": "https://zdh.tust.edu.cn/docs/2024-05/2a769a7ed5594227a6b24ffa97e3a7a6.pdf"
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "grade",
+      "student_id",
+      "school",
+      "statement_pdf",
+      "task_pdf",
+      "task_period"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名（没有则留空）",
+        "en": "Chinese subtitle, if any"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "major_code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码（学院要求时填写）",
+        "en": "Major code, if required"
+      },
+      "setup": true
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Cohort"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第一指导教师姓名",
+        "en": "First supervisor"
+      },
+      "setup": true
+    },
+    "completion": {
+      "type": "string",
+      "label": {
+        "zh": "成文日期（汉字年、月）",
+        "en": "Completion date in Chinese characters"
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位类别",
+        "en": "Degree sought"
+      },
+      "setup": true
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Field of research"
+      },
+      "setup": true
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "密级（公开留空）",
+        "en": "Confidentiality"
+      },
+      "setup": true
+    },
+    "task_period": {
+      "type": "string",
+      "label": {
+        "zh": "任务书的起止日期",
+        "en": "Task period"
+      },
+      "setup": true
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "亲笔签署的原创性声明及使用授权书 PDF",
+        "en": "Signed originality declaration and authorization PDF"
+      },
+      "setup": true
+    },
+    "task_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "教师签署的毕业设计或论文任务书 PDF",
+        "en": "Signed project task-sheet PDF"
+      },
+      "setup": true
+    },
+    "task_pages": {
+      "type": "number",
+      "label": {
+        "zh": "导入任务书 PDF 的总页数",
+        "en": "Number of signed task-sheet pages"
+      },
+      "default": 1,
+      "setup": true
+    },
+    "thesis": {
+      "type": "boolean",
+      "label": {
+        "zh": "论文（不选为毕业设计）",
+        "en": "Thesis rather than design project"
+      },
+      "default": false,
+      "setup": true
+    },
+    "cover_color": {
+      "type": "boolean",
+      "label": {
+        "zh": "在电子稿印出封面纸色（纸本用彩纸时不选）",
+        "en": "Show the cover paper color in the electronic copy"
+      },
+      "default": false,
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "所属学科的正文编号和目录体例",
+        "en": "Discipline for heading and contents formatting"
+      },
+      "default": "science",
+      "options": [
+        "science",
+        "humanities",
+        "foreign"
+      ],
+      "optionLabels": {
+        "science": {
+          "zh": "理工",
+          "en": "Science and engineering"
+        },
+        "humanities": {
+          "zh": "文经管",
+          "en": "Humanities, economics and management"
+        },
+        "foreign": {
+          "zh": "外语",
+          "en": "Foreign languages"
+        }
+      },
+      "setup": true
+    }
+  }
+}

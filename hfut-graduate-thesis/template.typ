@@ -149,6 +149,7 @@
   let kw(tag,x,sep)=if x.len()>0{
     block({set par(first-line-indent:0pt,justify:false);strong(tag);x.join(sep)})
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:false)
   let body=nodes(slots.body)
   set page(..sheet,header:none,footer:if grad{folio}else{none},footer-descent:10.4mm,numbering:none)
   counter(page).update(1)

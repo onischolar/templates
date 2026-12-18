@@ -1,0 +1,183 @@
+{
+  "id": "smu-graduate-thesis",
+  "name": {
+    "zh": "南方医科大学研究生学位论文",
+    "en": "Southern Medical University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于南方医科大学硕士学位论文和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at Southern Medical University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南方医科大学研究生学位论文格式规定",
+    "url": "https://portal.smu.edu.cn/yxy/info/1036/12812.htm"
+  },
+  "params": {
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（不选为硕士）",
+        "en": "Doctoral dissertation (otherwise a master’s thesis)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位（不选为学术学位）",
+        "en": "Professional degree (otherwise academic degree)"
+      }
+    },
+    "paper_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "用学校指定颜色封面纸打印（PDF 封面不铺印底色）",
+        "en": "Print on official colored cover stock without PDF background fill"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "论文英文标题",
+        "en": "Thesis title in English"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "封面的图书分类号",
+        "en": "Cover classification number"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "封面 UDC 分类号",
+        "en": "Universal Decimal Classification number"
+      }
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "正式确定的密级（未定密留空）",
+        "en": "Approved confidentiality level; leave blank if not classified"
+      }
+    },
+    "archive_id": {
+      "type": "string",
+      "label": {
+        "zh": "归档封面论文编号",
+        "en": "Archive cover thesis number"
+      }
+    },
+    "review_id": {
+      "type": "string",
+      "label": {
+        "zh": "匿名评阅编号（不要填学号）",
+        "en": "Anonymous review number; do not use the student ID"
+      }
+    },
+    "entry_year": {
+      "type": "string",
+      "label": {
+        "zh": "入学年级，只填年份，如 2024",
+        "en": "Entry cohort, year only, e.g. 2024"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称",
+        "en": "Supervisor’s name and title"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文摘要的研究生姓名拼写",
+        "en": "Candidate’s name romanization for the English abstract"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文摘要的指导教师姓名拼写",
+        "en": "Supervisor’s name romanization for the English abstract"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Discipline or major"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "培养学院",
+        "en": "Graduate college"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "课题经费来源（具名扉页）",
+        "en": "Source of funding for named title page"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会主席姓名及职称",
+        "en": "Defense chair name and title"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会成员，每人另起一行",
+        "en": "Defense panel members, one per line"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月或年月日",
+        "en": "Submission date, year and month or full date"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "作者及导师已经签署的原创性声明和版权使用授权书，同一页 PDF",
+        "en": "Single PDF page with signed originality and licensing declarations"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en",
+      "author_en",
+      "college",
+      "funding",
+      "chair",
+      "committee",
+      "archive_id",
+      "statement_pdf",
+      "entry_year"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "declaration",
+      "biography",
+      "defense-resolution"
+    ]
+  }
+}

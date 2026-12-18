@@ -21,7 +21,7 @@
     if m!=none and loc.page()>=m.location().page(){"1"}else{"I"}
   }
   let folio=context cen(counter(page).display(folio-style(here())),n:9pt,font:latin-serif)
-  let leaf(c)=page(..cover-sheet,numbering:none,header:none,footer:none,c)
+  let leaf(c)=page(..cover-sheet,numbering:none,header:none,footer:none,{set par(spacing:0pt);c})
   let fields(rows,n:14pt,f:face,gap:7pt,label-width:7)={
     set text(font:f,size:n)
     set par(first-line-indent:0pt,leading:5pt,spacing:0pt,justify:false)
@@ -31,12 +31,12 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   set footnote(numbering:i=>[#i〕])
   set footnote.entry(indent:0pt)
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt)
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let kai=zh-kai
   let degree=if g("project")==true{"本科毕业设计"}else{"本科毕业论文"}
   leaf({
@@ -187,5 +187,4 @@
     show heading.where(level:1):set align(center)
     series(if xs.any(root){xs}else{(heading([]),)+xs},app:true)
   }
-  leaf(box(width:0pt,height:0pt))
 }

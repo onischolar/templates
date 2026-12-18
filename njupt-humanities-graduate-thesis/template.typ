@@ -33,7 +33,7 @@
     set par(first-line-indent:0pt,spacing:0pt,leading:4pt,justify:false)
     text([#body],size:n,font:font,weight:w)
   })
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:3pt);c})
   let back()=if dbl{leaf(box(width:0pt,height:0pt))}
   let blank(loc)=dbl and query(<njupt-end>).any(x=>x.location().page()==loc.page()-1) and query(<njupt-start>).any(x=>x.location().page()==loc.page()+1)
   let on-body(loc)={
@@ -45,7 +45,7 @@
   show: oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:3pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   let public-deg=g("degree")
   let fs=zh-fangsong
   let rows(xs)=align(center,block(width:72%,{

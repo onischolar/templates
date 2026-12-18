@@ -1,0 +1,117 @@
+{
+  "id": "chd-undergraduate-thesis",
+  "name": {
+    "zh": "长安大学普通本科毕业设计（论文）",
+    "en": "Chang’an University undergraduate theses and graduation designs"
+  },
+  "description": {
+    "zh": "适用于长安大学普通本科毕业设计（论文）。",
+    "en": "For Chang’an University undergraduate theses and graduation designs."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "长安大学教务〔2025〕1号",
+    "url": "https://webplus.chd.edu.cn/_s164/2026/0509/c5515a260541/page.psp"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "完整学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Major or discipline"
+      }
+    },
+    "print_duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "为双面印刷保留前置单面页的空白背面",
+        "en": "Retain blank versos for duplex printing"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "题目下一行的副标题（可留空）",
+        "en": "Optional subtitle"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "所属学院全称",
+        "en": "School name"
+      }
+    },
+    "design": {
+      "type": "boolean",
+      "label": {
+        "zh": "毕业设计（关闭为毕业论文）",
+        "en": "Graduation design (off for thesis)"
+      }
+    },
+    "completed": {
+      "type": "string",
+      "label": {
+        "zh": "完成时间（年月日）",
+        "en": "Completion date"
+      }
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "封面底部年月（例：二〇二七年六月）",
+        "en": "Year and month at the bottom of the cover"
+      }
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "学院要求合订的已签署人工智能使用声明（单页 PDF）",
+        "en": "Signed AI-disclosure PDF if the school requires binding (one page)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "major",
+      "college",
+      "completed",
+      "cover_date",
+      "ai_statement"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

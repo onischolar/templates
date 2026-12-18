@@ -1,0 +1,225 @@
+{
+  "id": "gxu-graduate-thesis",
+  "name": {
+    "zh": "广西大学研究生学位论文",
+    "en": "Guangxi University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于广西大学学术及专业学位硕士、博士论文。",
+    "en": "For Guangxi University academic and professional master’s and doctoral theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "广西大学研究生手册暨导师手册（2026版）",
+    "url": "https://yjsc.gxu.edu.cn/info/1054/4936.htm"
+  },
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院全称",
+        "en": "Full college name"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学术学位专业名称／专业学位类别",
+        "en": "Academic major or professional degree category"
+      }
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业学位领域",
+        "en": "Field of professional degree"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research area"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称",
+        "en": "Supervisor name and title"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "合作导师或行业导师姓名及职称",
+        "en": "Co-supervisor name and title"
+      }
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月（中文大写）",
+        "en": "Cover year and month in Chinese"
+      }
+    },
+    "cclass": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese classification code"
+      }
+    },
+    "conf": {
+      "type": "string",
+      "label": {
+        "zh": "批准的密级（非涉密留空）",
+        "en": "Approved classification, leave empty if public"
+      }
+    },
+    "defended": {
+      "type": "string",
+      "label": {
+        "zh": "正式答辩日期（年、月、日）",
+        "en": "Defense date"
+      }
+    },
+    "awarded": {
+      "type": "string",
+      "label": {
+        "zh": "学位授予日期（年、月、日）",
+        "en": "Degree award date"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会主席姓名",
+        "en": "Defense committee chair"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "声明页作者联系电话",
+        "en": "Author phone for declaration page"
+      }
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "声明页作者电子邮箱",
+        "en": "Author email for declaration page"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "论文受资助项目说明（有则填写）",
+        "en": "Funding disclosure, if applicable"
+      }
+    },
+    "doctorate": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（关闭为硕士）",
+        "en": "Doctoral thesis (off for master’s)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位（关闭为学术学位）",
+        "en": "Professional degree (off for academic degree)"
+      }
+    },
+    "anon_results": {
+      "type": "string",
+      "label": {
+        "zh": "只填脱敏的盲审成果级别，不含姓名、单位或可识别题名",
+        "en": "Optional anonymous results level only, no names, affiliations or identifiable titles"
+      }
+    },
+    "spine": {
+      "type": "boolean",
+      "label": {
+        "zh": "在独立页生成印刷书脊",
+        "en": "Include a print spine"
+      }
+    },
+    "abstract_en_first": {
+      "type": "boolean",
+      "label": {
+        "zh": "外文撰写时将英文摘要置于中文摘要之前",
+        "en": "Place the foreign-language abstract first for a foreign-language thesis"
+      }
+    },
+    "figure_lists": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成插图和附表清单",
+        "en": "Include lists of figures and tables"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "手签后的原创性和授权声明 PDF",
+        "en": "Signed declaration and authorization PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pages": {
+      "type": "number",
+      "label": {
+        "zh": "手签声明 PDF 页数",
+        "en": "Signed declaration PDF page count"
+      },
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "college",
+      "student_id",
+      "advisor",
+      "coadvisor",
+      "cover_date",
+      "defended",
+      "awarded",
+      "chair",
+      "phone",
+      "email",
+      "funding",
+      "spine",
+      "statement_pdf",
+      "statement_pages"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography",
+      "declaration"
+    ]
+  }
+}

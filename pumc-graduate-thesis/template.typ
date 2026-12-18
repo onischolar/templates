@@ -25,7 +25,7 @@
     set par(first-line-indent:0pt,spacing:0pt,leading:4pt,justify:false)
     text([#body],size:n,font:font,weight:w)
   })
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let back()=leaf(box(width:0pt,height:0pt))
   let blank(loc)=query(<pumc-end>).any(x=>x.location().page()==loc.page()-1) and query(<pumc-start>).any(x=>x.location().page()==loc.page()+1)
   let on-body(loc)={
@@ -37,7 +37,7 @@
   show: oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let rows(xs,bold:false)=align(center,block(width:75%,{
     set par(first-line-indent:0pt,leading:7pt,spacing:0pt,justify:false)
     set text(size:14pt,weight:if bold{"bold"}else{"regular"})
@@ -46,6 +46,7 @@
   let preprinted=g("preprinted_cover")==true
   let wrap=not anonymous and (phd or g("print_wrap")==true)
   let cover={
+    set par(spacing:0pt)
     v(13mm)
     if not anonymous and not preprinted{
       align(center,grid(columns:(63mm,25mm,59mm),align:center+horizon,

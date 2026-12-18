@@ -1,0 +1,147 @@
+{
+  "id": "scau-undergraduate-thesis",
+  "name": {
+    "zh": "华南农业大学本科毕业论文（设计）",
+    "en": "South China Agricultural University Undergraduate Thesis or Design Project"
+  },
+  "description": {
+    "zh": "适用于华南农业大学本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and final design projects at South China Agricultural University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8D%8E%E5%8D%97%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6/%E5%8D%8E%E5%8D%97%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "华南农办〔2024〕56号及2027届通知附件3",
+    "url": "https://dongke.scau.edu.cn/2026/1116/c711a451608/page.htm"
+  },
+  "params": {
+    "humanities": {
+      "type": "boolean",
+      "label": {
+        "zh": "文科标题使用一、（一）、1.、（1）",
+        "en": "Use Chinese humanities heading numbers"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "Full college name"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Full major name"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称全称",
+        "en": "Full supervisor title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期（年月日）",
+        "en": "Submission date"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名英文（姓和名首字母大写）",
+        "en": "Author’s name in English"
+      }
+    },
+    "affiliation_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文单位（学院、学校、广州、邮编、中国）",
+        "en": "English affiliation with college, university, Guangzhou, postcode and China"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署原创性声明和使用授权声明 PDF",
+        "en": "Signed originality and authorization form PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pages": {
+      "type": "number",
+      "label": {
+        "zh": "已签署原创性声明和使用授权声明 PDF 页数",
+        "en": "Signed originality and authorization form PDF page count"
+      },
+      "default": 1
+    },
+    "assessment_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学院的成绩评定表 PDF",
+        "en": "College assessment form PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "assessment_pages": {
+      "type": "number",
+      "label": {
+        "zh": "学院的成绩评定表 PDF 页数",
+        "en": "College assessment form PDF page count"
+      },
+      "default": 1
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "college",
+      "major",
+      "student_id",
+      "advisor",
+      "advisor_title",
+      "date",
+      "author_en",
+      "affiliation_en",
+      "statement_pdf",
+      "statement_pages",
+      "assessment_pdf",
+      "assessment_pages"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography",
+      "statement"
+    ]
+  }
+}

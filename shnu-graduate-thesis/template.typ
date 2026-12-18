@@ -16,7 +16,7 @@
     set par(first-line-indent:0pt,spacing:0pt,leading:6pt,justify:false)
     text([#body],size:n,font:font,weight:w)
   })
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let fmt(loc)={
     let start=query(<shnu-body>).at(0,default:none)
     if start!=none and loc.page()>=start.location().page(){"1"}else{"I"}
@@ -38,7 +38,7 @@
   show: oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   let doctoral=g("doctoral")==true
   let degree=if doctoral{"博士"}else{"硕士"}
   let pro=g("professional")==true
@@ -48,6 +48,7 @@
   page(..sheet,header:none,footer:none,numbering:none,
     fill:if anonymous or g("colored_cover")==false{none}else if doctoral{rgb("#f7e6a0")}else{rgb("#b9d6ed")},
     {
+      set par(spacing:0pt)
       align(right,text([学校代码：10270],size:10.5pt))
       v(10mm);align(center,image("wordmark.png",width:101.18mm));v(1fr)
       cen(degree+"学位论文",n:40pt,font:zh-fangsong);v(5pt)

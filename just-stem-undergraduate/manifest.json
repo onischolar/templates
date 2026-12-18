@@ -1,0 +1,102 @@
+{
+  "id": "just-stem-undergraduate",
+  "lang": "zh-CN",
+  "category": "thesis",
+  "class": "thesis",
+  "name": {
+    "zh": "江苏科技大学理工类本科毕业设计（论文）",
+    "en": "Jiangsu University of Science and Technology STEM Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于江苏科技大学理工类本科毕业设计和毕业论文。",
+    "en": "For STEM undergraduate theses and graduation design reports at Jiangsu University of Science and Technology."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%941987%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%941987%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "江苏科技大学本科毕业设计（论文）撰写规范（理工类）与维护样稿",
+    "url": "https://github.com/huangwb8/ChineseResearchLaTeX/issues/40"
+  },
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "班级学号",
+        "en": "Class and student ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "date_zh": {
+      "type": "string",
+      "label": {
+        "zh": "外封日期（中文年月）",
+        "en": "Cover date written in Chinese"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "内封日期（年月）",
+        "en": "Title-page date"
+      }
+    },
+    "task_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已填写的毕业设计任务书 PDF",
+        "en": "Completed graduation design assignment PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "task_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "毕业设计任务书的页数",
+        "en": "Number of assignment pages"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college",
+      "student_id",
+      "supervisor",
+      "date",
+      "date_zh",
+      "task_pdf",
+      "task_pages"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

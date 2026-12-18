@@ -54,6 +54,7 @@
       ("Cultivation Mode",g("cultivation")),("Supervisor",if blind{""}else{g("advisor")}),("Delivered Date",g("submission_date")))
     align(center,block(width:126mm,rows(fixed+fill,columns:(49mm,1fr))))
   })
+  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   let source-body=nodes(slots.body)
   let abstract-fields(cn)={
     let k=if cn{("专　业","研究方向","作者姓名","指导教师")}else{("Major","Research Area","Author","Supervisor")}
@@ -194,6 +195,7 @@
   new();set page(footer:none)
   if not blind and g("statement_pdf")!=""{oni-embed-pdf-pages(g("statement_pdf"),pages:(1,))}
   else{
+    set par(spacing:0pt)
     if not blind{align(right,[Student ID: #g("student_id")])}
     v(14pt);cen([Statement of Originality]);v(17pt)
     [This thesis (Titled as #emph(meta.title)) is my personal research achievements under the guidance of my supervisor. The thesis does not include research results that have been published or written by other individuals or institutions, except for special annotations and acknowledgments are made in the thesis. The author had made clear statements and expressed gratitude for the inspiration and contributions to this thesis of other researchers.]

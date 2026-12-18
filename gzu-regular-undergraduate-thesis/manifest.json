@@ -1,0 +1,21 @@
+{
+  "id":"gzu-regular-undergraduate-thesis",
+  "name":{"zh":"贵州大学普通本科毕业论文（设计）","en":"Guizhou University undergraduate thesis"},
+  "description":{"zh":"适用于贵州大学普通本科毕业论文和毕业设计。","en":"For undergraduate theses and graduation projects at Guizhou University."},
+  "class":"thesis","category":"thesis","lang":"zh-CN","citationStyle":"gb-t-7714-2015-numeric",
+  "reference":{"label":"贵州大学本科生毕业论文（设计）撰写规范","url":"https://aa.gzu.edu.cn/2025/0425/c795a249292/page.htm"},
+  "params":{
+    "title_en":{"type":"string","label":{"zh":"英文论文题目","en":"English thesis title"}},
+    "subtitle":{"type":"string","label":{"zh":"中文副题（如有）","en":"Chinese subtitle, if any"}},
+    "college":{"type":"string","label":{"zh":"学院全称","en":"College name"}},
+    "major":{"type":"string","label":{"zh":"专业名称及专业代码","en":"Major name and programme code"}},
+    "class_group":{"type":"string","label":{"zh":"班级名称","en":"Class group"}},
+    "student_id":{"type":"string","label":{"zh":"学号（匿名稿不显示）","en":"Student number, omitted in blind review"}},
+    "advisor":{"type":"string","label":{"zh":"指导教师姓名（匿名稿不显示）","en":"Supervisor name, omitted in blind review"}},
+    "date":{"type":"string","label":{"zh":"封面提交年月日","en":"Submission date for the cover"}},
+    "integrity_date":{"type":"string","label":{"zh":"诚信责任书实际签署日期","en":"Actual date of signature on the integrity undertaking"}},
+    "integrity_pdf":{"type":"string","kind":"asset-pdf","label":{"zh":"已经签署的诚信责任书（单页 PDF）","en":"Signed academic integrity undertaking, single-page PDF"}},
+    "chinese_chapter":{"type":"boolean","label":{"zh":"一级标题采用“第一章”（默认数字“1”）","en":"Use Chinese chapter names instead of numeric headings"}}
+  },
+  "review":{"privateFields":["student_id","advisor","class_group","date","integrity_date","integrity_pdf"],"privateSlots":["acknowledgements","declaration","biography","defense-resolution"]}
+}

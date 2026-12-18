@@ -63,12 +63,13 @@
       v(8pt);[签字日期：　　年　月　日　　　　签字日期：　　年　月　日]
     })}
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   set heading(numbering:numbering-cn)
   show heading: it=>{
     let l=it.level
-    set text(font:face,weight:"bold",size:if l==1{18pt}else if l==2{14pt}else{12pt})
+    set text(font:face,weight:if l<=3{"bold"}else{"regular"},size:if l==1{22pt}else if l==2{14pt}else{12pt})
     set par(first-line-indent:0pt,leading:4pt,spacing:0pt,justify:false)
-    align(if l<=2{center}else{left},block(inset:(left:if l>2{2em}else{0pt}),above:6pt,below:6pt,sticky:true,it))
+    align(if l<=2{center}else{left},block(above:6pt,below:6pt,sticky:true,it))
   }
   let sec(t,c,listed:true)={new();heading(t,numbering:none,outlined:listed);c}
   let kw(t,x,sep)=if x.len()>0{v(12pt);block({set par(first-line-indent:0pt);[#strong(t)#x.join(sep)]})}

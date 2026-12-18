@@ -27,9 +27,8 @@
     text([#c],size:n,font:f,weight:w)
   })
   let leaf(c,m:margin)=page(paper:"a4",margin:m,header:none,footer:none,numbering:none,c)
-  let new()=pagebreak(weak:true,to:"odd")
-  let recto()={ [#metadata(none)<buct-end>];new() }
-  let back(loc)=query(<buct-end>).any(e=>calc.odd(e.location().page()) and loc.page()==e.location().page()+1)
+  let new()=pagebreak(weak:true)
+  let recto()=new()
   let title(t,c,listed:true)={recto();heading(t,numbering:none,outlined:listed);c}
   show:oni-academic-defaults
   set document(title:meta.title,author:names)
@@ -73,9 +72,9 @@
   let pg(loc)=numbering(fmt(loc),..counter(page).at(loc))
   let header=context {
     let h=query(heading.where(level:1)).filter(h=>h.location().page()<=here().page()).at(-1,default:none)
-    if h!=none and not back(here()){cen(h.body,n:10.5pt);v(2pt);line(length:100%,stroke:.6pt)}
+    if h!=none{cen(h.body,n:10.5pt);v(2pt);line(length:100%,stroke:.6pt)}
   }
-  set page(..sheet,header:header,header-ascent:5mm,footer-descent:5mm,footer:context {let start=query(<buct-front>).at(0,default:none);if start!=none and here().page()>=start.location().page() and not back(here()){cen(pg(here()),n:10.5pt)}},numbering:none)
+  set page(..sheet,header:header,header-ascent:5mm,footer-descent:5mm,footer:context {let start=query(<buct-front>).at(0,default:none);if start!=none and here().page()>=start.location().page(){cen(pg(here()),n:10.5pt)}},numbering:none)
   set heading(numbering:chapter)
   show heading: it=>{
     let l=it.level

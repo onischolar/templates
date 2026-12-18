@@ -47,7 +47,7 @@
   set document(title: meta.title, author: names)
   set page(..dims, margin: m, numbering: none, number-align: center + bottom, footer-descent: 30pt)
   set text(font: latin-serif + zh-serif, lang: t("en", "ko"), size: 11pt, top-edge: 1em, bottom-edge: 0pt)
-  set par(leading: 7.7pt, spacing: 7pt)
+  set par(leading: 7.7pt, spacing: 7.7pt)
   show heading: set text(size: 14pt)
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 2pt)

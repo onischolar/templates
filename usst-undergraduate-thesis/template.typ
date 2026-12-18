@@ -19,7 +19,7 @@
     set par(first-line-indent:0pt,spacing:0pt,leading:4pt,justify:false)
     text([#body],size:n,font:font,weight:w)
   })
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let back()=leaf(box(width:0pt,height:0pt))
   let empty-back(loc)=query(<usst-end>).any(x=>x.location().page()==loc.page()-1) and query(<usst-start>).any(x=>x.location().page()==loc.page()+1)
   let running=context if not empty-back(here()){
@@ -41,7 +41,7 @@
   show: oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:3pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:3pt,spacing:3pt,justify:true)
   if not anonymous and g("signed_cover_pdf")!=""{oni-embed-pdf-pages(g("signed_cover_pdf"),pages:(1,))}
   else{leaf({
     set par(first-line-indent:0pt,spacing:0pt,leading:5pt,justify:false)

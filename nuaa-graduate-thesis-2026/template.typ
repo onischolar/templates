@@ -20,13 +20,13 @@
     set par(first-line-indent:0pt,spacing:0pt,leading:5pt,justify:false)
     text([#body],size:n,font:font,weight:w)
   })
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let named(k)=if blind{""}else{g(k)}
   let ns=if blind{()}else{meta.authors.map(a=>a.name)}
   show:oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:10.5pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:9.5pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:9.5pt,spacing:9.5pt,justify:true)
   if g("spine_only")==true and not blind{
     page(paper:"a4",margin:(x:40mm,y:40mm),numbering:none,{
       set text(font:zh-fangsong,size:if doctoral{15pt}else{12pt},top-edge:1em,bottom-edge:0pt)

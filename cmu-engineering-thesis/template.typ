@@ -57,6 +57,7 @@
   }
   pagebreak(weak: true)
   set page(numbering: "i", number-align: center + bottom)
+  set par(spacing: 12pt)
   counter(page).update(3)
   if named {
     front("ACKNOWLEDGEMENTS", {

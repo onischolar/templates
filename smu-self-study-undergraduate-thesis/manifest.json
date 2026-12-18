@@ -1,0 +1,93 @@
+{
+  "id": "smu-self-study-undergraduate-thesis",
+  "name": {
+    "zh": "南方医科大学高等教育自学考试本科毕业论文",
+    "en": "Southern Medical University self-study undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于南方医科大学高等教育自学考试本科毕业学位论文。",
+    "en": "For undergraduate degree theses in the higher-education self-study examination programme at Southern Medical University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南方医科大学高等教育自学考试毕业论文（设计）撰写规范",
+    "url": "https://portal.smu.edu.cn/__local/E/AB/F2/2E517FADD05688E5A5974C24498_85AEA240_3BA06.pdf"
+  },
+  "params": {
+    "exam_id": {
+      "type": "string",
+      "label": {
+        "zh": "自学考试准考证号",
+        "en": "Self-study examination candidate number"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "自学考试专业名称",
+        "en": "Self-study examination major"
+      }
+    },
+    "mobile": {
+      "type": "string",
+      "label": {
+        "zh": "封面手机号码",
+        "en": "Mobile phone number for the cover"
+      }
+    },
+    "center": {
+      "type": "string",
+      "label": {
+        "zh": "封面教学点",
+        "en": "Teaching center"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "正文页眉年份，只填四位数字",
+        "en": "Year for the running head, four digits only"
+      }
+    },
+    "level": {
+      "type": "string",
+      "label": {
+        "zh": "原创保证书的层次",
+        "en": "Programme level on the originality declaration"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "手写签名后扫描的原创保证书（单页 PDF）",
+        "en": "Single scanned PDF page of the handwritten originality declaration"
+      },
+      "kind": "asset-pdf"
+    },
+    "numbering_scheme": {
+      "type": "number",
+      "label": {
+        "zh": "标题编号体例：1 一、；2 第一章/一、；3 第一章/第一节；4 1/1.1（默认）",
+        "en": "Heading style: 1 Chinese lists; 2 chapter/Chinese list; 3 chapter/section; 4 decimal (default)"
+      },
+      "default": 4
+    }
+  },
+  "review": {
+    "privateFields": [
+      "exam_id",
+      "mobile",
+      "center",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "biography",
+      "defense-resolution"
+    ]
+  }
+}

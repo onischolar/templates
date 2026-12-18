@@ -1,0 +1,162 @@
+{
+  "id": "ynu-standard-undergraduate-thesis",
+  "name": {
+    "zh": "云南大学本科毕业论文（设计）",
+    "en": "Yunnan University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于云南大学使用通用写作规范的本科毕业论文（设计）。",
+    "en": "For undergraduate theses and projects using Yunnan University’s standard layout."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "云南大学本科毕业论文（设计）当期通知及写作规范",
+    "url": "https://www.jwc.ynu.edu.cn/info/1009/4398.htm"
+  },
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院（所、中心）全称",
+        "en": "Full school, institute or center name"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Full major name"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student number"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Advisor name"
+      }
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Advisor’s academic title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期",
+        "en": "Cover date"
+      }
+    },
+    "table_units": {
+      "type": "string",
+      "label": {
+        "zh": "表格计量单位，按表序逐行填写",
+        "en": "Table units, one line per table in order"
+      }
+    },
+    "table_sources": {
+      "type": "string",
+      "label": {
+        "zh": "表格资料来源，按表序逐行填写作者、名称和时间",
+        "en": "Table sources, one line per table: author, source title and date"
+      }
+    },
+    "figure_sources": {
+      "type": "string",
+      "label": {
+        "zh": "插图资料来源，按图序逐行填写作者、名称和时间",
+        "en": "Figure sources, one line per figure: author, source title and date"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校封面 PDF（第一页）",
+        "en": "Official cover PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署声明 PDF（第一页）",
+        "en": "Signed statement PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "short_numbering": {
+      "type": "boolean",
+      "label": {
+        "zh": "采用中文层级编号（一、（一）、1、（1））",
+        "en": "Use Chinese-style heading numbering"
+      }
+    },
+    "back_cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校封底 PDF（第一页）",
+        "en": "Official back cover PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "legacy_rules": {
+      "type": "boolean",
+      "label": {
+        "zh": "采用云大教〔2016〕128号的页边距与装订顺序",
+        "en": "Use margins and binding order in the 2016–128 rules"
+      }
+    },
+    "omit_back_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "不生成学校封底",
+        "en": "Omit the university back cover"
+      }
+    },
+    "use_footnotes": {
+      "type": "boolean",
+      "label": {
+        "zh": "将注释排在当页脚注（默认文末尾注）",
+        "en": "Use page footnotes instead of endnotes"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "date",
+      "cover_pdf",
+      "statement_pdf",
+      "college",
+      "back_cover_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18"
+}

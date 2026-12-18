@@ -31,7 +31,7 @@
     }
     (before,after)
   }
-  let leaf(body)=page(..sheet,header:none,footer:none,numbering:none,body)
+  let leaf(body)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);body})
   let under(value)=block(width:100%,inset:(bottom:3pt,top:1pt),stroke:(bottom:.45pt),cen(value,n:14pt,font:face))
   let fields(rows)=align(center,grid(columns:(33mm,88mm),row-gutter:6pt,column-gutter:3pt,align:left+horizon,
     ..rows.map(((k,v))=>(text(k,size:14pt,font:face),under(v))).flatten()))
@@ -45,6 +45,7 @@
   }
   let footer=context cen(counter(page).display(phase(here())),n:9pt,font:latin-serif)
   let header=context {
+    set par(spacing:0pt)
     let hs=query(heading.where(level:1))
     let h=hs.find(x=>x.location().page()==here().page())
     let h=if h==none{hs.filter(x=>x.location().page() < here().page()).at(-1,default:none)}else{h}
@@ -58,7 +59,7 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   let title-sheet(inner:false)={
     if not blind{
       if inner{

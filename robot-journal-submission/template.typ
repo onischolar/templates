@@ -43,7 +43,7 @@
   let footer=context if counter(page).get().first()==1 and foot!=none {align(left,foot)}
   set page(paper:"a4",margin:(x:36pt,y:36pt),columns:2,numbering:none,footer:footer)
   set text(font:zh-serif,lang:"zh",size:10.5pt,top-edge:1em,bottom-edge:0pt)
-  set par(justify:true,first-line-indent:2em,leading:3.5pt,spacing:3.5pt)
+  set par(justify:true,first-line-indent:(amount:2em,all:true),leading:3.5pt,spacing:3.5pt)
   set heading(numbering:"1.1.1")
   show heading: set par(first-line-indent:0pt)
   show heading: set block(sticky:true,above:7pt,below:4pt)

@@ -113,6 +113,7 @@
   let kw(tag,x,sep,f)=if x.len()>0{
     v(20pt);block({set par(first-line-indent:0pt,justify:false);text(tag,font:f,weight:"bold");x.join(sep)})
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let body=nodes(slots.body)
   set page(..sheet,header:header,header-ascent:5.4mm,footer:folio,footer-descent:8mm,numbering:none)
   counter(page).update(1)

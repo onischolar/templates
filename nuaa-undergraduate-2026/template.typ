@@ -17,7 +17,7 @@
   let new()=pagebreak(weak:true)
   let root(x)=x.func()==heading and x.depth==1
   let nodes(x)=if x.func()==[].func(){x.children}else{(x,)}
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let chapter(..x)={
     let ys=x.pos()
     if ys.len()==1{[第#numbering("一",ys.first())章]}
@@ -47,7 +47,7 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   leaf({
     set par(first-line-indent:0pt,justify:false,leading:5pt)
     if not blind{align(right,text([编号　#named("serial")],font:sans,size:15pt,weight:"bold"))}

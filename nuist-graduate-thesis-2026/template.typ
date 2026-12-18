@@ -25,7 +25,7 @@
     if m!=none and loc.page()>=m.location().page(){"1"}else{"I"}
   }
   let folio=context cen(counter(page).display(folio-style(here())),n:10.5pt,font:latin-serif)
-  let leaf(c)=page(..cover-sheet,numbering:none,header:none,footer:none,c)
+  let leaf(c)=page(..cover-sheet,numbering:none,header:none,footer:none,{set par(spacing:0pt);c})
   let fields(rows,n:14pt,f:face,gap:7pt,label-width:7)={
     set text(font:f,size:n)
     set par(first-line-indent:0pt,leading:5pt,spacing:0pt,justify:false)
@@ -35,8 +35,8 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:0pt,justify:true)
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let jacket()={
     set par(first-line-indent:0pt,leading:5pt,justify:false)
     grid(columns:(1fr,1fr),row-gutter:12pt,
@@ -130,6 +130,7 @@
   }
   if "symbols" in slots{sec([主要符号表],slots.symbols,listed:false)}
   let run-header=context{
+    set par(spacing:0pt)
     let h=query(heading.where(level:1)).filter(x=>x.location().page()<=here().page()).at(-1,default:none)
     let f=if h==none{[]}else if h.numbering==none{h.body}else{[#numbering(h.numbering,..counter(heading).at(h.location()))　#h.body]}
     cen(if calc.rem(counter(page).get().first(),2)==0{school+kind}else{f},n:9pt)

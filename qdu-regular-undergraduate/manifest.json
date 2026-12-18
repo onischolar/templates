@@ -1,0 +1,85 @@
+{
+  "id": "qdu-regular-undergraduate",
+  "lang": "zh-CN",
+  "category": "thesis",
+  "class": "thesis",
+  "name": {
+    "zh": "青岛大学普通本科毕业论文（设计）",
+    "en": "Qingdao University Undergraduate Thesis or Design Report"
+  },
+  "description": {
+    "zh": "适用于青岛大学普通本科毕业论文和毕业设计归档稿。",
+    "en": "For archived undergraduate theses and graduation design reports at Qingdao University."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "青岛大学本科毕业论文（设计）基本规范要求",
+    "url": "https://qdzgxy.qdu.edu.cn/info/1237/1667.htm"
+  },
+  "params": {
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Major"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期",
+        "en": "Date on the cover"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签名的学术声明 PDF（一页）",
+        "en": "Signed academic declaration PDF (one page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "design": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "毕业设计报告（使用设计总说明）",
+        "en": "Graduation design report; label the abstract as a design overview"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "school",
+      "supervisor",
+      "date",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

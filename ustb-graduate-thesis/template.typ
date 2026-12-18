@@ -27,7 +27,7 @@
     set par(first-line-indent:0pt,spacing:0pt,leading:6pt,justify:false)
     text([#body],size:n,font:font,weight:w)
   })
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let back()=leaf(box(width:0pt,height:0pt))
   let phd=g("doctoral")==true
   let eng=g("engineering")==true
@@ -46,7 +46,7 @@
   show: oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let line-field(x)=block(width:100%,inset:(bottom:4pt),stroke:(bottom:.45pt),[#x])
   let fields(rows,n:15pt)=align(center,block(width:85%,grid(columns:(7em,1fr),column-gutter:6pt,row-gutter:14pt,
     ..rows.map(((k,v))=>(text(k,font:face,size:n),line-field(text([#v],size:n)))).flatten())))
@@ -104,6 +104,7 @@
   let kw(tag,x,sep)=if x.len()>0{v(1em);block({set par(first-line-indent:0pt);strong(tag);x.join(sep)})}
   let body=nodes(slots.body)
   let running=context{
+    set par(spacing:0pt)
     let f=here().page()
     cen(if calc.odd(f){heading-school}else{meta.title},n:10.5pt);v(2pt);line(length:100%,stroke:.4pt)
   }
@@ -211,10 +212,12 @@
     if not xs.any(root){title([附　录],[]);reset()}
     series(xs,appendix:true)
   }
+  let bio-next="publications" in slots or "biography" in slots or "achievements-blind" in slots
   if "acknowledgements" in slots or anonymous{
-    recto();title([致谢],if anonymous{[]}else{slots.acknowledgements});unprinted-back()
+    recto();title([致谢],if anonymous{[]}else{slots.acknowledgements})
+    if not anonymous or bio-next{unprinted-back()}
   }
-  if "publications" in slots or "biography" in slots or "achievements-blind" in slots{
+  if bio-next{
     title([作者简历及在学研究成果],if anonymous{note("achievements-blind")}else{
       if "biography" in slots{slots.biography};if "publications" in slots{slots.publications}
     })
@@ -224,21 +227,25 @@
     if g("statement_pdf")!=""{oni-embed-pdf-pages(g("statement_pdf"),pages:(1,));back()}
     else{
       title([独创性说明],{
+        set par(spacing:0pt)
         [本人声明所呈交的论文是我个人在导师指导下进行的研究工作及取得的研究成果。尽我所知，除了文中特别加以标注和致谢的地方外，论文中不包含其他人已经发表或撰写过的研究成果，也不包含为获得北京科技大学或其它教育机构的学位或证书而使用过的材料。与我一同工作的同志对本研究所做的任何贡献均已在论文中作了明确的说明并表示了谢意。]
         v(15pt);[作 者 签 名：　　　　　　　 日期：　　　年　　月　　日]
       });recto()
     }
-    if g("authorization_pdf")!=""{oni-embed-pdf-pages(g("authorization_pdf"),pages:(1,));back()}
+    let dataset-next=g("dataset_pdf")!="" or "dataset" in slots
+    let spine-next=g("spine")==true
+    if g("authorization_pdf")!=""{oni-embed-pdf-pages(g("authorization_pdf"),pages:(1,));if dataset-next or spine-next{back()}}
     else{
       title([关于论文使用授权的说明],{
+        set par(spacing:0pt)
         [本人完全了解北京科技大学有关保留、使用学位论文的规定，即：学校有权保留送交论文的复印件，允许论文被查阅和借阅；学校可以公布论文的全部或部分内容，可以采用影印、缩印或其它复制手段保存论文。]
         v(7pt);[（保密的论文在解密后应遵循此规定）]
         v(15pt);[签 名：　　　　 导师签名：　　　　 日 期：　　　　 ]
-      });recto()
+      });if dataset-next or spine-next{recto()}
     }
-    if g("dataset_pdf")!=""{oni-embed-pdf-pages(g("dataset_pdf"),pages:(1,));back()}
-    else if "dataset" in slots{title([学位论文数据集],text(note("dataset"),size:10.5pt));recto()}
-    if g("spine")==true{leaf({
+    if g("dataset_pdf")!=""{oni-embed-pdf-pages(g("dataset_pdf"),pages:(1,));if spine-next{back()}}
+    else if "dataset" in slots{title([学位论文数据集],text(note("dataset"),size:10.5pt));if spine-next{recto()}}
+    if spine-next{leaf({
       set text(font:zh-serif,weight:"bold",size:16pt,top-edge:1em,bottom-edge:0pt)
       let vertical(x)=stack(dir:ttb,spacing:0pt,..x.clusters())
       v(20mm);align(center,grid(columns:(auto,)*calc.max(1,calc.ceil(meta.title.clusters().len()/20)),column-gutter:5pt,..meta.title.clusters().chunks(20).map(a=>vertical(a.join()))));v(1fr);align(center,grid(columns:(auto,)*calc.max(1,calc.ceil(author.clusters().len()/12)),column-gutter:5pt,..author.clusters().chunks(12).map(a=>vertical(a.join()))))

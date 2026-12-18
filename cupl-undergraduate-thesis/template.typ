@@ -48,7 +48,7 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   page(..sheet,header:none,footer:none,numbering:none,{
     align(right,text([论文编号：#private("thesis_number")],font:kai,size:14pt))
     v(.65fr);cen([中国政法大学],n:22pt,font:kai);v(16pt);cen([本科生毕业论文],n:26pt,font:kai)
@@ -116,12 +116,12 @@
   counter(page).update(1)
   [#metadata(none)<cupl-main>]
   set text(size:14pt)
-  set par(leading:6pt)
+  set par(leading:6pt,spacing:6pt)
   set heading(numbering:label-head)
   show heading:it=>{
     let l=it.level
     set text(font:if l>=4{kai}else{face},size:if l==1{15pt}else{14pt},weight:if l<=2{"bold"}else{"regular"})
-    set par(first-line-indent:0pt,leading:5pt,spacing:0pt,justify:false)
+    set par(first-line-indent:0pt,leading:if l==1{0pt}else{6pt},spacing:0pt,justify:false)
     align(if l==1{center}else{left},block(inset:(left:if l>2{8.5mm}else{0pt}),
       above:(24pt,18pt,12pt,6pt).at(l - 1,default:6pt),below:(24pt,18pt,6pt,6pt).at(l - 1,default:6pt),sticky:true,it))
   }

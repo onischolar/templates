@@ -1,0 +1,221 @@
+{
+  "id": "gzhu-graduate-thesis",
+  "name": {
+    "zh": "广州大学硕士及博士学位论文",
+    "en": "Guangzhou University master’s theses and doctoral dissertations"
+  },
+  "description": {
+    "zh": "适用于广州大学硕士及博士学位论文。",
+    "en": "For Guangzhou University master’s theses and doctoral dissertations."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "广州大学官方排版规范",
+    "url": "https://yjsy.gzhu.edu.cn/jjy_files/xw5.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "Thesis title in English"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "论文副标题（可留空）",
+        "en": "Optional subtitle"
+      }
+    },
+    "doctor": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士论文（关闭为硕士论文）",
+        "en": "Doctoral dissertation (off for master’s thesis)"
+      }
+    },
+    "two_sided": {
+      "type": "boolean",
+      "label": {
+        "zh": "双面印刷（封面、声明及扉页背面留空）",
+        "en": "Print edition with blank cover, declaration and title-page versos"
+      }
+    },
+    "han_numbering": {
+      "type": "boolean",
+      "label": {
+        "zh": "使用第一章、第一节的文科编号体例",
+        "en": "Use Chinese chapter and section numbers"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "Author name in English"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名与职称",
+        "en": "Supervisor name and title"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名与职称（英文）",
+        "en": "Supervisor name and title in English"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification number"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC分类号",
+        "en": "UDC classification"
+      }
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Confidentiality classification"
+      }
+    },
+    "secrecy_date": {
+      "type": "string",
+      "label": {
+        "zh": "保密日期",
+        "en": "Secrecy date"
+      }
+    },
+    "secrecy_duration": {
+      "type": "string",
+      "label": {
+        "zh": "保密期限",
+        "en": "Secrecy period"
+      }
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业（领域）",
+        "en": "Discipline"
+      }
+    },
+    "field_en": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业（领域）的英文名称",
+        "en": "Discipline in English"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "申请的学位英文全称",
+        "en": "Degree applied for in English"
+      }
+    },
+    "institution_en": {
+      "type": "string",
+      "label": {
+        "zh": "所属学院英文全称",
+        "en": "Affiliation in English"
+      }
+    },
+    "defend_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文答辩日期",
+        "en": "Defence date"
+      }
+    },
+    "defend_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "论文答辩日期（英文）",
+        "en": "Defence date in English"
+      }
+    },
+    "completed": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月",
+        "en": "Cover month and year"
+      }
+    },
+    "signed_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的原创性和版权授权声明PDF（单页）",
+        "en": "Signed originality and authorization statements (one PDF page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "signed_titlepage": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的中文扉页PDF（单页）",
+        "en": "Signed Chinese title page (one PDF page)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "publications",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "author_en",
+      "advisor",
+      "advisor_en",
+      "student_id",
+      "udc",
+      "institution_en",
+      "defend_date",
+      "defend_date_en",
+      "completed",
+      "signed_declaration",
+      "signed_titlepage"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

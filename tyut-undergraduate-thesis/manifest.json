@@ -1,0 +1,153 @@
+{
+  "id": "tyut-undergraduate-thesis",
+  "name": {
+    "zh": "太原理工大学本科毕业设计（论文）",
+    "en": "Taiyuan University of Technology Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于太原理工大学本科毕业设计和毕业论文。",
+    "en": "For undergraduate theses and graduation design reports at Taiyuan University of Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "太原理工大学毕业设计（论文）撰写规范",
+    "url": "https://math.tyut.edu.cn/info/1085/3476.htm"
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "student_id",
+      "school",
+      "class_name",
+      "statement_pdf",
+      "task_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "params": {
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "届次（四位年份）",
+        "en": "Graduation cohort year"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称",
+        "en": "Supervisor and academic rank"
+      },
+      "setup": true
+    },
+    "completion": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期（年、月）",
+        "en": "Completion year and month"
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      },
+      "setup": true
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "已签署的声明及论文使用的授权 PDF（电子终稿）",
+        "en": "Signed declaration and usage authorization PDF"
+      },
+      "setup": true
+    },
+    "task_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "已签署的毕业设计任务书 PDF（仅纸本归档按学院要求附入）",
+        "en": "Signed project task-sheet PDF for print archives"
+      },
+      "setup": true
+    },
+    "duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成双面打印用空白隔页",
+        "en": "Add blank backs for duplex printing"
+      },
+      "default": false,
+      "setup": true
+    },
+    "kai_body": {
+      "type": "boolean",
+      "label": {
+        "zh": "中文正文采用楷体（默认宋体）",
+        "en": "Use Kai for Chinese body text"
+      },
+      "default": false,
+      "setup": true
+    },
+    "continuous_floats": {
+      "type": "boolean",
+      "label": {
+        "zh": "图、表、公式采用全文连续编号（默认分章）",
+        "en": "Number figures, tables, and equations continuously"
+      },
+      "default": false,
+      "setup": true
+    },
+    "task_pages": {
+      "type": "number",
+      "label": {
+        "zh": "纸本任务书的总页数",
+        "en": "Number of task-sheet PDF pages"
+      },
+      "default": 1,
+      "setup": true
+    }
+  }
+}

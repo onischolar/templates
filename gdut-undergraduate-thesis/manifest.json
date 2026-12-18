@@ -1,0 +1,122 @@
+{
+  "id": "gdut-undergraduate-thesis",
+  "name": {
+    "zh": "广东工业大学本科毕业设计（论文）",
+    "en": "Guangdong University of Technology undergraduate graduation project and thesis"
+  },
+  "description": {
+    "zh": "适用于广东工业大学本科毕业设计和本科毕业论文。",
+    "en": "For Guangdong University of Technology undergraduate graduation projects and theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "广东工业大学本科生毕业设计（论文）格式规范及样张",
+    "url": "https://jwc.gdut.edu.cn/__local/7/47/04/DE5863E84842A35904A682C2BBC_FB62B53E_3ADEF2.pdf#page=16"
+  },
+  "params": {
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "Full school or department name"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称，方向附括号",
+        "en": "Full major with specialization in parentheses"
+      }
+    },
+    "class_group": {
+      "type": "string",
+      "label": {
+        "zh": "年级班别",
+        "en": "Year and class group"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月",
+        "en": "Cover year and month"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "外语类论文的外文题名",
+        "en": "Foreign title for a language-major thesis"
+      }
+    },
+    "task_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "导师签发的原任务书 PDF（第一页）",
+        "en": "Original supervisor-approved assignment PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "foreign_language": {
+      "type": "boolean",
+      "label": {
+        "zh": "外语类论文（启用外文封面题名及Ⅰ、A、a 层级）",
+        "en": "Language-major thesis with foreign title and I, A, a heading hierarchy"
+      }
+    },
+    "design": {
+      "type": "boolean",
+      "label": {
+        "zh": "本科毕业设计（摘要版面使用设计总说明）",
+        "en": "Graduation design instead of thesis (design summary labels)"
+      }
+    },
+    "spine": {
+      "type": "boolean",
+      "label": {
+        "zh": "另附学校封面书脊",
+        "en": "Append the university cover spine for printing"
+      }
+    },
+    "project_source": {
+      "type": "string",
+      "label": {
+        "zh": "选题来源与编号（如自选课题或项目名及编号，不填则不印）",
+        "en": "Project source and number (leave blank to omit)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department",
+      "major",
+      "class_group",
+      "student_id",
+      "advisor",
+      "task_pdf",
+      "project_source"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications"
+    ]
+  }
+}

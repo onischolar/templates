@@ -94,13 +94,13 @@
   counter(heading).update(0)
   show figure:set block(above:10pt,below:10pt)
   show figure.caption:set text(font:zh-serif,size:12pt)
-  show figure.caption:set par(first-line-indent:0pt)
+  show figure.caption:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show figure.caption:set align(center)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:image):set figure(supplement:[图])
   show table:set text(size:12pt,font:zh-serif)
-  show table:set par(first-line-indent:0pt)
+  show table:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   set table(align:center+horizon,stroke:none)
   show figure.where(kind:table): fig => {
     show table: t => {
@@ -120,7 +120,7 @@
       entry
     }
   }
-  walk(slots.body)
+  { set par(leading:7.5pt,spacing:7.5pt); walk(slots.body) }
   if not blind and g("print_body_signature",d:true)==true {
     v(22pt);align(left,text([作者签名：　　　　　　　　　],font:zh-sans,size:14pt))
   }

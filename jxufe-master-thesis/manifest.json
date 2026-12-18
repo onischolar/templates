@@ -1,0 +1,161 @@
+{
+  "id": "jxufe-master-thesis",
+  "name": {
+    "zh": "江西财经大学硕士学位论文",
+    "en": "Jiangxi University of Finance and Economics master’s thesis"
+  },
+  "description": {
+    "zh": "适用于江西财经大学硕士学位论文。",
+    "en": "For master’s theses at Jiangxi University of Finance and Economics."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "folia-morphologia",
+  "reference": {
+    "label": "江西财经大学博士、硕士学位论文撰写规范",
+    "url": "https://grs.jxufe.edu.cn/news-show-3761.html"
+  },
+  "class": "thesis",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "封面英文论文题目",
+        "en": "English thesis title"
+      }
+    },
+    "mentor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名",
+        "en": "Supervisor’s name"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位",
+        "en": "Degree sought"
+      }
+    },
+    "academy": {
+      "type": "string",
+      "label": {
+        "zh": "学院名称",
+        "en": "School or college"
+      }
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline and major"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research field"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "学位论文年月，如二〇二七年六月",
+        "en": "Month and year, e.g. 二〇二七年六月"
+      }
+    },
+    "school_code": {
+      "type": "string",
+      "label": {
+        "zh": "学校代码",
+        "en": "Institution code"
+      }
+    },
+    "security": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Classification"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC 分类号",
+        "en": "UDC code"
+      }
+    },
+    "toc_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文目录译名：按正文一级至五级标题、附录标题的顺序，以 | 隔开",
+        "en": "Translations for body headings at levels 1–5, then appendix headings, separated by |"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "归档用纸质封面扫描 PDF（第一页）",
+        "en": "Scanned archival cover PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "title_page_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "按培养单位要求制作的扉页 PDF（第一页）",
+        "en": "Completed institutional title page PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "signed_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "作者与导师手签的声明与授权扫描 PDF（同一页）",
+        "en": "Signed originality and authorization statement PDF (same first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "without_cover": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "不印外封（装订时使用已印好的外封）",
+        "en": "Omit the outer cover when using a preprinted cover for binding"
+      }
+    },
+    "lists": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "生成图目录和表目录",
+        "en": "Generate lists of figures and tables"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "mentor",
+      "academy",
+      "research",
+      "cover_pdf",
+      "title_page_pdf",
+      "signed_pdf"
+    ],
+    "privateSlots": [
+      "biography",
+      "publications",
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

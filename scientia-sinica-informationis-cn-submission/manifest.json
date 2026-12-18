@@ -1,0 +1,78 @@
+{
+  "id": "scientia-sinica-informationis-cn-submission",
+  "name": {
+    "zh": "《中国科学：信息科学》中文投稿",
+    "en": "Scientia Sinica Informationis Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于中文版《中国科学：信息科学》的投稿稿。",
+    "en": "For submissions to the Chinese-language journal Scientia Sinica Informationis."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《中国科学：信息科学》中文版投稿模板与指南",
+    "url": "https://scis.scichina.com/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%9D%90%E6%96%99%E5%AF%BC%E6%8A%A5/%E6%9D%90%E6%96%99%E5%AF%BC%E6%8A%A5.csl",
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "论文",
+      "label": {
+        "zh": "稿件栏目（如：论文、评述、快报、学术介绍）",
+        "en": "Article category (as specified by the journal)"
+      }
+    },
+    "special_topic": {
+      "type": "string",
+      "label": {
+        "zh": "专刊或专题名称（普通稿件留空）",
+        "en": "Special issue or topic title (leave blank for general submissions)"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "首页基金项目全称及批准号",
+        "en": "Full funding program names and grant numbers"
+      }
+    },
+    "contribution_cn": {
+      "type": "string",
+      "label": {
+        "zh": "中文作者附注（如：† 同等贡献）",
+        "en": "Chinese author note (e.g. equal contribution)"
+      }
+    },
+    "contribution_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者附注（与中文作者附注对应）",
+        "en": "English author note matching the Chinese one"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "contribution_cn",
+      "contribution_en"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "supplements-note",
+    "bibliography",
+    "appendix",
+    "abstract-en"
+  ]
+}

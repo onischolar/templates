@@ -1,0 +1,178 @@
+{
+  "id": "cczu-regular-masters",
+  "lang": "zh-CN",
+  "category": "thesis",
+  "class": "thesis",
+  "name": {
+    "zh": "常州大学中文硕士学位论文",
+    "en": "Changzhou University Master’s Thesis in Chinese"
+  },
+  "description": {
+    "zh": "适用于常州大学以中文撰写的学术硕士和专业硕士学位论文。",
+    "en": "For academic and professional master’s theses written in Chinese at Changzhou University."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "常州大学硕士学位论文基本要求和格式规范（含学术、专业型封皮）",
+    "url": "https://suc.cczu.edu.cn/2023/0320/c18657a321016/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师姓名",
+        "en": "On-campus supervisor"
+      }
+    },
+    "rank": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师专业技术职务",
+        "en": "On-campus supervisor’s academic title"
+      }
+    },
+    "external": {
+      "type": "string",
+      "label": {
+        "zh": "专业硕士企业或校外导师",
+        "en": "Professional thesis co-supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面中文年月",
+        "en": "Cover month and year in Chinese"
+      }
+    },
+    "signed_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署后的独创性与使用授权声明 PDF（一页）",
+        "en": "Signed originality and authorization page (PDF, one page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业名称或专业领域",
+        "en": "Discipline or professional field"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位类别（如工学硕士、工程硕士）",
+        "en": "Degree applied for"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者姓名",
+        "en": "Author in English"
+      }
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业名称",
+        "en": "Discipline in English"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文指导教师及职称",
+        "en": "Supervisor and rank in English"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文封面年月",
+        "en": "Date for the English title page"
+      }
+    },
+    "blind_id": {
+      "type": "string",
+      "label": {
+        "zh": "官方送审盲号（不要填真实学号）",
+        "en": "Assigned blind-review ID, not your personal student ID"
+      }
+    },
+    "embargo": {
+      "type": "string",
+      "label": {
+        "zh": "保密论文填写解密年份",
+        "en": "Declassification year, if embargoed"
+      }
+    },
+    "prof": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "专业学位（不勾选为学术学位）",
+        "en": "Professional degree; off for academic master’s"
+      }
+    },
+    "part_time": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "非全日制专业学位",
+        "en": "Part-time professional master’s"
+      }
+    },
+    "print_cover": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "印刷封面呈现浅绿色（用浅绿色纸时留空）",
+        "en": "Show light green cover; off when printing on green stock"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "supervisor_en",
+      "author_en",
+      "date_en",
+      "external",
+      "signed_pdf",
+      "rank"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "acknowledgements"
+  ]
+}

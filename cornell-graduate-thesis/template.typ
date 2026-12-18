@@ -60,9 +60,8 @@
     block[#g("conferral_month") #g("conferral_year")]
     v(.25in)
   })
+  if named and names != "" { next(); align(center + horizon, [© #g("conferral_year") #names]) }
   next()
-  if named { align(center + horizon, [© #g("conferral_year") #names]) } else { block(height: 1pt, []) }
-  pagebreak()
   if not mfa or ("abstract" in slots and s("abstract") != []) {
     if doctoral {
       align(center, {

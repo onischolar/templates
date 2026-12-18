@@ -115,6 +115,7 @@
     sec([目　录],outline(title:none,depth:3,indent:2em),listed:false)
   }
   new()
+  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   set page(..sheet,header:cen(school+kind,n:9pt),header-ascent:6.5mm,footer:folio,footer-descent:8.7mm,numbering:none)
   counter(page).update(1)
   if "abstract" in slots{sec([中文摘要],{slots.abstract;kw([关键词：],meta.keywords_list,"，")})}

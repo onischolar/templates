@@ -1,0 +1,101 @@
+{
+  "id": "gxu-undergraduate-thesis",
+  "name": {
+    "zh": "广西大学本科毕业设计（论文）",
+    "en": "Guangxi University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于广西大学普通本科毕业设计和毕业论文。",
+    "en": "For Guangxi University undergraduate theses and final design projects."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "广西大学本科生毕业设计（论文）基本规范要求",
+    "url": "https://jwc.gxu.edu.cn/info/1418/3006.htm"
+  },
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "College"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "填写专业全称",
+        "en": "Full major name"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "双导师制的校外指导教师姓名",
+        "en": "External co-supervisor if applicable"
+      }
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期（中文大写年、月）",
+        "en": "Cover date with Chinese year and month"
+      }
+    },
+    "headings": {
+      "type": "string",
+      "label": {
+        "zh": "层级格式（填「一、／（一）／1、／（1）」或「章／节／一、／（一）」；留空为章—1—1.1—1.1.1）",
+        "en": "Heading scheme: enter 一、／（一）／1、／（1） or 章／节／一、／（一）; leave blank for chapter/1/1.1/1.1.1"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "college",
+      "class_name",
+      "student_id",
+      "advisor",
+      "coadvisor",
+      "cover_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography",
+      "declaration"
+    ]
+  }
+}

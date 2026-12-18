@@ -1,0 +1,80 @@
+{
+  "id": "dlmu-math-undergraduate-thesis",
+  "name": {
+    "zh": "大连海事大学数学系本科毕业论文",
+    "en": "Dalian Maritime University mathematics undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于大连海事大学理学院数学系本科毕业论文。",
+    "en": "For undergraduate mathematics theses at Dalian Maritime University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "大连海事大学数学系本科毕业论文 LaTeX 模板和封面",
+    "url": "https://github.com/XWEster97/DLMU-Bachelor-Thesis-Template/tree/812900a7452def1fd4b5a0759b52034b078ed50b"
+  },
+  "params": {
+    "student_class": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级全称",
+        "en": "Full program and class designation"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Academic advisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期，以中文填写，如二〇二六年六月",
+        "en": "Cover date in Chinese characters"
+      }
+    },
+    "symbols": {
+      "type": "string",
+      "label": {
+        "zh": "仅需要时填写物理量、符号及说明，每项一行",
+        "en": "Optional list of quantities and symbols, one per line"
+      }
+    },
+    "signed_cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已完成的两页封面PDF（封皮及内封面）",
+        "en": "Completed two-page cover PDF"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_class",
+      "advisor",
+      "date",
+      "signed_cover_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18"
+}

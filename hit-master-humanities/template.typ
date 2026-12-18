@@ -114,18 +114,12 @@
   show figure.where(kind: image): set figure.caption(position: bottom)
   show figure.where(kind: image): set block(breakable: true)
   show figure.where(kind: image): it => context {
-    let panel(img) = layout(area => {
-      let h = measure(img, width: area.width).height
-      let ratio = calc.min(1, 125mm / calc.max(h, 1pt))
-      if ratio < 1 { align(center, scale(x: ratio * 100%, y: ratio * 100%, reflow: true, box(width: area.width, img))) } else { img }
-    })
     let grids = it.body.at("children", default: ()).filter(n => n.func() == grid)
     let split = it.caption != none and it.numbering != none and grids.any(g => {
-      let sized = { show image: panel; g }; measure(sized, width: 150mm).height > 187mm
+      measure(g, width: 150mm).height > 187mm
     })
     show figure.caption: x => if not split { x }
     show grid: g => {
-      show image: panel
       if split and not g.children.any(x => x.func() == grid.footer) {
         let foot = context {
           let first = here().page() == it.location().page()

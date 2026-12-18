@@ -1,0 +1,217 @@
+{
+  "id": "cqupt-graduate-thesis",
+  "name": {
+    "zh": "重庆邮电大学研究生学位论文",
+    "en": "Chongqing University of Posts and Telecommunications Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于重庆邮电大学学术硕士、专业硕士和博士学位论文。",
+    "en": "For academic master’s, professional master’s, and doctoral theses at Chongqing University of Posts and Telecommunications."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E9%87%8D%E5%BA%86%E9%82%AE%E7%94%B5%E5%A4%A7%E5%AD%A6/%E9%87%8D%E5%BA%86%E9%82%AE%E7%94%B5%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "重庆邮电大学研究生学位论文模板（2022版）",
+    "url": "https://github.com/Echoleung/latex_template/tree/abd5c8bef0586ffddb445c575471c17be84bc5ce"
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_two",
+      "advisor_en",
+      "candidate_en",
+      "chair",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English title"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor and academic rank"
+      },
+      "setup": true
+    },
+    "advisor_two": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师姓名及职称",
+        "en": "Second supervisor and rank"
+      },
+      "setup": true
+    },
+    "candidate_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "Author in English"
+      },
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名",
+        "en": "Supervisor in English"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院名称",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "school_en": {
+      "type": "string",
+      "label": {
+        "zh": "学院英文名称",
+        "en": "School in English"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业或专业学位类别",
+        "en": "Discipline or professional degree category"
+      },
+      "setup": true
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业或专业学位类别英文名称",
+        "en": "Discipline or degree category in English"
+      },
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业学位领域",
+        "en": "Professional degree field"
+      },
+      "setup": true
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "Classification"
+      },
+      "setup": true
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC 编号",
+        "en": "UDC"
+      },
+      "setup": true
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "密级（公开留空）",
+        "en": "Confidentiality"
+      },
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会主席及职称",
+        "en": "Defense chair and title"
+      },
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "setup": true
+    },
+    "award_date": {
+      "type": "string",
+      "label": {
+        "zh": "学位授予日期",
+        "en": "Degree award date"
+      },
+      "setup": true
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "同页签署的独创性声明和使用授权书 PDF",
+        "en": "Signed originality and authorization page PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree kind"
+      },
+      "default": "academic",
+      "options": [
+        "academic",
+        "professional",
+        "doctoral"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "academic": {
+          "zh": "学术硕士",
+          "en": "Academic master’s"
+        },
+        "professional": {
+          "zh": "专业硕士",
+          "en": "Professional master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成双面打印用空白背页（电子存档不选）",
+        "en": "Insert blank backs for duplex printing"
+      },
+      "default": false
+    }
+  }
+}

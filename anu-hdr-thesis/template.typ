@@ -97,7 +97,7 @@
   pagebreak(weak: true)
   set page(numbering: "1")
   counter(page).update(1)
-  slots.body
+  { set par(spacing: if flag("double_spacing") { 12pt } else { 8pt }); slots.body }
   if "appendix" in slots { sect("Appendices", slots.appendix) }
-  if "bibliography" in slots { sect("Bibliography", render-bib(slots.bibliography, leading: 0pt, entry-spacing: 6pt)) }
+  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots { sect("Bibliography", render-bib(slots.bibliography, leading: 0pt, entry-spacing: 6pt)) }
 }

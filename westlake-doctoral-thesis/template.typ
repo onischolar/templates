@@ -12,7 +12,7 @@
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let is-chapter(x)=x.func()==heading and x.depth==1
   let advance()=pagebreak(weak:true)
-  let cover-leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let cover-leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let cen(c,s:16pt,font:sans,w:"regular")=align(center,block({
     set par(first-line-indent:0pt,leading:6pt,justify:false)
     text(c,font:font,size:s,weight:w)
@@ -49,7 +49,7 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:authors)
   set text(font:zh,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:11.5pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:11.5pt,spacing:11.5pt,justify:true)
   for english in (false,true){
     cover-leaf({
       align(right,block(width:56mm,fields(

@@ -27,7 +27,7 @@
     set par(first-line-indent:0pt,spacing:0pt,leading:6pt,justify:false)
     text([#body],size:n,font:font,weight:w)
   })
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let stamp(loc)={
     let start=query(<njau-body>).at(0,default:none)
     if start!=none and loc.page()>=start.location().page(){"1"}else{"I"}
@@ -36,7 +36,7 @@
   show:oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let under(x)=block(width:100%,inset:(bottom:3pt),stroke:(bottom:.4pt),cen(x,n:16pt))
   let back()=leaf(box(width:0pt,height:0pt))
   leaf({
@@ -191,5 +191,4 @@
     if "publications" in slots{title([相关的学术成果目录],slots.publications)}
     if "acknowledgements" in slots{title([致谢],slots.acknowledgements)}
   }
-  if eng{back()}
 }

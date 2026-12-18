@@ -1,0 +1,161 @@
+{
+  "id": "sdnu-undergraduate-thesis",
+  "name": {
+    "zh": "山东师范大学本科生毕业论文",
+    "en": "Shandong Normal University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于山东师范大学普通本科毕业论文。",
+    "en": "For regular undergraduate theses at Shandong Normal University."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "category": "thesis",
+  "reference": {
+    "label": "山东师范大学本科生学位论文基本格式要求及维护版1.1完整样",
+    "url": "https://github.com/RuYunW/SDNU-LaTeX-bachelor-2021"
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "college",
+      "cohort",
+      "advisor",
+      "author_en",
+      "college_en",
+      "signed_declaration"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院（部）",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期（年、月、日）",
+        "en": "Cover date"
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English thesis title"
+      },
+      "setup": true
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者姓名",
+        "en": "Author name in English"
+      },
+      "setup": true
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "学院英文名称",
+        "en": "School name in English"
+      },
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      },
+      "setup": true
+    },
+    "signed_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "已由本人及导师亲笔签署的独创声明及使用授权书（一页 PDF，未上传则排签署栏）",
+        "en": "Originality declaration and authorization signed by the author and supervisor (one PDF page)"
+      },
+      "setup": true,
+      "kind": "asset-pdf"
+    },
+    "print_layout": {
+      "type": "boolean",
+      "label": {
+        "zh": "双面装订稿（在封面、声明等单面页后留空白背面）",
+        "en": "Print layout with blank backs for single-sided front matter"
+      },
+      "setup": true,
+      "default": false
+    },
+    "split_abstract": {
+      "type": "boolean",
+      "label": {
+        "zh": "中英文摘要分两页（默认连排）",
+        "en": "Separate the Chinese and English abstracts onto two pages"
+      },
+      "setup": true,
+      "default": false
+    },
+    "left_chapters": {
+      "type": "boolean",
+      "label": {
+        "zh": "一级标题左对齐（默认居中）",
+        "en": "Align level-one headings left instead of centred"
+      },
+      "setup": true,
+      "default": false
+    }
+  },
+  "class": "thesis"
+}

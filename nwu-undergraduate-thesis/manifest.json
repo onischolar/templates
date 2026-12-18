@@ -1,0 +1,102 @@
+{
+  "id": "nwu-undergraduate-thesis",
+  "name": {
+    "zh": "西北大学本科毕业论文（设计）",
+    "en": "Northwest University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于西北大学本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and graduation projects at Northwest University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "西北大学本科毕业论文（设计）写作与印制规范",
+    "url": "https://ems.nwu.edu.cn/info/1047/11089.htm"
+  },
+  "params": {
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系全称",
+        "en": "Department name"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Major name"
+      }
+    },
+    "year_group": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Year group"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student number"
+      }
+    },
+    "submission_month": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月（例如二〇二七年五月）",
+        "en": "Cover year and month"
+      }
+    },
+    "cover_score": {
+      "type": "string",
+      "label": {
+        "zh": "学校版封面设有成绩栏时填写",
+        "en": "Grade, when the official cover has this field"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的诚信声明（单页 PDF）",
+        "en": "Signed academic integrity statement"
+      },
+      "kind": "asset-pdf"
+    },
+    "archive_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "存档随附材料（依次排列的 PDF）",
+        "en": "Ordered supplementary archive documents"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "year_group",
+      "submission_month",
+      "cover_score",
+      "statement_pdf",
+      "archive_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "biography"
+    ]
+  }
+}

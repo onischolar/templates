@@ -1,0 +1,134 @@
+{
+  "id": "cqut-undergraduate-thesis",
+  "name": {
+    "zh": "重庆理工大学普通本科毕业论文",
+    "en": "Chongqing University of Technology undergraduate theses"
+  },
+  "description": {
+    "zh": "适用于重庆理工大学普通本科毕业论文。",
+    "en": "For Chongqing University of Technology undergraduate theses."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "重庆理工大学本科毕业论文维护样版",
+    "url": "https://typst.app/universe/package/modern-cqut-thesis"
+  },
+  "params": {
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系/培养单位全称",
+        "en": "School or training unit"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Full program name"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "completed": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的声明 PDF（单页）",
+        "en": "Signed declaration PDF (one page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "print_duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "打印时在单面部分保留空白背页",
+        "en": "Insert blank versos for print binding"
+      }
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Year"
+      }
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor title"
+      }
+    },
+    "advisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师姓名",
+        "en": "Second supervisor"
+      }
+    },
+    "advisor2_title": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师职称",
+        "en": "Second supervisor title"
+      }
+    },
+    "indexes": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成插图和表格目录",
+        "en": "Include lists of figures and tables"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "department",
+      "major",
+      "student_id",
+      "advisor",
+      "completed",
+      "statement_pdf",
+      "grade",
+      "advisor_title",
+      "advisor2",
+      "advisor2_title"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

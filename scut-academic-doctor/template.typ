@@ -234,7 +234,7 @@
       }
     }
   }
-  let body-section(c,b) = {pagebreak(weak:true);tick(c);heading(c,numbering:none);b}
+  let body-section(c,b) = {pagebreak(weak:true);tick(c);v(9pt);heading(c,numbering:none);b}
   let layout(doc, app:false) = {
     let humanity=g("humanities")==true and not app
     let items=if doc.func()==[].func(){doc.children}else{(doc,)}

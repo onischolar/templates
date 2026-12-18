@@ -45,8 +45,8 @@
     if g("conferral_year") != "" { block[#g("conferral_year")] }
     v(.65fr)
   })
-  pagebreak(weak: true)
   if named and names.len() > 0 {
+    pagebreak(weak: true)
     align(center, {
       set par(leading: 0pt, spacing: 1pt)
       v(1fr)
@@ -57,8 +57,8 @@
         block(link("https://creativecommons.org/licenses/" + c + "/4.0/")[CC #upper(c) 4.0])
       } else { block[All Rights Reserved] }
     })
-  } else { block(height: 1pt, []) }
-  pagebreak()
+  }
+  pagebreak(weak: true)
   align(center, {
     block[ABSTRACT]
     block[#meta.title]

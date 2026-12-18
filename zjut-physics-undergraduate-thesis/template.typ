@@ -26,7 +26,7 @@
   }
   let cen(c,n:12pt,f:face,w:"regular")=align(center,{set par(first-line-indent:0pt,spacing:0pt,leading:n*.25,justify:false);text([#c],font:f,size:n,weight:w)})
   let txt(c,n:12pt,f:face,w:"regular")=align(left,{set par(first-line-indent:0pt,spacing:0pt,leading:n*.25,justify:false);text([#c],font:f,size:n,weight:w)})
-  let leaf(c,m:margin)=page(paper:"a4",margin:m,header:none,footer:none,numbering:none,c)
+  let leaf(c,m:margin)=page(paper:"a4",margin:m,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let new()=pagebreak(weak:true)
   let title(t,c,listed:true)={new();heading(t,numbering:none,outlined:listed);c}
   let logo(w,b)=align(center,grid(columns:(auto,auto),align:horizon,column-gutter:3mm,image("seal.png",width:b),image("wordmark.png",width:w)))
@@ -39,7 +39,7 @@
   show:oni-academic-defaults
   set document(author:names,title:meta.title)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:3pt,spacing:0pt)
+  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:3pt,spacing:3pt)
   if not blind and g("cover_pdf")!=""{oni-embed-pdf-pages(g("cover_pdf"),pages:(1,))}
   else{leaf({
     v(if ug{41pt}else{55pt});logo(88.4mm,22.2mm);v(if ug{46pt}else{35pt})
@@ -128,6 +128,7 @@
     numbering(if main{"1"}else{"I"},if first==none{1}else{calc.max(1,loc.page()-first.location().page()+1)})
   }
   let head=context {
+    set par(spacing:0pt)
     let cap=if ug{[浙江工业大学本科生毕业论文（设计）]}else if calc.odd(here().page()){meta.title}else{school + degree + "学位论文"}
     cen(cap,n:if ug{9pt}else{10.5pt});v(4pt);line(length:100%,stroke:if ug{.5pt}else{.75pt})
   }

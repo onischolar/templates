@@ -27,7 +27,7 @@
     text([#body],font:f,size:n,weight:w)
   })
   let cen(body,n:12pt)=c(body,n:n,f:face,w:"regular")
-  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
+  let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let phase(loc)={
     let v=query(<suda-ug-body>).at(0,default:none)
     if v!=none and loc.page()>=v.location().page(){"1"}else{"i"}
@@ -36,11 +36,11 @@
     let f=phase(here())
     c(if f=="1"{[-#counter(page).display(f)-]}else{counter(page).display(f)},n:9pt,f:face,w:"regular")
   }
-  let head={c([苏州大学本科生毕业设计（论文）],n:9pt,f:face,w:"regular");v(3pt);line(length:100%,stroke:.5pt)}
+  let head={set par(spacing:0pt);c([苏州大学本科生毕业设计（论文）],n:9pt,f:face,w:"regular");v(3pt);line(length:100%,stroke:.5pt)}
   show:oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   if g("cover_pdf")!="" and not blind{oni-embed-pdf-pages(g("cover_pdf"),pages:(1,))}
   else{leaf({
     set par(first-line-indent:0pt,justify:false)

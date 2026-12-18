@@ -119,7 +119,7 @@
   optional("List of Supplemental Material", "supplemental-material")
   pagebreak(weak: true)
   {
-    set par(leading: if g("spacing") == "single" { 0pt } else if g("spacing") == "double" { 12pt } else { 6pt })
+    set par(leading: if g("spacing") == "single" { 0pt } else if g("spacing") == "double" { 12pt } else { 6pt }, spacing: if g("spacing") == "double" { 12pt } else { 8pt })
     set heading(numbering: "1.1")
     show heading.where(level: 1): h => { pagebreak(weak: true); h }
     slots.body

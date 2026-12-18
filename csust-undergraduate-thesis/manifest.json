@@ -1,0 +1,143 @@
+{
+  "id": "csust-undergraduate-thesis",
+  "name": {
+    "zh": "长沙理工大学本科毕业设计（论文）",
+    "en": "Changsha University of Science & Technology Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于长沙理工大学普通本科及继续教育本科毕业论文和毕业设计。",
+    "en": "For regular and continuing-education undergraduate theses and graduation projects at Changsha University of Science & Technology."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "长沙理工大学教务处本科毕业设计（论文）手册及继续教育学院撰写规范",
+    "url": "https://www.csust.edu.cn/jwc/info/1156/5295.htm"
+  },
+  "params": {
+    "continuing": {
+      "type": "boolean",
+      "label": {
+        "zh": "继续教育本科版（使用继续教育封面）",
+        "en": "Continuing education undergraduate format"
+      }
+    },
+    "a3": {
+      "type": "boolean",
+      "label": {
+        "zh": "建筑或设计艺术类使用 A3（其他专业留空）",
+        "en": "Use A3 for architecture or design arts"
+      }
+    },
+    "student_code": {
+      "type": "string",
+      "label": {
+        "zh": "学号／考籍号",
+        "en": "Student or examination registration number"
+      }
+    },
+    "student_class": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Full major name"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院全称",
+        "en": "Full school name"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor’s name"
+      }
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月（例如 2027 年 6 月）",
+        "en": "Cover year and month"
+      }
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "扉页完成日期（年月日）",
+        "en": "Completion date"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "论文英文题目",
+        "en": "English thesis title"
+      }
+    },
+    "integrity_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的诚信声明 PDF（单页）",
+        "en": "Signed integrity statement PDF (one page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "attachments_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校要求随正文装订的合并附件 PDF",
+        "en": "Combined required binding attachments PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "attachments_pages": {
+      "type": "number",
+      "label": {
+        "zh": "合并附件 PDF 的页数",
+        "en": "Number of attachment pages"
+      }
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_code",
+      "student_class",
+      "major",
+      "college",
+      "advisor",
+      "cover_date",
+      "completion_date",
+      "integrity_pdf",
+      "attachments_pdf",
+      "attachments_pages"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

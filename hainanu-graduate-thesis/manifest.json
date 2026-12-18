@@ -1,0 +1,179 @@
+{
+  "id": "hainanu-graduate-thesis",
+  "name": {
+    "zh": "海南大学硕士、博士学位论文",
+    "en": "Hainan University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于海南大学硕士、博士学位论文。",
+    "en": "For master’s and doctoral theses at Hainan University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "海南大学研究生学位论文撰写规范（修订）",
+    "url": "https://gs.hainanu.edu.cn/__local/0/8B/C8/0541134A995A9BF2E36CF0819B6_5FD8A57D_2507F2.pdf"
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "candidate_en",
+      "advisor_en",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目（实词首字母大写）",
+        "en": "English thesis title"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor and academic rank"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "setup": true
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "密级（公开留空）",
+        "en": "Confidentiality"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业或专业学位名称",
+        "en": "Major or degree field"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "培养院系全称",
+        "en": "School or department"
+      },
+      "setup": true
+    },
+    "date_zh": {
+      "type": "string",
+      "label": {
+        "zh": "成文日期（年、月、日）",
+        "en": "Completion date in Chinese"
+      },
+      "setup": true
+    },
+    "candidate_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名（姓前名后）",
+        "en": "Candidate name in English"
+      },
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名",
+        "en": "Supervisor in English"
+      },
+      "setup": true
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "专业或学位门类英文名称",
+        "en": "Major or degree field in English"
+      },
+      "setup": true
+    },
+    "school_en": {
+      "type": "string",
+      "label": {
+        "zh": "培养院系英文全称",
+        "en": "School or department in English"
+      },
+      "setup": true
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "成文日期英文",
+        "en": "Completion date in English"
+      },
+      "setup": true
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "同页签署的原创声明、使用授权和 CALIS 声明 PDF",
+        "en": "Signed originality, authorization, and CALIS PDF"
+      },
+      "setup": true,
+      "kind": "asset-pdf"
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位（硕士不选）",
+        "en": "Doctoral thesis"
+      },
+      "default": false
+    },
+    "duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成双面装订用空白隔页",
+        "en": "Add blank backs for duplex binding"
+      },
+      "default": false
+    },
+    "three_toc": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录列至三级标题",
+        "en": "Include level-three headings in contents"
+      },
+      "default": false
+    },
+    "spine": {
+      "type": "boolean",
+      "label": {
+        "zh": "输出独立书脊打印页",
+        "en": "Add separate spine print strip"
+      },
+      "default": false
+    }
+  }
+}

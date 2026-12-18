@@ -75,6 +75,7 @@
   let kw(tag,x,sep,f)=if x.len()>0{
     block({set par(first-line-indent:2em,justify:false);text(tag,font:f,size:14pt);x.join(sep)})
   }
+  set par(first-line-indent:(amount:2em,all:true),leading:3pt,spacing:3pt,justify:true)
   let body=nodes(slots.body)
   set page(..sheet,header:logo,header-ascent:19mm,footer:folio,footer-descent:7mm,numbering:none)
   counter(page).update(1)
@@ -90,7 +91,7 @@
   if body.any(root){
     cen([目　录],n:22pt,font:zh-sans,w:"bold");v(12pt)
     show outline.entry:it=>block(above:0pt,below:0pt,{
-      set par(leading:6pt,spacing:0pt,first-line-indent:0pt)
+      set par(leading:3.5pt,spacing:3.5pt,first-line-indent:0pt)
       let size=if humanities{12pt}else{(15pt,14pt,12pt,10.5pt).at(it.level - 1,default:10.5pt)}
       link(it.element.location(),it.indented(it.prefix(),[
         #text(it.body(),weight:if it.level==1{"bold"}else{"regular"},size:size)#h(.3em)#box(width:1fr,it.fill)#h(.3em)#context {

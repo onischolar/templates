@@ -22,7 +22,7 @@
     set par(first-line-indent:0pt,spacing:0pt,leading:5pt,justify:false)
     text([#body],size:n,font:font,weight:w)
   })
-  let leaf(c,m:(left:30mm,right:30mm,top:26mm,bottom:34mm))=page(paper:"a4",margin:m,header:none,footer:none,numbering:none,c)
+  let leaf(c,m:(left:30mm,right:30mm,top:26mm,bottom:34mm))=page(paper:"a4",margin:m,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let back()=if not single{leaf(box(width:0pt,height:0pt))}
   let under(c,f:fs,n:14pt)=block(width:100%,inset:(bottom:4pt,top:2pt),stroke:(bottom:.4pt),{
     cen(if c==""{box(width:1pt,height:1em)}else{c},n:n,font:f)
@@ -35,17 +35,19 @@
     else{"I"}
   }
   let header={
+    set par(spacing:0pt)
     if not blind{cen(school+deg+"学位论文",n:10.5pt)}else{box(height:10.5pt)}
     v(2.1pt);line(length:100%,stroke:1.5pt);v(3.4pt);line(length:100%,stroke:1.5pt)
   }
   let folio=context {
+    set par(spacing:0pt)
     line(length:100%,stroke:1pt);v(2.3pt)
     cen([第 #counter(page).display(stamp(here())) 页],n:10.5pt)
   }
   show:oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:2em,all:true),leading:4.73pt,spacing:0pt,justify:true)
+  set par(first-line-indent:(amount:2em,all:true),leading:4.73pt,spacing:4.73pt,justify:true)
   leaf({
     let tiny(s)=text(s,size:10.5pt,font:fs)
     set par(first-line-indent:0pt,leading:5pt,justify:false)

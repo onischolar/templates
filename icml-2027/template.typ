@@ -46,11 +46,11 @@
   show regex("\\S{37,}"): t=>t.text.clusters().chunks(7).map(c=>c.join("")).join(sym.zws)
   show link: set text(fill:citation-color)
   set heading(numbering:"1.1.")
-  show heading: set text(size:12pt,weight:"bold")
+  show heading: set text(size:11pt,weight:"bold")
   show heading: set par(first-line-indent:0pt,justify:false)
   show heading: set block(above:18pt,below:10.8pt,sticky:true)
   show heading.where(level:2): set text(size:10pt)
-  show heading.where(level:2): set block(above:14.4pt,below:7.2pt)
+  show heading.where(level:2): set block(above:14.4pt,below:.13in)
   show heading.where(level:3): set text(size:10pt,weight:"bold")
   show heading.where(level:3): smallcaps
   show heading.where(level:3): set block(above:13pt,below:7.2pt)

@@ -1,0 +1,144 @@
+{
+  "id": "stu-standard-undergraduate-thesis",
+  "name": {
+    "zh": "汕头大学本科毕业论文（设计）",
+    "en": "Shantou University undergraduate thesis and project"
+  },
+  "description": {
+    "zh": "适用于汕头大学使用学校通用版式的本科毕业论文（设计）。",
+    "en": "For undergraduate theses and graduation projects using Shantou University’s standard layout."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "汕头大学本科毕业论文（设计）工作管理办法及本科撰写版式",
+    "url": "https://jwc.stu.edu.cn/info/1393/3997.htm"
+  },
+  "params": {
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校封面 PDF（可留空）",
+        "en": "University cover PDF (optional)"
+      },
+      "kind": "asset-pdf"
+    },
+    "back_cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校封底 PDF（可留空）",
+        "en": "University back cover PDF (optional)"
+      },
+      "kind": "asset-pdf"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业和年级",
+        "en": "Major and cohort"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名和职称",
+        "en": "Advisor name and title"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student number"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成时间（例如：2026年12月）",
+        "en": "Completion date (year and month)"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的诚信承诺书PDF（第一页）",
+        "en": "Signed integrity declaration PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "authorization_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的使用授权声明PDF（第一页）",
+        "en": "Signed use authorization PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "authorization": {
+      "type": "boolean",
+      "label": {
+        "zh": "加入使用授权声明页",
+        "en": "Include a use authorization page"
+      }
+    },
+    "blank_back": {
+      "type": "boolean",
+      "label": {
+        "zh": "装订时加空白封底",
+        "en": "Include a blank back cover for binding"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "Full school name"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别全称",
+        "en": "Full department name"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "论文英文题名",
+        "en": "English thesis title"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "cover_pdf",
+      "declaration_pdf",
+      "authorization_pdf",
+      "back_cover_pdf",
+      "advisor",
+      "student_id",
+      "date",
+      "college",
+      "department"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18"
+}

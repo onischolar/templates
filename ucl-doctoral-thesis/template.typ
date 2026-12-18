@@ -26,7 +26,8 @@
   } else { (left: 40mm, right: 20mm, y: 20mm) }, numbering: "1", number-align: center + bottom,
     footer-descent: 0pt)
   set text(font: latin-sans + zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
-  set par(leading: if meta.at("double_spacing", default: false) { 12pt } else { 6pt }, spacing: 9pt)
+  let lead = if meta.at("double_spacing", default: false) { 12pt } else { 6pt }
+  set par(leading: lead, spacing: calc.max(lead, 9pt))
   show quote.where(block: true): set par(leading: 0pt)
   show footnote.entry: set par(leading: 0pt)
   show footnote.entry: set text(size: 10pt)
