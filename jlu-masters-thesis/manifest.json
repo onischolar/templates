@@ -1,0 +1,156 @@
+{
+  "id": "jlu-masters-thesis",
+  "name": {
+    "zh": "吉林大学硕士学位论文",
+    "en": "Jilin University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于吉林大学学术学位与专业学位硕士论文。",
+    "en": "For academic and professional master’s theses at Jilin University."
+  },
+  "reference": {
+    "label": "吉林大学研究生院学位论文撰写及装帧规范",
+    "url": "https://yjsy.jlu.edu.cn/xzzq.htm"
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题名",
+        "en": "English thesis title"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Academic major"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student identification number"
+      }
+    },
+    "adviser": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "交稿日期",
+        "en": "Submission date"
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "部院系",
+        "en": "School or department"
+      }
+    },
+    "lists_of_figures_tables": {
+      "type": "boolean",
+      "label": {
+        "zh": "在目录后列出插图和附表清单",
+        "en": "List figures and tables after the contents"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位封面与扉页",
+        "en": "Professional cover and title sheet"
+      }
+    },
+    "duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "双面排印（双数页码居左，页眉按单双页）",
+        "en": "Two-sided folios and running heads"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中国图书资料分类号",
+        "en": "Library classification number"
+      }
+    },
+    "security": {
+      "type": "string",
+      "label": {
+        "zh": "密级，通常为公开",
+        "en": "Security classification, normally public"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称，如工学硕士或翻译硕士",
+        "en": "Full degree title"
+      }
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域或研究方向",
+        "en": "Research field or direction"
+      }
+    },
+    "defended": {
+      "type": "string",
+      "label": {
+        "zh": "论文答辩日期",
+        "en": "Defense date"
+      }
+    },
+    "authorized_scan": {
+      "type": "string",
+      "label": {
+        "zh": "正式《学位论文使用授权的声明》签署件PDF（未给则生成空签名表）",
+        "en": "Signed authorization PDF, if available"
+      },
+      "kind": "asset-pdf"
+    },
+    "original_scan": {
+      "type": "string",
+      "label": {
+        "zh": "正式原创性声明签署件PDF（未给则生成空签名表）",
+        "en": "Signed originality form PDF, if available"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "adviser",
+      "authorized_scan",
+      "defended",
+      "direction",
+      "major",
+      "original_scan",
+      "school",
+      "student_id",
+      "submitted"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "publications",
+      "declaration",
+      "foreword"
+    ]
+  },
+  "class": "thesis"
+}

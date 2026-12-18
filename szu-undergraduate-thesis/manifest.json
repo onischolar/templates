@@ -1,0 +1,112 @@
+{
+  "id": "szu-undergraduate-thesis",
+  "name": {
+    "zh": "深圳大学本科毕业论文（设计）",
+    "en": "Shenzhen University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于深圳大学本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and capstone projects at Shenzhen University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "深圳大学教务部本科毕业论文（设计）撰写规范及要求",
+    "url": "https://jwb.szu.edu.cn/info/1358/2010.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "abstract-en",
+    "appendix"
+  ],
+  "params": {
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "本科专业",
+        "en": "Major"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院（部）正式名称",
+        "en": "School or department"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "supervisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor’s academic title"
+      }
+    },
+    "deposit_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文日期（年、月、日）",
+        "en": "Date (year, month and day)"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      }
+    },
+    "heading_system": {
+      "type": "string",
+      "label": {
+        "zh": "标题序号体例（填 1–5；留空用数字分级的体例5）",
+        "en": "Heading scheme (enter 1–5; blank selects decimal scheme 5)"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已手签的本科诚信声明（第一页为正式签署页）",
+        "en": "Signed undergraduate integrity declaration (signed page first)"
+      },
+      "kind": "asset-pdf"
+    },
+    "ai_statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的人工智能使用声明或未使用人工智能工具声明（第一页为正式签署页）",
+        "en": "Signed declaration of AI use or non-use (signed page first)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college",
+      "major",
+      "student_id",
+      "supervisor",
+      "supervisor_title",
+      "statement_pdf",
+      "ai_statement_pdf"
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "fudan-graduate-2026",
+  "name": {
+    "zh": "复旦大学博士／硕士学位论文（2026年6月版）",
+    "en": "Fudan University graduate thesis (June 2026)"
+  },
+  "description": {
+    "zh": "适用于复旦大学学术及专业硕士、博士学位论文。",
+    "en": "For Fudan University academic and professional master’s and doctoral theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "复旦大学博士、硕士学位论文规范（2026.06修订版）",
+    "url": "https://gs.fudan.edu.cn/6b/9f/c2806a27551/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English title"
+      },
+      "setup": true
+    },
+    "degree_level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次（硕士／博士）",
+        "en": "Degree level in Chinese"
+      },
+      "setup": true
+    },
+    "degree_track": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型（学术学位／专业学位）",
+        "en": "Degree type in Chinese"
+      },
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese library classification"
+      },
+      "setup": true
+    },
+    "program_label": {
+      "type": "string",
+      "label": {
+        "zh": "同等学力人员／英文项目（如适用）",
+        "en": "Equivalent qualifications or English-language program"
+      },
+      "setup": true
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "密级及保密年限（仅涉密论文）",
+        "en": "Classification and embargo for confidential theses"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "学籍主导师姓名、职称",
+        "en": "Primary supervisor and title"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "Training unit"
+      },
+      "setup": true
+    },
+    "deposit_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文提交日期",
+        "en": "Date of submission"
+      },
+      "setup": true
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "正式封面 PDF（可选）",
+        "en": "Official cover PDF (optional)"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "封三签署声明 PDF（可选）",
+        "en": "Signed declaration and license for the back cover (optional)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "cover_pdf",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "advisor-group",
+      "declaration",
+      "publications",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "advisor-group",
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "publications",
+    "publications-blind"
+  ]
+}

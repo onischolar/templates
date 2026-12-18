@@ -1,0 +1,179 @@
+{
+  "id": "whu-journalism-graduate-thesis",
+  "name": {
+    "zh": "武汉大学新闻与传播学院研究生学位论文",
+    "en": "Wuhan University journalism and communication graduate thesis"
+  },
+  "description": {
+    "zh": "适用于武汉大学新闻与传播学院学术硕士、专业硕士和博士学位论文。",
+    "en": "For academic and professional master’s theses and doctoral dissertations at the Wuhan University School of Journalism and Communication."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-author-date",
+  "reference": {
+    "label": "武汉大学新闻与传播学院 2026 届研究生论文版式及模板",
+    "url": "https://journal.whu.edu.cn/graduate/notice/20251218qgky"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree kind"
+      },
+      "default": "academic",
+      "options": [
+        "academic",
+        "professional",
+        "doctoral"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "academic": {
+          "zh": "学术硕士",
+          "en": "Academic master’s"
+        },
+        "professional": {
+          "zh": "专业硕士",
+          "en": "Professional master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "security": {
+      "type": "string",
+      "label": {
+        "zh": "保密等级与期限",
+        "en": "Confidentiality and term"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "国际十进分类号",
+        "en": "Universal Decimal Classification"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名和职称",
+        "en": "Supervisor name and title"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科、专业名称／专业类别（领域）",
+        "en": "Discipline and field / professional degree category"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向（非专业硕士）",
+        "en": "Research direction (academic degree only)"
+      }
+    },
+    "date_zh": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期，用中文年月",
+        "en": "Completion date in Chinese"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期，用英文年月",
+        "en": "Completion date in English"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文封面作者姓名",
+        "en": "Author name on English title page"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "论文英文题名",
+        "en": "English thesis title"
+      }
+    },
+    "signed_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "已签原创新声明 PDF（第1页）",
+        "en": "Signed originality declaration PDF, first page"
+      }
+    },
+    "signed_authorization": {
+      "type": "string",
+      "label": {
+        "zh": "已签使用授权协议 PDF（第1页）",
+        "en": "Signed license form PDF, first page"
+      }
+    },
+    "duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "双面印制，绪论从右页起",
+        "en": "Duplex print: start the main text on a recto"
+      }
+    },
+    "external_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师姓名及职称（仅专业硕士）",
+        "en": "External supervisor and title (professional master’s only)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "author_en",
+      "signed_declaration",
+      "signed_authorization",
+      "external_supervisor"
+    ],
+    "privateSlots": [
+      "publications",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "innovations",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "acknowledgements"
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "bnu-water-academic",
+  "name": {
+    "zh": "北京师范大学水科学研究院学术学位论文",
+    "en": "BNU College of Water Sciences academic thesis"
+  },
+  "description": {
+    "zh": "适用于北京师范大学水科学研究院学术硕士、博士学位论文。",
+    "en": "For academic master’s and doctoral theses at the College of Water Sciences, Beijing Normal University."
+  },
+  "reference": {
+    "label": "水科学研究院现行论文格式要求",
+    "url": "https://cws.bnu.edu.cn/xwzx/cyxz/jxpy/9a0578c36fc74d3bb4e7a7dee1246743.htm"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "English author name"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名及职称",
+        "en": "Supervisor name and title in English"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline"
+      }
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "完成年月",
+        "en": "Completion date"
+      }
+    },
+    "submitted_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文完成年月",
+        "en": "Completion date in English"
+      }
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位名称",
+        "en": "Degree in English"
+      }
+    },
+    "signed_statement": {
+      "type": "string",
+      "label": {
+        "zh": "真实亲签声明",
+        "en": "Genuine signed declaration"
+      },
+      "kind": "asset-pdf"
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "学术博士（否则学术硕士）",
+        "en": "Academic doctorate"
+      }
+    },
+    "spine_only": {
+      "type": "boolean",
+      "label": {
+        "zh": "另导博士书脊",
+        "en": "Export doctoral spine only"
+      }
+    },
+    "spine_width_mm": {
+      "type": "number",
+      "label": {
+        "zh": "印厂提供的净宽（毫米）",
+        "en": "Actual spine width (mm)"
+      }
+    },
+    "committee_pdf": {
+      "label": {
+        "zh": "真实答辩委员会名单PDF（具名定稿最后，亦可用论文的名单表格）",
+        "en": "Original thesis committee PDF, or supply the real committee table in the manuscript"
+      },
+      "type": "string",
+      "kind": "asset-pdf"
+    },
+    "figures_and_tables": {
+      "label": {
+        "zh": "显示图目录及表目录",
+        "en": "Display lists of figures and tables"
+      },
+      "type": "boolean"
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会真实名单：每行 职务｜姓名｜工作单位｜职称｜导师类型",
+        "en": "One committee member per line: role | name | affiliation | title | supervisor type"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_en",
+      "supervisor",
+      "supervisor_en",
+      "student_id",
+      "submitted",
+      "submitted_en",
+      "signed_statement",
+      "committee_pdf",
+      "committee"
+    ],
+    "privateSlots": [
+      "committee",
+      "publications",
+      "acknowledgements",
+      "identity"
+    ]
+  }
+}

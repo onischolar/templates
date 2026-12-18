@@ -1,0 +1,123 @@
+{
+  "id": "foreign-economics-and-management-cn-submission",
+  "name": {
+    "zh": "《外国经济与管理》投稿稿",
+    "en": "Foreign Economics and Management Submission"
+  },
+  "description": {
+    "zh": "适用于《外国经济与管理》的中文论文投稿。",
+    "en": "For Chinese-language submissions to Foreign Economics and Management."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "上海财经大学期刊社投稿指南与论文模板",
+    "url": "https://wjgl.sufe.edu.cn/J/WJGL/Menu/32"
+  },
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "params": {
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "label": {
+        "zh": "review 仅输出匿名正文；final 同时输出单独作者信息页",
+        "en": "review exports only the anonymous main text; final also includes the separate author page"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（选填，无需加破折号）",
+        "en": "Optional Chinese subtitle without a leading dash"
+      }
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题（选填，无需加破折号）",
+        "en": "Optional English subtitle without a leading dash"
+      }
+    },
+    "date_received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿或投稿日期（有则填）",
+        "en": "Date received or submitted, when available"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目名称与编号",
+        "en": "Funding names and grant numbers"
+      }
+    },
+    "biography": {
+      "type": "string",
+      "label": {
+        "zh": "按署名顺序填写作者简介，并标明通信作者",
+        "en": "Author biographies in byline order; identify the corresponding author"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址、邮编、电话及邮箱",
+        "en": "Correspondence address, postcode, phone and email"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文总字数（可选）",
+        "en": "Manuscript word count, optional"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号（未填使用 F270）",
+        "en": "Chinese Library Classification number, defaults to F270"
+      }
+    },
+    "figure_sources": {
+      "type": "string",
+      "label": {
+        "zh": "图的资料来源，按图号逐行填写，未填的表号留空行",
+        "en": "Figure data sources by figure number, with blank lines for omitted numbers"
+      }
+    },
+    "table_sources": {
+      "type": "string",
+      "label": {
+        "zh": "表的资料来源，按表号逐行填写，未填的表号留空行",
+        "en": "Table data sources by table number, with blank lines for omitted numbers"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "biography",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "author-contact",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ]
+}

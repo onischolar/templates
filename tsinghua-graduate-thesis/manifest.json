@@ -1,0 +1,258 @@
+{
+  "id": "tsinghua-graduate-thesis",
+  "name": {
+    "zh": "清华大学研究生学位论文",
+    "en": "Tsinghua University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于清华大学硕士学位论文和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at Tsinghua University."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "清华大学研究生学位论文写作指南（2025年3月版）",
+    "url": "https://www.dhs.tsinghua.edu.cn/wp-content/uploads/2023/12/2025032107444819.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科／专业",
+        "en": "Discipline"
+      },
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类／专业学位类别",
+        "en": "Degree field"
+      },
+      "setup": true
+    },
+    "degree_title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位名称",
+        "en": "English degree name"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "deposit_date": {
+      "type": "string",
+      "label": {
+        "zh": "中文成文日期（汉字）",
+        "en": "Chinese date in characters"
+      },
+      "setup": true
+    },
+    "deposit_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文成文日期",
+        "en": "English date"
+      },
+      "setup": true
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位；不选为硕士",
+        "en": "Doctoral dissertation (unchecked for master)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位；不选为学术学位",
+        "en": "Professional degree (unchecked for academic)"
+      }
+    },
+    "arts_master": {
+      "type": "boolean",
+      "label": {
+        "zh": "文学类学术硕士（英文 Master of Arts），仅硕士学术学位适用",
+        "en": "Academic Master of Arts (master degree only)"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称的英文写法",
+        "en": "Supervisor name and title in English"
+      }
+    },
+    "joint_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "已备案的副导师或联合导师姓名及职称",
+        "en": "Approved associate or joint supervisor name and title"
+      }
+    },
+    "joint_supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "已备案的副导师或联合导师英文姓名及职称",
+        "en": "Approved associate or joint supervisor name and title in English"
+      }
+    },
+    "joint_role": {
+      "type": "string",
+      "label": {
+        "zh": "副指导教师或联合指导教师的正式称谓",
+        "en": "Approved associate or joint supervisor designation"
+      }
+    },
+    "authorization_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校正式授权声明 PDF 附件文件名（使用已签件时填写）",
+        "en": "Filename of the official authorization PDF, signed when applicable"
+      }
+    },
+    "team": {
+      "type": "string",
+      "label": {
+        "zh": "指导小组名单，每行 姓名｜职称｜单位",
+        "en": "Advisory group, one name｜title｜institution per line"
+      }
+    },
+    "reviewers": {
+      "type": "string",
+      "label": {
+        "zh": "公开评阅人，每行 姓名｜职称｜单位；全隐名时留空",
+        "en": "Public reviewers, one name｜title｜institution per line; omit when none"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会名单，每行 角色｜姓名｜职称｜单位",
+        "en": "Defense committee, one role｜name｜title｜institution per line"
+      }
+    },
+    "list_of_figures": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成插图清单",
+        "en": "Include list of figures"
+      }
+    },
+    "list_of_tables": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成附表清单",
+        "en": "Include list of tables"
+      }
+    },
+    "blind_cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "院系要求的匿名封面 PDF 附件文件名；没有指定封面可留空",
+        "en": "Filename of the institution-approved blind cover PDF, if required"
+      }
+    },
+    "blind_hide_supervisor_explicit": {
+      "type": "boolean",
+      "label": {
+        "zh": "按院系通知，在隐名稿封面用“导师隐名”标示；无要求时不选",
+        "en": "Print the approved supervisor-anonymity marker if required by the department"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已亲笔签署的正式声明 PDF 文件名，保留原件；仅需签名页时不要重复提供",
+        "en": "Filename of the official hand-signed declaration PDF"
+      }
+    },
+    "secret_level": {
+      "type": "string",
+      "label": {
+        "zh": "学校核定的密级，非涉密留空",
+        "en": "Institution-approved confidentiality classification, if applicable"
+      }
+    },
+    "secret_year": {
+      "type": "string",
+      "label": {
+        "zh": "学校核定的保密年限，非涉密留空",
+        "en": "Institution-approved confidentiality duration, if applicable"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "school",
+      "supervisor",
+      "supervisor_en",
+      "joint_supervisor",
+      "joint_supervisor_en",
+      "joint_role",
+      "authorization_pdf",
+      "team",
+      "reviewers",
+      "committee",
+      "declaration_pdf",
+      "deposit_date",
+      "deposit_date_en"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "biography",
+      "publications",
+      "supervisor-comments",
+      "advisory-comments",
+      "defense-decision",
+      "private-supplements",
+      "ai-disclosure"
+    ]
+  },
+  "class": "thesis",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "declaration",
+    "biography",
+    "publications",
+    "publications-blind",
+    "supervisor-comments",
+    "advisory-comments",
+    "defense-decision",
+    "ai-disclosure",
+    "ai-disclosure-blind",
+    "private-supplements"
+  ]
+}

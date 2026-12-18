@@ -1,0 +1,158 @@
+{
+  "id": "pku-graduate-thesis",
+  "name": {
+    "zh": "北京大学研究生学位论文",
+    "en": "Peking University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于北京大学硕士学位论文和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at Peking University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "北京大学研究生院学位论文模板及现行终稿提交要求",
+    "url": "https://grs.pku.edu.cn/xwgz11/xwsy11/bsxw111/gztz09/59697373f2ba40acbc95918ac3fb9d36.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "setup": true
+    },
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型（学术学位／专业学位）",
+        "en": "Degree type (学术学位 / 专业学位)"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "专业／一级学科",
+        "en": "Major / primary discipline"
+      },
+      "setup": true
+    },
+    "secondary_discipline": {
+      "type": "string",
+      "label": {
+        "zh": "二级学科（匿名评阅）",
+        "en": "Secondary discipline (blind review)"
+      },
+      "setup": true
+    },
+    "research_direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research area"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "review_number": {
+      "type": "string",
+      "label": {
+        "zh": "评阅论文编号",
+        "en": "Review manuscript number"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor name and title"
+      },
+      "setup": true
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名",
+        "en": "Supervisor name in English"
+      },
+      "setup": true
+    },
+    "deposit_date": {
+      "type": "string",
+      "label": {
+        "zh": "成文日期（汉字）",
+        "en": "Date in Chinese characters"
+      },
+      "setup": true
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校正式封面和版权页，合成两页 PDF 后填写附件名",
+        "en": "Filename of the two-page PDF containing the official cover and copyright page"
+      },
+      "kind": "asset-pdf"
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文；不选为硕士",
+        "en": "Doctoral dissertation (unchecked for master’s thesis)"
+      }
+    },
+    "blind_cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "院系正式匿名封面 PDF 附件文件名，可留空",
+        "en": "Filename of the institution-approved blind cover PDF, if supplied"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "school",
+      "student_id",
+      "research_direction",
+      "supervisor",
+      "supervisor_en",
+      "deposit_date",
+      "cover_pdf"
+    ],
+    "privateSlots": [
+      "copyright",
+      "acknowledgements",
+      "declaration",
+      "biography",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

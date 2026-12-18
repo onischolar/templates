@@ -1,0 +1,140 @@
+{
+  "id": "control-and-decision-cn-submission",
+  "name": {
+    "zh": "《控制与决策》投稿",
+    "en": "Control and Decision Manuscript"
+  },
+  "description": {
+    "zh": "适用于《控制与决策》的投稿初稿和录用后的终稿。",
+    "en": "For initial submissions and accepted manuscripts for Control and Decision."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《控制与决策》编辑部初稿和终稿模板",
+    "url": "https://kzyjc.alljournals.cn/kzyjc/news/view/20161231030247369"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5.csl",
+  "params": {
+    "accepted": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "录用终稿（初次投稿请关闭此项或打开匿名评审）",
+        "en": "Accepted manuscript (turn off or enable blind review for initial submission)"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification number"
+      }
+    },
+    "article_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码（如 A）",
+        "en": "Article document code, such as A"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉用的论文短题",
+        "en": "Short running title"
+      }
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "编辑部给出的卷号",
+        "en": "Editor-assigned volume"
+      }
+    },
+    "issue": {
+      "type": "string",
+      "label": {
+        "zh": "编辑部给出的期号",
+        "en": "Editor-assigned issue"
+      }
+    },
+    "pub_date_cn": {
+      "type": "string",
+      "label": {
+        "zh": "编辑部给出的出版年月（中文）",
+        "en": "Editor-assigned publication date in Chinese"
+      }
+    },
+    "pub_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "编辑部给出的出版年月（英文）",
+        "en": "Editor-assigned publication date in English"
+      }
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "编辑部正式分配的 DOI",
+        "en": "Editor-assigned DOI"
+      }
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期（仅填期刊确认日期）",
+        "en": "Confirmed date received"
+      }
+    },
+    "accepted_date": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期（仅填期刊确认日期）",
+        "en": "Confirmed date accepted"
+      }
+    },
+    "editor": {
+      "type": "string",
+      "label": {
+        "zh": "编辑部通知的责任编委",
+        "en": "Assigned handling editor"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目及批准号",
+        "en": "Funding and grant numbers"
+      }
+    },
+    "cite_as": {
+      "type": "string",
+      "label": {
+        "zh": "编辑部确认的论文引用信息",
+        "en": "Editor-approved citation for this article"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "editor",
+      "funding",
+      "cite_as"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "biography",
+    "acknowledgements"
+  ]
+}

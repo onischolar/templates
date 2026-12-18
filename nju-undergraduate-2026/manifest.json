@@ -1,0 +1,119 @@
+{
+  "id": "nju-undergraduate-2026",
+  "name": {
+    "zh": "南京大学本科毕业论文（设计）",
+    "en": "Nanjing University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于南京大学本科毕业论文（设计）。",
+    "en": "For Nanjing University undergraduate theses and capstone projects."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "南京大学本科毕业论文（设计）",
+    "url": "https://jw.nju.edu.cn/a9/86/c24683a633222/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Discipline"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "deposit_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "论文提交日期",
+        "en": "Date of submission"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "年级",
+        "en": "Cohort"
+      }
+    },
+    "school": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "院系",
+        "en": "School or department"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "正式封面 PDF（可选）",
+        "en": "Official cover PDF (optional)"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签诚信承诺书 PDF",
+        "en": "Signed front-matter forms PDF"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "supervisor_en",
+      "author_en",
+      "cover_pdf",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "publications"
+  ]
+}

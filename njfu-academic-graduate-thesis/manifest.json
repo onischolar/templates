@@ -1,0 +1,193 @@
+{
+  "id": "njfu-academic-graduate-thesis",
+  "name": {
+    "zh": "南京林业大学学术学位研究生论文",
+    "en": "Nanjing Forestry University Academic Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于南京林业大学博士和学术型硕士学位论文。",
+    "en": "For doctoral and academic master’s theses at Nanjing Forestry University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南京林业大学研究生院博士及学术型硕士定稿排版格式",
+    "url": "https://gsnfu.njfu.edu.cn/xwgz/xwsy/20230322/i269231.html"
+  },
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Library classification number"
+      }
+    },
+    "degree_code": {
+      "type": "string",
+      "label": {
+        "zh": "学位代码",
+        "en": "Degree code"
+      }
+    },
+    "security": {
+      "type": "string",
+      "label": {
+        "zh": "密级（公开填 GK，限制填 XZ）",
+        "en": "Security classification (GK or XZ)"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿学号",
+        "en": "Student number for named copy"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Discipline"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿指导教师",
+        "en": "Supervisor for named copy"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期（如二〇二六年十二月）",
+        "en": "Cover date"
+      }
+    },
+    "ack_date": {
+      "type": "string",
+      "label": {
+        "zh": "致谢落款日期",
+        "en": "Acknowledgments date"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校签发封面 PDF 第一页",
+        "en": "Official cover PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校签署声明 PDF 第一页",
+        "en": "Official signed declaration PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文",
+        "en": "Doctoral thesis"
+      },
+      "default": false
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "博士稿 UDC 分类号",
+        "en": "Doctoral UDC classification"
+      }
+    },
+    "blind_innovation": {
+      "type": "string",
+      "label": {
+        "zh": "博士盲审自评：限三项创新点，勿写作者及导师姓名",
+        "en": "Doctoral blind self-assessment: up to three anonymized innovations"
+      }
+    },
+    "blind_results": {
+      "type": "string",
+      "label": {
+        "zh": "博士盲审自评：按序号、题名、刊物、发表、获奖、论文章节、备注填写，每项一行，各列用 | 分隔；请勿填作者姓名",
+        "en": "Doctoral blind assessment: one result per line, seven columns separated by |, no author names"
+      }
+    },
+    "blind_limitations": {
+      "type": "string",
+      "label": {
+        "zh": "博士盲审自评：论文的不足，请勿填身份信息",
+        "en": "Doctoral blind self-assessment: limitations, without identifying information"
+      }
+    },
+    "print_jacket": {
+      "type": "boolean",
+      "label": {
+        "zh": "只输出一页横向印刷护封（封底、书脊、封面）",
+        "en": "Export only the one-sheet jacket for printing (back, spine, and front)"
+      },
+      "default": false
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "印刷书脊：学院名称",
+        "en": "Print spine: school or college"
+      }
+    },
+    "spine_year": {
+      "type": "string",
+      "label": {
+        "zh": "印刷书脊：四位数字年份",
+        "en": "Print spine: four-digit year"
+      }
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "body",
+    "publications",
+    "publications-blind",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "cover_pdf",
+      "declaration_pdf",
+      "ack_date",
+      "college",
+      "print_jacket",
+      "spine_year"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18"
+}

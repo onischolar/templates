@@ -1,0 +1,69 @@
+{
+  "id": "tourism-tribune-submission",
+  "name": {
+    "zh": "《旅游学刊》投稿稿",
+    "en": "Tourism Tribune Submission"
+  },
+  "description": {
+    "zh": "适用于《旅游学刊》的中文论文投稿。",
+    "en": "For Chinese-language submissions to Tourism Tribune."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《旅游学刊》编辑部投稿须知",
+    "url": "https://lyxk.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E6%A0%B8%E7%89%A9%E7%90%86%E8%AF%84%E8%AE%BA/%E5%8E%9F%E5%AD%90%E6%A0%B8%E7%89%A9%E7%90%86%E8%AF%84%E8%AE%BA.csl",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "中文基金项目全称及批准号",
+        "en": "Funding bodies and grant numbers in Chinese"
+      }
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "与中文对应的英文基金项目全称及批准号",
+        "en": "Matching English funding bodies and grant numbers"
+      }
+    },
+    "biography": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介与通讯作者联系方式（仅具名稿）",
+        "en": "Author bios and corresponding author details for the named manuscript"
+      }
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "label": {
+        "zh": "初投保持 review（匿名）；备稿可用 final（具名）",
+        "en": "Use review for anonymous initial manuscripts and final for the named revision"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "biography"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "biography"
+  ]
+}

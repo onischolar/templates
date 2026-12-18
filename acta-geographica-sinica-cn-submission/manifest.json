@@ -1,0 +1,141 @@
+{
+  "id": "acta-geographica-sinica-cn-submission",
+  "name": {
+    "zh": "《地理学报》中文论文投稿",
+    "en": "Acta Geographica Sinica Chinese-language Submission"
+  },
+  "description": {
+    "zh": "适用于《地理学报》的中文学术论文投稿。",
+    "en": "For Chinese-language manuscripts submitted to Acta Geographica Sinica."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9C%B0%E7%90%86%E5%AD%A6%E6%8A%A5/%E5%9C%B0%E7%90%86%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《地理学报》官网模板文章与投稿须知",
+    "url": "https://www.geog.com.cn/CN/column/column2270.shtml"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "副标题（单独一行）",
+        "en": "Subtitle on its own line"
+      }
+    },
+    "editor_layout": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "仅编辑部已确认期刊编排时启用",
+        "en": "Enable for editorially confirmed production formatting"
+      }
+    },
+    "volume": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的卷号",
+        "en": "Confirmed volume"
+      }
+    },
+    "issue": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的期号",
+        "en": "Confirmed issue"
+      }
+    },
+    "date_zh": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的中文出版年月",
+        "en": "Confirmed publication date in Chinese"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的英文出版年月",
+        "en": "Confirmed publication date in English"
+      }
+    },
+    "first_page": {
+      "type": "number",
+      "default": 0,
+      "label": {
+        "zh": "编辑部确认的起始页码（0 留空）",
+        "en": "Confirmed first printed page (0 leaves blank)"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的页眉短标题",
+        "en": "Confirmed running title"
+      }
+    },
+    "doi": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "正式 DOI",
+        "en": "Editor-assigned DOI"
+      }
+    },
+    "received": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已确认的收稿日期",
+        "en": "Confirmed received date"
+      }
+    },
+    "revised": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已确认的修订日期",
+        "en": "Confirmed revision date"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "funding",
+    "funding-en",
+    "author-bio",
+    "corresponding-bio",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "funding-en",
+      "author-bio",
+      "corresponding-bio",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "running_title",
+      "volume",
+      "issue",
+      "date_zh",
+      "date_en",
+      "first_page",
+      "received",
+      "revised",
+      "doi"
+    ]
+  }
+}

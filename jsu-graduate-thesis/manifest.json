@@ -1,0 +1,177 @@
+{
+  "id": "jsu-graduate-thesis",
+  "name": {
+    "zh": "江苏大学硕士、博士学位论文",
+    "en": "Jiangsu University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于江苏大学硕士、博士学位论文。",
+    "en": "For Jiangsu University master’s and doctoral theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "江苏大学研究生院研究生学位论文撰写格式要求",
+    "url": "https://yjsy.ujs.edu.cn/__local/C/84/B8/DC94BB722F487D557358252B146_2EC72683_4DEDB.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "publications",
+    "appendix"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "论文英文题名",
+        "en": "English title"
+      }
+    },
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次（填“博士”或“硕士”，留空按硕士）",
+        "en": "Degree level (博士 or 硕士)"
+      }
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位的英文名称",
+        "en": "Degree name in English"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "研究生学号",
+        "en": "Student ID"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese classification number"
+      }
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "论文密级",
+        "en": "Confidentiality class"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC分类号",
+        "en": "UDC number"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科（专业）名称",
+        "en": "Discipline"
+      }
+    },
+    "discipline_en": {
+      "type": "string",
+      "label": {
+        "zh": "学科（专业）英文名称",
+        "en": "Discipline in English"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称（英文）",
+        "en": "Supervisor and title in English"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "研究生英文姓名",
+        "en": "Author name in English"
+      }
+    },
+    "deposit_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文提交日期",
+        "en": "Submission date"
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文答辩日期",
+        "en": "Defense date"
+      }
+    },
+    "award_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予学位日期",
+        "en": "Degree award date"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校统一印制封面的PDF（首页为正式封面）",
+        "en": "University-issued cover PDF (official cover first)"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的原创性声明和版权使用授权书PDF（首页为正式签署页）",
+        "en": "Signed originality and copyright authorization PDF (signed page first)"
+      },
+      "kind": "asset-pdf"
+    },
+    "ai_statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "需纳入提交件的本人已签署AI声明PDF（首页）",
+        "en": "Include any required signed AI declaration PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "supervisor_en",
+      "author_en",
+      "cover_pdf",
+      "statement_pdf",
+      "ai_statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

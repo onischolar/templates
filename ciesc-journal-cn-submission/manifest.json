@@ -1,0 +1,94 @@
+{
+  "id": "ciesc-journal-cn-submission",
+  "name": {
+    "zh": "《化工学报》中文论文投稿",
+    "en": "CIESC Journal Chinese-language Manuscript Submission"
+  },
+  "description": {
+    "zh": "适用于《化工学报》的中文学术论文投稿。",
+    "en": "For Chinese-language manuscripts submitted to CIESC Journal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "《化工学报》编辑部论文模板及最新著录规则",
+    "url": "https://www.hgxb.com.cn/"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "文章类型（如研究论文、综述与专论）",
+        "en": "Article type, e.g. research article or review"
+      }
+    },
+    "revised_manuscript": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "上传修改稿时开启（仅印已确认日期及 DOI）",
+        "en": "Enable for a revised manuscript with confirmed dates and DOI"
+      }
+    },
+    "received": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的收稿日期",
+        "en": "Editor-confirmed received date"
+      }
+    },
+    "revised": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的修回日期",
+        "en": "Editor-confirmed revised date"
+      }
+    },
+    "doi": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "对应稿件编号的正式 DOI",
+        "en": "Confirmed DOI matching the manuscript record"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "funding",
+    "corresponding-bio",
+    "first-author-bio",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "notation",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "corresponding-bio",
+      "first-author-bio",
+      "funding",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "received",
+      "revised",
+      "doi"
+    ]
+  }
+}

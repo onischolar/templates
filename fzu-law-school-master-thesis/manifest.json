@@ -1,0 +1,193 @@
+{
+  "id": "fzu-law-school-master-thesis",
+  "name": {
+    "zh": "福州大学法学院硕士学位论文",
+    "en": "Fuzhou University School of Law Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于福州大学法学院法学硕士和法律硕士学位论文。",
+    "en": "For academic law master’s and Juris Master theses at Fuzhou University School of Law."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-note",
+  "reference": {
+    "label": "福州大学法学院2026年9月硕士学位论文写作规范",
+    "url": "https://law.fzu.edu.cn/fuzhoudaxuefaxueyuanshuoshixueweilunwenxiezuoguifan2026nian9yuexiudingban.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree kind"
+      },
+      "default": "academic",
+      "options": [
+        "academic",
+        "professional"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "academic": {
+          "zh": "法学硕士（学术学位）",
+          "en": "Academic master’s in law"
+        },
+        "professional": {
+          "zh": "法律硕士（专业学位）",
+          "en": "Juris Master (professional degree)"
+        }
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校正式封面PDF（首页）",
+        "en": "Official university cover PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的原创性声明及使用授权PDF第一页（只有一页则只填此项）",
+        "en": "First page of the signed originality and authorization PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "Classification"
+      }
+    },
+    "archive_no": {
+      "type": "string",
+      "label": {
+        "zh": "收藏编号",
+        "en": "Archive number"
+      }
+    },
+    "thesis_no": {
+      "type": "string",
+      "label": {
+        "zh": "编号",
+        "en": "Thesis number"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业（仅法学硕士）",
+        "en": "Discipline (academic law master’s only)"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research area"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师及职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "assistant_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "协助导师及职称（没有则留空）",
+        "en": "Co-supervisor and title (leave blank if none)"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院",
+        "en": "School"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会主席",
+        "en": "Defense committee chair"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文提交日期（年、月）",
+        "en": "Submission date (year and month)"
+      }
+    },
+    "compact_references": {
+      "type": "boolean",
+      "label": {
+        "zh": "参考文献较少时改用分类顺序连排（不显示类标题）",
+        "en": "Number references continuously in category order without category headings"
+      }
+    },
+    "statement_pdf_second": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "已签声明的第二页（如有，请单独保存为一页PDF）",
+        "en": "Second signed declaration page, if any (supply as a separate one-page PDF)"
+      }
+    },
+    "research_type": {
+      "type": "string",
+      "label": {
+        "zh": "法律硕士论文类型（专题研究、调研报告或案例分析）",
+        "en": "Thesis type: research, survey or case analysis"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "cover_pdf",
+      "statement_pdf",
+      "student_id",
+      "thesis_no",
+      "supervisor",
+      "assistant_supervisor",
+      "chair",
+      "statement_pdf_second"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

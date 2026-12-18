@@ -1,0 +1,99 @@
+{
+  "id": "journal-of-ship-mechanics-submission",
+  "name": {
+    "zh": "《船舶力学》论文投稿",
+    "en": "Journal of Ship Mechanics Manuscript Submission"
+  },
+  "description": {
+    "zh": "适用于《船舶力学》的中文或英文论文投稿。",
+    "en": "For Chinese or English manuscripts submitted to the Journal of Ship Mechanics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "《船舶力学》官网下载中心置顶论文模板",
+    "url": "https://cblx.cbpt.cnki.net/portal/journal/portal/client/index"
+  },
+  "params": {
+    "manuscript_language": {
+      "type": "string",
+      "default": "zh",
+      "label": {
+        "zh": "中文稿填 zh；英文稿填 en（中文摘要置于末尾）",
+        "en": "Enter zh for Chinese or en for English (Chinese summary at end)"
+      }
+    },
+    "title_zh": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "英文稿末尾的中文题名",
+        "en": "Chinese title for the end of an English manuscript"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "doc_code": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document identifier"
+      }
+    },
+    "doi": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部已正式分配的 DOI",
+        "en": "DOI assigned by the editor"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者的真实收件地址",
+        "en": "Corresponding author’s full postal address"
+      }
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者的联系电话",
+        "en": "Corresponding author’s telephone"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "funding",
+    "author-bio",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "author-bio",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "correspondence_address",
+      "correspondence_phone",
+      "doi"
+    ]
+  }
+}

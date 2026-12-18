@@ -1,0 +1,86 @@
+{
+  "id": "shu-undergraduate-thesis",
+  "name": {
+    "zh": "上海大学本科毕业论文（设计）",
+    "en": "Shanghai University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于上海大学本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and capstone projects at Shanghai University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海大学本科生院本科毕业论文（设计）格式模板",
+    "url": "https://cj.shu.edu.cn/DataInterface/%E4%B8%8A%E6%B5%B7%E5%A4%A7%E5%AD%A6%E6%9C%AC%E7%A7%91%E6%AF%95%E4%B8%9A%E8%AE%BA%E6%96%87%EF%BC%88%E8%AE%BE%E8%AE%A1%EF%BC%89%E6%92%B0%E5%86%99%E6%A0%BC%E5%BC%8F%E6%A8%A1%E6%9D%BF.pdf"
+  },
+  "slotOrder": [
+    "ai-disclosure",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "period": {
+      "type": "string",
+      "label": {
+        "zh": "起讫日期",
+        "en": "Project start and end dates"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "本人和导师已签署的原创性与使用授权（第一页为正式签署页）",
+        "en": "Signed originality declaration and authorization (signed page first)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college",
+      "major",
+      "student_id",
+      "supervisor",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "ai-disclosure",
+      "acknowledgements"
+    ]
+  }
+}

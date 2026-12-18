@@ -1,0 +1,169 @@
+{
+  "id": "ucas-undergraduate",
+  "name": {
+    "zh": "中国科学院大学本科毕业论文（设计）",
+    "en": "University of Chinese Academy of Sciences undergraduate thesis and design"
+  },
+  "description": {
+    "zh": "适用于中国科学院大学本科毕业论文（设计）。",
+    "en": "For University of Chinese Academy of Sciences undergraduate theses and capstone projects."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "本科部毕业论文（设计）撰写规范指导意见（2023年10月修订）",
+    "url": "https://bkjy.ucas.ac.cn/index.php/jyjx/pyhj/3943-2018-03-16-03-03-31"
+  },
+  "params": {
+    "degree_field": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree field in Chinese"
+      }
+    },
+    "degree_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文学位学科门类（如 Science 或 Engineering）",
+        "en": "Degree field after Bachelor of (e.g. Science or Engineering)"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文姓名",
+        "en": "Author’s English name"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "导师姓名与职称",
+        "en": "Supervisor and academic title"
+      }
+    },
+    "supervisor_unit": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "导师工作单位",
+        "en": "Supervisor’s institution"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文导师姓名与职称",
+        "en": "English name and title of supervisor"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline"
+      }
+    },
+    "discipline_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文学科专业",
+        "en": "English discipline name"
+      }
+    },
+    "school": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院（系）全称",
+        "en": "Full name of department or school"
+      }
+    },
+    "school_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文学院（系）全称",
+        "en": "Full name of department or school in English"
+      }
+    },
+    "deposit_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "提交日期（年、月）",
+        "en": "Submission year and month"
+      }
+    },
+    "deposit_date_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文提交日期（月、年）",
+        "en": "Submission month and year in English"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "正式封面 PDF（可选）",
+        "en": "Official print-cover PDF (optional)"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "已签原创性与使用授权声明 PDF",
+        "en": "Signed originality and use authorization forms PDF"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_en",
+      "supervisor",
+      "supervisor_unit",
+      "supervisor_en",
+      "school",
+      "school_en",
+      "cover_pdf",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

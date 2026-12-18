@@ -1,0 +1,129 @@
+{
+  "id": "china-civil-engineering-journal-submission",
+  "name": {
+    "zh": "《土木工程学报》论文投稿",
+    "en": "China Civil Engineering Journal Manuscript Submission"
+  },
+  "description": {
+    "zh": "适用于《土木工程学报》的中文学术论文投稿。",
+    "en": "For Chinese-language manuscripts submitted to China Civil Engineering Journal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "《土木工程学报》下载中心的内容模板",
+    "url": "https://js.cstam.org.cn/tmgcxb/list/download_center"
+  },
+  "params": {
+    "editor_layout": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "仅编辑部要求编排卷期时开启",
+        "en": "Enable only when editorial production values are confirmed"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "页脚短题（可空）",
+        "en": "Short running title (optional)"
+      }
+    },
+    "editorial_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的出版年月",
+        "en": "Editor-confirmed publication date"
+      }
+    },
+    "volume": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的卷号",
+        "en": "Editor-confirmed volume"
+      }
+    },
+    "issue": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的期号",
+        "en": "Editor-confirmed issue"
+      }
+    },
+    "article_number": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的文章编号",
+        "en": "Editor-assigned article number"
+      }
+    },
+    "doi": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的 DOI",
+        "en": "Editor-assigned DOI"
+      }
+    },
+    "received": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的收稿日期",
+        "en": "Editor-confirmed received date"
+      }
+    },
+    "doc_code": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document identifier"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "funding",
+    "first-author-bio",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "author-bio"
+  ],
+  "review": {
+    "privateSlots": [
+      "funding",
+      "first-author-bio",
+      "author-bio",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "running_title",
+      "editorial_date",
+      "volume",
+      "issue",
+      "article_number",
+      "doi",
+      "received"
+    ]
+  }
+}

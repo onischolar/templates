@@ -1,0 +1,75 @@
+{
+  "id": "acta-optica-sinica-print-research-submission",
+  "name": {
+    "zh": "《光学学报》纸刊研究论文投稿",
+    "en": "Acta Optica Sinica (Print) Research Submission"
+  },
+  "description": {
+    "zh": "适用于《光学学报》纸刊的研究论文投稿。",
+    "en": "For research submissions to the print edition of Acta Optica Sinica."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《光学学报》纸刊投稿模板下载",
+    "url": "https://www.opticsjournal.net/j/gxxb/news/pt120618000033lhnkq.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B%E7%90%86%E8%AE%BA%E4%B8%8E%E5%AE%9E%E8%B7%B5/%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B%E7%90%86%E8%AE%BA%E4%B8%8E%E5%AE%9E%E8%B7%B5.csl",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document designation"
+      },
+      "default": "A"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目名称及基金号",
+        "en": "Funding programs and grant numbers"
+      }
+    },
+    "long_abstract_only": {
+      "type": "boolean",
+      "label": {
+        "zh": "仅导出供单独上传的英文长摘要",
+        "en": "Export only the separate extended English abstract"
+      },
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "supervisor-biography",
+      "innovation"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "biography",
+    "supervisor-biography",
+    "innovation",
+    "aigc-statement",
+    "long-abstract-en"
+  ]
+}

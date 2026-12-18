@@ -1,0 +1,110 @@
+{
+  "id": "transactions-china-electrotechnical-society-cn-submission",
+  "name": {
+    "zh": "《电工技术学报》中文论文投稿",
+    "en": "Transactions of China Electrotechnical Society Chinese-language Submission"
+  },
+  "description": {
+    "zh": "适用于《电工技术学报》的中文学术论文投稿。",
+    "en": "For Chinese-language manuscripts submitted to Transactions of China Electrotechnical Society."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "中国电工技术学会《电工技术学报》论文模板与写作注意事项",
+    "url": "https://www.cesmedia.cn/xhtml/folder/19030585-1.htm"
+  },
+  "params": {
+    "received": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的收稿日期（YYYY-MM-DD）",
+        "en": "Confirmed received date (YYYY-MM-DD)"
+      }
+    },
+    "revised": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部确认的修回日期（YYYY-MM-DD）",
+        "en": "Confirmed revised date (YYYY-MM-DD)"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "editor_layout": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "仅编辑部确认需录用排版时开启",
+        "en": "Enable only for editorially approved production-style layout"
+      }
+    },
+    "volume": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部已确认的卷号",
+        "en": "Editor-confirmed volume"
+      }
+    },
+    "doi": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部已确认的 DOI",
+        "en": "Editor-confirmed DOI"
+      }
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "编辑部已确认的年份",
+        "en": "Editor-confirmed publication year"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "页眉用的正式短题",
+        "en": "Running title"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "funding",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-bio"
+  ],
+  "review": {
+    "privateFields": [
+      "volume",
+      "year",
+      "running_title",
+      "doi",
+      "received",
+      "revised"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "author-bio"
+    ]
+  }
+}

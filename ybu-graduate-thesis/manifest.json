@@ -1,0 +1,183 @@
+{
+  "id": "ybu-graduate-thesis",
+  "name": {
+    "zh": "延边大学研究生学位论文",
+    "en": "Yanbian University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于延边大学硕士学位论文和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at Yanbian University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF.csl",
+  "reference": {
+    "label": "延边大学博/硕士学位论文撰写规范",
+    "url": "https://mppa.ybu.edu.cn/info/1020/1084.htm"
+  },
+  "params": {
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文；不选为硕士",
+        "en": "Doctoral dissertation (unchecked for master’s thesis)"
+      }
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位门类，如工学、文学",
+        "en": "Degree field, e.g. 工学 or 文学"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "封面英文题名",
+        "en": "English title for the cover"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题，可留空",
+        "en": "Chinese subtitle, if any"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "封面和扉页的中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "扉页的国际十进分类号",
+        "en": "Universal Decimal Classification"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "学校核定的密级及期限，公开留空",
+        "en": "Institution-approved classification and duration"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "Academic unit"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名、职称",
+        "en": "Supervisor name and title"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Academic discipline"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "论文提交日期",
+        "en": "Submission date"
+      }
+    },
+    "defense": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会主席姓名",
+        "en": "Defense committee chair"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会委员姓名，每行一人",
+        "en": "Committee members, one per line"
+      }
+    },
+    "signed_papers": {
+      "type": "string",
+      "label": {
+        "zh": "学校已亲笔签署的答辩委员会页及双声明页合为两页 PDF，填附件文件名",
+        "en": "Filename of the two-page PDF containing the real signed committee and joint declaration pages"
+      }
+    },
+    "blind_cover": {
+      "type": "string",
+      "label": {
+        "zh": "学校指定的匿名封面 PDF 附件文件名；无指定封面可留空",
+        "en": "Filename of institution-approved blind cover PDF, if applicable"
+      }
+    },
+    "lists": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成有项目的插图和附表清单",
+        "en": "Include lists of figures and tables when present"
+      }
+    },
+    "binding_year": {
+      "type": "string",
+      "label": {
+        "zh": "四位装订年份；填写后另出书脊交印页",
+        "en": "Four-digit binding year; adds a separate spine printer sheet"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "chair",
+      "committee",
+      "signed_papers"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "preface",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "hust-academic-graduate-thesis",
+  "name": {
+    "zh": "华中科技大学学术学位论文",
+    "en": "Huazhong University of Science and Technology academic graduate thesis"
+  },
+  "description": {
+    "zh": "适用于华中科技大学学术硕士和学术博士学位论文。",
+    "en": "For academic master’s theses and doctoral dissertations at Huazhong University of Science and Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "华中科技大学研究生院 校研〔2009〕39号撰写规定",
+    "url": "https://gs.hust.edu.cn/info/1022/1027.htm"
+  },
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree kind"
+      },
+      "default": "academic",
+      "options": [
+        "academic",
+        "doctoral"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "academic": {
+          "zh": "学术硕士",
+          "en": "Academic master’s"
+        },
+        "doctoral": {
+          "zh": "学术博士",
+          "en": "Academic doctoral"
+        }
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名英文",
+        "en": "Author name in English"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师及职称",
+        "en": "Supervisor name and title"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师及职称（英文）",
+        "en": "Supervisor name and title in English"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      }
+    },
+    "date_zh": {
+      "type": "string",
+      "label": {
+        "zh": "正文印制日期（中文年月）",
+        "en": "Publication date in Chinese"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "正文印制日期（英文年月）",
+        "en": "Publication date in English"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "本人真实签署的声明与授权书PDF",
+        "en": "Genuinely signed declaration and license PDF"
+      }
+    },
+    "two_page_statement": {
+      "type": "boolean",
+      "label": {
+        "zh": "签署文件横跨两页（装入前两页）",
+        "en": "Embed both pages of a two-page signed form"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Major"
+      }
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "一级学科（英文）",
+        "en": "Primary discipline in English"
+      }
+    },
+    "additional": {
+      "type": "string",
+      "label": {
+        "zh": "副导师姓名和职称",
+        "en": "Co-supervisor name and title"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "分类号（学校未要求时留空）",
+        "en": "Classification, if required"
+      }
+    },
+    "security": {
+      "type": "string",
+      "label": {
+        "zh": "密级（仅按学校核定填写）",
+        "en": "Confidentiality if approved by the university"
+      }
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文申请学位名称，如 Master of Engineering 或 Doctor of Engineering",
+        "en": "English degree name, e.g. Master of Engineering or Doctor of Engineering"
+      }
+    },
+    "committee_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会名单原件PDF（第1页；可选）（仅博士）",
+        "en": "Optional official committee roster PDF, first page (doctoral only)"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席姓名、职称、单位（仅博士）",
+        "en": "Committee chair: name, rank and affiliation (doctoral only)"
+      }
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员姓名、职称、单位（每一行分号分隔）（仅博士）",
+        "en": "Committee members: name, rank, affiliation; separate rows with semicolons (doctoral only)"
+      }
+    }
+  },
+  "slotOrder": [
+    "preface",
+    "abstract",
+    "abstract-en",
+    "body",
+    "conclusions",
+    "acknowledgements",
+    "bibliography",
+    "publications",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_en",
+      "student_id",
+      "supervisor",
+      "supervisor_en",
+      "additional",
+      "statement_pdf",
+      "chair",
+      "members",
+      "committee_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

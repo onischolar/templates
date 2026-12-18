@@ -1,0 +1,108 @@
+{
+  "id": "china-rural-survey-cn-submission",
+  "name": {
+    "zh": "《中国农村观察》投稿稿",
+    "en": "China Rural Survey Submission"
+  },
+  "description": {
+    "zh": "适用于《中国农村观察》的中文论文投稿。",
+    "en": "For Chinese-language submissions to China Rural Survey."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《中国农村观察》编辑部体例规范",
+    "url": "https://zgncgc.ajcass.com/Show/1185?itemID=160099"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%8F%E6%B5%8E%E7%A0%94%E7%A9%B6/%E7%BB%8F%E6%B5%8E%E7%A0%94%E7%A9%B6.csl",
+  "params": {
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "label": {
+        "zh": "投稿保持 review（匿名），个人核对可填 final（具名）",
+        "en": "Use review for anonymous submission; final is a named preview only"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（选填，无需加破折号）",
+        "en": "Optional Chinese subtitle without a leading dash"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification number"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿的基金项目全称及编号",
+        "en": "Funding and grant numbers for named preview"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "续页页眉的论文短题（留空用论文题名）",
+        "en": "Running title from page two; defaults to the manuscript title"
+      }
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码（如 A）",
+        "en": "Document code (such as A)"
+      }
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "英文长摘要后的 JEL 分类号",
+        "en": "JEL classifications below the English summary"
+      }
+    },
+    "issue": {
+      "type": "string",
+      "label": {
+        "zh": "已知刊期（如 2026年第3期；未知留空）",
+        "en": "Known issue, if supplied by the journal; otherwise leave blank"
+      }
+    },
+    "affiliations_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文单位全称，按中文单位首次出现顺序，每个单位用分号分隔",
+        "en": "English affiliations in the same order as their first appearance in Chinese, separated by semicolons"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "biography"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "author-contact",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "fudan-undergraduate-fit",
+  "name": {
+    "zh": "复旦大学本科毕业论文／设计（未来信息创新学院）",
+    "en": "Fudan University undergraduate thesis or design (Future Information Technology)"
+  },
+  "description": {
+    "zh": "适用于复旦大学未来信息创新学院本科毕业论文（设计）。",
+    "en": "For undergraduate theses and capstone projects at Fudan University’s School of Future Information Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "未来信息创新学院本科毕业论文（设计）格式规范要求及格式样例",
+    "url": "https://fit.fudan.edu.cn/Data/View/5002"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "Training unit"
+      },
+      "setup": true
+    },
+    "deposit_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文提交日期",
+        "en": "Date of submission"
+      },
+      "setup": true
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "正式封面 PDF（可选）",
+        "en": "Official cover PDF (optional)"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签字承诺书 PDF（可选）",
+        "en": "Signed commitment form PDF (optional)"
+      },
+      "kind": "asset-pdf"
+    },
+    "project_type": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "封面（毕业论文／毕业设计）",
+        "en": "Cover type (毕业论文 / 毕业设计)"
+      }
+    },
+    "supervisor_title": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor title"
+      }
+    },
+    "organization": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "单位",
+        "en": "Organization"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "supervisor_title",
+      "organization",
+      "cover_pdf",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "evaluation",
+      "publications",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "evaluation",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}
