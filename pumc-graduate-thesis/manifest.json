@@ -1,0 +1,142 @@
+{
+  "id": "pumc-graduate-thesis",
+  "name": {
+    "zh": "北京协和医学院硕士与博士学位论文",
+    "en": "Peking Union Medical College graduate thesis"
+  },
+  "description": {
+    "zh": "适用于北京协和医学院硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at Peking Union Medical College."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "北京协和医学院研究生学位论文写作规范",
+    "url": "https://graduate.pumc.edu.cn/pyb/info/1102/1464.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院名称",
+        "en": "School or department"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor's name and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面成稿年月",
+        "en": "Date on Chinese cover"
+      }
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（不选为硕士）",
+        "en": "Doctoral dissertation (otherwise master’s thesis)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "论文首页标注专业学位",
+        "en": "Mark professional degree on title page"
+      }
+    },
+    "preprinted_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "使用学校预印封面纸（不重复套印校名校徽和学位标题）",
+        "en": "Use preprinted cover stock without reprinting names, seal, or degree heading"
+      }
+    },
+    "print_wrap": {
+      "type": "boolean",
+      "label": {
+        "zh": "硕士打印 A3 封面书脊（博士默认生成）",
+        "en": "Print master’s A3 cover with spine (automatic for doctorate)"
+      }
+    },
+    "catalogs": {
+      "type": "boolean",
+      "label": {
+        "zh": "打印插图和附表清单",
+        "en": "Include lists of figures and tables"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "密级（公开论文留空）",
+        "en": "Classification (leave blank for public thesis)"
+      }
+    },
+    "advisor_team": {
+      "type": "string",
+      "label": {
+        "zh": "导师小组（无则留空）",
+        "en": "Advisory committee, if any"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向或专业领域",
+        "en": "Research focus or professional field"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "手写签字后的独创性声明和版权授权书 PDF（同页）",
+        "en": "Single PDF page of the signed originality declaration and copyright authorization"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department",
+      "advisor",
+      "advisor_team",
+      "student_id",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "publications",
+      "biography",
+      "acknowledgements"
+    ]
+  }
+}

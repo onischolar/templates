@@ -1,0 +1,121 @@
+{
+  "id": "nuaa-undergraduate-2026",
+  "name": {
+    "zh": "南京航空航天大学本科毕业设计（论文）",
+    "en": "Nanjing University of Aeronautics and Astronautics undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于南京航空航天大学普通本科毕业设计和学位论文。",
+    "en": "For undergraduate graduation projects and theses at Nanjing University of Aeronautics and Astronautics."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南京航空航天大学本科毕业设计（论文）撰写规范及模板",
+    "url": "https://cs.nuaa.edu.cn/2026/0603/c10850a400820/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "作者学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文完成年月",
+        "en": "Completion date"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "作者和导师签署的诚信承诺及使用授权同页 PDF",
+        "en": "Single PDF page containing the signed integrity pledge and authorization"
+      },
+      "kind": "asset-pdf"
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "serial": {
+      "type": "string",
+      "label": {
+        "zh": "封面编号",
+        "en": "Cover reference number"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "封面副标题",
+        "en": "Cover subtitle"
+      }
+    },
+    "industry_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "企业导师（无则留空）",
+        "en": "Industry supervisor, if applicable"
+      }
+    },
+    "restricted": {
+      "type": "boolean",
+      "label": {
+        "zh": "保密论文",
+        "en": "Confidential thesis"
+      }
+    },
+    "restricted_term": {
+      "type": "string",
+      "label": {
+        "zh": "保密期（起讫日期）",
+        "en": "Confidentiality period"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "serial",
+      "school",
+      "cohort",
+      "advisor",
+      "industry_advisor",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "njupt-natural-science-graduate-thesis",
+  "name": {
+    "zh": "南京邮电大学自然科学类硕博学位论文",
+    "en": "Nanjing University of Posts and Telecommunications natural sciences graduate thesis"
+  },
+  "description": {
+    "zh": "适用于南京邮电大学自然科学类硕士和博士学位论文。",
+    "en": "For natural sciences master’s theses and doctoral dissertations at Nanjing University of Posts and Telecommunications."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南京邮电大学研究生学位论文模板",
+    "url": "https://pg.njupt.edu.cn/_t118/2025/0530/c978a284783/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor's name and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面成稿年月",
+        "en": "Date on Chinese cover"
+      }
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（不选为硕士）",
+        "en": "Doctoral dissertation (otherwise master’s thesis)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "使用专业学位封面（不选为学术学位）",
+        "en": "Use professional-degree cover instead of academic-degree cover"
+      }
+    },
+    "catalogs": {
+      "type": "boolean",
+      "label": {
+        "zh": "打印插图和附表清单",
+        "en": "Include lists of figures and tables"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "密级（公开论文留空）",
+        "en": "Classification (leave blank for public thesis)"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向或专业领域",
+        "en": "Research focus or professional field"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签字后的原创性声明及使用授权声明 PDF（第一页）",
+        "en": "Signed originality declaration and authorization PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "study_type": {
+      "type": "string",
+      "label": {
+        "zh": "专业硕士培养类型，如全日制或非全日制",
+        "en": "Study mode for professional master’s students"
+      }
+    },
+    "student_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "Author name in Latin script"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名及称谓",
+        "en": "Supervisor name and title in English"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别，如工学硕士",
+        "en": "Degree category, for example Master of Engineering"
+      }
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别英文（不含 Master of 或 Doctor of）",
+        "en": "Degree category in English without Master of or Doctor of"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文扉页提交年月",
+        "en": "Submission month and year in English"
+      }
+    },
+    "double_sided": {
+      "type": "boolean",
+      "label": {
+        "zh": "双面印刷（奇数页起章）",
+        "en": "Double-sided layout with recto chapter openings"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "student_id",
+      "student_en",
+      "advisor_en",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "publications",
+      "biography",
+      "acknowledgements",
+      "patents",
+      "projects"
+    ]
+  }
+}

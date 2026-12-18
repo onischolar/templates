@@ -1,0 +1,173 @@
+{
+  "id": "njust-graduate-thesis",
+  "name": {
+    "zh": "南京理工大学硕士与博士学位论文",
+    "en": "Nanjing University of Science and Technology graduate thesis"
+  },
+  "description": {
+    "zh": "适用于南京理工大学硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at Nanjing University of Science and Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "南京理工大学论文撰写格式",
+    "url": "https://gs.njust.edu.cn/57/08/c13822a87816/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者姓名",
+        "en": "Author name in English"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor name and title"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师姓名及职称",
+        "en": "Supervisor name and title in English"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "本科专业或研究生学科名称",
+        "en": "Major or discipline"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文提交年月",
+        "en": "Submission date in English"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签名的声明及授权单页 PDF",
+        "en": "Signed one-page declaration and authorization PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "degree_class": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别，如工学博士",
+        "en": "Degree discipline, e.g. Doctor of Engineering"
+      }
+    },
+    "class_code": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "Classification"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "国际十进分类法编号",
+        "en": "Universal Decimal Classification"
+      }
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "密级（公开可留空）",
+        "en": "Classification (leave empty if public)"
+      }
+    },
+    "period": {
+      "type": "string",
+      "label": {
+        "zh": "保密期限",
+        "en": "Period of confidentiality"
+      }
+    },
+    "catalogs": {
+      "type": "boolean",
+      "label": {
+        "zh": "附图表目录",
+        "en": "Include figure and table lists"
+      }
+    },
+    "separate_appendix": {
+      "type": "boolean",
+      "label": {
+        "zh": "附录另起独立页码并加封面",
+        "en": "Use independent pagination and cover for appendices"
+      }
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位（不选则为硕士）",
+        "en": "Doctoral degree (otherwise master’s degree)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业硕士（博士不选）",
+        "en": "Professional master’s degree (not doctoral)"
+      }
+    },
+    "spine": {
+      "type": "boolean",
+      "label": {
+        "zh": "硕士稿附书脊版面（博士定稿自动附）",
+        "en": "Include master’s spine sheet (automatic for doctoral final copy)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "author_en",
+      "advisor",
+      "advisor_en",
+      "coadvisor",
+      "coadvisor_en",
+      "department",
+      "declaration_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  }
+}

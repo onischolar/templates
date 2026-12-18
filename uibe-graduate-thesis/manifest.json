@@ -1,0 +1,140 @@
+{
+  "id": "uibe-graduate-thesis",
+  "name": {
+    "zh": "对外经济贸易大学研究生学位论文",
+    "en": "University of International Business and Economics Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于对外经济贸易大学研究生学位论文。",
+    "en": "For graduate theses and dissertations at the University of International Business and Economics."
+  },
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "对外经济贸易大学研究生学位论文写作规范",
+    "url": "https://xxgk.uibe.edu.cn/xfjs/xfjs2/xzgfzd/36d2c42e7c0b43d4b137ddcce50fb47c.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号或同等学力编号",
+        "en": "Student or equivalent-standing ID"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位全称",
+        "en": "School or college"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业规范名称",
+        "en": "Discipline"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称，双导师按主副次序填写",
+        "en": "Supervisor name and title, primary first if two"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文制作年月",
+        "en": "Thesis completion month and year"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "保密标志及期限，公开稿留空",
+        "en": "Approved confidentiality and term, blank if public"
+      }
+    },
+    "original_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署的原创性声明 PDF",
+        "en": "Signed originality declaration PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "copyright_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署的版权使用授权书 PDF",
+        "en": "Signed copyright authorization PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "ai_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署的人工智能技术使用声明 PDF（如适用）",
+        "en": "Signed AI technology use declaration PDF, if applicable"
+      },
+      "kind": "asset-pdf"
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（不选为硕士）",
+        "en": "Doctoral dissertation"
+      }
+    },
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学位类型：学术型、专业学位或同等学力",
+        "en": "Master’s degree type: 学术型, 专业学位, or 同等学力"
+      }
+    },
+    "spine": {
+      "type": "boolean",
+      "label": {
+        "zh": "另排书脊",
+        "en": "Include a separate spine"
+      }
+    },
+    "duplex_print": {
+      "type": "boolean",
+      "label": {
+        "zh": "纸本装订时在单面前置页后插空白背页",
+        "en": "Insert blank versos before duplex front matter for print"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "college",
+      "advisor",
+      "original_pdf",
+      "copyright_pdf",
+      "ai_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "copyright",
+      "ai-statement",
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  },
+  "category": "thesis",
+  "class": "thesis"
+}

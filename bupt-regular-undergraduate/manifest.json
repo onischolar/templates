@@ -1,0 +1,102 @@
+{
+  "id": "bupt-regular-undergraduate",
+  "name": {
+    "zh": "北京邮电大学普通本科毕业设计（论文）",
+    "en": "Beijing University of Posts and Telecommunications undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于北京邮电大学普通本科毕业设计和学位论文。",
+    "en": "For undergraduate graduation projects and theses at Beijing University of Posts and Telecommunications."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "北京邮电大学本科毕业设计（论文）指导手册",
+    "url": "https://jwc.bupt.edu.cn/bkbysjlwzdsc.pdf#page=10"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "Thesis title in English"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "作者学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文完成年月",
+        "en": "Completion date"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署后的本科诚信声明 PDF",
+        "en": "Signed undergraduate integrity declaration PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "class_no": {
+      "type": "string",
+      "label": {
+        "zh": "班内序号",
+        "en": "Class register number"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "school",
+      "cohort",
+      "class_no",
+      "student_id",
+      "advisor",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "assignment",
+      "assessment",
+      "acknowledgements",
+      "supervisor-record"
+    ]
+  }
+}

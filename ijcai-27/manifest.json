@@ -1,0 +1,72 @@
+{
+  "id": "ijcai-27",
+  "name": {
+    "zh": "IJCAI-27 双栏会议论文",
+    "en": "IJCAI-27 Conference Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IJCAI 2027 主会及采用同一版式的赛道，用于会议论文投稿和定稿。",
+    "en": "For conference submissions and camera-ready papers for the IJCAI 2027 main track and tracks that use the same format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "IJCAI 2027 official author kit",
+    "url": "https://ijcai.org/authors_kit/"
+  },
+  "params": {
+    "ijcai_submission": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "具名投稿版（含行号）",
+        "en": "Named submission with line numbers"
+      }
+    },
+    "paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿件编号（可选）",
+        "en": "Optional anonymous paper number"
+      }
+    },
+    "subject_areas": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿件研究领域（可选）",
+        "en": "Optional anonymous subject areas"
+      }
+    },
+    "contact_only": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "只显示通信作者邮箱",
+        "en": "Print corresponding authors’ emails only"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contribution-statement",
+      "author-note"
+    ]
+  },
+  "slotOrder": [
+    "author-note",
+    "abstract",
+    "body",
+    "appendix",
+    "ethical-statement",
+    "acknowledgements",
+    "contribution-statement",
+    "use-of-ai",
+    "bibliography"
+  ]
+}

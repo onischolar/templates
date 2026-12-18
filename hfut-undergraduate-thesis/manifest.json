@@ -1,0 +1,176 @@
+{
+  "id": "hfut-undergraduate-thesis",
+  "name": {
+    "zh": "合肥工业大学本科毕业论文（设计）",
+    "en": "Hefei University of Technology undergraduate thesis and design"
+  },
+  "description": {
+    "zh": "适用于合肥工业大学普通本科毕业论文和毕业设计。",
+    "en": "For undergraduate thesis and design at Hefei University of Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "合肥工业大学本科毕业设计（论文）工作实施细则",
+    "url": "https://maths.hfut.edu.cn/info/1065/4439.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor's name and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面成稿年月",
+        "en": "Date on Chinese cover"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "签署后的原创声明及授权书同一页 PDF",
+        "en": "Signed original declaration and authorization on one PDF page"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（不含前导长划线）",
+        "en": "Chinese subtitle, without leading dash"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English dissertation title"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "中文学院名称",
+        "en": "College name in Chinese"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "Author name in English"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文提交日期（例如 Jan, 2027）",
+        "en": "Submission date in English (e.g. Jan, 2027)"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "保密等级",
+        "en": "Confidentiality level"
+      }
+    },
+    "secret_period": {
+      "type": "string",
+      "label": {
+        "zh": "保密期限（例如 10年）",
+        "en": "Confidentiality term"
+      }
+    },
+    "catalogs": {
+      "type": "boolean",
+      "label": {
+        "zh": "附图录和表录",
+        "en": "Include separate lists of figures and tables"
+      }
+    },
+    "entrance_year": {
+      "type": "string",
+      "label": {
+        "zh": "入学年份（含级）",
+        "en": "Entry cohort year"
+      }
+    },
+    "design": {
+      "type": "boolean",
+      "label": {
+        "zh": "封面类型为设计（否则为论文）",
+        "en": "Design project rather than thesis cover type"
+      }
+    },
+    "defense_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的答辩过程和成绩评定书 PDF",
+        "en": "Signed defense process and assessment sheets PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "defense_pages": {
+      "type": "number",
+      "label": {
+        "zh": "答辩过程和成绩评定书 PDF 页数",
+        "en": "Page count of the defense and assessment PDF"
+      }
+    },
+    "process_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "任务书、开题报告及过程记录按序合并的 PDF",
+        "en": "Assignment, proposal, and process records combined in the official order"
+      },
+      "kind": "asset-pdf"
+    },
+    "process_pages": {
+      "type": "number",
+      "label": {
+        "zh": "前置过程材料 PDF 页数",
+        "en": "Page count of the preliminary process PDF"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "author_en",
+      "advisor",
+      "department",
+      "entrance_year",
+      "defense_pdf",
+      "statement_pdf",
+      "process_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "publications",
+      "acknowledgements",
+      "biography",
+      "committee"
+    ]
+  }
+}

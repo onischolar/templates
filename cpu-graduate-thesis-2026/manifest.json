@@ -1,0 +1,208 @@
+{
+  "id": "cpu-graduate-thesis-2026",
+  "name": {
+    "zh": "中国药科大学硕士与博士学位论文",
+    "en": "China Pharmaceutical University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于中国药科大学硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at China Pharmaceutical University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "中国药科大学 2026 年研究生学位论文格式规范",
+    "url": "https://yjsy.cpu.edu.cn/94/0e/c6314a234510/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院名称",
+        "en": "School or department"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor's name and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面成稿年月",
+        "en": "Date on Chinese cover"
+      }
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（不选为硕士）",
+        "en": "Doctoral dissertation (otherwise master’s thesis)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "论文首页标注专业学位",
+        "en": "Mark professional degree on title page"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向或专业领域",
+        "en": "Research focus or professional field"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "手写签字后的独创性声明和版权授权书 PDF（同页）",
+        "en": "Single PDF page of the signed originality declaration and copyright authorization"
+      },
+      "kind": "asset-pdf"
+    },
+    "equivalent": {
+      "type": "boolean",
+      "label": {
+        "zh": "同等学力人员申请硕士学位封面",
+        "en": "Master’s thesis cover for equivalent academic standing"
+      }
+    },
+    "organized_project": {
+      "type": "boolean",
+      "label": {
+        "zh": "有组织科研项目研究生论文封面",
+        "en": "Graduate organized research project cover"
+      }
+    },
+    "admission": {
+      "type": "string",
+      "label": {
+        "zh": "同等学力申请者入学年月",
+        "en": "Admission month and year for equivalent academic standing"
+      }
+    },
+    "project_lead": {
+      "type": "string",
+      "label": {
+        "zh": "有组织科研项目负责人",
+        "en": "Organized research project lead"
+      }
+    },
+    "project_team": {
+      "type": "string",
+      "label": {
+        "zh": "有组织科研项目导师组前四位成员",
+        "en": "First four supervisors on the organized project team"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师或协作指导教师",
+        "en": "External or associate supervisor"
+      }
+    },
+    "base_name": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养基地（如适用）",
+        "en": "Joint training site, if applicable"
+      }
+    },
+    "major_code": {
+      "type": "string",
+      "label": {
+        "zh": "盲审封面二级学科代码或专业领域代码",
+        "en": "Discipline or field code for blind-review cover"
+      }
+    },
+    "print_spine": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成纵排书脊页（用于印刷装订）",
+        "en": "Add a vertical spine page for printing"
+      }
+    },
+    "toc_depth": {
+      "type": "number",
+      "label": {
+        "zh": "目录层级（2 至 5，默认 3）",
+        "en": "Contents depth (2 to 5, default 3)"
+      }
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "按实际情况填“使用”或“未使用”；留空不勾选",
+        "en": "Type 使用 (used) or 未使用 (not used); leave blank for neither"
+      }
+    },
+    "ai_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "亲笔签字的人工智能承诺书 PDF（第一页）",
+        "en": "Signed AI-use declaration PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "committee_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "公开评阅人和答辩委员会名单 PDF（第一页）",
+        "en": "Public reviewers and defense committee PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "coadvisor",
+      "base_name",
+      "department",
+      "project_lead",
+      "project_team",
+      "statement_pdf",
+      "ai_pdf",
+      "committee_pdf",
+      "admission"
+    ],
+    "privateSlots": [
+      "public-reviewers",
+      "defense-committee",
+      "publications",
+      "biography",
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

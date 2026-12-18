@@ -1,0 +1,198 @@
+{
+  "id": "lzu-graduate-thesis",
+  "name": {
+    "zh": "兰州大学研究生学位论文",
+    "en": "Lanzhou University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于兰州大学硕士和博士学位论文。",
+    "en": "For master's theses and doctoral dissertations at Lanzhou University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "兰州大学研究生院学位论文写作参考规范",
+    "url": "https://ge.lzu.edu.cn/xueweishouyu/guizhangzhidu/lunwenguanli/2020/1223/158947.html"
+  },
+  "params": {
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（默认硕士）",
+        "en": "Doctoral dissertation; default is master's thesis"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位（仅用于封面纸色）",
+        "en": "Professional degree cover stock"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English title"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      }
+    },
+    "class_code": {
+      "type": "string",
+      "label": {
+        "zh": "中国图书分类号",
+        "en": "Chinese Library Classification code"
+      }
+    },
+    "secret": {
+      "type": "string",
+      "label": {
+        "zh": "经学校批准的密级及保密期限",
+        "en": "University-approved classification and term"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "School or department"
+      }
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "学科及专业名称",
+        "en": "Discipline and major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "提交论文年月",
+        "en": "Submission date"
+      }
+    },
+    "cover_year": {
+      "type": "string",
+      "label": {
+        "zh": "书脊年份",
+        "en": "Year on spine"
+      }
+    },
+    "spine": {
+      "type": "boolean",
+      "label": {
+        "zh": "另排仿宋竖向书脊",
+        "en": "Add separate vertical spine sheet"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "校系统生成且已签署的原创性及授权声明 PDF",
+        "en": "Signed originality and authorization PDF from the university system"
+      },
+      "kind": "asset-pdf"
+    },
+    "ai_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "经本人核准的 AI 工具使用声明单页 PDF",
+        "en": "Single-page AI use statement approved by the author"
+      },
+      "kind": "asset-pdf"
+    },
+    "ai_text": {
+      "type": "string",
+      "label": {
+        "zh": "如实填写 AI 使用声明，不默认填写未使用",
+        "en": "Truthful AI use statement; no default declaration"
+      }
+    },
+    "ai_review_text": {
+      "type": "string",
+      "label": {
+        "zh": "去除身份信息的 AI 使用声明正文",
+        "en": "AI use statement for blind review, with identifying details removed"
+      }
+    },
+    "back_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校封底原件 PDF",
+        "en": "Original university back cover PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "education": {
+      "type": "string",
+      "label": {
+        "zh": "教育类型",
+        "en": "Education route"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "合作导师姓名及职称",
+        "en": "Co-supervisor and title"
+      }
+    },
+    "work_period": {
+      "type": "string",
+      "label": {
+        "zh": "论文工作起止年月",
+        "en": "Research period"
+      }
+    },
+    "defense": {
+      "type": "string",
+      "label": {
+        "zh": "通过答辩后填写的答辩年月",
+        "en": "Defense date after successful defense"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department",
+      "advisor",
+      "statement_pdf",
+      "ai_text",
+      "ai_pdf",
+      "back_pdf",
+      "spine",
+      "coadvisor",
+      "defense",
+      "submitted"
+    ],
+    "privateSlots": [
+      "publications",
+      "acknowledgements",
+      "biography",
+      "declaration"
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "id": "nudt-graduate-thesis",
+  "name": {
+    "zh": "国防科技大学硕士与博士学位论文",
+    "en": "National University of Defense Technology graduate thesis"
+  },
+  "description": {
+    "zh": "适用于国防科技大学硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at the National University of Defense Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "国防科技大学研究生论文 LaTeX 排版参考",
+    "url": "https://github.com/Ballad1214/nudtpaper/tree/e9e5f22f9252750c61e8c0d949fafb80631a89e0"
+  },
+  "params": {
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（不选则为硕士）",
+        "en": "Doctoral dissertation (otherwise master's thesis)"
+      }
+    },
+    "single_sided": {
+      "type": "boolean",
+      "label": {
+        "zh": "单面编排（不插入装订空白背页）",
+        "en": "Single-sided layout without blank versos"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "Thesis title in English"
+      }
+    },
+    "student_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "Author's name in Latin script"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "作者学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业名称",
+        "en": "Major"
+      }
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业英文名称",
+        "en": "Major in English"
+      }
+    },
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学科类别，如工学",
+        "en": "Degree discipline, for example Engineering"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "学术学位研究方向／专业学位领域",
+        "en": "Academic research area or professional degree field"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名及职称",
+        "en": "Supervisor in English and title"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "学校批准的密级；非涉密留空",
+        "en": "Approved classification; leave empty if unrestricted"
+      }
+    },
+    "class_code": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "Classification code"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC 编号",
+        "en": "UDC number"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文完成年月",
+        "en": "Completion date"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文扉页完成年月",
+        "en": "Completion date in English"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署后的独创性声明 PDF（使用第一页）",
+        "en": "Signed originality declaration PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业硕士（博士不选）",
+        "en": "Professional master’s degree (not for doctoral dissertations)"
+      }
+    },
+    "assessment": {
+      "type": "boolean",
+      "label": {
+        "zh": "评阅稿（不排公开评阅、答辩及复核信息）",
+        "en": "Review copy (omit public reviews, defense committee, and reassessment panels)"
+      }
+    },
+    "reassessment": {
+      "type": "boolean",
+      "label": {
+        "zh": "存档稿包含复核（在 reassessment 栏填写专家组）",
+        "en": "Include the reassessment panel supplied in the reassessment section"
+      }
+    },
+    "professional_research": {
+      "type": "string",
+      "label": {
+        "zh": "专业学位研究方向",
+        "en": "Research area for the professional degree"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "协助指导教师姓名及职称（如有）",
+        "en": "Associate supervisor and title, if applicable"
+      }
+    },
+    "coadvisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "协助指导教师英文姓名及职称（如有）",
+        "en": "Associate supervisor in English and title, if applicable"
+      }
+    },
+    "degree_type_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文授予学科，如 Engineering",
+        "en": "Degree discipline in English, e.g. Engineering"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_en",
+      "student_id",
+      "advisor",
+      "advisor_en",
+      "coadvisor",
+      "coadvisor_en",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography",
+      "declaration",
+      "public-reviews",
+      "defense-committee",
+      "reassessment"
+    ]
+  }
+}

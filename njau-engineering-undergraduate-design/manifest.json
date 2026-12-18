@@ -1,0 +1,122 @@
+{
+  "id": "njau-engineering-undergraduate-design",
+  "name": {
+    "zh": "南京农业大学工学院本科毕业设计",
+    "en": "NJAU College of Engineering undergraduate design"
+  },
+  "description": {
+    "zh": "适用于南京农业大学工学院本科毕业设计。",
+    "en": "For undergraduate graduation design projects at the Nanjing Agricultural University College of Engineering."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "南京农业大学本科毕业设计指导手册",
+    "url": "https://coe.njau.edu.cn/__local/1/D6/9B/CAB2EB0EA52EE22C10C67550374_349DD79A_7B645.pdf"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor's name and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面成稿年月",
+        "en": "Date on Chinese cover"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "签署后的原创声明及授权书同一页 PDF",
+        "en": "Signed original declaration and authorization on one PDF page"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（不含前导长划线）",
+        "en": "Chinese subtitle, without leading dash"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文名（含职称）",
+        "en": "Supervisor in Latin script, including title"
+      }
+    },
+    "catalogs": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成图表和附录目录",
+        "en": "Generate list of figures, tables, and appendices"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "Full school name"
+      }
+    },
+    "class_group": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级",
+        "en": "Class group"
+      }
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor’s professional title"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "department",
+      "class_group",
+      "advisor",
+      "advisor_title",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  }
+}

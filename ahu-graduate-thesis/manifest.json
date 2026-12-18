@@ -1,0 +1,256 @@
+{
+  "id": "ahu-graduate-thesis",
+  "name": {
+    "zh": "安徽大学研究生学位论文",
+    "en": "Anhui University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于安徽大学博士、学术硕士和专业硕士学位论文。",
+    "en": "For doctoral, academic master’s and professional master’s theses at Anhui University."
+  },
+  "lang": "zh-CN",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "安徽大学图书馆学位论文提交及撰写规定",
+    "url": "https://lib.ahu.edu.cn/engine2/general/more?t=52B1CA2BA6C753E7855DB35040178E4F2BAF06D4C2A13A94FF25274CC39EAF12B0D668635231E4EB50A88391EF6FCAF4"
+  },
+  "params": {
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师姓名",
+        "en": "Internal supervisor name"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "finish_date": {
+      "type": "string",
+      "label": {
+        "zh": "书脊所列年份（如二〇二六年）",
+        "en": "Year to print on the spine"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的原创性声明和版权使用授权书（单页 PDF）",
+        "en": "Signed originality and copyright authorization form (one PDF page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "print_duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "双面装订稿（摘要开始双面，前置封面、题名页和声明单面）",
+        "en": "Duplex binding (double-sided from the abstract, with single-sided cover and declaration leaves)"
+      },
+      "default": false
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "密级和保密期限（公开论文留空）",
+        "en": "Classification and duration (leave blank for public theses)"
+      }
+    },
+    "primary_subject": {
+      "type": "string",
+      "label": {
+        "zh": "一级学科全称",
+        "en": "Primary discipline"
+      }
+    },
+    "secondary_subject": {
+      "type": "string",
+      "label": {
+        "zh": "二级学科全称",
+        "en": "Secondary discipline"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类别：博士、学术硕士或专业硕士",
+        "en": "Thesis category: 博士, 学术硕士 or 专业硕士"
+      },
+      "default": "学术硕士"
+    },
+    "cover_paper": {
+      "type": "boolean",
+      "label": {
+        "zh": "另生成装订书脊（在 A4 中线排印）",
+        "en": "Include a separate binding spine centered on an A4 sheet"
+      },
+      "default": false
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位级别全称，如工学硕士",
+        "en": "Requested degree, e.g. Master of Engineering"
+      }
+    },
+    "advisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师职称",
+        "en": "Internal supervisor rank"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "外部导师或经批准的第二导师姓名",
+        "en": "Industry or approved second supervisor"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名（多名以分号分隔）",
+        "en": "Supervisor name in English (separate multiple names with semicolons)"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "Author name in English"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向（填写一个方向）",
+        "en": "Research specialism"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业全称；专业学位填写专业名称",
+        "en": "Full discipline or professional program"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification code"
+      }
+    },
+    "subject_code": {
+      "type": "string",
+      "label": {
+        "zh": "学科分类号（可由论文保管部门填写）",
+        "en": "Discipline classification code (optional)"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（不加破折号）",
+        "en": "Chinese subtitle (omit the leading dash)"
+      }
+    },
+    "study_from": {
+      "type": "string",
+      "label": {
+        "zh": "入学日期（年、月、日）",
+        "en": "Enrollment date"
+      }
+    },
+    "study_to": {
+      "type": "string",
+      "label": {
+        "zh": "学习结束日期（年、月、日）",
+        "en": "End of study date"
+      }
+    },
+    "submit_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文提交日期（年、月、日）",
+        "en": "Thesis submission date"
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文答辩日期（年、月、日）",
+        "en": "Defense date"
+      }
+    },
+    "award_date": {
+      "type": "string",
+      "label": {
+        "zh": "学位授予日期（可留空）",
+        "en": "Degree award date (optional)"
+      }
+    },
+    "humanities": {
+      "type": "boolean",
+      "label": {
+        "zh": "人文社科类标题编号",
+        "en": "Humanities and social science heading numbering"
+      },
+      "default": false
+    },
+    "lists": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成图和表清单",
+        "en": "Generate the lists of figures and tables"
+      },
+      "default": false
+    },
+    "endnotes": {
+      "type": "boolean",
+      "label": {
+        "zh": "将脚注集中为篇末注",
+        "en": "Collect explanatory notes as endnotes"
+      },
+      "default": false
+    },
+    "secrecy_approval": {
+      "type": "string",
+      "label": {
+        "zh": "审批通知 PDF（仅在批准密级时附于论文末尾）",
+        "en": "Approved classification notice PDF (appended only for classified theses)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "student_id",
+      "statement_pdf",
+      "advisor_rank",
+      "coadvisor",
+      "advisor_en",
+      "author_en",
+      "study_from",
+      "study_to",
+      "submit_date",
+      "defense_date",
+      "award_date",
+      "secrecy_approval"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "biography",
+      "publications",
+      "projects"
+    ]
+  }
+}

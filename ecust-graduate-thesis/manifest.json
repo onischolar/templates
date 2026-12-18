@@ -1,0 +1,180 @@
+{
+  "id": "ecust-graduate-thesis",
+  "name": {
+    "zh": "华东理工大学硕士和博士学位论文",
+    "en": "East China University of Science and Technology graduate thesis"
+  },
+  "description": {
+    "zh": "适用于华东理工大学硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at East China University of Science and Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "华东理工大学研究生学位论文撰写格式的统一要求",
+    "url": "https://gschool.ecust.edu.cn/2016/1207/c12723a58972/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "研究生学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名与职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "advisor_unit": {
+      "type": "string",
+      "label": {
+        "zh": "导师工作单位",
+        "en": "Supervisor institution"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Discipline"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文定稿日期",
+        "en": "Final manuscript date"
+      }
+    },
+    "defense": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      }
+    },
+    "award": {
+      "type": "string",
+      "label": {
+        "zh": "学位授予日期",
+        "en": "Award date"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会主席与职称",
+        "en": "Defense committee chair and title"
+      }
+    },
+    "reviewers": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人姓名及职称（用 | 分隔）",
+        "en": "Reviewers and titles, separated by |"
+      }
+    },
+    "class_code": {
+      "type": "string",
+      "label": {
+        "zh": "国内图书分类号",
+        "en": "Chinese library classification"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "国际十进分类号",
+        "en": "Universal Decimal Classification"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Confidentiality"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校统一封面 PDF（第一页）",
+        "en": "University cover sheet PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "title_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校签发的扉页 PDF（第一页）",
+        "en": "University-issued title page PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "authorization_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署的学位论文使用授权声明 PDF（第一页）",
+        "en": "Signed thesis use authorization PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署的作者声明 PDF（第一页）",
+        "en": "Signed authorship declaration PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士（不选则为硕士）",
+        "en": "Doctoral degree (otherwise master’s)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位",
+        "en": "Professional degree"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_unit",
+      "chair",
+      "reviewers",
+      "date",
+      "defense",
+      "award",
+      "cover_pdf",
+      "title_pdf",
+      "declaration_pdf",
+      "authorization_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  }
+}

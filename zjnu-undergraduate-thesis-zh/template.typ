@@ -1,0 +1,228 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta:(:),slots:(:))={
+  let en=false
+  let blind=meta.is_blind
+  let g(k)=meta.at(k,default:"")
+  let name=if blind{()}else{meta.authors.map(a=>a.name)}
+  let p(k)=if blind{""}else{g(k)}
+  let mood=(浅黄:rgb("#fff8d7"),浅绿:rgb("#eef8e8"),浅蓝:rgb("#eef7fe")).at(g("cover_color"),default:white)
+  let face=zh-serif
+  let sheet=(paper:"a4",margin:(top:20mm,bottom:20mm,left:25mm,right:20mm))
+  let leaf(c,fill:white)=page(..sheet,fill:fill,header:none,footer:none,numbering:none,c)
+  let cen(c,size:16pt,font:face,weight:"bold")=align(center,{
+    set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:0pt)
+    text(c,font:font,size:size,weight:weight)
+  })
+  let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
+  let root(x)=x.func()==heading and x.depth==1
+  let next()=pagebreak(weak:true)
+  let start()={
+    if en{
+      [#metadata(none)<zjnu-end>]
+      pagebreak(weak:true,to:"odd")
+      [#metadata(none)<zjnu-start>]
+    }else{next()}
+  }
+  let empty-back(p)=en and query(<zjnu-end>).any(x=>x.location().page()==p - 1) and query(<zjnu-start>).any(x=>x.location().page()==p + 1)
+  let folio(fmt)=context if not empty-back(here().page()){cen(counter(page).display(fmt),size:9pt,font:latin-serif,weight:"regular")}
+  let header=context if not empty-back(here().page()) {cen(meta.title,size:9pt,font:if en{latin-serif}else{face},weight:"regular")}
+  let circles="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()
+  let circ(i)=if i<=circles.len(){circles.at(i - 1)}else{[(#i)]}
+  let number(..ns)={
+    let a=ns.pos();let i=a.last();let n=a.len()
+    if g("traditional_numbering")==true {
+      let s=numbering("一",i)
+      (([#s、],[(#s)],[#i],[（#i）],circ(i)).at(n - 1,default:[#i]) + h(1em))
+    }else if n==1{
+      (if en{[Chapter #i:]}else{[第#(i)章]}) + h(1em)
+    }else if n==5 {[(#i)#h(1em)]}
+    else{[#numbering("1.1",..a)#h(1em)]}
+  }
+  show: oni-academic-defaults
+  set document(title:meta.title,author:name)
+  set text(font:if en{latin-serif+face}else{face},size:12pt,top-edge:1em,bottom-edge:0pt)
+  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:6pt,spacing:0pt)
+  if not blind and g("cover_pdf")!=""{oni-embed-pdf-pages(g("cover_pdf"),pages:(1,))}
+  else{leaf({
+    set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:0pt)
+    v(if en{20pt}else{62pt})
+    if not blind{align(center,grid(columns:(79pt,231pt),gutter:5pt,align:horizon,
+       image("seal.jpg",width:79pt),image("wordmark.png",width:231pt)))}
+    else{v(76pt)}
+    v(if en{29pt}else{52pt})
+    cen([本科毕业论文(设计)],size:36pt,font:zh-sans)
+    if en{v(4pt);cen([Graduation Thesis (Design) of#linebreak()Undergraduate],size:26pt,font:latin-serif)}
+    v(1fr)
+    let rule(v)=block(width:100%,inset:(bottom:2pt),stroke:(bottom:.6pt),v)
+    let row(k,v,w:if en{5.2em}else{4.2em})=grid(columns:(w,1fr),gutter:5pt,align:left+bottom,k,rule(v))
+    let cols(k,v,k2,v2)=grid(columns:(if en{3.5em}else{5.2em},1fr,if en{6em}else{2.5em},1fr),gutter:5pt,align:left+bottom,k,rule(v),k2,rule(v2))
+    align(center,block(width:86%,{
+      set text(size:16pt)
+      if en{
+        row([T i t l e:],meta.title)
+        v(3pt);text([(English title)],size:15pt)
+        v(10pt);row([题　目：],g("title_zh"))
+        v(3pt);text([(Chinese title)],size:15pt)
+      }else{row([题　目：],meta.title)}
+      v(if en{13pt}else{26pt})
+      row(if en{[College:]}else{[学　院：]},p("department"))
+      v(if en{6pt}else{12pt});row(if en{[Major:]}else{[专　业：]},p("major"))
+      v(if en{6pt}else{12pt});row(if en{[Class:]}else{[班　级：]},p("cohort"))
+      v(if en{6pt}else{12pt})
+      let author-label=if en{[Name:]}else{[作者姓名：]}
+      let uid-label=if en{[Student NO:]}else{[学号：]}
+      let authors=name.join(if en{", "}else{"、"})
+      if name.len()>2{
+        row(author-label,authors,w:5.2em)
+        if not blind and p("student_id")!=""{
+          v(4pt);row(uid-label,p("student_id"),w:if en{6em}else{5.2em})
+        }
+      }else{cols(author-label,authors,uid-label,p("student_id"))}
+      v(if en{6pt}else{12pt})
+      if en{
+        row([Name of Supervisor:],p("advisor"),w:10em);v(6pt)
+        row([Academic Title of Supervisor:],p("advisor_rank"),w:13em)
+      }else{cols([指导老师：],p("advisor"),[职称：],p("advisor_rank"))}
+    }))
+    v(if en{13pt}else{54pt});cen(g("date"),size:16pt);v(if en{18pt}else{45pt})
+  },fill:mood)}
+  if not blind{
+    if g("statement_pdf")!=""{oni-embed-pdf-pages(g("statement_pdf"),pages:(1,))}
+    else{leaf({
+      set text(size:16pt,font:if en{latin-serif}else{face})
+      set par(leading:if en{15pt}else{30pt})
+      v(if en{40pt}else{21pt})
+      cen(if en{[Dissertation Original Statement]}else{[学位论文原创性声明]},size:22pt)
+      v(if en{15pt}else{52pt})
+      [本人声明所呈交的学位论文（设计）是本人在指导教师的指导下，按照学校和学院的有关规定，独立研究完成的。本人在毕业论文（设计）写作过程中恪守学术道德和学术规范，论文中凡引用他人已经发表或未发表的成果、数据、观点等，均已明确注明并详细列出有关文献的名称、作者、年份、刊物名称和出版文献的出版机构、出版地和版次等内容，除此均为本人观点。论文（设计）中不存在抄袭、剽窃他人学术成果和伪造篡改他人实验数据的情况。如有违规行为，我愿承担一切责任并接受学校处理。]
+      v(1fr)
+      align(right,if en{[Signature:　　　　　　　　　]}else{[承诺人签名（手写）：　　　　　　　]})
+      v(14pt);align(right,if en{[Date:　　　　　　　　　]}else{[　　　年　　　月　　　日]})
+      v(48pt)
+    })}
+    if g("authorization_pdf")!=""{oni-embed-pdf-pages(g("authorization_pdf"),pages:(1,))}
+    else{leaf({
+      set text(size:16pt,font:if en{latin-serif}else{face})
+      set par(leading:if en{15pt}else{30pt})
+      v(if en{60pt}else{21pt})
+      cen(if en{[Thesis Use Authorization Statement]}else{[学位论文版权使用授权书]},size:if en{20pt}else{22pt})
+      v(if en{40pt}else{52pt});[本人完全了解浙江师范大学有关保留、使用学位论文的规定，即：学校有权保留并向国家有关机关或机构送交论文的复印件和电子文档，允许论文被查阅和借阅，可以采用影印、缩印或扫描等手段保存、汇编学位论文。同意浙江师范大学可以用不同方式在不同媒体上发表、传播论文的全部或部分内容。]
+      parbreak();[保密的学位论文在解密后遵守此协议。]
+      v(1fr)
+      [#if en{[Author signature]}else{[作者签名：]}　　　　　　　　　#if en{[Supervisor’s signature]}else{[导师签名：]}]
+      v(26pt);align(right,if en{[日期/Date：　　 年　 月　 日]}else{[日期：　　 年　 月　 日]});v(if en{100pt}else{45pt})
+    })}
+  }
+  set heading(numbering:number)
+  show heading:it=>{
+    let l=it.level
+    set text(font:if en{latin-serif+face}else{face},size:(16pt,14pt,12pt).at(l - 1,default:12pt),weight:"bold")
+    set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:0pt)
+    if l==1{v(12pt,weak:false)}
+    align(if l==1{center}else{left},block(above:if l==1{0pt}else{8pt},below:if l==1{13pt}else{5pt},sticky:true,it))
+  }
+  let front-title(c,latin:false)={v(12pt,weak:false);cen(c,font:if latin{latin-serif}else{face});v(18pt)}
+  let keywords(tag,ks,s)=if ks.len()>0{v(12pt);block([#strong(tag)#ks.join(s)])}
+  let list=nodes(slots.body)
+  if "abstract" in slots or "abstract-en" in slots{
+    start()
+    set page(..sheet,header:none,footer:folio("I"),footer-descent:2pt,numbering:none)
+    counter(page).update(1)
+    if "abstract" in slots{
+      front-title([摘　　要])
+      {set text(font:face);slots.abstract;keywords([关键词：],meta.keywords_list,"；")}
+    }
+    if "abstract-en" in slots{
+      if "abstract" in slots{start()}
+      front-title([Abstract],latin:true)
+      {set text(font:latin-serif,lang:"en");slots.at("abstract-en");keywords([Keywords: ],meta.keywords_en_list,"; ")}
+    }
+  }
+  if list.any(root){
+    start()
+    set page(..sheet,header:none,footer:folio("i"),footer-descent:2pt,numbering:none)
+    counter(page).update(1)
+    front-title(if en{[Table of Contents]}else{[目　　录]},latin:en)
+    set text(size:if en{9pt}else{10.5pt})
+    set par(first-line-indent:0pt,spacing:6pt,leading:6pt)
+    outline(title:none,depth:3,indent:1em)
+  }
+  start()
+  set page(..sheet,header:header,header-ascent:0mm,footer:folio("1"),footer-descent:2pt,numbering:none)
+  counter(page).update(1);counter(heading).update(0)
+  set figure(gap:10.5pt)
+  show figure:set text(size:10.5pt)
+  show figure:set align(left)
+  set figure.caption(separator:h(.55em))
+  show figure.caption:it=>block(width:100%,align(center,it))
+  show figure.caption:set text(font:face,size:10.5pt)
+  show figure.caption:set par(first-line-indent:0pt,leading:6pt)
+  show figure.where(kind:image):set figure(supplement:if en{[Figure]}else{[图]})
+  show figure.where(kind:table):set figure(supplement:if en{[Table]}else{[表]})
+  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table): f=>{
+    show table:it=>{
+      let h=it.children.at(0,default:none)
+      if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
+        let n=h.children.len()
+        table(columns:(1fr,)*n,
+          table.header(table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
+          ..it.children.slice(1),table.hline(stroke:1.5pt))
+      }else{it}
+    }
+    block(breakable:true,above:12pt,below:12pt,f)
+  }
+  show figure.where(kind:image):set block(above:12pt,below:12pt)
+  set table(stroke:none,align:center+horizon,inset:(x:3pt,y:3pt))
+  show table:set text(font:face,size:10.5pt)
+  show table:set par(first-line-indent:0pt,leading:4pt,spacing:0pt)
+  show math.equation:set text(size:10.5pt)
+  set math.equation(supplement:if en{[Equation]}else{[式]},number-align:right)
+  set footnote(numbering:circ)
+  show footnote.entry:set text(font:face,size:9pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
+  show super: it=>{
+    show regex("\\[([0-9]+):([^\\]]+)\\]"): c=>{
+      let captures=c.text.match(regex("\\[([0-9]+):([^\\]]+)\\]")).captures
+      [\[#captures.first()\](#captures.last())]
+    }
+    it
+  }
+  let sec(t,c)={
+    start();heading(t,numbering:none);c
+  }
+  let series(xs,app:false)={
+    let ch=0
+    for x in xs{
+      if root(x){
+        if ch>0{start()}
+        ch+=1
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+        if app{
+          let h=heading(x.body,numbering:none,outlined:false)
+          let l=x.at("label",default:none);if l==none{h}else{[#h#l]}
+        }else{x}
+      }else{
+        let i=calc.max(1,ch)
+        let fmt=if app{"A-1"}else{"1-1"}
+        set figure(numbering:k=>numbering(fmt,i,k))
+        set math.equation(numbering:k=>[(#numbering(fmt,i,k))])
+        x
+      }
+    }
+  }
+  series(list)
+  if slots.bibliography!=none and slots.bibliography!=[]{
+    start()
+    {
+      show heading:it=>{v(12pt,weak:false);cen(if en{[\[#it.body\]]}else{[［#it.body］]});v(13pt)}
+      heading(if en{[References]}else{[参考文献]},numbering:none,outlined:true)
+    }
+    render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:0pt)
+  }
+  if not blind and "acknowledgements" in slots{sec(if en{[Acknowledgments]}else{[致　　谢]},slots.acknowledgements)}
+  if "appendix" in slots{sec(if en{[Appendices]}else{[附　　录]},series(nodes(slots.appendix),app:true))}
+}

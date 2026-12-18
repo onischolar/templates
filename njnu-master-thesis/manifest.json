@@ -1,0 +1,157 @@
+{
+  "id": "njnu-master-thesis",
+  "name": {
+    "zh": "南京师范大学硕士学位论文",
+    "en": "Nanjing Normal University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于南京师范大学学术硕士和专业硕士学位论文。",
+    "en": "For academic and professional master’s theses at Nanjing Normal University."
+  },
+  "lang": "zh-CN",
+  "category": "thesis",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南京师范大学博硕士论文格式及硕士封面原件镜像",
+    "url": "https://github.com/markliuchina/NNU_Master_Thesis_SJTUTex/tree/9259d171d91839ebe432ffeea5ec780092ff4022/nnu_thesis_format_ref"
+  },
+  "params": {
+    "accession": {
+      "type": "string",
+      "label": {
+        "zh": "校图书馆核定的索取号",
+        "en": "Library accession number"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "批准密级，公开论文可填写“公开”",
+        "en": "Approved confidentiality classification"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "培养学院全称",
+        "en": "School or college"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第一导师姓名及职称",
+        "en": "Supervisor name and title"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师姓名及职称（如有）",
+        "en": "Second supervisor and title, if applicable"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "一级学科",
+        "en": "First-level discipline"
+      }
+    },
+    "major2": {
+      "type": "string",
+      "label": {
+        "zh": "二级学科",
+        "en": "Second-level discipline"
+      }
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "专业学位领域",
+        "en": "Professional degree field"
+      }
+    },
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "专业学位名称（如教育）",
+        "en": "Professional degree type, e.g. Education"
+      }
+    },
+    "completion": {
+      "type": "string",
+      "label": {
+        "zh": "完成时间",
+        "en": "Completion date"
+      }
+    },
+    "defense": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间",
+        "en": "Defense date"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号（用于声明页）",
+        "en": "Student ID for the declaration"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位（未选为学术学位）",
+        "en": "Professional rather than academic master’s degree"
+      }
+    },
+    "catalogs": {
+      "type": "boolean",
+      "label": {
+        "zh": "排图目录和表目录",
+        "en": "Include figure and table lists"
+      }
+    },
+    "spine": {
+      "type": "boolean",
+      "label": {
+        "zh": "另排书脊",
+        "en": "Include a print spine"
+      }
+    },
+    "print_versos": {
+      "type": "boolean",
+      "label": {
+        "zh": "纸本印制时为单面前置部分插入空白背页",
+        "en": "Add blank versos to single-sided front matter for printing"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署后的原创性和使用授权声明单页 PDF",
+        "en": "Signed originality and authorization declaration, one PDF page"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college",
+      "advisor",
+      "coadvisor",
+      "defense",
+      "student_id",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "publications",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

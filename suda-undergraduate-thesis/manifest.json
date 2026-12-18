@@ -1,0 +1,149 @@
+{
+  "id": "suda-undergraduate-thesis",
+  "name": {
+    "zh": "苏州大学本科毕业设计（论文）",
+    "en": "Soochow University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于苏州大学普通本科毕业设计和学位论文。",
+    "en": "For undergraduate graduation projects and theses at Soochow University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "苏州大学本科毕业设计（论文）工作办法、装订及打印格式",
+    "url": "https://ssis.suda.edu.cn/_upload/article/files/9c/fe/39e8a21c4d8cb8f549fba938f226/1036d39f-3840-40be-8871-5e50e7fc8550.pdf#page=19"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "作者学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文完成年月",
+        "en": "Completion date"
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "封面副标题",
+        "en": "Cover subtitle"
+      }
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Year of entry"
+      }
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor title"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文标题",
+        "en": "Thesis title in English"
+      }
+    },
+    "humanities": {
+      "type": "boolean",
+      "label": {
+        "zh": "文科章节采用“第一章、第一节、一、”",
+        "en": "Humanities numbering with Chinese chapter and section numerals"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "教务部统一封面 PDF（使用第一页）",
+        "en": "University-issued cover PDF, first page"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署后的独创性与授权 PDF（两页）",
+        "en": "Two signed originality and authorization pages (PDF)"
+      },
+      "kind": "asset-pdf"
+    },
+    "restricted_year": {
+      "type": "string",
+      "label": {
+        "zh": "涉密设计（论文）解密年",
+        "en": "Declassification year"
+      }
+    },
+    "restricted_month": {
+      "type": "string",
+      "label": {
+        "zh": "涉密设计（论文）解密月",
+        "en": "Declassification month"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "school",
+      "cohort",
+      "advisor_title",
+      "date",
+      "cover_pdf",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "assignment",
+      "midterm",
+      "defense-record",
+      "grading",
+      "detection-report"
+    ]
+  }
+}

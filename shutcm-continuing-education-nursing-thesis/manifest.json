@@ -1,0 +1,118 @@
+{
+  "id": "shutcm-continuing-education-nursing-thesis",
+  "name": {
+    "zh": "上海中医药大学继续教育护理学学位论文",
+    "en": "SHUTCM continuing education nursing thesis"
+  },
+  "description": {
+    "zh": "适用于上海中医药大学高等学历继续教育护理学本科生的学士学位论文。",
+    "en": "For bachelor’s degree theses in nursing in continuing education at Shanghai University of Traditional Chinese Medicine."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海中医药大学护理学专业论文规范",
+    "url": "https://jxjy.shutcm.edu.cn/_t166/2026/1110/c2912a177389/page.psp"
+  },
+  "class": "thesis",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份（四位数字）",
+        "en": "Year (four digits)"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "完整班级名称",
+        "en": "Full class name"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期（年月日）",
+        "en": "Cover date (year, month and day)"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名与职称",
+        "en": "Supervisor’s name and title"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "完整学校封面 PDF（第一页）",
+        "en": "Official completed cover PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "工作单位",
+        "en": "Employer"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "经费来源（项目名称和编号）",
+        "en": "Funding project title and number"
+      }
+    },
+    "endnotes": {
+      "type": "boolean",
+      "label": {
+        "zh": "将正文脚注集中排在篇末",
+        "en": "Place manuscript footnotes together at the end"
+      },
+      "default": false
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署后的独创性声明及授权书 PDF（同一页）",
+        "en": "Signed originality and authorization statements PDF (same first page)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "cohort",
+      "student_id",
+      "advisor",
+      "cover_pdf",
+      "unit",
+      "funding",
+      "declaration_pdf"
+    ],
+    "privateSlots": [
+      "biography",
+      "publications",
+      "acknowledgements",
+      "declaration"
+    ]
+  }
+}

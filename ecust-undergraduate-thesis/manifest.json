@@ -1,0 +1,111 @@
+{
+  "id": "ecust-undergraduate-thesis",
+  "name": {
+    "zh": "华东理工大学本科毕业论文（设计）",
+    "en": "East China University of Science and Technology undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于华东理工大学中文本科毕业论文与毕业设计。",
+    "en": "For Chinese-language undergraduate theses and graduation projects at East China University of Science and Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "华东理工大学本科生毕业论文格式规范及模板",
+    "url": "https://jwc.ecust.edu.cn/2023/1128/c3975a163108/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Year of study"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "定稿日期",
+        "en": "Final manuscript date"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校发放并填写好的封面 PDF（首页）",
+        "en": "Completed university cover PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "task_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "任务书 PDF",
+        "en": "Assignment sheet PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签字的作者声明 PDF（首页）",
+        "en": "Signed author declaration PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "college",
+      "department",
+      "year",
+      "advisor",
+      "task_pdf",
+      "declaration_pdf",
+      "cover_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

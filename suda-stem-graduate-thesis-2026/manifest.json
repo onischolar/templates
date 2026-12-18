@@ -1,0 +1,154 @@
+{
+  "id": "suda-stem-graduate-thesis-2026",
+  "name": {
+    "zh": "苏州大学理工类硕博学位论文",
+    "en": "Soochow University STEM graduate thesis"
+  },
+  "description": {
+    "zh": "适用于苏州大学理工类硕士和博士学位论文。",
+    "en": "For STEM master’s theses and doctoral dissertations at Soochow University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "苏州大学研究生学位论文编写规范",
+    "url": "https://energy.suda.edu.cn/a3/cc/c10427a697292/page.htm"
+  },
+  "params": {
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（不选则为硕士）",
+        "en": "Doctoral dissertation (otherwise master's thesis)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位（不选为学术学位）",
+        "en": "Professional degree (otherwise academic degree)"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "Thesis title in English"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "研究生培养学院",
+        "en": "Graduate college"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业或专业类别",
+        "en": "Field of study or professional degree category"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "学术学位的研究方向",
+        "en": "Research area for an academic degree"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文完成年月",
+        "en": "Completion date"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署后的独创性声明与使用授权同页 PDF",
+        "en": "Single PDF page with the signed originality declaration and permission statement"
+      },
+      "kind": "asset-pdf"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "归档扉页学号",
+        "en": "Student ID for the archive title page"
+      }
+    },
+    "review_student_id": {
+      "type": "string",
+      "label": {
+        "zh": "送审稿封面申请人学号（学校审核要求时填；不会沿用归档学号）",
+        "en": "Applicant student number for the review cover, only when required; the archive ID is not reused"
+      }
+    },
+    "equivalency": {
+      "type": "boolean",
+      "label": {
+        "zh": "同等学力硕士",
+        "en": "Equivalent-qualification master’s candidate"
+      }
+    },
+    "catalogs": {
+      "type": "boolean",
+      "label": {
+        "zh": "编排图表清单",
+        "en": "Include lists of figures and tables"
+      }
+    },
+    "defense_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "末页签署答辩委员会决议单页 PDF",
+        "en": "Single signed defense committee resolution PDF for the final page"
+      },
+      "kind": "asset-pdf"
+    },
+    "restricted_year": {
+      "type": "string",
+      "label": {
+        "zh": "涉密论文解密年份",
+        "en": "Declassification year"
+      }
+    },
+    "restricted_month": {
+      "type": "string",
+      "label": {
+        "zh": "涉密论文解密月份",
+        "en": "Declassification month"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "college",
+      "date",
+      "statement_pdf",
+      "defense_pdf",
+      "restricted_year",
+      "restricted_month"
+    ],
+    "privateSlots": [
+      "publications",
+      "acknowledgements",
+      "biography",
+      "declaration",
+      "defense-resolution"
+    ]
+  }
+}

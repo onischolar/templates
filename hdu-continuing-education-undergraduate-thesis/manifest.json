@@ -1,0 +1,99 @@
+{
+  "id": "hdu-continuing-education-undergraduate-thesis",
+  "name": {
+    "zh": "杭州电子科技大学继续教育学院本科毕业论文",
+    "en": "Hangzhou Dianzi University undergraduate thesis at the School of Continuing Education"
+  },
+  "description": {
+    "zh": "适用于杭州电子科技大学继续教育学院本科毕业论文。",
+    "en": "For undergraduate thesis at the School of Continuing Education at Hangzhou Dianzi University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "杭州电子科技大学论文规范及当届官方模板",
+    "url": "https://con.hdu.edu.cn/2026/1013/c12585a301404/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor's name and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面成稿年月",
+        "en": "Date on Chinese cover"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "签署的学术诚信声明 PDF（第一页）",
+        "en": "Signed declaration of academic integrity (first PDF page)"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（不含前导长划线）",
+        "en": "Chinese subtitle, without leading dash"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届次（只填年份）",
+        "en": "Graduating cohort year (year only)"
+      }
+    },
+    "teaching_site": {
+      "type": "string",
+      "label": {
+        "zh": "教学站点全称",
+        "en": "Full name of the teaching site"
+      }
+    },
+    "humanities": {
+      "type": "boolean",
+      "label": {
+        "zh": "管理、法学、会计、经济类中式标题编序",
+        "en": "Chinese heading numbering for management, law, accounting and economics"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "statement_pdf",
+      "teaching_site"
+    ],
+    "privateSlots": [
+      "declaration",
+      "publications",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

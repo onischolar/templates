@@ -1,0 +1,78 @@
+{
+  "id": "njnu-undergraduate-stem-thesis",
+  "name": {
+    "zh": "南京师范大学理工类本科毕业论文（设计）",
+    "en": "Nanjing Normal University Undergraduate STEM Thesis"
+  },
+  "description": {
+    "zh": "适用于南京师范大学理工类本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and graduation designs in science and engineering at Nanjing Normal University."
+  },
+  "lang": "zh-CN",
+  "category": "thesis",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南京师范大学本科理工科毕业论文 LaTeX 模板",
+    "url": "https://www.overleaf.com/latex/templates/nan-jing-shi-fan-da-xue-ben-ke-bi-ye-lun-wen-mo-ban/pfwjkmbvykdx"
+  },
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "培养学院全称",
+        "en": "School or college"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第一导师姓名及职称",
+        "en": "Supervisor name and title"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号（用于声明页）",
+        "en": "Student ID for the declaration"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署后的原创性和使用授权声明单页 PDF",
+        "en": "Signed originality and authorization declaration, one PDF page"
+      },
+      "kind": "asset-pdf"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "本科专业全称",
+        "en": "Undergraduate major"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "届别，只填年份（如 2027）",
+        "en": "Graduation cohort year, e.g. 2027"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college",
+      "student_id",
+      "advisor",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "publications",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

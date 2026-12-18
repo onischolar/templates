@@ -1,0 +1,108 @@
+{
+  "id": "buct-undergraduate-thesis",
+  "name": {
+    "zh": "北京化工大学本科毕业设计（论文）",
+    "en": "Beijing University of Chemical Technology undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于北京化工大学非英语专业本科毕业设计及学位论文。",
+    "en": "For undergraduate theses and graduation projects at Beijing University of Chemical Technology, excluding English majors."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "本科生毕业设计（论文）撰写规范",
+    "url": "https://jiaowuchu.buct.edu.cn/2018/1009/c515a22046/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题（可选）",
+        "en": "Optional subtitle"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "advisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文完成年月",
+        "en": "Completion date"
+      }
+    },
+    "task_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校签字的任务书 PDF",
+        "en": "Signed university assignment sheet (PDF)"
+      },
+      "kind": "asset-pdf"
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "本人签字的诚信申明扫描 PDF",
+        "en": "Signed integrity declaration scan (PDF)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "major",
+      "class_name",
+      "student_id",
+      "advisor",
+      "advisor_rank",
+      "task_pdf",
+      "declaration_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

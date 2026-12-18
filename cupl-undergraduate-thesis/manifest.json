@@ -1,0 +1,133 @@
+{
+  "id": "cupl-undergraduate-thesis",
+  "name": {
+    "zh": "中国政法大学本科毕业论文",
+    "en": "China University of Political Science and Law undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于中国政法大学普通本科毕业论文。",
+    "en": "For undergraduate theses at China University of Political Science and Law."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E6%94%BF%E6%B3%95%E5%A4%A7%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E6%94%BF%E6%B3%95%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "中国政法大学本科毕业论文撰写格式规范",
+    "url": "https://www.scribd.com/document/765658096"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称，不含校名",
+        "en": "Full college name without university name"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Full major name"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "年级，如 2023 级",
+        "en": "Cohort, e.g. class of 2023"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名和职称",
+        "en": "Supervisor’s name and title"
+      }
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "与论文评分表一致的成绩",
+        "en": "Grade shown on the assessment form"
+      }
+    },
+    "completed": {
+      "type": "string",
+      "label": {
+        "zh": "完成年月，汉字数字，如二〇二六年六月",
+        "en": "Completion date in Chinese numerals"
+      }
+    },
+    "thesis_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Thesis number"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "外文题目",
+        "en": "Foreign-language title"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（如有）",
+        "en": "Chinese subtitle, if applicable"
+      }
+    },
+    "catalogs": {
+      "type": "boolean",
+      "label": {
+        "zh": "单列插图与附表清单",
+        "en": "Add lists of figures and tables"
+      }
+    },
+    "combined_catalog": {
+      "type": "boolean",
+      "label": {
+        "zh": "将插图与附表合成一份清单",
+        "en": "Combine the figure and table lists"
+      }
+    },
+    "decimal_headings": {
+      "type": "boolean",
+      "label": {
+        "zh": "正文标题采用阿拉伯数字编号",
+        "en": "Use decimal body heading numbers"
+      }
+    },
+    "category_bib": {
+      "type": "boolean",
+      "label": {
+        "zh": "按文献类型分组",
+        "en": "Group references by publication type"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "college",
+      "advisor",
+      "grade",
+      "thesis_number"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-signature",
+      "biography"
+    ]
+  }
+}

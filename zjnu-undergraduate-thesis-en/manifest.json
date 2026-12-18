@@ -1,0 +1,135 @@
+{
+  "id": "zjnu-undergraduate-thesis-en",
+  "name": {
+    "zh": "浙江师范大学本科毕业论文（英文）",
+    "en": "Zhejiang Normal University undergraduate thesis (English)"
+  },
+  "description": {
+    "zh": "适用于浙江师范大学以英文撰写的本科毕业论文和毕业设计。",
+    "en": "For English-language undergraduate theses and graduation projects at Zhejiang Normal University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "浙江师范大学本科毕业论文（设计）格式规范（英文）",
+    "url": "https://wdxy.zjnu.edu.cn/2026/0331/c11607a550357/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院名称",
+        "en": "School or department"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor’s name"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期，如二〇二七年六月",
+        "en": "Cover date, e.g. 二〇二七年六月"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "手签后的原创性声明 PDF（第一页）",
+        "en": "Hand-signed originality statement PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "封面中文论文题目",
+        "en": "Chinese title for the cover"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "班级名称",
+        "en": "Class"
+      }
+    },
+    "advisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor’s academic title"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校封皮 PDF（第一页）",
+        "en": "Official completed cover PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "authorization_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "手签后的版权使用授权书 PDF（第一页）",
+        "en": "Signed copyright authorization PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "traditional_numbering": {
+      "type": "boolean",
+      "label": {
+        "zh": "采用一、（一）、1、（1）、①的标题编号",
+        "en": "Use the 一、（一）、1、（1）、① heading scheme"
+      },
+      "default": false
+    },
+    "cover_color": {
+      "type": "string",
+      "label": {
+        "zh": "封面颜色：白色、浅黄、浅绿或浅蓝",
+        "en": "Cover color: 白色 (white), 浅黄 (light yellow), 浅绿 (light green) or 浅蓝 (light blue)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "department",
+      "major",
+      "advisor",
+      "cohort",
+      "advisor_rank",
+      "cover_pdf",
+      "statement_pdf",
+      "authorization_pdf"
+    ],
+    "privateSlots": [
+      "publications",
+      "biography",
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

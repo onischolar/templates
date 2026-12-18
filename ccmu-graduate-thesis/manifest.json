@@ -1,0 +1,169 @@
+{
+  "id": "ccmu-graduate-thesis",
+  "name": {
+    "zh": "首都医科大学硕士与博士学位论文",
+    "en": "Capital Medical University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于首都医科大学学术及专业硕士、博士学位论文。",
+    "en": "For academic and professional master’s theses and doctoral dissertations at Capital Medical University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E9%A6%96%E9%83%BD%E5%8C%BB%E7%A7%91%E5%A4%A7%E5%AD%A6/%E9%A6%96%E9%83%BD%E5%8C%BB%E7%A7%91%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "首都医科大学学位论文撰写与印制要求",
+    "url": "https://yjsh.ccmu.edu.cn/xwgz/lwdb/65d371968cab4a54ad9a1531f3538700.htm"
+  },
+  "params": {
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位（不选则为硕士）",
+        "en": "Doctoral dissertation (otherwise master’s thesis)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位（不选则为学术学位）",
+        "en": "Professional degree (otherwise academic)"
+      }
+    },
+    "equivalent": {
+      "type": "boolean",
+      "label": {
+        "zh": "同等学力申请学位",
+        "en": "Degree by equivalent academic qualifications"
+      }
+    },
+    "wrap_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "首张封面展开为带书脊的印刷稿",
+        "en": "Print a wraparound cover with spine"
+      }
+    },
+    "chapter_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "图、表与公式按章编号",
+        "en": "Number figures, tables, and equations by chapter"
+      }
+    },
+    "class_code": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号（至少三位）",
+        "en": "Chinese library classification (at least three places)"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student number"
+      }
+    },
+    "access": {
+      "type": "string",
+      "label": {
+        "zh": "学校确定的密级及保密年限",
+        "en": "Approved access classification and duration"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "Thesis title in English"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业全称",
+        "en": "Full discipline name"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名和职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "博士正式备案的副导师",
+        "en": "Registered doctoral co-supervisor"
+      }
+    },
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位法定名称",
+        "en": "Legal name of the supervisor’s institution"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成年月，写汉字数字",
+        "en": "Completion date in Chinese numerals"
+      }
+    },
+    "thesis_number": {
+      "type": "string",
+      "label": {
+        "zh": "评阅论文编号（不是学号）",
+        "en": "Review manuscript number (not student ID)"
+      }
+    },
+    "spine_year": {
+      "type": "string",
+      "label": {
+        "zh": "书脊年份，如 2026",
+        "en": "Year on cover spine, e.g. 2026"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "作者和导师已签署的原创声明和使用授权原页 PDF",
+        "en": "Original signed declaration and authorization PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "revision_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "作者和导师已签署的论文修改声明原页 PDF（如需）",
+        "en": "Signed revision statement PDF, where required"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "coadvisor",
+      "institution",
+      "statement_pdf",
+      "revision_pdf",
+      "spine_year",
+      "date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "committee-resolution",
+      "publications",
+      "declaration",
+      "revision-declaration"
+    ]
+  }
+}

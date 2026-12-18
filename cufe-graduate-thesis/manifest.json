@@ -1,0 +1,140 @@
+{
+  "id": "cufe-graduate-thesis",
+  "name": {
+    "zh": "中央财经大学硕士与博士学位论文",
+    "en": "CUFE master’s and doctoral theses"
+  },
+  "description": {
+    "zh": "适用于中央财经大学硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at the Central University of Finance and Economics."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89.csl",
+  "reference": {
+    "label": "中央财经大学研究生院学位论文写作及格式规定",
+    "url": "https://gs.cufe.edu.cn/info/1063/4053.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院名称",
+        "en": "School or department"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor's name and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面成稿年月",
+        "en": "Date on Chinese cover"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "签署的独创性声明原件 PDF（第一页）",
+        "en": "Signed originality declaration PDF (first page)"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      }
+    },
+    "student_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "Author’s name in Latin script"
+      }
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor’s professional title"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research area"
+      }
+    },
+    "anon_no": {
+      "type": "string",
+      "label": {
+        "zh": "学校分配的匿名评阅编号（不是学号）",
+        "en": "University-assigned anonymous review code, not the student ID"
+      }
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士论文（不选为硕士）",
+        "en": "Doctoral dissertation (otherwise a master’s thesis)"
+      }
+    },
+    "running_head": {
+      "type": "boolean",
+      "label": {
+        "zh": "从正文起显示论文题名页眉",
+        "en": "Show thesis title running head from the main text"
+      }
+    },
+    "authorization_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "签署的论文使用授权原件 PDF（第一页）",
+        "en": "Signed use authorization PDF (first page)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "student_en",
+      "department",
+      "advisor",
+      "advisor_title",
+      "statement_pdf",
+      "authorization_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "authorization",
+      "acknowledgements",
+      "afterword",
+      "publications",
+      "biography"
+    ]
+  }
+}

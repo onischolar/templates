@@ -1,0 +1,196 @@
+{
+  "id": "njau-humanities-graduate-thesis",
+  "name": {
+    "zh": "南京农业大学人文社科类硕士与博士学位论文",
+    "en": "Nanjing Agricultural University graduate thesis (humanities and social sciences)"
+  },
+  "description": {
+    "zh": "适用于南京农业大学人文社科类硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations in the humanities and social sciences at Nanjing Agricultural University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-author-date",
+  "reference": {
+    "label": "南京农业大学研究生学位论文格式规范（人文社科类）",
+    "url": "https://grasch.njau.edu.cn/info/1011/4128.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor's name and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面成稿年月",
+        "en": "Date on Chinese cover"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "签署后的原创声明及授权书同一页 PDF",
+        "en": "Signed original declaration and authorization on one PDF page"
+      }
+    },
+    "class_code": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（不含前导长划线）",
+        "en": "Chinese subtitle, without leading dash"
+      }
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（不选为硕士）",
+        "en": "Doctoral dissertation (otherwise a master’s thesis)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业型学位论文（不选为学术型）",
+        "en": "Professional degree thesis (otherwise academic)"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "学科方向",
+        "en": "Research area"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      }
+    },
+    "student_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文名（姓在前）",
+        "en": "Author in Latin script, surname first"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文名（含职称）",
+        "en": "Supervisor in Latin script, including title"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师姓名及职称（专业学位）",
+        "en": "Second supervisor’s name and title for professional degrees"
+      }
+    },
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类或专业学位类别",
+        "en": "Academic degree discipline or professional degree category"
+      }
+    },
+    "degree_type_en": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类英文译名，或完整专业学位英文名",
+        "en": "Degree discipline in English, or full professional degree name"
+      }
+    },
+    "major2": {
+      "type": "string",
+      "label": {
+        "zh": "二级学科名称或专业学位领域",
+        "en": "Secondary discipline or professional degree field"
+      }
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业或专业领域的英文名称",
+        "en": "Discipline or professional field in English"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文扉页年月（例如 June 2027）",
+        "en": "Month and year on the English cover, e.g. June 2027"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员每人填写姓名|职称|博导/硕导|单位|成员类别，用分号分隔各人",
+        "en": "Separate each name|title|supervisor rank|institution|role row with semicolons"
+      }
+    },
+    "catalogs": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成图表和附录目录",
+        "en": "Generate list of figures, tables, and appendices"
+      }
+    },
+    "spine": {
+      "type": "boolean",
+      "label": {
+        "zh": "附印单独竖排书脊",
+        "en": "Include a separate spine page"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "student_en",
+      "advisor",
+      "advisor_en",
+      "coadvisor",
+      "committee",
+      "statement_pdf",
+      "date",
+      "date_en"
+    ],
+    "privateSlots": [
+      "publications",
+      "biography",
+      "acknowledgements",
+      "declaration",
+      "committee"
+    ]
+  }
+}

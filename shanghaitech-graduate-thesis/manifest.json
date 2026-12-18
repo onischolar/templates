@@ -1,0 +1,186 @@
+{
+  "id": "shanghaitech-graduate-thesis",
+  "name": {
+    "zh": "上海科技大学硕士和博士学位论文",
+    "en": "ShanghaiTech University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于上海科技大学硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at ShanghaiTech University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "reference": {
+    "label": "上海科技大学论文撰写要求及封面",
+    "url": "https://github.com/lirundong/shtthesis/tree/8b8218740552633825364cc0fb4b2f93871fe6ad"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English title"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "Author’s name in Latin script"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院或培养单位",
+        "en": "School or institution"
+      }
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院或培养单位英文名",
+        "en": "Institution in English"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "攻读专业或一级学科",
+        "en": "Major or primary discipline"
+      }
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "攻读专业或一级学科英文名",
+        "en": "Major or discipline in English"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师英文姓名",
+        "en": "Supervisor in English"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文日期（年及月）",
+        "en": "Thesis date in Chinese (month and year)"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文封面日期（月及年）",
+        "en": "Thesis date in English (month and year)"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "作者签字的诚信声明 PDF（第一页）",
+        "en": "Signed originality statement PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "authorization_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "作者和导师签字的版权使用授权书 PDF（第一页）",
+        "en": "Signed copyright authorization PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "cover_cn_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校生成的中文封面 PDF（第一页）",
+        "en": "University-generated Chinese cover PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "cover_en_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校生成的英文封面 PDF（第一页）",
+        "en": "University-generated English cover PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别，如工学硕士",
+        "en": "Degree category, e.g. Master of Engineering"
+      }
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文授予学位名称",
+        "en": "Degree name in English"
+      }
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "密级（公开留空）",
+        "en": "Confidentiality (leave blank if public)"
+      }
+    },
+    "class_years": {
+      "type": "string",
+      "label": {
+        "zh": "批准的保密年限",
+        "en": "Approved period of confidentiality"
+      }
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位（不选则为硕士）",
+        "en": "Doctoral degree (otherwise master’s)"
+      }
+    },
+    "spine": {
+      "type": "boolean",
+      "label": {
+        "zh": "附装订书脊版面（仅具名版）",
+        "en": "Add a separate spine artwork sheet (named copy only)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_en",
+      "student_id",
+      "year",
+      "department",
+      "department_en",
+      "advisor",
+      "advisor_en",
+      "declaration_pdf",
+      "authorization_pdf",
+      "cover_cn_pdf",
+      "cover_en_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  }
+}

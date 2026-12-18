@@ -1,0 +1,156 @@
+{
+  "id": "ahu-undergraduate-thesis",
+  "name": {
+    "zh": "安徽大学本科毕业论文（设计、创作）",
+    "en": "Anhui University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于安徽大学本科毕业论文、毕业设计和毕业创作。",
+    "en": "For undergraduate theses, designs and creative graduation projects at Anhui University."
+  },
+  "lang": "zh-CN",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "安徽大学本科毕业论文（设计、创作）撰写规范",
+    "url": "https://dqxy.ahu.edu.cn/_upload/article/files/f7/0f/5d56dd1e468283cc49ba17c21876/90e3f3ea-1e0e-4b46-bef5-05104eab19ea.pdf#page=59"
+  },
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "School or college"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "本科专业名称",
+        "en": "Major"
+      }
+    },
+    "finish_date": {
+      "type": "string",
+      "label": {
+        "zh": "定稿日期（如 2027 年 5 月）",
+        "en": "Finalization date, e.g. May 2027"
+      }
+    },
+    "topic_type": {
+      "type": "string",
+      "label": {
+        "zh": "题目类别：论文、设计、创作、调查报告或其他",
+        "en": "Project category: thesis, design, creative work, survey report, or other"
+      },
+      "default": "论文"
+    },
+    "study_type": {
+      "type": "string",
+      "label": {
+        "zh": "培养类型：主修或辅修",
+        "en": "Study program: 主修 (major) or 辅修 (minor)"
+      },
+      "default": "主修"
+    },
+    "entry_date": {
+      "type": "string",
+      "label": {
+        "zh": "入学年月",
+        "en": "Enrollment year and month"
+      }
+    },
+    "advisor_org": {
+      "type": "string",
+      "label": {
+        "zh": "导师所在单位全称",
+        "en": "Full institutional name of internal adviser"
+      }
+    },
+    "external_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师姓名",
+        "en": "External adviser name"
+      }
+    },
+    "external_org": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师所在单位全称",
+        "en": "Full institutional name of external adviser"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（不加引导符）",
+        "en": "Chinese subtitle (no leading punctuation)"
+      }
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题（不加冒号）",
+        "en": "English subtitle (no leading colon)"
+      }
+    },
+    "humanities": {
+      "type": "boolean",
+      "label": {
+        "zh": "人文社科类（五级中文标题）",
+        "en": "Humanities and social sciences (five-level Chinese headings)"
+      },
+      "default": false
+    },
+    "chapter_objects": {
+      "type": "boolean",
+      "label": {
+        "zh": "按章编号图、表和公式（默认全文连续编号）",
+        "en": "Number figures, tables and equations by chapter instead of continuously"
+      },
+      "default": false
+    },
+    "omit_inner_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "已使用学校统一封皮，不重复生成内封",
+        "en": "Omit the generated inner cover if using the university’s printed cover"
+      },
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college",
+      "advisor",
+      "student_id",
+      "advisor_org",
+      "external_advisor",
+      "external_org",
+      "entry_date",
+      "finish_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  }
+}

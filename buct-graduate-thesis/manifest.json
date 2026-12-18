@@ -1,0 +1,100 @@
+{
+  "id": "buct-graduate-thesis",
+  "name": {
+    "zh": "北京化工大学硕士与博士学位论文",
+    "en": "Beijing University of Chemical Technology graduate thesis"
+  },
+  "description": {
+    "zh": "适用于北京化工大学硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at Beijing University of Chemical Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "北京化工大学研究生学位论文撰写规范",
+    "url": "https://graduate.buct.edu.cn/_upload/article/files/84/75/dd7d50904149b49a54fa8f78b10b/34a3154b-6aed-453d-ae6d-f0ff5fc20e29.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文完成年月",
+        "en": "Completion date"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署后的原创性声明及使用授权书 PDF",
+        "en": "Signed originality declaration and use authorization (PDF)"
+      },
+      "kind": "asset-pdf"
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位（不选为硕士）",
+        "en": "Doctoral degree (otherwise master’s degree)"
+      }
+    },
+    "appendices_en": {
+      "type": "string",
+      "label": {
+        "zh": "附录标题英译（依序用 | 分开）",
+        "en": "English appendix titles in order, separated by |"
+      }
+    },
+    "toc_en": {
+      "type": "string",
+      "label": {
+        "zh": "正文各级标题英译（按正文顺序用 | 分开）",
+        "en": "English translations of headings in body order, separated by |"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "declaration_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "dataset",
+      "acknowledgements",
+      "biography",
+      "publications",
+      "committee-resolution"
+    ]
+  }
+}

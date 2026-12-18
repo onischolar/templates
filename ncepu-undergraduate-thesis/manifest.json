@@ -1,0 +1,113 @@
+{
+  "id": "ncepu-undergraduate-thesis",
+  "name": {
+    "zh": "华北电力大学本科毕业设计（论文）",
+    "en": "North China Electric Power University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于华北电力大学本科毕业设计和学位论文。",
+    "en": "For undergraduate theses and graduation projects at North China Electric Power University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "华北电力大学本科毕业论文 LaTeX 排版参考",
+    "url": "https://github.com/obster-y/NCEPU-thesis/tree/c3a0192c07efbfbe4065885f070b3c4985fa2995"
+  },
+  "params": {
+    "baoding": {
+      "type": "boolean",
+      "label": {
+        "zh": "使用保定校区封面（不选则为北京）",
+        "en": "Use the Baoding campus cover (otherwise Beijing)"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的独创性声明及论文使用授权 PDF",
+        "en": "Signed declaration of originality and authorization PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "translation_cn_title": {
+      "type": "string",
+      "label": {
+        "zh": "外文资料中文译文题目",
+        "en": "Title of the Chinese translation"
+      }
+    },
+    "translation_original_title": {
+      "type": "string",
+      "label": {
+        "zh": "外文资料原文题目",
+        "en": "Title of the foreign-language original"
+      }
+    },
+    "catalogs": {
+      "type": "boolean",
+      "label": {
+        "zh": "附图目录和表目录",
+        "en": "Include figure and table lists"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department",
+      "student_id",
+      "advisor",
+      "class_name",
+      "declaration_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

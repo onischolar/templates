@@ -1,0 +1,200 @@
+{
+  "id": "hdu-graduate-thesis",
+  "name": {
+    "zh": "杭州电子科技大学研究生学位论文",
+    "en": "Hangzhou Dianzi University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于杭州电子科技大学学术和专业学位硕士、博士论文。",
+    "en": "For academic and professional master’s and doctoral theses at Hangzhou Dianzi University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "杭州电子科技大学研究生学位论文格式要求及2027年学位申请附件",
+    "url": "https://grs.hdu.edu.cn/2026/1125/c13270a303193/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor's name and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面成稿年月",
+        "en": "Date on Chinese cover"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "签署后的原创声明及授权书同一页 PDF",
+        "en": "Signed original declaration and authorization on one PDF page"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（不含前导长划线）",
+        "en": "Chinese subtitle, without leading dash"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "学科方向",
+        "en": "Research area"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English dissertation title"
+      }
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文",
+        "en": "Doctoral dissertation"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "中文学院名称",
+        "en": "College name in Chinese"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "Author name in English"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名和职称",
+        "en": "Supervisor name and title in English"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文提交日期（例如 Jan, 2027）",
+        "en": "Submission date in English (e.g. Jan, 2027)"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师姓名与职称",
+        "en": "Second supervisor’s name and title"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位（否则为学术学位）",
+        "en": "Professional degree rather than academic degree"
+      }
+    },
+    "profession": {
+      "type": "string",
+      "label": {
+        "zh": "专业学位类别",
+        "en": "Professional degree category"
+      }
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业领域",
+        "en": "Professional research field"
+      }
+    },
+    "detailed_abstract": {
+      "type": "boolean",
+      "label": {
+        "zh": "单独排印详细摘要的封面",
+        "en": "Separate detailed-abstract cover"
+      }
+    },
+    "color_print": {
+      "type": "boolean",
+      "label": {
+        "zh": "电子稿显示博士淡蓝色封面；使用专用封面纸时关闭",
+        "en": "Use a pale blue doctoral cover electronically; turn off for tinted cover stock"
+      }
+    },
+    "ai_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "已由学生和导师签署的 AI 工具使用声明 PDF（第一页）",
+        "en": "Signed AI tool use declaration PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "已填写的 AI 工具使用披露表 PDF",
+        "en": "Completed AI tool use disclosure form PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "ai_disclosure_pages": {
+      "type": "number",
+      "label": {
+        "zh": "AI 工具使用披露表 PDF 页数",
+        "en": "Number of pages in the AI tool use disclosure form PDF"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "author_en",
+      "advisor",
+      "advisor_en",
+      "coadvisor",
+      "department",
+      "statement_pdf",
+      "ai_declaration",
+      "ai_disclosure",
+      "ai_disclosure_pages"
+    ],
+    "privateSlots": [
+      "declaration",
+      "publications",
+      "acknowledgements",
+      "biography",
+      "ai-declaration",
+      "ai-disclosure"
+    ]
+  }
+}

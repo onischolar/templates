@@ -1,0 +1,124 @@
+{
+  "id": "sufe-graduate-thesis",
+  "name": {
+    "zh": "上海财经大学研究生学位论文",
+    "en": "Shanghai University of Finance and Economics Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于上海财经大学博士、学术硕士、专业硕士和同等学力硕士学位论文。",
+    "en": "For doctoral, academic master’s, professional master’s and equivalency-route master’s theses at Shanghai University of Finance and Economics."
+  },
+  "lang": "zh-CN",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E8%91%97%E8%80%85-%E5%87%BA%E7%89%88%E5%B9%B4%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E9%A1%B5%E7%A0%81%E5%9C%A8%E6%8B%AC%E5%8F%B7%E5%86%85%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E8%91%97%E8%80%85-%E5%87%BA%E7%89%88%E5%B9%B4%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E9%A1%B5%E7%A0%81%E5%9C%A8%E6%8B%AC%E5%8F%B7%E5%86%85%EF%BC%89.csl",
+  "reference": {
+    "label": "上海财经大学研究生学位论文写作规范",
+    "url": "https://gs.sufe.edu.cn/Home/Detail/5559"
+  },
+  "params": {
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称",
+        "en": "Supervisor name and academic title"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "finish_date": {
+      "type": "string",
+      "label": {
+        "zh": "定稿日期（如 2027 年 5 月）",
+        "en": "Finalization date, e.g. May 2027"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的原创性声明和版权使用授权书（单页 PDF）",
+        "en": "Signed originality and copyright authorization form (one PDF page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "print_duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "打印版（封面和声明单面，正文从右页开始）",
+        "en": "Print version with single-sided cover and declaration and right-hand body opening"
+      },
+      "default": false
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "密级和保密期限（公开论文留空）",
+        "en": "Classification and duration (leave blank for public theses)"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "培养院（系、所）全称",
+        "en": "Full name of the graduate school or department"
+      }
+    },
+    "primary_subject": {
+      "type": "string",
+      "label": {
+        "zh": "一级学科全称",
+        "en": "Primary discipline"
+      }
+    },
+    "secondary_subject": {
+      "type": "string",
+      "label": {
+        "zh": "二级学科全称",
+        "en": "Secondary discipline"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位论文类别（专业硕士填写专业学位全称，如工商管理硕士专业学位论文）",
+        "en": "Thesis degree type, including the full professional degree name where applicable"
+      },
+      "default": "硕士学位论文"
+    },
+    "cover_paper": {
+      "type": "boolean",
+      "label": {
+        "zh": "同时生成打印封面封底和书脊（书脊印在 A4 中线）",
+        "en": "Include a print back cover and spine (spine centered on A4)"
+      },
+      "default": false
+    },
+    "chapter_endnotes": {
+      "type": "boolean",
+      "label": {
+        "zh": "将脚注改为各章尾注，并按章重新编号",
+        "en": "Use continuously numbered endnotes at the end of each chapter"
+      },
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "student_id",
+      "statement_pdf",
+      "college"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  }
+}

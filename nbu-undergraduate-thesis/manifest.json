@@ -1,0 +1,111 @@
+{
+  "id": "nbu-undergraduate-thesis",
+  "name": {
+    "zh": "宁波大学本科毕业设计（论文）",
+    "en": "Ningbo University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于宁波大学本科毕业设计和毕业论文。",
+    "en": "For undergraduate graduation projects and theses at Ningbo University."
+  },
+  "lang": "zh-CN",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%89.csl",
+  "reference": {
+    "label": "宁波大学本科论文 LaTeX 模板（马千里整理）",
+    "url": "https://github.com/Yuki-zik/nbu-bachelor-thesis-template/tree/e106d2b691d0fabf800884e696dd3ee8eaa83f0e"
+  },
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "School or college"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "本科专业名称",
+        "en": "Major"
+      }
+    },
+    "finish_date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期（年、月、日）",
+        "en": "Completion date (year, month and day)"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署后的诚信承诺（单页 PDF）",
+        "en": "Signed academic integrity pledge (one PDF page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "student_class": {
+      "type": "string",
+      "label": {
+        "zh": "班级全称",
+        "en": "Class or cohort name"
+      }
+    },
+    "pledge_date": {
+      "type": "string",
+      "label": {
+        "zh": "诚信承诺签署日期（留空则手填）",
+        "en": "Pledge signature date (leave blank to fill by hand)"
+      }
+    },
+    "compact_tables": {
+      "type": "boolean",
+      "label": {
+        "zh": "按小五字号紧凑呈现多列表格",
+        "en": "Use compact 9 pt type for wide tables"
+      },
+      "default": false
+    },
+    "mechanics_layout": {
+      "type": "boolean",
+      "label": {
+        "zh": "机械工程与力学学院版（目录与摘要共用大写罗马页码）",
+        "en": "Mechanical Engineering and Mechanics layout (uppercase Roman folios across contents and abstracts)"
+      },
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college",
+      "advisor",
+      "student_id",
+      "statement_pdf",
+      "student_class",
+      "pledge_date",
+      "finish_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  }
+}

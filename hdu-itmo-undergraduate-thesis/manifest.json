@@ -1,0 +1,109 @@
+{
+  "id": "hdu-itmo-undergraduate-thesis",
+  "name": {
+    "zh": "杭州电子科技大学圣光机学院本科毕业论文（设计）",
+    "en": "Hangzhou Dianzi University undergraduate thesis and design at the ITMO Joint Institute"
+  },
+  "description": {
+    "zh": "适用于杭州电子科技大学圣光机学院本科毕业论文（设计）。",
+    "en": "For undergraduate thesis and design at the ITMO Joint Institute at Hangzhou Dianzi University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "杭州电子科技大学论文规范及当届官方模板",
+    "url": "https://itmo.hdu.edu.cn/2026/0520/c12472a295625/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor's name and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面成稿年月",
+        "en": "Date on Chinese cover"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "签署的学术诚信声明 PDF（第一页）",
+        "en": "Signed declaration of academic integrity (first PDF page)"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（不含前导长划线）",
+        "en": "Chinese subtitle, without leading dash"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届次（只填年份）",
+        "en": "Graduating cohort year (year only)"
+      }
+    },
+    "class_group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class group"
+      }
+    },
+    "process_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "按学院顺序合并后的签署版过程材料 PDF",
+        "en": "Signed process documents combined in the official order (PDF)"
+      }
+    },
+    "process_pages": {
+      "type": "number",
+      "label": {
+        "zh": "过程材料 PDF 页数",
+        "en": "Page count of the process document PDF"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "statement_pdf",
+      "class_group",
+      "process_pdf",
+      "process_pages"
+    ],
+    "privateSlots": [
+      "declaration",
+      "publications",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

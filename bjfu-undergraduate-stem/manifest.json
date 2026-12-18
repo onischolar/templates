@@ -1,0 +1,100 @@
+{
+  "id": "bjfu-undergraduate-stem",
+  "name": {
+    "zh": "北京林业大学理工农类本科毕业论文（设计）",
+    "en": "Beijing Forestry University Undergraduate STEM Thesis and Design"
+  },
+  "description": {
+    "zh": "适用于北京林业大学理工农类本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and graduation designs in science, engineering and agriculture at Beijing Forestry University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8C%97%E4%BA%AC%E6%9E%97%E4%B8%9A%E5%A4%A7%E5%AD%A6%EF%BC%88%E6%9C%AC%E7%A7%91%EF%BC%89/%E5%8C%97%E4%BA%AC%E6%9E%97%E4%B8%9A%E5%A4%A7%E5%AD%A6%EF%BC%88%E6%9C%AC%E7%A7%91%EF%BC%89.csl",
+  "reference": {
+    "label": "北京林业大学本科毕业论文（设计）撰写与印制规范",
+    "url": "https://jwc.bjfu.edu.cn/xzzq/1efb89022b094b7a84c354b75e48b510.html"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English title"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称",
+        "en": "Supervisor name and title"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "已批准副导师姓名及职称",
+        "en": "Approved associate supervisor name and title"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院名称",
+        "en": "School name"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期（年、月、日）",
+        "en": "Completion date"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署后的独创声明和使用授权同页 PDF",
+        "en": "Signed originality and authorization PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "design": {
+      "type": "boolean",
+      "label": {
+        "zh": "毕业设计（不选为论文）",
+        "en": "Graduation design (otherwise thesis)"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "封面学科：文、理、工或农（默认理）",
+        "en": "Cover discipline: 文, 理, 工 or 农 (default 理)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "college",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "advisor-biography",
+      "publications",
+      "declaration"
+    ]
+  }
+}

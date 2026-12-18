@@ -1,0 +1,128 @@
+{
+  "id": "bfsu-undergraduate-thesis",
+  "name": {
+    "zh": "北京外国语大学普通本科毕业论文",
+    "en": "Beijing Foreign Studies University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于北京外国语大学普通本科毕业和学位论文。",
+    "en": "For undergraduate theses at Beijing Foreign Studies University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "北京外国语大学本科毕业论文（设计）工作规定",
+    "url": "https://europe.bfsu.edu.cn/__local/F/F2/8A/3C03A1014CFADCB7D841A0B8A28_16A37BAC_9D263.pdf#page=9"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "外文题目",
+        "en": "Title in the thesis foreign language"
+      }
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文译题（外文正文时）",
+        "en": "Chinese title for a foreign-language thesis"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      }
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "年月日",
+        "en": "Date on cover"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校统一制作的黄色中文封面 PDF",
+        "en": "University-supplied yellow Chinese front cover PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "foreign_cover_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "本专业语种的白纸 A4 外文封面 PDF",
+        "en": "White A4 foreign-language cover PDF"
+      }
+    },
+    "back_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "学校统一制作的封底 PDF",
+        "en": "University-supplied back cover PDF"
+      }
+    },
+    "guide_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "本人的毕业论文指导手册 PDF（填写另栏页数）",
+        "en": "Completed thesis supervision booklet PDF (enter its page count below)"
+      }
+    },
+    "guide_pages": {
+      "type": "number",
+      "label": {
+        "zh": "指导手册 PDF 页数（未填则为 1）",
+        "en": "Number of supervision booklet PDF pages (defaults to 1)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "major",
+      "department",
+      "submitted",
+      "cover_pdf",
+      "back_pdf",
+      "guide_pdf",
+      "foreign_cover_pdf"
+    ],
+    "privateSlots": [
+      "guidance",
+      "acknowledgements",
+      "declaration",
+      "biography"
+    ]
+  }
+}

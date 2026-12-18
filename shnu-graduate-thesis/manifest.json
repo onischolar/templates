@@ -1,0 +1,134 @@
+{
+  "id": "shnu-graduate-thesis",
+  "name": {
+    "zh": "上海师范大学硕博学位论文",
+    "en": "Shanghai Normal University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于上海师范大学硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at Shanghai Normal University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海师范大学研究生学位论文撰写规范",
+    "url": "https://yjsc.shnu.edu.cn/67/21/c17213a747297/page.psp"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名（不含职称）",
+        "en": "Supervisor name, without academic title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面成稿年月",
+        "en": "Date on Chinese cover"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "签署后的原创声明及授权书同一页 PDF",
+        "en": "Signed original declaration and authorization on one PDF page"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（不含前导长划线）",
+        "en": "Chinese subtitle, without leading dash"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "学科方向",
+        "en": "Research area"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English dissertation title"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "中文学院名称",
+        "en": "College name in Chinese"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业学位封面（否则为学术学位）",
+        "en": "Professional rather than academic degree cover"
+      }
+    },
+    "humanities": {
+      "type": "boolean",
+      "label": {
+        "zh": "文科章节编号（否则为理科）",
+        "en": "Humanities rather than science heading numbering"
+      }
+    },
+    "colored_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "显示电子封面底色；已经使用同色封面纸时关闭",
+        "en": "Show cover color electronically; turn off for tinted cover stock"
+      },
+      "default": true
+    },
+    "catalogs": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成插图和附表清单",
+        "en": "Generate lists of illustrations and tables"
+      }
+    },
+    "doctoral": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（未选为硕士）",
+        "en": "Doctoral dissertation (otherwise master’s thesis)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "publications",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}
