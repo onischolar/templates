@@ -1,0 +1,145 @@
+{
+  "id": "cjb-chinese-submission",
+  "name": {
+    "zh": "《生物工程学报》中文投稿稿",
+    "en": "Chinese Journal of Biotechnology submission"
+  },
+  "description": {
+    "zh": "适用于《生物工程学报》的中文投稿稿。",
+    "en": "For Chinese-language manuscripts prepared for the Chinese Journal of Biotechnology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《生物工程学报》编辑部中文写作模板",
+    "url": "https://cjb.ijournals.cn/cjbcn/site/menu/20070610225538001"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名（首个单词首字母大写，专名除外）",
+        "en": "English title in sentence case"
+      }
+    },
+    "authors_en": {
+      "type": "string",
+      "label": {
+        "zh": "按署名顺序每行一名作者的英文名，姓全大写、名前置首字母大写",
+        "en": "English author names in order, one per line; surname first and in capitals"
+      }
+    },
+    "affiliations_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文单位、城市邮编和国家，逐行对应去重后的中文单位编号",
+        "en": "English institutions, cities, postcodes and countries, one per Chinese affiliation number"
+      }
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者序号，用英文逗号隔开，最多2位（上标*）",
+        "en": "Corresponding author indices, comma-separated, maximum two"
+      }
+    },
+    "co_first": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者序号，用英文逗号隔开，最多2位（上标#）",
+        "en": "Co-first author indices, comma-separated, maximum two"
+      }
+    },
+    "corresponding_email": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者真实电子邮箱，多人依序用分号隔开",
+        "en": "Corresponding author email addresses in order, separated by semicolons"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "中文资助项目全称和编号，多个项目用分号分隔",
+        "en": "Chinese funding names and numbers separated by semicolons"
+      }
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金全称和编号，不填开头的“This work was supported by”",
+        "en": "English funding names and grant numbers; omit the introductory phrase"
+      }
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "经各作者核实的作者贡献声明",
+        "en": "Author contributions confirmed by the authors"
+      }
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "经作者核实的利益冲突声明",
+        "en": "Conflict-of-interest declaration confirmed by the authors"
+      }
+    },
+    "reference_translation": {
+      "type": "string",
+      "label": {
+        "zh": "中文文献的已有英文完整著录，每行「引用键｜英文著录」，不写文献号",
+        "en": "Existing English bibliographic records for Chinese works as citation key｜English entry, one per line; no number"
+      }
+    },
+    "figures_en": {
+      "type": "string",
+      "label": {
+        "zh": "已有英文图题和图注，每行「图号｜英文图题及注」",
+        "en": "Existing English figure caption and note as number｜English text per line"
+      }
+    },
+    "tables_en": {
+      "type": "string",
+      "label": {
+        "zh": "已有英文表题，每行「表号｜英文表题」",
+        "en": "Existing English table captions as number｜English caption per line"
+      }
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "续页页眉用短中文题名；不填则用全文题名",
+        "en": "Short Chinese running title; defaults to the manuscript title"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "authors_en",
+      "affiliations_en",
+      "corresponding",
+      "co_first",
+      "corresponding_email",
+      "funding",
+      "funding_en",
+      "contributions",
+      "conflict"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  }
+}

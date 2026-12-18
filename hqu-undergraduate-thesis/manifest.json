@@ -1,0 +1,106 @@
+{
+  "id": "hqu-undergraduate-thesis",
+  "name": {
+    "zh": "华侨大学普通本科毕业论文",
+    "en": "Huaqiao University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于华侨大学普通本科毕业论文和毕业设计说明书。",
+    "en": "For undergraduate theses and graduation design reports at Huaqiao University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "华侨大学普通本科毕业论文工作管理办法与现行封面",
+    "url": "https://jwc.hqu.edu.cn/info/1147/32144.htm"
+  },
+  "params": {
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "定稿必填：教务处2027届境内或境外对应版，填妥后导出单页A4正封面PDF",
+        "en": "Required for final copies: the completed official 2027 domestic or overseas front cover as one A4 PDF page"
+      },
+      "kind": "asset-pdf"
+    },
+    "integrity_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已亲笔签署的校方诚信承诺书PDF（第一页）",
+        "en": "Official signed integrity declaration (PDF, first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "heading_scheme": {
+      "type": "string",
+      "label": {
+        "zh": "按学院指定输入题序格式：1 一、；2 第一章／一、；3 第一章／第一节；4 1.／1.1（默认4）",
+        "en": "Heading numbering scheme selected by the college: enter 1, 2, 3 or 4 (default 4)"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（如有）",
+        "en": "Chinese subtitle, if any"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文摘要页的英文题目",
+        "en": "English title for the English abstract page"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "Author’s English name"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "Full college name"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Full degree subject"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "cover_pdf",
+      "integrity_pdf",
+      "author_en",
+      "student_id"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

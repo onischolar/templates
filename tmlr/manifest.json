@@ -1,0 +1,15 @@
+{
+  "id":"tmlr",
+  "name":{"zh":"TMLR 期刊论文","en":"TMLR Journal Manuscript"},
+  "description":{"zh":"适用于 Transactions on Machine Learning Research 期刊投稿稿。","en":"For manuscript submissions to Transactions on Machine Learning Research."},
+  "class":"article","category":"journal","lang":"en-US","citationStyle":"apa",
+  "reference":{"label":"Transactions on Machine Learning Research Author Guide","url":"https://www.jmlr.org/tmlr/author-guide.html"},
+  "params":{
+    "publication_date":{"type":"string","label":{"zh":"录用出版年月（MM/YYYY；预印稿留空）","en":"Publication month/year (MM/YYYY; blank for preprints)"}},
+    "openreview_url":{"type":"string","label":{"zh":"录用论文的 OpenReview 链接（匿名稿留空）","en":"Accepted article's OpenReview URL (leave blank for review)"}},
+    "broader_impact":{"type":"string","label":{"zh":"广泛影响声明（可选）","en":"Broader impact statement (optional)"}},
+    "author_contributions":{"type":"string","label":{"zh":"录用后的作者贡献（可选）","en":"Author contributions after acceptance (optional)"}}
+  },
+  "slotOrder":["abstract","body","acknowledgements","bibliography","appendix"],
+  "review":{"privateFields":["publication_date","openreview_url","author_contributions"],"privateSlots":["acknowledgements"]}
+}

@@ -1,0 +1,167 @@
+{
+  "id": "ujn-continuing-undergraduate-thesis",
+  "name": {
+    "zh": "济南大学成人高等教育本科毕业论文",
+    "en": "University of Jinan adult higher education undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于济南大学成人高等教育文史类、理工类本科毕业论文及毕业设计。",
+    "en": "For humanities and STEM undergraduate theses and graduation projects in adult higher education at the University of Jinan."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "济南大学成人高等教育本科生毕业论文（设计）撰写规范",
+    "url": "https://sce.ujn.edu.cn/info/1014/1293.htm"
+  },
+  "params": {
+    "humanities": {
+      "type": "boolean",
+      "label": {
+        "zh": "文史类章节用「一、」「（一）」「1.」；关闭为理工类数字层级",
+        "en": "Use humanities chapter numbering; off for STEM numbering"
+      }
+    },
+    "design_report": {
+      "type": "boolean",
+      "label": {
+        "zh": "毕业设计（默认毕业论文）",
+        "en": "Graduation project (default: thesis)"
+      }
+    },
+    "attachments_only": {
+      "type": "boolean",
+      "label": {
+        "zh": "单独编排论文（设计）附件册",
+        "en": "Compile the thesis or project attachments booklet separately"
+      }
+    },
+    "chapter_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "图、表和公式按章编号（默认全文连续）",
+        "en": "Restart figure, table, and equation labels each chapter"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已填写的正本封面 PDF 首页",
+        "en": "Completed main cover PDF, first page"
+      },
+      "kind": "asset-pdf"
+    },
+    "attachment_cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已填写的附件封面 PDF 首页",
+        "en": "Completed attachments cover PDF, first page"
+      },
+      "kind": "asset-pdf"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "论文或设计副题名",
+        "en": "Thesis or project subtitle"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School or college"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文或设计提交日期",
+        "en": "Thesis or project submission date"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号（封面和封里）",
+        "en": "Student number (cover and evaluation sheet)"
+      }
+    },
+    "body_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "封里填写正文字数（留空则不印数值）",
+        "en": "Body word count for the evaluation sheet"
+      }
+    },
+    "evaluation_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校要求的封里评语表 PDF 首页",
+        "en": "Official inner evaluation sheet PDF, first page"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix",
+    "task-sheet",
+    "research-proposal",
+    "translation",
+    "supervisor-comments",
+    "review-comments",
+    "defense-group-comments",
+    "defense-committee-opinion"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "class_name",
+      "cover_pdf",
+      "attachment_cover_pdf",
+      "attachments_only",
+      "student_id",
+      "evaluation_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "task-sheet",
+      "research-proposal",
+      "translation",
+      "supervisor-comments",
+      "review-comments",
+      "defense-group-comments",
+      "defense-committee-opinion"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18"
+}

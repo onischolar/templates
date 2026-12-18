@@ -1,0 +1,46 @@
+{
+  "id": "aer-research-submission",
+  "name": {
+    "zh": "《American Economic Review》投稿稿",
+    "en": "American Economic Review Submission"
+  },
+  "description": {
+    "zh": "适用于《American Economic Review》的论文投稿。",
+    "en": "For manuscript submissions to the American Economic Review."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "AER Submission Guidelines and AEA Templates",
+    "url": "https://www.aeaweb.org/journals/aer/submissions"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "default": "manuscript",
+      "label": {
+        "zh": "填写 manuscript（正文稿，开启匿名）、title（单独作者标题页，关闭匿名）或 supplement（单独文稿中的匿名补充附录）",
+        "en": "Enter manuscript (turn anonymization on), title (separate author page, turn anonymization off), or supplement (anonymous appendix from a separate input manuscript)"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "body",
+    "appendix",
+    "bibliography",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

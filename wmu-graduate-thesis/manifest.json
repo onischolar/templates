@@ -1,0 +1,174 @@
+{
+  "id": "wmu-graduate-thesis",
+  "name": {
+    "zh": "温州医科大学研究生学位论文",
+    "en": "Wenzhou Medical University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于温州医科大学硕士、博士学位论文。",
+    "en": "For master’s and doctoral theses at Wenzhou Medical University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "url": "https://yjsy.wmu.edu.cn/info/3731/162844.htm",
+    "label": "温州医科大学研究生学位论文编排及打印格式要求"
+  },
+  "slotOrder": [
+    "committee",
+    "symbols",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "methods",
+    "results",
+    "discussion",
+    "conclusion",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "acknowledgements",
+    "review",
+    "review-references"
+  ],
+  "params": {
+    "doctor": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士学位论文（不选为硕士）",
+        "en": "Doctoral thesis (unchecked for master’s)"
+      }
+    },
+    "practicing_doctor": {
+      "type": "boolean",
+      "label": {
+        "zh": "使用在职临床医师申请博士专业学位封面",
+        "en": "Use the professional doctorate cover for practicing clinicians"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "label": {
+        "zh": "专业型学位（不选为学术型）",
+        "en": "Professional degree (unchecked for academic degree)"
+      }
+    },
+    "colored_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "以规范底色输出封面，默认白底以彩纸印刷",
+        "en": "Render the cover in its official color; leave white for printing on colored stock"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号（可留空）",
+        "en": "Classification number (optional)"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业（评阅稿也应填写）",
+        "en": "Discipline (also shown on the review cover)"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor’s name"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月",
+        "en": "Month and year shown on the cover"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "论文英文题名",
+        "en": "English thesis title"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会主席姓名、职称及单位",
+        "en": "Defence chair’s name, rank, and affiliation"
+      }
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "实际论文答辩日期",
+        "en": "Actual date of thesis defence"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已填写的正式封面PDF首页",
+        "en": "First page of the completed official cover PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "committee_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "答辩成员表PDF首页",
+        "en": "First page of the official defence committee form PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已亲笔签署的独创性与授权声明PDF首页",
+        "en": "First page of the signed originality and authorization form PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "spine_only": {
+      "type": "boolean",
+      "label": {
+        "zh": "只导出书脊单面（具名印刷用）",
+        "en": "Export the printed spine as a single page"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "date",
+      "chair",
+      "defence_date",
+      "cover_pdf",
+      "committee_pdf",
+      "declaration_pdf",
+      "spine_only"
+    ],
+    "privateSlots": [
+      "committee",
+      "publications",
+      "acknowledgements"
+    ]
+  },
+  "updatedAt": "2026-12-18",
+  "version": "1.0.0"
+}

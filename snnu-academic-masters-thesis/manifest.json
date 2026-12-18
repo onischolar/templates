@@ -1,0 +1,180 @@
+{
+  "id": "snnu-academic-masters-thesis",
+  "name": {
+    "zh": "陕西师范大学学术硕士学位论文",
+    "en": "Shaanxi Normal University academic master’s thesis"
+  },
+  "description": {
+    "zh": "适用于陕西师范大学理工类学术硕士学位论文。",
+    "en": "For academic master’s theses in science and engineering at Shaanxi Normal University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "陕西师范大学博士、硕士学位论文规范（2023年修订）",
+    "url": "https://newyjs.snnu.edu.cn/info/1030/6410.htm"
+  },
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "密级（留空为公开）",
+        "en": "Confidentiality, public if blank"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "论文英文题目",
+        "en": "English thesis title"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "首位指导教师姓名及职称",
+        "en": "Main supervisor’s name and title"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "经学校备案的合作指导教师姓名及职称",
+        "en": "Registered co-supervisor’s name and title"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "一级学科名称",
+        "en": "Primary discipline"
+      }
+    },
+    "minor": {
+      "type": "string",
+      "label": {
+        "zh": "二级学科名称",
+        "en": "Secondary discipline"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      }
+    },
+    "fund_name": {
+      "type": "string",
+      "label": {
+        "zh": "中文摘要首页脚注的基金名称",
+        "en": "Fund name for the Chinese abstract footnote"
+      }
+    },
+    "fund_number": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目编号",
+        "en": "Grant number"
+      }
+    },
+    "captions_tables_en": {
+      "type": "string",
+      "label": {
+        "zh": "表题英文译文，按表在全文出现顺序每行填写一条",
+        "en": "English table captions, one per line in document order"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已按校方附录7填写的学术硕士封面（单页 PDF）",
+        "en": "Official academic master’s cover from appendix 7, one PDF page"
+      },
+      "kind": "asset-pdf"
+    },
+    "signed_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "已亲笔签署的附录8独创性声明及授权书（单页 PDF）",
+        "en": "Official appendix 8 declarations, signed by hand (one-page PDF)"
+      },
+      "kind": "asset-pdf"
+    },
+    "blind_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "未签名且无作者及导师信息的附录8供匿名送审（单页 PDF）",
+        "en": "Unsigned appendix 8 declarations without author and supervisor details for blind review, one PDF page"
+      },
+      "kind": "asset-pdf"
+    },
+    "defence_committee": {
+      "type": "string",
+      "label": {
+        "zh": "校方附录9中机打填好的答辩委员会信息表（单页 PDF）",
+        "en": "Official appendix 9 defence committee form, filled in (one-page PDF)"
+      },
+      "kind": "asset-pdf"
+    },
+    "list_figures": {
+      "type": "boolean",
+      "label": {
+        "zh": "在目录后单列插图清单",
+        "en": "List figures after the contents"
+      }
+    },
+    "list_tables": {
+      "type": "boolean",
+      "label": {
+        "zh": "在目录后单列附表清单",
+        "en": "List tables after the contents"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "publications",
+    "publications-blind",
+    "symbols",
+    "unsigned-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "coadvisor",
+      "cover_pdf",
+      "signed_declaration",
+      "defence_committee",
+      "fund_name",
+      "fund_number"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  }
+}

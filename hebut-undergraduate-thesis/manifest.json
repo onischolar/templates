@@ -1,0 +1,162 @@
+{
+  "id": "hebut-undergraduate-thesis",
+  "name": {
+    "zh": "河北工业大学本科毕业论文",
+    "en": "Hebei University of Technology undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于河北工业大学统招本科毕业论文及毕业设计说明书。",
+    "en": "For regular undergraduate theses and graduation design reports at Hebei University of Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B2%B3%E5%8C%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6/%E6%B2%B3%E5%8C%97%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "河北工业大学统招本科毕业设计（论文）写作指南与模板",
+    "url": "https://github.com/Kylin233333/HEBUT-Thesis-new/tree/35851787cb82137e442ff6469178adc391d5e8d7"
+  },
+  "params": {
+    "design_report": {
+      "type": "boolean",
+      "label": {
+        "zh": "使用毕业设计说明书的封面和声明措辞",
+        "en": "Use graduation design report title and statements"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "论文英文题名",
+        "en": "English thesis title"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学校公布的学院全称",
+        "en": "Official college name"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "教务系统中的专业全称",
+        "en": "Major as shown in academic affairs system"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师姓名和职称，多位导师间空一汉字",
+        "en": "On-campus advisors and titles"
+      }
+    },
+    "outside_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师姓名和职称（没有则不填）",
+        "en": "External advisor and title, if any"
+      }
+    },
+    "reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "评阅教师姓名和职称",
+        "en": "Reviewer and title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期，用中文小写数字（如二〇二六年六月三日）",
+        "en": "Submission date in Chinese numerals"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届别，只填四位年份",
+        "en": "Four-digit graduating year"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校封面 PDF（第一页）",
+        "en": "Official cover PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "亲笔签署的声明和使用授权 PDF（第一页）",
+        "en": "Hand-signed statement and authorization PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "figures_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文图题，按图序逐行填写",
+        "en": "English figure captions, one per line"
+      }
+    },
+    "tables_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文表题，按表序逐行填写",
+        "en": "English table captions, one per line"
+      }
+    },
+    "table_units": {
+      "type": "string",
+      "label": {
+        "zh": "整表计量单位，按表序逐行填写",
+        "en": "Whole-table units, one per line"
+      }
+    },
+    "appendices_before_thanks": {
+      "type": "boolean",
+      "label": {
+        "zh": "将附录置于科研成果与致谢之前（默认按装订顺序置于致谢后）",
+        "en": "Place appendices before research outputs and acknowledgements (default: after acknowledgements)"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "outside_advisor",
+      "reviewer",
+      "date",
+      "cover_pdf",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18"
+}

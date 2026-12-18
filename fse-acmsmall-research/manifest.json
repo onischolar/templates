@@ -1,0 +1,16 @@
+{
+  "id": "fse-acmsmall-research",
+  "name": {"zh":"FSE 研究论文单栏投稿稿","en":"FSE Research Paper Single-Column Submission"},
+  "description": {"zh":"适用于 ACM FSE 研究论文主轨投稿稿。","en":"For research-track submissions to the ACM International Conference on the Foundations of Software Engineering (FSE)."},
+  "class":"article","category":"journal","lang":"en-US","citationStyle":"association-for-computing-machinery",
+  "reference":{"label":"ACM FSE 2027 Research Track and official acmsmall submission format","url":"https://conf.researchr.org/track/fse-2027/fse-2027-papers"},
+  "params":{
+    "ccs_concepts":{"type":"string","label":{"zh":"ACM CCS 概念（按 ACM 生成的术语填写，以分号分开各组）","en":"ACM CCS Concepts (use terms from the ACM generator; separate groups with semicolons)"}},
+    "running_title":{"type":"string","label":{"zh":"页眉短题名（选填；未填用完整题名）","en":"Short running title (optional; defaults to the full title)"}},
+    "publication_id":{"type":"string","label":{"zh":"仅填官方分配的文章号；无则留空","en":"Officially assigned article number only; leave blank if unassigned"}},
+    "publication_footer":{"type":"string","label":{"zh":"仅在编辑部提供正式出版页脚时原样填写","en":"Verbatim publication footer supplied by the publisher, if assigned"}},
+    "reference_format":{"type":"string","label":{"zh":"仅具名稿：编辑部正式提供的 ACM Reference Format 内容","en":"Named copy only: publisher-supplied ACM Reference Format text"}}
+  },
+  "slotOrder":["abstract","body","data-availability","data-availability-blind","acknowledgements","bibliography","appendix"],
+  "review":{"privateFields":["reference_format","publication_id","publication_footer"],"privateSlots":["data-availability","acknowledgements","author-contact"]}
+}

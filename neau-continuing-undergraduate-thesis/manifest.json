@@ -1,0 +1,20 @@
+{
+ "id":"neau-continuing-undergraduate-thesis",
+ "name":{"zh":"东北农业大学高等学历继续教育本科毕业论文","en":"Northeast Agricultural University continuing education undergraduate thesis"},
+ "description":{"zh":"适用于东北农业大学高等学历继续教育本科毕业论文和毕业设计。","en":"For continuing education undergraduate theses and graduation projects at Northeast Agricultural University."},
+ "class":"thesis","category":"thesis","lang":"zh-CN","citationStyle":"gb-t-7714-2015-numeric",
+ "reference":{"label":"东北农业大学继续教育学院本科毕业论文（设计）撰写规范","url":"https://www-neauce-com-443.webvpn.neau.edu.cn/N-20250711095848.html"},
+ "params":{
+  "title_en":{"type":"string","label":{"zh":"英文题目，实词首字母大写","en":"English title, major words capitalized"}},
+  "design_report":{"type":"boolean","default":false,"label":{"zh":"毕业设计（关闭时为本科毕业论文）","en":"Graduation design project rather than thesis"}},
+  "college":{"type":"string","label":{"zh":"所在学院全称","en":"Full college name"}},
+  "student_id":{"type":"string","label":{"zh":"学生学号","en":"Student ID"}},
+  "advisor":{"type":"string","label":{"zh":"指导教师姓名","en":"Advisor name"}},
+  "major":{"type":"string","label":{"zh":"专业名称","en":"Major"}},
+  "date":{"type":"string","label":{"zh":"学校要求的实际提交时间（如2026年6月）","en":"Actual print submission date (e.g. June 2026)"}},
+  "signed_declaration":{"type":"string","label":{"zh":"学位论文必填：按校方原表亲签的原创性声明及版权授权书PDF路径；非学位论文留空","en":"For degree submissions only: path to the official declaration and copyright form, signed by hand and saved as PDF"}},
+  "signed_two_pages":{"type":"boolean","default":false,"label":{"zh":"声明及授权书PDF为两页时开启","en":"Enable if the declaration and permission are a two-page PDF"}}
+ },
+ "slotOrder":["abstract","abstract-en","body","bibliography","acknowledgements","appendix","publications"],
+ "review":{"privateFields":["college","student_id","advisor","major","signed_declaration"],"privateSlots":["acknowledgements","publications","biography","declaration"]}
+}

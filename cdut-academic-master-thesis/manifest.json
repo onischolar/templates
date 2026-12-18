@@ -1,0 +1,171 @@
+{
+  "id": "cdut-academic-master-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "成都理工大学学术硕士学位论文",
+    "en": "Chengdu University of Technology Academic Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于成都理工大学学术学位硕士论文。",
+    "en": "For academic master’s theses at Chengdu University of Technology."
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%88%90%E9%83%BD%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%A6/%E6%88%90%E9%83%BD%E7%90%86%E5%B7%A5%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "成都理工大学学术硕士学位论文 LaTeX 模板及使用指南",
+    "url": "https://www.overleaf.com/latex/templates/cdut-master-thesis-latex-template-main/yqnxkwwdbjcp"
+  },
+  "params": {
+    "class_code": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "secrecy": {
+      "type": "string",
+      "label": {
+        "zh": "密级，非涉密留空",
+        "en": "Official confidentiality class, blank if not classified"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "国际十进制分类号 UDC",
+        "en": "Universal Decimal Classification"
+      }
+    },
+    "code": {
+      "type": "string",
+      "label": {
+        "zh": "编号／学校代码",
+        "en": "School identification code"
+      },
+      "default": "10616"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名，可不填",
+        "en": "Chinese subtitle, optional"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Discipline"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称",
+        "en": "Supervisor name and rank"
+      }
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "论文提交日期",
+        "en": "Date of submission"
+      }
+    },
+    "defended": {
+      "type": "string",
+      "label": {
+        "zh": "论文答辩日期",
+        "en": "Date of defense"
+      }
+    },
+    "awarded": {
+      "type": "string",
+      "label": {
+        "zh": "学位授予单位和日期",
+        "en": "Degree awarding institution and date"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会主席",
+        "en": "Defense committee chair"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期（年、月）",
+        "en": "Cover date, year and month"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题名，可不填",
+        "en": "English subtitle, optional"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的独创性和版权授权书 PDF",
+        "en": "Signed declaration PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pages": {
+      "type": "number",
+      "label": {
+        "zh": "已签署声明 PDF 页数",
+        "en": "Number of pages in the signed declaration"
+      },
+      "default": 1
+    },
+    "duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "套用双面印刷空背与奇数页起章",
+        "en": "For duplex print, add blank versos and open sections on recto"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "submitted",
+      "defended",
+      "awarded",
+      "chair",
+      "date",
+      "student_id",
+      "statement_pdf",
+      "statement_pages"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "publications",
+    "appendix"
+  ]
+}

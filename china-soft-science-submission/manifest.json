@@ -1,0 +1,84 @@
+{
+  "id": "china-soft-science-submission",
+  "name": {
+    "zh": "《中国软科学》投稿",
+    "en": "China Soft Science Submission"
+  },
+  "description": {
+    "zh": "适用于《中国软科学》的匿名投稿稿。",
+    "en": "For anonymous submissions to China Soft Science."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《中国软科学》编辑部投稿格式",
+    "url": "https://www.cssm.com.cn/zgrkx/site/menu/20100925111205001"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification number"
+      }
+    },
+    "figure_sources": {
+      "type": "string",
+      "label": {
+        "zh": "图的资料来源，按图号一行一条，空行保留占位",
+        "en": "Figure sources, one line per figure in order; leave a blank line to skip a number"
+      }
+    },
+    "table_sources": {
+      "type": "string",
+      "label": {
+        "zh": "表的资料来源，按表号一行一条，空行保留占位",
+        "en": "Table sources, one line per table in order; leave a blank line to skip a number"
+      }
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "label": {
+        "zh": "投稿保持 review（匿名），个人核对可填 final（具名）",
+        "en": "Use review for anonymous submission; final is a named preview only"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目及批准号（只在具名核对时显示）",
+        "en": "Funding and grant numbers (named preview only)"
+      }
+    },
+    "biography": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介与通信作者（只在具名核对时显示）",
+        "en": "Author biographies and corresponding author (named preview only)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "biography",
+      "author_en"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ]
+}

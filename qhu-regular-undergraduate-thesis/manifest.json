@@ -1,0 +1,116 @@
+{
+  "id": "qhu-regular-undergraduate-thesis",
+  "name": {
+    "zh": "青海大学普通本科毕业论文（设计）",
+    "en": "Qinghai University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于青海大学普通本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and graduation designs at Qinghai University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "青海大学本科生毕业论文（设计）指导手册",
+    "url": "https://jwc1.qhu.edu.cn/docs/2025-09/0d469f37bb724173aedd5af52d5513cf.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "封面英文题名",
+        "en": "English title for the cover"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "College or department"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Cohort"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导老师",
+        "en": "Supervisor"
+      }
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Date completed"
+      }
+    },
+    "design": {
+      "type": "boolean",
+      "label": {
+        "zh": "封面使用「本科生毕业设计」",
+        "en": "Use Graduation Design as the cover type"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "已填妥的学校封面 PDF（第 1 页）",
+        "en": "Completed official cover (PDF page 1)"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "已亲笔签署的诚信责任书 PDF（第 1 页）",
+        "en": "Signed statement of academic integrity (PDF page 1)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college",
+      "student_id",
+      "advisor",
+      "completion_date",
+      "cover_pdf",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18"
+}

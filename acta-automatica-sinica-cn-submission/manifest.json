@@ -1,0 +1,22 @@
+{
+  "id":"acta-automatica-sinica-cn-submission",
+  "name":{"zh":"《自动化学报》中文投稿稿","en":"Acta Automatica Sinica Chinese submission"},
+  "description":{"zh":"适用于《自动化学报》的中文投稿稿。","en":"For Chinese-language manuscripts submitted to Acta Automatica Sinica."},
+  "class":"article",
+  "category":"journal",
+  "lang":"zh-CN",
+  "citationStyle":"ieee",
+  "reference":{"label":"《自动化学报》投稿须知及投稿排版建议","url":"https://www.aas.net.cn/news/lunwenmoban.htm"},
+  "params":{
+    "title_en":{"type":"string","label":{"zh":"与中文题目对应的英文题目","en":"English title matching the Chinese title"}},
+    "authors_en":{"type":"string","label":{"zh":"作者英文姓名，按作者顺序每行一人","en":"Author names in English, one per line in manuscript order"}},
+    "affiliations_en":{"type":"string","label":{"zh":"单位英文名称，按单位去重编号每行一条","en":"English affiliations, one per line in the order of unique affiliation numbers"}},
+    "short_title":{"type":"string","label":{"zh":"续页页眉用短题名","en":"Short title for the running header"}},
+    "email":{"type":"string","label":{"zh":"作者联系邮箱","en":"Contact email"}},
+    "funding":{"type":"string","label":{"zh":"基金项目中文名称及编号","en":"Chinese funding names and grant numbers"}},
+    "funding_en":{"type":"string","label":{"zh":"基金项目英文名称及编号","en":"English funding names and grant numbers"}},
+    "reference_translation":{"type":"string","label":{"zh":"中文参考文献已有英文著录，每行用「引用键｜英文著录｜中文原始著录」连接，不填编号","en":"Existing English bibliographic translations, one per line as “citation key｜English entry｜original Chinese entry”; omit reference numbers"}}
+  },
+  "slotOrder":["abstract","abstract-en","body","bibliography","acknowledgements","appendix","biography"],
+  "review":{"privateFields":["authors_en","affiliations_en","email","funding","funding_en"],"privateSlots":["acknowledgements","biography","publications"]}
+}

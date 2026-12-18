@@ -1,0 +1,146 @@
+{
+  "id": "lnu-continuing-education-humanities-undergraduate-thesis",
+  "name": {
+    "zh": "辽宁大学学历继续教育本科毕业论文（文科类）",
+    "en": "Liaoning University continuing-education undergraduate thesis (Humanities)"
+  },
+  "description": {
+    "zh": "适用于辽宁大学学历继续教育文科类本科毕业论文。",
+    "en": "For humanities undergraduate theses in Liaoning University’s continuing education program."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "url": "https://sce.lnu.edu.cn/info/13168/2143.htm",
+    "label": "辽宁大学2027年上半年学历继续教育本科毕业论文样本（文科类）"
+  },
+  "class": "thesis",
+  "params": {
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "论文研究方向",
+        "en": "Research direction"
+      }
+    },
+    "teaching_point": {
+      "type": "string",
+      "label": {
+        "zh": "校外教学点全称",
+        "en": "Teaching centre"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "本人学号",
+        "en": "Student number"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor’s name"
+      }
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "完成时间，如2027年3月",
+        "en": "Completion month, e.g., March 2027"
+      }
+    },
+    "thanks_place_date": {
+      "type": "string",
+      "label": {
+        "zh": "致谢署名下的日期和地点",
+        "en": "Date and place under the acknowledgements signature"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "论文英文题名",
+        "en": "Thesis title in English"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已填好的校方封面PDF首页",
+        "en": "First page of the completed official cover PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "figure_list": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录后添加插图清单",
+        "en": "Include a list of figures after the contents"
+      }
+    },
+    "table_list": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录后添加附表清单",
+        "en": "Include a list of tables after the contents"
+      }
+    },
+    "integrity_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "已签署的诚信承诺书PDF首页",
+        "en": "First page of the signed integrity undertaking PDF"
+      }
+    },
+    "authorization_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "已签署的论文使用授权书PDF首页",
+        "en": "First page of the signed thesis-use authorization PDF"
+      }
+    }
+  },
+  "slotOrder": [
+    "integrity",
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "teaching_point",
+      "student_id",
+      "advisor",
+      "month",
+      "thanks_place_date",
+      "cover_pdf",
+      "integrity_pdf",
+      "authorization_pdf"
+    ],
+    "privateSlots": [
+      "integrity",
+      "authorization",
+      "acknowledgements"
+    ]
+  },
+  "updatedAt": "2026-12-18",
+  "version": "1.0.0"
+}

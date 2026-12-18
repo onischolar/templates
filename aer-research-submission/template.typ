@@ -1,0 +1,141 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta:(:),slots:(:))={
+  show:oni-academic-defaults
+  let mode=meta.at("output_part",default:"manuscript")
+  let people=if meta.is_blind or mode=="supplement"{()}else{meta.authors}
+  set document(title:meta.title,author:people.map(a=>a.name))
+  set page(paper:"us-letter",margin:1.5in,header:none,footer:none,numbering:none)
+  set text(font:latin-serif,lang:"en",size:12pt,top-edge:1em,bottom-edge:0pt)
+  set par(leading:6pt,spacing:6pt,first-line-indent:(amount:10.1pt,all:true),justify:true)
+  let sn(..n)={
+    let x=n.pos()
+    if x.len()==1{numbering("I.",x.at(0,default:1))}
+    else if x.len()==2{numbering("A.",x.at(-1,default:1))}
+    else{[]}
+  }
+  set heading(numbering:sn)
+  show heading:h=>context {
+    let n=counter(heading).at(h.location())
+    set par(first-line-indent:0pt)
+    if h.depth<=2{
+      let lab=if h.numbering!=none and n.len()>0{[#numbering(h.numbering,..n) #h.body]}else{h.body}
+      block(width:100%,above:13pt,below:13pt,sticky:true,align(center,
+        if h.depth==2{text(style:"italic",lab)}else{strong(lab)}
+      ))
+    }else if h.depth==3{text(style:"italic",h.body);[.—]}else{strong(h.body);[: ]}
+  }
+  set math.equation(numbering:"(1)",number-align:start)
+  show footnote.entry:set text(size:8pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:1pt)
+  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.caption:c=>context{
+    set par(first-line-indent:0pt,leading:2pt)
+    let lab=if c.numbering==none{[]}else{smallcaps([#c.supplement #c.counter.display(c.numbering)])}
+    block(width:100%,align(center,text(size:8pt,[#lab#if lab!=[]{if c.kind==table{[—]}else{[. ]}}#smallcaps(c.body)])))
+  }
+  set table(stroke:(_,y)=>if y<=1{(top:.5pt)}else{none},inset:(x:3pt,y:3pt))
+  show table:set text(size:12pt)
+  show table:t=>block(breakable:true,stroke:(bottom:.5pt),t)
+  show raw.where(block:true):oni-raw-block
+  show link:l=>{show regex("\\S{32,}"):p=>p.text.clusters().chunks(8).map(c=>c.join()).join(sym.zws);l}
+  let title_sheet=not meta.is_blind and mode=="title"
+  let supplemental=mode=="supplement"
+
+  {
+    set par(first-line-indent:0pt,leading:6pt)
+    align(center,text(if supplemental{[Supplemental Appendix to “#meta.title”]}else{meta.title},font:latin-sans,size:14pt))
+    if people.len()>0 and not supplemental{
+      let author-line=people.map(a=>a.name).join(", ",last:if people.len()==2{" and "}else{", and "})
+      let contacts=people.map(a=>{
+        let u=a.at("affiliation",default:"")
+        let e=a.at("email",default:"")
+        if u!="" or e!=""{[#a.name#if u!=""{[: #u]}#if e!=""{[ (#e)]}]}else{[]}
+      }).filter(x=>x!=[]).join("; ")
+      let note=(if title_sheet{[]}else{contacts},slots.at("author-note",default:none),slots.at("acknowledgements",default:none),slots.at("funding",default:none)).filter(x=>x!=none and x!=[]).join(parbreak())
+      v(8pt)
+      align(center,[By #smallcaps(author-line)#if note!=[]{footnote(note,numbering:"*");counter(footnote).update(0)}])
+      if title_sheet and contacts!=[]{v(12pt);contacts}
+    }
+    if not title_sheet and not supplemental and "abstract" in slots{
+      block(width:100%,inset:(x:33.1pt),above:8pt,below:30pt,{
+        set text(style:"italic")
+        slots.abstract
+      })
+    }
+  }
+  if title_sheet {return}
+  if supplemental {
+    slots.at("supplement",default:slots.body)
+    if slots.bib_entries.len()>0 {
+      block(width:100%,above:13pt,below:13pt,sticky:true,align(center,smallcaps[References]))
+      render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:2pt)
+    }
+    return
+  }
+  let nodes(x)=if x.has("children"){x.children}else{(x,)}
+  let write-flow(items)={
+    let i=0
+    while i < items.len() {
+      let x=items.at(i)
+      i+=1
+      if x.func()==heading and x.depth>=3 {
+        let next=items.slice(i).position(b=>b.func()!=parbreak)
+        let j=if next==none{items.len()}else{i+next}
+        let end=items.slice(j).position(b=>b.func() in (parbreak,heading,figure,math.equation,list,enum))
+        let k=if end==none{items.len()}else{j+end}
+        let target=x.at("label",default:none)
+        block(above:13pt,{
+          set par(first-line-indent:0pt)
+          if target!=none{[#metadata(none)#target]}
+          if x.depth==3{text(style:"italic",x.body);[.—]}else{strong(x.body);[: ]}
+          items.slice(j,k).join()
+        })
+        i=k
+      }else{x}
+    }
+  }
+  let h1(x)=x.func()==heading and x.depth==1
+  let body=nodes(slots.body)
+  let start=body.position(x=>h1(x))
+  if start!=none and lower(body.at(start).body.at("text",default:""))=="introduction"{
+    let tag=body.at(start).at("label",default:none)
+    body.slice(0,start).join()
+    if tag!=none{[#metadata(none)#tag]}
+    let rest=body.slice(start+1)
+    let boundary=rest.enumerate().find(((i,x))=>x.func()==parbreak and rest.slice(0,i).any(y=>y.has("text") and y.text.match(regex("\\S"))!=none))
+    let first=if boundary==none{none}else{boundary.at(0,default:none)}
+    if first!=none {
+      {set par(first-line-indent:0pt);write-flow(rest.slice(0,first))}
+      write-flow(rest.slice(first))
+    }else{set par(first-line-indent:0pt);write-flow(rest)}
+  }else{write-flow(body)}
+  if slots.at("appendix",default:none) not in (none,[]) {
+    pagebreak(weak:true)
+    let index=0
+    let body=nodes(slots.appendix)
+    let chapter=counter("aer-appendix")
+    show heading.where(level:1): h=>context {
+      let k=chapter.get().at(0,default:1)
+      let prefix=if body.filter(h1).len()>1{[Appendix #numbering("A",k)]}else{[Appendix]}
+      block(width:100%,sticky:true,above:13pt,below:13pt,align(center,strong([#prefix#if h.body!=[] and h.body!=[Appendix]{[. #h.body]}])))
+    }
+    let appno(..ns)=context numbering("A",chapter.get().at(0,default:1))+str(ns.pos().at(0,default:1))
+    set figure(numbering:appno)
+    set math.equation(numbering:(..ns)=>context [\(#appno(..ns)\)])
+    for x in body {
+      if h1(x){
+        index+=1
+        chapter.update(index)
+        counter(figure.where(kind:table)).update(0)
+        counter(figure.where(kind:image)).update(0)
+        counter(math.equation).update(0)
+      }
+      x
+    }
+  }
+  if slots.bib_entries.len()>0{
+    block(width:100%,above:13pt,below:13pt,sticky:true,align(center,smallcaps[References]))
+    render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:2pt)
+  }
+}

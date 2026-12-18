@@ -1,0 +1,97 @@
+{
+  "id": "cczu-design-landscape-undergraduate",
+  "lang": "zh-CN",
+  "category": "thesis",
+  "class": "thesis",
+  "name": {
+    "zh": "常州大学设计类本科毕业设计报告书",
+    "en": "Changzhou University Undergraduate Design Report"
+  },
+  "description": {
+    "zh": "适用于常州大学美术与设计学院设计类专业本科毕业设计报告书。",
+    "en": "For undergraduate design reports in design programs at Changzhou University."
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "美术与设计类本科毕业论文（设计）撰写规范及模板（2025修订），设计类",
+    "url": "https://jwc.cczu.edu.cn/2025/1119/c14599a404901/page.htm"
+  },
+  "params": {
+    "major_class": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级",
+        "en": "Major and class"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届别（如 2027）",
+        "en": "Graduation cohort, e.g. 2027"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师姓名",
+        "en": "On-campus supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面中文年月",
+        "en": "Cover month and year in Chinese"
+      }
+    },
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "专业：环境设计／视觉传达设计／产品设计／数字媒体艺术／园林",
+        "en": "Program: 环境设计, 视觉传达设计, 产品设计, 数字媒体艺术 or 园林"
+      },
+      "default": "环境设计"
+    },
+    "chapter_color": {
+      "type": "string",
+      "label": {
+        "zh": "篇章页底色（十六进制，留空用白色）",
+        "en": "Chapter divider background hex color; leave empty for white"
+      }
+    },
+    "back_color": {
+      "type": "string",
+      "label": {
+        "zh": "目录及篇章背页底色（十六进制，留空用白色）",
+        "en": "Blank verso hex color; leave empty for white"
+      }
+    },
+    "title_leaf": {
+      "type": "boolean",
+      "label": {
+        "zh": "加印横版扉页",
+        "en": "Print optional landscape half title"
+      },
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "major_class",
+      "date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ]
+}

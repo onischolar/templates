@@ -1,0 +1,193 @@
+{
+  "id": "shzu-graduate-thesis",
+  "name": {
+    "zh": "石河子大学研究生学位论文",
+    "en": "Shihezi University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于石河子大学硕士、博士学位论文。",
+    "en": "For master’s and doctoral theses at Shihezi University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%9F%B3%E6%B2%B3%E5%AD%90%E5%A4%A7%E5%AD%A6%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%89/%E7%9F%B3%E6%B2%B3%E5%AD%90%E5%A4%A7%E5%AD%A6%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%89.csl",
+  "reference": {
+    "label": "石河子大学学位论文格式要求与写作规范",
+    "url": "https://yjsh.shzu.edu.cn/2021/0315/c9076a154304/page.htm"
+  },
+  "params": {
+    "class_code": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "涉密级别及期限，公开论文留空",
+        "en": "Classification and term, blank for public theses"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位门类级别（学术学位）",
+        "en": "Degree discipline and level (academic degrees)"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科、专业名称",
+        "en": "Discipline or program"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向或领域",
+        "en": "Research direction or field"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院",
+        "en": "School"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称",
+        "en": "Supervisor and academic title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "中文封面完成年月",
+        "en": "Completion month and year on the Chinese cover"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文封面完成年月",
+        "en": "Completion month and year on the English cover"
+      }
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文授予学位（例如 Master of Engineering）",
+        "en": "English degree name, e.g. Master of Engineering"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文封面作者姓名",
+        "en": "Author name on the English cover"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文封面导师姓名及职称",
+        "en": "Supervisor name and rank on the English cover"
+      }
+    },
+    "research_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文研究方向或领域",
+        "en": "Research direction on the English cover"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "两份亲签声明所在的完整 PDF（第 1 页）",
+        "en": "Signed originality/authorization sheet, PDF page 1"
+      },
+      "kind": "asset-pdf"
+    },
+    "doctoral": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "博士学位（默认硕士）",
+        "en": "Doctoral degree (master’s by default)"
+      }
+    },
+    "professional": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "专业学位（默认学术学位）",
+        "en": "Professional degree (academic by default)"
+      }
+    },
+    "advisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二位指导教师姓名及职称（如有）",
+        "en": "Second supervisor name and rank, if applicable"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "biography",
+    "publications",
+    "supervisor-review"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "discipline",
+      "major",
+      "research",
+      "department",
+      "advisor",
+      "date",
+      "date_en",
+      "author_en",
+      "advisor_en",
+      "research_en",
+      "declaration_pdf",
+      "advisor2"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "publications",
+      "supervisor-review",
+      "declaration"
+    ]
+  }
+}

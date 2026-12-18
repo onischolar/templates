@@ -1,0 +1,117 @@
+{
+  "id": "statistical-research-cn-submission",
+  "name": {
+    "zh": "《统计研究》投稿稿",
+    "en": "Statistical Research Submission"
+  },
+  "description": {
+    "zh": "适用于《统计研究》的中文论文投稿。",
+    "en": "For Chinese-language submissions to Statistical Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《统计研究》投稿须知与基本版式",
+    "url": "https://tjyj.cbpt.cnki.net/portal"
+  },
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "params": {
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "label": {
+        "zh": "投稿保持 review（匿名），个人核对可填 final（具名）",
+        "en": "Use review for anonymous submission; final is a named preview only"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题（选填，无需加破折号）",
+        "en": "Optional Chinese subtitle without a leading dash"
+      }
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题（选填，无需加破折号）",
+        "en": "Optional English subtitle without a leading dash"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification number"
+      }
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "编辑部给定的文章编号（如有）",
+        "en": "Editor-assigned article number, if available"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目名与批准号（具名核对）",
+        "en": "Funding and grant numbers for named preview"
+      }
+    },
+    "anonymous_funding": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿基金项目（请先去掉学校及任何可识别信息）",
+        "en": "Funders for anonymous review, with all institutional identifiers removed"
+      }
+    },
+    "biography": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介、通讯作者及电子邮件（具名稿）",
+        "en": "Author biographies and corresponding email for named manuscript"
+      }
+    },
+    "chart_dimensions": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "普通封闭坐标图按编辑部推荐尺寸排版（含其他插图时请按图单独设宽度）",
+        "en": "Apply the journal’s standard sizes to ordinary closed-axis charts only"
+      }
+    },
+    "table_units": {
+      "type": "string",
+      "label": {
+        "zh": "表右上计量单位：按表号逐行填写，例如 %；无单位的表留空行",
+        "en": "Table units at upper right, one per table number; leave blank for no units"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "biography"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "author-contact",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "biography"
+  ]
+}

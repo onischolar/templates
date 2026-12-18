@@ -1,0 +1,54 @@
+{
+  "id": "jacow-proceedings-paper",
+  "name": {
+    "zh": "JACoW 双栏会议论文",
+    "en": "JACoW Conference Paper"
+  },
+  "description": {
+    "zh": "适用于采用 JACoW 版式的加速器会议论文投稿。",
+    "en": "For submissions to accelerator conferences that use the JACoW paper format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "JACoW Author Templates and Style Guides",
+    "url": "https://www.jacow.org/Authors/Templates"
+  },
+  "params": {
+    "case_sensitive_terms": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "保留大小写的术语（逗号分隔，例如 SwissFEL, LINACs）",
+        "en": "Terms preserving case (comma-separated, e.g. SwissFEL, LINACs)"
+      }
+    },
+    "references_separate": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "按会议要求把参考文献另起一页",
+        "en": "Start references on a new page if required by the conference"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "funding",
+    "author-note",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-bio"
+    ]
+  }
+}

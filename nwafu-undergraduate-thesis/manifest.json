@@ -1,0 +1,198 @@
+{
+  "id": "nwafu-undergraduate-thesis",
+  "name": {
+    "zh": "西北农林科技大学本科毕业论文（设计）",
+    "en": "Northwest A&F University undergraduate thesis and design report"
+  },
+  "description": {
+    "zh": "适用于西北农林科技大学本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and design reports at Northwest A&F University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E8%A5%BF%E5%8C%97%E5%86%9C%E6%9E%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%EF%BC%88%E6%9C%AC%E7%A7%91%EF%BC%89/%E8%A5%BF%E5%8C%97%E5%86%9C%E6%9E%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%EF%BC%88%E6%9C%AC%E7%A7%91%EF%BC%89.csl",
+  "reference": {
+    "label": "教务〔2026〕3号：本科毕业论文（设计）撰写规范与编排要求",
+    "url": "https://zhxy.nwsuaf.edu.cn/docs/2026-04/aeb209c835db475f86f5b81c60e2deb9.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English thesis title"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位全称",
+        "en": "Full school or college name"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "本科专业全称",
+        "en": "Full undergraduate major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称",
+        "en": "Supervisor’s name and title"
+      }
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师或合作指导教师姓名及职称（空则不印）",
+        "en": "External or additional supervisor name and title"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "本科学号",
+        "en": "Undergraduate student number"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文提交年月",
+        "en": "Submission year and month"
+      }
+    },
+    "fund_name": {
+      "type": "string",
+      "label": {
+        "zh": "资助基金名称",
+        "en": "Funding organisation"
+      }
+    },
+    "fund_number": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目编号",
+        "en": "Funding project number"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "本人及导师亲笔签署后的正式声明 PDF（第一页）",
+        "en": "Official signed declarations, PDF first page"
+      },
+      "kind": "asset-pdf"
+    },
+    "captions_tables_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文表题（按表格出现顺序每行填写一条）",
+        "en": "English table captions, one per line in manuscript order"
+      }
+    },
+    "spine_only": {
+      "type": "boolean",
+      "label": {
+        "zh": "单独导出书脊（印刷版达到30页时使用）",
+        "en": "Export the spine separately for print manuscripts of 30 pages or more"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "申请学士学位类别（如农学、工学）",
+        "en": "Bachelor’s degree discipline"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届别，例如 2026",
+        "en": "Graduating cohort, for example 2026"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题名（自动加破折号）",
+        "en": "Chinese subtitle, preceded by an em dash"
+      }
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题名",
+        "en": "English subtitle"
+      }
+    },
+    "design_report": {
+      "type": "boolean",
+      "label": {
+        "zh": "毕业设计（不选为毕业论文）",
+        "en": "Design report (otherwise thesis)"
+      }
+    },
+    "outer_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "添加可选的装订封面",
+        "en": "Include the optional outer cover"
+      }
+    },
+    "print_layout": {
+      "type": "boolean",
+      "label": {
+        "zh": "双面印刷版，正文章从右页开始",
+        "en": "Duplex printing, start each chapter on a recto"
+      }
+    },
+    "list_figures": {
+      "type": "boolean",
+      "label": {
+        "zh": "图较多时在目次后列插图清单",
+        "en": "Include a list of figures after the contents when needed"
+      }
+    },
+    "list_tables": {
+      "type": "boolean",
+      "label": {
+        "zh": "表较多时在目次后列附表清单",
+        "en": "Include a list of tables after the contents when needed"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "glossary",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "biography",
+    "publications"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "college",
+      "advisor",
+      "coadvisor",
+      "fund_name",
+      "fund_number",
+      "declaration_pdf",
+      "spine_only"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  }
+}

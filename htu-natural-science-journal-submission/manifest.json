@@ -1,0 +1,27 @@
+{
+  "id":"htu-natural-science-journal-submission",
+  "name":{"zh":"《河南师范大学学报（自然科学版）》投稿稿","en":"Journal of Henan Normal University (Natural Science Edition) submission"},
+  "description":{"zh":"适用于《河南师范大学学报（自然科学版）》的中文投稿稿。","en":"For Chinese-language manuscripts submitted to the Journal of Henan Normal University (Natural Science Edition)."},
+  "class":"article",
+  "category":"journal",
+  "lang":"zh-CN",
+  "citationStyle":"gb-t-7714-2015-numeric",
+  "reference":{"label":"《河南师范大学学报（自然科学版）》投稿需知","url":"https://www.htu.edu.cn/nature/tgxz/list.htm"},
+  "params":{
+    "title_en":{"type":"string","label":{"zh":"英文题名，实词首字母大写","en":"English title with major words capitalized"}},
+    "authors_en":{"type":"string","label":{"zh":"作者英文名，姓全大写，按署名顺序每行一人","en":"English author names, uppercase surnames, one per line in author order"}},
+    "affiliations_en":{"type":"string","label":{"zh":"使用普通单位字段时，按中文单位去重编号填写英文全称及地址，每行一单位","en":"For ordinary affiliations, enter translated uniquely numbered institutions and addresses, one per line"}},
+    "affiliation_groups":{"type":"string","label":{"zh":"有同校多个院系才填，每行一个主单位：学校全称｜省市邮编｜院系a｜院系b；没有分院系的单位可只填前两项","en":"For grouped affiliations, one per line: institution｜city/postcode｜department a｜department b; omit departments if not applicable"}},
+    "affiliation_groups_en":{"type":"string","label":{"zh":"按中文主单位逐行填写英文对应项：学校全称｜城市邮编｜院系a｜院系b","en":"English grouped affiliations in matching Chinese row order: institution｜city/postcode｜department a｜department b"}},
+    "author_affiliation_codes":{"type":"string","label":{"zh":"使用院系分组时按作者顺序每行填单位编号，如「1a」或「1b,2」；不分组时留空","en":"When grouped affiliations are used, one row per author: e.g. 1a or 1b,2; leave empty otherwise"}},
+    "first_author_bio":{"type":"string","label":{"zh":"第一作者简介（出生年、性别、籍贯、职称、学位、研究方向及邮箱）","en":"First-author biography (birth year, gender, hometown, title, degree, research interests and email)"}},
+    "correspondence":{"type":"string","label":{"zh":"通信作者姓名及电子邮件","en":"Corresponding author's name and email"}},
+    "funding":{"type":"string","label":{"zh":"基金项目全称及项目编号","en":"Funding names and grant numbers"}},
+    "class_code":{"type":"string","label":{"zh":"中图分类号，可填多个","en":"Chinese Library Classification codes"}},
+    "document_code":{"type":"string","default":"A","label":{"zh":"文献标志码","en":"Document identification code"}},
+    "figure_titles_en":{"type":"string","label":{"zh":"已有英文图题，每行「图号｜英文图题」，附录图用 S1 等","en":"Existing English figure titles, one per line as number｜title; use S1 etc. for appendix figures"}},
+    "table_titles_en":{"type":"string","label":{"zh":"已有英文表题，每行「表号｜英文表题」，附录表用 S1 等","en":"Existing English table titles, one per line as number｜title; use S1 etc. for appendix tables"}}
+  },
+  "slotOrder":["abstract","body","acknowledgements","bibliography","abstract-en","appendix"],
+  "review":{"privateFields":["authors_en","affiliations_en","affiliation_groups","affiliation_groups_en","author_affiliation_codes","first_author_bio","correspondence","funding"],"privateSlots":["acknowledgements","biography","publications"]}
+}

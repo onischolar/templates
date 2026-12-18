@@ -1,0 +1,149 @@
+{
+  "id": "jeit-cn-review-submission",
+  "name": {
+    "zh": "《电子与信息学报》匿名投稿",
+    "en": "Journal of Electronics & Information Technology Review Submission"
+  },
+  "description": {
+    "zh": "适用于《电子与信息学报》的中文匿名投稿稿。",
+    "en": "For anonymous Chinese-language submissions to the Journal of Electronics & Information Technology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《电子与信息学报》编辑部投稿指南和投稿细则",
+    "url": "https://www.jeit.ac.cn/news/zhinan.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "authors_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者名，按作者顺序每行一名",
+        "en": "English author names, one per line in author order"
+      }
+    },
+    "affiliations_en": {
+      "type": "string",
+      "label": {
+        "zh": "去重后的英文单位，按单位顺序每行一项，含城市、邮编、省份或国家",
+        "en": "English affiliations in deduplicated order, one per line with city, postcode, and province or country"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "首页的中文基金项目名称及编号；匿名稿不印",
+        "en": "Chinese funding names and award numbers; omitted for anonymous review"
+      }
+    },
+    "reference_translation": {
+      "type": "string",
+      "label": {
+        "zh": "中文来源的英文对照，每行写文献引用键｜英文完整条目及语种说明",
+        "en": "English references for Chinese sources, one citation key｜complete English entry and language note per line"
+      }
+    },
+    "author_biography": {
+      "type": "string",
+      "label": {
+        "zh": "全体作者简介，每人一行，按官方范例填写性别、职称和研究方向",
+        "en": "One biography per author with gender, title and research interests"
+      }
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "label": {
+        "zh": "初投稿保持 review（匿名）；按编辑部通知补回身份时才选 final",
+        "en": "Keep review for anonymous submission. Use final only to restore identities when the editors request them."
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词后的中图分类号",
+        "en": "Chinese Library Classification (CLC) code after keywords"
+      }
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "基金中英文对照的英文项目名称及编号；匿名稿不印",
+        "en": "English funding names and award numbers; not shown in anonymous review"
+      }
+    },
+    "corresponding_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名及联系方式；匿名稿不印",
+        "en": "Corresponding author’s name and contact details; omitted for anonymous review"
+      }
+    },
+    "abstract_objective": {
+      "type": "string",
+      "label": {
+        "zh": "英文长摘要：研究目的（可选；或直接在英文摘要内容区填写）",
+        "en": "Extended English abstract: Objective (optional alternative to the abstract-en slot)"
+      }
+    },
+    "abstract_methods": {
+      "type": "string",
+      "label": {
+        "zh": "英文长摘要：方法（可选；或直接在英文摘要内容区填写）",
+        "en": "Extended English abstract: Methods (optional alternative to the abstract-en slot)"
+      }
+    },
+    "abstract_results": {
+      "type": "string",
+      "label": {
+        "zh": "英文长摘要：结果与讨论（可选；或直接在英文摘要内容区填写）",
+        "en": "Extended English abstract: Results and Discussions (optional alternative to the abstract-en slot)"
+      }
+    },
+    "abstract_conclusions": {
+      "type": "string",
+      "label": {
+        "zh": "英文长摘要：结论（可选；或直接在英文摘要内容区填写）",
+        "en": "Extended English abstract: Conclusions (optional alternative to the abstract-en slot)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_biography",
+      "authors_en",
+      "affiliations_en",
+      "funding_en",
+      "corresponding_contact"
+    ],
+    "privateSlots": [
+      "biography",
+      "author-bio",
+      "funding",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "biography",
+    "abstract-en",
+    "appendix"
+  ],
+  "status": "ready",
+  "featured": false,
+  "updatedAt": "2026-12-18",
+  "version": "1.0.0"
+}

@@ -1,0 +1,162 @@
+{
+  "id": "xju-undergraduate-thesis",
+  "name": {
+    "zh": "新疆大学普通本科毕业论文（设计）",
+    "en": "Xinjiang University undergraduate thesis or design"
+  },
+  "description": {
+    "zh": "适用于新疆大学普通本科毕业论文（设计）。",
+    "en": "For regular undergraduate theses or graduation designs at Xinjiang University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "新疆大学本科毕业论文规范及格式",
+    "url": "https://dkxy.xju.edu.cn/info/1490/3569.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "所属院系",
+        "en": "School or department"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导老师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期",
+        "en": "Cover date"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "任务书届别",
+        "en": "Assignment cohort"
+      }
+    },
+    "work_begin": {
+      "type": "string",
+      "label": {
+        "zh": "任务开始日期",
+        "en": "Assignment start date"
+      }
+    },
+    "work_end": {
+      "type": "string",
+      "label": {
+        "zh": "任务完成日期",
+        "en": "Assignment due date"
+      }
+    },
+    "department_chair": {
+      "type": "string",
+      "label": {
+        "zh": "教研室（系）主任",
+        "en": "Head of department"
+      }
+    },
+    "assignment_date": {
+      "type": "string",
+      "label": {
+        "zh": "接受任务日期",
+        "en": "Date assignment received"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签声明 PDF（首页）",
+        "en": "Signed declaration PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "task_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已填任务书 PDF（首页）",
+        "en": "Completed assignment sheet PDF (first page)"
+      },
+      "kind": "asset-pdf"
+    },
+    "humanities_numbering": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "正文使用人文社科编号（一、（一）、1）",
+        "en": "Use humanities heading numbers (Chinese outline)"
+      }
+    }
+  },
+  "slotOrder": [
+    "task-goals",
+    "task-work",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix",
+    "translation",
+    "review-adviser",
+    "review-reader",
+    "review-committee"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "department",
+      "major",
+      "class_name",
+      "advisor",
+      "date",
+      "cohort",
+      "work_begin",
+      "work_end",
+      "department_chair",
+      "assignment_date",
+      "declaration_pdf",
+      "task_pdf"
+    ],
+    "privateSlots": [
+      "task-goals",
+      "task-work",
+      "acknowledgements",
+      "review-adviser",
+      "review-reader",
+      "review-committee",
+      "declaration"
+    ]
+  }
+}
