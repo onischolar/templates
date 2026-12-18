@@ -148,18 +148,18 @@
     show heading:it=>align(left,text(it,font:sans,size:10.5pt,weight:"bold"))
     heading([参考文献],numbering:none,outlined:false)
     set par(first-line-indent:0pt,leading:10.5pt * .25,spacing:8pt)
-    let order=g("reference_sort").split("|")
-    let groups=(es.filter(e=>e.lang.starts-with("zh")),es.filter(e=>e.lang.starts-with("ja")),
-      es.filter(e=>not e.lang.starts-with("zh") and not e.lang.starts-with("ja")))
+    let manual=g("reference_sort").split(regex("[| 　]+")).filter(k=>k!="")
+    let jp(e)=e.lang == "ja"
+    let jp-rows=es.filter(jp)
+    let listed=jp-rows.filter(e=>e.key in manual).sorted(key:e=>manual.enumerate().find(p=>p.last()==e.key).first())
+    let unlisted=jp-rows.filter(e=>e.key not in manual).sorted(key:e=>lower(e.key))
+    let others=es.filter(e=>not jp(e)).sorted(key:e=>e.at("order",default:e.index))
+    let rows=others.filter(e=>e.lang.starts-with("zh"))+listed+unlisted+others.filter(e=>not e.lang.starts-with("zh"))
     let i=0
-    for group in groups{
-      let chosen=order.map(k=>group.find(e=>e.key==k)).filter(e=>e!=none)
-      let rest=group.filter(e=>e.key not in order).sorted(key:e=>lower(e.key))
-      for e in chosen+rest{
+    for e in rows{
         i+=1
-        let row=par([#sym.bracket.l#i#sym.bracket.r #text(punct(e.body),font:if e.lang.starts-with("zh"){fang}else{face},size:10.5pt)])
+        let row=par([#sym.bracket.l#i#sym.bracket.r #text(punct(e.body),font:if e.lang.starts-with("zh") and not jp(e){fang}else{face},size:10.5pt)])
         if e.target==none{row}else{[#row#label(e.target)]}
-      }
     }
   }
   if "abstract-zh" in slots{

@@ -117,7 +117,7 @@
     x
   }
   if slots.bibliography!=none and slots.bibliography!=[]{
-    let labeled=slots.bib_entries.enumerate().map(((i,r))=>(..r,label:[\[#(i + 1)\]]))
+    let labeled=slots.bib_entries.sorted(key: e => e.at("order", default: e.index)).enumerate().map(((i,r))=>(..r,label:[\[#(i + 1)\]]))
     title([参考文献],render-bib(oni-bib-default(mode:"hanging",entries:labeled),size:12pt,leading:10pt,entry-spacing:0pt))
   }
   if "appendix" in slots{

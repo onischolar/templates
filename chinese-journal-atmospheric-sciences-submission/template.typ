@@ -80,12 +80,8 @@
   if slots.bibliography!=none {
     heading(numbering:none)[参考文献]
     let translations=meta.at("reference_english",default:(:))
-    let order=meta.at("reference_sort",default:(:))
-    let entries=slots.bib_entries
-    let full-order=entries.all(e=>order.at(e.key,default:"")!="")
-    let ordered=if full-order {
-      entries.sorted(key:e=>lower(order.at(e.key))+if e.lang=="zh" {"0"}else{"1"})
-    }else{entries}
+    let entries=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
+    let ordered=entries.filter(e=>e.lang.starts-with("zh"))+entries.filter(e=>not e.lang.starts-with("zh"))
     let prepared=ordered.map(e=>{
       let original=translations.at(e.key,default:"")
       if e.lang=="zh" and original!="" {e + (body:[#e.body#linebreak()#text(lang:"en",original)],)}else{e}

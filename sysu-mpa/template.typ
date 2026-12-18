@@ -173,16 +173,7 @@
   }
   if "conclusion" in slots { section([结语], slots.conclusion) }
   if slots.bib_entries.len() > 0 {
-    let keys = meta.at("bibliography_order", default: (:))
-    let language = meta.at("bibliography_languages", default: (:))
-    let is-chinese(e) = {
-      let explicit = language.at(e.key, default: "")
-      let lead = txt(e.body).match(regex("[\\p{Han}\\p{Latin}]"))
-      if explicit != "" { explicit.starts-with("zh") }
-      else if lead != none { lead.text.match(regex("\\p{Han}")) != none }
-      else { e.lang.starts-with("zh") }
-    }
-    let rows = slots.bib_entries.sorted(key: e => (if is-chinese(e) { "0" } else { "1" }) + keys.at(e.key, default: "~" + str(1000000 + e.index)))
+    let rows = slots.bib_entries.sorted(key: e => e.at("order", default: e.index))
     let labeled = rows.enumerate().map(((j, e)) => e + (label: [\[#(j + 1)\]],))
     section([参考文献], oni-bib-default(mode: "grid", entries: labeled))
   } else if slots.bibliography != none and slots.bibliography != [] { section([参考文献], render-bib(slots.bibliography)) }
