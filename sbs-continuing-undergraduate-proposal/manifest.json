@@ -1,0 +1,97 @@
+{
+  "id": "sbs-continuing-undergraduate-proposal",
+  "name": {
+    "zh": "上海商学院高等学历继续教育本科毕业论文开题报告",
+    "en": "Shanghai Business School Continuing Education Undergraduate Thesis Proposal"
+  },
+  "description": {
+    "zh": "适用于上海商学院高等学历继续教育本科毕业论文开题报告。",
+    "en": "For the Shanghai Business School Continuing Education Undergraduate Thesis Proposal."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海商学院高等学历继续教育本科毕业论文开题报告官方模板",
+    "url": "https://cj.sbs.edu.cn/tzgg/bd975bb58f8443a2a586dd42bc13a4dc.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号（考籍号）",
+        "en": "Student or candidate number"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级",
+        "en": "Program and class"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "degree_category": {
+      "type": "string",
+      "label": {
+        "zh": "论文类别",
+        "en": "Thesis category"
+      },
+      "default": "学位论文",
+      "options": [
+        "学位论文",
+        "非学位论文"
+      ],
+      "optionLabels": {
+        "学位论文": {
+          "zh": "学位论文",
+          "en": "Degree thesis"
+        },
+        "非学位论文": {
+          "zh": "非学位论文",
+          "en": "Non-degree thesis"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "body",
+    "background",
+    "significance",
+    "research-purpose",
+    "literature-review",
+    "study-content",
+    "outline",
+    "problems",
+    "solutions",
+    "timeline",
+    "bibliography",
+    "advisor-opinion"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "class_name",
+      "advisor",
+      "date"
+    ],
+    "privateSlots": [
+      "advisor-opinion"
+    ]
+  }
+}

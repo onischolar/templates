@@ -1,0 +1,134 @@
+{
+  "id": "fudan-nursing-selfstudy-undergraduate-thesis",
+  "name": {
+    "zh": "复旦大学护理学专升本自学考试毕业论文",
+    "en": "Fudan University Nursing Self-Study Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于复旦大学护理学专升本自学考试毕业论文。",
+    "en": "For the Fudan University Nursing Self-Study Undergraduate Thesis."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "复旦大学护理学专升本自学考试毕业论文官方模板",
+    "url": "https://cce.fudan.edu.cn/28/0f/c14108a796687/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号（考籍号）",
+        "en": "Student or candidate number"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Year of enrollment"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "学生联系电话",
+        "en": "Student telephone"
+      }
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "学生电子邮箱",
+        "en": "Student email"
+      }
+    },
+    "candidates": {
+      "type": "string",
+      "label": {
+        "zh": "参加同组课题人员姓名",
+        "en": "Other team members"
+      }
+    },
+    "score": {
+      "type": "string",
+      "label": {
+        "zh": "评阅成绩（百分制）",
+        "en": "Assessment score"
+      }
+    },
+    "record": {
+      "type": "string",
+      "label": {
+        "zh": "装订阶段",
+        "en": "Submission stage"
+      },
+      "default": "电子稿",
+      "options": [
+        "电子稿",
+        "纸质稿"
+      ],
+      "optionLabels": {
+        "电子稿": {
+          "zh": "电子稿（不含评分封底）",
+          "en": "Electronic submission"
+        },
+        "纸质稿": {
+          "zh": "纸质稿（含评分封底）",
+          "en": "Printed submission and evaluation sheet"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "bibliography",
+    "acknowledgements",
+    "advisor-opinion",
+    "committee-opinion",
+    "integrity-review"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "year",
+      "advisor",
+      "date",
+      "phone",
+      "email",
+      "candidates",
+      "score"
+    ],
+    "privateSlots": [
+      "advisor-opinion",
+      "acknowledgements",
+      "committee-opinion",
+      "integrity-review"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "sbs-continuing-undergraduate-thesis",
+  "name": {
+    "zh": "上海商学院高等学历继续教育本科毕业论文（设计）",
+    "en": "Shanghai Business School Continuing Education Undergraduate Thesis or Design"
+  },
+  "description": {
+    "zh": "适用于上海商学院高等学历继续教育本科毕业论文（设计）。",
+    "en": "For the Shanghai Business School Continuing Education Undergraduate Thesis or Design."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海商学院高等学历继续教育本科毕业论文（设计）官方模板与撰写规范",
+    "url": "https://cj.sbs.edu.cn/tzgg/bd975bb58f8443a2a586dd42bc13a4dc.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号（考籍号）",
+        "en": "Student or candidate number"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级",
+        "en": "Program and class"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "届别",
+        "en": "Cohort"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "class_name",
+      "date",
+      "advisor"
+    ],
+    "privateSlots": [
+      "advisor-opinion",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

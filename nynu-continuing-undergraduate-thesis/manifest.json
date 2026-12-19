@@ -1,0 +1,98 @@
+{
+  "id": "nynu-continuing-undergraduate-thesis",
+  "name": {
+    "zh": "南阳师范学院高等学历继续教育本科毕业论文（设计）",
+    "en": "Nanyang Normal University Continuing Education Undergraduate Thesis or Design"
+  },
+  "description": {
+    "zh": "适用于南阳师范学院高等学历继续教育本科毕业论文（设计）。",
+    "en": "For the Nanyang Normal University Continuing Education Undergraduate Thesis or Design."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南阳师范学院高等学历继续教育本科毕业论文（设计）官方模板与撰写规范",
+    "url": "https://www2.nynu.edu.cn/xzbm/chjy/info/1004/1881.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号（考籍号）",
+        "en": "Student or candidate number"
+      }
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "教学点／学习中心",
+        "en": "Teaching or study center"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "届别",
+        "en": "Cohort"
+      }
+    },
+    "duration": {
+      "type": "string",
+      "label": {
+        "zh": "学制",
+        "en": "Program duration"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "language_title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题名",
+        "en": "English thesis title"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "campus",
+      "duration",
+      "advisor",
+      "date"
+    ],
+    "privateSlots": [
+      "advisor-opinion",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

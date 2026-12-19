@@ -1,0 +1,189 @@
+{
+  "id": "fjut-masters-degree-thesis",
+  "name": {
+    "zh": "福建理工大学硕士学位论文",
+    "en": "Fujian University of Technology Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于福建理工大学学术学位及专业学位硕士研究生的学位论文。",
+    "en": "For academic and professional master’s theses at Fujian University of Technology."
+  },
+  "reference": {
+    "url": "https://yjsc.fjut.edu.cn/2026/0331/c1406a265752/page.htm",
+    "label": "福建理工大学研究生处2026年硕士学位论文Word参考模板；2026-09送审通知附件1《格式及要求》"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "vita",
+    "publications"
+  ],
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业或专业名称",
+        "en": "Discipline or programme"
+      }
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research area"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师及职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院",
+        "en": "Faculty"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月（如二〇二六年十二月）",
+        "en": "Cover year and month"
+      }
+    },
+    "disclosure_year": {
+      "type": "string",
+      "label": {
+        "zh": "保密解密或延迟公开的年份",
+        "en": "Year of declassification or public release"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree category"
+      },
+      "default": "academic",
+      "options": [
+        "academic",
+        "professional"
+      ],
+      "optionLabels": {
+        "academic": {
+          "zh": "学术学位",
+          "en": "Academic"
+        },
+        "professional": {
+          "zh": "专业学位",
+          "en": "Professional"
+        }
+      }
+    },
+    "classification_level": {
+      "type": "string",
+      "label": {
+        "zh": "封面密级",
+        "en": "Cover classification"
+      },
+      "default": "public",
+      "options": [
+        "public",
+        "internal",
+        "secret",
+        "confidential"
+      ],
+      "optionLabels": {
+        "public": {
+          "zh": "公开",
+          "en": "Public"
+        },
+        "internal": {
+          "zh": "内部",
+          "en": "Internal"
+        },
+        "secret": {
+          "zh": "秘密",
+          "en": "Secret"
+        },
+        "confidential": {
+          "zh": "机密",
+          "en": "Confidential"
+        }
+      }
+    },
+    "disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "授权页论文类别（签署前如实选择）",
+        "en": "Thesis access category"
+      },
+      "default": "unset",
+      "options": [
+        "unset",
+        "secret",
+        "limited",
+        "public"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "留空，手写勾选",
+          "en": "Blank"
+        },
+        "secret": {
+          "zh": "保密论文",
+          "en": "Confidential"
+        },
+        "limited": {
+          "zh": "限制级论文",
+          "en": "Embargoed"
+        },
+        "public": {
+          "zh": "公开论文",
+          "en": "Public"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "classification_level",
+      "disclosure_year"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "vita",
+      "publications"
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "id": "nuaa-undergraduate-thesis-interim",
+  "name": {
+    "zh": "南京航空航天大学本科毕业设计（论文）中期检查表",
+    "en": "NUAA Undergraduate Thesis Interim Report"
+  },
+  "description": {
+    "zh": "适用于南京航空航天大学本科毕业设计（论文）中期检查的学生用表。",
+    "en": "For undergraduate thesis and capstone midterm progress reports at Nanjing University of Aeronautics and Astronautics."
+  },
+  "reference": {
+    "url": "https://aao.nuaa.edu.cn/2024/0621/c19620a347605/page.htm",
+    "label": "南京航空航天大学教务处本科毕业设计（论文）资料：中期检查表（学生用表）现行Word"
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "slotOrder": [
+    "body",
+    "pending",
+    "problems",
+    "mentor-opinion",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "届次（四位年份）",
+        "en": "Cohort year"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "mentor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "daily_hours": {
+      "type": "string",
+      "label": {
+        "zh": "学生日平均工作时数",
+        "en": "Average daily hours"
+      }
+    },
+    "weekly_hours": {
+      "type": "string",
+      "label": {
+        "zh": "学生周平均工作时数",
+        "en": "Average weekly hours"
+      }
+    },
+    "weekly_meetings": {
+      "type": "string",
+      "label": {
+        "zh": "每周指导次数",
+        "en": "Supervisions per week"
+      }
+    },
+    "meeting_hours": {
+      "type": "string",
+      "label": {
+        "zh": "每次指导时数",
+        "en": "Hours per supervision"
+      }
+    },
+    "student_progress": {
+      "type": "string",
+      "label": {
+        "zh": "学生填写工作进度（百分数，不含百分号）",
+        "en": "Student progress (percent, no % sign)"
+      }
+    },
+    "verified_progress": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师核定进度（百分数，不含百分号）",
+        "en": "Verified progress (percent, no % sign)"
+      }
+    },
+    "guidance": {
+      "type": "string",
+      "label": {
+        "zh": "指导方式",
+        "en": "Supervision format"
+      },
+      "default": "unset",
+      "options": [
+        "unset",
+        "in-person",
+        "remote",
+        "both"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "不选",
+          "en": "Blank"
+        },
+        "in-person": {
+          "zh": "面谈",
+          "en": "In person"
+        },
+        "remote": {
+          "zh": "通讯或线上",
+          "en": "Remote"
+        },
+        "both": {
+          "zh": "面谈及通讯或线上",
+          "en": "Both"
+        }
+      }
+    },
+    "validation": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师核定学生填报情况",
+        "en": "Supervisor confirmation"
+      },
+      "default": "unset",
+      "options": [
+        "unset",
+        "yes",
+        "mostly",
+        "no"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "不选",
+          "en": "Blank"
+        },
+        "yes": {
+          "zh": "属实",
+          "en": "Accurate"
+        },
+        "mostly": {
+          "zh": "基本属实",
+          "en": "Mostly accurate"
+        },
+        "no": {
+          "zh": "不属实",
+          "en": "Inaccurate"
+        }
+      }
+    },
+    "decision": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师填写中期检查结论",
+        "en": "Supervisor decision"
+      },
+      "default": "unset",
+      "options": [
+        "unset",
+        "pass",
+        "fail"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "不选",
+          "en": "Blank"
+        },
+        "pass": {
+          "zh": "通过",
+          "en": "Pass"
+        },
+        "fail": {
+          "zh": "不通过",
+          "en": "Fail"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "mentor",
+      "verified_progress",
+      "validation",
+      "decision"
+    ],
+    "privateSlots": [
+      "mentor-opinion"
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "bjtu-continuing-associate-practice-survey",
+  "name": {
+    "zh": "北京交通大学继续教育专科毕业实习与调研报告",
+    "en": "Beijing Jiaotong University continuing education associate practice and survey report"
+  },
+  "description": {
+    "zh": "适用于北京交通大学学历继续教育专科毕业实习报告和毕业调研报告。",
+    "en": "For continuing education associate internship and survey reports at Beijing Jiaotong University."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "2026–2027学年首学期正式资料包附件1、2及院发〔2019〕34号",
+    "url": "https://jxjy.bjtu.edu.cn/cms/bysxzn/128066.htm"
+  },
+  "params": {
+    "centre": {
+      "type": "string",
+      "label": {
+        "zh": "学习中心（函授站）",
+        "en": "Study center"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "studentid": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "firm": {
+      "type": "string",
+      "label": {
+        "zh": "实习单位（仅实习报告）",
+        "en": "Internship organization (internship report only)"
+      }
+    },
+    "placement": {
+      "type": "string",
+      "label": {
+        "zh": "实习岗位（仅实习报告）",
+        "en": "Internship role (internship report only)"
+      }
+    },
+    "term": {
+      "type": "string",
+      "label": {
+        "zh": "实习时间（仅实习报告）",
+        "en": "Internship dates (internship report only)"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月日",
+        "en": "Cover date"
+      }
+    },
+    "assessment": {
+      "type": "string",
+      "label": {
+        "zh": "上传与报告类别对应的成绩评议表 PDF",
+        "en": "Upload the signed review form PDF for the selected report type"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "support": {
+      "type": "string",
+      "label": {
+        "zh": "上传单位评议表或经教师确认的调研计划 PDF",
+        "en": "Upload the employer review or adviser-approved survey plan PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "report_type": {
+      "type": "string",
+      "label": {
+        "zh": "报告类别",
+        "en": "Report type"
+      },
+      "options": [
+        "毕业实习报告",
+        "毕业调研报告"
+      ],
+      "default": "毕业实习报告"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "centre",
+      "major",
+      "studentid",
+      "firm",
+      "placement",
+      "term",
+      "assessment",
+      "support"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "hutb-undergraduate-internship-report",
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "湖南工商大学本科实习报告",
+    "en": "Hunan University of Technology and Business Undergraduate Internship Report"
+  },
+  "description": {
+    "zh": "适用于湖南工商大学本科毕业实习报告和认知实习报告。",
+    "en": "For undergraduate graduation internship and familiarization internship reports at Hunan University of Technology and Business."
+  },
+  "reference": {
+    "label": "湖南工商大学教务处：毕业、认知实习报告规范及原样",
+    "url": "https://jwc.hutb.edu.cn/tzgg/content_65890"
+  },
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "major_class": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级",
+        "en": "Major and class"
+      },
+      "setup": true
+    },
+    "student_code": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor name"
+      },
+      "setup": true
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor academic title"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月",
+        "en": "Cover date (year/month)"
+      },
+      "setup": true
+    },
+    "rating": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师填写的评审成绩",
+        "en": "Reviewer grade"
+      },
+      "setup": true
+    },
+    "review_date": {
+      "type": "string",
+      "label": {
+        "zh": "评审时间（年、月、日）",
+        "en": "Review date (year/month/day)"
+      },
+      "setup": true
+    },
+    "report_kind": {
+      "type": "select",
+      "label": {
+        "zh": "实习报告类型",
+        "en": "Internship report type"
+      },
+      "default": "graduation",
+      "setup": true,
+      "options": [
+        {
+          "value": "graduation",
+          "label": {
+            "zh": "毕业实习",
+            "en": "Graduation internship"
+          }
+        },
+        {
+          "value": "orientation",
+          "label": {
+            "zh": "认知实习",
+            "en": "Familiarization internship"
+          }
+        }
+      ]
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "advisor-opinion"
+    ]
+  },
+  "slotOrder": [
+    "body",
+    "bibliography",
+    "appendix",
+    "advisor-opinion"
+  ]
+}

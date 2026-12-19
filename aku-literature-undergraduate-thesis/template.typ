@@ -1,0 +1,100 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta:(:),slots:(:))={
+  show:oni-academic-defaults
+  let blind=meta.is_blind
+  let names=if blind{()}else{meta.authors.map(a=>a.name)}
+  let get(k)=meta.at(k,default:"")
+  let field(k)=if blind{""}else{get(k)}
+  let slot(k)=slots.at(k,default:[])
+  set document(title:meta.title,author:names)
+  set text(font:zh-serif+latin-serif,size:16pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
+  set par(justify:true,first-line-indent:0pt,spacing:12pt,leading:12pt)
+  set heading(numbering:"1.1")
+  show heading: it=>block(above:8pt,below:5pt,sticky:true,text(it,weight:"bold",size:16pt))
+  show figure.where(kind:image):set figure(supplement:[图],numbering:"1")
+  show figure.where(kind:table):set figure(supplement:[表],numbering:"1")
+  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.caption:set align(center)
+  show figure.caption:set text(size:10.5pt)
+  let b(t)=text(t,weight:"bold",font:zh-sans)
+  let cent(c,s)=align(center,text(c,size:s,weight:"bold",font:zh-sans))
+  let sheet=(paper:"a4",margin:(x:31.75mm,y:25.4mm),numbering:none,header:none,footer:none)
+  set text(size:12pt)
+  set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt)
+  set footnote(numbering:"①")
+  show footnote.entry:set text(size:10.5pt)
+  page(..sheet,{
+    set par(first-line-indent:0pt)
+    v(113pt)
+    align(center,grid(columns:(90pt,153pt),align:center+horizon,image("crest.png",width:90pt),image("wordmark.png",width:153pt)))
+    v(37pt);align(center,text([#get("cohort") 届本科毕业论文（设计）],size:27pt,weight:"bold"))
+    v(58pt)
+    align(center,text([题目：#meta.title],size:16pt,weight:"bold"))
+    if get("subtitle")!=""{align(center,text(get("subtitle"),size:14pt))}
+    v(43pt)
+    let pairs=(([二　级　学　院],[文学与传媒学院]),([专　业　班　级],field("class_name")),([学　生　姓　名],names.join("、")),([指导教师（职称）],field("mentor")),([提　交　时　间],field("date")))
+    align(center,grid(columns:(122pt,177pt),row-gutter:12pt,align:left+horizon,
+      ..pairs.map(((a,c))=>(text(a,size:14pt,weight:"bold"),align(center,text(c,size:14pt,weight:"bold")))).flatten()))
+  })
+  let foot=context align(center,text(size:10.5pt,counter(page).display("1")))
+  if not blind{
+    counter(page).update(1)
+    page(..sheet,footer:foot,align(center,image("declaration.png",width:427pt)))
+  }
+  page(..sheet,footer:foot,{
+    v(10pt)
+    align(center,text(meta.title,size:16pt,weight:"bold"))
+    if get("subtitle")!=""{align(center,text([——#get("subtitle")],size:16pt))}
+    if not blind{
+      v(11pt);align(center,text(names.join("、"),size:14pt,font:zh-kai))
+      align(center,text([（安康学院 文学与传媒学院，陕西 安康 725000）],size:14pt,font:zh-kai))
+    }
+    v(15pt)
+    set text(font:zh-kai+latin-serif)
+    if "abstract" in slots{[摘　要：];parbreak();slots.abstract}
+    if meta.keywords_list.len()>0{parbreak();[关键词：#meta.keywords_list.join("；")]}
+  })
+  if "abstract-en" in slots or get("title_en")!=""{
+    page(..sheet,footer:foot,{
+      set text(font:latin-serif+zh-serif)
+      v(10pt)
+      align(center,text(get("title_en"),size:14pt,weight:"bold"))
+      if not blind{
+        let n=if field("author_en")==""{names.join(", ")}else{field("author_en")}
+        align(center,text(n,size:12pt,weight:"bold"))
+        align(center,text([School of Literature and Media, Ankang University, Ankang, Shaanxi 725000],size:12pt,weight:"bold"))
+      }
+      v(14pt)
+      set par(first-line-indent:0pt)
+      if "abstract-en" in slots{[Abstract: #slot("abstract-en")]}
+      if meta.keywords_en_list.len()>0{parbreak();[Key Words: #meta.keywords_en_list.join("; ")]}
+    })
+  }
+  page(..sheet,{
+    align(center,text([目　录],size:16pt,weight:"bold"))
+    v(17pt)
+    set par(first-line-indent:0pt)
+    outline(title:none,depth:3)
+  })
+  set page(..sheet,footer:foot)
+  counter(page).update(1)
+  set heading(numbering:(..ns)=>{
+    let n=ns.pos()
+    if n.len()==1{numbering("一、",n.last())}
+    else if n.len()==2{numbering("（一）",n.last())}
+    else if n.len()==3{numbering("1.",n.last())}
+    else{numbering("（1）",n.last())}
+  })
+  show heading: it=>block(above:if it.level==1{10pt}else{4pt},below:4pt,sticky:true,text(it,size:if it.level==1{14pt}else{12pt},weight:"bold",font:zh-serif))
+  let section(t,c)=if c!=[]{heading(level:1,numbering:none,t);c}
+  section([引言],slot("introduction"))
+  slots.body
+  section([结语],slot("conclusion"))
+  if slots.bibliography not in (none,[]){
+    heading(level:1,numbering:none)[参考文献]
+    render-bib(slots.bibliography,size:10.5pt,leading:9.5pt,entry-spacing:9.5pt)
+  }
+  section([附录],slot("appendix"))
+  if not blind{section([致　谢],slot("acknowledgements"))}
+}

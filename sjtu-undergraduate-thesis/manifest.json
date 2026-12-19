@@ -1,0 +1,133 @@
+{
+  "id": "sjtu-undergraduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "上海交通大学本科学位论文",
+    "en": "Shanghai Jiao Tong University Bachelor’s Thesis"
+  },
+  "description": {
+    "zh": "适用于上海交通大学本科生的中、英文学位论文。",
+    "en": "For Chinese- and English-language bachelor’s theses at Shanghai Jiao Tong University."
+  },
+  "reference": {
+    "url": "https://www.cs.sjtu.edu.cn/jxsj_kcsj_bysj.html",
+    "label": "上海交通大学计算机学院发布的中、英文版《本科学位论文格式模板》Word 原件"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "achievements",
+    "extended-abstract-en"
+  ],
+  "params": {
+    "student_id": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "导师中文姓名",
+        "en": "Adviser in Chinese"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "导师英文姓名",
+        "en": "Adviser in English"
+      }
+    },
+    "college": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院中文名",
+        "en": "College in Chinese"
+      }
+    },
+    "college_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院英文名",
+        "en": "College in English"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "date_zh": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "中文提交年月",
+        "en": "Date in Chinese"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文提交年月",
+        "en": "Date in English"
+      }
+    },
+    "manuscript_language": {
+      "type": "string",
+      "setup": true,
+      "default": "zh",
+      "options": [
+        "zh",
+        "en"
+      ],
+      "label": {
+        "zh": "论文正文语言",
+        "en": "Body language"
+      },
+      "optionLabels": {
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_en",
+      "college",
+      "college_en",
+      "date_zh",
+      "date_en"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "achievements"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "sjtu-undergraduate-capstone-midterm",
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "上海交通大学本科毕业设计（论文）中期检查报告",
+    "en": "SJTU Undergraduate Capstone Midterm Report"
+  },
+  "description": {
+    "zh": "适用于上海交通大学本科毕业设计（论文）中期检查报告。",
+    "en": "For undergraduate capstone midterm report at Shanghai Jiao Tong University."
+  },
+  "reference": {
+    "url": "https://sais.sjtu.edu.cn/bks_xzzq/554.html",
+    "label": "上海交通大学本科毕业设计（论文）2026 版中期检查报告 Word 原件"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师",
+        "en": "Adviser"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "department": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院（系）",
+        "en": "School or department"
+      }
+    }
+  },
+  "slotOrder": [
+    "body",
+    "results",
+    "problems",
+    "plan",
+    "advisor-opinion",
+    "department-opinion"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor"
+    ],
+    "privateSlots": [
+      "advisor-opinion",
+      "department-opinion"
+    ]
+  }
+}

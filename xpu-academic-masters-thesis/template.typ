@@ -1,0 +1,136 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta:(:),slots:(:))={
+  show:oni-academic-defaults
+  let blind=meta.is_blind
+  let names=if blind{()}else{meta.authors.map(a=>a.name)}
+  let get(k)=meta.at(k,default:"")
+  let field(k)=if blind{""}else{get(k)}
+  let slot(k)=slots.at(k,default:[])
+  set document(title:meta.title,author:names)
+  set text(font:zh-serif+latin-serif,size:16pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
+  set par(justify:true,first-line-indent:0pt,spacing:12pt,leading:12pt)
+  set heading(numbering:"1.1")
+  show heading: it=>block(above:8pt,below:5pt,sticky:true,text(it,weight:"bold",size:16pt))
+  show figure.where(kind:image):set figure(supplement:[图],numbering:"1")
+  show figure.where(kind:table):set figure(supplement:[表],numbering:"1")
+  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.caption:set align(center)
+  show figure.caption:set text(size:10.5pt)
+  let b(t)=text(t,weight:"bold",font:zh-sans)
+  let cent(c,s)=align(center,text(c,size:s,weight:"bold",font:zh-sans))
+  let sheet=(paper:"a4",margin:(x:26mm,top:30mm,bottom:25mm),numbering:none,header:none,footer:none)
+  set text(size:12pt)
+  set par(first-line-indent:(amount:2em,all:true),leading:8.2pt,spacing:8.2pt)
+  let fields=(
+    ([作者姓名：],names.join("、")),([指导教师：],[#field("mentor")　（#field("mentor_rank")）]),
+    ([合作导师：],field("co_mentor")),([培养单位：],field("school")),([学科门类：],get("discipline")),([学科名称：],get("subject")),
+  )
+  page(..sheet,{
+    set par(first-line-indent:0pt)
+    v(24pt)
+    align(center,grid(columns:(62.4pt,214.2pt),gutter:41pt,align:center+horizon,image("crest.png",width:62.4pt),image("wordmark.png",width:214.2pt)))
+    v(29pt);cent([硕士学位论文],42pt)
+    v(39pt);cent(meta.title,22pt)
+    v(81pt)
+    align(center,grid(columns:(96pt,250pt),row-gutter:12pt,align:left+horizon,
+      ..fields.map(((k,v))=>(text(k,size:16pt,weight:"bold",font:zh-sans),text(v,size:16pt))).flatten()))
+    v(23pt);align(center,text(field("date"),size:16pt,weight:"bold"))
+  })
+  if not blind{
+    page(..sheet,{
+      set par(first-line-indent:0pt)
+      grid(columns:(1fr,auto),align:left+horizon,[学校代码　10709],[中图分类号　#get("ccl")])
+      v(45pt);align(center,image("title-mark.png",width:181.5pt))
+      v(19pt);cent([硕士学位论文],27.8pt)
+      v(52pt);cent(meta.title,18pt)
+      v(16pt);align(center,text(get("title_en"),size:15pt))
+      v(76pt)
+      set text(size:16pt)
+      [作者姓名：#names.join("、")　　　学　号：#field("student_id")]
+      parbreak()
+      [指导教师：#field("mentor")　（#field("mentor_rank")）]
+      parbreak()
+      [合作导师：#field("co_mentor")]
+      parbreak()
+      [学科名称：#get("subject")　　申请学位：#get("degree")]
+      parbreak()
+      [答辩委员会主任委员：#field("chair")]
+      parbreak()
+      [答辩日期：#field("defense_date")]
+    })
+    page(..sheet,align(center,image("declaration-official.png",width:448pt)))
+  }
+  let folio(fmt)=context{
+    let p=counter(page).get().first()
+    align(if calc.odd(p){right}else{left},text(counter(page).display(fmt),size:10.5pt))
+  }
+  let running(t)=context {
+    let v=if calc.odd(counter(page).get().first()){t}else{[西安工程大学硕士学位论文]}
+    align(center,text(v,size:10.5pt))
+    line(length:100%,stroke:.5pt)
+  }
+  let frontpart(t,c,fmt:"I")={
+    set page(..sheet,header:align(center,text(t,size:10.5pt))+line(length:100%,stroke:.5pt),footer:folio(fmt),header-ascent:31%,footer-descent:28%)
+    v(11pt);cent(t,18pt)
+    v(11pt)
+    c
+  }
+  let authored-en=if field("author_en")!=""{field("author_en")}else{names.join(", ")}
+  counter(page).update(1)
+  frontpart([摘　要],{
+    [#metadata(none)<xpu-zhabs>]
+    if "abstract" in slots{slots.abstract}
+    if meta.keywords_list.len()>0{parbreak();[#b([关键词：])#meta.keywords_list.join("；")]}
+    if get("paper_type")!=""{parbreak();[#b([论文类型：])#get("paper_type")]}
+  })
+  frontpart([ABSTRACT],{
+    [#metadata(none)<xpu-enabs>]
+    if "abstract-en" in slots{slot("abstract-en")}
+    if not blind{
+      align(right,[Author(#get("subject"))　#authored-en  Directed by　#field("mentor_en")])
+    }
+    if meta.keywords_en_list.len()>0{[#b([KEY WORDS:]) #meta.keywords_en_list.join("; ")]}
+  })
+  frontpart([目　录],{
+    let toc(dst,t)=context{let m=query(dst);if m.len()>0{link(dst,[#t #box(width:1fr,repeat([.])) #numbering("I",counter(page).at(m.first().location()).first())]);parbreak()}}
+    toc(<xpu-zhabs>,[摘要]);toc(<xpu-enabs>,[ABSTRACT]);outline(title:none,depth:3)
+  })
+  set page(..sheet,header:context{
+    let position=here().page()
+    let headings=query(heading.where(level:1)).filter(h=>h.location().page()<=position)
+    let top=if headings.len()==0{[]}else{
+      let h=headings.last()
+      if h.numbering==none{h.body}else{[#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]}
+    }
+    running(top)
+  },footer:folio("1"),header-ascent:31%,footer-descent:28%)
+  counter(page).update(1)
+  set heading(numbering:"1.1")
+  show heading.where(level:1): it=>{
+    block(width:100%,above:15pt,below:14pt,sticky:true,
+      align(center,text(it,size:18pt,font:zh-sans,weight:"bold")))
+  }
+  show heading.where(level:2): it=>block(above:9pt,below:8pt,sticky:true,text(it,size:15pt,font:zh-sans))
+  show footnote.entry:set text(size:10.5pt)
+  {show heading.where(level:1): it=>{
+    pagebreak(weak:true,to:"odd")
+    block(width:100%,sticky:true,above:15pt,below:14pt,
+      align(center,text(size:18pt,font:zh-sans,weight:"bold",context {
+        if it.numbering!=none{counter(heading).display(it.numbering);h(.5em)}
+        it.body
+      })))
+  };slots.body}
+  if slots.bibliography not in (none,[]){
+    pagebreak(weak:true,to:"odd")
+    heading(level:1,numbering:none)[参考文献]
+    render-bib(slots.bibliography,size:10.5pt,leading:7pt,entry-spacing:7pt)
+  }
+  if slot("appendix")!=[]{
+    pagebreak(weak:true)
+    heading(level:1,numbering:none)[附　录]
+    slot("appendix")
+  }
+  if not blind and slot("acknowledgements")!=[]{pagebreak(weak:true);heading(level:1,numbering:none)[致　谢];slot("acknowledgements")}
+  if not blind and slot("publications")!=[]{pagebreak(weak:true);heading(level:1,numbering:none)[攻读学位期间取得的研究成果];slot("publications")}
+}

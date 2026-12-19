@@ -1,0 +1,135 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta:(:),slots:(:))={
+  show:oni-academic-defaults
+  let blind=meta.is_blind
+  let names=if blind{()}else{meta.authors.map(a=>a.name)}
+  let get(k)=meta.at(k,default:"")
+  let field(k)=if blind{""}else{get(k)}
+  let slot(k)=slots.at(k,default:[])
+  set document(title:meta.title,author:names)
+  set text(font:zh-serif+latin-serif,size:16pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
+  set par(justify:true,first-line-indent:0pt,spacing:12pt,leading:12pt)
+  set heading(numbering:"1.1")
+  show heading: it=>block(above:8pt,below:5pt,sticky:true,text(it,weight:"bold",size:16pt))
+  show figure.where(kind:image):set figure(supplement:[图],numbering:"1")
+  show figure.where(kind:table):set figure(supplement:[表],numbering:"1")
+  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.caption:set align(center)
+  show figure.caption:set text(size:10.5pt)
+  let b(t)=text(t,weight:"bold",font:zh-sans)
+  let cent(c,s)=align(center,text(c,size:s,weight:"bold",font:zh-sans))
+  let sheet=(paper:"a4",margin:(inside:35mm,outside:25mm,top:30mm,bottom:25mm),numbering:none,header:none,footer:none)
+  set text(size:12pt)
+  set par(first-line-indent:(amount:2em,all:true),leading:21pt,spacing:21pt)
+  let tags=(( [专业学位类别],get("discipline")),([领 域 名 称],get("field")),([研 究 方 向],get("research")))
+  let names-rows=(([姓　　　名],names.join("、")),([学　　　号],field("student_id")),([指 导 教 师],field("mentor")),([合 作 导 师],field("co_mentor")))
+  let rows(fields)=align(center,grid(columns:(135pt,205pt),align:left+horizon,row-gutter:12pt,
+    ..fields.map(((k,c))=>(text(k,size:14pt,font:zh-sans),block(width:100%,stroke:(bottom:.5pt),text(c,size:14pt)))).flatten()))
+  page(..sheet,{
+    set par(first-line-indent:0pt)
+    v(23pt)
+    align(center,image(if blind{"official-mark-blind.png"}else{"official-mark.png"},width:343.5pt))
+    v(33pt);align(center,text([专业硕士学位论文],size:31.8pt,font:zh-sans))
+    v(35pt);align(center,text(meta.title,size:22pt,font:zh-sans))
+    v(if blind{83pt}else{42pt})
+    rows(if blind{tags}else{(..names-rows,..tags,([培养单位名称],field("school")))})
+    v(if blind{80pt}else{24pt});align(center,if get("date")==""{[年　月]}else{get("date")})
+  })
+  if not blind{
+    page(..sheet,{
+      set par(first-line-indent:0pt)
+      cent([学位论文答辩委员会组成],18pt)
+      v(20pt)
+      let roles=("主席","成员","成员","成员","成员","秘书")
+      let committee=field("committee").split("\n").filter(a=>a!="")
+      let data=range(6).map(i=>{
+        let l=committee.at(i,default:"").replace("｜","|").split("|")
+        range(5).map(c=>l.at(c,default:if c==4{roles.at(i)}else{""}))
+      }).flatten()
+      table(columns:(63pt,63pt,87pt,1fr,57pt),stroke:.5pt,inset:7pt,align:center+horizon,
+        [姓名],[职称],[导师类型],[工作单位],[备注],..data)
+      v(25pt)
+      [答辩地点：#field("defense_location")　　　答辩时间：#field("defense_time")]
+    })
+    page(..sheet,{
+      set par(first-line-indent:0pt)
+      grid(columns:(1fr,1fr),align:left+horizon,[分类号　#get("ccl")  UDC　#get("udc")],[密级　#get("security")  学校代码　10639])
+      v(42pt);align(center,text([绵阳师范学院],size:24pt,font:zh-sans))
+      v(25pt);align(center,text([专业硕士学位论文],size:31.8pt,font:zh-sans))
+      v(43pt);align(center,text(meta.title,size:22pt,font:zh-sans))
+      v(49pt);rows((..names-rows,..tags,([培养单位名称],field("school"))))
+      v(25pt);align(center,field("date"))
+    })
+    page(..sheet,{
+      set text(font:latin-serif,size:16pt)
+      set par(first-line-indent:0pt,justify:false,leading:8pt,spacing:8pt)
+      align(center,[A Thesis Submitted to Mianyang Teachers’ College  in Partial Fulfillment of the Requirements  for the Professional Degree of  Master of #get("degree_en")])
+      v(47pt);align(center,text(get("title_en"),size:22pt))
+      v(48pt);align(center,[by  #text(if field("author_en")==""{names.join(", ")}else{field("author_en")},size:18pt,weight:"bold")])
+      v(29pt);align(center,[Supervisor: #field("mentor_en")  #field("date_en")])
+    })
+    page(..sheet,align(center,image("declaration-1.png",width:454pt)))
+    page(..sheet,align(center,image("declaration-2.png",width:454pt)))
+  }
+  let folio(fmt)=context{
+    let p=counter(page).get().first()
+    align(if calc.odd(p){right}else{left},text(counter(page).display(fmt),size:9pt))
+  }
+  let rule()=stack(dir:ttb,spacing:1.3pt,line(length:100%,stroke:.55pt),line(length:100%,stroke:.55pt))
+  let running(t)=context{
+    let c=if calc.odd(counter(page).get().first()){t}else{[绵阳师范学院硕士学位论文]}
+    align(center,text(c,size:10.5pt))
+    rule()
+  }
+  page(..sheet,footer:align(right,text([i],size:9pt)),{
+    cent([目　录],16pt)
+    set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
+    let toc(dst,t)=context{
+      let m=query(dst)
+      if m.len()>0{link(dst,[#t #box(width:1fr,repeat([.])) #numbering("I",counter(page).at(m.first().location()).first())]);parbreak()}
+    }
+    toc(<mtc-zh>,[摘要])
+    toc(<mtc-en>,[Abstract])
+    toc(<mtc-symbols>,[符号说明])
+    outline(title:none,depth:3)
+  })
+  counter(page).update(1)
+  let front(t,c)=page(..sheet,header:align(center,text(t,size:10.5pt))+rule(),footer:folio("I"),header-ascent:22%,footer-descent:19%,{
+    cent(t,16pt);v(16pt);c
+  })
+  front([摘要],{
+    [#metadata(none)<mtc-zh>]
+    if "abstract" in slots{slots.abstract}
+    if meta.keywords_list.len()>0{parbreak();[#b([关键词：])#meta.keywords_list.join("；")]}
+  })
+  front([Abstract],{
+    [#metadata(none)<mtc-en>]
+    set par(first-line-indent:0pt)
+    if "abstract-en" in slots{slot("abstract-en")}
+    if meta.keywords_en_list.len()>0{parbreak();[#b([Keywords:]) #meta.keywords_en_list.join("; ")]}
+  })
+  if slot("symbols")!=[]{front([符号说明],{[#metadata(none)<mtc-symbols>];slot("symbols")})}
+  set page(..sheet,header:context{
+    let position=here().page()
+    let hs=query(heading.where(level:1)).filter(h=>h.location().page()<=position)
+    running(if hs.len()==0{[]}else{hs.last().body})
+  },footer:folio("1"),header-ascent:22%,footer-descent:19%)
+  counter(page).update(1)
+  show heading.where(level:1):it=>{block(sticky:true,above:10pt,below:10pt,text(it,size:16pt,font:zh-sans,weight:"bold"))}
+  show heading.where(level:2):it=>block(sticky:true,above:9pt,below:8pt,text(it,size:14pt,font:zh-sans,weight:"bold"))
+  show heading.where(level:3):it=>block(sticky:true,above:7pt,below:6pt,text(it,size:12pt,font:zh-sans,weight:"bold"))
+  {show heading.where(level:1): it=>{pagebreak(weak:true);it};slots.body}
+  if slots.bibliography not in (none,[]){
+    pagebreak(weak:true)
+    heading(level:1,numbering:none)[参考文献]
+    render-bib(slots.bibliography,size:10.5pt,leading:7pt,entry-spacing:7pt)
+  }
+  if not blind and slot("acknowledgements")!=[]{pagebreak(weak:true);heading(level:1,numbering:none)[致谢];slot("acknowledgements")}
+  if slot("appendix")!=[]{
+    pagebreak(weak:true)
+    heading(level:1,numbering:none)[附录]
+    slot("appendix")
+  }
+  if not blind and slot("cv")!=[]{pagebreak(weak:true);heading(level:1,numbering:none)[作者简历];slot("cv")}
+}

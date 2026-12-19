@@ -1,0 +1,95 @@
+{
+  "id": "fjut-academic-masters-practice-report",
+  "name": {
+    "zh": "福建理工大学学术学位研究生实践总结报告",
+    "en": "Fujian University of Technology Academic Master’s Practice Report"
+  },
+  "description": {
+    "zh": "适用于福建理工大学学术学位研究生实践总结报告。",
+    "en": "For academic master’s practice reports at Fujian University of Technology."
+  },
+  "reference": {
+    "url": "https://yjsc.fjut.edu.cn/2025/1015/c1415a259121/page.htm",
+    "label": "福建理工大学研究生处官方Word：学术学位研究生实践总结报告"
+  },
+  "class": "article",
+  "category": "report",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "lang": "zh-CN",
+  "slotOrder": [
+    "body",
+    "mentor-opinion",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Cohort"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "mentor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名",
+        "en": "Supervisor"
+      }
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "成绩评定（评定小组填写）",
+        "en": "Grade (assessment panel only)"
+      },
+      "default": "unset",
+      "options": [
+        "unset",
+        "excellent",
+        "good",
+        "pass",
+        "fail"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "留空",
+          "en": "Blank"
+        },
+        "excellent": {
+          "zh": "优秀",
+          "en": "Excellent"
+        },
+        "good": {
+          "zh": "良好",
+          "en": "Good"
+        },
+        "pass": {
+          "zh": "合格",
+          "en": "Pass"
+        },
+        "fail": {
+          "zh": "不合格",
+          "en": "Fail"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "mentor",
+      "grade"
+    ],
+    "privateSlots": [
+      "mentor-opinion"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "nuist-continuing-undergraduate-2027-proposal",
+  "name": {
+    "zh": "南京信息工程大学高等学历继续教育本科毕业论文（设计）开题报告",
+    "en": "Nanjing University of Information Science and Technology Continuing Education Undergraduate Thesis Proposal"
+  },
+  "description": {
+    "zh": "适用于南京信息工程大学高等学历继续教育本科毕业论文（设计）开题报告。",
+    "en": "For the Nanjing University of Information Science and Technology Continuing Education Undergraduate Thesis Proposal."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南京信息工程大学高等学历继续教育本科毕业论文（设计）开题报告官方模板",
+    "url": "https://jxjy.nuist.edu.cn/2026/1120/c9321a303545/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号（考籍号）",
+        "en": "Student or candidate number"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "学习中心（校外教学点）",
+        "en": "Study or teaching center"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "teacher_title": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor’s professional title"
+      }
+    },
+    "study_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文性质",
+        "en": "Project type"
+      },
+      "default": "毕业论文",
+      "options": [
+        "毕业论文",
+        "毕业设计"
+      ],
+      "optionLabels": {
+        "毕业论文": {
+          "zh": "毕业论文",
+          "en": "Thesis"
+        },
+        "毕业设计": {
+          "zh": "毕业设计",
+          "en": "Design"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "body",
+    "literature-review",
+    "study-content",
+    "timeline",
+    "bibliography",
+    "advisor-opinion",
+    "college-opinion"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "campus",
+      "class_name",
+      "advisor",
+      "teacher_title"
+    ],
+    "privateSlots": [
+      "advisor-opinion",
+      "college-opinion"
+    ]
+  }
+}

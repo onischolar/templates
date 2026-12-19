@@ -1,0 +1,120 @@
+{
+  "id": "fjut-masters-thesis-interim",
+  "name": {
+    "zh": "福建理工大学硕士研究生学位论文中期检查表",
+    "en": "Fujian University of Technology Master’s Interim Progress Report"
+  },
+  "description": {
+    "zh": "适用于福建理工大学硕士研究生学位论文中期检查表。",
+    "en": "For master’s interim progress reports at Fujian University of Technology."
+  },
+  "reference": {
+    "url": "https://yjsc.fjut.edu.cn/2026/0911/c10165a271364/page.htm",
+    "label": "福建理工大学研究生处2026年正式通知：硕士研究生学位论文中期检查表Word原件"
+  },
+  "class": "article",
+  "category": "report",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "lang": "zh-CN",
+  "slotOrder": [
+    "body",
+    "problems",
+    "schedule",
+    "completion",
+    "mentor-opinion",
+    "committee-opinion",
+    "faculty-opinion",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "mentor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      }
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "封面时间（如二〇二六年十一月）",
+        "en": "Cover date"
+      }
+    },
+    "report_date": {
+      "type": "string",
+      "label": {
+        "zh": "开题报告时间",
+        "en": "Report date"
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "label": {
+        "zh": "检查结论（评审人填写）",
+        "en": "Outcome (review committee only)"
+      },
+      "default": "unset",
+      "options": [
+        "unset",
+        "pass",
+        "fail"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "留空",
+          "en": "Blank"
+        },
+        "pass": {
+          "zh": "通过",
+          "en": "Pass"
+        },
+        "fail": {
+          "zh": "不通过",
+          "en": "Not passed"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "mentor",
+      "verdict"
+    ],
+    "privateSlots": [
+      "mentor-opinion",
+      "committee-opinion",
+      "faculty-opinion"
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "shou-engineering-undergraduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "上海海洋大学工程学院本科毕业论文（设计）",
+    "en": "SHOU College of Engineering Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于上海海洋大学工程学院本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and capstone projects in the College of Engineering at Shanghai Ocean University."
+  },
+  "reference": {
+    "url": "https://gcxy.shou.edu.cn/2025/1029/c15653a347631/page.htm",
+    "label": "上海海洋大学工程学院《毕业论文（设计）模板及撰写规范》2025 年发布样本"
+  },
+  "params": {
+    "cohort": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "毕业届次，如 2027",
+        "en": "Graduation cohort, e.g. 2027"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "student_class": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师，两位请以空格分开",
+        "en": "Advisers, separate two with a space"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "答辩年月",
+        "en": "Defense year and month"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "student_class",
+      "advisor",
+      "date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix"
+  ]
+}

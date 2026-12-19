@@ -1,0 +1,83 @@
+{
+  "id": "hrbust-continuing-undergraduate-thesis",
+  "name": {
+    "zh": "哈尔滨理工大学高等学历继续教育本科毕业论文（设计）",
+    "en": "Harbin University of Science and Technology Continuing Education Undergraduate Thesis and Design"
+  },
+  "description": {
+    "zh": "适用于哈尔滨理工大学高等学历继续教育本科毕业论文（设计）。",
+    "en": "For the Harbin University of Science and Technology Continuing Education Undergraduate Thesis and Design."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "哈尔滨理工大学高等学历继续教育本科毕业论文（设计）官方模板与撰写规范",
+    "url": "https://jxjy.hrbust.edu.cn/2026/1202/c110a109846/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号（考籍号）",
+        "en": "Student or candidate number"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "learning": {
+      "type": "string",
+      "label": {
+        "zh": "学习形式",
+        "en": "Study mode"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "language_title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题名",
+        "en": "English thesis title"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "learning",
+      "advisor",
+      "date"
+    ],
+    "privateSlots": [
+      "advisor-opinion",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}
