@@ -1,0 +1,115 @@
+{
+  "id": "ycit-excellent-thesis-digest",
+  "name": {
+    "zh": "盐城工学院本科生优秀毕业设计（论文）压缩稿",
+    "en": "Yancheng Institute of Technology Excellent Graduation Work Digest"
+  },
+  "description": {
+    "zh": "适用于盐城工学院本科生优秀毕业论文或设计选编的压缩稿。",
+    "en": "For selected undergraduate thesis or design digests at Yancheng Institute of Technology."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "盐城工学院本科生优秀毕业设计（论文）压缩稿格式规范",
+    "url": "https://dianqi.ycit.edu.cn/neirong.jsp?urltype=news.NewsContentUrl&wbnewsid=19215&wbtreeid=3234"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名（不写职称）",
+        "en": "Supervisor name, without title"
+      }
+    },
+    "work_kind": {
+      "type": "string",
+      "label": {
+        "zh": "选编稿类别",
+        "en": "Selected digest category"
+      },
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "design"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "毕业论文",
+          "en": "Thesis"
+        },
+        "design": {
+          "zh": "毕业设计",
+          "en": "Design"
+        }
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号类目",
+        "en": "Heading numbering category"
+      },
+      "default": "engineering",
+      "options": [
+        "engineering",
+        "humanities",
+        "humanities-centered"
+      ],
+      "optionLabels": {
+        "engineering": {
+          "zh": "理工科",
+          "en": "Science and engineering"
+        },
+        "humanities": {
+          "zh": "文科与经管类（标题缩进）",
+          "en": "Humanities and management (indented headings)"
+        },
+        "humanities-centered": {
+          "zh": "文科与经管类（一级居中）",
+          "en": "Humanities and management (centered level 1)"
+        }
+      }
+    },
+    "compact": {
+      "type": "boolean",
+      "label": {
+        "zh": "正文改用五号（篇幅较长时）",
+        "en": "Use size 5 for a longer digest"
+      },
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

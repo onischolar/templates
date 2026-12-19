@@ -1,0 +1,143 @@
+{
+  "id": "cidp-undergraduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "防灾科技学院本科毕业论文（设计）",
+    "en": "Institute of Disaster Prevention Undergraduate Thesis or Graduation Design"
+  },
+  "description": {
+    "zh": "适用于防灾科技学院本科毕业论文和毕业设计说明书。",
+    "en": "For undergraduate theses and graduation design reports at Institute of Disaster Prevention."
+  },
+  "reference": {
+    "url": "https://dean.cidp.edu.cn/info/1040/8164.htm",
+    "label": "教务处2026届毕设通知附件及撰写规范"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文题名",
+        "en": "Title in English"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      }
+    },
+    "department": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院（匿名稿不印）",
+        "en": "College (omitted when anonymous)"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师（匿名稿不印）",
+        "en": "Supervisor (omitted when anonymous)"
+      }
+    },
+    "student_no": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号（匿名稿不印）",
+        "en": "Student ID (omitted when anonymous)"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "完成日期",
+        "en": "Date of completion"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "上传学校官方已填封面PDF（匿名不载入）",
+        "en": "Official completed cover PDF (not used when anonymous)"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "已签署原创性声明PDF（匿名不载入）",
+        "en": "Signed declaration PDF (not used when anonymous)"
+      }
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "导师职称（匿名不印）",
+        "en": "Supervisor rank (not shown in blind review)"
+      }
+    },
+    "document_kind": {
+      "type": "select",
+      "default": "thesis",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Document type"
+      },
+      "options": [
+        {
+          "value": "thesis",
+          "label": {
+            "zh": "毕业论文",
+            "en": "Thesis"
+          }
+        },
+        {
+          "value": "design",
+          "label": {
+            "zh": "毕业设计说明书",
+            "en": "Graduation design report"
+          }
+        }
+      ]
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "illustrations",
+    "symbols",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "department",
+      "supervisor",
+      "student_no",
+      "cover_pdf",
+      "supervisor_rank",
+      "declaration_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  }
+}

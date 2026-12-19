@@ -1,0 +1,100 @@
+{
+  "id": "hatu-undergraduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "湖南应用技术学院本科毕业设计（论文）",
+    "en": "HATU Undergraduate Thesis and Design"
+  },
+  "description": {
+    "zh": "适用于湖南应用技术学院本科毕业设计和学位论文。",
+    "en": "For undergraduate theses and final design manuscripts at Hunan Applied Technology University."
+  },
+  "reference": {
+    "label": "湖南应用技术学院教务处：本科毕业设计（论文）撰写规范及参考格式",
+    "url": "https://jwc.hatu.edu.cn/main/upload/202510/16/202510161721102342.pdf#page=33"
+  },
+  "params": {
+    "major_class": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级",
+        "en": "Major and class"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "student_code": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      },
+      "setup": true
+    },
+    "submit_date": {
+      "type": "string",
+      "label": {
+        "zh": "完成时间（年、月）",
+        "en": "Completion date (year and month)"
+      },
+      "setup": true
+    },
+    "discipline_style": {
+      "type": "string",
+      "default": "stem",
+      "options": [
+        "stem",
+        "humanities"
+      ],
+      "optionLabels": {
+        "stem": {
+          "zh": "理工科",
+          "en": "STEM"
+        },
+        "humanities": {
+          "zh": "文科",
+          "en": "Humanities"
+        }
+      },
+      "label": {
+        "zh": "学科排版类别",
+        "en": "Discipline layout"
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "declaration",
+    "toc",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ]
+}

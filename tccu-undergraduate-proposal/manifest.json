@@ -1,0 +1,183 @@
+{
+  "id": "tccu-undergraduate-proposal",
+  "name": {
+    "zh": "长春大学旅游学院本科毕业论文开题报告",
+    "en": "Changchun University of Tourism Undergraduate Thesis Proposal"
+  },
+  "description": {
+    "zh": "适用于长春大学旅游学院本科毕业论文开题报告。",
+    "en": "For the Changchun University of Tourism Undergraduate Thesis Proposal."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "url": "https://www.tccu.edu.cn/bxslxy/2026/0416/c3202a55191/page.htm",
+    "label": "学校或学院现行作者格式"
+  },
+  "slotOrder": [
+    "background",
+    "framing",
+    "procedure",
+    "body",
+    "bibliography",
+    "appendix",
+    "supervisor-review",
+    "director-review"
+  ],
+  "params": {
+    "department": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "student_no": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号（匿名不印）",
+        "en": "Student ID (not shown in blind review)"
+      }
+    },
+    "group": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师（匿名不印）",
+        "en": "Supervisor (not shown in blind review)"
+      }
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师职称（匿名不印）",
+        "en": "Supervisor rank (not shown in blind review)"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "填报日期",
+        "en": "Date"
+      }
+    },
+    "review_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "已签署指导教师和专业负责人意见PDF（匿名不载入）",
+        "en": "Signed adviser and programme head reviews PDF (not used in blind review)"
+      }
+    },
+    "proposal_kind": {
+      "type": "select",
+      "default": "thesis",
+      "label": {
+        "zh": "题目性质",
+        "en": "Submission type"
+      },
+      "options": [
+        {
+          "value": "thesis",
+          "label": {
+            "zh": "论文",
+            "en": "Thesis"
+          }
+        },
+        {
+          "value": "design",
+          "label": {
+            "zh": "设计",
+            "en": "Design"
+          }
+        }
+      ]
+    },
+    "proposal_origin": {
+      "type": "select",
+      "default": "research",
+      "label": {
+        "zh": "题目来源",
+        "en": "Topic source"
+      },
+      "options": [
+        {
+          "value": "research",
+          "label": {
+            "zh": "科研",
+            "en": "Research"
+          }
+        },
+        {
+          "value": "industry",
+          "label": {
+            "zh": "生产",
+            "en": "Industry"
+          }
+        },
+        {
+          "value": "laboratory",
+          "label": {
+            "zh": "实验室建设",
+            "en": "Laboratory construction"
+          }
+        },
+        {
+          "value": "practice",
+          "label": {
+            "zh": "社会实践",
+            "en": "Social practice"
+          }
+        },
+        {
+          "value": "theory",
+          "label": {
+            "zh": "理论研究",
+            "en": "Theory"
+          }
+        },
+        {
+          "value": "other",
+          "label": {
+            "zh": "其它",
+            "en": "Other"
+          }
+        }
+      ]
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_no",
+      "supervisor",
+      "supervisor_rank",
+      "review_pdf"
+    ],
+    "privateSlots": [
+      "supervisor-review",
+      "director-review"
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "id": "zju-materials-undergraduate-thesis",
+  "name": {
+    "zh": "浙江大学材料科学与工程学院本科生毕业论文（设计）",
+    "en": "Zhejiang University Materials Science and Engineering Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于浙江大学材料科学与工程学院本科生毕业论文（设计）。",
+    "en": "For undergraduate theses and graduation design reports at Zhejiang University's School of Materials Science and Engineering."
+  },
+  "reference": {
+    "url": "https://mse.zju.edu.cn/_upload/article/files/ff/29/481e9ab348b5ac2b645c0b76858c/730418b3-a6d5-46dc-92f9-3a2ea7f4f1e5.pdf",
+    "label": "浙江大学材料科学与工程学院本科生毕业论文（设计）模板"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "lang": "zh-CN",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "resume",
+    "acknowledgements"
+  ],
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名和职称",
+        "en": "Supervisor's name and title"
+      }
+    },
+    "year_major": {
+      "type": "string",
+      "label": {
+        "zh": "年级与专业",
+        "en": "Cohort and major"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面提交日期",
+        "en": "Submission date"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "default": "public",
+      "label": {
+        "zh": "论文种类",
+        "en": "Access classification"
+      },
+      "options": [
+        "public",
+        "secret"
+      ],
+      "optionLabels": {
+        "public": {
+          "zh": "公开",
+          "en": "Public"
+        },
+        "secret": {
+          "zh": "涉密",
+          "en": "Confidential"
+        }
+      }
+    },
+    "portfolio_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "第二部分：已定稿的文献综述和开题报告 PDF",
+        "en": "Part II: finalized proposal portfolio PDF"
+      }
+    },
+    "attachments_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已按学校顺序合并并签字的附件材料 PDF",
+        "en": "Signed supporting materials PDF, collated in school order"
+      }
+    },
+    "portfolio_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "第二部分 PDF 的总页数",
+        "en": "Number of PDF pages in Part II"
+      }
+    },
+    "attachment_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "附件材料 PDF 的总页数",
+        "en": "Number of pages in the supporting-materials PDF"
+      }
+    },
+    "review_page": {
+      "type": "string",
+      "label": {
+        "zh": "第二部分目录：文献综述起始页码",
+        "en": "Part II table of contents: literature review start page"
+      }
+    },
+    "proposal_page": {
+      "type": "string",
+      "label": {
+        "zh": "第二部分目录：开题报告起始页码",
+        "en": "Part II table of contents: proposal start page"
+      }
+    },
+    "translation_page": {
+      "type": "string",
+      "label": {
+        "zh": "第二部分目录：外文翻译起始页码",
+        "en": "Part II table of contents: translation start page"
+      }
+    },
+    "original_page": {
+      "type": "string",
+      "label": {
+        "zh": "第二部分目录：外文原文起始页码",
+        "en": "Part II table of contents: original text start page"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "portfolio_pdf",
+      "attachments_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "resume"
+    ]
+  }
+}

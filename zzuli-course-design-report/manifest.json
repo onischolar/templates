@@ -1,0 +1,129 @@
+{
+  "id": "zzuli-course-design-report",
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "郑州轻工业大学课程设计说明书",
+    "en": "ZZULI Course Design Report"
+  },
+  "description": {
+    "zh": "适用于郑州轻工业大学课程设计说明书或课程设计论文。",
+    "en": "For course design reports and papers at Zhengzhou University of Light Industry."
+  },
+  "reference": {
+    "label": "郑州轻工业大学教务处：课程设计管理规定第六节和附件2、3",
+    "url": "https://jwc.zzuli.edu.cn/_upload/article/files/98/4a/bb7485604ceb9ccd7adb97300d27/17671682-46fc-49f6-a943-3c0a043c6603.pdf#page=12"
+  },
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "major_class": {
+      "type": "string",
+      "label": {
+        "zh": "专业与班级",
+        "en": "Major and class"
+      },
+      "setup": true
+    },
+    "student_code": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      },
+      "setup": true
+    },
+    "course_period": {
+      "type": "string",
+      "label": {
+        "zh": "课程设计起止日期",
+        "en": "Design period"
+      },
+      "setup": true
+    },
+    "due": {
+      "type": "string",
+      "label": {
+        "zh": "任务书完成期限",
+        "en": "Task deadline"
+      },
+      "setup": true
+    },
+    "work_type": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "稿件类别",
+        "en": "Manuscript type"
+      },
+      "default": "paper",
+      "options": [
+        "report",
+        "paper"
+      ],
+      "optionLabels": {
+        "report": {
+          "zh": "说明书",
+          "en": "Design report"
+        },
+        "paper": {
+          "zh": "课程论文",
+          "en": "Course paper"
+        }
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "标题编号格式",
+        "en": "Section numbering"
+      },
+      "default": "numeric",
+      "options": [
+        "numeric",
+        "traditional"
+      ],
+      "optionLabels": {
+        "numeric": {
+          "zh": "1. / 1.1",
+          "en": "Arabic numerals"
+        },
+        "traditional": {
+          "zh": "第一章 / 第一节",
+          "en": "Traditional Chinese"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "course-assignment"
+    ]
+  },
+  "slotOrder": [
+    "course-assignment",
+    "abstract",
+    "toc",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

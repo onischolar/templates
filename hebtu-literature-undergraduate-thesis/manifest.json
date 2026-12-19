@@ -1,0 +1,147 @@
+{
+  "id": "hebtu-literature-undergraduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "河北师范大学文学院本科毕业论文",
+    "en": "Hebei Normal University Chinese Literature Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于河北师范大学文学院本科毕业论文。",
+    "en": "For undergraduate theses in the School of Chinese Literature at Hebei Normal University."
+  },
+  "reference": {
+    "url": "https://wxy.hebtu.edu.cn/a/2022/05/19/51BF16C46EA84303A6E73B5B7E1DFD15.html",
+    "label": "文学院本科生毕业论文格式及相关规范"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文题名",
+        "en": "Title in English"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      }
+    },
+    "department": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院（匿名稿不印）",
+        "en": "College (omitted when anonymous)"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师（匿名稿不印）",
+        "en": "Supervisor (omitted when anonymous)"
+      }
+    },
+    "student_no": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号（匿名稿不印）",
+        "en": "Student ID (omitted when anonymous)"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "完成日期",
+        "en": "Date of completion"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "上传学校官方已填封面PDF（匿名不载入）",
+        "en": "Official completed cover PDF (not used when anonymous)"
+      }
+    },
+    "front_file": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "任务书和开题登记表等学校原件合并PDF（匿名不载入）",
+        "en": "School-issued assignment and proposal forms, one PDF (not used when anonymous)"
+      }
+    },
+    "inner_cover": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学校论文统一内封PDF（匿名不载入）",
+        "en": "School-issued inner cover PDF (not used when anonymous)"
+      }
+    },
+    "review_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "末尾毕业论文评议书PDF（匿名不载入）",
+        "en": "Official thesis appraisal PDF (not used when anonymous)"
+      }
+    },
+    "front_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "任务书与开题表格PDF页数",
+        "en": "Page count of assignment and proposal forms"
+      }
+    },
+    "class_group": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "opening-report",
+    "literature-review",
+    "endnotes",
+    "evaluation"
+  ],
+  "review": {
+    "privateFields": [
+      "department",
+      "supervisor",
+      "student_no",
+      "cover_pdf",
+      "front_file",
+      "inner_cover",
+      "review_pdf",
+      "front_pages"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "evaluation",
+      "opening-report",
+      "literature-review"
+    ]
+  }
+}

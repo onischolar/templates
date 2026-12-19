@@ -1,0 +1,75 @@
+{
+  "id": "hxu-economics-undergraduate-thesis",
+  "name": {
+    "zh": "河西学院经济管理学院本科毕业论文（设计）",
+    "en": "Hexi University Economics and Management Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于河西学院经济管理学院本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and design reports at Hexi University’s School of Economics and Management."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "经济管理学院本科生毕业论文（设计）撰写规范与要求（2024年4月修订）",
+    "url": "https://jgxy.hxu.edu.cn/info/1178/3245.htm"
+  },
+  "params": {
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校正式封面（单页 PDF）",
+        "en": "Official cover (one-page PDF)"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "论文副标题",
+        "en": "Subtitle"
+      }
+    },
+    "object_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图、表和公式编号方式",
+        "en": "Figure, table and equation numbering"
+      },
+      "default": "global",
+      "options": [
+        "global",
+        "chapter"
+      ],
+      "optionLabels": {
+        "global": {
+          "zh": "全文连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "分章编号",
+          "en": "By section"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "toc",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ]
+}

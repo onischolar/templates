@@ -1,0 +1,173 @@
+{
+  "id": "shmtu-undergraduate-course-practice-report",
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "上海海事大学本科课程设计与实践报告",
+    "en": "SMU Undergraduate Course Design and Practice Report"
+  },
+  "description": {
+    "zh": "适用于上海海事大学本科课程设计、教学实习和实训实践报告。",
+    "en": "For undergraduate course design, internship and practical training reports at Shanghai Maritime University."
+  },
+  "reference": {
+    "label": "上海海事大学经济管理学院：本科常用表格公布的课程设计、实习与实训实践报告 Word 原件",
+    "url": "https://sem.shmtu.edu.cn/ug/10997/list.htm"
+  },
+  "params": {
+    "report_kind": {
+      "type": "enum",
+      "label": {
+        "zh": "报告类别",
+        "en": "Report type"
+      },
+      "options": [
+        {
+          "value": "course",
+          "label": {
+            "zh": "课程设计报告",
+            "en": "Course design"
+          }
+        },
+        {
+          "value": "internship",
+          "label": {
+            "zh": "实习报告",
+            "en": "Internship"
+          }
+        },
+        {
+          "value": "training",
+          "label": {
+            "zh": "实训实践报告",
+            "en": "Practical training"
+          }
+        }
+      ],
+      "default": "course",
+      "setup": true
+    },
+    "course_name": {
+      "type": "string",
+      "label": {
+        "zh": "课程名称",
+        "en": "Course name"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "setup": true
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      },
+      "setup": true
+    },
+    "placement_unit": {
+      "type": "string",
+      "label": {
+        "zh": "实习单位（实习报告）",
+        "en": "Host unit (internship)"
+      },
+      "setup": true
+    },
+    "date_span": {
+      "type": "string",
+      "label": {
+        "zh": "起讫日期（实习报告）",
+        "en": "Period (internship)"
+      },
+      "setup": true
+    },
+    "practice_place": {
+      "type": "string",
+      "label": {
+        "zh": "地点（实训实践）",
+        "en": "Venue (training)"
+      },
+      "setup": true
+    },
+    "practice_time": {
+      "type": "string",
+      "label": {
+        "zh": "时间（实训实践）",
+        "en": "Time (training)"
+      },
+      "setup": true
+    },
+    "practice_mode": {
+      "type": "string",
+      "label": {
+        "zh": "方式（实训实践）",
+        "en": "Mode (training)"
+      },
+      "setup": true
+    },
+    "practice_goal": {
+      "type": "string",
+      "label": {
+        "zh": "目的（实训实践）",
+        "en": "Purpose (training)"
+      },
+      "setup": true
+    },
+    "practice_plan": {
+      "type": "string",
+      "label": {
+        "zh": "进度安排（实训实践）",
+        "en": "Schedule (training)"
+      },
+      "setup": true
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "成绩（课程设计）",
+        "en": "Grade (course design)"
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "reviewer",
+      "defense"
+    ]
+  },
+  "slotOrder": [
+    "practice-notes",
+    "practice-safety",
+    "body",
+    "bibliography",
+    "appendix",
+    "reviewer",
+    "defense"
+  ]
+}

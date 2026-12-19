@@ -1,0 +1,168 @@
+{
+  "id": "bigc-masters-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "description": {
+    "zh": "适用于北京印刷学院硕士学位论文。",
+    "en": "For master’s theses at Beijing Institute of Graphic Communication."
+  },
+  "name": {
+    "zh": "北京印刷学院硕士学位论文",
+    "en": "Beijing Institute of Graphic Communication Master’s Thesis"
+  },
+  "reference": {
+    "url": "https://gs.bigc.edu.cn/xzzx/yjsxwxzzl/09a13947a7c749a3acd9b9c0186215ac.htm",
+    "label": "北京印刷学院2026年9月学位论文撰写规范及官方Word"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文题名",
+        "en": "Title in English"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师（匿名稿不印）",
+        "en": "Supervisor (omitted when anonymous)"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "student_no": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号（匿名不印）",
+        "en": "Student ID (omitted when anonymous)"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese library classification"
+      }
+    },
+    "secrecy": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "密级",
+        "en": "Confidentiality level"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "校方正式封面PDF（匿名稿不载入）",
+        "en": "Official cover PDF (not used when anonymous)"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "已签署的学校声明及授权书PDF（匿名稿不载入）",
+        "en": "Signed university declarations PDF (not used when anonymous)"
+      }
+    },
+    "declaration_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "声明及授权书PDF页数",
+        "en": "Signed declaration PDF pages"
+      }
+    },
+    "degree_kind": {
+      "type": "string",
+      "setup": true,
+      "default": "academic-master",
+      "options": [
+        "academic-master",
+        "professional-master"
+      ],
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree category"
+      }
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "导师职称（匿名不印）",
+        "en": "Supervisor academic rank (not shown in blind review)"
+      }
+    },
+    "second_supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "第二位导师姓名和职称（匿名不印）",
+        "en": "Second adviser and academic rank (not shown in blind review)"
+      }
+    },
+    "print_binding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "印装版：各章首页从右页开始",
+        "en": "Print binding: start each chapter on a recto"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "student_no",
+      "cover_pdf",
+      "declaration_pdf",
+      "declaration_pages",
+      "supervisor_rank",
+      "second_supervisor"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications",
+      "biography",
+      "funding"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "illustrations",
+    "symbols",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "declaration"
+  ]
+}

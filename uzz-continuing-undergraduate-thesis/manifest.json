@@ -1,0 +1,110 @@
+{
+  "id": "uzz-continuing-undergraduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "枣庄学院成人高等教育本科毕业论文（设计）",
+    "en": "Zaozhuang University Continuing Education Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于枣庄学院成人高等教育本科毕业论文（设计）。",
+    "en": "For continuing education undergraduate theses and capstone designs at Zaozhuang University."
+  },
+  "reference": {
+    "url": "https://jxjy.uzz.edu.cn/info/1008/1088.htm",
+    "label": "成人高等教育本科生毕业论文（设计）工作管理规定，附件1–4"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文题名",
+        "en": "Title in English"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      }
+    },
+    "department": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院（匿名稿不印）",
+        "en": "College (omitted when anonymous)"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师（匿名稿不印）",
+        "en": "Supervisor (omitted when anonymous)"
+      }
+    },
+    "student_no": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号（匿名稿不印）",
+        "en": "Student ID (omitted when anonymous)"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "完成日期",
+        "en": "Date of completion"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "上传学校官方已填封面PDF（匿名不载入）",
+        "en": "Official completed cover PDF (not used when anonymous)"
+      }
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师职称（匿名稿不印）",
+        "en": "Supervisor rank (omitted when anonymous)"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "conclusion"
+  ],
+  "review": {
+    "privateFields": [
+      "department",
+      "supervisor",
+      "student_no",
+      "cover_pdf",
+      "supervisor_rank"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "evaluation",
+      "opening-report",
+      "literature-review"
+    ]
+  }
+}

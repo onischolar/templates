@@ -1,0 +1,165 @@
+{
+  "id": "hzuc-undergraduate-thesis",
+  "name": {
+    "zh": "湖州学院本科毕业论文（设计）",
+    "en": "Huzhou College Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于湖州学院本科毕业论文（设计）。",
+    "en": "For Huzhou College Undergraduate Thesis manuscripts."
+  },
+  "reference": {
+    "url": "https://jwc.zjhzu.edu.cn/2026/1028/c1804a45986/page.htm",
+    "label": "湖州学院2027届毕业论文工作材料：校发规范及过程材料模板"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "lang": "zh-CN",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师",
+        "en": "Faculty supervisor"
+      }
+    },
+    "supervisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师职称",
+        "en": "Faculty supervisor rank"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Cohort"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "Title in English"
+      }
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届别（四位年份）",
+        "en": "Graduation year"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "本人和导师签署的诚信承诺书 PDF 单页",
+        "en": "Single signed academic-integrity pledge PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "back_cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校统一封底 PDF 单页（如需）",
+        "en": "Single official back-cover PDF, if required"
+      },
+      "kind": "asset-pdf"
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "院系标题编号类别",
+        "en": "Heading numbering by discipline"
+      },
+      "options": [
+        "humanities",
+        "science"
+      ],
+      "default": "humanities",
+      "optionLabels": {
+        "humanities": {
+          "zh": "文科、经管、设计、马克思主义",
+          "en": "Humanities, business, design and Marxism"
+        },
+        "science": {
+          "zh": "理工科",
+          "en": "Science and engineering"
+        }
+      }
+    },
+    "toc_depth": {
+      "type": "string",
+      "label": {
+        "zh": "目录包含几级标题",
+        "en": "Contents heading depth"
+      },
+      "options": [
+        "two",
+        "three"
+      ],
+      "default": "two",
+      "optionLabels": {
+        "two": {
+          "zh": "两级",
+          "en": "Two levels"
+        },
+        "three": {
+          "zh": "三级",
+          "en": "Three levels"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "supervisor_title",
+      "student_id",
+      "declaration_pdf",
+      "back_cover_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

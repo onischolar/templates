@@ -1,0 +1,112 @@
+{
+  "id": "cumt-mining-lab-report",
+  "name": {
+    "zh": "中国矿业大学矿业工程学院实验报告",
+    "en": "China University of Mining and Technology Mining Engineering Laboratory Report"
+  },
+  "description": {
+    "zh": "适用于中国矿业大学矿业工程学院实验报告。",
+    "en": "For the China University of Mining and Technology Mining Engineering Laboratory Report."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "url": "https://cese.cumt.edu.cn/info/1171/7822.htm",
+    "label": "官方实验教学/课程格式"
+  },
+  "slotOrder": [
+    "objective",
+    "contents",
+    "principle",
+    "equipment",
+    "procedure",
+    "notes",
+    "observations",
+    "analysis",
+    "reflection",
+    "body",
+    "bibliography",
+    "appendix",
+    "review"
+  ],
+  "params": {
+    "course": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "教务系统课程名称",
+        "en": "Official course name"
+      }
+    },
+    "grade": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "教师给出的成绩（匿名不印）",
+        "en": "Confirmed grade (not shown in blind review)"
+      }
+    },
+    "reviewer": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "评阅教师（匿名不印）",
+        "en": "Reviewer (not shown in blind review)"
+      }
+    },
+    "review_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "评阅日期（匿名不印）",
+        "en": "Review date (not shown in blind review)"
+      }
+    },
+    "student_no": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号（匿名不印）",
+        "en": "Student ID (not shown in blind review)"
+      }
+    },
+    "programme": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "年级专业",
+        "en": "Programme and cohort"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师（匿名不印）",
+        "en": "Instructor (not shown in blind review)"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "grade",
+      "reviewer",
+      "review_date",
+      "student_no",
+      "supervisor"
+    ],
+    "privateSlots": [
+      "review"
+    ]
+  }
+}

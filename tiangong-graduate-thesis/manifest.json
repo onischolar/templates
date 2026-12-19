@@ -1,0 +1,251 @@
+{
+  "id": "tiangong-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "description": {
+    "zh": "适用于天津工业大学研究生学位论文。",
+    "en": "For graduate theses at Tiangong University."
+  },
+  "name": {
+    "zh": "天津工业大学研究生学位论文",
+    "en": "Tiangong University Graduate Thesis"
+  },
+  "reference": {
+    "url": "https://yjsb.tiangong.edu.cn/2023/0519/c2713a85602/page.htm",
+    "label": "天津工业大学研究生院正式扉页 Word；正文按校方现行撰写规范"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文题名",
+        "en": "Title in English"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师（匿名稿不印）",
+        "en": "Supervisor (omitted when anonymous)"
+      }
+    },
+    "school": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "培养单位（匿名稿不印）",
+        "en": "School (omitted when anonymous)"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "student_no": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号（匿名不印）",
+        "en": "Student ID (omitted when anonymous)"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese library classification"
+      }
+    },
+    "secrecy": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "密级",
+        "en": "Confidentiality level"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "校方正式封面PDF（匿名稿不载入）",
+        "en": "Official cover PDF (not used when anonymous)"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "已签署的学校声明及授权书PDF（匿名稿不载入）",
+        "en": "Signed university declarations PDF (not used when anonymous)"
+      }
+    },
+    "declaration_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "声明及授权书PDF页数",
+        "en": "Signed declaration PDF pages"
+      }
+    },
+    "degree_kind": {
+      "type": "string",
+      "setup": true,
+      "default": "academic-master",
+      "options": [
+        "academic-master",
+        "professional-master",
+        "academic-doctor",
+        "professional-doctor"
+      ],
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree category"
+      }
+    },
+    "print_binding": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "纸质双面装订输出",
+        "en": "Duplex print output for binding"
+      }
+    },
+    "direction": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "研究方向／专业领域",
+        "en": "Research direction or field"
+      }
+    },
+    "co_supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "副导师／合作导师姓名与职称（匿名不印）",
+        "en": "Co-supervisor and rank (not shown in blind review)"
+      }
+    },
+    "defence_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "答辩日期（匿名不印）",
+        "en": "Defence date (not shown in blind review)"
+      }
+    },
+    "committee_chair": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "答辩主席姓名（匿名不印）",
+        "en": "Chair (not shown in blind review)"
+      }
+    },
+    "chair_rank": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "答辩主席职称（匿名不印）",
+        "en": "Chair rank (not shown in blind review)"
+      }
+    },
+    "chair_unit": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "答辩主席工作单位（匿名不印）",
+        "en": "Chair organisation (not shown in blind review)"
+      }
+    },
+    "committee_members": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "委员姓名、职称及工作单位（匿名不印）",
+        "en": "Members, ranks and affiliations (not shown in blind review)"
+      }
+    },
+    "study_mode": {
+      "type": "select",
+      "default": "full",
+      "label": {
+        "zh": "专业硕士学习形式",
+        "en": "Professional master’s study mode"
+      },
+      "options": [
+        {
+          "value": "full",
+          "label": {
+            "zh": "全日制",
+            "en": "Full-time"
+          }
+        },
+        {
+          "value": "part",
+          "label": {
+            "zh": "非全日制",
+            "en": "Part-time"
+          }
+        }
+      ]
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "school",
+      "student_no",
+      "cover_pdf",
+      "declaration_pdf",
+      "declaration_pages",
+      "co_supervisor",
+      "defence_date",
+      "committee_chair",
+      "chair_rank",
+      "chair_unit",
+      "committee_members"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications",
+      "biography",
+      "funding"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "preface",
+    "conclusion",
+    "publications",
+    "biography",
+    "declaration",
+    "foreign-article"
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "tccu-undergraduate-thesis",
+  "name": {
+    "zh": "长春大学旅游学院本科毕业设计（论文）",
+    "en": "Changchun University of Tourism Undergraduate Thesis or Design"
+  },
+  "description": {
+    "zh": "适用于长春大学旅游学院本科毕业设计（论文）。",
+    "en": "For the Changchun University of Tourism Undergraduate Thesis or Design."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "url": "https://www.tccu.edu.cn/bxslxy/2026/0416/c3202a55194/page.htm",
+    "label": "学校或学院现行作者格式"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "bibliography",
+    "endnotes",
+    "appendix"
+  ],
+  "params": {
+    "department": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "student_no": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号（匿名不印）",
+        "en": "Student ID (not shown in blind review)"
+      }
+    },
+    "group": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师（匿名不印）",
+        "en": "Supervisor (not shown in blind review)"
+      }
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师职称（匿名不印）",
+        "en": "Supervisor rank (not shown in blind review)"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "填报日期",
+        "en": "Date"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "已填正式封面PDF（匿名不载入）",
+        "en": "Official completed cover PDF (not used in blind review)"
+      }
+    },
+    "back_cover": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学校要求的封底PDF（匿名不载入）",
+        "en": "Official back cover PDF (not used in blind review)"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "title_numbering": {
+      "type": "select",
+      "default": "chinese",
+      "label": {
+        "zh": "标题编号方式",
+        "en": "Heading numbering"
+      },
+      "options": [
+        {
+          "value": "chinese",
+          "label": {
+            "zh": "一、（一）",
+            "en": "Chinese numbering"
+          }
+        },
+        {
+          "value": "arabic",
+          "label": {
+            "zh": "1、1.1",
+            "en": "Arabic decimal numbering"
+          }
+        }
+      ]
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_no",
+      "supervisor",
+      "supervisor_rank",
+      "cover_pdf",
+      "back_cover"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

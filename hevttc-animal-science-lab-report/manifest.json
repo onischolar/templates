@@ -1,0 +1,211 @@
+{
+  "id": "hevttc-animal-science-lab-report",
+  "name": {
+    "zh": "河北科技师范学院动物科技学院实验报告",
+    "en": "Hebei Normal University of Science and Technology Animal Science Laboratory Report"
+  },
+  "description": {
+    "zh": "适用于河北科技师范学院动物科技学院实验报告。",
+    "en": "For the Hebei Normal University of Science and Technology Animal Science Laboratory Report."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "url": "https://dkxy.hevttc.edu.cn/info/1093/1983.htm",
+    "label": "官方实验教学/课程格式"
+  },
+  "slotOrder": [
+    "evaluation",
+    "preparation",
+    "preparation-review",
+    "observations",
+    "observations-review",
+    "procedure",
+    "results",
+    "discussion",
+    "conclusion",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "semester": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学年及学期",
+        "en": "Academic term"
+      }
+    },
+    "course": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "课程名称",
+        "en": "Course name"
+      }
+    },
+    "course_kind": {
+      "type": "select",
+      "default": "single",
+      "label": {
+        "zh": "设课形式",
+        "en": "Course arrangement"
+      },
+      "options": [
+        {
+          "value": "single",
+          "label": {
+            "zh": "独立",
+            "en": "Standalone"
+          }
+        },
+        {
+          "value": "joint",
+          "label": {
+            "zh": "非独立",
+            "en": "Combined"
+          }
+        }
+      ]
+    },
+    "credits": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "课程学分",
+        "en": "Credits"
+      }
+    },
+    "hours": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "实验学时",
+        "en": "Laboratory hours"
+      }
+    },
+    "experiment_type": {
+      "type": "select",
+      "default": "basic",
+      "label": {
+        "zh": "实验类型",
+        "en": "Experiment type"
+      },
+      "options": [
+        {
+          "value": "basic",
+          "label": {
+            "zh": "基础",
+            "en": "Basic"
+          }
+        },
+        {
+          "value": "integrated",
+          "label": {
+            "zh": "综合",
+            "en": "Integrated"
+          }
+        },
+        {
+          "value": "design",
+          "label": {
+            "zh": "设计",
+            "en": "Design"
+          }
+        },
+        {
+          "value": "innovation",
+          "label": {
+            "zh": "研究创新",
+            "en": "Research and innovation"
+          }
+        },
+        {
+          "value": "other",
+          "label": {
+            "zh": "其它",
+            "en": "Other"
+          }
+        }
+      ]
+    },
+    "student_no": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号（匿名不印）",
+        "en": "Student ID (not shown in blind review)"
+      }
+    },
+    "department": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "所属学院",
+        "en": "College"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "系别专业",
+        "en": "Programme"
+      }
+    },
+    "class_group": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "实验班组",
+        "en": "Laboratory group"
+      }
+    },
+    "team": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "同组学生（匿名不印）",
+        "en": "Teammates (not shown in blind review)"
+      }
+    },
+    "laboratory": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "实验室名",
+        "en": "Laboratory"
+      }
+    },
+    "experiment_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "实验日期",
+        "en": "Experiment date"
+      }
+    },
+    "report_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "报告日期",
+        "en": "Report date"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_no",
+      "team"
+    ],
+    "privateSlots": [
+      "evaluation",
+      "preparation-review",
+      "observations-review"
+    ]
+  }
+}

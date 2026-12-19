@@ -1,0 +1,85 @@
+{
+  "id": "lnpc-placement-report",
+  "name": {
+    "zh": "辽宁石化职业技术学院顶岗实习报告",
+    "en": "Liaoning Petrochemical College Placement Report"
+  },
+  "description": {
+    "zh": "适用于辽宁石化职业技术学院顶岗实习报告。",
+    "en": "For the Liaoning Petrochemical College Placement Report."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "url": "https://www.lnpc.edu.cn/sxc/2021/1115/c792a16501/page.htm",
+    "label": "学院正式报告格式"
+  },
+  "slotOrder": [
+    "body",
+    "bibliography",
+    "appendix",
+    "review"
+  ],
+  "params": {
+    "department": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院/系部",
+        "en": "College or department"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "年级专业班",
+        "en": "Academic year, major and class"
+      }
+    },
+    "placement": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "实习单位及岗位（匿名不印）",
+        "en": "Placement organization and position (not shown in blind review)"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师（匿名不印）",
+        "en": "Supervisor (not shown in blind review)"
+      }
+    },
+    "review_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "老师已签字的评语PDF（匿名不载入）",
+        "en": "Signed supervisor appraisal PDF (not used in blind review)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "placement",
+      "supervisor",
+      "review_pdf"
+    ],
+    "privateSlots": [
+      "review"
+    ]
+  }
+}

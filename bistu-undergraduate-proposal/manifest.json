@@ -1,0 +1,70 @@
+{
+  "id": "bistu-undergraduate-proposal",
+  "name": {
+    "zh": "北京信息科技大学本科毕业设计（论文）开题报告",
+    "en": "Beijing Information Science and Technology University Undergraduate Thesis Proposal"
+  },
+  "description": {
+    "zh": "适用于北京信息科技大学本科毕业设计（论文）开题报告。",
+    "en": "For the Beijing Information Science and Technology University Undergraduate Thesis Proposal."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "url": "https://jxgl.bistu.edu.cn/docs/2024-08/16003d5b36604c2584c481d87219b57b.pdf#page=42",
+    "label": "学校或学院现行作者格式"
+  },
+  "slotOrder": [
+    "overview",
+    "research",
+    "method",
+    "planned-outline",
+    "timing",
+    "body",
+    "bibliography",
+    "appendix",
+    "supervisor-review",
+    "secondary-review",
+    "committee-review"
+  ],
+  "params": {
+    "class_id": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "班级和学号（匿名不印）",
+        "en": "Class and student ID (not shown in blind review)"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师（匿名不印）",
+        "en": "Supervisor (not shown in blind review)"
+      }
+    },
+    "review_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "已签署的审核原件PDF（匿名不载入）",
+        "en": "Faculty-signed evaluation PDF (not used in blind review)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "class_id",
+      "supervisor",
+      "review_pdf"
+    ],
+    "privateSlots": [
+      "supervisor-review",
+      "secondary-review",
+      "committee-review"
+    ]
+  }
+}
