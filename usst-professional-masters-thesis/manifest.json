@@ -1,0 +1,154 @@
+{
+  "id": "usst-professional-masters-thesis",
+  "name": {
+    "zh": "上海理工大学专业硕士学位论文",
+    "en": "University of Shanghai for Science and Technology Professional Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于上海理工大学专业硕士学位论文。",
+    "en": "For professional master’s degree theses at the University of Shanghai for Science and Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海理工大学专业学位教育中心：学位论文格式要求",
+    "url": "https://pdec.usst.edu.cn/2026/0916/c17295a370602/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Library classification"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别或领域",
+        "en": "Degree or field"
+      }
+    },
+    "study_mode": {
+      "type": "string",
+      "label": {
+        "zh": "学习方式",
+        "en": "Study mode"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research focus"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导老师姓名及职称",
+        "en": "Supervisor name and title"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "Author name in English"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名及职称",
+        "en": "Supervisor name and title in English"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "学位论文完成年月",
+        "en": "Date of completion"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文完成年月",
+        "en": "Date of completion in English"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "上传校版签署版权授权及声明 PDF",
+        "en": "Upload official signed authorization and declaration PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "declaration_pages": {
+      "type": "number",
+      "default": 2,
+      "label": {
+        "zh": "版权授权与声明 PDF 页数",
+        "en": "Number of pages in the authorization and declaration PDF"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "school",
+      "supervisor",
+      "author_en",
+      "supervisor_en",
+      "date",
+      "date_en",
+      "declaration_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications",
+      "resume",
+      "funding",
+      "author-contributions"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "symbols",
+    "bibliography",
+    "appendix",
+    "publications",
+    "acknowledgements"
+  ]
+}

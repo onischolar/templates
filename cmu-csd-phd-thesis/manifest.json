@@ -1,0 +1,94 @@
+{
+  "id": "cmu-csd-phd-thesis",
+  "name": {
+    "zh": "卡内基梅隆大学计算机科学系博士论文",
+    "en": "Carnegie Mellon Computer Science PhD Dissertation"
+  },
+  "description": {
+    "zh": "适用于卡内基梅隆大学计算机科学系的博士学位论文。",
+    "en": "For PhD dissertations in Carnegie Mellon University’s Computer Science Department."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "CMU CSD Thesis Document Format and published example",
+    "url": "https://www.csd.cs.cmu.edu/academics/doctoral-resources/thesis-oral-defense-process"
+  },
+  "params": {
+    "technical_report": {
+      "type": "string",
+      "label": {
+        "zh": "系里分配的技术报告编号（CMU-CS-…）",
+        "en": "Assigned CSD technical report number (CMU-CS-…)"
+      }
+    },
+    "certification": {
+      "type": "string",
+      "label": {
+        "zh": "正式认证月份和年份（非答辩日）",
+        "en": "Actual certification month and year, not the defense date"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会名单，每行一人；标注 Chair 或 Co-Chair，校外单位用全称放在括号内",
+        "en": "Committee: one member per line; include Chair or Co-Chair and spell out external affiliations in parentheses"
+      }
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      }
+    },
+    "funding_note": {
+      "type": "string",
+      "label": {
+        "zh": "校方确认后的资助鸣谢及适用的免责声明，每段一行",
+        "en": "Approved funding credit and any applicable disclaimer, one paragraph per line"
+      }
+    },
+    "list_figures": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "生成插图目录",
+        "en": "Include list of figures"
+      }
+    },
+    "list_tables": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "生成表目录",
+        "en": "Include list of tables"
+      }
+    }
+  },
+  "class": "thesis",
+  "review": {
+    "privateFields": [
+      "technical_report",
+      "certification",
+      "committee",
+      "copyright_year",
+      "funding_note"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "preface"
+    ]
+  },
+  "slotOrder": [
+    "dedication",
+    "abstract",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography"
+  ]
+}

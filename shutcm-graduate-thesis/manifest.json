@@ -1,0 +1,176 @@
+{
+  "id": "shutcm-graduate-thesis",
+  "name": {
+    "zh": "上海中医药大学研究生学位论文",
+    "en": "Shanghai University of Traditional Chinese Medicine Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于上海中医药大学硕士、博士学位论文。",
+    "en": "For master’s and doctoral theses at Shanghai University of Traditional Chinese Medicine."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海中医药大学研究生院：研究生学位论文写作指南",
+    "url": "https://yjsy.shutcm.edu.cn/2024/0923/c1150a162167/page.htm"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      },
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目（实词首字母大写）",
+        "en": "English title (capitalize main words)"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称（多位按行）",
+        "en": "Supervisors and titles (one per line)"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业全称",
+        "en": "Full name of discipline and major"
+      }
+    },
+    "major_code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码",
+        "en": "Degree programme code"
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位全称",
+        "en": "Official title of degree sought"
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Date of defence"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "打印年月（汉字，如二〇二六年六月）",
+        "en": "Print date in Chinese characters"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "按校发封面样板编辑的封面 PDF",
+        "en": "Completed official cover PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "校发独创声明与版权使用授权书 PDF",
+        "en": "Official originality and copyright form PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "committee_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "校发指导组、评阅人和答辩委员会名单 PDF",
+        "en": "Official advisors, reviewers and defence committee roster PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "committee_pdf_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "对应学校表单 PDF 页数",
+        "en": "Page count of the corresponding official form"
+      }
+    },
+    "declaration_pdf_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "对应学校表单 PDF 页数",
+        "en": "Page count of the corresponding official form"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "defense_date",
+      "date",
+      "declaration_pdf",
+      "cover_pdf",
+      "committee_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications",
+      "resume",
+      "funding",
+      "author-contributions"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "innovations",
+    "bibliography",
+    "acknowledgements",
+    "appendix",
+    "literature-review",
+    "resume",
+    "publications"
+  ]
+}

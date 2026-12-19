@@ -1,0 +1,131 @@
+{
+  "id": "lipics-proceedings-final",
+  "name": {
+    "zh": "LIPIcs 会议论文终稿",
+    "en": "LIPIcs Proceedings Final Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 LIPIcs 版式的会议论文终稿。",
+    "en": "For final conference papers prepared in the LIPIcs proceedings layout."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "springer-lecture-notes-in-computer-science-alphabetical",
+  "class": "article",
+  "reference": {
+    "label": "Dagstuhl Publishing: official LIPIcs author files",
+    "url": "https://www.dagstuhl.de/publishing/series/details/lipics"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "页眉短标题",
+        "en": "Short running title"
+      }
+    },
+    "short_authors": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "页眉作者简写",
+        "en": "Short author running head"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "ACM 主题分类（填写完整分类路径）",
+        "en": "2012 ACM Subject Classification"
+      }
+    },
+    "published_doi": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "已分配 DOI（不填写占位符）",
+        "en": "Assigned DOI (no placeholders)"
+      }
+    },
+    "article_number": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "出版方已分配的文章编号",
+        "en": "Assigned article number"
+      }
+    },
+    "related_version": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "相关正式版本或持久链接",
+        "en": "Related version or persistent link"
+      }
+    },
+    "supplementary": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "补充材料或持久链接",
+        "en": "Supplementary material or persistent link"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "作者资助声明（仅具名）",
+        "en": "Funding (named only)"
+      }
+    },
+    "conference": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "已确定的会议名称（用于首页版权区）",
+        "en": "Confirmed conference name"
+      }
+    },
+    "editors": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "已确定的卷编辑名单",
+        "en": "Confirmed volume editors"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "按官方默认显示连续行号",
+        "en": "Show continuous line numbers (official default)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "short_authors",
+      "funding",
+      "related_version",
+      "supplementary",
+      "published_doi",
+      "article_number",
+      "conference",
+      "editors"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

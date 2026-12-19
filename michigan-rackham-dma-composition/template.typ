@@ -1,0 +1,161 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+
+#let oni-template(meta: (:), slots: (:)) = {
+  show: oni-academic-defaults
+  let named = not meta.is_blind
+  let names = if named { meta.authors.map(a => a.name) } else { () }
+  let g(k) = meta.at(k, default: "")
+  let s(k) = slots.at(k, default: [])
+  let tight(c) = {
+    set par(leading: 0pt, spacing: 0pt, first-line-indent: 0pt)
+    c
+  }
+  let next() = pagebreak(weak: true)
+  let start() = { next(); v(1in) }
+  let part(t, c, listed: true) = {
+    start()
+    align(center, heading(numbering: none, outlined: listed)[#t])
+    c
+  }
+  let opt(t, k, tight-mode: false) = {
+    if k in slots { part(t, if tight-mode { tight(s(k)) } else { s(k) }) }
+  }
+  let media(t, k) = context {
+    let target = figure.where(kind: k)
+    if query(target).filter(x => x.outlined).len() > 1 {
+      part(t, tight(outline(title: none, target: target)))
+    }
+  }
+  let app-heading = heading.where(supplement: [Appendix]).and(heading.where(level: 1))
+  set document(title: meta.title, author: names)
+  set page(paper: "us-letter", margin: 1in, numbering: none, number-align: center + bottom, footer-descent: 6pt)
+  set text(font: latin-serif + zh-serif, lang: meta.lang_code, size: 12pt, top-edge: 1em, bottom-edge: 0pt, fill: black)
+  set par(leading: 6pt, spacing: 6pt)
+  show heading: set text(size: 14pt)
+  show heading.where(level: 2): set text(size: 12pt, weight: "bold")
+  show heading.where(level: 3): set text(size: 12pt, weight: "bold")
+  show link: x => {
+    if repr(x.dest).starts-with("\"http") { underline(text(fill: rgb("#0000ee"), x)) } else { x }
+  }
+  show list: x => tight(x)
+  show enum: x => tight(x)
+  show terms: x => tight(x)
+  show table: x => tight(x)
+  show figure.caption: x => tight(text(size: 11pt, x))
+  show figure.where(kind: table): set figure.caption(position: top)
+  show figure.where(kind: "illustration"): set figure(supplement: [Illustration])
+  // Ordinary Markdown image descriptions become captions upstream. Use their
+  // author-supplied words as alternative descriptions when the image has none.
+  let plain(c) = if c.has("text") { c.text } else if c.has("children") {
+    c.children.map(plain).join()
+  } else if c.has("body") { plain(c.body) } else { "" }
+  show figure.where(kind: image).or(figure.where(kind: "illustration")): f => {
+    let alt = if f.caption == none { "" } else { plain(f.caption.body) }
+    if alt != "" and f.alt == none {
+      show image.where(alt: none): set image(alt: alt)
+      f
+    } else { f }
+  }
+  show math.equation: set text(size: 12pt)
+  show footnote.entry: x => tight(text(size: 10pt, x))
+  set footnote.entry(gap: 10pt)
+
+  v(1in)
+  align(center, {
+    block(meta.title)
+    v(12pt)
+    if named and names.len() > 0 {
+      block[by]
+      block(names.join(", "))
+    }
+    v(22pt)
+    let opening = "A composition submitted in partial fulfillment"
+    stack(dir: ttb, spacing: 3pt,
+      opening, [of the requirements for the degree of], [Doctor of Musical Arts],
+      [(Music: Composition)], [in the University of Michigan], g("conferral_year"))
+  })
+  if named and "committee" in slots {
+    v(20pt)
+    block[Doctoral Committee:]
+    pad(left: 18pt, tight(s("committee")))
+  }
+  if named and "frontispiece" in slots {
+    start()
+    align(center, s("frontispiece"))
+  }
+  if named and (names.len() > 0 or ("legal_name","umich_email","orcid").any(k => g(k) != "")) {
+    start()
+    align(center, {
+      let legal = if g("legal_name") == "" { names.join(", ") } else { g("legal_name") }
+      block(legal)
+      if g("umich_email") != "" { block[#g("umich_email")] }
+      if g("orcid") != "" { block[ORCID iD: #link("https://orcid.org/" + g("orcid"), g("orcid"))] }
+      if g("copyright_year") != "" { v(24pt); block[© #legal #g("copyright_year")] }
+    })
+  }
+  next()
+  set page(numbering: "i")
+  counter(page).update(2)
+  if named {
+    opt("Dedication", "dedication")
+    opt("Acknowledgments", "acknowledgements")
+    opt("Preface", "preface")
+  }
+  part("Table of Contents", tight(outline(title: none, indent: 16pt)), listed: false)
+  media("List of Tables", table)
+  media("List of Figures", image)
+  media("List of Illustrations", "illustration")
+  context {
+    if query(app-heading).len() > 1 { part("List of Appendices", tight(outline(title: none, target: app-heading))) }
+  }
+  opt("List of Abbreviations", "abbreviations", tight-mode: true)
+  opt("List of Acronyms", "acronyms", tight-mode: true)
+  opt("List of Symbols", "symbols", tight-mode: true)
+  opt("Instrumentation", "instrumentation", tight-mode: true)
+  part("Abstract", {
+    show figure: none
+    show table: none
+    show image: none
+    s("abstract")
+  })
+  next()
+  set page(numbering: "1")
+  counter(page).update(1)
+  let score-margin = if g("score_margin") == "0.5" { .5in }
+    else if g("score_margin") == "0.75" { .75in } else { 1in }
+  {
+    set page(margin: score-margin, numbering: none, footer: none,
+      header-ascent: 38%, header: context {
+        let folio = counter(page).get().first()
+        align(if calc.odd(folio) { right } else { left }, str(folio))
+      })
+    heading(numbering: none, supplement: [Composition])[#meta.title]
+    {
+      set heading(numbering: "1.1")
+      slots.body
+    }
+    if "score" in slots {
+      show figure.where(kind: image): set figure(outlined: false)
+      show figure.where(kind: image): it => it.body
+      show image: it => { it; next() }
+      s("score")
+    }
+    next()
+  }
+  if "appendix" in slots {
+    next()
+    counter(heading).update(0)
+    set heading(supplement: [Appendix], numbering: (..ns) => {
+      let n = ns.pos().filter(x => x > 0)
+      if n.len() == 1 { [Appendix #n.first()] } else { numbering("1.1", ..n) }
+    })
+    show heading.where(level: 1): h => { start(); align(center, h) }
+    s("appendix")
+  }
+  opt("Endnotes", "endnotes", tight-mode: true)
+  if slots.bibliography != none {
+    part(if "bibliography-heading" in slots { "Bibliography" } else { "References" },
+      render-bib(slots.bibliography, leading: 0pt, entry-spacing: 12pt))
+  }
+}

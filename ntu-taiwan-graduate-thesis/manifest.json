@@ -1,0 +1,212 @@
+{
+  "id": "ntu-taiwan-graduate-thesis",
+  "name": {
+    "zh": "國立臺灣大學碩博士學位論文",
+    "en": "National Taiwan University Graduate Thesis"
+  },
+  "description": {
+    "zh": "適用於國立臺灣大學採用校級通用格式的碩士與博士學位論文。",
+    "en": "For master’s theses and doctoral dissertations following National Taiwan University’s university-wide format."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "國立臺灣大學碩、博士學位論文格式規範及115年補充附件",
+    "url": "https://www.lib.ntu.edu.tw/doc/cl/1150009478.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "學位類別",
+        "en": "Degree category"
+      },
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "body_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文語言",
+        "en": "Main text language"
+      },
+      "default": "zh",
+      "options": [
+        "zh",
+        "en"
+      ],
+      "optionLabels": {
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      }
+    },
+    "output_format": {
+      "type": "string",
+      "label": {
+        "zh": "輸出用途",
+        "en": "Output purpose"
+      },
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print_cover",
+        "spine"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子全文（含書名頁）",
+          "en": "Full electronic thesis (with title page)"
+        },
+        "print_cover": {
+          "zh": "紙本外封面",
+          "en": "Print outer cover"
+        },
+        "spine": {
+          "zh": "紙本書脊",
+          "en": "Print spine"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文論文題目（中文正文時填寫）",
+        "en": "English thesis title (for a Chinese main text)"
+      }
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文論文題目（英文正文時填寫）",
+        "en": "Chinese thesis title (for an English main text)"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "學院中文全名",
+        "en": "Full college name in Chinese"
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "系所或學位學程中文全名",
+        "en": "Full department, institute or programme in Chinese"
+      }
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "學院正式英文全名（含 College of 等）",
+        "en": "Full official English college name"
+      }
+    },
+    "programme_en": {
+      "type": "string",
+      "label": {
+        "zh": "系所或學程正式英文全名",
+        "en": "Full official English department, institute or programme"
+      }
+    },
+    "candidate_translation": {
+      "type": "string",
+      "label": {
+        "zh": "作者另一語言的姓名（正文中文填英文，正文英文填中文）",
+        "en": "Author’s name in the other language"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授中文姓名及學位或職銜",
+        "en": "Advisor’s Chinese name and degree or title"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文姓名及學位或職銜",
+        "en": "Advisor’s English name and degree or title"
+      }
+    },
+    "year_ce": {
+      "type": "number",
+      "label": {
+        "zh": "提出論文的西元年",
+        "en": "Gregorian submission year"
+      },
+      "default": 0
+    },
+    "month": {
+      "type": "number",
+      "label": {
+        "zh": "提出論文的月份（1–12）",
+        "en": "Submission month (1–12)"
+      },
+      "default": 0
+    },
+    "spine_width": {
+      "type": "number",
+      "label": {
+        "zh": "書脊寬度（毫米，依實際裝訂厚度）",
+        "en": "Spine width (mm, as specified by the binder)"
+      },
+      "default": 18
+    },
+    "approval_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已簽署的口試委員會審定書 PDF（單頁；不附可留空）",
+        "en": "Signed oral examination approval PDF, one page (optional in electronic copy)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "candidate_translation",
+      "advisor",
+      "advisor_en",
+      "approval_pdf",
+      "college",
+      "programme",
+      "college_en",
+      "programme_en"
+    ],
+    "privateSlots": [
+      "preface",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "preface",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

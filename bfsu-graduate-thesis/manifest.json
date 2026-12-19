@@ -1,0 +1,129 @@
+{
+  "id": "bfsu-graduate-thesis",
+  "name": {
+    "zh": "北京外国语大学研究生学位论文",
+    "en": "Beijing Foreign Studies University graduate thesis"
+  },
+  "description": {
+    "zh": "适用于北京外国语大学硕士、博士学位论文定稿。",
+    "en": "For final master’s theses and doctoral dissertations at Beijing Foreign Studies University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "北京外国语大学研究生学位论文与书写格式的基本要求",
+    "url": "https://graduate.bfsu.edu.cn/info/1060/1313.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "外文题目",
+        "en": "Title in the thesis foreign language"
+      }
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文译题（外文正文时）",
+        "en": "Chinese title for a foreign-language thesis"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      }
+    },
+    "research_direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research field"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      }
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "年月日",
+        "en": "Date on cover"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的校方声明及授权合页 PDF",
+        "en": "Signed university declaration and permission PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校预印封面原件 PDF（不上传时只排预印封面的可填字）",
+        "en": "Official preprinted cover PDF; otherwise print only its variable fields"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "abstract_copy": {
+      "type": "boolean",
+      "label": {
+        "zh": "单独装订的中外文摘要（勾选后仅排摘要册）",
+        "en": "Print a separate booklet containing only the Chinese and foreign-language abstracts"
+      },
+      "setup": true
+    },
+    "backcover_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "setup": true,
+      "label": {
+        "zh": "正式封底 PDF（印制时使用）",
+        "en": "Official back cover PDF for print"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "research_direction",
+      "major",
+      "department",
+      "submitted",
+      "statement_pdf",
+      "cover_pdf",
+      "backcover_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "hku-research-degree-thesis",
+  "name": {"zh":"香港大学研究型研究生学位论文","en":"The University of Hong Kong MPhil and PhD Thesis"},
+  "description": {"zh":"适用于香港大学哲学硕士及哲学博士学位论文。","en":"For Master of Philosophy and Doctor of Philosophy theses at the University of Hong Kong."},
+  "reference": {"label":"HKU Calendar 2026–2027: Regulations for Higher Degrees by Research","url":"https://calendar.hku.hk/regulations-governing-the-format-binding-and-presentation-of-theses-for-higher-degrees-by-research/"},
+  "class":"thesis",
+  "category":"thesis",
+  "lang":"en-GB",
+  "citationStyle":"apa",
+  "params":{
+    "degree":{"type":"string","default":"phd","options":["phd","mphil"],"optionLabels":{"phd":{"zh":"哲学博士","en":"Doctor of Philosophy"},"mphil":{"zh":"哲学硕士","en":"Master of Philosophy"}},"label":{"zh":"学位类别","en":"Degree"}},
+    "submission_month":{"type":"string","label":{"zh":"提交月份与年份（如 December 2026）","en":"Submission month and year (e.g. December 2026)"}},
+    "prior_qualifications":{"type":"string","label":{"zh":"已有学历或专业资格（可留空）","en":"Prior degrees or professional qualifications (optional)"}},
+    "list_figures":{"type":"boolean","default":false,"label":{"zh":"生成图目录","en":"Include List of Figures"}},
+    "list_tables":{"type":"boolean","default":false,"label":{"zh":"生成表目录","en":"Include List of Tables"}}
+  },
+  "review":{"privateFields":["prior_qualifications"],"privateSlots":["declaration","dedication","acknowledgements","publications"]}
+}

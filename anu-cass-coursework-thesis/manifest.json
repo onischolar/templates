@@ -1,0 +1,21 @@
+{
+  "id": "anu-cass-coursework-thesis",
+  "name": {"zh":"澳大利亚国立大学人文与社会科学学院学位论文","en":"ANU Arts and Social Sciences Honours and Master (Advanced) Thesis"},
+  "description": {"zh":"适用于澳大利亚国立大学人文与社会科学学院的本科荣誉学位论文和进阶硕士学位论文。","en":"For Honours and Master (Advanced) theses in the ANU College of Arts and Social Sciences."},
+  "reference": {"label":"ANU CASS Masters (Advanced) & Honours Guide 2026, sections 8–9","url":"https://cass.anu.edu.au/files/docs/honours-and-masters-guide-2026.pdf"},
+  "class":"thesis","category":"thesis","lang":"en-AU","citationStyle":"apa",
+  "params": {
+    "degree_kind":{"type":"string","setup":true,"options":["Honours","Master (Advanced)"],"default":"Honours","label":{"zh":"学位类别","en":"Degree category"}},
+    "degree_name":{"type":"string","setup":true,"label":{"zh":"封面的正式学位名称（荣誉学士注明所读专业）","en":"Full degree name for the title page (include Honours specialisation)"}},
+    "submission_degree":{"type":"string","setup":true,"label":{"zh":"提交声明中使用的学位名称（如 Honours in Anthropology）","en":"Degree name in the submission statement (e.g. Honours in Anthropology)"}},
+    "submission_date":{"type":"string","setup":true,"label":{"zh":"提交年月","en":"Submission month and year"}},
+    "ethics_status":{"type":"string","setup":true,"options":["unspecified","not-required","requires-approval"],"default":"unspecified","label":{"zh":"人类研究伦理审批：仅在确认无需审批时选 not-required","en":"Human research ethics: select not-required only if approval was not required"}},
+    "ethics_protocol":{"type":"string","setup":true,"label":{"zh":"人类研究伦理审批编号（匿名稿隐藏）","en":"Human research ethics protocol number (omitted in the anonymous copy)"}},
+    "ethics_signed_pdf":{"type":"string","setup":true,"label":{"zh":"已签署的人类研究伦理声明 PDF（须包含审批编号并留空页脚；匿名稿不使用）","en":"Signed human research ethics statement PDF (include protocol number and leave the footer blank; not imported in the anonymous copy)"}},
+    "ethics_signed_pdf_pages":{"type":"number","default":1,"label":{"zh":"伦理声明 PDF 页数","en":"Number of pages in the signed ethics PDF"}}
+  },
+  "review":{
+    "privateFields":["ethics_protocol","ethics_signed_pdf","ethics_signed_pdf_pages"],
+    "privateSlots":["acknowledgements","human-research-ethics","reuse-statement"]
+  }
+}

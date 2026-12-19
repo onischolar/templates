@@ -1,0 +1,73 @@
+{
+  "id": "kyoto-chemistry-masters-thesis",
+  "name": {
+    "zh": "京都大学理学研究科化学硕士论文",
+    "en": "Kyoto University Chemistry Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于京都大学理学研究科化学专攻硕士学位论文。",
+    "en": "For master’s theses in the Division of Chemistry, Graduate School of Science at Kyoto University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "american-chemical-society",
+  "reference": {
+    "label": "京都大学理学研究科化学専攻：修士論文の形式について",
+    "url": "https://www.kuchem.kyoto-u.ac.jp/m_thesis.html"
+  },
+  "params": {
+    "division": {
+      "type": "string",
+      "label": {
+        "zh": "填写所属分科的正式日文名称",
+        "en": "Official division, in Japanese"
+      }
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "填写日文提交年度，例如令和8年度",
+        "en": "Japanese academic year of submission, e.g. 令和8年度"
+      }
+    },
+    "toc": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "在正文前生成目录",
+        "en": "Include a contents page"
+      }
+    },
+    "folios": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "为正文启用页码",
+        "en": "Number the text pages"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "division",
+      "submission_year"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "publications",
+      "resume",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "id": "fjnu-mfa-thesis",
+  "name": {
+    "zh": "福建师范大学艺术硕士学位论文",
+    "en": "Fujian Normal University MFA Thesis"
+  },
+  "description": {
+    "zh": "适用于福建师范大学艺术硕士学位论文。",
+    "en": "For Master of Fine Arts theses at Fujian Normal University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "福建师范大学研究生院：艺术硕士规范与专业学位论文模板",
+    "url": "https://yjsy.fjnu.edu.cn/15/76/c4249a71030/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "图书分类号",
+        "en": "Library classification"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "security": {
+      "type": "string",
+      "label": {
+        "zh": "密级（公开则留空）",
+        "en": "Security classification (leave empty if public)"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名",
+        "en": "Supervisor"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline and major"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "study_mode": {
+      "type": "string",
+      "label": {
+        "zh": "学习方式",
+        "en": "Study mode"
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "School"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交时间",
+        "en": "Submission date"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "上传校版原创性声明与使用授权声明签字 PDF",
+        "en": "Upload official signed originality and authorization PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "defense_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "上传校版答辩委员会签名表 PDF",
+        "en": "Upload official signed defense committee sheet PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "declaration_pdf_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "声明 PDF 页数",
+        "en": "Number of pages in the PDF"
+      }
+    },
+    "defense_pdf_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "答辩表 PDF 页数",
+        "en": "Number of pages in the PDF"
+      }
+    },
+    "artwork_title": {
+      "type": "string",
+      "label": {
+        "zh": "作品名称",
+        "en": "Work title"
+      }
+    },
+    "artwork_field": {
+      "type": "string",
+      "label": {
+        "zh": "专业领域",
+        "en": "Artistic field"
+      }
+    },
+    "artwork_link": {
+      "type": "string",
+      "label": {
+        "zh": "作品链接",
+        "en": "Link to work"
+      }
+    },
+    "artwork_key": {
+      "type": "string",
+      "label": {
+        "zh": "作品访问提取码",
+        "en": "Work access code"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "security",
+      "supervisor",
+      "school",
+      "date",
+      "declaration_pdf",
+      "defense_pdf",
+      "artwork_title",
+      "artwork_link",
+      "artwork_key"
+    ],
+    "privateSlots": [
+      "declaration",
+      "defense",
+      "publications",
+      "acknowledgements",
+      "resume",
+      "funding",
+      "author-contributions",
+      "artwork"
+    ]
+  },
+  "slotOrder": [
+    "artwork",
+    "artwork-blind",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "resume"
+  ]
+}

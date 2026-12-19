@@ -1,0 +1,162 @@
+{
+  "id": "xjtu-undergraduate-thesis",
+  "name": {
+    "zh": "西安交通大学本科毕业设计（论文）",
+    "en": "Xi'an Jiaotong University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于西安交通大学本科毕业设计和毕业论文。",
+    "en": "For undergraduate theses and capstone designs at Xi'an Jiaotong University."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "西安交通大学 2026 届维护 LaTeX 与附载校本 2025 修订 Word",
+    "url": "https://github.com/bbrroo321/XJTU_LaTeX_2026"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "student_id": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "school": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "task_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "校系统任务书 PDF（仅具名）",
+        "en": "Official task form PDF (named copy)"
+      },
+      "kind": "asset-pdf"
+    },
+    "assessment_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "校系统考核评议及答辩结果 PDF（仅具名）",
+        "en": "Official assessment and defense PDF (named copy)"
+      },
+      "kind": "asset-pdf"
+    },
+    "task_page_count": {
+      "type": "number",
+      "setup": true,
+      "label": {
+        "zh": "任务书 PDF 页数（从第一页顺序导入）",
+        "en": "Page count for task form PDF, starting at page 1"
+      }
+    },
+    "assessment_page_count": {
+      "type": "number",
+      "setup": true,
+      "label": {
+        "zh": "考核评议及答辩结果 PDF 页数（从第一页顺序导入）",
+        "en": "Page count for assessment and defense PDF, starting at page 1"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "abstract_funding": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "摘要首页的资助名称与项目号（具名）",
+        "en": "Funding and project no. on abstract, named"
+      }
+    },
+    "defense_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "校系统答辩结果 PDF（仅具名）",
+        "en": "Defense result PDF (named only)"
+      },
+      "kind": "asset-pdf"
+    },
+    "defense_page_count": {
+      "type": "number",
+      "setup": true,
+      "label": {
+        "zh": "答辩结果 PDF 页数",
+        "en": "Number of defense-result pages"
+      }
+    }
+  },
+  "class": "thesis",
+  "review": {
+    "privateFields": [
+      "task_pdf",
+      "assessment_pdf",
+      "student_id",
+      "supervisor",
+      "school",
+      "major",
+      "class_name",
+      "abstract_funding",
+      "defense_pdf",
+      "date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

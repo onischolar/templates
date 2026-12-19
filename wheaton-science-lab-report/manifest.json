@@ -1,0 +1,81 @@
+{
+  "id": "wheaton-science-lab-report",
+  "name": {
+    "en": "Wheaton College Science Lab Report",
+    "zh": "惠顿学院科学实验报告"
+  },
+  "description": {
+    "en": "For English science laboratory reports following the Wheaton College Writing Center guide.",
+    "zh": "适用于按惠顿学院写作中心指南撰写的英文科学实验报告。"
+  },
+  "category": "coursework",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Wheaton College Writing Center: Lab Report in the Sciences",
+    "url": "https://www.wheaton.edu/academics/services/writing-center/writing-resources/lab-report-in-the-sciences"
+  },
+  "class": "article",
+  "params": {
+    "experiment_name": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Experiment name if distinct from the short report title",
+        "zh": "与简短报告题名不同的实验名称"
+      }
+    },
+    "performed_on": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Date experiment was performed",
+        "zh": "实验日期"
+      }
+    },
+    "submitted_on": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Submission date",
+        "zh": "提交日期"
+      }
+    },
+    "instructor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Instructor name",
+        "zh": "指导教师"
+      }
+    },
+    "course_number": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Course number",
+        "zh": "课程编号"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "performed_on",
+      "submitted_on",
+      "instructor",
+      "course_number"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "hkust-research-postgraduate-thesis",
+  "name": {
+    "zh": "香港科技大学研究型研究生学位论文",
+    "en": "HKUST MPhil and PhD Thesis"
+  },
+  "description": {
+    "zh": "适用于香港科技大学哲学硕士及哲学博士英文学位论文。",
+    "en": "For English-language Master of Philosophy and Doctor of Philosophy theses at the Hong Kong University of Science and Technology."
+  },
+  "reference": {
+    "label": "HKUST Graduate School: Guidelines on Thesis Preparation",
+    "url": "https://fytgs.hkust.edu.hk/academics/Academic-Regulations-and-Requirements/Handbook-for-Research-Postgraduate-Studies/guidelines-thesis-preparation"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "phd",
+      "options": [
+        "phd",
+        "mphil"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        }
+      },
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "submission_month": {
+      "type": "string",
+      "label": {
+        "zh": "封面的提交月份及年份（英文）",
+        "en": "Submission month and year for the title page"
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位课程名称（英文）",
+        "en": "Official programme name"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系或学位课程办公室名称（英文）",
+        "en": "Department, division or programme office"
+      }
+    },
+    "authorization_date": {
+      "type": "string",
+      "label": {
+        "zh": "授权页日期（如 18 December 2026）",
+        "en": "Date on the authorization page (e.g. 18 December 2026)"
+      }
+    },
+    "signature_date": {
+      "type": "string",
+      "label": {
+        "zh": "签字页日期（如 18 December 2026）",
+        "en": "Date on the signature page (e.g. 18 December 2026)"
+      }
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "每行填写一位导师姓名；签名留空由本人签署",
+        "en": "One supervisor name per line; signatures must be added by the signatories"
+      }
+    },
+    "department_head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任或课程主任的姓名",
+        "en": "Department head or programme director name"
+      }
+    },
+    "list_figures": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "生成图目录",
+        "en": "Include List of Figures"
+      }
+    },
+    "list_tables": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "生成表目录",
+        "en": "Include List of Tables"
+      }
+    },
+    "margin": {
+      "type": "string",
+      "label": {
+        "zh": "页边距",
+        "en": "Uniform page margins"
+      },
+      "default": "25",
+      "options": [
+        "25",
+        "30"
+      ],
+      "optionLabels": {
+        "25": {
+          "zh": "25毫米",
+          "en": "25 mm"
+        },
+        "30": {
+          "zh": "30毫米",
+          "en": "30 mm"
+        }
+      }
+    },
+    "major_section_pages": {
+      "type": "boolean",
+      "label": {
+        "zh": "用 Section 标示正文最高层级（默认标为 Chapter）",
+        "en": "Label top-level divisions as sections rather than chapters"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisors",
+      "department_head"
+    ],
+    "privateSlots": [
+      "authorization",
+      "signature",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "authorization",
+    "signature",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

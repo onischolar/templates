@@ -1,0 +1,107 @@
+{
+  "id": "shnu-humanities-undergraduate-thesis",
+  "name": {
+    "zh": "上海师范大学文科本科毕业论文",
+    "en": "Shanghai Normal University Humanities Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于上海师范大学文科本科毕业论文及毕业设计。",
+    "en": "For undergraduate humanities dissertations and graduation projects at Shanghai Normal University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海师范大学教务处：本科毕业论文撰写规范及文科模板",
+    "url": "https://jwc.shnu.edu.cn/e9/96/c17031a846230/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "年级专业",
+        "en": "Year and major"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Date of completion"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "上传学校原版亲签诚信声明 PDF",
+        "en": "Upload the official signed integrity statement PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "declaration_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "诚信声明 PDF 页数",
+        "en": "Number of pages in the signed statement"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "school",
+      "supervisor",
+      "date",
+      "declaration_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "resume",
+      "publications",
+      "funding"
+    ]
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

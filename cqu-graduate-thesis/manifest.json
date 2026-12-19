@@ -1,0 +1,226 @@
+{
+  "id": "cqu-graduate-thesis",
+  "name": {
+    "zh": "重庆大学博士、硕士学位论文",
+    "en": "Chongqing University Doctoral and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于重庆大学综合类博士、硕士学位论文。",
+    "en": "For Chongqing University doctoral and master’s theses using the general layout."
+  },
+  "reference": {
+    "label": "重庆大学学位论文格式标准及学院近版学生维护参考",
+    "url": "https://github.com/YuexinMu/Chongqing-University-Dissertation-Template/tree/47766972aab6c6059cfc17bed0dc1155b5038f80"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E9%87%8D%E5%BA%86%E5%A4%A7%E5%AD%A6%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%89/%E9%87%8D%E5%BA%86%E5%A4%A7%E5%AD%A6%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%89.csl",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类（仅学术）",
+        "en": "Academic discipline group"
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "一级学科或专业学位类别（中文）",
+        "en": "Discipline or professional degree in Chinese"
+      }
+    },
+    "programme_en": {
+      "type": "string",
+      "label": {
+        "zh": "一级学科或专业学位名称（英文）",
+        "en": "Discipline or degree in English"
+      }
+    },
+    "specialisation": {
+      "type": "string",
+      "label": {
+        "zh": "工程专业学位领域（适用时）",
+        "en": "Field for a professional engineering degree"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名和职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名和职称",
+        "en": "Supervisor and title in English"
+      }
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师或行业导师姓名和职称（适用时）",
+        "en": "Co-supervisor and title (if applicable)"
+      }
+    },
+    "research_field": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会主席",
+        "en": "Defence committee chair"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名（英文）",
+        "en": "Author’s name in English"
+      }
+    },
+    "award_date": {
+      "type": "string",
+      "label": {
+        "zh": "授位日期（精确到月，中文）",
+        "en": "Award month and year in Chinese"
+      }
+    },
+    "award_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "授位日期（精确到月，英文）",
+        "en": "Award month and year in English"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "校研究生系统正式外封 PDF（具名稿）",
+        "en": "Official outer cover from the university system (PDF)"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校系统已签署的独创性声明及授权书 PDF",
+        "en": "Signed official originality and authorization PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "declaration_pages": {
+      "type": "number",
+      "default": 1,
+      "setup": true,
+      "label": {
+        "zh": "签署件实际 PDF 总页数",
+        "en": "Actual page count of the signed declaration PDF"
+      }
+    },
+    "duplex": {
+      "type": "boolean",
+      "default": false,
+      "setup": true,
+      "label": {
+        "zh": "双面打印（70 页以上，从摘要起双面、正文章节从右页起）",
+        "en": "Double-sided printing from the abstracts, starting the main text on a right-hand page"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "default": "academic_master",
+      "setup": true,
+      "options": [
+        "academic_master",
+        "academic_doctor",
+        "professional_master",
+        "professional_doctor"
+      ],
+      "optionLabels": {
+        "academic_master": {
+          "zh": "学术硕士",
+          "en": "Academic master’s"
+        },
+        "academic_doctor": {
+          "zh": "学术博士",
+          "en": "Academic doctoral"
+        },
+        "professional_master": {
+          "zh": "专业硕士",
+          "en": "Professional master’s"
+        },
+        "professional_doctor": {
+          "zh": "专业博士",
+          "en": "Professional doctoral"
+        }
+      },
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree category"
+      }
+    },
+    "list_figures": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "生成插图清单",
+        "en": "Include list of figures"
+      }
+    },
+    "list_tables": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "生成附表清单",
+        "en": "Include list of tables"
+      }
+    },
+    "masters_designation_en": {
+      "type": "string",
+      "default": "Master of Science",
+      "options": [
+        "Master of Science",
+        "Master of Arts"
+      ],
+      "label": {
+        "zh": "学术硕士英文称谓（理工农医 / 人文社科）",
+        "en": "Academic master’s degree designation"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "supervisor_en",
+      "co_supervisor",
+      "chair",
+      "author_en",
+      "cover_pdf",
+      "declaration_pdf",
+      "declaration_pages"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "dataset"
+    ]
+  }
+}

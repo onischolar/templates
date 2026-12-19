@@ -43,10 +43,11 @@
 
 ### 社群範本
 
-共 601 套期刊、會議與學位論文範本，依上面的步驟放入即可使用。
+共 701 套期刊、會議與學位論文範本，依上面的步驟放入即可使用。
 
 | 範本 | 預設引文樣式 | 依據 |
 |---|---|---|
+| [A0 Portrait Research Poster](academic-poster-a0-portrait) | `apa` | [University of York: Posters with a Powerful Point — Preparation](https://subjectguides.york.ac.uk/posters/preparation) |
 | [AAAI-27 Conference Manuscript](aaai-27) | `apa` | [AAAI-27 official author kit and submission instructions](https://aaai.org/conference/aaai/aaai-27/submission-instructions/) |
 | [Accounting Research Submission](accounting-research-cn-submission) | Zotero 中文样式 | [中国会计学会《会计研究》投稿须知](https://www.asc.net.cn/AccountingResearch/MagazineProfile.aspx?type=tgzn) |
 | [ACL ARR conference paper](acl-arr-conference-paper) | `association-for-computational-linguistics` | [ACL Rolling Review author instructions and official ACL author kit](https://aclrollingreview.org/authors) |
@@ -60,6 +61,7 @@
 | [Acta Automatica Sinica Chinese submission](acta-automatica-sinica-cn-submission) | `ieee` | [《自动化学报》投稿须知及投稿排版建议](https://www.aas.net.cn/news/lunwenmoban.htm) |
 | [Acta Chimica Sinica A4 Research Submission](acta-chimica-sinica-submission) | `american-chemical-society` | [《化学学报》编辑部作者指南 §3](https://sioc-journal.cn/Jwk_hxxb/CN/column/column58.shtml) |
 | [Acta Ecologica Sinica Chinese-language Submission](acta-ecologica-sinica-cn-submission) | Zotero 中文样式 | [《生态学报》官方投稿规范与随附论文模板](https://www.ecologica.cn/stxb/site/menu/20080722101552001) |
+| [Acta Electronica Sinica Accepted Revision](aes-accepted-revision) | `china-national-standard-gb-t-7714-2015-numeric` | [《电子学报》录用稿件修改模板（2026-06-24）](https://ejournal.org.cn/cn/newsInfo/6274/0) |
 | [Acta Electronica Sinica Manuscript for Double-blind Review](aes-submission) | `china-national-standard-gb-t-7714-2015-numeric` | [《电子学报》官网投稿模板下载](https://ejournal.org.cn/cn/newsInfo/6274/0) |
 | [Acta Geographica Sinica Chinese-language Submission](acta-geographica-sinica-cn-submission) | Zotero 中文样式 | [《地理学报》官网模板文章与投稿须知](https://www.geog.com.cn/CN/column/column2270.shtml) |
 | [Acta Geologica Sinica Chinese Submission](acta-geologica-sinica-cn-submission) | Zotero 中文样式 | [《地质学报》编辑部投稿指南](https://www.geojournals.cn/dzxb/ch/first_menu.aspx?parent_id=2008061202354001) |
@@ -76,6 +78,7 @@
 | [Acta Veterinaria et Zootechnica Sinica Chinese Research Submission](acta-veterinaria-et-zootechnica-sinica-cn-submission) | `gb-t-7714-2015-numeric` | [期刊官网投稿须知与论文模板](https://www.xmsyxb.com/CN/0366-6964/home.shtml) |
 | [Advanced Materials Revised Manuscript](advanced-materials-revised-submission) | `elsevier-with-titles` | [Advanced Materials author guidelines: Manuscript Preparation](https://onlinelibrary.wiley.com/page/journal/15214095/homepage/author-guidelines) |
 | [AGU Journal Initial Manuscript](agu-journal-initial-manuscript) | `american-geophysical-union` | [AGU official manuscript submission checklist and AGUTeX template](https://www.agu.org/publications/authors/journals/submission-checklists) |
+| [AGU Wiley-Style Submission Manuscript](agu-wiley-like-manuscript) | `american-geophysical-union` | [AGU official Wiley-like manuscript template](https://www.overleaf.com/latex/templates/agu-wiley-like-template-september-2025/dbnmsvjrmbnj) |
 | [AIAA Technical Conference Paper](aiaa-technical-conference-submission) | `american-institute-of-aeronautics-and-astronautics` | [Official AIAA manuscript preparation template](https://www.overleaf.com/latex/templates/preparation-of-papers-for-aiaa-technical-conferences/rsssbwthkptn) |
 | [AIAA Technical Journal Submission](aiaa-technical-journal-submission) | `american-institute-of-aeronautics-and-astronautics` | [Official AIAA manuscript preparation template](https://www.overleaf.com/latex/templates/latex-template-for-the-preparation-of-papers-for-aiaa-technical-journals/mqqbqqvyhtwm) |
 | [AIP REVTeX Numerical Preprint Submission](aip-revtex-numerical-preprint) | `nature-no-et-al` | [AIP general author instructions and REVTeX 4.2 preprint](https://pubs.aip.org/pages/author-instructions/) |
@@ -83,11 +86,15 @@
 | [American Economic Review Submission](aer-research-submission) | `chicago-author-date` | [AER Submission Guidelines and AEA Templates](https://www.aeaweb.org/journals/aer/submissions) |
 | [AMS Journal Submission Manuscript](ams-journals-submission) | `american-meteorological-society` | [American Meteorological Society official Formatting and Manuscript Components](https://www.ametsoc.org/ams/publications/author-information/formatting-and-manuscript-components/) |
 | [Angewandte Chemie International Edition Research Article](angewandte-chemie-research-submission) | `ieee` | [Angewandte Chemie International Edition Notice to Authors](https://onlinelibrary.wiley.com/page/journal/15213773/homepage/notice-to-authors) |
+| [Anhui Normal University Doctoral Thesis](ahnu-doctor-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [安徽师范大学博士学位论文撰写规范](https://gs.ahnu.edu.cn/info/1024/1678.htm) |
+| [Anhui Normal University Master’s Thesis](ahnu-master-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [安徽师范大学硕士学位论文撰写规范](https://gs.ahnu.edu.cn/info/1024/1683.htm) |
 | [Anhui University Graduate Thesis](ahu-graduate-thesis) | Zotero 中文样式 | [安徽大学图书馆学位论文提交及撰写规定](https://lib.ahu.edu.cn/engine2/general/more?t=52B1CA2BA6C753E7855DB35040178E4F2BAF06D4C2A13A94FF25274CC39EAF12B0D668635231E4EB50A88391EF6FCAF4) |
 | [Anhui University Undergraduate Thesis](ahu-undergraduate-thesis) | Zotero 中文样式 | [安徽大学本科毕业论文（设计、创作）撰写规范](https://dqxy.ahu.edu.cn/_upload/article/files/f7/0f/5d56dd1e468283cc49ba17c21876/90e3f3ea-1e0e-4b46-bef5-05104eab19ea.pdf#page=59) |
 | [Annals of Statistics Submission](annals-of-statistics-imsart-submission) | `ieee` | [IMS Annals of Statistics manuscript preparation and official imsart sample](https://imstat.org/journals-and-publications/annals-of-statistics/annals-of-statistics-manuscript-preparation/) |
+| [ANU Arts and Social Sciences Honours and Master (Advanced) Thesis](anu-cass-coursework-thesis) | `apa` | [ANU CASS Masters (Advanced) & Honours Guide 2026, sections 8–9](https://cass.anu.edu.au/files/docs/honours-and-masters-guide-2026.pdf) |
 | [APA 7 professional manuscript](apa-7-professional) | `apa` | [APA Style: Professional Paper Format](https://apastyle.apa.org/style-grammar-guidelines/paper-format) |
 | [Applied Mathematics: A Journal of Chinese Universities, Series A Submission](amjcu-series-a-cn-submission) | Zotero 中文样式 | [浙江大学期刊平台《高校应用数学学报》LaTeX 模板](https://www.zjujournals.com/amjcua/CN/1000-4424/home.shtml) |
+| [Applied Ontology Royal Manuscript](sage-applied-ontology-royal-submission) | `apa` | [Sage Applied Ontology Submission Guidelines: single-column Royal](https://journals.sagepub.com/author-instructions/APO) |
 | [APS Physical Review Accelerators and Beams preprint](aps-prab-preprint) | `american-physical-society-et-al` | [APS Physical Review Accelerators and Beams author instructions and REVTeX 4.2f class](https://journals.aps.org/prab/authors) |
 | [APS Physical Review Accelerators and Beams reprint](aps-prab-reprint) | `american-physical-society-et-al` | [APS Physical Review Accelerators and Beams author instructions and REVTeX 4.2f class](https://journals.aps.org/prab/authors) |
 | [ASCE Journal Submission Manuscript](asce-journals-submission) | `american-society-of-civil-engineers` | [ASCE Official Overleaf Journal Submission Template](https://www.overleaf.com/latex/templates/template-for-preparing-your-submission-to-the-american-society-of-civil-engineers-asce/pbwcqsvndpty) |
@@ -95,8 +102,11 @@
 | [Australian National University Higher Degree by Research Thesis](anu-hdr-thesis) | `apa` | [ANU HDR Submission and Examination Procedure, 5 August 2026](https://policies.anu.edu.au/ppl/document/ANUP_012815) |
 | [Automatica Manuscript](automatica-autart-submission) | `elsevier-with-titles` | [Automatica Guide for Authors (autart initial manuscript format)](https://www.sciencedirect.com/journal/automatica/publish/guide-for-authors) |
 | [Beihang University Academic Doctoral Dissertation](buaa-doctor-academic) | `china-national-standard-gb-t-7714-2015-numeric` | [北京航空航天大学研究生学位论文撰写规范（二〇二五年九月）](https://graduate.buaa.edu.cn/__local/F/07/7D/C071175E3C3B55A01B9BE5961A6_8C8696D1_83B89.pdf) |
+| [Beijing Foreign Studies University graduate thesis](bfsu-graduate-thesis) | `apa` | [北京外国语大学研究生学位论文与书写格式的基本要求](https://graduate.bfsu.edu.cn/info/1060/1313.htm) |
 | [Beijing Foreign Studies University undergraduate thesis](bfsu-undergraduate-thesis) | `apa` | [北京外国语大学本科毕业论文（设计）工作规定](https://europe.bfsu.edu.cn/__local/F/F2/8A/3C03A1014CFADCB7D841A0B8A28_16A37BAC_9D263.pdf#page=9) |
+| [Beijing Forestry University Graduate Thesis](bjfu-graduate-thesis) | Zotero 中文样式 | [北京林业大学研究生学位论文写作指南](https://graduate.bjfu.edu.cn/xwgl/xwlw/349457.html) |
 | [Beijing Forestry University Undergraduate STEM Thesis and Design](bjfu-undergraduate-stem) | Zotero 中文样式 | [北京林业大学本科毕业论文（设计）撰写与印制规范](https://jwc.bjfu.edu.cn/xzzq/1efb89022b094b7a84c354b75e48b510.html) |
+| [Beijing Institute of Technology Graduate Thesis](bit-graduate-thesis-2026) | `gb-t-7714-2015-numeric` | [北京理工大学研究生院：研函〔2026〕024 号撰写规范](https://grd.bit.edu.cn/xwgz/xwgz2/wjxz_xwgz/b117825.htm) |
 | [Beijing Institute of Technology undergraduate English thesis (English-only cover)](bit-undergraduate-english-cover) | `china-national-standard-gb-t-7714-2015-numeric` | [北京理工大学教务部2026届通知及附件3](https://jwb.bit.edu.cn/xs/xjgl_22/tzgg__22/c137bfc694414c9baa8407beabd88f9e.htm) |
 | [Beijing Institute of Technology Undergraduate Thesis](bit-undergraduate-central-zh) | `china-national-standard-gb-t-7714-2015-numeric` | [北京理工大学教务部2026届通知及附件3](https://jwb.bit.edu.cn/xs/xjgl_22/tzgg__22/c137bfc694414c9baa8407beabd88f9e.htm) |
 | [Beijing Jiaotong University graduate thesis](bjtu-graduate-thesis) | `gb-t-7714-2015-numeric` | [北京交通大学研究生学位论文写作规范](https://gs.bjtu.edu.cn/glwj/xw/35aeeacb625243cd8297e13b332e32dc.htm) |
@@ -107,6 +117,7 @@
 | [Beijing University of Chemical Technology graduate thesis](buct-graduate-thesis) | `gb-t-7714-2015-numeric` | [北京化工大学研究生学位论文撰写规范](https://graduate.buct.edu.cn/_upload/article/files/84/75/dd7d50904149b49a54fa8f78b10b/34a3154b-6aed-453d-ae6d-f0ff5fc20e29.pdf) |
 | [Beijing University of Chemical Technology undergraduate thesis](buct-undergraduate-thesis) | `chinese-gb7714-2005-numeric` | [本科生毕业设计（论文）撰写规范](https://jiaowuchu.buct.edu.cn/2018/1009/c515a22046/page.htm) |
 | [Beijing University of Chinese Medicine humanities and social sciences thesis](bucm-humanities-academic-thesis) | Zotero 中文样式 | [北京中医药大学学位授予工作实施细则（京中校发〔2025〕56号）](https://tizhi.bucm.edu.cn/docs/2026-09/13131c5c313b4c1c8a3910167d1a2de6.pdf#page=23) |
+| [Beijing University of Chinese Medicine Natural Sciences Thesis](bucm-natural-sciences-academic-thesis) | Zotero 中文样式 | [北京中医药大学学位授予工作实施细则（京中校发〔2025〕56号）](https://tizhi.bucm.edu.cn/docs/2026-09/13131c5c313b4c1c8a3910167d1a2de6.pdf#page=12) |
 | [Beijing University of Posts and Telecommunications STEM graduate thesis](bupt-stem-graduate-thesis) | `gb-t-7714-2015-numeric` | [北京邮电大学研究生学位论文写作与制作规范及理工科 Word 样张](https://github.com/ForestsKing/BUPT-Thesis-Template/tree/c7df05803a1d808af49265e1be691640fee202e9/materials) |
 | [Beijing University of Posts and Telecommunications undergraduate thesis](bupt-regular-undergraduate) | `gb-t-7714-2015-numeric` | [北京邮电大学本科毕业设计（论文）指导手册](https://jwc.bupt.edu.cn/bkbysjlwzdsc.pdf#page=10) |
 | [Beijing University of Technology graduate thesis](bjut-graduate-thesis) | `gb-t-7714-2015-numeric` | [北京工业大学研究生学位论文撰写规范](https://graduate.bjut.edu.cn/beijinggongyedaxueyanjiushengxueweilunwenzhuanxieguifan2023.pdf) |
@@ -118,6 +129,7 @@
 | [Capital Medical University graduate thesis](ccmu-graduate-thesis) | Zotero 中文样式 | [首都医科大学学位论文撰写与印制要求](https://yjsh.ccmu.edu.cn/xwgz/lwdb/65d371968cab4a54ad9a1531f3538700.htm) |
 | [Capital Normal University graduate thesis](cnu-graduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [首都师范大学研究生院学位论文要求与论文样例](https://grad.cnu.edu.cn/xw1/xwlw/boda_1612925085_1112.htm) |
 | [Capital Normal University undergraduate thesis](cnu-regular-undergraduate) | `china-national-standard-gb-t-7714-2015-numeric` | [首都师范大学普通本科毕业论文格式规范](https://jwc.cnu.edu.cn/sjjx/glwj/9f3a1a4bb41247e2802e5296c9dc18f9.htm) |
+| [Carnegie Mellon Computer Science PhD Dissertation](cmu-csd-phd-thesis) | `ieee` | [CMU CSD Thesis Document Format and published example](https://www.csd.cs.cmu.edu/academics/doctoral-resources/thesis-oral-defense-process) |
 | [Carnegie Mellon University College of Engineering Thesis](cmu-engineering-thesis) | `harvard-cite-them-right` | [CMU College of Engineering Thesis and Dissertation Standards and exact title page sample](https://engineering.cmu.edu/education/academic-policies/graduate-policies/thesis-dissertation.html) |
 | [CDUT School of Geophysics Undergraduate Thesis](cdut-geophysics-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [成都理工大学地球物理学院 2022 届本科 LaTeX 模板及使用指南](https://github.com/fumeng6/CDUT-Undergraduate-Thesis-Template) |
 | [Cell Press STAR Methods final manuscript](cell-press-star-manuscript) | `cell` | [Cell Press article templates and STAR Methods author guide](https://www.cell.com/information-for-authors/article-templates) |
@@ -138,6 +150,8 @@
 | [Chang’an University undergraduate theses and graduation designs](chd-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [长安大学教务〔2025〕1号](https://webplus.chd.edu.cn/_s164/2026/0509/c5515a260541/page.psp) |
 | [Chemical Communications Manuscript](rsc-chemcomm-communication) | `royal-society-of-chemistry` | [RSC Communication template (ChemComm only)](https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/article-templates) |
 | [Chengdu University of Technology Academic Master’s Thesis](cdut-academic-master-thesis) | Zotero 中文样式 | [成都理工大学学术硕士学位论文 LaTeX 模板及使用指南](https://www.overleaf.com/latex/templates/cdut-master-thesis-latex-template-main/yqnxkwwdbjcp) |
+| [Chicago/Turabian author–date student paper](chicago-turabian-author-date-paper) | `chicago-author-date` | [University of Chicago Press: Turabian Student Paper–Formatting Tip Sheets](https://www.chicagomanualofstyle.org/turabian/Student-Tip-Sheets.html) |
+| [China Agricultural University Graduate Thesis](cau-graduate-thesis-2026) | `gb-t-7714-2015-author-date` | [中国农业大学研究生院：研究生学位论文格式及书写规范（2025 年修订）](https://gradsch1.cau.edu.cn/art/2025/8/13/art_53277_1097893.html) |
 | [China Agricultural University natural sciences undergraduate thesis](cau-undergraduate-natural) | Zotero 中文样式 | [中国农业大学本科生毕业论文（设计）撰写基本规范与模板](https://jszx.cau.edu.cn/art/2025/9/2/art_30571_1079380.html) |
 | [China Civil Engineering Journal Manuscript Submission](china-civil-engineering-journal-submission) | Zotero 中文样式 | [《土木工程学报》下载中心的内容模板](https://js.cstam.org.cn/tmgcxb/list/download_center) |
 | [China Economic Quarterly Double-Blind Research Submission](china-economic-quarterly-cn-double-blind-submission) | Zotero 中文样式 | [北京大学《经济学》（季刊）现行投稿须知](https://www.oaj.pku.edu.cn/Journalx_jjx/basicinfo/viewHtmlFile.action?id=8) |
@@ -159,10 +173,13 @@
 | [China University of Geosciences (Wuhan) Undergraduate Thesis](cug-wuhan-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [中国地质大学（武汉）本科生院本科毕业论文通知](https://bksy.cug.edu.cn/info/1489/21944.htm) |
 | [China University of Mining and Technology humanities and social-sciences professional master’s thesis](cumt-humanities-professional-master) | `gb-t-7714-2015-numeric` | [中国矿业大学研究生学位论文模板（人文社科类专业硕士）](https://mba.cumt.edu.cn/89/44/c14542a690500/page.htm) |
 | [China University of Mining and Technology mathematics undergraduate thesis](cumt-math-undergraduate-2027) | `gb-t-7714-2015-numeric` | [中国矿业大学数学学院本科毕业论文模板](https://math.cumt.edu.cn/_t870/a5/70/c9058a697712/page.htm) |
+| [China University of Petroleum (Beijing) Continuing Education Undergraduate Thesis](cup-beijing-continuing-undergraduate-thesis) | Zotero 中文样式 | [学校现行学位论文写作格式样本](https://www.cup.edu.cn/wljxjy/tzgg/7276a3ed19da480e9a7b6b6a4d45aafc.htm) |
+| [China University of Petroleum (Beijing) Graduate Thesis](cup-beijing-graduate-thesis) | Zotero 中文样式 | [学校现行学位论文写作格式样本](https://grs.cup.edu.cn/xw0102/89866.jhtml) |
 | [China University of Petroleum (Beijing) undergraduate thesis](cup-beijing-undergraduate-2027) | `gb-t-7714-2015-numeric` | [中国石油大学（北京）2027 届本科毕业设计（论文）撰写规范](https://www.cup.edu.cn/jwc/sjjx1/41f7d3dfce8248b280411e1ecc06eab3.htm) |
 | [China University of Petroleum (East China) Graduate Thesis](upc-east-graduate-thesis) | `gb-t-7714-2015-numeric` | [中国石油大学（华东）研究生学位论文书写指南及模板](https://geori.upc.edu.cn/_t1434/yjsxwlwsxznhsxmb/list.htm) |
 | [China University of Petroleum (East China) Undergraduate Thesis](upc-east-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [中国石油大学（华东）2027届本科毕业设计工作通知附件3学校模板](https://ocean.upc.edu.cn/2026/1201/c15099a509512/page.htm) |
 | [China University of Political Science and Law undergraduate thesis](cupl-undergraduate-thesis) | Zotero 中文样式 | [中国政法大学本科毕业论文撰写格式规范](https://www.scribd.com/document/765658096) |
+| [Chinese Academic Paper (GB/T 7713.2)](gbt7713-academic-paper-cn) | `gb-t-7714-2025-numeric` | [国家标准 GB/T 7713.2—2022 学术论文编写规则](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=0B963916637B8F34B295FCF4A51A1BE5) |
 | [Chinese Academic Year Paper and Literature Review](chinese-general-academic-year-paper) | `china-national-standard-gb-t-7714-2015-numeric` | [Typst Universe: simple-nwu-year-paper](https://typst.app/universe/package/simple-nwu-year-paper/) |
 | [Chinese Annals of Mathematics, Series A, Initial Submission](chinese-annals-math-a-submission) | `china-national-standard-gb-t-7714-2015-numeric` | [复旦大学《数学年刊 A 辑》征稿简则](https://camath.fudan.edu.cn/camacn/ch/first_menu.aspx?parent_id=20081019192541001) |
 | [Chinese Bulletin of Botany Research Article Submission](chinese-bulletin-of-botany-research-submission) | `springer-basic-author-date-no-et-al` | [《植物学报》现行作者指南](https://www.sciengine.com/CBB/authorCenter) |
@@ -172,8 +189,11 @@
 | [Chinese Journal of Biotechnology submission](cjb-chinese-submission) | `gb-t-7714-2015-numeric` | [《生物工程学报》编辑部中文写作模板](https://cjb.ijournals.cn/cjbcn/site/menu/20070610225538001) |
 | [Chinese Journal of Catalysis Research Article Submission](chinese-journal-catalysis-en-submission) | `elsevier-vancouver` | [《催化学报》投稿须知，3.1–3.16](https://www.cjcatal.com/CN/column/item8.shtml) |
 | [Chinese Journal of Computers submission](chinese-journal-of-computers-cn-submission) | Zotero 中文样式 | [《计算机学报》稿件模板与征稿指南](https://ict.cas.cn/xscbw/jsjxb/) |
+| [Chinese Journal of Evidence-Based Medicine Chinese Submission](chinese-journal-of-evidence-based-medicine-cn-submission) | `chinese-gb7714-2005-numeric` | [华西期刊社：《中国循证医学杂志》投稿指南](https://one.hxyx.com/journal/3N8ZV81g/guide) |
 | [Chinese Journal of Geophysics Submission](chinese-journal-geophysics-cn-submission) | Zotero 中文样式 | [《地球物理学报》论文投稿模板](https://www.geophy.cn/cjg/list/tgzx) |
 | [Chinese Journal of Geotechnical Engineering submission](cjge-cn-submission) | Zotero 中文样式 | [岩土工程学报编辑部论文模板](https://pubs.cstam.org.cn/cjge/list/download_center) |
+| [Chinese Journal of Inorganic Chemistry Chinese Submission](chinese-journal-of-inorganic-chemistry-cn-submission) | `gb-t-7714-2025-numeric` | [中国化学会：期刊官网入口（2010年公告）](https://img.chemsoc.org.cn/file/2010/3/11th%20CSSCIS-first%20circular.pdf#page=1) |
+| [Chinese Journal of Management Science Submission](chinese-journal-management-science-cn-submission) | `china-national-standard-gb-t-7714-2015-numeric` | [《中国管理科学》编辑部论文写作要求](https://www.zgglkx.com/CN/column/column17.shtml) |
 | [Chinese Journal of Network and Information Security Submission](chinese-journal-network-information-security-cn-submission) | Zotero 中文样式 | [《网络与信息安全学报》官方格式规范与Word模板](https://www.cjnis.com.cn/cn/info/10765) |
 | [Chinese Journal of Nursing Double-Blind Research Submission](chinese-journal-of-nursing-cn-double-blind-submission) | `gb-t-7714-2015-numeric` | [中华护理杂志社现行投稿指南](https://zh.zhhlzzs.com/CN/column/column13.shtml) |
 | [Chinese Journal of Organic Chemistry Research Submission](chinese-journal-organic-chemistry-submission) | Zotero 中文样式 | [《有机化学》编辑部投稿须知](https://sioc-journal.cn/Jwk_yjhx/CN/item/showItemList.do?columnId=78) |
@@ -185,6 +205,7 @@
 | [Chinese Traditional and Herbal Drugs Research Submission](chinese-traditional-and-herbal-drugs-cn-submission) | `gb-t-7714-2025-numeric` | [《中草药》编辑部投稿须知](https://www.tiprpress.com/zcy/site/menu/20100127170328001) |
 | [Chinese Translators Journal Submission](chinese-translators-journal-cn-submission) | `china-national-standard-gb-t-7714-2015-author-date` | [中国翻译协会：《中国翻译》投稿与匿名封页](https://www.tac-online.org.cn/2025-08/12/content_42917361.html) |
 | [Chinese University of Hong Kong Graduate Thesis](cuhk-graduate-thesis) | `harvard-cite-them-right` | [CUHK Graduate School – Chapter 6: Guide to Thesis Formatting](https://www.gs.cuhk.edu.hk/thesis/research-and-thesis-writing/ch6) |
+| [Chongqing University Doctoral and Master’s Thesis](cqu-graduate-thesis) | Zotero 中文样式 | [重庆大学学位论文格式标准及学院近版学生维护参考](https://github.com/YuexinMu/Chongqing-University-Dissertation-Template/tree/47766972aab6c6059cfc17bed0dc1155b5038f80) |
 | [Chongqing University of Posts and Telecommunications Graduate Thesis](cqupt-graduate-thesis) | Zotero 中文样式 | [重庆邮电大学研究生学位论文模板（2022版）](https://github.com/Echoleung/latex_template/tree/abd5c8bef0586ffddb445c575471c17be84bc5ce) |
 | [Chongqing University of Technology master’s theses](cqut-masters-thesis) | `gb-t-7714-2015-numeric` | [重庆理工大学硕士学位论文规范](https://jxgc.cqut.edu.cn/0855-2024.pdf) |
 | [Chongqing University of Technology undergraduate theses](cqut-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [重庆理工大学本科毕业论文维护样版](https://typst.app/universe/package/modern-cqut-thesis) |
@@ -203,12 +224,16 @@
 | [Copernicus / EGU Journal Manuscript](copernicus-egu-initial-manuscript) | `copernicus-publications` | [Copernicus Publications official manuscript preparation and Word template](https://publications.copernicus.org/for_authors/manuscript_preparation.html) |
 | [CoRL 2026 conference paper](corl-2026) | `elsevier-with-titles` | [CoRL 2026 Instructions for Authors](https://2026.corl.org/contributions/instruction-for-authors) |
 | [Cornell University Graduate Thesis and Dissertation](cornell-graduate-thesis) | `apa` | [Cornell Graduate School: Formatting Requirements](https://gradschool.cornell.edu/academic-progress/degrees-fields/research-degree-requirements/thesis-dissertation/writing-your-thesis-dissertation/formatting-requirements/) |
+| [CQUPT Undergraduate Thesis](cqupt-undergraduate-thesis) | `chinese-gb7714-2005-numeric` | [重庆邮电大学教务处与计算机学院 LaTeX 样式及附载校样](https://github.com/coding-tan/CQUPTtex/tree/2adbffba3180c89a8f977eaefbaa644638c04bc2) |
+| [CSUST Course Design Report](csust-course-design-report) | `gb-t-7714-2015-numeric` | [长沙理工大学课程设计管理规定：附件1](https://www.csust.edu.cn/dq/info/1358/12739.htm) |
 | [CUFE master’s and doctoral theses](cufe-graduate-thesis) | Zotero 中文样式 | [中央财经大学研究生院学位论文写作及格式规定](https://gs.cufe.edu.cn/info/1063/4053.htm) |
 | [CUFE undergraduate thesis](cufe-regular-undergraduate) | `china-national-standard-gb-t-7714-2015-author-date` | [中央财经大学 2026 维护版及随附全校本科格式要求](https://github.com/Tianyu-Tian/CUFE_Undergraduate_Template/tree/04a75052b698bde43d86819ade7294d4a36b6570) |
+| [Dalian Maritime University Graduate Thesis](dlmu-graduate-thesis) | `gb-t-7714-2015-numeric` | [大连海事大学研究生院：研究生学位论文／毕业论文撰写规范](https://grs.dlmu.edu.cn/info/1146/6511.htm) |
 | [Dalian Maritime University mathematics undergraduate thesis](dlmu-math-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [大连海事大学数学系本科毕业论文 LaTeX 模板和封面](https://github.com/XWEster97/DLMU-Bachelor-Thesis-Template/tree/812900a7452def1fd4b5a0759b52034b078ed50b) |
 | [Dalian University of Technology Chinese-Language Master’s Thesis](dlut-regular-masters-thesis) | `gb-t-7714-2015-numeric` | [大连理工大学学位论文格式规范](https://gs.dlut.edu.cn/info/1210/13916.htm) |
 | [De Gruyter Brill Medical Journal Manuscript](de-gruyter-brill-medical-manuscript) | `vancouver` | [De Gruyter Brill official Medical Journal Manuscript Templates](https://www.degruyterbrill.com/publishing/for-authors/for-journal-authors/publish-your-article/manuscript-templates) |
 | [Donghua University graduate thesis](dhu-graduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [东华大学研究生学位论文的格式要求、版权申明](https://gs.dhu.edu.cn/2015/0413/c9678a141061/page.htm) |
+| [Donghua University undergraduate thesis and design](dhu-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [东华大学本科毕业论文（设计）参考模版](https://jw.dhu.edu.cn/2026/1117/c9978a384714/page.htm) |
 | [East China Normal University academic thesis](ecnu-academic-dissertation) | `china-national-standard-gb-t-7714-2015-note` | [华东师范大学研究生院学位论文基本格式](https://yjsy.ecnu.edu.cn/10/67/c42087a69735/page.htm) |
 | [East China University of Political Science and Law English master’s thesis](ecupl-english-masters-thesis) | `chicago-notes-bibliography` | [华东政法大学研究生学位论文形式要求](https://gs.ecupl.edu.cn/13407/list.htm) |
 | [East China University of Science and Technology graduate thesis](ecust-graduate-thesis) | `gb-t-7714-2015-numeric` | [华东理工大学研究生学位论文撰写格式的统一要求](https://gschool.ecust.edu.cn/2016/1207/c12723a58972/page.htm) |
@@ -223,8 +248,12 @@
 | [Elsevier CAS (single column)](elsevier-cas-sc) | `elsevier-harvard` | [Elsevier CAS official samples (CTAN)](https://ctan.org/pkg/els-cas-templates) |
 | [Elsevier elsarticle submission manuscript](elsevier-elsarticle-preprint) | `american-mathematical-society-numeric` | [Elsevier LaTeX instructions and elsarticle author package](https://www.elsevier.com/researcher/author/policies-and-guidelines/latex-instructions) |
 | [Emerald Structured-Abstract Journal Manuscript](emerald-structured-journal-submission) | `emerald-harvard` | [Emerald journal manuscript requirements for structured abstracts, headings and tables](https://www.emeraldgrouppublishing.com/journal/cc) |
+| [English Coursework Paper](english-coursework-paper) | `apa` | [The Open University: Formatting your assignment](https://help.open.ac.uk/formatting-your-assignment) |
 | [Environmental Science (Huanjing Kexue) Chinese Submission](environmental-science-cn-submission) | `gb-t-7714-2015-numeric` | [《环境科学》征稿简则和图表格式要求](https://hjkx.ijournals.cn/hjkx/ch/common_item.aspx?parent_id=20060622000000001&menu_id=20060622000000001&is_three_menu=0) |
 | [ETH Zurich Doctoral Thesis](eth-zurich-doctoral-thesis) | `apa` | [ETH Zurich Doctoral Thesis and Appendices 2–3](https://ethz.ch/students/en/doctorate/doctoral-thesis-examination.html) |
+| [ETH Zürich CADMO Thesis](eth-zurich-cadmo-thesis) | `springer-lecture-notes-in-computer-science-alphabetical` | [ETH Zürich CADMO: Thesis Template](https://cadmo.ethz.ch/education/thesis/template.html) |
+| [Faraday Discussions Article Manuscript](rsc-faraday-discussions-submission) | `royal-society-of-chemistry` | [Royal Society of Chemistry: Faraday Discussions article template](https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/faraday-discussions) |
+| [Finance & Trade Economics Submission](finance-and-trade-economics-cn-submission) | Zotero 中文样式 | [《财贸经济》投稿须知与下载中心](https://cmjj.ajcass.com/CommonBlock/SiteContentList?ChannelID=12767) |
 | [Foreign Economics and Management Submission](foreign-economics-and-management-cn-submission) | `gb-t-7714-2015-author-date` | [上海财经大学期刊社投稿指南与论文模板](https://wjgl.sufe.edu.cn/J/WJGL/Menu/32) |
 | [Forum Acusticum 2027 Conference Paper](forum-acusticum-2027) | `ieee` | [Forum Acusticum 2027 official submission templates](https://acoustics27.com/index.php/paper-submission-to-forum-acusticum-2027-proceedings/) |
 | [Frontiers Letter Word-layout manuscript](frontiers-word-manuscript) | `frontiers` | [Frontiers official Word templates and author guidelines](https://www.frontiersin.org/Design/zip/Frontiers_Word_Templates.zip) |
@@ -233,7 +262,10 @@
 | [Fudan University graduate thesis (June 2026)](fudan-graduate-2026) | `china-national-standard-gb-t-7714-2025-numeric` | [复旦大学博士、硕士学位论文规范（2026.06修订版）](https://gs.fudan.edu.cn/6b/9f/c2806a27551/page.htm) |
 | [Fudan University undergraduate thesis (Mathematical Sciences)](fudan-undergraduate-math) | `chinese-gb7714-2005-numeric` | [复旦大学数学科学学院 2026 年毕业论文模板](https://math.fudan.edu.cn/2b/0d/c30360a666381/page.htm) |
 | [Fudan University undergraduate thesis or design (Future Information Technology)](fudan-undergraduate-fit) | `china-national-standard-gb-t-7714-2015-numeric` | [未来信息创新学院本科毕业论文（设计）格式规范要求及格式样例](https://fit.fudan.edu.cn/Data/View/5002) |
+| [Fujian Normal University Graduate Thesis](fjnu-graduate-thesis) | `gb-t-7714-2015-numeric` | [福建师范大学研究生院：研究生学位论文基本要求与书写格式（修订）](https://yjsy.fjnu.edu.cn/f5/dd/c4251a194013/page.htm) |
+| [Fujian Normal University MFA Thesis](fjnu-mfa-thesis) | `chicago-notes-bibliography` | [福建师范大学研究生院：艺术硕士规范与专业学位论文模板](https://yjsy.fjnu.edu.cn/15/76/c4249a71030/page.htm) |
 | [Fujian Normal University undergraduate thesis](fjnu-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [福建师范大学本科毕业论文（设计）工作手册与书写规范](https://jwc.fjnu.edu.cn/4f/92/c9648a413586/page.htm) |
+| [Fuzhou University Graduate Thesis](fzu-general-graduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [福州大学研究生学位论文规范、封面、声明及盲审要求（2026–2027学年第1批）](https://jgxy.fzu.edu.cn/info/1070/25474.htm) |
 | [Fuzhou University School of Law Master’s Thesis](fzu-law-school-master-thesis) | `china-national-standard-gb-t-7714-2015-note` | [福州大学法学院2026年9月硕士学位论文写作规范](https://law.fzu.edu.cn/fuzhoudaxuefaxueyuanshuoshixueweilunwenxiezuoguifan2026nian9yuexiudingban.pdf) |
 | [Fuzzy Systems and Mathematics Research Submission](fuzzy-systems-mathematics-submission) | Zotero 中文样式 | [编辑部 2026 年 4 月征稿简则和编写格式规范](https://mohu.org/zh/%E5%BE%81%E7%A8%BF%E7%AE%80%E5%88%99) |
 | [GB/T 7713.3 technical report](gbt-7713-3-technical-report) | `gb-t-7714-2015-numeric` | [GB/T 7713.3—2014 科技报告编写规则](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=E2BA32B0F5E570E5844A9E7E2D42393F) |
@@ -242,16 +274,22 @@
 | [Geographical Research Review and Final Manuscript](geographical-research-cn-submission) | Zotero 中文样式 | [《地理研究》2026年最新论文模板及来稿规范](https://www.dlyj.ac.cn/CN/column/item199.shtml) |
 | [Guangdong University of Technology undergraduate graduation project and thesis](gdut-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [广东工业大学本科生毕业设计（论文）格式规范及样张](https://jwc.gdut.edu.cn/__local/7/47/04/DE5863E84842A35904A682C2BBC_FB62B53E_3ADEF2.pdf#page=16) |
 | [Guangxi University Graduate Thesis](gxu-graduate-thesis) | `china-national-standard-gb-t-7714-2025-numeric` | [广西大学研究生手册暨导师手册（2026版）](https://yjsc.gxu.edu.cn/info/1054/4936.htm) |
+| [Guangxi University of Science and Technology Undergraduate Thesis](gxust-regular-undergraduate-thesis) | Zotero 中文样式 | [科大教发〔2024〕32号 本科毕业设计（论文）规范](https://www.gxust.edu.cn/__local/2/F1/AC/A9347782250547D27D7030D44E1_9DAAA7FF_3541DF.pdf#page=1) |
 | [Guangxi University Undergraduate Thesis](gxu-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [广西大学本科生毕业设计（论文）基本规范要求](https://jwc.gxu.edu.cn/info/1418/3006.htm) |
+| [Guangzhou Huali College Undergraduate Thesis](hualixy-undergraduate-thesis) | Zotero 中文样式 | [广州华立学院本科生毕业论文（设计）书写格式](https://www.hualixy.edu.cn/upload/jwc/contentmanage/article/file/2025/11/6dbde/202511111016539902.pdf#page=14) |
 | [Guangzhou University master’s theses and doctoral dissertations](gzhu-graduate-thesis) | `gb-t-7714-2015-numeric` | [广州大学官方排版规范](https://yjsy.gzhu.edu.cn/jjy_files/xw5.pdf) |
 | [Guangzhou University undergraduate theses and capstone reports](gzhu-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [广州大学官方排版规范](https://maths.gzhu.edu.cn/info/1197/4281.htm) |
 | [Guizhou Light Industry Technical College Graduation Project](gzqy-graduation-design) | `gb-t-7714-2015-numeric` | [贵州轻工职业技术学院毕业设计论文维护版](https://typst.app/universe/package/community-gzqy-thesis/) |
 | [Guizhou University undergraduate thesis](gzu-regular-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [贵州大学本科生毕业论文（设计）撰写规范](https://aa.gzu.edu.cn/2025/0425/c795a249292/page.htm) |
+| [Hainan Normal University Undergraduate Thesis](hainnu-undergraduate-thesis) | Zotero 中文样式 | [本科毕业论文（设计）管理办法（2024年修订）附件13–14](https://f.hainnu.edu.cn/2025/0115/20250115112512793.pdf#page=36) |
+| [Hainan Normal University Undergraduate Thesis Proposal](hainnu-undergraduate-proposal) | `gb-t-7714-2015-numeric` | [海南师范大学本科毕业论文（设计）管理办法（2024年修订）附件5](https://f.hainnu.edu.cn/2025/0115/20250115112512793.pdf) |
 | [Hainan University Graduate Thesis](hainanu-graduate-thesis) | `gb-t-7714-2015-numeric` | [海南大学研究生学位论文撰写规范（修订）](https://gs.hainanu.edu.cn/__local/0/8B/C8/0541134A995A9BF2E36CF0819B6_5FD8A57D_2507F2.pdf) |
+| [Hainan University Self-study Undergraduate Thesis](hainanu-self-study-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [海南大学继续教育学院：毕业论文（设计）排版打印格式](https://hd.hainanu.edu.cn/jxjy/info/1017/1488.htm) |
 | [Hangzhou Dianzi University graduate thesis](hdu-graduate-thesis) | `chinese-gb7714-2005-numeric` | [杭州电子科技大学研究生学位论文格式要求及2027年学位申请附件](https://grs.hdu.edu.cn/2026/1125/c13270a303193/page.htm) |
 | [Hangzhou Dianzi University undergraduate thesis and design at the ITMO Joint Institute](hdu-itmo-undergraduate-thesis) | `chinese-gb7714-2005-numeric` | [杭州电子科技大学论文规范及当届官方模板](https://itmo.hdu.edu.cn/2026/0520/c12472a295625/page.htm) |
 | [Hangzhou Dianzi University undergraduate thesis and design in Accounting](hdu-accounting-undergraduate-thesis) | `chinese-gb7714-2005-numeric` | [杭州电子科技大学论文规范及当届官方模板](https://acc.hdu.edu.cn/2025/1027/c12799a286850/page.htm) |
 | [Hangzhou Dianzi University undergraduate thesis at the School of Continuing Education](hdu-continuing-education-undergraduate-thesis) | `chinese-gb7714-2005-numeric` | [杭州电子科技大学论文规范及当届官方模板](https://con.hdu.edu.cn/2026/1013/c12585a301404/page.htm) |
+| [Harbin Engineering University Academic Thesis](hrbeu-academic-graduate-thesis) | `gb-t-7714-2015-numeric` | [哈尔滨工程大学研究生学位论文撰写规范](https://yjsy.hrbeu.edu.cn/2026/0122/c11369a345500/page.htm) |
 | [Harbin Engineering University continuing education undergraduate thesis](hrbeu-continuing-undergraduate) | `gb-t-7714-2015-numeric` | [哈尔滨工程大学高等学历继续教育学士学位论文撰写规范](https://heucfe.hrbeu.edu.cn/2026/0924/c13301a352520/page.htm) |
 | [Harbin Engineering University undergraduate thesis](hrbeu-regular-undergraduate) | `gb-t-7714-2015-numeric` | [哈尔滨工程大学本科撰写规范与本科 LaTeX 参考版式](https://github.com/Li-Wenhui/HeuThesis/tree/001958a57847d43d2cf486f33ccc48e72a10ba41) |
 | [Harbin Institute of Technology Humanities and Social Sciences doctoral dissertation](hit-doctor-humanities) | `china-national-standard-gb-t-7714-2015-numeric` | [哈尔滨工业大学研究生学位论文写作指南（人文社科类）](https://hitgs.hit.edu.cn/2025/0331/c17546a365618/page.htm) |
@@ -270,6 +308,8 @@
 | [Hereditas (Beijing) Chinese submission](hereditas-beijing-cn-submission) | `elsevier-vancouver` | [《遗传》编辑部论文模板](https://www.chinagene.cn/CN/column/column81.shtml) |
 | [HICSS Submission and Proceedings Paper](hicss-proceedings) | `apa` | [HICSS Author Instructions and Initial/Final Format Specifications](https://hicss.hawaii.edu/authors/) |
 | [HKU Literary and Cultural Studies MA Dissertation](hku-malcs-dissertation) | `modern-language-association` | [HKU MALCS Guidelines on the Presentation of Dissertations](https://complit.hku.hk/malcs/download/Guidelines%20on%20the%20Presentation%20of%20Dissertation%20Portfolio%20Individual%20Project.pdf) |
+| [HKUST MPhil and PhD Thesis](hkust-research-postgraduate-thesis) | `apa` | [HKUST Graduate School: Guidelines on Thesis Preparation](https://fytgs.hkust.edu.hk/academics/Academic-Regulations-and-Requirements/Handbook-for-Research-Postgraduate-Studies/guidelines-thesis-preparation) |
+| [HNCU Undergraduate Project Proposal](hncu-undergraduate-proposal) | `gb-t-7714-2015-numeric` | [湖南城市学院教务处：学生毕业设计（论文）开题报告书](https://jwc.hncu.edu.cn/info/1114/1861.htm) |
 | [Hohai University graduate thesis](hhu-graduate-thesis) | `gb-t-7714-2015-numeric` | [河海大学学位论文编写格式规定及最新版学术与专业学位模板](https://hyxy.hhu.edu.cn/2021/0512/c15617a223494/page.htm) |
 | [Hohai University undergraduate thesis (science and engineering)](hhu-undergraduate-stem) | Zotero 中文样式 | [河海大学本科毕业设计（论文）基本规范（理工科）及正式附件](https://hyxy.hhu.edu.cn/_upload/article/files/ae/77/2b8ef6ef424089223af47de3c858/2985c7ba-3b82-4045-9dd1-9f8dffbb3ca2.pdf) |
 | [Hong Kong Polytechnic University RPg Thesis](polyu-rpg-thesis) | `apa` | [PolyU 2026/27 RPG Handbook – Regulations on Format and Presentation](https://www.polyu.edu.hk/gs/rpghandbook/ref-regulations-format-thesis/) |
@@ -280,10 +320,12 @@
 | [Hunan Normal University Natural Sciences graduate thesis](hunnu-natural-sciences-graduate-thesis) | Zotero 中文样式 | [湖南师范大学研究生学位论文的撰写格式](https://yjsy.hunnu.edu.cn/__local/3/04/8A/26688DAF90A1EDD477ADBE21D15_88680BF7_56B1F.pdf) |
 | [Hunan Normal University Social Sciences graduate thesis](hunnu-social-sciences-graduate-thesis) | Zotero 中文样式 | [湖南师范大学研究生学位论文的撰写格式](https://yjsy.hunnu.edu.cn/__local/3/04/8A/26688DAF90A1EDD477ADBE21D15_88680BF7_56B1F.pdf) |
 | [Hunan University of Science and Technology innovation training application](hnust-innovation-training-application) | `gb-t-7714-2015-numeric` | [湖南科技大学2026大学生创新创业训练计划申报与结题官方通知](https://cxcyxy.hnust.edu.cn/cxcysj/dxscxcyxljh/75a78e7dce424ebc8e6fa6c61cb4cea7.htm) |
+| [Hunan University of Science and Technology innovation training final report](hnust-innovation-training-final) | `gb-t-7714-2015-numeric` | [湖南科技大学2026大学生创新创业训练计划申报与结题官方通知](https://cxcyxy.hnust.edu.cn/cxcysj/dxscxcyxljh/75a78e7dce424ebc8e6fa6c61cb4cea7.htm) |
 | [Hunan University professional master’s thesis](hnu-professional-graduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [湖南大学研究生学位论文或实践成果撰写规范](https://arch.hnu.edu.cn/info/1339/5544.htm) |
 | [Hunan University STEM undergraduate thesis](hnu-stem-undergraduate) | `china-national-standard-gb-t-7714-2015-numeric` | [湖南大学本科毕业论文大理类撰写规范与样张](https://github.com/XayahSuSuSu/Latex-HNUThesisTemplate/tree/a8ccd793c18f2ecd735bd7741b21603dab044155/specification) |
 | [HUST computer science course design report](hust-cs-course-design-report) | `gb-t-7714-2015-numeric` | [清单指定的学生维护版式 modern-hust-cs-report](https://typst.app/universe/package/modern-hust-cs-report/) |
 | [ICALP 2027 Track A Anonymous Submission](icalp-2027-track-a-review) | `ieee` | [ICALP 2027 Track A Submission Guidelines](https://2027.icalp.org/track-a/) |
+| [ICIS 2026 Conference Paper](icis-2026-conference-paper) | `apa` | [ICIS 2026 official initial submission and camera-ready revision templates](https://icis2026.aisconferences.org/submissions/paper-templates-pcs-guide-for-authors/) |
 | [ICLR 2027 Conference Paper](iclr-2027) | `apa` | [ICLR 2027 official author guidelines and conference author kit](https://iclr.cc/Conferences/2027/AuthorGuidelines) |
 | [ICML 2027 Conference Paper](icml-2027) | `apa` | [ICML 2027 Author Instructions and official style package](https://icml.cc/Conferences/2027/AuthorInstructions) |
 | [IEEE Access two-column manuscript](ieee-access) | `ieee` | [IEEE Access Guide and official Word template](https://ieeeaccess.ieee.org/authors/preparing-your-article/) |
@@ -300,6 +342,7 @@
 | [IJIMAI Research Article](ijimai-research-article-submission) | `ieee` | [IJIMAI official author guidelines and Typst article layout](https://drupal.ijimai.org/journal/author-guidelines) |
 | [Imperial College London Research Degree Thesis](imperial-research-degree-thesis) | `apa` | [Imperial College Research Degrees Thesis Submission Checklist](https://www.imperial.ac.uk/media/imperial-college/administration-and-support-services/registry/academic-governance/public/academic-policy/research-degree-examinations/Thesis-Submission-Checklist.pdf) |
 | [Inner Mongolia University undergraduate thesis](imu-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [内大教字〔2024〕98号附件1：内蒙古大学本科毕业论文（设计）撰写规范](https://uaa.imu.edu.cn/info/1029/1235.htm) |
+| [International Journal of Theoretical and Applied Finance Manuscript](world-scientific-ijtaf-submission) | `chicago-author-date` | [World Scientific: IJTAF instructions for typesetting manuscripts](https://worldscientific.com/sda/1037/ws-ijtaf.pdf) |
 | [Interspeech 2027 conference paper](interspeech-2027) | `ieee` | [Interspeech 2027 Paper Kit and author instructions](https://interspeech2027.org/for_authors/prepare-a-submission/) |
 | [IOP Publishing journal LaTeX manuscript](iop-journal-latex) | `institute-of-physics-numeric` | [IOP Publishing iopjournal template (publisher-authored Overleaf sample)](https://www.overleaf.com/latex/templates/template-for-iop-publishing-journals/dbftskdgszdz) |
 | [JACoW Conference Paper](jacow-proceedings-paper) | `ieee` | [JACoW Author Templates and Style Guides](https://www.jacow.org/Authors/Templates) |
@@ -310,6 +353,8 @@
 | [Jiangsu University of Science and Technology graduate thesis](just-graduate-thesis) | Zotero 中文样式 | [江苏科技大学研究生院学位论文撰写要求及格式规范](https://yjsb.just.edu.cn/2014/0510/c7143a67880/page.htm) |
 | [Jiangsu University of Science and Technology STEM Undergraduate Thesis](just-stem-undergraduate) | Zotero 中文样式 | [江苏科技大学本科毕业设计（论文）撰写规范（理工类）与维护样稿](https://github.com/huangwb8/ChineseResearchLaTeX/issues/40) |
 | [Jiangxi University of Finance and Economics master’s thesis](jxufe-master-thesis) | `folia-morphologia` | [江西财经大学博士、硕士学位论文撰写规范](https://grs.jxufe.edu.cn/news-show-3761.html) |
+| [Jilin International Studies University Chinese Studies Undergraduate Thesis Proposal](jisu-chinese-studies-undergraduate-proposal) | `gb-t-7714-2015-numeric` | [吉林外国语大学汉学院本科毕业论文指导手册，附件五](https://jyxy.jisu.edu.cn/__local/E/3C/C4/1311C5171E9C5E11685B2C06FD4_28BD9369_E316E.pdf#page=39) |
+| [Jilin University Basic Biology Laboratory Report](jlu-basic-biology-lab-report) | `gb-t-7714-2015-numeric` | [吉林大学生物基础国家级实验教学示范中心《学生实验报告要求》](https://swzx.jlu.edu.cn/info/1007/5739.htm) |
 | [Jilin University Master’s Thesis](jlu-masters-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [吉林大学研究生院学位论文撰写及装帧规范](https://yjsy.jlu.edu.cn/xzzq.htm) |
 | [Jinan University graduate thesis](jnu-graduate-thesis) | Zotero 中文样式 | [暨南大学研究生学位论文格式要求及硕博士首页样式](https://gs.jnu.edu.cn/2016/0419/c11870a131006/page.psp) |
 | [Jinan University self-study examination undergraduate thesis](jnu-self-exam-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [暨南大学2026年下半年自学考试本科毕业论文格式规范（附件8）](https://jyxy.jnu.edu.cn/2026/0409/c28105a853255/page.htm) |
@@ -319,6 +364,7 @@
 | [Journal of Algebra and Its Applications Manuscript](world-scientific-jaa-submission) | `springer-mathphys-brackets` | [World Scientific official Journal of Algebra and Its Applications LaTeX layout instructions](https://worldscientific.com/sda/1037/ws-jaa.pdf) |
 | [Journal of Beihang University Submission](journal-beihang-university-cn-submission) | `gb-t-7714-2015-numeric` | [《北京航空航天大学学报》编辑部征稿简则](https://bhxb.buaa.edu.cn/Journalx_bhxb/basicinfo/viewHtmlFile.action?id=8) |
 | [Journal of Beijing Sport University Submission](beijing-sport-university-journal-cn-submission) | `china-national-standard-gb-t-7714-2015-numeric` | [《北京体育大学学报》官方投稿须知](https://bjtd.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v) |
+| [Journal of Building Structures Chinese Submission](journal-building-structures-cn-submission) | `gb-t-7714-2015-numeric` | [《建筑结构学报》论文排版要求及附载模板](https://files.sciconf.cn/upload/file/20240617/20240617141407_32950.pdf) |
 | [Journal of Central South University (Science and Technology) Submission](central-south-university-natural-science-cn-submission) | Zotero 中文样式 | [《中南大学学报（自然科学版）》来稿须知](https://tougao.csu.edu.cn/journalx_xb/basicinfo/viewHtmlFile.action?id=8) |
 | [Journal of China Coal Society Submission](journal-of-china-coal-society-submission) | `gb-t-7714-2015-numeric` | [《煤炭学报》编辑部投稿须知](https://mtxb.cbpt.cnki.net/EditorB2N/PromptPageInfo.aspx?c=1&t=v) |
 | [Journal of Chinese Information Processing Submission](jcip-cn-submission) | Zotero 中文样式 | [中文信息学报正刊投稿模板与2026参考文献规范](https://jcip.cipsc.org.cn/download-center) |
@@ -326,8 +372,10 @@
 | [Journal of Computer Research and Development submission](crad-cn-submission) | Zotero 中文样式 | [《计算机研究与发展》编辑部正刊模板](https://crad.ict.ac.cn/ziliaoxiazai) |
 | [Journal of Computer-Aided Design & Computer Graphics manuscript](jcad-cn-submission) | `china-national-standard-gb-t-7714-2015-numeric` | [编辑部论文写作模板与投稿指南](https://www.jcad.cn/news/185) |
 | [Journal of Cryptologic Research Chinese Submission](jcr-cryptologic-research-cn-submission) | `china-national-standard-gb-t-7714-2015-numeric` | [《密码学报》当前投稿须知及同版中文 LaTeX 样张](https://www.jcr.cacrnet.org.cn/CN/column/column10.shtml) |
+| [Journal of Data Acquisition and Processing Chinese Submission](data-acquisition-and-processing-cn-submission) | `gb-t-7714-2015-numeric` | [编辑部：英文长摘要、关键词及 Highlights 写作提示](https://sjcj.nuaa.edu.cn/sjcjycl/news/view/20260317090452001) |
 | [Journal of Electronics & Information Technology Review Submission](jeit-cn-review-submission) | `gb-t-7714-2015-numeric` | [《电子与信息学报》编辑部投稿指南和投稿细则](https://www.jeit.ac.cn/news/zhinan.htm) |
 | [Journal of Financial Research Submission](journal-financial-research-cn-double-blind-submission) | Zotero 中文样式 | [《金融研究》编辑部投稿体例](https://www.jryj.org.cn/CN/column/column3.shtml) |
+| [Journal of Harbin Institute of Technology Chinese Submission](journal-of-hit-cn-submission) | `gb-t-7714-2015-numeric` | [哈尔滨工业大学学术期刊中心：《哈尔滨工业大学学报》投稿要求](https://jc.hit.edu.cn/2023/1201/c18701a335738/page.htm) |
 | [Journal of Henan Normal University (Natural Science Edition) submission](htu-natural-science-journal-submission) | `gb-t-7714-2015-numeric` | [《河南师范大学学报（自然科学版）》投稿需知](https://www.htu.edu.cn/nature/tgxz/list.htm) |
 | [Journal of Image and Graphics Manuscript](cjig-cn-submission) | Zotero 中文样式 | [《中国图象图形学报》现行撰稿要求与官方2026体例](https://www.cjig.cn/zh/info/13448/) |
 | [Journal of Infrared and Millimeter Waves manuscript](jimw-cn-submission) | Zotero 中文样式 | [《红外与毫米波学报》编辑委员会征稿简则](https://journal.sitp.ac.cn/hwyhmb/hwyhmbcn/site/menu/20090104132528001) |
@@ -351,21 +399,26 @@
 | [Journal of Systems Engineering Submission](journal-of-systems-engineering-cn-submission) | Zotero 中文样式 | [天津大学《系统工程学报》编辑部LaTeX排版要求](https://jse.tju.edu.cn/ch/first_menu.aspx?parent_id=20070624153439001) |
 | [Journal of the Association for Information Systems Manuscript](jais-research-submission) | `apa-6th-edition` | [JAIS initial submission format and author style guide](https://aisel.aisnet.org/jais/format.html) |
 | [Journal of the China Society for Scientific and Technical Information Submission](jcst-information-science-cn-submission) | Zotero 中文样式 | [中国科学技术信息研究所《情报学报》投稿要求及论文模板](https://qbxb.istic.ac.cn/Journalx_qbxb/basicinfo/viewHtmlFile.action?id=23) |
+| [Journal of Tianjin University (Science and Technology) Chinese Submission](tju-natural-sciences-journal-cn-submission) | `gb-t-7714-2015-numeric` | [天津大学学报作者园地：《论文模板》](https://xbzrb.tju.edu.cn/#/DocumentList?ColumnId=7) |
 | [Journal of Tongji University (Natural Science) Submission](tongji-university-natural-science-cn-submission) | Zotero 中文样式 | [《同济大学学报（自然科学版）》编辑部公开稿约和稿件模板](https://tjxb.tongji.edu.cn/lwzxmb.htm) |
 | [Journal of Traffic and Transportation Engineering (Chinese Edition) Submission](journal-traffic-and-transportation-engineering-cn-submission) | Zotero 中文样式 | [《交通运输工程学报》征稿启事与投稿模板](https://transport.chd.edu.cn/news/zgqs.htm) |
 | [Journal of Tsinghua University (Science and Technology) Submission](tsinghua-natural-sciences-journal-cn-submission) | `china-national-standard-gb-t-7714-2025-numeric` | [《清华大学学报（自然科学版）》2026征稿简则](https://jst.tsinghuajournals.com/CN/column/column11.shtml) |
 | [Journal of Xi’an Jiaotong University Submission](journal-xian-jiaotong-university-cn-submission) | Zotero 中文样式 | [《西安交通大学学报》编辑部公开稿约和稿件模板](https://zkxb.xjtu.edu.cn/zh/info/16335/) |
 | [Journal on Communications](journal-on-communications-cn-submission) | Zotero 中文样式 | [《通信学报》稿件格式要求](https://www.joconline.com.cn/zh/info/15279/) |
 | [Journalism & Communication Research Submission](journalism-and-communication-research-cn-submission) | Zotero 中文样式 | [《新闻与传播研究》编辑部来稿格式及引文注释规范](https://www.cssn.cn/dkzgxp/zgxp_xpq/xpq_zx/202503/t20250325_5859799.shtml) |
+| [King’s College London Informatics PhD Thesis](kcl-informatics-phd-thesis) | `apa` | [Humphrey Curtis, King's College London PhD Thesis Template (2026)](https://github.com/HumphreyCurtis/KCL-PhD-Thesis-Template) |
 | [Kunming University of Science and Technology Criminal Law Centre Undergraduate Thesis](kmust-criminal-law-undergraduate-thesis) | Zotero 中文样式 | [昆明理工大学法学院刑事法中心本科生毕业论文撰写基本规范及附件](https://law.kust.edu.cn/info/1137/2471.htm) |
 | [Kunming University of Science and Technology Faculty of Medicine Graduate Thesis](kmust-medicine-graduate-thesis) | Zotero 中文样式 | [昆明理工大学医学部博士硕士通用学位论文版式与 Word 批注摘录（维护者项目）](https://github.com/nasus9527/KUST_Thesis_Latex) |
 | [Kunming University of Science and Technology Science and Engineering Graduate Thesis](kmust-science-engineering-graduate-thesis) | Zotero 中文样式 | [昆明理工大学研究生学位论文统一理工模板通知；KUSTThesis 实际理工样张](https://yjs.kust.edu.cn/info/1264/4251.htm) |
+| [Kyoto University Chemistry Master’s Thesis](kyoto-chemistry-masters-thesis) | `american-chemical-society` | [京都大学理学研究科化学専攻：修士論文の形式について](https://www.kuchem.kyoto-u.ac.jp/m_thesis.html) |
 | [Kyoto University Graduate School of Biostudies Doctoral Thesis](kyoto-biostudies-doctoral) | `apa` | [Kyoto University Biostudies: Doctoral Degree Applications and Thesis Samples](https://www.lif.kyoto-u.ac.jp/e/student/curriculum/) |
 | [Lanzhou University graduate thesis](lzu-graduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [兰州大学研究生院学位论文写作参考规范](https://ge.lzu.edu.cn/xueweishouyu/guizhangzhidu/lunwenguanli/2020/1223/158947.html) |
+| [Lanzhou University undergraduate thesis](lzu-regular-undergraduate) | Zotero 中文样式 | [兰州大学本科毕业论文（设计）写作规范](https://ms.lzu.edu.cn/jxxm/bk/tzgg/content_17740) |
 | [Liaoning University continuing-education undergraduate thesis (Humanities)](lnu-continuing-education-humanities-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [辽宁大学2027年上半年学历继续教育本科毕业论文样本（文科类）](https://sce.lnu.edu.cn/info/13168/2143.htm) |
 | [Liaoning University continuing-education undergraduate thesis (Science and engineering)](lnu-continuing-education-stem-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [辽宁大学2027年上半年学历继续教育本科毕业论文样本（理工类）](https://sce.lnu.edu.cn/info/13168/2143.htm) |
 | [Liaoning University natural sciences doctoral dissertation](lnu-natural-sciences-doctoral-thesis) | Zotero 中文样式 | [辽宁大学自然科学类博士论文格式要求](https://grs.lnu.edu.cn/info/12194/63798.htm) |
 | [Library and Information Service Submission](library-and-information-service-cn-submission) | `gb-t-7714-2015-numeric` | [《图书情报工作》官方论文写作模板](https://www.lis.ac.cn/CN/column/column41.shtml) |
+| [LIPIcs Proceedings Final Manuscript](lipics-proceedings-final) | `springer-lecture-notes-in-computer-science-alphabetical` | [Dagstuhl Publishing: official LIPIcs author files](https://www.dagstuhl.de/publishing/series/details/lipics) |
 | [Management Science Manuscript](management-science-submission) | `management-science` | [INFORMS Management Science submission guidelines and journal template](https://pubsonline.informs.org/page/mnsc/submission-guidelines) |
 | [Management World Submission](management-world-submission) | Zotero 中文样式 | [《管理世界》杂志社投稿格式要求](https://web.archive.org/web/20210411000618/http://mwm.net.cn/web/Format) |
 | [Massachusetts Institute of Technology Thesis](mit-institute-thesis) | `apa` | [MIT Libraries Specifications for Thesis Preparation and current institutional examples](https://libraries.mit.edu/distinctive-collections/thesis-specs/) |
@@ -382,6 +435,7 @@
 | [Nanjing Forestry University Academic Graduate Thesis](njfu-academic-graduate-thesis) | `gb-t-7714-2015-numeric` | [南京林业大学研究生院博士及学术型硕士定稿排版格式](https://gsnfu.njfu.edu.cn/xwgz/xwsy/20230322/i269231.html) |
 | [Nanjing Forestry University Undergraduate Thesis](njfu-undergraduate-thesis) | Zotero 中文样式 | [南京林业大学本科毕业论文（设计）撰写规范及排版格式](https://jwc.njfu.edu.cn/xzzq/20241118/i323595.html) |
 | [Nanjing Medical University graduate thesis](njmu-graduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [南京医科大学研究生院学位论文撰写格式及印制要求](https://yjsy.njmu.edu.cn/2019/0319/c19220a257147/page.htm) |
+| [Nanjing Medical University undergraduate thesis](njmu-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [南京医科大学学位论文撰写格式](https://gwxy.njmu.edu.cn/2024/0611/c9391a265753/page.htm) |
 | [Nanjing Normal University Master’s Thesis](njnu-master-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [南京师范大学博硕士论文格式及硕士封面原件镜像](https://github.com/markliuchina/NNU_Master_Thesis_SJTUTex/tree/9259d171d91839ebe432ffeea5ec780092ff4022/nnu_thesis_format_ref) |
 | [Nanjing Normal University Undergraduate STEM Thesis](njnu-undergraduate-stem-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [南京师范大学本科理工科毕业论文 LaTeX 模板](https://www.overleaf.com/latex/templates/nan-jing-shi-fan-da-xue-ben-ke-bi-ye-lun-wen-mo-ban/pfwjkmbvykdx) |
 | [Nanjing Tech University English-language Undergraduate Thesis](njtech-english-undergraduate-thesis-2027) | `china-national-standard-gb-t-7714-2025-numeric` | [南工校教〔2026〕66号及 2027 届要求，撰写规范二（英文版式）](https://jwc.njtech.edu.cn/info/1160/7049.htm) |
@@ -406,26 +460,34 @@
 | [Nantong University Undergraduate Thesis (Schools of Life Sciences and Mechanical Engineering)](ntu-life-undergraduate-thesis) | Zotero 中文样式 | [南通大学生命科学学院和机械工程学院本科毕业设计（论文）官方格式](https://smkxxy.ntu.edu.cn/2024/0621/c2314a240363/page.htm) |
 | [National Medical Journal of China Original Article](national-medical-journal-of-china-submission) | Zotero 中文样式 | [《中华医学杂志》官方作者须知](https://cs.medjournals.cn/cn/zhyxzz/authors/for-authors) |
 | [National Remote Sensing Bulletin Chinese Submission](journal-of-remote-sensing-cn-submission) | Zotero 中文样式 | [《遥感学报》2025年3月中文稿件模板](https://www.ygxb.ac.cn/cn/information/detail/1623) |
+| [National Taiwan University Graduate Thesis](ntu-taiwan-graduate-thesis) | `harvard-cite-them-right` | [國立臺灣大學碩、博士學位論文格式規範及115年補充附件](https://www.lib.ntu.edu.tw/doc/cl/1150009478.pdf) |
+| [National Taiwan University of Science and Technology Graduate Thesis](ntust-graduate-thesis) | `apa` | [國立臺灣科技大學博碩士學位論文撰寫要點](https://mba.ntust.edu.tw/var/file/13/1013/img/3511/311074754.pdf) |
+| [National Tsing Hua University Graduate Thesis](nthu-hsinchu-graduate-thesis) | `apa` | [國立清華大學研究生畢業論文格式條例](https://registra.site.nthu.edu.tw/var/file/211/1211/img/153498830.pdf) |
 | [National University of Defense Technology graduate thesis](nudt-graduate-thesis) | `gb-t-7714-2015-numeric` | [国防科技大学研究生论文 LaTeX 排版参考](https://github.com/Ballad1214/nudtpaper/tree/e9e5f22f9252750c61e8c0d949fafb80631a89e0) |
 | [Natural Language Processing Submission](cambridge-natural-language-processing-submission) | `chicago-author-date` | [Natural Language Processing Preparing Your Materials and Cambridge Medium class](https://www.cambridge.org/core/journals/natural-language-processing/information/author-instructions/preparing-your-materials) |
 | [Nature Article Initial Submission](nature-article-initial-submission) | `nature` | [Nature initial submission and Article formatting guide](https://www.nature.com/nature/for-authors/initial-submission) |
 | [Nature Communications Article Initial Submission](nature-communications-article-initial) | `nature` | [Nature Communications formatting instructions and submission guide](https://www.nature.com/ncomms/submit/how-to-submit) |
+| [NCHU Physics Laboratory Report](nchu-physics-lab-report) | `gb-t-7714-2015-numeric` | [南昌航空大学物理实验中心：实验报告格式](https://pec.nchu.edu.cn/syjx/kcgf/content_102020) |
 | [NDSS Symposium 2027 Conference Manuscript](ndss-conference) | `ieee` | [NDSS Symposium 2027 Call for Papers and conference template](https://www.ndss-symposium.org/ndss2027/submissions/templates/) |
 | [NEJM Original Article Initial Submission](nejm-original-article-initial) | `the-new-england-journal-of-medicine` | [NEJM New Manuscripts and Article Types](https://www.nejm.org/author-center/new-manuscripts) |
+| [Neusoft Institute Guangdong Undergraduate Thesis](nuit-undergraduate-thesis) | Zotero 中文样式 | [东软学院校〔2025〕118号](https://www.nuit.edu.cn/jwb/jxgl/gzzd1/xxjxglgzzd/content_11679) |
 | [Ningbo University Undergraduate Thesis](nbu-undergraduate-thesis) | Zotero 中文样式 | [宁波大学本科论文 LaTeX 模板（马千里整理）](https://github.com/Yuki-zik/nbu-bachelor-thesis-template/tree/e106d2b691d0fabf800884e696dd3ee8eaa83f0e) |
 | [Ningxia University graduate thesis](nxu-graduate-thesis) | `gb-t-7714-2015-numeric` | [宁夏大学研究生学位论文格式规范](https://graduate.nxu.edu.cn/info/1100/8427.htm) |
 | [Ningxia University mathematics undergraduate thesis](nxu-math-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [宁夏大学数学统计学院本科生毕业论文撰写规范及封面、附表](https://sxtj.nxu.edu.cn/__local/5/BA/98/432B0990A6E49EB9604268A2098_D4711E8B_60E9C.pdf?e=.pdf) |
 | [NJAU College of Engineering undergraduate design](njau-engineering-undergraduate-design) | `chinese-gb7714-2005-numeric` | [南京农业大学本科毕业设计指导手册](https://coe.njau.edu.cn/__local/1/D6/9B/CAB2EB0EA52EE22C10C67550374_349DD79A_7B645.pdf) |
 | [NJAU undergraduate thesis](njau-regular-undergraduate-thesis) | `chinese-gb7714-2005-numeric` | [南京农业大学本科毕业论文撰写规范与自然科学当届通知](https://nx.njau.edu.cn/info/1112/10915.htm) |
+| [NJUPT Undergraduate Thesis or Design for Science, Engineering and Education](njupt-engineering-undergraduate-thesis) | Zotero 中文样式 | [南京邮电大学2026届本科毕业设计（论文）工作规定 · 附件三](https://cm.njupt.edu.cn/2026/0916/c2394a308519/page.htm) |
 | [North China Electric Power University doctoral dissertation](ncepu-doctoral-thesis) | `chinese-gb7714-2005-numeric` | [华北电力大学博士学位论文撰写规范及范例](https://yjsy.ncepu.edu.cn/zyxw/xwlw/d1235822dbde49f095df4e83581c235b.htm) |
 | [North China Electric Power University English-language doctoral dissertation for international students](ncepu-international-doctoral-thesis) | `chinese-gb7714-2005-numeric` | [华北电力大学国际学生博士学位论文书写范例](https://studyatncepu.ncepu.edu.cn/docs/2025-07/8d18515b1979495fa05fad470cb3b3a6.pdf) |
 | [North China Electric Power University master’s thesis](ncepu-masters-thesis) | `chinese-gb7714-2005-numeric` | [华北电力大学硕士学位论文撰写规范及范例](https://yjsy.ncepu.edu.cn/zyxw/xwlw/61ab20431ff443ef989f81215c2d5973.htm) |
 | [North China Electric Power University undergraduate thesis](ncepu-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [华北电力大学本科毕业论文 LaTeX 排版参考](https://github.com/obster-y/NCEPU-thesis/tree/c3a0192c07efbfbe4065885f070b3c4985fa2995) |
+| [North University of China Innovation and Entrepreneurship Course Design Report](nuc-innovation-course-design-report) | `gb-t-7714-2015-numeric` | [课程设计工作指南，附件3](https://cxcy.nuc.edu.cn/info/1012/3632.htm) |
 | [Northeast Agricultural University continuing education undergraduate thesis](neau-continuing-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [东北农业大学继续教育学院本科毕业论文（设计）撰写规范](https://www-neauce-com-443.webvpn.neau.edu.cn/N-20250711095848.html) |
 | [Northeast Forestry University undergraduate thesis](nefu-undergraduate-thesis) | Zotero 中文样式 | [东北林业大学本科生毕业设计（论文）撰写规范](https://civil.nefu.edu.cn/info/2400/2538.htm) |
 | [Northeast Normal University graduate thesis (English-language)](nenu-english-graduate-thesis) | `gb-t-7714-2015-numeric` | [东北师范大学研究生学位论文写作格式规范与学位论文模板](https://innenu.com/guide/thesis/format.html) |
 | [Northeast Normal University graduate thesis (Humanities and social sciences)](nenu-humanities-graduate-thesis) | `gb-t-7714-2015-numeric` | [东北师范大学研究生学位论文写作格式规范与学位论文模板](https://innenu.com/guide/thesis/format.html) |
 | [Northeast Normal University graduate thesis (Natural sciences)](nenu-natural-sciences-graduate-thesis) | `gb-t-7714-2015-numeric` | [东北师范大学研究生学位论文写作格式规范与学位论文模板](https://innenu.com/guide/thesis/format.html) |
+| [Northeast Normal University Graduate Thesis Proposal](nenu-graduate-thesis-proposal) | `gb-t-7714-2025-note` | [《东北师范大学研究生学位论文开题报告管理办法》所附原表](https://edd.nenu.edu.cn/__local/8/9C/48/1CD163FCB973A447A7453C58351_79BF4A33_12E8E3.pdf#page=22) |
 | [Northeast Normal University Humanities and Social Sciences Undergraduate Thesis](nenu-humanities-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [东北师范大学文学院：2025本科管理办法及附件5–7、10](https://chinese.nenu.edu.cn/wjxz.htm) |
 | [Northeast Normal University Undergraduate Thesis in Natural Sciences](nenu-natural-sciences-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [东北师范大学本科毕业论文撰写格式（附件1）及通用封面、声明](https://chinese.nenu.edu.cn/wjxz.htm) |
 | [Northeastern University continuing-education undergraduate thesis](neu-continuing-education-undergraduate) | `china-national-standard-gb-t-7714-2015-numeric` | [东北大学继续教育学院 2026 本科论文写作要求及模板（附件 5）](https://sce.neu.edu.cn/2026/0528/c10628a454865/page.htm) |
@@ -436,10 +498,12 @@
 | [Northwest University doctoral dissertation](nwu-doctoral-thesis) | `gb-t-7714-2015-numeric` | [西北大学研究生学位论文撰写规范（研字〔2019〕7号）](https://yjs.nwu.edu.cn/info/1078/4512.htm) |
 | [Northwest University undergraduate thesis](nwu-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [西北大学本科毕业论文（设计）写作与印制规范](https://ems.nwu.edu.cn/info/1047/11089.htm) |
 | [Northwestern Polytechnical University Undergraduate Thesis](nwpu-undergraduate-thesis) | Zotero 中文样式 | [西北工业大学本科毕业论文维护版及其校方依据](https://github.com/JiayiYan2001/nwputhesis/tree/a49643fe7b577beeb7cc071f1df44edffafe6604) |
+| [NTU Singapore MAE Coursework MSc Dissertation](ntu-singapore-mae-coursework-msc-dissertation) | `ieee` | [NTU Singapore MAE Guidelines for Students Writing MSc Dissertations](https://www.ntu.edu.sg/media/docs/librariesprovider122/curriculum/guidelines-for-students-writing-msc-dissertations(v-2_250226).pdf?Status=Master) |
 | [NUIST continuing-education undergraduate thesis or project](nuist-continuing-undergraduate-2027) | `gb-t-7714-2015-numeric` | [2027届继续教育专升本论文（设计）附录10、11](https://webs.nuist.edu.cn/_s35/2026/1120/c9321a303545/page.psp) |
 | [NUIST English Department undergraduate thesis](nuist-english-undergraduate-thesis) | `apa` | [南京信息工程大学英语系本科学位论文写作规范与论文模板](https://cla.nuist.edu.cn/997/list.htm) |
 | [NUIST Japanese Department undergraduate thesis](nuist-japanese-undergraduate-thesis) | Zotero 中文样式 | [南京信息工程大学本科生毕业论文（日语专业）排版规范](https://cla.nuist.edu.cn/997/list.htm) |
 | [NUIST undergraduate thesis or graduation project](nuist-undergraduate-thesis) | `chinese-gb7714-2005-numeric` | [南京信息工程大学本科生毕业论文（设计）撰写排版规范](https://cla.nuist.edu.cn/997/list.htm) |
+| [NUS English Literature BA Honours Thesis](nus-english-literature-honours-thesis) | `modern-language-association` | [NUS ELTS: The Honours Thesis (English Literature), AY 2026–27](https://fass.nus.edu.sg/elts/wp-content/uploads/sites/5/2026/10/HT_Format_EN_AY2026-27.pdf) |
 | [NWPU School of Materials professional master’s thesis](nwpu-materials-professional-master) | Zotero 中文样式 | [西北工业大学研究生院写作指南（2025版）](https://gs.nwpu.edu.cn/info/2283/30467.htm) |
 | [Ocean University of China humanities and social sciences graduate thesis](ouc-humanities-graduate-thesis) | `china-national-standard-gb-t-7714-2015-author-date` | [中国海洋大学研究生学位论文书写格式统一要求](https://grad.ouc.edu.cn/2026/0915/c13024a537215/page.htm) |
 | [Ocean University of China STEM and medicine graduate thesis](ouc-stem-graduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [中国海洋大学研究生学位论文书写格式统一要求](https://grad.ouc.edu.cn/2026/0915/c13024a537215/page.htm) |
@@ -456,6 +520,7 @@
 | [OUP Traditional Medium](oup-traditional-medium) | `oxford-journals-scimed-author-date` | [Oxford University Press publisher guidelines and supported-journal matrix; source v1.5](https://academic.oup.com/journals/pages/authors/preparing_your_manuscript) |
 | [OUP Traditional Small](oup-traditional-small) | `oxford-journals-scimed-author-date` | [Oxford University Press publisher guidelines and supported-journal matrix; source v1.5](https://academic.oup.com/journals/pages/authors/preparing_your_manuscript) |
 | [Oxford Internet Institute DPhil Thesis](oxford-oii-dphil) | `apa` | [Oxford Internet Institute 2026–27 DPhil Handbook, §§7.1 and 7.3](https://www.oii.ox.ac.uk/wp-content/uploads/2026/10/OII-DPhil-Handbook-2026-27-final-v1.0.pdf) |
+| [Oxford Mathematical Institute DPhil Thesis](oxford-mathematics-dphil) | `springer-lecture-notes-in-computer-science-alphabetical` | [University of Oxford Mathematical Institute, A Thesis Class (ociamthesis)](https://www.maths.ox.ac.uk/members/it/faqs/latex/thesis-class) |
 | [Pattern Recognition and Artificial Intelligence Submission](prai-journal-submission) | Zotero 中文样式 | [《模式识别与人工智能》作者中心《论文模板》及《投稿须知》](https://manu35.magtech.com.cn/JournalX_prai/basicinfo/viewHtmlFile.action?id=23) |
 | [Peer Community In Preprint Submission](peer-community-in-preprint-submission) | `elsevier-harvard` | [Peer Community In preprint submission template (PCI first-page mode)](https://www.overleaf.com/latex/templates/pci-and-peer-community-journal/htqvgtcwzxxz) |
 | [Peking Union Medical College graduate thesis](pumc-graduate-thesis) | `gb-t-7714-2015-numeric` | [北京协和医学院研究生学位论文写作规范](https://graduate.pumc.edu.cn/pyb/info/1102/1464.htm) |
@@ -464,7 +529,9 @@
 | [Philosophical Research Submission](philosophical-research-cn-submission) | Zotero 中文样式 | [《哲学研究》编辑部投稿须知](https://zxyj.cbpt.cnki.net/portal/journal/portal/client/news/zxyj_0a96be87-490b-49ff-90aa-bee7b5d1b2cc) |
 | [PLOS ONE single-column manuscript](plos-one-manuscript) | `plos` | [PLOS ONE official initial submission guidance and v3.8 authoring kit](https://journals.plos.org/plosone/s/latex) |
 | [PNAS Research Report Submission](pnas-research-report-submission) | `pnas` | [PNAS official research report submission template](https://www.overleaf.com/latex/templates/template-for-preparing-your-research-report-submission-to-pnas-using-overleaf-2023/whbdryzwztnd) |
+| [PolyU MSc in Electronic and Information Engineering Dissertation](polyu-eie-msc-dissertation) | `apa` | [PolyU MSc EIE 2026–27 Programme Requirement Document: Appendix II §4](https://www.polyu.edu.hk/eee/-/media/department/eee/content/study/programme-documents/msc/msc_eie_46011_prd_2026-27.pdf?hash=948085D5516891997DCCDEE5BD61616D&rev=941d21951f5f4485b6afa5376e1c45f2#page=133) |
 | [Population Research Submission](population-research-cn-submission) | Zotero 中文样式 | [《人口研究》投稿须知（2027）](https://rkyj.ruc.edu.cn/CN/item/downloadFile.jsp?filedisplay=20261211092020.pdf) |
+| [Power System Technology Chinese Submission](power-system-technology-cn-submission) | `gb-t-7714-2015-numeric` | [中国电机工程学会：期刊官网入口](https://www.csee.org.cn/portal/xhnbtzgg/20260417/37473.html) |
 | [Proceedings of the American Mathematical Society Submission](ams-proceedings-mathematics-submission) | `elsevier-with-titles-alphabetical` | [American Mathematical Society official PROC author template](https://www.overleaf.com/latex/templates/latex-template-for-the-proceedings-of-the-american-mathematical-society-proc/cgzwtjhcqtwf) |
 | [Proceedings of the CSEE manuscript](proceedings-csee-cn-submission) | Zotero 中文样式 | [《中国电机工程学报》编辑部正式论文版式与投稿说明](https://epjournal.csee.org.cn/zh/news/526892/) |
 | [Psychological Development and Education Submission](psychological-development-and-education-cn-submission) | Zotero 中文样式 | [《心理发展与教育》官方投稿须知](https://devpsy.bnu.edu.cn/CN/column/column3.shtml) |
@@ -493,24 +560,34 @@
 | [Seoul National University Graduate Thesis and Dissertation](snu-graduate-thesis) | `apa` | [Seoul National University Library: Official Thesis Format and Submission](https://lib.snu.ac.kr/using/thesis/submission/s-guide/) |
 | [Shaanxi Normal University academic master’s thesis](snnu-academic-masters-thesis) | `gb-t-7714-2015-numeric` | [陕西师范大学博士、硕士学位论文规范（2023年修订）](https://newyjs.snnu.edu.cn/info/1030/6410.htm) |
 | [Shaanxi Normal University School of History and Civilization undergraduate thesis](snnu-history-undergraduate-thesis) | Zotero 中文样式 | [历史文化学院本科毕业论文（设计）写作规范及引文规定](https://his.snnu.edu.cn/info/1052/325701.htm) |
+| [Shandong Normal University Graduate Thesis](sdnu-graduate-thesis) | `gb-t-7714-2015-numeric` | [山东师范大学研究生学位论文基本格式要求（山东师大研字〔2019〕32号）](https://www.yjs.sdnu.edu.cn/info/1026/3921.htm) |
 | [Shandong Normal University Undergraduate Thesis](sdnu-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [山东师范大学本科生学位论文基本格式要求及维护版1.1完整样](https://github.com/RuYunW/SDNU-LaTeX-bachelor-2021) |
 | [Shandong University Environmental Science and Engineering Undergraduate Thesis](sdu-environment-undergraduate-thesis) | Zotero 中文样式 | [校方本科毕业论文规范及样式](https://huanke.sdu.edu.cn/info/1024/6133.htm) |
 | [Shandong University lab report](sdu-simple-lab-report) | `gb-t-7714-2015-numeric` | [清单指定的山东大学学生维护版式](https://typst.app/universe/package/unofficial-sdu-lab-report/) |
+| [Shandong University of Science and Technology Electronic Laboratory Report](sdust-undergraduate-electronic-lab-report) | `gb-t-7714-2015-numeric` | [山东科技大学《实验室工作文件汇编》实践教学环节课程考核资料（一）](https://aqjxzx.sdust.edu.cn/__local/C/CC/1A/2704456D76FC83891B8C97A1BA5_3B12397A_52F546.pdf#page=25) |
 | [Shandong University of Science and Technology law and public administration master’s thesis](sdust-wenfa-master-thesis) | `gb-t-7714-2015-note` | [山东科技大学文法学院硕士学位论文排版打印格式规范](https://wenfa.sdust.edu.cn/info/1087/2934.htm) |
 | [Shandong University of Science and Technology Undergraduate Thesis](sdust-regular-undergraduate) | Zotero 中文样式 | [山东科技大学2026届本科毕业设计（论文）工作通知及附件7规范格式](https://jwc.sdust.edu.cn/info/1012/4395.htm) |
+| [Shanghai Business School graduate course paper](sbs-graduate-course-paper) | `gb-t-7714-2015-numeric` | [上海商学院研究生课程论文官方模板](https://yjs.sbs.edu.cn/xzzx/pygzxz/777434fe80de4980a3558a84c64c61b7.htm) |
+| [Shanghai Dianji University graduate professional practice report](sdju-professional-practice-report) | `gb-t-7714-2015-numeric` | [学校发布的上海电机学院研究生专业实践总结报告模板](https://yjs.sdju.edu.cn/2022/0909/c525a100163/page.htm) |
+| [Shanghai Dianji University master’s thesis proposal](sdju-masters-thesis-proposal) | `gb-t-7714-2015-numeric` | [上海电机学院硕士研究生学位论文开题报告官方模板](https://yjs.sdju.edu.cn/2022/0909/c525a100165/page.htm) |
 | [Shanghai International Studies University English Language and Literature graduate thesis](shisu-english-literature-graduate-thesis) | `apa` | [英语语言文学研究生学位论文格式规范](https://graduate.shisu.edu.cn/_upload/article/34/80/bd4949214d11ab764fb3259a644c/43473032-3cb2-43b9-9bf5-65d50d8519bd.pdf) |
+| [Shanghai International Studies University French Language and Literature Graduate Thesis](shisu-french-literature-graduate-thesis) | `chicago-notes-bibliography` | [上海外国语大学研究生院：《研究生学位论文格式规范指导（法语语言文学）》](https://graduate.shisu.edu.cn/_upload/article/34/80/bd4949214d11ab764fb3259a644c/994a82c4-a232-4ae2-8f32-6361a426368d.pdf) |
 | [Shanghai International Studies University graduate thesis](shisu-graduate-thesis) | `china-national-standard-gb-t-7714-2015-author-date` | [上海外国语大学研究生学位论文格式基本要求](https://graduate.shisu.edu.cn/3a/19/c8885a14873/page.htm) |
+| [Shanghai International Studies University Master’s Thesis in International Chinese Language Education](shisu-chinese-international-education-masters-thesis) | `gb-t-7714-2015-author-date` | [上海外国语大学研究生院：汉语国际教育硕士学位论文格式规范指导](https://graduate.shisu.edu.cn/_upload/article/34/80/bd4949214d11ab764fb3259a644c/57e73940-f82e-4118-92c3-8b0c16e76f58.pdf) |
 | [Shanghai International Studies University undergraduate thesis](shisu-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-author-date` | [上海外国语大学本科生毕业论文（设计）撰写规范](https://newoaa.shisu.edu.cn/3c/d4/c6354a212180/page.htm) |
 | [Shanghai Jiao Tong University doctoral annual progress report](sjtu-doctoral-annual-progress) | `gb-t-7714-2015-numeric` | [上海交通大学研究生院培养管理官方表](https://gs.sjtu.edu.cn/xzzx/pygl) |
 | [Shanghai Jiao Tong University master’s and doctoral thesis](sjtu-graduate) | `china-national-standard-gb-t-7714-2015-numeric` | [上海交通大学博士、硕士学位论文撰写指南](https://gs.sjtu.edu.cn/post/detail/Z3MzNDA0) |
 | [Shanghai Jiao Tong University master’s thesis midterm report](sjtu-masters-midterm-report) | `gb-t-7714-2015-numeric` | [上海交通大学硕士学位论文中期检查报告（官方表）](https://smse.sjtu.edu.cn/storage/aero/web/cn/article/2024/08/9d3b347aa6ccf5e75eb5033b996f575e.pdf) |
 | [Shanghai Jiao Tong University ME graduate thesis proposal](sjtu-me-graduate-thesis-proposal) | `gb-t-7714-2015-numeric` | [机械与动力工程学院硕士开题通知及附件1](https://me.sjtu.edu.cn/YanJS/masternotice/7709.html) |
 | [Shanghai Jiao Tong University OCE undergraduate project proposal](sjtu-oce-undergraduate-proposal) | `gb-t-7714-2015-numeric` | [船建学院关于2027届全日制本科生毕业设计（论文）工作的安排](https://oce.sjtu.edu.cn/bksjwb_tzgg/15871.html) |
+| [Shanghai Maritime University SEM undergraduate thesis proposal](shmtu-sem-undergraduate-proposal) | `gb-t-7714-2015-numeric` | [学校发布的上海海事大学经济管理学院本科开题报告模板](https://sem.shmtu.edu.cn/ug/2024/1112/c10991a240252/page.htm) |
 | [Shanghai Normal University graduate thesis](shnu-graduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [上海师范大学研究生学位论文撰写规范](https://yjsc.shnu.edu.cn/67/21/c17213a747297/page.psp) |
+| [Shanghai Normal University Humanities Undergraduate Thesis](shnu-humanities-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [上海师范大学教务处：本科毕业论文撰写规范及文科模板](https://jwc.shnu.edu.cn/e9/96/c17031a846230/page.htm) |
 | [Shanghai Normal University undergraduate science and engineering thesis](shnu-science-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [上海师范大学本科毕业论文（设计）撰写与装订要求及理工科参考样式](https://jwc.shnu.edu.cn/e9/96/c17031a846230/page.htm) |
 | [Shanghai University of Finance and Economics Graduate Thesis](sufe-graduate-thesis) | Zotero 中文样式 | [上海财经大学研究生学位论文写作规范](https://gs.sufe.edu.cn/Home/Detail/5559) |
 | [Shanghai University of Finance and Economics SCAI Master’s Thesis](sufe-scai-master-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [上海财经大学计算机与人工智能学院学位论文模板](https://scai.sufe.edu.cn/ca/24/c19196a248356/page.htm) |
 | [Shanghai University of Finance and Economics Undergraduate Thesis](sufe-undergraduate-thesis) | Zotero 中文样式 | [上海财经大学教务处毕业论文规定及材料](https://jwc.sufe.edu.cn/25/03/c5126a206083/page.htm) |
+| [Shanghai University of Traditional Chinese Medicine Graduate Thesis](shutcm-graduate-thesis) | `gb-t-7714-2015-numeric` | [上海中医药大学研究生院：研究生学位论文写作指南](https://yjsy.shutcm.edu.cn/2024/0923/c1150a162167/page.htm) |
 | [Shanghai University Undergraduate Thesis](shu-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [上海大学本科生院本科毕业论文（设计）格式模板](https://cj.shu.edu.cn/DataInterface/%E4%B8%8A%E6%B5%B7%E5%A4%A7%E5%AD%A6%E6%9C%AC%E7%A7%91%E6%AF%95%E4%B8%9A%E8%AE%BA%E6%96%87%EF%BC%88%E8%AE%BE%E8%AE%A1%EF%BC%89%E6%92%B0%E5%86%99%E6%A0%BC%E5%BC%8F%E6%A8%A1%E6%9D%BF.pdf) |
 | [ShanghaiTech University graduate thesis](shanghaitech-graduate-thesis) | `gb-t-7714-2015-author-date` | [上海科技大学论文撰写要求及封面](https://github.com/lirundong/shtthesis/tree/8b8218740552633825364cc0fb4b2f93871fe6ad) |
 | [ShanghaiTech University undergraduate thesis](shanghaitech-undergraduate-thesis) | Zotero 中文样式 | [上海科技大学论文撰写要求及封面](https://faculty.sist.shanghaitech.edu.cn/office/Academics/Undergraduate/Course/Undergraduate_final_project.htm) |
@@ -522,6 +599,7 @@
 | [Shanxi University self-study undergraduate English thesis](sxu-self-study-english-undergraduate-thesis) | `gb-t-7714-2015-author-date` | [山西大学高等教育自学考试英语专业论文格式要求](https://jxjyxy.sxu.edu.cn/zxks/tzgg1/660b7909438845ce9bdb5ddbfeea2683.htm) |
 | [Shanxi University self-study undergraduate thesis](sxu-self-study-undergraduate-thesis) | `gb-t-7714-2015-note` | [山西大学高等教育自学考试毕业论文撰写规范及模板](https://jxjyxy.sxu.edu.cn/zxks/tzgg1/660b7909438845ce9bdb5ddbfeea2683.htm) |
 | [Shanxi University STEM graduate thesis](sxu-science-graduate-thesis) | `gb-t-7714-2015-numeric` | [山西大学研究生学位论文撰写规范及理工农医类参考模板](https://gs.sxu.edu.cn/xzzq/bgxz/xwgzyb/eafebb24285843dcb9e319ad9b80ebfa.htm) |
+| [Shenyang Aerospace University Materials Undergraduate Proposal](sau-materials-undergraduate-proposal) | `gb-t-7714-2015-numeric` | [材料科学与工程学院本科教学管理文件汇编：毕设论文开题报告格式及附件2](https://clxy.sau.edu.cn/info/1062/1205.htm) |
 | [Shenzhen University Undergraduate Thesis](szu-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [深圳大学教务部本科毕业论文（设计）撰写规范及要求](https://jwb.szu.edu.cn/info/1358/2010.htm) |
 | [Shihezi University graduate thesis](shzu-graduate-thesis) | Zotero 中文样式 | [石河子大学学位论文格式要求与写作规范](https://yjsh.shzu.edu.cn/2021/0315/c9076a154304/page.htm) |
 | [Shihezi University Water Conservancy and Civil Engineering undergraduate thesis](shzu-water-civil-undergraduate-thesis) | Zotero 中文样式 | [石河子大学本科毕业论文（设计）格式、书写规范](https://sjxy.shzu.edu.cn/2024/0428/c6912a201855/page.htm) |
@@ -530,6 +608,7 @@
 | [SIAM Standard Journal Submission](siam-standard-journal-submission) | `association-for-computing-machinery` | [SIAM Standard Journal Macros and Article Sample](https://epubs.siam.org/journal-authors) |
 | [Sichuan University Adult Education Undergraduate Thesis](scu-adult-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [四川大学继续教育学院成人教育本科学位申请论文格式样本](https://cce.scu.edu.cn/mana/view/home/news.do?id=5869) |
 | [Sichuan University Business School MEM and MPAcc Thesis](scu-business-professional-master-thesis) | `gb-t-7714-2015-numeric` | [四川大学商学院工程管理与会计硕士论文格式](https://me.scu.edu.cn/index/news/download/?id=75d7f3df404648ce86ea1d5462822c72) |
+| [Sichuan University Computer Science Undergraduate Thesis](scu-computer-undergraduate-thesis-2026) | `gb-t-7714-2015-numeric` | [四川大学计算机学院2026届Word范本及学生维护的LaTeX复核参考](https://github.com/DavidZHY/SCU-Undergraduate-Thesis-Template/tree/f1ecd22aa3703addcbf95287d76ffd8af2edb6af) |
 | [Social Sciences in China Chinese-Language Submission](social-sciences-in-china-cn-submission) | Zotero 中文样式 | [中国社会科学杂志社投稿须知（第一项）](https://sscp.cssn.cn/tsgpt/202510/t20251031_5922424.shtml) |
 | [Sociological Studies Submission](sociological-studies-cn-submission) | Zotero 中文样式 | [《社会学研究》编辑部投稿指南](https://shxyj.ajcass.com/Home/channel?ChannelUrl=tgyq) |
 | [Soochow University humanities graduate thesis](suda-humanities-graduate-thesis-2026) | Zotero 中文样式 | [苏州大学研究生学位论文编写规范](https://energy.suda.edu.cn/a3/cc/c10427a697292/page.htm) |
@@ -560,12 +639,14 @@
 | [SPIE Journal Manuscript](spie-journals-submission) | `spie-journals` | [SPIE official journal manuscript template](https://www.overleaf.com/latex/templates/spie-journal-papers-sample-manuscript-showing-style-and-formatting-specifications/vdydzwfvfvqg) |
 | [Springer Nature sn-jnl (double column)](springer-nature-sn-jnl-double) | `springer-basic-author-date` | [Springer Nature journal authoring template, December 2024](https://www.springernature.com/gp/authors/campaigns/latex-author-support) |
 | [Springer Nature sn-jnl (single column)](springer-nature-sn-jnl-single) | `springer-basic-author-date` | [Springer Nature journal authoring template, December 2024](https://www.springernature.com/gp/authors/campaigns/latex-author-support) |
+| [Stanford University Axess Dissertation or Engineer Thesis](stanford-axess-thesis) | `apa` | [Stanford Registrar: format requirements and PhD / Engineer title-page samples](https://studentservices.stanford.edu/my-academics/earn-my-degree/graduate-degree-progress/dissertations-and-theses/prepare-your-work-0) |
 | [Statistical Research Submission](statistical-research-cn-submission) | `gb-t-7714-2015-author-date` | [《统计研究》投稿须知与基本版式](https://tjyj.cbpt.cnki.net/portal) |
 | [Sun Yat-sen University graduate thesis (August 2024 common format)](sysu-graduate-2024) | Zotero 中文样式 | [中山大学研究生学位论文格式要求（2024年8月修订），2026年9月通知附件7](https://zssom.sysu.edu.cn/article/12170) |
 | [Sun Yat-sen University MPA thesis](sysu-mpa) | `apa-6th-edition` | [中山大学 MPA 学位论文格式规范（2023年12月修订）；2026年通知附件3](https://mpa.sysu.edu.cn/article/807) |
 | [Sun Yat-sen University undergraduate thesis](sysu-undergraduate) | `china-national-standard-gb-t-7714-2015-numeric` | [中山大学本科毕业论文（设计）写作与印制规范（2027 届通知附件）](https://seit.sysu.edu.cn/article/3111) |
 | [Sun Yat-sen University Zhongshan School of Medicine doctoral thesis](sysu-medicine-doctor) | Zotero 中文样式 | [中山医学院 2026 年 9 月论文审核通知，附件7、8](https://zssom.sysu.edu.cn/article/12170) |
 | [SUSTech English-language undergraduate thesis](sustech-undergraduate-english) | `china-national-standard-gb-t-7714-2015-numeric` | [南方科技大学本科生毕业设计（论文）撰写规范与英文封面](https://sustech.edu.cn/zh/investigate-and-treat.html#graduation-project) |
+| [SWUFE Continuing Education Undergraduate Thesis](swufe-continuing-education-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [西南财经大学继续教育学院毕业（学位）论文内容与格式规范及示例（附件2、3）](https://xczx.swufe.edu.cn/info/1029/13881.htm) |
 | [Systems Engineering — Theory & Practice Submission](systems-engineering-theory-practice-cn-submission) | Zotero 中文样式 | [《系统工程理论与实践》编辑部格式规范与下载区](https://sysengi.cjoe.ac.cn/CN/column/item55.shtml) |
 | [Taiyuan University of Technology Undergraduate Thesis](tyut-undergraduate-thesis) | `gb-t-7714-2025-numeric` | [太原理工大学毕业设计（论文）撰写规范](https://math.tyut.edu.cn/info/1085/3476.htm) |
 | [Taylor & Francis Interact largeformat single-column manuscript](tandf-interact-large) | `apa` | [Taylor & Francis official Interact APA kit and author instructions](https://files.taylorandfrancis.com/InteractAPALaTeX.zip) |
@@ -574,10 +655,12 @@
 | [The Chinese Journal of Nonferrous Metals submission](chinese-journal-of-nonferrous-metals-submission) | Zotero 中文样式 | [中国有色金属学报作者投稿须知](https://ysjsxbuser.manuscriptcloud.com/showActivePage?activeId=instructionforsubmission&journalId=287e376fb0354ce8b0c937a2c7ca5595) |
 | [The Journal of Finance Submission](journal-of-finance-submission) | `journal-of-finance` | [The Journal of Finance submission rules and style](https://afajof.org/wp-content/uploads/JF_Submission_Guidelines.pdf) |
 | [The Lancet Original Research Submission](the-lancet-original-research-submission) | `american-medical-association` | [The Lancet Information for Authors](https://els-jbs-prod-cdn.jbs.elsevierhealth.com/pb/assets/raw/Lancet/authors/tl-info-for-authors.pdf) |
+| [The University of Hong Kong MPhil and PhD Thesis](hku-research-degree-thesis) | `apa` | [HKU Calendar 2026–2027: Regulations for Higher Degrees by Research](https://calendar.hku.hk/regulations-governing-the-format-binding-and-presentation-of-theses-for-higher-degrees-by-research/) |
 | [Tianjin Medical University Graduate Thesis](tmu-graduate-thesis) | Zotero 中文样式 | [天津医科大学研究生院答辩与学位申请相关材料及硕博学位论文模板](https://gs.tmu.edu.cn/2023/0224/c3124a63881/page.htm) |
 | [Tianjin Normal University MPA thesis](tjnu-mpa-thesis) | `chicago-notes-bibliography` | [天津师范大学公共管理硕士（MPA）研究生学位论文撰写要求](https://mpa.tjnu.edu.cn/info/1045/1067.htm) |
 | [Tianjin University Earth System Science Graduate Thesis](tju-earth-graduate-thesis) | `gb-t-7714-2015-numeric` | [天津大学地科院博士、硕士研究生学位论文统一格式的规定](https://earth.tju.edu.cn/ThesisTemplate.pdf) |
 | [Tianjin University of Science and Technology Undergraduate Thesis](tust-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [天津科技大学普通本科生毕业设计（论文）撰写规范](https://zdh.tust.edu.cn/docs/2024-05/2a769a7ed5594227a6b24ffa97e3a7a6.pdf) |
+| [Tianjin University Undergraduate Thesis and Design Report](tju-undergraduate-current) | `gb-t-7714-2015-numeric` | [天津大学2026届学生维护模板（按2025修订版规范）](https://github.com/OmegaAndre/TJUThesis-2026-Graduation-Bachelor/tree/6879f80f55ec252c403f18122684b875fc77a27a) |
 | [Tibet University master's and doctoral thesis](xzu-graduate-thesis) | `gb-t-7714-2015-numeric` | [西藏大学硕博论文 LaTeX 模板](https://gitee.com/ylxdxx/ZD-SS-template) |
 | [TMLR Journal Manuscript](tmlr) | `apa` | [Transactions on Machine Learning Research Author Guide](https://www.jmlr.org/tmlr/author-guide.html) |
 | [Tongji University Challenge Cup campus-selection paper](tongji-challenge-cup-paper) | `gb-t-7714-2015-numeric` | [同济大学2027“挑战杯”校内选拔赛现行通知与附件8](https://student-tjdi.tongji.edu.cn/detail.do?id=990) |
@@ -586,6 +669,7 @@
 | [Transactions of China Electrotechnical Society Chinese-language Submission](transactions-china-electrotechnical-society-cn-submission) | Zotero 中文样式 | [中国电工技术学会《电工技术学报》论文模板与写作注意事项](https://www.cesmedia.cn/xhtml/folder/19030585-1.htm) |
 | [Transactions of the CSAE research article submission](tcsae-research-article-submission) | Zotero 中文样式 | [农业工程学报编辑部投稿须知](https://nygcxb.ijournals.cn/nygcxb/site/menus/4) |
 | [Tsinghua University graduate thesis](tsinghua-graduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [清华大学研究生学位论文写作指南（2025年3月版）](https://www.dhs.tsinghua.edu.cn/wp-content/uploads/2023/12/2025032107444819.pdf) |
+| [TU Delft BSc and MSc Thesis Report](tudelft-bsc-msc-report) | `ieee` | [TU Delft institutional gallery: TU Delft report by Novanext](https://www.overleaf.com/latex/templates/tud-report/qrntwbrqpckw) |
 | [TU Delft Doctoral Dissertation](tudelft-doctoral-dissertation) | `apa` | [TU Delft Graduate School: Doctoral Regulations and January 2026 Title Page Manuals](https://www.tudelft.nl/en/ae/research/ae-graduate-school/forms-regulations-documents) |
 | [UAI 2027 Conference Manuscript](uai-conference-2027) | `apa` | [UAI 2027 official submission instructions](https://www.auai.org/uai2027/submission_instructions) |
 | [University College London Doctoral Thesis](ucl-doctoral-thesis) | `apa` | [UCL Doctoral School: Thesis preparation, submission and publishing](https://www.ucl.ac.uk/study/doctoral-school/regulations/essential-procedures-and-policies/thesis-preparation-submission-and-publishing) |
@@ -604,27 +688,35 @@
 | [University of Macau Doctoral Thesis (English)](um-doctoral-thesis-en) | `apa` | [UM Graduate School Doctoral Thesis Format r02](https://grs.um.edu.mo/wp-content/uploads/Guidelines-Governing-the-Format-of-PhD-Theses-Final.pdf) |
 | [University of Manchester PGR Research Thesis](manchester-pgr-thesis) | `apa` | [University of Manchester Presentation of Theses Policy, March 2026 §§6–9](https://documents.manchester.ac.uk/display.aspx?DocID=7420) |
 | [University of Melbourne Graduate Research Thesis](unimelb-research-thesis) | `apa` | [Preparation of Graduate Research Theses Process](https://gradresearch.unimelb.edu.au/processes/preparation-of-graduate-research-theses) |
+| [University of Michigan Rackham D.M.A. in Composition](michigan-rackham-dma-composition) | `apa` | [Rackham Graduate School: D.M.A. Formatting Guidelines](https://rackham.umich.edu/wp-content/uploads/2022/11/dma-formatting-guidelines.pdf) |
 | [University of Michigan Rackham Doctoral Dissertation](michigan-rackham-dissertation) | `apa` | [Rackham Graduate School: Doctoral Dissertation Formatting Guidelines](https://rackham.umich.edu/navigating-your-degree/formatting-guidelines/) |
 | [University of Queensland HDR Thesis](uq-hdr-thesis) | `apa` | [UQ Thesis Preliminary Pages and current format rules](https://my.uq.edu.au/node/1707/5) |
 | [University of Science and Technology of China undergraduate thesis](ustc-undergraduate-2026) | `china-national-standard-gb-t-7714-2015-numeric` | [中国科学技术大学本科毕业论文（设计）](https://www.teach.ustc.edu.cn/?attachment_id=13867) |
+| [University of Shanghai for Science and Technology Professional Master’s Thesis](usst-professional-masters-thesis) | `gb-t-7714-2015-numeric` | [上海理工大学专业学位教育中心：学位论文格式要求](https://pdec.usst.edu.cn/2026/0916/c17295a370602/page.htm) |
 | [University of Shanghai for Science and Technology undergraduate thesis](usst-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [上海理工大学本科毕业论文（设计）撰写规范及样本](https://chxy.usst.edu.cn/2026/0312/c17378a357249/page.htm) |
 | [University of Sydney Higher Degree by Research Thesis (Examination)](sydney-hdr-thesis-exam) | `apa` | [University of Sydney – Preparing your thesis](https://www.sydney.edu.au/research/graduate-research/current-students/thesis-and-examination/preparing-your-thesis.html) |
+| [University of Tokyo GraSPP Doctoral Thesis](utokyo-graspp-doctoral-thesis) | `chicago-author-date` | [The University of Tokyo GraSPP: AY2026 Guidelines for Thesis Submission](https://www.pp.u-tokyo.ac.jp/en/current-students/courses-grading/for-phd/) |
 | [University of Toronto SGS Graduate Thesis](utoronto-sgs-thesis) | `apa` | [University of Toronto SGS Producing Your Thesis and official Word template](https://www.sgs.utoronto.ca/current-students/program-completion/producing-your-thesis/) |
 | [UNSW Sydney Higher Degree Research Thesis](unsw-hdr-thesis) | `apa` | [UNSW Thesis Format Guide – 3 August 2026](https://www.unsw.edu.au/content/dam/pdfs/research/higher-degree-research/thesis-format-guide.pdf) |
 | [USENIX Two-Column Conference Paper](usenix-conference-paper) | `springer-lecture-notes-in-computer-science-alphabetical` | [USENIX Conference Paper Templates and USENIX Security 2027 Author Kit](https://www.usenix.org/conferences/author-resources/paper-templates) |
 | [USTB master’s and doctoral theses](ustb-graduate-thesis) | `gb-t-7714-2015-numeric` | [北京科技大学研究生院学位论文模板与撰写规范](https://gs.ustb.edu.cn/index.php/cms/item-view-id-3319.shtml) |
+| [USTB School of Humanities and Social Sciences Master’s Thesis](ustb-humanities-law-masters-thesis) | Zotero 中文样式 | [北京科技大学文法学院硕士学位论文模板](https://wenfa.ustb.edu.cn/xzzx/zlxz/e69768507b794e628aa4868ab77a6bf8.htm) |
 | [USTB undergraduate thesis](ustb-regular-undergraduate) | `gb-t-7714-2015-numeric` | [北京科技大学教务处当届毕业设计（论文）工作通知](https://jwc.ustb.edu.cn/tztg/dc78f7df29194c67b9c96e6b82562a2b.htm) |
+| [USTC Academic-Degree Thesis Proposal](ustc-academic-degree-proposal) | `gb-t-7714-2015-numeric` | [中国科学技术大学研究生院学术学位开题报告样表、评审表](https://gradschool.ustc.edu.cn/article/3133) |
 | [USTC IAT professional master’s thesis proposal](ustc-iat-professional-proposal) | `gb-t-7714-2015-numeric` | [先进技术研究院2026年秋季开题通知及附件1](https://iat.ustc.edu.cn/iat/x198/20261030/8164.html) |
 | [UTokyo Komaba GPEAK Doctoral Dissertation](utokyo-komaba-gpeak-doctoral) | `apa` | [UTokyo Komaba GPEAK 2026A Dissertation Guidelines and First Page](https://www.c.u-tokyo.ac.jp/eng_site/graduate/thesis/doctor/) |
 | [Water & Wastewater Engineering Manuscript Submission](water-and-wastewater-engineering-cn-submission) | `gb-t-7714-2015-numeric` | [《给水排水》官网论文模板](https://jzjs.build.com.cn/WKA/WebPublication/wkTextContent.aspx?navigationContentID=6f928c30-05ab-48c6-974d-e52d61675f5b) |
 | [Wenzhou Medical University graduate thesis](wmu-graduate-thesis) | `gb-t-7714-2015-numeric` | [温州医科大学研究生学位论文编排及打印格式要求](https://yjsy.wmu.edu.cn/info/3731/162844.htm) |
 | [Westlake University doctoral dissertation](westlake-doctoral-thesis) | `gb-t-7714-2015-numeric` | [西湖大学学位论文 LaTeX 模板 WestlakeThesis](https://ctan.org/pkg/westlakethesis) |
+| [Wheaton College Science Lab Report](wheaton-science-lab-report) | `apa` | [Wheaton College Writing Center: Lab Report in the Sciences](https://www.wheaton.edu/academics/services/writing-center/writing-resources/lab-report-in-the-sciences) |
 | [Wiley PDF Design single-column manuscript](wiley-pdf-design-single) | `ieee` | [Wiley New Journal Design download and 2026 PDF Design author guide](https://authorservices.wiley.com/author-resources/Journal-Authors/Prepare/new-journal-design.html) |
 | [Wiley PDF Design two-column manuscript](wiley-pdf-design-double) | `ieee` | [Wiley New Journal Design download and 2026 PDF Design author guide](https://authorservices.wiley.com/author-resources/Journal-Authors/Prepare/new-journal-design.html) |
+| [WTBU Non-STEM Laboratory Report](wtbu-nonstem-lab-report) | `gb-t-7714-2015-numeric` | [武汉工商学院实验教学中心：附件5 非理工科实验报告模板](https://www.wtbu.edu.cn/experiment/2024/0423/c1429a127139/page.htm) |
 | [Wuhan University journalism and communication graduate thesis](whu-journalism-graduate-thesis) | `chinese-gb7714-2005-author-date` | [武汉大学新闻与传播学院 2026 届研究生论文版式及模板](https://journal.whu.edu.cn/graduate/notice/20251218qgky) |
 | [Wuhan University of Technology graduate thesis](whut-graduate-thesis) | `gb-t-7714-2015-numeric` | [武汉理工大学学位论文（印刷）参考格式](https://github.com/lxidea/WHUT-dissertation-latex/tree/4b14674498c91d16f9b7d26ccf387dc0c39cf9b0/official-format) |
 | [Wuhan University of Technology undergraduate thesis](whut-bachelor-thesis) | Zotero 中文样式 | [武汉理工大学本科生毕业设计（论文）撰写规范](https://stle.whut.edu.cn/bks/jxwj/202412/P020241231655117071212.pdf#page=41) |
 | [XAUAT Natural Sciences Graduate Thesis](xauat-natural-science-graduate-thesis) | Zotero 中文样式 | [西建大研〔2023〕7号研究生学位论文撰写标准及模板](https://gs.xauat.edu.cn/info/1023/3637.htm) |
+| [Xi'an Jiaotong University Undergraduate Thesis](xjtu-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [西安交通大学 2026 届维护 LaTeX 与附载校本 2025 修订 Word](https://github.com/bbrroo321/XJTU_LaTeX_2026) |
 | [Xiamen University undergraduate thesis](xmu-undergraduate-thesis) | `chinese-gb7714-2005-numeric` | [厦门大学本科毕业论文（设计）规范（厦大教〔2016〕5号）](https://jwc.xmu.edu.cn/info/2301/64141.htm) |
 | [Xiangtan University Business School undergraduate thesis](xtu-business-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [湘潭大学商学院 2027 届本科毕业论文正文模板及撰写要求（附件4）](https://business.xtu.edu.cn/index.jsp?ac=view&cd=news&id=202609300001) |
 | [Xidian University Chinese academic master’s and doctoral thesis](xidian-academic-thesis-zh) | Zotero 中文样式 | [西安电子科技大学2025.01修订学位论文模板](https://gr.xidian.edu.cn/info/1047/5087.htm) |
@@ -638,15 +730,23 @@
 | [Yanshan University graduate thesis](ysu-graduate-thesis) | `gb-t-7714-2015-numeric` | [燕山大学研究生学位论文撰写规范](https://gs.ysu.edu.cn/__local/2/15/24/08012D3A912D9F0F9876ACC4F9C_58B3EE2B_147F39.pdf) |
 | [Yunnan University graduate thesis](ynu-graduate-thesis) | Zotero 中文样式 | [云南大学研究生学位论文写作规范及原始范本](https://office.ynu.edu.cn/info/1080/1701.htm) |
 | [Yunnan University undergraduate thesis](ynu-standard-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [云南大学本科毕业论文（设计）当期通知及写作规范](https://www.jwc.ynu.edu.cn/info/1009/4398.htm) |
+| [Zhangjiajie College of Jishou University Undergraduate Thesis](zjjc-2027-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [吉首大学张家界学院本科毕业论文（设计）撰写规范](https://jxkyc.zjjc.edu.cn/m99/zdwj/20261008/67587.html) |
+| [Zhaoqing University Undergraduate Thesis](zqu-undergraduate-thesis) | Zotero 中文样式 | [肇庆学院本科毕业论文（设计）写作与印制规范（2025）](https://lyxy.zqu.edu.cn/info/1066/11306.htm) |
+| [Zhejiang A&F University Landscape Architecture and Architecture Undergraduate Thesis](zafu-landscape-architecture-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [浙江农林大学风景园林与建筑学院本科毕业论文（设计）撰写规范](https://laas.zafu.edu.cn/info/1147/5276.htm) |
 | [Zhejiang Gongshang University 2027 undergraduate thesis](zjgsu-undergraduate-2027) | Zotero 中文样式 | [浙江工商大学教务处 2027 届本科毕业论文（设计）通知及正文模板](https://jww.zjgsu.edu.cn/2026/1012/c1331a232672/page.htm) |
 | [Zhejiang Gongshang University Graduate Thesis](zjgsu-graduate-thesis) | `gb-t-7714-2015-numeric` | [研究生院：《浙江工商大学研究生学位论文格式规范》及当期封面、声明](https://yjs.zjgsu.edu.cn/2019/1127/c3843a151616/page.htm) |
+| [Zhejiang Normal University Master’s Thesis](zjnu-general-masters-thesis) | `gb-t-7714-2015-numeric` | [浙江师范大学教师教育学院：硕士学位论文模板与统一封面](https://jky.zjnu.edu.cn/2025/0928/c4104a528477/page.htm) |
+| [Zhejiang Normal University MPA Thesis](zjnu-mpa-thesis) | `gb-t-7714-2015-numeric` | [浙江师范大学公共管理硕士教育中心：2026年学位论文格式及规范](https://my.zjnu.edu.cn/mpa/2026/0302/c13465a547530/page.htm) |
 | [Zhejiang Normal University undergraduate thesis (Chinese)](zjnu-undergraduate-thesis-zh) | `gb-t-7714-2015-numeric` | [浙江师范大学本科毕业论文（设计）格式规范（中文）](https://wdxy.zjnu.edu.cn/2026/0331/c11607a550357/page.htm) |
 | [Zhejiang Normal University undergraduate thesis (English)](zjnu-undergraduate-thesis-en) | `gb-t-7714-2015-numeric` | [浙江师范大学本科毕业论文（设计）格式规范（英文）](https://wdxy.zjnu.edu.cn/2026/0331/c11607a550357/page.htm) |
 | [Zhejiang University graduate thesis](zju-graduate-thesis) | `chinese-gb7714-2005-numeric` | [浙江大学研究生学位论文编写规则，2027年春季学位通知附件](https://ls.zju.edu.cn/2026/1130/c65190a3232511/page.htm) |
+| [Zhejiang University of Finance and Economics Undergraduate Thesis](zufe-2027-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [浙江财经大学本科毕业论文（设计）撰写规范](https://ds.zufe.edu.cn/info/1030/15626.htm) |
 | [Zhejiang University of Technology School of Computer Science graduate thesis](zjut-cs-graduate-thesis) | `gb-t-7714-2015-numeric` | [研究生学位论文格式规范与范例](https://cs.zjut.edu.cn/jsp/news.jsp?neId=8501) |
 | [Zhejiang University of Technology School of Physics undergraduate thesis](zjut-physics-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [毕业论文撰写规范和参考格式](https://wlxy.zjut.edu.cn/index.php/Index/file_news_read?id=9414&pid=4&mid=92) |
 | [Zhengzhou University materials science undergraduate thesis](zzu-materials-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [郑州大学本科生毕业论文（设计）工作要求](https://www5.zzu.edu.cn/jwc/info/1125/5488.htm) |
+| [Zhongnan University of Economics and Law Economics Graduate Thesis](zuel-economics-graduate-thesis) | `gb-t-7714-2015-author-date` | [中南财经政法大学《经济学部研究生学位论文规范》](https://mkszyxy.zuel.edu.cn/_upload/article/files/fe/92/c554a5c14053bb29baebfe6e70a7/38b5a8e0-e55f-46a3-9f08-8fac40b8fc6f.pdf) |
 | [Zhuangshi Submission](zhuangshi-design-journal-submission) | `gb-t-7714-2025-note` | [《装饰》杂志社投稿须知](https://www.izhsh.com.cn/about/tougaoxuzhi) |
+| [ZTBU Undergraduate Thesis Proposal](ztbu-undergraduate-proposal) | `gb-t-7714-2015-numeric` | [郑州工商学院教务处：本科开题报告表样及格式规范](https://www.ztbu.edu.cn/uploadfile/files/2023/05/06/20230506200046586001.pdf#page=96) |
 | [ZUEL academic master’s thesis in law and humanities](zuel-law-academic-master-thesis) | Zotero 中文样式 | [中南大学位字〔2017〕18 号 研究生学位论文撰写规范](https://csxy.zuel.edu.cn/_upload/article/files/10/29/f2c2e6954752a3d455f5e8f97e82/8af10034-291c-4944-a251-78407906068e.pdf) |
 
 ## 範本結構

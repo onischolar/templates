@@ -1,0 +1,171 @@
+{
+  "id": "tudelft-bsc-msc-report",
+  "name": {
+    "zh": "代尔夫特理工大学本科与硕士学位论文",
+    "en": "TU Delft BSc and MSc Thesis Report"
+  },
+  "description": {
+    "zh": "适用于代尔夫特理工大学采用报告版式的本科和硕士学位论文。",
+    "en": "For TU Delft bachelor’s and master’s theses using the report layout."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "TU Delft institutional gallery: TU Delft report by Novanext",
+    "url": "https://www.overleaf.com/latex/templates/tud-report/qrntwbrqpckw"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "msc",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "options": [
+        "bsc",
+        "msc"
+      ],
+      "optionLabels": {
+        "bsc": {
+          "zh": "理学学士",
+          "en": "Bachelor of Science"
+        },
+        "msc": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      }
+    },
+    "cover_text": {
+      "type": "string",
+      "label": {
+        "zh": "封面附加信息",
+        "en": "Cover details"
+      },
+      "multiline": true
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN，仅已分配时填写",
+        "en": "ISBN, where assigned"
+      }
+    },
+    "student_number": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "duration": {
+      "type": "string",
+      "label": {
+        "zh": "项目起止日期",
+        "en": "Project duration"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "论文委员会，每行一人（姓名｜单位｜角色）",
+        "en": "Thesis committee, one person per line (name | affiliation | role)"
+      },
+      "multiline": true
+    },
+    "defense": {
+      "type": "string",
+      "label": {
+        "zh": "公开答辩日期和时间",
+        "en": "Date and time of public defence"
+      }
+    },
+    "embargo_until": {
+      "type": "string",
+      "label": {
+        "zh": "有保密期时填写结束日期",
+        "en": "End date of embargo, if applicable"
+      }
+    },
+    "preface_date": {
+      "type": "string",
+      "label": {
+        "zh": "在序言中署名时使用的地点与日期",
+        "en": "Place and date with the preface signature"
+      }
+    },
+    "repo_url": {
+      "type": "string",
+      "label": {
+        "zh": "电子版可公开获取时填写链接",
+        "en": "Public repository URL, when available"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "上传已经制作好的 A4 封面 PDF",
+        "en": "Upload a finished A4 cover PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "inner_title": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "包含带学号和委员会的内扉页",
+        "en": "Include an inner title page with student and committee details"
+      }
+    },
+    "monochrome": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "使用黑白打印配色",
+        "en": "Use monochrome print colours"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "cover_text",
+      "isbn",
+      "student_number",
+      "duration",
+      "committee",
+      "defense",
+      "embargo_until",
+      "preface_date",
+      "repo_url",
+      "cover_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "publications",
+      "resume",
+      "declaration",
+      "preface"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography"
+  ]
+}

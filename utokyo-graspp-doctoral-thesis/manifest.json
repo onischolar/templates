@@ -1,0 +1,107 @@
+{
+  "id": "utokyo-graspp-doctoral-thesis",
+  "name": {
+    "zh": "东京大学公共政策大学院博士学位论文",
+    "en": "University of Tokyo GraSPP Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于东京大学公共政策大学院博士学位论文。",
+    "en": "For doctoral theses at the Graduate School of Public Policy, University of Tokyo."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "The University of Tokyo GraSPP: AY2026 Guidelines for Thesis Submission",
+    "url": "https://www.pp.u-tokyo.ac.jp/en/current-students/courses-grading/for-phd/"
+  },
+  "params": {
+    "title_translation": {
+      "type": "string",
+      "label": {
+        "zh": "按主标题语言填写另一语种的题名（日文或英文）",
+        "en": "Equivalent Japanese or English thesis title according to the main title language"
+      }
+    },
+    "kanji_name": {
+      "type": "string",
+      "label": {
+        "zh": "有汉字姓名时填正式汉字姓名",
+        "en": "Your registered name in kanji, where applicable"
+      }
+    },
+    "roman_name": {
+      "type": "string",
+      "label": {
+        "zh": "拉丁字母姓名；有汉字姓名时可留空",
+        "en": "Your name in the Latin alphabet (optional alongside a registered kanji name)"
+      }
+    },
+    "title_order": {
+      "type": "string",
+      "default": "en-ja",
+      "label": {
+        "zh": "题名语言顺序",
+        "en": "Thesis title language order"
+      },
+      "options": [
+        "en-ja",
+        "ja",
+        "ja-en"
+      ],
+      "optionLabels": {
+        "en-ja": {
+          "zh": "英文题名（日文题名）",
+          "en": "English title (Japanese title)"
+        },
+        "ja": {
+          "zh": "只有日文题名",
+          "en": "Japanese title only"
+        },
+        "ja-en": {
+          "zh": "日文题名（英文题名）",
+          "en": "Japanese title (English title)"
+        }
+      }
+    },
+    "abridged": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "学校已批准公开删节版，仅更改封面题签",
+        "en": "Approved abridged version (changes the cover title only)"
+      }
+    },
+    "spine": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "只导出书脊文字",
+        "en": "Export spine text only"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "kanji_name",
+      "roman_name"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "publications",
+      "resume",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ]
+}

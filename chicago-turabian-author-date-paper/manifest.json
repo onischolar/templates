@@ -1,0 +1,85 @@
+{
+  "id": "chicago-turabian-author-date-paper",
+  "name": {
+    "zh": "Chicago 作者–年份制学生论文",
+    "en": "Chicago/Turabian author–date student paper"
+  },
+  "description": {
+    "zh": "适用于采用 Chicago 作者–年份引文体例的学生课程论文。",
+    "en": "For student papers that use Chicago author–date citations."
+  },
+  "class": "article",
+  "category": "coursework",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "University of Chicago Press: Turabian Student Paper–Formatting Tip Sheets",
+    "url": "https://www.chicagomanualofstyle.org/turabian/Student-Tip-Sheets.html"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题（使用英文标题式大小写）",
+        "en": "Subtitle in headline-style capitalization"
+      }
+    },
+    "course": {
+      "type": "string",
+      "label": {
+        "zh": "课程名称及编号",
+        "en": "Course name and number"
+      }
+    },
+    "instructor": {
+      "type": "string",
+      "label": {
+        "zh": "授课教师",
+        "en": "Instructor name"
+      }
+    },
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "学校名称（课程需要时填写）",
+        "en": "Institution (if requested)"
+      }
+    },
+    "due_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Due date"
+      }
+    },
+    "contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "教师要求时添加目录",
+        "en": "Include contents if required"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "course",
+      "instructor",
+      "institution",
+      "due_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-19"
+}

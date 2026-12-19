@@ -1,0 +1,117 @@
+{
+  "id": "stanford-axess-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "斯坦福大学 Axess 博士／工程师学位论文",
+    "en": "Stanford University Axess Dissertation or Engineer Thesis"
+  },
+  "description": {
+    "zh": "适用于通过斯坦福大学 Axess 提交的博士学位论文和工程师学位论文。",
+    "en": "For PhD dissertations and Engineer theses submitted through Stanford University’s Axess."
+  },
+  "reference": {
+    "label": "Stanford Registrar: format requirements and PhD / Engineer title-page samples",
+    "url": "https://studentservices.stanford.edu/my-academics/earn-my-degree/graduate-degree-progress/dissertations-and-theses/prepare-your-work-0"
+  },
+  "params": {
+    "department": {
+      "label": {
+        "zh": "正式院系或项目（不要重复 Department of）",
+        "en": "Department/program (exclude phrase Department of)"
+      },
+      "type": "string"
+    },
+    "submission_date": {
+      "label": {
+        "zh": "送交注册处的真实月份和年份",
+        "en": "Actual Registrar submission month and year"
+      },
+      "type": "string"
+    },
+    "is_program": {
+      "label": {
+        "zh": "以 Program in 开头",
+        "en": "Use Program in on title page"
+      },
+      "type": "boolean",
+      "default": false
+    },
+    "double_spacing": {
+      "label": {
+        "zh": "正文双倍行距",
+        "en": "Double line spacing"
+      },
+      "type": "boolean",
+      "default": false
+    },
+    "recto_sections": {
+      "label": {
+        "zh": "双面模式各节从右页开始",
+        "en": "Start sections on the right in double-sided mode"
+      },
+      "type": "boolean",
+      "default": false
+    },
+    "degree_type": {
+      "type": "string",
+      "options": [
+        "PhD",
+        "Engineer"
+      ],
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      }
+    },
+    "type_size": {
+      "type": "string",
+      "options": [
+        "12",
+        "11",
+        "10"
+      ],
+      "label": {
+        "zh": "正文字号（磅）",
+        "en": "Body type size in points"
+      }
+    },
+    "list_tables": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "生成表目录",
+        "en": "Include list of tables"
+      }
+    },
+    "list_illustrations": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "生成插图目录",
+        "en": "Include list of illustrations"
+      }
+    },
+    "twoside": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "双面排版（交替装订边）",
+        "en": "Two-sided margins"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department",
+      "submission_date"
+    ],
+    "privateSlots": [
+      "preface",
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "shisu-french-literature-graduate-thesis",
+  "name": {
+    "zh": "上海外国语大学法语语言文学研究生学位论文",
+    "en": "Shanghai International Studies University French Language and Literature Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于上海外国语大学法语语言文学硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations in French Language and Literature at Shanghai International Studies University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "上海外国语大学研究生院：《研究生学位论文格式规范指导（法语语言文学）》",
+    "url": "https://graduate.shisu.edu.cn/_upload/article/34/80/bd4949214d11ab764fb3259a644c/994a82c4-a232-4ae2-8f32-6361a426368d.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "default": "master",
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "法文副标题",
+        "en": "French subtitle"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "法文导师称谓及姓名",
+        "en": "Supervisor’s French title and name"
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "法文答辩日期",
+        "en": "Defense date in French"
+      }
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "每行一位答辩委员：姓名｜介绍",
+        "en": "One jury member per line: name | description"
+      },
+      "multiline": true
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "上传学校发放的封面 PDF",
+        "en": "Upload the official issued cover PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "defense_date",
+      "jury",
+      "cover_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "resume",
+      "funding",
+      "author-contributions",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ]
+}

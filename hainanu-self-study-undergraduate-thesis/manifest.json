@@ -1,0 +1,93 @@
+{
+  "id": "hainanu-self-study-undergraduate-thesis",
+  "name": {
+    "zh": "海南大学自学考试本科毕业论文",
+    "en": "Hainan University Self-study Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于海南大学高等教育自学考试本科毕业论文及毕业设计。",
+    "en": "For Hainan University undergraduate theses and graduation designs in the higher-education self-study programme."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "海南大学继续教育学院：毕业论文（设计）排版打印格式",
+    "url": "https://hd.hainanu.edu.cn/jxjy/info/1017/1488.htm"
+  },
+  "params": {
+    "exam_id": {
+      "type": "string",
+      "label": {
+        "zh": "准考证号",
+        "en": "Examination registration number"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission year and month"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "default": "humanities",
+      "options": [
+        "humanities",
+        "stem"
+      ],
+      "label": {
+        "zh": "学科类别",
+        "en": "Discipline"
+      },
+      "optionLabels": {
+        "humanities": {
+          "zh": "文科",
+          "en": "Humanities"
+        },
+        "stem": {
+          "zh": "理工农科",
+          "en": "Science, engineering and agriculture"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "exam_id",
+      "supervisor",
+      "date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "notes",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

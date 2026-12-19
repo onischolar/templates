@@ -1,0 +1,172 @@
+{
+  "id": "dlmu-graduate-thesis",
+  "name": {
+    "zh": "大连海事大学研究生学位论文",
+    "en": "Dalian Maritime University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于大连海事大学按校级通用规范撰写的博士、学术硕士和专业学位硕士论文。",
+    "en": "For Dalian Maritime University doctoral, academic master’s and professional master’s theses under the university-wide format."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "大连海事大学研究生院：研究生学位论文／毕业论文撰写规范",
+    "url": "https://grs.dlmu.edu.cn/info/1146/6511.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文题名",
+        "en": "English thesis title"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree category"
+      },
+      "default": "academic-master",
+      "options": [
+        "academic-master",
+        "professional-master",
+        "doctor"
+      ]
+    },
+    "degree_name": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "授予学位全称（如理学硕士）",
+        "en": "Full degree name, such as Master of Science"
+      }
+    },
+    "field_name": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学科专业／工程领域",
+        "en": "Discipline or engineering field"
+      }
+    },
+    "engineering": {
+      "type": "boolean",
+      "setup": true,
+      "label": {
+        "zh": "工程类专业：封面把「学科专业」改为「工程领域」",
+        "en": "Use Engineering Field on an engineering professional master's cover"
+      },
+      "default": false
+    },
+    "student_id": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号（匿名稿不印）",
+        "en": "Student number (not printed in review)"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "导师姓名、职称（导师组按校规填写前两位）",
+        "en": "Supervisor names and ranks (up to the first two in a supervisory group)"
+      }
+    },
+    "school": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "培养单位（填写学院全称）",
+        "en": "Full training school name"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "答辩时间（年、月）",
+        "en": "Defense month and year"
+      }
+    },
+    "security": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "密级、定密时间及保密年限（公开留空）",
+        "en": "Security level, classification date and duration (leave blank when public)"
+      }
+    },
+    "innovation": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "博士创新点摘要（一行一项）",
+        "en": "Doctoral contributions, one innovation per line"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "上传校版原创性及授权声明的签字 PDF",
+        "en": "Upload official signed originality and authorization PDF"
+      },
+      "kind": "asset-pdf"
+    },
+    "declaration_pdf_pages": {
+      "type": "number",
+      "setup": true,
+      "label": {
+        "zh": "声明 PDF 页数",
+        "en": "Number of pages in signed declaration PDF"
+      },
+      "default": 1
+    },
+    "print_twoside": {
+      "type": "boolean",
+      "setup": true,
+      "label": {
+        "zh": "双面印刷版（主要部分从右页起）",
+        "en": "Double-sided print layout (major parts open on right pages)"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "notation",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "resume",
+    "publications"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "school",
+      "date",
+      "security",
+      "declaration_pdf",
+      "declaration_pdf_pages"
+    ],
+    "privateSlots": [
+      "resume",
+      "publications",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

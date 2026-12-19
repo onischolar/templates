@@ -1,0 +1,230 @@
+{
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "id": "hrbeu-academic-graduate-thesis",
+  "name": {
+    "zh": "哈尔滨工程大学学术硕博学位论文",
+    "en": "Harbin Engineering University Academic Thesis"
+  },
+  "description": {
+    "zh": "适用于哈尔滨工程大学学术硕士、博士学位论文。",
+    "en": "For academic master’s and doctoral theses at Harbin Engineering University."
+  },
+  "reference": {
+    "label": "哈尔滨工程大学研究生学位论文撰写规范",
+    "url": "https://yjsy.hrbeu.edu.cn/2026/0122/c11369a345500/page.htm"
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "class_index": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "Classified index"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "国际十进分类法号",
+        "en": "U.D.C."
+      }
+    },
+    "secret": {
+      "type": "string",
+      "label": {
+        "zh": "密级及正本/副本",
+        "en": "Confidentiality and copy designation"
+      }
+    },
+    "copy_number": {
+      "type": "string",
+      "label": {
+        "zh": "编号",
+        "en": "Copy identifier"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学位的学科门类（如工学）",
+        "en": "Academic degree field"
+      }
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "授予学位的英文全称",
+        "en": "English degree designation"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名、职称",
+        "en": "Supervisor and professional title"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师英文姓名、职称",
+        "en": "Supervisor and title in English"
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学科、专业名称",
+        "en": "Specialty"
+      }
+    },
+    "programme_en": {
+      "type": "string",
+      "label": {
+        "zh": "学科、专业英文名称",
+        "en": "Specialty in English"
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "所在单位",
+        "en": "Organizational unit"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "研究生英文姓名",
+        "en": "Author’s English name"
+      }
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月",
+        "en": "Cover year and month"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      }
+    },
+    "submission_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期（英文）",
+        "en": "Submission date in English"
+      }
+    },
+    "defense_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期（英文）",
+        "en": "Defense date in English"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的原创性及授权使用声明 PDF",
+        "en": "Signed originality and authorization PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "学术硕士",
+          "en": "Academic master’s"
+        },
+        "doctor": {
+          "zh": "学术博士",
+          "en": "Academic doctoral"
+        }
+      },
+      "default": "master",
+      "setup": true,
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree category"
+      }
+    },
+    "duplex": {
+      "type": "boolean",
+      "default": false,
+      "setup": true,
+      "label": {
+        "zh": "双面印刷（奇偶页分别设置页眉）",
+        "en": "Double-sided printing (alternating running headers)"
+      }
+    },
+    "list_figures": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "生成插图清单",
+        "en": "Include list of figures"
+      }
+    },
+    "list_tables": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "生成附表清单",
+        "en": "Include list of tables"
+      }
+    },
+    "declaration_pages": {
+      "type": "number",
+      "default": 1,
+      "setup": true,
+      "label": {
+        "zh": "签署件实际 PDF 总页数",
+        "en": "Actual page count of the signed declaration PDF"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "supervisor_en",
+      "author_en",
+      "unit",
+      "secret",
+      "copy_number",
+      "declaration_pdf",
+      "declaration_pages"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "vita"
+    ]
+  }
+}

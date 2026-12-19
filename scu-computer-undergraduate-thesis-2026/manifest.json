@@ -1,0 +1,156 @@
+{
+  "id": "scu-computer-undergraduate-thesis-2026",
+  "name": {
+    "zh": "四川大学计算机学院本科毕业论文（设计）",
+    "en": "Sichuan University Computer Science Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于四川大学计算机学院 2026 届本科毕业论文（设计）。",
+    "en": "For 2026 undergraduate theses and design reports at the School of Computer Science, Sichuan University."
+  },
+  "reference": {
+    "label": "四川大学计算机学院2026届Word范本及学生维护的LaTeX复核参考",
+    "url": "https://github.com/DavidZHY/SCU-Undergraduate-Thesis-Template/tree/f1ecd22aa3703addcbf95287d76ffd8af2edb6af"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "params": {
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "专业英文名",
+        "en": "Major in English"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Cohort"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Adviser"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "学生英文名",
+        "en": "Student name in English"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文名",
+        "en": "Adviser name in English"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题名",
+        "en": "English title"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题（长题时填写）",
+        "en": "Short running title for a long headline"
+      }
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "封面日期（中文大写）",
+        "en": "Cover date in Chinese"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的声明和使用授权书 PDF（按院系要求提供）",
+        "en": "Signed declarations and licence PDF when required"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "ai_statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校 AI 工具使用声明 PDF（如适用，按要求签署后导入）",
+        "en": "Signed university AI disclosure PDF if applicable"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "declaration_pages": {
+      "type": "number",
+      "default": 1,
+      "setup": true,
+      "label": {
+        "zh": "签署的声明与授权书 PDF 实际总页数",
+        "en": "Actual page count of the signed declaration and authorization PDF"
+      }
+    },
+    "ai_statement_pages": {
+      "type": "number",
+      "default": 1,
+      "setup": true,
+      "label": {
+        "zh": "AI 使用声明 PDF 实际总页数",
+        "en": "Actual page count of the AI disclosure PDF"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "school",
+      "major",
+      "major_en",
+      "student_id",
+      "cohort",
+      "advisor",
+      "author_en",
+      "advisor_en",
+      "declaration_pdf",
+      "ai_statement_pdf",
+      "declaration_pages",
+      "ai_statement_pages"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "authorization",
+      "ai-disclosure"
+    ]
+  }
+}

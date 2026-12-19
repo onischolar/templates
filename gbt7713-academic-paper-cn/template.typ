@@ -1,0 +1,88 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+
+#let oni-template(meta: (:), slots: (:)) = {
+  show: oni-academic-defaults
+  let val(k) = meta.at(k, default: "")
+  let lead = 5.2pt
+  let authors = if meta.is_blind { () } else { meta.authors }
+  let units = authors.map(a => a.at("affiliation", default: "")).filter(u => u != "").dedup()
+  let named(key, label) = {
+    let v = val(key)
+    if not meta.is_blind and v != "" {
+      block(above: 4pt, text(size: 9pt)[#label#v])
+    }
+  }
+  let summary(label, body, face: zh-serif) = block(above: 6pt, {
+    set par(leading: 4pt, spacing: 4pt, first-line-indent: 0pt)
+    set text(font: face, size: 9pt)
+    [#text(font: zh-sans, weight: "bold", label)#body]
+  })
+  set document(title: meta.title, author: authors.map(a => a.name))
+  set page(paper: "a4", margin: 24mm, numbering: "1", number-align: bottom + center)
+  set text(font: zh-serif, size: 10.5pt, lang: meta.lang_code, top-edge: .9em, bottom-edge: 0pt)
+  set par(leading: lead, spacing: lead, first-line-indent: (amount: 2em, all: true), justify: true)
+  {
+    set par(leading: 5pt, spacing: 5pt, first-line-indent: 0pt)
+    align(center, {
+      block(sticky: true, below: 8pt, text(font: zh-sans, size: 18pt, weight: "bold", meta.title))
+      if authors.len() > 0 {
+        let names = authors.map(a => {
+          let i = units.position(u => u == a.at("affiliation", default: ""))
+          [#a.name#if units.len() > 1 and i != none { super(str(i + 1)) }]
+        })
+        block(below: 4pt, text(font: zh-kai, size: 12pt, names.join([、])))
+      }
+      if units.len() == 1 { block(text(size: 9pt)[（#units.first()）]) }
+      if units.len() > 1 {
+        block(text(size: 9pt, units.enumerate().map(((i, u)) => [#(i + 1). #u]).join([；])))
+      }
+    })
+    if "abstract" in slots { summary([摘要：], slots.abstract, face: zh-fangsong) }
+    if meta.keywords_list.len() > 0 { summary([关键词：], meta.keywords_list.join("；"), face: zh-fangsong) }
+    if val("classification") != "" { summary([分类号：], val("classification")) }
+    named("funding", [基金项目：])
+    named("correspondence", [通信作者：])
+    if val("title_en") != "" {
+      align(center, block(above: 12pt, text(font: zh-sans, size: 14pt, weight: "bold", val("title_en"))))
+    }
+    if not meta.is_blind and val("author_line_en") != "" {
+      align(center, block(text(size: 10.5pt, val("author_line_en"))))
+    }
+    if not meta.is_blind and val("affiliation_line_en") != "" {
+      align(center, block(text(size: 9pt, val("affiliation_line_en"))))
+    }
+    if "abstract-en" in slots { summary([Abstract: ], slots.at("abstract-en")) }
+    if val("keywords_en") != "" { summary([Keywords: ], val("keywords_en")) }
+  }
+
+  set heading(numbering: "1.1")
+  show heading: set text(font: zh-sans, size: 10.5pt, weight: "bold")
+  show heading: set par(first-line-indent: 0pt, justify: false)
+  show heading: set block(above: 10pt, below: 5pt)
+  show heading.where(level: 1): set text(size: 12pt)
+  show figure.where(kind: image): set figure(supplement: [图])
+  show figure.where(kind: table): set figure(supplement: [表])
+  set figure.caption(separator: [　])
+  show figure.caption: set text(font: zh-sans, size: 9pt, weight: "bold")
+  show figure.caption: set par(leading: 4pt, spacing: 4pt, first-line-indent: 0pt)
+  show figure.caption: set align(center)
+  show table: set text(size: 9pt)
+  show table: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
+  show footnote.entry: set text(size: 9pt)
+  if "introduction" in slots {
+    heading(numbering: none)[0　引言]
+    slots.introduction
+    counter(heading).update(0)
+  }
+  slots.body
+  if not meta.is_blind and "acknowledgements" in slots {
+    heading(numbering: none)[致谢]
+    text(font: zh-kai, slots.acknowledgements)
+  }
+  if slots.bibliography not in (none, []) {
+    heading(numbering: none)[参考文献]
+    render-bib(slots.bibliography, size: 9pt, leading: 4pt, entry-spacing: 4pt, hanging-indent: 16pt)
+  }
+  if "appendix" in slots { heading(numbering: none)[附录 A]; slots.appendix }
+}

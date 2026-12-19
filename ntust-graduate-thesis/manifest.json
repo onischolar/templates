@@ -1,0 +1,234 @@
+{
+  "id": "ntust-graduate-thesis",
+  "name": {
+    "zh": "國立臺灣科技大學碩博士學位論文",
+    "en": "National Taiwan University of Science and Technology Graduate Thesis"
+  },
+  "description": {
+    "zh": "適用於國立臺灣科技大學採用校級通用體例的碩士及博士學位論文。",
+    "en": "For master’s and doctoral theses following NTUST’s university-wide guidelines."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國立臺灣科技大學博碩士學位論文撰寫要點",
+    "url": "https://mba.ntust.edu.tw/var/file/13/1013/img/3511/311074754.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位類別",
+        "en": "Degree category"
+      },
+      "default": "masters",
+      "options": [
+        "masters",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "輸出內容",
+        "en": "Output"
+      },
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "jacket",
+        "spine"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "論文電子版",
+          "en": "Electronic thesis"
+        },
+        "jacket": {
+          "zh": "彩色封面",
+          "en": "Coloured cover"
+        },
+        "spine": {
+          "zh": "書背",
+          "en": "Spine"
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "正文語言",
+        "en": "Main language"
+      },
+      "default": "zh",
+      "options": [
+        "zh",
+        "en"
+      ],
+      "optionLabels": {
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      }
+    },
+    "other_title": {
+      "type": "string",
+      "label": {
+        "zh": "另一語言的論文題目",
+        "en": "Title in the other language"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所別（中文）",
+        "en": "Department (Chinese)"
+      }
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "系所別（英文）",
+        "en": "Department (English)"
+      }
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "研究生姓名的另一語言寫法",
+        "en": "Author name in the other language"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授（中文）",
+        "en": "Advisor (Chinese)"
+      }
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授（英文）",
+        "en": "Advisor (English)"
+      }
+    },
+    "date_zh": {
+      "type": "string",
+      "label": {
+        "zh": "審定完成年月（中文，例如中華民國一一五年六月）",
+        "en": "Approval month (Chinese)"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "審定完成年月（英文，例如 June 2026）",
+        "en": "Approval month (English)"
+      }
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "書背的畢業學年度（阿拉伯數字）",
+        "en": "Graduation year for the spine (digits)"
+      }
+    },
+    "spine_width": {
+      "type": "number",
+      "label": {
+        "zh": "書背寬度（毫米）",
+        "en": "Spine width in millimetres"
+      },
+      "default": 16
+    },
+    "recommendation_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "校務系統簽署版指導教授推薦書（單頁 PDF）",
+        "en": "Signed supervisor recommendation from university portal (one-page PDF)"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "approval_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "校務系統簽署版考試委員審定書（單頁 PDF）",
+        "en": "Signed exam committee approval from university portal (one-page PDF)"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "中文字體",
+        "en": "Chinese typeface"
+      },
+      "default": "kai",
+      "options": [
+        "kai",
+        "song"
+      ],
+      "optionLabels": {
+        "kai": {
+          "zh": "標楷體",
+          "en": "Kai"
+        },
+        "song": {
+          "zh": "新細明體",
+          "en": "Ming"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字號",
+        "en": "Main text size"
+      },
+      "default": "12",
+      "options": [
+        "12",
+        "13"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 點",
+          "en": "12 pt"
+        },
+        "13": {
+          "zh": "13 點",
+          "en": "13 pt"
+        }
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "系所核准的外封面（單頁 PDF）",
+        "en": "Department-approved outer cover (one-page PDF)"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "id": "fjnu-graduate-thesis",
+  "name": {
+    "zh": "福建师范大学研究生学位论文",
+    "en": "Fujian Normal University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于福建师范大学博士、学术硕士和非艺术硕士专业学位论文。",
+    "en": "For doctoral, academic master’s and non-MFA professional master’s theses at Fujian Normal University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "福建师范大学研究生院：研究生学位论文基本要求与书写格式（修订）",
+    "url": "https://yjsy.fjnu.edu.cn/f5/dd/c4251a194013/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "图书分类号",
+        "en": "Library classification"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "security": {
+      "type": "string",
+      "label": {
+        "zh": "密级（公开则留空）",
+        "en": "Security classification (leave empty if public)"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名",
+        "en": "Supervisor"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline and major"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "study_mode": {
+      "type": "string",
+      "label": {
+        "zh": "学习方式",
+        "en": "Study mode"
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "School"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交时间",
+        "en": "Submission date"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "上传校版原创性声明与使用授权声明签字 PDF",
+        "en": "Upload official signed originality and authorization PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "defense_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "上传校版答辩委员会签名表 PDF",
+        "en": "Upload official signed defense committee sheet PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "declaration_pdf_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "声明 PDF 页数",
+        "en": "Number of pages in the PDF"
+      }
+    },
+    "defense_pdf_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "答辩表 PDF 页数",
+        "en": "Number of pages in the PDF"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      },
+      "default": "academic-master",
+      "options": [
+        "academic-master",
+        "professional-master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "academic-master": {
+          "zh": "学术硕士",
+          "en": "Academic master"
+        },
+        "professional-master": {
+          "zh": "专业硕士（艺术硕士除外）",
+          "en": "Professional master (except MFA)"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "security",
+      "supervisor",
+      "school",
+      "date",
+      "declaration_pdf",
+      "defense_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "defense",
+      "publications",
+      "acknowledgements",
+      "resume",
+      "funding",
+      "author-contributions"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography",
+    "publications",
+    "acknowledgements",
+    "index",
+    "resume"
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "id": "zuel-economics-graduate-thesis",
+  "name": {
+    "zh": "中南财经政法大学经济学部研究生学位论文",
+    "en": "Zhongnan University of Economics and Law Economics Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于中南财经政法大学经济学部的硕士与博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations in the Economics Division at Zhongnan University of Economics and Law."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "reference": {
+    "label": "中南财经政法大学《经济学部研究生学位论文规范》",
+    "url": "https://mkszyxy.zuel.edu.cn/_upload/article/files/fe/92/c554a5c14053bb29baebfe6e70a7/38b5a8e0-e55f-46a3-9f08-8fac40b8fc6f.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "academic",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "options": [
+        "academic",
+        "professional",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "academic": {
+          "zh": "学术硕士",
+          "en": "Academic master"
+        },
+        "professional": {
+          "zh": "专业硕士",
+          "en": "Professional master"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "国际十进分类号",
+        "en": "Universal Decimal Classification"
+      }
+    },
+    "file_number": {
+      "type": "string",
+      "label": {
+        "zh": "档案编号，归档时由培养单位填写",
+        "en": "Archive number (completion by the academic unit)"
+      }
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "经审批的密级及保密年限",
+        "en": "Approved designation and confidentiality term"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "Academic unit"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称；专业学位填校内导师",
+        "en": "Supervisor name and title, internal supervisor for a professional master’s degree"
+      }
+    },
+    "external_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师，仅专业学位填写",
+        "en": "External supervisor, for a professional master’s degree"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类；专业学位填写类别全称",
+        "en": "Discipline or full category of professional degree"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Degree programme"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research concentration"
+      }
+    },
+    "admission": {
+      "type": "string",
+      "label": {
+        "zh": "以汉字填写入学年月",
+        "en": "Enrollment year and month, in Chinese characters"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "以汉字填写成文年月日",
+        "en": "Thesis date, in Chinese characters"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "外文题目",
+        "en": "Title in English"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "外文姓名",
+        "en": "Name in English"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "外文月份与阿拉伯数字年份",
+        "en": "English month and numeric year"
+      }
+    },
+    "signed_forms": {
+      "type": "string",
+      "label": {
+        "zh": "上传签字后的原版独创性及授权声明 PDF（一页）",
+        "en": "Upload the original signed one-page originality and authorization declaration PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "figure_list": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "附加图和表目录",
+        "en": "Include lists of figures and tables"
+      }
+    },
+    "spine": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "仅导出书脊",
+        "en": "Export spine only"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "file_number",
+      "confidentiality",
+      "college",
+      "supervisor",
+      "external_supervisor",
+      "admission",
+      "date",
+      "author_en",
+      "date_en",
+      "signed_forms"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications",
+      "resume",
+      "funding"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "publications",
+    "appendix",
+    "acknowledgements"
+  ]
+}

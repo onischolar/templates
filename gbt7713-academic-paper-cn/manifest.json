@@ -1,0 +1,99 @@
+{
+  "id": "gbt7713-academic-paper-cn",
+  "name": {
+    "en": "Chinese Academic Paper (GB/T 7713.2)",
+    "zh": "学术论文投稿通用稿（GB/T 7713.2）"
+  },
+  "description": {
+    "en": "For Chinese academic manuscripts organized according to GB/T 7713.2–2022 and using GB/T 7714 numbered references.",
+    "zh": "适用于按 GB/T 7713.2—2022 编写、按 GB/T 7714 顺序编码引用的中文学术投稿稿。"
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "国家标准 GB/T 7713.2—2022 学术论文编写规则",
+    "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=0B963916637B8F34B295FCF4A51A1BE5"
+  },
+  "class": "article",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "English title",
+        "zh": "英文题名"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Classification code (if required by venue)",
+        "zh": "分类号（刊物需要时填写）"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Funding information",
+        "zh": "基金资助"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Corresponding author and contact",
+        "zh": "通信作者及联系方式"
+      }
+    },
+    "author_line_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文作者署名（具名时）",
+        "en": "English author names (named output only)"
+      }
+    },
+    "affiliation_line_en": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "英文单位与通信信息（具名时）",
+        "en": "English affiliations and contact (named output only)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "author_line_en",
+      "affiliation_line_en"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

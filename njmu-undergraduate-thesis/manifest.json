@@ -1,0 +1,104 @@
+{
+  "id": "njmu-undergraduate-thesis",
+  "name": {
+    "zh": "南京医科大学本科毕业论文（设计）",
+    "en": "Nanjing Medical University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于南京医科大学非外语类专业本科毕业论文及设计。",
+    "en": "For undergraduate theses and graduation projects outside foreign-language programs at Nanjing Medical University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南京医科大学学位论文撰写格式",
+    "url": "https://gwxy.njmu.edu.cn/2024/0611/c9391a265753/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院名称",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline or program"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期（填写完整年月日）",
+        "en": "Full defense date"
+      }
+    },
+    "proof_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "经签署的承诺书 PDF",
+        "en": "Signed integrity pledge PDF"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "advisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor’s title"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English dissertation title"
+      }
+    },
+    "duplex": {
+      "type": "boolean",
+      "default": true,
+      "setup": true,
+      "label": {
+        "zh": "双面印刷（摘要从右页开始）",
+        "en": "Double-sided printing (abstract begins on the right page)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_rank",
+      "department",
+      "proof_pdf",
+      "date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "publications",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "cup-beijing-continuing-undergraduate-thesis",
+  "name": {
+    "zh": "中国石油大学（北京）继续教育本科毕业论文",
+    "en": "China University of Petroleum (Beijing) Continuing Education Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于中国石油大学（北京）继续教育本科毕业论文。",
+    "en": "For continuing-education undergraduate theses and graduation designs at China University of Petroleum (Beijing)."
+  },
+  "lang": "zh-CN",
+  "class": "thesis",
+  "category": "thesis",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%89.csl",
+  "reference": {
+    "label": "学校现行学位论文写作格式样本",
+    "url": "https://www.cup.edu.cn/wljxjy/tzgg/7276a3ed19da480e9a7b6b6a4d45aafc.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Program"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      }
+    },
+    "design": {
+      "type": "boolean",
+      "label": {
+        "zh": "毕业设计（未选为毕业论文）",
+        "en": "Graduation design (otherwise thesis)"
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "foreword",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

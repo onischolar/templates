@@ -1,0 +1,206 @@
+{
+  "id": "ntu-singapore-mae-coursework-msc-dissertation",
+  "name": {
+    "zh": "南洋理工大學機械與航太工程學院授課型碩士論文",
+    "en": "NTU Singapore MAE Coursework MSc Dissertation"
+  },
+  "description": {
+    "zh": "適用於新加坡南洋理工大學機械與航太工程學院須提交論文的授課型理學碩士課程。",
+    "en": "For MSc coursework dissertations in the School of Mechanical and Aerospace Engineering at Nanyang Technological University, Singapore."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "NTU Singapore MAE Guidelines for Students Writing MSc Dissertations",
+    "url": "https://www.ntu.edu.sg/media/docs/librariesprovider122/curriculum/guidelines-for-students-writing-msc-dissertations(v-2_250226).pdf?Status=Master"
+  },
+  "params": {
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "理學碩士課程正式名稱（英文）",
+        "en": "Official MSc programme title in English"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "封面年份（西元）",
+        "en": "Cover year"
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body line spacing"
+      },
+      "default": "one_and_half",
+      "options": [
+        "one_and_half",
+        "double"
+      ],
+      "optionLabels": {
+        "one_and_half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "雙倍",
+          "en": "Double"
+        }
+      }
+    },
+    "pagination": {
+      "type": "string",
+      "label": {
+        "zh": "頁碼安排",
+        "en": "Pagination"
+      },
+      "default": "final",
+      "options": [
+        "final",
+        "example"
+      ],
+      "optionLabels": {
+        "final": {
+          "zh": "定稿：連續阿拉伯數字",
+          "en": "Final: continuous Arabic folios"
+        },
+        "example": {
+          "zh": "Appendix B 範例：前置小寫羅馬、正文自 1 起",
+          "en": "Appendix B example: Roman front, Arabic body from 1"
+        }
+      }
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "如實選擇 AI 揭露選項（未選不代寫）",
+        "en": "Select the factual AI disclosure (no declaration by default)"
+      },
+      "default": "unset",
+      "options": [
+        "unset",
+        "A",
+        "B",
+        "C",
+        "BC"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未填",
+          "en": "Not supplied"
+        },
+        "A": {
+          "zh": "A：未使用",
+          "en": "A: not used"
+        },
+        "B": {
+          "zh": "B：協助文字或探索",
+          "en": "B: writing or exploration"
+        },
+        "C": {
+          "zh": "C：研究方法不可或缺",
+          "en": "C: essential to research methods"
+        },
+        "BC": {
+          "zh": "B 及 C",
+          "en": "B and C"
+        }
+      }
+    },
+    "ai_tool": {
+      "type": "string",
+      "label": {
+        "zh": "B：工具名稱與版本",
+        "en": "B: tool name and version"
+      }
+    },
+    "ai_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "B：補充用途（若有）",
+        "en": "B: other uses, if applicable"
+      }
+    },
+    "ai_research_tool": {
+      "type": "string",
+      "label": {
+        "zh": "C：研究方法工具名稱與版本",
+        "en": "C: tool name and version used in the methods"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授正式姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "published_material": {
+      "type": "string",
+      "label": {
+        "zh": "論文使用本人已發表材料情況（如實選擇）",
+        "en": "Published material declaration"
+      },
+      "default": "unset",
+      "options": [
+        "unset",
+        "none",
+        "listed"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未填",
+          "en": "Not supplied"
+        },
+        "none": {
+          "zh": "未使用本人已發表或獲錄用材料",
+          "en": "No published or accepted materials"
+        },
+        "listed": {
+          "zh": "使用，請填 Authorship Attribution 區",
+          "en": "Included: enter details in the attribution section"
+        }
+      }
+    },
+    "attribution_pages": {
+      "type": "number",
+      "label": {
+        "zh": "已簽署作者貢獻聲明的頁數",
+        "en": "Number of pages in the signed attribution PDF"
+      },
+      "default": 1
+    },
+    "originality_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的原創及 AI 揭露聲明（PDF）",
+        "en": "Signed Statement of Originality with AI disclosure (PDF)"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "supervisor_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已簽署的指導教授聲明（PDF）",
+        "en": "Signed Supervisor Declaration Statement (PDF)"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "attribution_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已簽署的作者貢獻聲明（PDF）",
+        "en": "Signed Authorship Attribution Statement (PDF)"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "polyu-eie-msc-dissertation",
+  "name": {
+    "zh": "香港理工大学电子及资讯工程理学硕士论文",
+    "en": "PolyU MSc in Electronic and Information Engineering Dissertation"
+  },
+  "description": {
+    "zh": "适用于香港理工大学电子及资讯工程理学硕士（46011）学位论文的送审稿和终稿。",
+    "en": "For examination and final MSc in Electronic and Information Engineering dissertations (programme 46011) at The Hong Kong Polytechnic University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "PolyU MSc EIE 2026–27 Programme Requirement Document: Appendix II §4",
+    "url": "https://www.polyu.edu.hk/eee/-/media/department/eee/content/study/programme-documents/msc/msc_eie_46011_prd_2026-27.pdf?hash=948085D5516891997DCCDEE5BD61616D&rev=941d21951f5f4485b6afa5376e1c45f2#page=133"
+  },
+  "slotOrder": [
+    "declaration",
+    "dedication",
+    "abstract",
+    "publications",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "conclusion",
+    "recommendations",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "declaration_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "dedication",
+      "publications",
+      "acknowledgements"
+    ]
+  },
+  "params": {
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "论文阶段",
+        "en": "Submission stage"
+      },
+      "options": [
+        "exam",
+        "final"
+      ],
+      "optionLabels": {
+        "exam": {
+          "zh": "首次送审稿",
+          "en": "Initial examination submission"
+        },
+        "final": {
+          "zh": "终稿",
+          "en": "Approved final dissertation"
+        }
+      },
+      "default": "exam",
+      "setup": true
+    },
+    "award_year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Year of award"
+      }
+    },
+    "initial_date": {
+      "type": "string",
+      "label": {
+        "zh": "首次提交英文年月",
+        "en": "Month and year of initial submission"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "本人签署的单页原创证书 PDF",
+        "en": "Single-page PDF of the signed Certificate of Originality"
+      },
+      "kind": "asset-pdf"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "正式理学硕士课程名称（含批准的专修方向）",
+        "en": "Official MSc programme name, including any approved specialism"
+      }
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "label": {
+        "zh": "正文改为双倍行距",
+        "en": "Use double body line spacing"
+      },
+      "default": false
+    },
+    "list_figures": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成图目录",
+        "en": "Include List of Figures"
+      },
+      "default": false
+    },
+    "list_tables": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成表目录",
+        "en": "Include List of Tables"
+      },
+      "default": false
+    }
+  }
+}

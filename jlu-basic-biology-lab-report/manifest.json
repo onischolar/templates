@@ -1,0 +1,67 @@
+{
+  "id": "jlu-basic-biology-lab-report",
+  "name": {
+    "zh": "吉林大学生物基础实验报告",
+    "en": "Jilin University Basic Biology Laboratory Report"
+  },
+  "description": {
+    "zh": "适用于吉林大学生物基础国家级实验教学示范中心的课程实验报告。",
+    "en": "For course laboratory reports at Jilin University’s National Demonstration Center for Experimental Basic Biology Education."
+  },
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "吉林大学生物基础国家级实验教学示范中心《学生实验报告要求》",
+    "url": "https://swzx.jlu.edu.cn/info/1007/5739.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号（匿名不印）",
+        "en": "Student ID (omitted in the anonymous copy)"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "教学班（匿名不印）",
+        "en": "Class (omitted in the anonymous copy)"
+      }
+    },
+    "course": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "实验课程名称",
+        "en": "Laboratory course"
+      }
+    },
+    "experiment_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "实验日期",
+        "en": "Experiment date"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "class_name"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "body",
+    "appendix",
+    "bibliography"
+  ]
+}

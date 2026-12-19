@@ -1,0 +1,103 @@
+{
+  "id": "tju-undergraduate-current",
+  "name": {
+    "zh": "天津大学本科毕业论文（设计）",
+    "en": "Tianjin University Undergraduate Thesis and Design Report"
+  },
+  "description": {
+    "zh": "适用于天津大学本科生毕业论文或毕业设计报告。",
+    "en": "For undergraduate theses or graduation design reports at Tianjin University."
+  },
+  "reference": {
+    "label": "天津大学2026届学生维护模板（按2025修订版规范）",
+    "url": "https://github.com/OmegaAndre/TJUThesis-2026-Graduation-Bachelor/tree/6879f80f55ec252c403f18122684b875fc77a27a"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "params": {
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Cohort"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student Id"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "授予学位专业的校内指导教师（填一位）",
+        "en": "One on-campus supervisor in the degree-awarding programme"
+      }
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届别",
+        "en": "Graduation Year"
+      }
+    },
+    "design": {
+      "type": "boolean",
+      "label": {
+        "zh": "毕业设计",
+        "en": "Design"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "从学校系统获取的正式外封 PDF（印刷或院系要求时导入）",
+        "en": "Official outer-cover PDF from the university system, when required"
+      },
+      "kind": "asset-pdf"
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校原版独创性声明（已签署 PDF，可选）",
+        "en": "Signed official originality declaration PDF (optional)"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "school",
+      "major",
+      "cohort",
+      "student_id",
+      "advisor",
+      "cover_pdf",
+      "statement_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "achievements",
+      "identity",
+      "biography"
+    ]
+  }
+}

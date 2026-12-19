@@ -1,0 +1,165 @@
+{
+  "id": "ustc-academic-degree-proposal",
+  "name": {
+    "zh": "中国科学技术大学学术学位开题报告",
+    "en": "USTC Academic-Degree Thesis Proposal"
+  },
+  "description": {
+    "zh": "适用于中国科学技术大学学术学位硕士和博士研究生的学位论文开题报告。",
+    "en": "For academic master’s and doctoral thesis proposals at the University of Science and Technology of China."
+  },
+  "lang": "zh-CN",
+  "category": "report",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "中国科学技术大学研究生院学术学位开题报告样表、评审表",
+    "url": "https://gradschool.ustc.edu.cn/article/3133"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "gender": {
+      "type": "string",
+      "label": {
+        "zh": "简况性别",
+        "en": "Gender"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师（选填）",
+        "en": "Second supervisor (optional)"
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "所在院系",
+        "en": "School"
+      }
+    },
+    "form_date": {
+      "type": "string",
+      "label": {
+        "zh": "填表日期",
+        "en": "Completion date"
+      }
+    },
+    "study_mode": {
+      "type": "string",
+      "label": {
+        "zh": "培养方式",
+        "en": "Mode of study"
+      },
+      "options": [
+        "全日制",
+        "非全日制"
+      ]
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "论文英文题目",
+        "en": "English thesis title"
+      }
+    },
+    "sign_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline or major"
+      }
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree category"
+      },
+      "options": [
+        "学术学位硕士",
+        "学术学位博士"
+      ]
+    },
+    "include_evaluation": {
+      "type": "string",
+      "label": {
+        "zh": "是否附开题报告评审表",
+        "en": "Include blank evaluation form"
+      },
+      "options": [
+        "不附",
+        "附评审表"
+      ]
+    },
+    "research_project": {
+      "type": "string",
+      "label": {
+        "zh": "支持论文研究的科研项目（评审表）",
+        "en": "Supporting research project (evaluation form)"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "novelty",
+    "research-methods",
+    "expected-results",
+    "publications",
+    "publications-blind",
+    "research-schedule",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "gender",
+      "advisor",
+      "second_advisor",
+      "school",
+      "form_date",
+      "sign_date",
+      "research_project",
+      "direction"
+    ],
+    "privateSlots": [
+      "publications",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-19",
+  "class": "article"
+}

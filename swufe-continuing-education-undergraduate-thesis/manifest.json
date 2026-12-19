@@ -1,0 +1,82 @@
+{
+  "id": "swufe-continuing-education-undergraduate-thesis",
+  "name": {
+    "zh": "西南财经大学继续教育本科毕业（学位）论文",
+    "en": "SWUFE Continuing Education Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于西南财经大学继续教育学院网络教育、成人教育和自学考试本科毕业（学位）论文。",
+    "en": "For undergraduate graduation and degree theses in online, adult and self-study education at Southwestern University of Finance and Economics."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "西南财经大学继续教育学院毕业（学位）论文内容与格式规范及示例（附件2、3）",
+    "url": "https://xczx.swufe.edu.cn/info/1029/13881.htm"
+  },
+  "params": {
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Full name of the major"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号（自学考试填准考证号）",
+        "en": "Student ID or self-study examination ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "study_track": {
+      "type": "string",
+      "label": {
+        "zh": "教育类别",
+        "en": "Education track"
+      },
+      "options": [
+        "网络教育",
+        "成人教育",
+        "自学考试"
+      ]
+    },
+    "study_center": {
+      "type": "string",
+      "label": {
+        "zh": "校外教学点（自学考试不填）",
+        "en": "Off-campus study center (leave blank for self-study)"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "study_center",
+      "major",
+      "student_id",
+      "supervisor",
+      "phone"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

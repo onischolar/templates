@@ -1,0 +1,215 @@
+{
+  "id": "zjnu-general-masters-thesis",
+  "name": {
+    "zh": "浙江师范大学硕士学位论文",
+    "en": "Zhejiang Normal University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于按浙江师范大学校级统一规范排版的学术学位、专业学位及同等学力申请硕士学位论文。",
+    "en": "For academic, professional and equivalent-qualification master’s theses following Zhejiang Normal University’s university-wide format."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "浙江师范大学教师教育学院：硕士学位论文模板与统一封面",
+    "url": "https://jky.zjnu.edu.cn/2025/0928/c4104a528477/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "research_type": {
+      "type": "string",
+      "label": {
+        "zh": "研究类型",
+        "en": "Research type"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Library classification"
+      }
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业，专业学位填写学科领域",
+        "en": "Discipline or professional-study field"
+      }
+    },
+    "enrollment": {
+      "type": "string",
+      "label": {
+        "zh": "入学年级",
+        "en": "Entry cohort"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号，同等学力填写申请号",
+        "en": "Student number, or application number for equivalent qualification"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor name and title"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名及职称",
+        "en": "Supervisor name and title in English"
+      }
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "Author name in English"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文提交日期",
+        "en": "Submission date in English"
+      }
+    },
+    "signed_forms": {
+      "type": "string",
+      "label": {
+        "zh": "依次上传诚信承诺书、独创性与授权声明（两页 PDF，不带页眉和页码）",
+        "en": "Upload the integrity commitment and originality/authorization forms in one two-page PDF, without running heads or folios"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "figure_list": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "在目录后列出插图和附表清单",
+        "en": "Include lists of figures and tables after the contents"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree category"
+      },
+      "default": "academic",
+      "options": [
+        "academic",
+        "professional",
+        "equivalent",
+        "vocational"
+      ],
+      "optionLabels": {
+        "academic": {
+          "zh": "学术学位",
+          "en": "Academic"
+        },
+        "professional": {
+          "zh": "专业学位",
+          "en": "Professional"
+        },
+        "equivalent": {
+          "zh": "同等学力",
+          "en": "Equivalent qualification"
+        },
+        "vocational": {
+          "zh": "中职硕士",
+          "en": "Vocational-school master’s"
+        }
+      }
+    },
+    "subject_layout": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号体系",
+        "en": "Heading numbering scheme"
+      },
+      "default": "humanities",
+      "options": [
+        "humanities",
+        "stem"
+      ],
+      "optionLabels": {
+        "humanities": {
+          "zh": "文科：一、（一）1.（1）",
+          "en": "Humanities hierarchy"
+        },
+        "stem": {
+          "zh": "理工：1、1.1、1.1.1",
+          "en": "STEM decimal hierarchy"
+        }
+      }
+    },
+    "professional_degree": {
+      "type": "string",
+      "label": {
+        "zh": "专业学位类别全称，仅专业学位填写",
+        "en": "Full professional degree designation (only for professional degrees)"
+      }
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "仅经学校审定的涉密论文填写密级和期限",
+        "en": "Verified confidentiality classification and duration, if applicable"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "enrollment",
+      "student_id",
+      "supervisor",
+      "supervisor_en",
+      "author_en",
+      "date",
+      "date_en",
+      "signed_forms",
+      "confidentiality"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications",
+      "resume",
+      "funding"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "publications"
+  ]
+}

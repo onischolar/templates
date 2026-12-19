@@ -1,0 +1,111 @@
+{
+  "id": "nenu-graduate-thesis-proposal",
+  "name": {
+    "zh": "东北师范大学研究生学位论文开题报告",
+    "en": "Northeast Normal University Graduate Thesis Proposal"
+  },
+  "description": {
+    "zh": "适用于东北师范大学博士和硕士研究生的学位论文开题报告。",
+    "en": "A template for master’s and doctoral thesis proposals at Northeast Normal University."
+  },
+  "reference": {
+    "label": "《东北师范大学研究生学位论文开题报告管理办法》所附原表",
+    "url": "https://edd.nenu.edu.cn/__local/8/9C/48/1CD163FCB973A447A7453C58351_79BF4A33_12E8E3.pdf#page=22"
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-note",
+  "slotOrder": [
+    "body",
+    "bibliography",
+    "review-notes",
+    "appendix"
+  ],
+  "params": {
+    "field": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "研究方向",
+        "en": "Research area"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学科专业",
+        "en": "Major"
+      }
+    },
+    "grade": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "年级",
+        "en": "Cohort year"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "school": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "培养单位",
+        "en": "Academic unit"
+      }
+    },
+    "review_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "亲签审查意见或评议表原件 PDF（匿名稿不使用）",
+        "en": "Upload the signed review-page PDF (not used when anonymous)"
+      }
+    },
+    "level": {
+      "type": "string",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "label": {
+        "zh": "学历层次",
+        "en": "Degree level"
+      }
+    },
+    "kind": {
+      "type": "string",
+      "setup": true,
+      "default": "academic",
+      "options": [
+        "academic",
+        "professional"
+      ],
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "review_pdf"
+    ],
+    "privateSlots": [
+      "review-notes",
+      "acknowledgements"
+    ]
+  }
+}

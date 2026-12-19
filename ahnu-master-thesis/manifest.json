@@ -1,0 +1,140 @@
+{
+  "id": "ahnu-master-thesis",
+  "name": {
+    "zh": "安徽师范大学硕士学位论文",
+    "en": "Anhui Normal University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于安徽师范大学硕士学位论文。",
+    "en": "For Master’s theses at Anhui Normal University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "安徽师范大学硕士学位论文撰写规范",
+    "url": "https://gs.ahnu.edu.cn/info/1024/1683.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "symbols",
+    "bibliography",
+    "appendix",
+    "extended-abstract"
+  ],
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科、专业（按培养方案）",
+        "en": "Discipline and programme"
+      }
+    },
+    "study": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research area"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师及职称",
+        "en": "Supervisor and academic title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成或提交日期（填阿拉伯数字）",
+        "en": "Completion or submission date (Arabic numerals)"
+      }
+    },
+    "cover_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "学校统一格式封面PDF单页（可选，用于替换自动封面）",
+        "en": "Single-page PDF of the official university cover (optional override)"
+      },
+      "kind": "asset-pdf"
+    },
+    "committee_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "由答辩专家签名的签名页PDF单页",
+        "en": "Single-page PDF of the faculty-signed examination page"
+      },
+      "kind": "asset-pdf"
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Output"
+      },
+      "options": [
+        "thesis",
+        "extended-abstract"
+      ],
+      "default": "thesis",
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Full thesis"
+        },
+        "extended-abstract": {
+          "zh": "答辩材料用详细摘要",
+          "en": "Separate extended abstract for examination records"
+        }
+      }
+    },
+    "list_figures": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成正稿的插图清单",
+        "en": "Include List of Figures in the final thesis"
+      },
+      "default": true
+    },
+    "list_tables": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成正稿的表格清单",
+        "en": "Include List of Tables in the final thesis"
+      },
+      "default": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "cover_pdf",
+      "committee_pdf",
+      "declaration_pdf"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

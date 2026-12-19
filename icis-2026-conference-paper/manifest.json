@@ -1,0 +1,77 @@
+{
+  "id": "icis-2026-conference-paper",
+  "name": {
+    "zh": "ICIS 2026 会议论文",
+    "en": "ICIS 2026 Conference Paper"
+  },
+  "description": {
+    "zh": "适用于 ICIS 2026 会议论文的匿名初次投稿与署名定稿。",
+    "en": "For anonymous initial submissions and named camera-ready papers for ICIS 2026."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ICIS 2026 official initial submission and camera-ready revision templates",
+    "url": "https://icis2026.aisconferences.org/submissions/paper-templates-pcs-guide-for-authors/"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "简称（不超过 8 个英文词，不含作者信息）",
+        "en": "Short title (up to eight words; no identifying details)"
+      }
+    },
+    "submission_type": {
+      "type": "string",
+      "setup": true,
+      "default": "Completed Research Paper",
+      "options": [
+        "Completed Research Paper",
+        "Short Paper",
+        "Teaching Case"
+      ],
+      "label": {
+        "zh": "论文类型",
+        "en": "Paper type"
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions",
+      "conflict-of-interest",
+      "abstract",
+      "abstract-en",
+      "impact-statement",
+      "impact_statement",
+      "biography",
+      "publications",
+      "data-availability",
+      "disclosure"
+    ],
+    "privateFields": [
+      "keywords",
+      "keywords_list",
+      "keywords_en",
+      "keywords_en_list",
+      "impact_statement",
+      "sponsors"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "funding",
+    "bibliography",
+    "appendix"
+  ],
+  "class": "article"
+}

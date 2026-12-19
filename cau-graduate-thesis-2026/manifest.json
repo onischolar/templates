@@ -1,0 +1,178 @@
+{
+  "id": "cau-graduate-thesis-2026",
+  "name": {
+    "en": "China Agricultural University Graduate Thesis",
+    "zh": "中国农业大学研究生学位论文"
+  },
+  "description": {
+    "en": "For master’s and doctoral theses at China Agricultural University.",
+    "zh": "适用于中国农业大学硕士、博士学位论文。"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "reference": {
+    "label": "中国农业大学研究生院：研究生学位论文格式及书写规范（2025 年修订）",
+    "url": "https://gradsch1.cau.edu.cn/art/2025/8/13/art_53277_1097893.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      },
+      "default": "academic-master",
+      "options": [
+        "academic-master",
+        "academic-doctor",
+        "professional-master",
+        "professional-doctor"
+      ],
+      "optionLabels": {
+        "academic-master": {
+          "zh": "学术硕士",
+          "en": "Academic master"
+        },
+        "academic-doctor": {
+          "zh": "学术博士",
+          "en": "Academic doctorate"
+        },
+        "professional-master": {
+          "zh": "专业硕士",
+          "en": "Professional master"
+        },
+        "professional-doctor": {
+          "zh": "专业博士",
+          "en": "Professional doctorate"
+        }
+      }
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位门类或专业学位名称",
+        "en": "Discipline or professional degree"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English thesis title"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification"
+      }
+    },
+    "security": {
+      "type": "string",
+      "label": {
+        "zh": "密级（公开则留空）",
+        "en": "Security classification (leave blank if public)"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名、职称",
+        "en": "Supervisor name and title"
+      }
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "合作导师姓名、职称（非必填）",
+        "en": "Co-supervisor name and title (optional)"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称／专业领域名称",
+        "en": "Major or professional area"
+      }
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research field"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院",
+        "en": "School or college"
+      }
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文完成时间（年月）",
+        "en": "Date of completion (year and month)"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "签署后的独创性声明及授权书（单页 PDF）",
+        "en": "Signed originality and authorization (one-page PDF)"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "spine_only": {
+      "type": "boolean",
+      "label": {
+        "zh": "仅输出书脊",
+        "en": "Spine only"
+      },
+      "default": false
+    },
+    "list_figures_tables": {
+      "type": "boolean",
+      "label": {
+        "zh": "生成图表目录",
+        "en": "List of figures and tables"
+      },
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "co_supervisor",
+      "cover_date",
+      "declaration_pdf"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-bio"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix",
+    "author-bio"
+  ]
+}

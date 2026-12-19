@@ -1,0 +1,174 @@
+{
+  "id": "agu-wiley-like-manuscript",
+  "name": {
+    "zh": "AGU 期刊 Wiley 样式投稿稿",
+    "en": "AGU Wiley-Style Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Geophysical Research Letters、JGR、JAMES 等 AGU 期刊采用 Wiley 样式的投稿稿。",
+    "en": "For submissions to Geophysical Research Letters, JGR, JAMES, and other AGU journals using the Wiley-style manuscript format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "AGU official Wiley-like manuscript template",
+    "url": "https://www.overleaf.com/latex/templates/agu-wiley-like-template-september-2025/dbnmsvjrmbnj"
+  },
+  "citationStyle": "american-geophysical-union",
+  "params": {
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名（与作者表一致；留空则选首位有邮箱的作者）",
+        "en": "Corresponding author name as listed; if blank, use the first author with an email"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金机构与资助编号",
+        "en": "Funding bodies and grant numbers"
+      }
+    },
+    "disclosures": {
+      "type": "string",
+      "label": {
+        "zh": "如实填写具名稿的利益冲突声明",
+        "en": "Actual disclosures for the named manuscript"
+      }
+    },
+    "anonymous_disclosures": {
+      "type": "string",
+      "label": {
+        "zh": "如实填写匿名稿的利益冲突声明，不含作者或关联单位",
+        "en": "Actual disclosures for blind review, with author and affiliation identifiers removed"
+      }
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿的数据可用性声明；可含实际链接",
+        "en": "Data availability statement for the named manuscript, with actual links if applicable"
+      }
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿的数据可用性声明，删除身份线索",
+        "en": "Data availability statement for blind review, with identifying details removed"
+      }
+    },
+    "journal_name": {
+      "type": "string",
+      "label": {
+        "zh": "期刊全名（用于官方页眉）",
+        "en": "Full name of the target journal for the running header"
+      }
+    },
+    "corresponding_orcid": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者 ORCID（填 ID）",
+        "en": "Corresponding author ORCID iD"
+      }
+    },
+    "plain_language_summary": {
+      "type": "string",
+      "label": {
+        "zh": "非专业读者摘要",
+        "en": "Plain Language Summary"
+      }
+    },
+    "key_point_1": {
+      "type": "string",
+      "label": {
+        "zh": "要点 1",
+        "en": "Key Point 1"
+      }
+    },
+    "key_point_2": {
+      "type": "string",
+      "label": {
+        "zh": "要点 2",
+        "en": "Key Point 2"
+      }
+    },
+    "key_point_3": {
+      "type": "string",
+      "label": {
+        "zh": "要点 3",
+        "en": "Key Point 3"
+      }
+    },
+    "software_availability": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿软件可用性",
+        "en": "Software availability for the named manuscript"
+      }
+    },
+    "anonymous_software_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿软件可用性",
+        "en": "Software availability with identifying details removed"
+      }
+    },
+    "global_research": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿全球研究包容性声明",
+        "en": "Inclusion in Global Research Statement for the named manuscript"
+      }
+    },
+    "anonymous_global_research": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿全球研究包容性声明",
+        "en": "Inclusion in Global Research Statement with identifying details removed"
+      }
+    },
+    "article_type": {
+      "type": "enum",
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Research Letter",
+        "Review Article",
+        "Commentary",
+        "Technical Report"
+      ],
+      "label": {
+        "zh": "投稿稿件类型",
+        "en": "Manuscript type"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "funding",
+      "disclosures",
+      "data_availability",
+      "corresponding_orcid",
+      "software_availability",
+      "global_research"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "author-contact",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

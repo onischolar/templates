@@ -1,0 +1,99 @@
+{
+  "id": "lzu-regular-undergraduate",
+  "name": {
+    "zh": "兰州大学本科毕业论文（设计）",
+    "en": "Lanzhou University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于兰州大学本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and graduation design reports at Lanzhou University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89.csl",
+  "reference": {
+    "label": "兰州大学本科毕业论文（设计）写作规范",
+    "url": "https://ms.lzu.edu.cn/jxxm/bk/tzgg/content_17740"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目",
+        "en": "English title"
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Cohort"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "已签署的诚信责任书和使用授权声明 PDF",
+        "en": "PDF of signed integrity and authorization statements"
+      },
+      "kind": "asset-pdf",
+      "setup": true
+    },
+    "appendix_folio": {
+      "type": "boolean",
+      "label": {
+        "zh": "显示附录页码",
+        "en": "Show page numbers in appendices"
+      }
+    },
+    "statement_pages": {
+      "type": "number",
+      "default": 1,
+      "setup": true,
+      "label": {
+        "zh": "签署件实际 PDF 页数",
+        "en": "Actual page count of the signed statements PDF"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "college",
+      "statement_pdf",
+      "statement_pages"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

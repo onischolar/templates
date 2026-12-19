@@ -1,0 +1,77 @@
+{
+  "id": "english-coursework-paper",
+  "name": {
+    "en": "English Coursework Paper",
+    "zh": "英文课程论文"
+  },
+  "description": {
+    "en": "For English coursework and essays when a module does not prescribe a house style.",
+    "zh": "适用于课程未规定专用版式的英文论文与作业。"
+  },
+  "category": "coursework",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "The Open University: Formatting your assignment",
+    "url": "https://help.open.ac.uk/formatting-your-assignment"
+  },
+  "class": "article",
+  "params": {
+    "course": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Course name or code",
+        "zh": "课程名或课程编号"
+      }
+    },
+    "instructor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Instructor",
+        "zh": "授课教师"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Submission date",
+        "zh": "提交日期"
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "en": "Line spacing",
+        "zh": "正文行距"
+      },
+      "options": [
+        "1.5",
+        "2.0"
+      ],
+      "default": "1.5"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "course",
+      "instructor",
+      "submission_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

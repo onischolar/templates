@@ -1,0 +1,183 @@
+{
+  "id": "fzu-general-graduate-thesis",
+  "name": {
+    "zh": "福州大学研究生学位论文（通用）",
+    "en": "Fuzhou University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于福州大学按校级规范撰写的学术学位和工程类专业学位硕士、博士学位论文。",
+    "en": "For academic and engineering professional graduate theses prepared under Fuzhou University’s general regulations."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "福州大学研究生学位论文规范、封面、声明及盲审要求（2026–2027学年第1批）",
+    "url": "https://jgxy.fzu.edu.cn/info/1070/25474.htm"
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-bio",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree category"
+      },
+      "default": "academic-master",
+      "options": [
+        "academic-master",
+        "academic-doctor",
+        "engineering-master",
+        "engineering-doctor"
+      ],
+      "optionLabels": {
+        "academic-master": {
+          "zh": "学术学位硕士",
+          "en": "Academic master"
+        },
+        "academic-doctor": {
+          "zh": "学术学位博士",
+          "en": "Academic doctorate"
+        },
+        "engineering-master": {
+          "zh": "工程类专业学位硕士",
+          "en": "Professional master in engineering"
+        },
+        "engineering-doctor": {
+          "zh": "工程类专业学位博士",
+          "en": "Professional doctorate in engineering"
+        }
+      },
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "Classification"
+      }
+    },
+    "archive": {
+      "type": "string",
+      "label": {
+        "zh": "收藏编号",
+        "en": "Archive number"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "number": {
+      "type": "string",
+      "label": {
+        "zh": "编号",
+        "en": "Number"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业或专业学位类别／领域",
+        "en": "Discipline or professional degree field"
+      }
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research area"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师、职称",
+        "en": "Supervisor and title"
+      }
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "协助导师或行业导师、职称，没有则留空",
+        "en": "Co-supervisor or industry supervisor and title, if applicable"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院",
+        "en": "School"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会主席",
+        "en": "Defense committee chair"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月，如二〇二六年十二月",
+        "en": "Cover date with year and month"
+      }
+    },
+    "engineering_type": {
+      "type": "string",
+      "label": {
+        "zh": "工程类硕士论文类型，如应用研究",
+        "en": "Type of engineering master’s thesis, e.g. applied research"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English thesis title"
+      }
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "三项声明的已手签单页扫描PDF",
+        "en": "Single-page scanned PDF containing the three hand-signed declarations"
+      },
+      "kind": "asset-pdf"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "number",
+      "supervisor",
+      "co_supervisor",
+      "chair",
+      "declaration_pdf",
+      "college"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "author-bio",
+      "publications"
+    ]
+  }
+}
