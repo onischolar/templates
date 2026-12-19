@@ -1,0 +1,93 @@
+{
+  "id": "advanced-materials-revised-submission",
+  "name": {
+    "zh": "Advanced Materials 修订投稿稿",
+    "en": "Advanced Materials Revised Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Advanced Materials 的研究论文修订投稿稿及配套支持材料。",
+    "en": "For revised research manuscripts and their supporting information submitted to Advanced Materials."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Advanced Materials author guidelines: Manuscript Preparation",
+    "url": "https://onlinelibrary.wiley.com/page/journal/15214095/homepage/author-guidelines"
+  },
+  "citationStyle": "elsevier-with-titles",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "experimental-methods",
+    "ethics-statement",
+    "supporting-note",
+    "acknowledgements",
+    "conflict-of-interest",
+    "data-availability",
+    "appendix",
+    "bibliography",
+    "toc-text",
+    "toc-graphic",
+    "conflict-of-interest-blind",
+    "data-availability-blind",
+    "supporting-information",
+    "author-addresses",
+    "dedication"
+  ],
+  "params": {
+    "output_part": {
+      "type": "enum",
+      "default": "article",
+      "label": {
+        "zh": "排版文件",
+        "en": "Document to typeset"
+      },
+      "options": [
+        "article",
+        "supporting"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文主稿",
+          "en": "Research manuscript"
+        },
+        "supporting": {
+          "zh": "独立支持材料",
+          "en": "Separate supporting information"
+        }
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿的实际基金机构和资助编号",
+        "en": "Actual funding agencies and grant numbers for the named manuscript"
+      }
+    },
+    "toc_text": {
+      "type": "string",
+      "label": {
+        "zh": "图文摘要文字（50–60 个英文单词）；如添加图，请在 toc-graphic 中按期刊要求提供 55 × 50 mm 或 110 × 20 mm 的图（可在图片属性指定宽度）",
+        "en": "Graphical abstract text (50–60 words); supply a 55 × 50 mm or 110 × 20 mm graphic in toc-graphic and specify its width in the image attributes"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "author-addresses",
+      "acknowledgements",
+      "biography",
+      "dedication",
+      "author-note",
+      "declaration",
+      "publications",
+      "conflict-of-interest",
+      "data-availability",
+      "ethics-statement"
+    ]
+  }
+}

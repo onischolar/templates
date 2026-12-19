@@ -1,0 +1,122 @@
+{
+  "id": "acm-sigconf-submission",
+  "name": {
+    "zh": "ACM 双栏会议论文投稿稿",
+    "en": "ACM SIGCONF Two-Column Conference Submission"
+  },
+  "description": {
+    "zh": "适用于使用 ACM SIGCONF 双栏格式的 KDD、ACM Web（WWW）、SIGIR、ACM Multimedia、CCS、SIGMOD、ISCA、WSDM、CIKM、RecSys 和 MobiCom 论文投稿。",
+    "en": "For ACM SIGCONF two-column submissions to KDD, ACM Web (WWW), SIGIR, ACM Multimedia, CCS, SIGMOD, ISCA, WSDM, CIKM, RecSys, and MobiCom."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "acm-sig-proceedings-long-author-list",
+  "reference": {
+    "label": "ACM proceedings template and KDD 2027 research-track format",
+    "url": "https://kdd2027.kdd.org/research-track-call-for-papers/"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "仅具名稿：页眉作者简称",
+        "en": "Named copy only: short author names for running head"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短标题（选填）",
+        "en": "Short running title (optional)"
+      }
+    },
+    "meeting_line": {
+      "type": "string",
+      "label": {
+        "zh": "正式会务信息，按组委会给的文字填写",
+        "en": "Conference running text supplied by the organizers"
+      }
+    },
+    "ccs_concepts": {
+      "type": "string",
+      "label": {
+        "zh": "ACM CCS 分类；按 ACM 提供的正式术语填写",
+        "en": "ACM CCS Concepts; use terms supplied by the ACM generator"
+      }
+    },
+    "reference_format": {
+      "type": "string",
+      "label": {
+        "zh": "只在正式具名稿填写ACM提供的引用信息",
+        "en": "Named copy only: ACM-provided reference-format text"
+      }
+    },
+    "publication_footer": {
+      "type": "string",
+      "label": {
+        "zh": "仅具名稿，组委会批准的版权、ISBN、DOI页脚原文",
+        "en": "Named copy only: organizer-approved copyright, ISBN and DOI footer text"
+      }
+    },
+    "review_copy": {
+      "type": "boolean",
+      "label": {
+        "zh": "为具名审校稿也印行号和页码",
+        "en": "Show line numbers and folios in a named review proof"
+      },
+      "default": false
+    },
+    "isca_paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "仅ISCA 2027匿名投稿：填投稿编号以生成组委会要求的保密横幅",
+        "en": "ISCA 2027 anonymous submissions only: assigned paper number for the required confidentiality banner"
+      }
+    },
+    "no_review_lines": {
+      "type": "boolean",
+      "label": {
+        "zh": "关闭审稿行号（如 RecSys）；保留评审稿页码",
+        "en": "Omit review line numbers (e.g., RecSys); keep review folios"
+      },
+      "default": false
+    },
+    "body_10pt": {
+      "type": "boolean",
+      "label": {
+        "zh": "用于要求10磅正文的 SIGCONF 投稿（如 MobiCom）",
+        "en": "Use 10-point body text for SIGCONF venues that require it (e.g., MobiCom)"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "teaser",
+    "teaser-blind",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors",
+      "reference_format",
+      "publication_footer"
+    ],
+    "privateSlots": [
+      "teaser",
+      "acknowledgements",
+      "author-contact"
+    ]
+  }
+}

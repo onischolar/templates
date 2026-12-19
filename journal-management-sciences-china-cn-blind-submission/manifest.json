@@ -1,0 +1,82 @@
+{
+  "id": "journal-management-sciences-china-cn-blind-submission",
+  "name": {
+    "zh": "《管理科学学报》投稿稿",
+    "en": "Journal of Management Sciences in China Submission"
+  },
+  "description": {
+    "zh": "适用于《管理科学学报》中文版的论文投稿。",
+    "en": "For submissions to the Chinese edition of the Journal of Management Sciences in China."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "天津大学《管理科学学报》编辑部投稿指南",
+    "url": "https://jmsc.tju.edu.cn/jmsc/site/menu/20070624153255001"
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "params": {
+    "affiliations_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文单位全称，按中文单位首次出现顺序用分号分隔",
+        "en": "English affiliations, in first-appearance order, separated by semicolons"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目名称及编号",
+        "en": "Funding and grant numbers"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者及邮箱",
+        "en": "Corresponding author and email"
+      }
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "label": {
+        "zh": "review 导出匿名论文，final 导出具名核对稿",
+        "en": "review for blind submission, final for a named preview"
+      }
+    },
+    "biography": {
+      "type": "string",
+      "label": {
+        "zh": "首页作者简介，填写通讯地址、邮编和电话",
+        "en": "First-page author biography, address, postal code, and telephone"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "affiliations_en",
+      "biography"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-contact",
+      "author-note",
+      "publications",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en",
+    "appendix",
+    "biography"
+  ]
+}

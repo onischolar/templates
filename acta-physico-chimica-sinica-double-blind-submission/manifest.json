@@ -1,0 +1,116 @@
+{
+  "id": "acta-physico-chimica-sinica-double-blind-submission",
+  "name": {
+    "zh": "《物理化学学报》投稿稿",
+    "en": "Acta Physico-Chimica Sinica Submission"
+  },
+  "description": {
+    "zh": "适用于《物理化学学报》的中英文论文投稿。",
+    "en": "For Chinese- or English-language submissions to Acta Physico-Chimica Sinica."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《物理化学学报》编辑部征稿简则",
+    "url": "https://www.whxb.pku.edu.cn/journalx_wlhx/basicinfo/viewHtmlFile.action?id=8"
+  },
+  "citationStyle": "american-chemical-society",
+  "params": {
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "review 导出匿名正文；final 导出具名核对稿",
+        "en": "review for anonymous manuscript; final for a named preview"
+      },
+      "default": "review"
+    },
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "article 为正文，author 为独立作者信息页（请同时选具名），supporting 为独立辅助材料",
+        "en": "article for the manuscript; author for the standalone title page (use named mode); supporting for supporting material"
+      },
+      "default": "article"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "正文为英文时填中文题名；中文正文使用文稿标题",
+        "en": "Chinese title for an English-language manuscript"
+      }
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者中文姓名，多个用分号分隔",
+        "en": "Corresponding author names, separated by semicolons"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者的邮箱及电话",
+        "en": "Corresponding authors’ email addresses and phone numbers"
+      }
+    },
+    "affiliations_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文单位全称，按中文单位首次出现顺序用分号分隔",
+        "en": "Official English affiliations in first-appearance order, separated by semicolons"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "中文基金项目全称及编号",
+        "en": "Chinese funding and grant numbers"
+      }
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目全称及编号",
+        "en": "English funding and grant numbers"
+      }
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "英文正文配套中文关键词，用分号分隔",
+        "en": "Chinese keywords for an English-language manuscript, separated by semicolons"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding",
+      "correspondence",
+      "affiliations_en",
+      "funding",
+      "funding_en"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "biography",
+      "author-contact",
+      "author-note",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "bibliography",
+    "toc-graphic",
+    "toc-text"
+  ]
+}

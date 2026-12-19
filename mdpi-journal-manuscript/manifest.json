@@ -1,0 +1,130 @@
+{
+  "id": "mdpi-journal-manuscript",
+  "name": {
+    "zh": "MDPI 期刊投稿稿",
+    "en": "MDPI Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 MDPI 通用版式的期刊投稿稿。",
+    "en": "For submissions to journals using the standard MDPI layout."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "multidisciplinary-digital-publishing-institute",
+  "reference": {
+    "label": "MDPI official LaTeX manuscript template",
+    "url": "https://www.mdpi.com/authors/latex"
+  },
+  "params": {
+    "journal_name": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "期刊名（只填写正在投稿的期刊）",
+        "en": "Journal receiving the submission"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "稿件类型（如 Article、Review）",
+        "en": "Article type, e.g. Article or Review"
+      },
+      "default": "Article"
+    },
+    "version_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "稿件版本日期",
+        "en": "Manuscript version date"
+      }
+    },
+    "contributions": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "资助说明",
+        "en": "Funding"
+      }
+    },
+    "ethics": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "伦理审查声明",
+        "en": "Institutional Review Board statement"
+      }
+    },
+    "consent": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "知情同意声明",
+        "en": "Informed consent statement"
+      }
+    },
+    "data": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "数据可用性声明（具名稿）",
+        "en": "Data availability statement (named version)"
+      }
+    },
+    "anonymous_data": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "数据可用性声明（匿名稿，不含身份）",
+        "en": "Anonymous data availability statement (no identifying details)"
+      }
+    },
+    "conflicts": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "利益冲突声明（具名稿）",
+        "en": "Conflicts of interest (named version)"
+      }
+    },
+    "anonymous_conflicts": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "利益冲突声明（匿名稿，不含身份）",
+        "en": "Anonymous conflicts of interest (no identifying details)"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "class": "article",
+  "review": {
+    "privateFields": [
+      "contributions",
+      "funding",
+      "ethics",
+      "consent",
+      "data",
+      "conflicts"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

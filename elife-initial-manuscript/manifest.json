@@ -1,0 +1,95 @@
+{
+  "id": "elife-initial-manuscript",
+  "name": {
+    "zh": "eLife 投稿稿",
+    "en": "eLife Initial Manuscript"
+  },
+  "description": {
+    "zh": "适用于 eLife 的研究论文投稿稿。",
+    "en": "For research manuscripts submitted to eLife."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "eLife author guide and current LaTeX template",
+    "url": "https://reviewer.elifesciences.org/author-guide/editorial-process"
+  },
+  "citationStyle": "elife",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "corresponding_authors": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名，与作者列表一致（多人用英文分号和空格分隔；留空时使用有电子邮箱的作者）",
+        "en": "Corresponding-author names as entered on the author list, separated by a semicolon and a space; blank uses authors with email addresses"
+      }
+    },
+    "equal_contributors": {
+      "type": "string",
+      "label": {
+        "zh": "同等贡献作者姓名（英文分号加空格分隔）",
+        "en": "Names of equal contributors, separated by a semicolon and a space"
+      }
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "作者现地址，与实际论文一致",
+        "en": "Current author addresses, as applicable"
+      }
+    },
+    "deceased_authors": {
+      "type": "string",
+      "label": {
+        "zh": "如适用，填写真实的已故作者说明",
+        "en": "Actual deceased-author note, if applicable"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "真实基金机构和资助编号",
+        "en": "Actual funders and grant numbers"
+      }
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿数据可用性声明",
+        "en": "Data availability statement for the named manuscript"
+      }
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿数据可用性声明，删除身份线索",
+        "en": "Anonymized data availability statement"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_authors",
+      "equal_contributors",
+      "present_address",
+      "deceased_authors",
+      "funding",
+      "data_availability"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "author-contact",
+      "declaration",
+      "publications",
+      "biography"
+    ]
+  }
+}

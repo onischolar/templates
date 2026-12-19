@@ -1,0 +1,138 @@
+{
+  "id": "emerald-structured-journal-submission",
+  "name": {
+    "zh": "Emerald 期刊结构式摘要投稿稿",
+    "en": "Emerald Structured-Abstract Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Library Management、Reference Services Review、Collection and Curation 等采用 Emerald 结构式摘要的期刊投稿。",
+    "en": "For submissions to Library Management, Reference Services Review, Collection and Curation, and other Emerald journals using a structured abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Emerald journal manuscript requirements for structured abstracts, headings and tables",
+    "url": "https://www.emeraldgrouppublishing.com/journal/cc"
+  },
+  "citationStyle": "emerald-harvard",
+  "params": {
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名（与作者表一致；如未指定则不标星）",
+        "en": "Name of the single corresponding author as entered on the author list; leave blank to omit the asterisk"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金机构与资助编号",
+        "en": "Funding bodies and grant numbers"
+      }
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿的数据可用性声明；可含实际链接",
+        "en": "Data availability statement for the named manuscript, with actual links if applicable"
+      }
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿的数据可用性声明，删除身份线索",
+        "en": "Data availability statement for blind review, with identifying details removed"
+      }
+    },
+    "purpose": {
+      "type": "string",
+      "label": {
+        "zh": "结构式摘要：目的",
+        "en": "Structured abstract: Purpose"
+      }
+    },
+    "design": {
+      "type": "string",
+      "label": {
+        "zh": "结构式摘要：设计、方法或研究路径",
+        "en": "Structured abstract: Design/methodology/approach"
+      }
+    },
+    "findings": {
+      "type": "string",
+      "label": {
+        "zh": "结构式摘要：研究发现",
+        "en": "Structured abstract: Findings"
+      }
+    },
+    "originality": {
+      "type": "string",
+      "label": {
+        "zh": "结构式摘要：原创性与价值",
+        "en": "Structured abstract: Originality/value"
+      }
+    },
+    "research_implications": {
+      "type": "string",
+      "label": {
+        "zh": "结构式摘要：研究局限或启示（选填）",
+        "en": "Structured abstract: Research limitations/implications (optional)"
+      }
+    },
+    "practical_implications": {
+      "type": "string",
+      "label": {
+        "zh": "结构式摘要：实践启示（选填）",
+        "en": "Structured abstract: Practical implications (optional)"
+      }
+    },
+    "social_implications": {
+      "type": "string",
+      "label": {
+        "zh": "结构式摘要：社会影响（选填）",
+        "en": "Structured abstract: Social implications (optional)"
+      }
+    },
+    "article_classification": {
+      "type": "enum",
+      "default": "",
+      "options": [
+        "",
+        "Research paper",
+        "Viewpoint",
+        "Technical paper",
+        "Conceptual paper",
+        "Case study",
+        "Literature review",
+        "General review"
+      ],
+      "label": {
+        "zh": "稿件类别（以目标期刊为准）",
+        "en": "Article classification (according to the target journal)"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "funding",
+      "data_availability"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "author-contact",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

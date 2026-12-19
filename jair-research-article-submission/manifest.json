@@ -1,0 +1,17 @@
+{
+ "id":"jair-research-article-submission",
+ "name":{"zh":"《Journal of Artificial Intelligence Research》投稿稿","en":"JAIR Research Article Submission"},
+ "description":{"zh":"适用于《Journal of Artificial Intelligence Research》的研究论文投稿。","en":"For research article submissions to the Journal of Artificial Intelligence Research."},
+ "class":"article","category":"journal","lang":"en-US","citationStyle":"chicago-author-date",
+ "reference":{"label":"JAIR current Author Kit and manuscript submission rules","url":"https://jair.org/index.php/jair/about/submissions#formatting-submission"},
+ "params":{
+ "short_title":{"type":"string","label":{"zh":"偶数页短题","en":"Short title for running heads"}},
+ "short_author":{"type":"string","label":{"zh":"续页作者简称","en":"Short author names for running heads"}},
+ "associate_editor":{"type":"string","label":{"zh":"负责编辑（编辑部已分配时填写）","en":"JAIR Associate Editor, once assigned"}},
+ "checklist_pdf":{"type":"string","label":{"zh":"已填好的官方可复现性检查表 PDF","en":"Completed official reproducibility checklist PDF"}},
+ "blind_checklist_pdf":{"type":"string","label":{"zh":"已填好且完整去身份的官方检查表 PDF（匿名稿用）","en":"Completed and fully anonymized official checklist PDF for blind review"}},
+ "checklist_page_count":{"type":"number","default":1,"label":{"zh":"检查表 PDF 总页数","en":"Number of pages in the completed checklist PDF"}}
+ },
+ "review":{"privateFields":["short_author","checklist_pdf"],"privateSlots":["author-notes","acknowledgements","author-contributions","funding","competing-interests"]},
+ "slotOrder":["author-notes","abstract","abstract-background","abstract-objectives","abstract-methods","abstract-results","abstract-conclusions","body","acknowledgements","author-contributions","funding","competing-interests","bibliography","appendix","reproducibility-checklist"]
+}

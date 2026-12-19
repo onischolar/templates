@@ -1,0 +1,95 @@
+{
+  "id": "rsc-article-submission",
+  "name": {
+    "zh": "英国皇家化学会期刊研究论文投稿稿",
+    "en": "Royal Society of Chemistry Article Manuscript"
+  },
+  "description": {
+    "zh": "适用于英国皇家化学会期刊采用 Article 版式的研究论文和综述投稿。",
+    "en": "For RSC journal submissions using the Article manuscript layout."
+  },
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "royal-society-of-chemistry",
+  "class": "article",
+  "reference": {
+    "label": "Royal Society of Chemistry Article templates",
+    "url": "https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/article-templates"
+  },
+  "params": {
+    "journal_name": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "投稿期刊名",
+        "en": "Journal receiving the manuscript"
+      }
+    },
+    "contributions": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "资助说明",
+        "en": "Funding"
+      }
+    },
+    "data": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "数据可用性声明（具名）",
+        "en": "Data availability (named)"
+      }
+    },
+    "anonymous_data": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "数据可用性声明（匿名，不填身份）",
+        "en": "Anonymous data availability"
+      }
+    },
+    "conflicts": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "利益冲突声明（具名）",
+        "en": "Conflicts of interest (named)"
+      }
+    },
+    "anonymous_conflicts": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "利益冲突声明（匿名，不填身份）",
+        "en": "Anonymous conflicts of interest"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "contributions",
+      "funding",
+      "data",
+      "conflicts"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

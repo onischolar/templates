@@ -1,0 +1,92 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta: (:), slots: (:)) = {
+  show: oni-academic-defaults
+  let value(k) = meta.at(k, default: "")
+  let journal = value("journal_name")
+  let authors = if meta.is_blind { () } else { meta.authors }
+  let units = authors.map(a => a.at("affiliation", default: "")).filter(u => u != "").dedup()
+  let corresponding = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
+  let gap = 18.4pt
+  let wide = 527pt
+  let odd(n) = calc.odd(n)
+  let sn = numbering.with("a")
+  let lead = 5.05pt
+  set document(title: meta.title, author: authors.map(a => a.name))
+  set text(font: latin-serif, size: 9pt, lang: meta.lang_code, top-edge: 0.8em, bottom-edge: 0pt)
+  set par(first-line-indent: (amount: 9pt, all: true), leading: lead, spacing: lead, justify: true)
+  set page(paper: "us-letter", margin: (x: 42.5pt, top: 53pt, bottom: 49pt), columns: 2,
+    footer: context {
+      let pn = counter(page).get().first()
+      set text(font: latin-sans, size: 7pt)
+      set par(first-line-indent: 0pt)
+      if odd(pn) { align(right, [#if journal != "" [#journal #h(3pt) | #h(3pt)] #pn]) }
+      else { align(left, [#pn #if journal != "" [#h(3pt) | #h(3pt) #journal]]) }
+    })
+  set columns(gutter: gap)
+  let front = block(width: wide, {
+    set par(first-line-indent: 0pt, justify: false, leading: 5pt, spacing: 5pt)
+    if journal != "" { text(font: latin-sans, weight: "bold", size: 23.8pt, journal) }
+    v(if journal == "" { 67pt } else { 44pt })
+    pad(left: 145.5pt, {
+      block(sticky: true, below: 13pt, text(font: latin-sans, size: 14.3pt, weight: "bold", meta.title))
+      if authors.len() > 0 {
+        text(font: latin-sans, size: 10pt, authors.map(a => {
+          let u = a.at("affiliation", default: "")
+          let mark = if u == "" { "" } else { sn(units.position(x => x == u) + 1) }
+          let star = if a.at("corresponding", default: false) { "*" } else { "" }
+          [#a.name#super(star + mark)]
+        }).join([, ], last: [ and ]))
+      }
+      if "abstract" in slots { v(24pt); slots.abstract }
+    })
+    v(13pt)
+  })
+  context {
+    if measure(front, width: wide).height < 460pt {
+      place(top, scope: "parent", float: true, clearance: 0pt, front)
+    } else {
+      set page(columns: 1)
+      front
+    }
+  }
+  if units.len() > 0 or corresponding.len() > 0 {
+    place(bottom + left, scope: "parent", float: true, clearance: 8pt, block(width: 254pt, {
+      set text(size: 7pt, style: "italic")
+      set par(first-line-indent: 0pt, leading: 3pt, spacing: 3pt, justify: false)
+      line(length: 100%, stroke: 0.3pt)
+      for (i, u) in units.enumerate() { [#super(sn(i + 1)) #u]; parbreak() }
+      for a in corresponding { [#super(text("*")) #a.name; E-mail: #link("mailto:" + a.email, a.email)]; parbreak() }
+    }))
+  }
+  set heading(numbering: "1.1")
+  show heading: set text(font: latin-sans, weight: "bold", size: 9pt)
+  show heading.where(level: 1): set text(size: 12pt)
+  show heading.where(level: 3): set text(style: "italic")
+  show heading.where(level: 4): set text(style: "italic", weight: "regular")
+  show heading: set block(above: 8pt, below: 5pt)
+  show heading: set par(first-line-indent: 0pt, justify: false, leading: 4pt)
+  show figure.where(kind: image): set figure(supplement: [Fig.])
+  show figure.where(kind: table): set figure.caption(position: top)
+  show figure.caption: set figure.caption(separator: h(0.5em))
+  show figure.caption: set text(font: latin-sans, size: 8pt)
+  show figure.caption: set par(first-line-indent: 0pt, justify: false, leading: 4pt)
+  show table: set text(font: latin-sans, size: 8pt)
+  show footnote.entry: set text(size: 7pt)
+  show footnote.entry: set par(first-line-indent: 0pt)
+  let statement(label, v) = if v != "" { heading(numbering: none, label); v }
+  let supplied(k, label) = if k in slots { statement(label, slots.at(k)) }
+  slots.body
+  if not meta.is_blind {
+    statement([Author contributions], value("contributions"))
+    statement([Funding], value("funding"))
+  }
+  statement([Conflicts of interest], value(if meta.is_blind { "anonymous_conflicts" } else { "conflicts" }))
+  statement([Data availability], value(if meta.is_blind { "anonymous_data" } else { "data" }))
+  if not meta.is_blind { supplied("acknowledgements", [Acknowledgements]) }
+  if slots.bibliography != none and slots.bibliography != [] {
+    heading(numbering: none)[Notes and references]
+    render-bib(slots.bibliography, size: 9pt, leading: 5pt, entry-spacing: 5pt, hanging-indent: 11pt)
+  }
+  supplied("appendix", [Appendix])
+}

@@ -1,0 +1,104 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta:(:),slots:(:))={
+  show:oni-academic-defaults
+  let get(k)=meta.at(k,default:"")
+  let authors=if meta.is_blind{()}else{meta.authors}
+  let units=authors.map(a=>a.at("affiliation",default:"")).filter(u=>u!="").dedup()
+  let corresponding=authors.find(a=>a.name==get("corresponding_author"))
+  if corresponding==none{corresponding=authors.find(a=>a.at("email",default:"")!="")}
+  let mark(i)=if i==none{""}else{numbering("a",i+1)}
+  let names=authors.map(a=>{
+    let label=mark(units.position(u=>u==a.at("affiliation",default:"")))
+    let star=if corresponding!=none and a.name==corresponding.name{"*"}else{""}
+    [#a.name#if label+star!=""{super(label+if label!="" and star!=""{",*"}else{star})}]
+  })
+  set document(title:meta.title,author:authors.map(a=>a.name))
+  set page(paper:if get("paper")=="a4"{"a4"}else{"us-letter"},margin:1in,
+    header:none,footer-descent:19pt,numbering:none,footer:context align(center,text(font:latin-serif,size:12pt,str(counter(page).get().first()))))
+  set text(font:latin-serif,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
+  set par(first-line-indent:17.5pt,justify:true,leading:16.9pt,spacing:16.9pt)
+  set par.line(numbering:"1",number-margin:left,number-clearance:7pt,number-align:right,numbering-scope:"document")
+  let front(size,lead,b,weight:"regular",justify:false)=block(width:100%,{
+    set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:justify)
+    text(b,size:size,weight:weight)
+  })
+  front(16pt,3.12pt,meta.title,weight:"bold")
+  if names.len()>0{
+    v(18pt)
+    front(12pt,2.4pt,names.join([, ]),weight:"bold")
+    if units.len()>0{
+      front(10pt,2pt,units.enumerate().map(((i,u))=>[#super(mark(i))#u]).join(linebreak()))
+    }
+  }
+  if "abstract" in slots{v(24pt);front(10pt,2pt,[*Abstract.* #slots.abstract],justify:true)}
+  let keys=meta.at("keywords_list",default:())
+  if keys.len()>0{v(8pt);front(10pt,2pt,[*Keywords:* #keys.slice(0,calc.min(6,keys.len())).join(", ").])}
+  if corresponding!=none and corresponding.at("email",default:"")!=""{
+    v(8pt)
+    front(10pt,2pt,[#strong("*")#corresponding.name, #link("mailto:"+corresponding.email,corresponding.email)])
+  }
+  v(21pt)
+  set heading(numbering:"1.1")
+  show heading:set block(above:15pt,below:14pt,sticky:true)
+  show heading:set text(size:12pt,weight:"bold")
+  show heading.where(level:2):set text(size:12pt,weight:"regular",style:"italic")
+  show heading.where(level:3):set text(size:11pt,weight:"regular",style:"italic")
+  show heading.where(level:4):set text(size:11pt,weight:"bold",style:"italic")
+  set figure.caption(separator:[ ])
+  show figure.where(kind:image):set figure(supplement:[Fig.])
+  show figure.where(kind:table):set figure(supplement:[Table])
+  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.caption:set text(size:10pt)
+  show figure.caption:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
+  show figure.caption.where(position:top):set block(sticky:true)
+  show figure:set par.line(numbering:none)
+  show table:set par.line(numbering:none)
+  show table:set text(size:10pt)
+  show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
+  set table(stroke:.4pt,inset:3pt)
+  show footnote.entry:set par.line(numbering:none)
+  show footnote.entry:set text(size:9pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
+  set math.equation(numbering:"(1)",number-align:right)
+  slots.body
+  if "appendix" in slots{
+    set heading(numbering:(..levels)=>{
+      let n=levels.pos()
+      if n.len()==1{"Appendix "+numbering("A",n.first())+":"}else{numbering("A.1",..n)}
+    })
+    counter(heading).update(0)
+    slots.appendix
+  }
+  let note(title,body)={
+    heading(level:2,numbering:none,title)
+    body
+  }
+  let disclosures=if meta.is_blind{get("anonymous_disclosures")}else{get("disclosures")}
+  let data=if meta.is_blind{get("anonymous_data_availability")}else{get("data_availability")}
+  if disclosures!=""{note([Disclosures],disclosures)}
+  if data!=""{note([Code, Data, and Materials Availability],data)}
+  if not meta.is_blind and ("acknowledgements" in slots or get("funding")!=""){
+    note([Acknowledgments],{
+      if "acknowledgements" in slots{slots.acknowledgements}
+      if get("funding")!=""{parbreak();get("funding")}
+    })
+  }
+  if slots.bibliography!=none and slots.bibliography!=[]{
+    heading(numbering:none)[References]
+    render-bib(slots.bibliography,size:12pt,leading:16.9pt,entry-spacing:16.9pt)
+  }
+  if not meta.is_blind and "biography" in slots{v(10pt);slots.biography}
+  if meta.at("show_caption_lists",default:true){context{
+    for (kind,title) in ((image,[List of Figures]),(table,[List of Tables])){
+      let items=query(figure.where(kind:kind)).filter(f=>f.caption!=none)
+      if items.len()>0{
+        heading(numbering:none,title)
+        for f in items{
+          let label=counter(figure.where(kind:kind)).at(f.location()).first()
+          block(width:100%,inset:(left:17.5pt),grid(columns:(27pt,1fr),link(f.location(),str(label)),f.caption.body))
+        }
+      }
+    }
+  }}
+}

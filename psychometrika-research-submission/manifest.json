@@ -1,0 +1,104 @@
+{
+  "id": "psychometrika-research-submission",
+  "name": {
+    "zh": "Psychometrika 研究稿",
+    "en": "Psychometrika Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Psychometrika 的 Theory & Methods、Application and Case Studies 投稿稿。",
+    "en": "For Theory & Methods and Application and Case Studies submissions to Psychometrika."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Cambridge University Press Psychometrika Word cover and anonymised manuscript templates",
+    "url": "https://www.cambridge.org/core/journals/psychometrika/information/author-instructions/preparing-your-materials"
+  },
+  "citationStyle": "apa",
+  "params": {
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名（与作者表一致；如未指定则不标星）",
+        "en": "Name of the single corresponding author as entered on the author list; leave blank to omit the asterisk"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金机构与资助编号",
+        "en": "Funding bodies and grant numbers"
+      }
+    },
+    "disclosures": {
+      "type": "string",
+      "label": {
+        "zh": "如实填写具名稿的利益冲突声明",
+        "en": "Actual disclosures for the named manuscript"
+      }
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿的数据可用性声明；可含实际链接",
+        "en": "Data availability statement for the named manuscript, with actual links if applicable"
+      }
+    },
+    "cover_only": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "具名导出时只出独立题页；匿名导出只出正文",
+        "en": "Export only the separate cover in named mode; blind mode exports the main manuscript"
+      }
+    },
+    "corresponding_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者真实通信地址及补充联系方式",
+        "en": "Corresponding author’s actual postal address and additional contact details"
+      }
+    },
+    "corresponding_orcid": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者ORCID（填写ID）",
+        "en": "Corresponding author ORCID iD"
+      }
+    },
+    "other_identifying_information": {
+      "type": "string",
+      "label": {
+        "zh": "仅独立题页使用的其他身份说明",
+        "en": "Any other identifying information for the separate cover only"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "funding",
+      "disclosures",
+      "data_availability",
+      "corresponding_contact",
+      "corresponding_orcid",
+      "other_identifying_information"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "author-contact",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

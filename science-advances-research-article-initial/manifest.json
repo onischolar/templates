@@ -1,0 +1,16 @@
+{
+  "id":"science-advances-research-article-initial",
+  "name":{"zh":"《Science Advances》研究论文初投稿","en":"Science Advances Research Article Initial Submission"},
+  "description":{"zh":"适用于《Science Advances》研究论文初次投稿及其补充材料。","en":"For initial submissions of Research Articles to Science Advances and their supplementary materials."},
+  "class":"article","category":"journal","lang":"en-US",
+  "reference":{"label":"Science Advances initial manuscript and supplement instructions","url":"https://www.science.org/content/page/science-advances-information-authors"},
+  "citationStyle":"science",
+  "params":{
+    "short_title":{"type":"string","label":{"zh":"短题名（最多 50 字符）","en":"Short title (up to 50 characters)"}},
+    "equal_contributors":{"type":"string","label":{"zh":"同等贡献作者全名（以分号分隔，不加空格）","en":"Equal contributors' full names (separate by semicolons without spaces)"}},
+    "main_only":{"type":"boolean","default":false,"label":{"zh":"只排版主文（如另存补充材料，请使用同一原稿）","en":"Render manuscript only (use the same source to export supplementary materials)"}},
+    "supplement_only":{"type":"boolean","default":false,"label":{"zh":"只排版补充材料（使用同一原稿，保持引文编号一致）","en":"Render supplementary materials only (use the same source to keep citation numbering)"}}
+  },
+  "review":{"privateFields":["equal_contributors"],"privateSlots":["author-notes","acknowledgements","funding","author-contributions","competing-interests"]},
+  "slotOrder":["author-notes","abstract","introduction","results","body","discussion","methods","bibliography","acknowledgements","funding","author-contributions","competing-interests","data-availability","supplement-list","supplement-files","supplementary-text","appendix"]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "hfut-course-design-report",
+  "name": {
+    "zh": "合肥工业大学课程设计报告",
+    "en": "Hefei University of Technology course design report"
+  },
+  "description": {
+    "zh": "适用于合肥工业大学课程设计报告。",
+    "en": "For course design reports at Hefei University of Technology."
+  },
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "清单指定的合肥工业大学学生维护版式",
+    "url": "https://typst.app/universe/package/modern-hfut-report/"
+  },
+  "params": {
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "报告日期",
+        "en": "Report date"
+      }
+    },
+    "show_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "显示封面",
+        "en": "Include cover"
+      },
+      "default": true
+    },
+    "show_abstract": {
+      "type": "boolean",
+      "label": {
+        "zh": "显示摘要",
+        "en": "Include abstract"
+      },
+      "default": true
+    },
+    "show_contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "显示目录",
+        "en": "Include contents"
+      },
+      "default": true
+    },
+    "show_references": {
+      "type": "boolean",
+      "label": {
+        "zh": "显示参考文献",
+        "en": "Include references"
+      },
+      "default": true
+    },
+    "show_appendix": {
+      "type": "boolean",
+      "label": {
+        "zh": "显示附录",
+        "en": "Include appendices"
+      },
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "department",
+      "major",
+      "class_name",
+      "student_id",
+      "supervisor",
+      "date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  },
+  "version": "1.0.0",
+  "updatedAt": "2026-12-19"
+}

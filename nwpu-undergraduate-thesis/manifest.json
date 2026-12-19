@@ -1,0 +1,94 @@
+{
+  "id": "nwpu-undergraduate-thesis",
+  "name": {
+    "zh": "西北工业大学本科毕业设计（论文）",
+    "en": "Northwestern Polytechnical University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于西北工业大学本科毕业设计和毕业论文。",
+    "en": "For undergraduate theses and capstone reports at Northwestern Polytechnical University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "西北工业大学本科毕业论文维护版及其校方依据",
+    "url": "https://github.com/JiayiYan2001/nwputhesis/tree/a49643fe7b577beeb7cc071f1df44edffafe6604"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "design-summary",
+    "appendix"
+  ],
+  "params": {
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Program name"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor name"
+      },
+      "setup": true
+    },
+    "date_zh": {
+      "type": "string",
+      "label": {
+        "zh": "毕业时间（如二〇二六年六月）",
+        "en": "Graduation date"
+      },
+      "setup": true
+    },
+    "task_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "翱翔教务系统下载的本科毕业设计（论文）任务书 PDF（仅具名稿）",
+        "en": "Thesis assignment PDF from the official university portal (named copy only)"
+      },
+      "setup": true,
+      "kind": "asset-pdf"
+    },
+    "double_sided": {
+      "type": "boolean",
+      "label": {
+        "zh": "双面印刷，各部分从奇数页开始",
+        "en": "Duplex printing; begin sections on odd pages"
+      },
+      "default": false
+    },
+    "task_page_count": {
+      "type": "number",
+      "setup": true,
+      "default": 1,
+      "label": {
+        "zh": "任务书 PDF 的实际总页数",
+        "en": "Actual total page count of the assignment PDF"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "task_pdf",
+      "school",
+      "student_id",
+      "funding",
+      "task_page_count"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  }
+}

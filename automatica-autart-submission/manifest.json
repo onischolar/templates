@@ -1,0 +1,101 @@
+{
+  "id": "automatica-autart-submission",
+  "name": {
+    "zh": "Automatica 投稿稿",
+    "en": "Automatica Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Automatica 期刊的双栏投稿稿。",
+    "en": "For two-column submissions to Automatica."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Automatica Guide for Authors (autart initial manuscript format)",
+    "url": "https://www.sciencedirect.com/journal/automatica/publish/guide-for-authors"
+  },
+  "citationStyle": "elsevier-with-titles",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名，与作者列表一致",
+        "en": "Name of the corresponding author as entered on the author list"
+      }
+    },
+    "present_addresses": {
+      "type": "string",
+      "label": {
+        "zh": "作者现地址或永久地址，须写明对应作者",
+        "en": "Author present or permanent addresses, identified by author"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿的基金机构和资助编号",
+        "en": "Named manuscript funding sources and grant numbers"
+      }
+    },
+    "anonymous_funding": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿的资助声明，不含身份线索",
+        "en": "Funding note without any identifying details"
+      }
+    },
+    "disclosures": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿的利益冲突声明",
+        "en": "Competing interests in the named manuscript"
+      }
+    },
+    "anonymous_disclosures": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿的利益冲突声明，不含身份线索",
+        "en": "Competing interests without identifying details"
+      }
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿数据可用性声明",
+        "en": "Data availability in the named manuscript"
+      }
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿数据可用性声明，不含身份线索",
+        "en": "Data availability without identifying details"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "present_addresses",
+      "funding",
+      "disclosures",
+      "data_availability"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note",
+      "author-contact",
+      "declaration",
+      "publications",
+      "biography"
+    ]
+  }
+}

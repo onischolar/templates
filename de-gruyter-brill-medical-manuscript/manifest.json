@@ -1,0 +1,210 @@
+{
+  "id": "de-gruyter-brill-medical-manuscript",
+  "name": {
+    "zh": "De Gruyter Brill 医学期刊投稿稿",
+    "en": "De Gruyter Brill Medical Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 De Gruyter Brill 医学期刊模板的原著和综述投稿。",
+    "en": "For original research and review submissions to De Gruyter Brill medical journals using the publisher’s manuscript format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "De Gruyter Brill official Medical Journal Manuscript Templates",
+    "url": "https://www.degruyterbrill.com/publishing/for-authors/for-journal-authors/publish-your-article/manuscript-templates"
+  },
+  "citationStyle": "vancouver",
+  "params": {
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名（与作者表一致；如未指定则不标星）",
+        "en": "Name of the single corresponding author as entered on the author list; leave blank to omit the asterisk"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金机构与资助编号",
+        "en": "Funding bodies and grant numbers"
+      }
+    },
+    "disclosures": {
+      "type": "string",
+      "label": {
+        "zh": "如实填写具名稿的利益冲突声明",
+        "en": "Actual disclosures for the named manuscript"
+      }
+    },
+    "anonymous_disclosures": {
+      "type": "string",
+      "label": {
+        "zh": "如实填写匿名稿的利益冲突声明，不含作者或关联单位",
+        "en": "Actual disclosures for blind review, with author and affiliation identifiers removed"
+      }
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿的数据可用性声明；可含实际链接",
+        "en": "Data availability statement for the named manuscript, with actual links if applicable"
+      }
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿的数据可用性声明，删除身份线索",
+        "en": "Data availability statement for blind review, with identifying details removed"
+      }
+    },
+    "corresponding_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者实际通信地址",
+        "en": "Corresponding author’s postal address"
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短标题（最多10词，列于题页）",
+        "en": "Running head (up to 10 words, on the title page)"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "按对应投稿类型填写实际计入字数",
+        "en": "Actual word count for the selected manuscript type"
+      }
+    },
+    "video_count": {
+      "type": "string",
+      "label": {
+        "zh": "实际视频数量",
+        "en": "Number of videos"
+      }
+    },
+    "supplement_count": {
+      "type": "string",
+      "label": {
+        "zh": "实际补充材料数量",
+        "en": "Number of supplemental files"
+      }
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "具名作者贡献，包括共同首末作者",
+        "en": "Named contributions, including equal and shared authorship"
+      }
+    },
+    "abstract_objectives": {
+      "type": "string",
+      "label": {
+        "zh": "结构摘要第一项：原著 Objectives / 综述 Background",
+        "en": "First structured abstract field: Objectives or review Background"
+      }
+    },
+    "abstract_methods": {
+      "type": "string",
+      "label": {
+        "zh": "结构摘要第二项：原著 Methods / 综述 Content",
+        "en": "Second structured abstract field: Methods or review Content"
+      }
+    },
+    "abstract_results": {
+      "type": "string",
+      "label": {
+        "zh": "结构摘要第三项：原著 Results / 综述 Summary",
+        "en": "Third structured abstract field: Results or review Summary"
+      }
+    },
+    "abstract_conclusions": {
+      "type": "string",
+      "label": {
+        "zh": "结构摘要第四项：原著 Conclusions / 综述 Outlook",
+        "en": "Fourth structured abstract field: Conclusions or review Outlook"
+      }
+    },
+    "ethical_approval": {
+      "type": "string",
+      "label": {
+        "zh": "具名伦理审批信息（如实填写）",
+        "en": "Actual named ethics approval information"
+      }
+    },
+    "anonymous_ethical_approval": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿伦理审批说明（不写身份信息）",
+        "en": "Ethics statement with identifying details removed for blind review"
+      }
+    },
+    "informed_consent": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿知情同意说明（如实填写）",
+        "en": "Actual named informed-consent statement"
+      }
+    },
+    "anonymous_informed_consent": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿知情同意说明（不写身份信息）",
+        "en": "Informed consent with identifying details removed for blind review"
+      }
+    },
+    "article_type": {
+      "type": "enum",
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原著",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "funding",
+      "disclosures",
+      "data_availability",
+      "corresponding_address",
+      "contributions",
+      "ethical_approval",
+      "informed_consent"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "author-contact",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

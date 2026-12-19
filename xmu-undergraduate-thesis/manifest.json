@@ -1,0 +1,159 @@
+{
+  "id": "xmu-undergraduate-thesis",
+  "name": {
+    "zh": "厦门大学本科毕业论文（设计）",
+    "en": "Xiamen University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于厦门大学本科主修及辅修专业毕业论文（设计）。",
+    "en": "For major and minor undergraduate theses at Xiamen University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "厦门大学本科毕业论文（设计）规范（厦大教〔2016〕5号）",
+    "url": "https://jwc.xmu.edu.cn/info/2301/64141.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Cohort"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校内指导教师姓名及职称",
+        "en": "Internal supervisor and title"
+      },
+      "setup": true
+    },
+    "external_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校外指导教师姓名及职务",
+        "en": "External supervisor and position"
+      },
+      "setup": true
+    },
+    "date_zh": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期（中文年月日）",
+        "en": "Completion date"
+      },
+      "setup": true
+    },
+    "project": {
+      "type": "string",
+      "label": {
+        "zh": "诚信承诺书：课题（组）",
+        "en": "Declaration: project"
+      },
+      "setup": true
+    },
+    "grant": {
+      "type": "string",
+      "label": {
+        "zh": "诚信承诺书：课题经费或实验室资助",
+        "en": "Declaration: funding"
+      },
+      "setup": true
+    },
+    "lab": {
+      "type": "string",
+      "label": {
+        "zh": "诚信承诺书：实验室",
+        "en": "Declaration: laboratory"
+      },
+      "setup": true
+    },
+    "english_headings": {
+      "type": "string",
+      "label": {
+        "zh": "英文目录标题（每行一个，正文中文标题|对应英文标题）",
+        "en": "English contents, one Chinese heading | English heading per line"
+      },
+      "setup": true
+    },
+    "declaration_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "本人签字的诚信承诺书 PDF",
+        "en": "Signed integrity undertaking PDF"
+      },
+      "setup": true
+    },
+    "minor": {
+      "type": "boolean",
+      "label": {
+        "zh": "辅修专业（关闭为主修专业）",
+        "en": "Minor programme (off for major)"
+      },
+      "default": false,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "school",
+      "supervisor",
+      "external_supervisor",
+      "declaration_pdf",
+      "project",
+      "grant",
+      "lab",
+      "date_zh"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

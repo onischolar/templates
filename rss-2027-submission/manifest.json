@@ -1,0 +1,49 @@
+{
+  "id": "rss-2027-submission",
+  "name": {
+    "zh": "RSS 2027 会议论文",
+    "en": "Robotics: Science and Systems 2027 Paper"
+  },
+  "description": {
+    "zh": "适用于 Robotics: Science and Systems（RSS）2027 会议各阶段论文投稿的排版。",
+    "en": "For formatting paper submissions at all stages of Robotics: Science and Systems (RSS) 2027."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "springer-lecture-notes-in-computer-science-alphabetical",
+  "reference": {
+    "label": "Robotics: Science and Systems 2027 official paper format and author template",
+    "url": "https://roboticsconference.org/information/cfp/"
+  },
+  "params": {
+    "paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "组委会提供的论文编号",
+        "en": "Paper ID supplied by the organizers"
+      }
+    },
+    "main_only": {
+      "type": "boolean",
+      "label": {
+        "zh": "只生成会务主稿，不合并附录",
+        "en": "Main conference file only; omit separate appendix content"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact"
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "acm-sigplan-systems-submission",
+  "name": {
+    "zh": "ACM SIGPLAN 系统会议双栏投稿稿",
+    "en": "ACM SIGPLAN Two-Column Systems Conference Submission"
+  },
+  "description": {
+    "zh": "适用于 SOSP、EuroSys 和 SIGCOMM 按 ACM SIGPLAN 双栏格式投稿的系统会议论文。",
+    "en": "For submissions to SOSP, EuroSys, and SIGCOMM using their ACM SIGPLAN two-column layout."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "association-for-computing-machinery",
+  "reference": {
+    "label": "SOSP official SIGPLAN 10pt format and EuroSys submission requirements",
+    "url": "https://www.sigops.org/s/conferences/sosp/2026/cfp.html"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "仅具名稿：页眉作者简称",
+        "en": "Named copy only: short author names for running head"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短标题（选填）",
+        "en": "Short running title (optional)"
+      }
+    },
+    "meeting_line": {
+      "type": "string",
+      "label": {
+        "zh": "正式会务信息，按组委会给的文字填写",
+        "en": "Conference running text supplied by the organizers"
+      }
+    },
+    "ccs_concepts": {
+      "type": "string",
+      "label": {
+        "zh": "ACM CCS 分类；按 ACM 提供的正式术语填写",
+        "en": "ACM CCS Concepts; use terms supplied by the ACM generator"
+      }
+    },
+    "reference_format": {
+      "type": "string",
+      "label": {
+        "zh": "只在正式具名稿填写ACM提供的引用信息",
+        "en": "Named copy only: ACM-provided reference-format text"
+      }
+    },
+    "publication_footer": {
+      "type": "string",
+      "label": {
+        "zh": "仅具名稿，组委会批准的版权、ISBN、DOI页脚原文",
+        "en": "Named copy only: organizer-approved copyright, ISBN and DOI footer text"
+      }
+    },
+    "review_copy": {
+      "type": "boolean",
+      "label": {
+        "zh": "为具名审校稿也印行号和页码",
+        "en": "Show line numbers and folios in a named review proof"
+      },
+      "default": false
+    },
+    "a4": {
+      "type": "boolean",
+      "label": {
+        "zh": "使用A4纸（默认 US Letter）",
+        "en": "Use A4 paper instead of US Letter"
+      },
+      "default": false
+    },
+    "sigcomm_paper_id": {
+      "type": "string",
+      "label": {
+        "zh": "仅SIGCOMM匿名稿：填真实稿号，自动统计正文页数和总页数",
+        "en": "SIGCOMM blind only: assigned paper number; body and total pages are counted automatically"
+      }
+    },
+    "sigcomm_experience": {
+      "type": "boolean",
+      "label": {
+        "zh": "SIGCOMM 经验论文：按要求在标题加 Experience:",
+        "en": "SIGCOMM experience paper: add the required Experience: title prefix"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "teaser",
+    "teaser-blind",
+    "abstract",
+    "body",
+    "ai-use",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors",
+      "reference_format",
+      "publication_footer"
+    ],
+    "privateSlots": [
+      "teaser",
+      "acknowledgements",
+      "author-contact"
+    ]
+  }
+}

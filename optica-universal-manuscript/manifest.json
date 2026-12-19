@@ -1,0 +1,109 @@
+{
+  "id": "optica-universal-manuscript",
+  "name": {
+    "zh": "Optica 期刊通用投稿稿",
+    "en": "Optica Universal Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Optica、Optics Express、Applied Optics、JOSA A/B 等采用 Optica 通用模板的期刊投稿。",
+    "en": "For submissions to Optica, Optics Express, Applied Optics, JOSA A/B, and other journals using the Optica Universal Template."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Optica Publishing Group official universal manuscript template",
+    "url": "https://opg.optica.org/content/author/portal/item/templates-default/"
+  },
+  "citationStyle": "optics-express",
+  "params": {
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名（与作者表一致；如未指定则不标星）",
+        "en": "Name of the single corresponding author as entered on the author list; leave blank to omit the asterisk"
+      }
+    },
+    "author_note": {
+      "type": "string",
+      "label": {
+        "zh": "首页作者贡献说明（具名稿）",
+        "en": "First-page author contribution note for the named manuscript"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金机构与资助编号",
+        "en": "Funding bodies and grant numbers"
+      }
+    },
+    "disclosures": {
+      "type": "string",
+      "label": {
+        "zh": "如实填写具名稿的利益冲突声明",
+        "en": "Actual disclosures for the named manuscript"
+      }
+    },
+    "anonymous_disclosures": {
+      "type": "string",
+      "label": {
+        "zh": "如实填写匿名稿的利益冲突声明，不含作者或关联单位",
+        "en": "Actual disclosures for blind review, with author and affiliation identifiers removed"
+      }
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿的数据可用性声明；可含实际链接",
+        "en": "Data availability statement for the named manuscript, with actual links if applicable"
+      }
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿的数据可用性声明，删除身份线索",
+        "en": "Data availability statement for blind review, with identifying details removed"
+      }
+    },
+    "supplemental_document": {
+      "type": "string",
+      "label": {
+        "zh": "在文末说明支持材料；匿名稿不填身份信息",
+        "en": "Back-matter callout for supporting content; omit identifying data for blind review"
+      }
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "显示审稿用连续行号",
+        "en": "Show continuous manuscript line numbers"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "author_note",
+      "funding",
+      "disclosures",
+      "data_availability"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "author-contact",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

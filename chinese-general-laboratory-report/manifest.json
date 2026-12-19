@@ -1,0 +1,136 @@
+{
+  "id": "chinese-general-laboratory-report",
+  "name": {
+    "zh": "中文实验报告（通用）",
+    "en": "General Chinese Laboratory Report"
+  },
+  "description": {
+    "zh": "适用于高校实验课程的实验报告。",
+    "en": "For Chinese university laboratory reports."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "Typst Universe: semi-report",
+    "url": "https://typst.app/universe/package/semi-report/"
+  },
+  "params": {
+    "institution": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学校",
+        "en": "University"
+      }
+    },
+    "department": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院或教学单位",
+        "en": "School or department"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "course": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "课程名称",
+        "en": "Course title"
+      }
+    },
+    "experiment": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "实验名称（留空时使用文稿题名）",
+        "en": "Experiment name (defaults to the manuscript title)"
+      }
+    },
+    "group": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "实验组别",
+        "en": "Laboratory group"
+      }
+    },
+    "instructor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师",
+        "en": "Instructor"
+      }
+    },
+    "show_contents": {
+      "type": "boolean",
+      "setup": true,
+      "label": {
+        "zh": "显示目录",
+        "en": "Show table of contents"
+      }
+    },
+    "display_mode": {
+      "type": "string",
+      "setup": true,
+      "default": "print",
+      "label": {
+        "zh": "页面样式",
+        "en": "Page layout"
+      },
+      "options": [
+        "print",
+        "screen"
+      ],
+      "optionLabels": {
+        "print": {
+          "zh": "打印版",
+          "en": "Print"
+        },
+        "screen": {
+          "zh": "电子版",
+          "en": "Screen"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "instructor",
+      "group",
+      "institution",
+      "department"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta:(:),slots:(:))={
+  show:oni-academic-defaults
+  let b=meta.is_blind
+  let g(k)=meta.at(k,default:"")
+  let isca=if b{g("isca_paper_id")}else{""}
+  let review=b or g("review_copy")==true
+  let ruled=review and g("no_review_lines")!=true
+  let pts=if g("body_10pt")==true{10pt}else{9pt}
+  let authors=if b{()}else{meta.authors}
+  let names=authors.map(a=>a.name)
+  let units=authors.map(a=>a.at("affiliation",default:"")).dedup()
+  let aif=if b{[Anonymous Author(s)]}else if g("running_authors")!=""{g("running_authors")}else if names.len()>2{[#names.first() et al.]}else{names.join(", ")}
+  let tif=if g("running_title")==""{meta.title}else{g("running_title")}
+  let hline=context if here().page()>1{
+    set text(font:latin-sans,size:7pt)
+    set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
+    grid(columns:(1fr,1fr),align:(left,right),column-gutter:14pt,
+      if calc.odd(here().page()){tif}else{if isca!=""{[ISCA 2027 Submission \##isca]}else{g("meeting_line")}},
+      if calc.odd(here().page()){if isca!=""{[ISCA 2027 Submission \##isca]}else{g("meeting_line")}}else{aif})
+  }
+  let fol=context if review{align(center,text(counter(page).display("1"),size:7pt))}
+  let face=latin-serif.slice(3)
+  set document(title:meta.title,author:names)
+  set page(paper:"us-letter",margin:(x:54pt,top:82pt,bottom:74pt),columns:2,header:hline,header-ascent:15pt,footer:fol,footer-descent:6pt,numbering:none)
+  set columns(gutter:24pt)
+  set text(font:face,size:pts,lang:"en",hyphenate:true,top-edge:1em,bottom-edge:0pt)
+  set par(first-line-indent:10pt,leading:2pt,spacing:2pt,justify:true)
+  let front={
+    set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
+    align(center,text(meta.title,size:17.2pt,font:latin-sans,weight:"bold"))
+    if g("subtitle")!=""{v(5pt);align(center,text(g("subtitle"),size:12pt,font:latin-sans))}
+    if isca!=""{
+      v(6pt);align(center,text([ISCA 2027 Submission \##isca – Confidential Draft – Do NOT Distribute!!],size:11pt))
+    }
+    v(12pt)
+    if b{align(center,text([Anonymous Author(s)],size:12pt))}
+    else if units.len()>0{
+      let cards=units.map(u=>align(center,block({
+        set text(size:10pt)
+        let people=authors.filter(a=>a.at("affiliation",default:"")==u)
+        for a in people{text(a.name,size:12pt);linebreak()}
+        if u!=""{u}
+        for a in people{
+          let mail=a.at("email",default:"")
+          if mail!=""{linebreak();link("mailto:"+mail,mail)}
+        }
+      })))
+      for row in cards.chunks(3){grid(columns:row.map(_=>1fr),column-gutter:11pt,..row);v(8pt)}
+    }
+    if not b and "teaser" in slots{slots.at("teaser")}
+    if b and "teaser-blind" in slots{slots.at("teaser-blind")}
+  }
+  place(top+left,scope:"parent",float:true,clearance:6pt,block(width:100%,front))
+  set par.line(numbering:if ruled{n=>text(str(n),size:6pt,fill:red)}else{none},number-clearance:16pt,numbering-scope:"document")
+  show table:set par.line(numbering:none)
+  show footnote.entry:set par.line(numbering:none)
+  show figure.caption:set par.line(numbering:none)
+  set heading(numbering:"1.1")
+  show heading:x=>context{
+    let l=x.level
+    let n=if l<=2{11pt}else{9pt}
+    let lead=if x.numbering==none{[]}else{[#counter(heading).display(x.numbering)#h(1em)]}
+    if l>=3{
+      [#text([#lead#x.body. ],style:"italic",weight:"regular")]
+    }else{
+      block(above:7.5pt,below:3pt,sticky:true,{
+        set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
+        text(size:n,weight:"bold",[#lead#x.body])
+      })
+    }
+  }
+  let section(t,x)={heading(t,numbering:none);x}
+  if "abstract" in slots{section([Abstract],slots.abstract)}
+  if g("ccs_concepts")!=""{section([CCS Concepts],g("ccs_concepts"))}
+  if meta.keywords_list.len()>0{section([Keywords],meta.keywords_list.join(", "))}
+  if g("reference_format")!="" and not b{section([ACM Reference Format:],g("reference_format"))}
+  if not b and g("publication_footer")!=""{
+    place(bottom+left,scope:"column",float:true,clearance:4pt,block(width:100%,{
+      set text(size:7pt)
+      set par(first-line-indent:0pt,justify:false,leading:1.5pt,spacing:1.5pt)
+      line(length:36pt,stroke:.4pt)
+      g("publication_footer")
+    }))
+  }
+  show figure.caption:set text(size:9pt,weight:"bold")
+  show figure.caption:set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
+  show figure.where(kind:table):set figure.caption(position:top)
+  set figure.caption(separator:[: ])
+  show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
+  set math.equation(numbering:"(1)")
+  show link:x=>{show regex("\S{45,}"):x=>x.text.clusters().chunks(10).map(c=>c.join()).join(sym.zws);x}
+  let run(c)={
+    let h=false
+    for x in c.at("children",default:(c,)){
+      if x.func()==heading and x.depth in (3,4){parbreak();x;h=true}
+      else if not h or x.func() not in (parbreak,linebreak){x;h=false}
+    }
+  }
+  run(slots.body)
+  if not b and "acknowledgements" in slots{section([Acknowledgments],slots.acknowledgements)}
+  if slots.bib_entries.len()>0{section([References],render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
+  if "appendix" in slots{
+    set heading(numbering:"A.1");counter(heading).update(0)
+    slots.appendix
+  }
+}

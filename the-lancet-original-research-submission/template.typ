@@ -1,0 +1,111 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta: (:), slots: (:)) = {
+  show: oni-academic-defaults
+  let authors = if meta.is_blind { () } else { meta.authors }
+  let units-raw = meta.at("affiliations", default: ()).map(x =>
+    if repr(x).starts-with("\"") { x } else { x.name })
+  let expand(u) = {
+    if u == "" { () }
+    else if u in units-raw { (u,) }
+    else {
+      let k = units-raw.sorted(key: x => 0 - x.len()).find(x => u.starts-with(x + ", "))
+      if k == none { u.split(regex(";\\s*")).filter(x => x != "") }
+      else { (k,) + expand(u.slice(k.len() + 2)) }
+    }
+  }
+  let affiliations(a) = expand(a.at("affiliation", default: "")).dedup()
+  let units = authors.map(affiliations).flatten().dedup()
+  let n(u) = str(units.position(x => x == u) + 1)
+  let contacts = authors.filter(a => a.at("corresponding", default: false))
+  let m(k) = meta.at(k, default: "")
+  let degrees = m("author_degrees").split(";")
+  let addresses = m("author_addresses").split(";")
+  let lines = (("summary-background", "Background"), ("summary-methods", "Methods"),
+    ("summary-findings", "Findings"), ("summary-interpretation", "Interpretation"), ("summary-funding", "Funding"))
+  let evidence = (("context-before", "Evidence before this study"), ("context-added", "Added value of this study"),
+    ("context-implications", "Implications of all the available evidence"))
+  let section(k, title) = {
+    if k in slots { heading(outlined: false, title); slots.at(k) }
+  }
+  set document(title: meta.title, author: authors.map(a => a.name))
+  set page(paper: "a4", margin: 25.4mm, numbering: "1", number-align: bottom + right)
+  set text(font: latin-serif, size: 12pt, lang: "en", region: "GB", hyphenate: false, top-edge: 1em, bottom-edge: 0pt)
+  set par(first-line-indent: 0pt, justify: false, leading: 5.5pt, spacing: 8pt)
+  set heading(numbering: none)
+  show heading: set block(sticky: true, above: 10pt, below: 4pt)
+  show heading: set text(size: 12pt, weight: "bold")
+  show footnote: f => [ (#f.body)]
+  set footnote.entry(separator: [], clearance: 0pt, gap: 0pt)
+  show footnote.entry: _ => []
+  show figure.where(kind: table): set figure.caption(position: top)
+  set figure.caption(separator: [: ])
+  show figure.caption: set align(left)
+  show figure.caption: set text(size: 10.5pt)
+  set table(inset: (x: 3pt, y: 3pt))
+  show table: set text(size: 10pt)
+  show figure.where(kind: image): f => block(breakable: false, f)
+  set math.equation(numbering: "(1)")
+  show regex("[!-~]{61,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
+  block(below: 14pt, text(size: 16pt, weight: "bold", meta.title))
+  if authors.len() > 0 {
+    block(below: 10pt, authors.enumerate().map(((i, a)) => {
+      let degree = degrees.at(i, default: "")
+      let mark = affiliations(a).map(n)
+      [#a.name#if degree != "" [ #degree]#if mark.len() > 0 { super(mark.join(",")) }]
+    }).join(", ", last: ", and "))
+    for u in units {
+      let addr = addresses.at(units.position(x => x == u), default: "")
+      block(below: 5pt)[#super(n(u))#u#if addr != "" [; #addr]]
+    }
+    for a in contacts {
+      let email = a.at("email", default: "")
+      let addr = a.at("address", default: "")
+      let tel = m("correspondence_phone")
+      block(above: 10pt)[
+        #strong[Correspondence to:] #a.name#if addr != "" [; #addr]#if email != "" [; #link("mailto:" + email, email)]#if tel != "" [; #tel]
+      ]
+    }
+    slots.at("correspondence", default: [])
+  }
+  if "abstract" in slots or lines.any(((k, title)) => k in slots) or slots.body != [] { pagebreak(weak: true) }
+  if "abstract" in slots or lines.any(((k, title)) => k in slots) {
+    heading(outlined: false)[Summary]
+    if lines.any(((k, title)) => k in slots) {
+      for (k, title) in lines {
+        if k in slots { block(above: 5pt)[#strong(title) #slots.at(k)] }
+      }
+    } else { slots.abstract }
+  }
+  if evidence.any(((k, title)) => k in slots) or "research-in-context" in slots {
+    block(stroke: 0.55pt, inset: 9pt, above: 8pt, below: 8pt, {
+      block(sticky: true, strong[Research in context])
+      slots.at("research-in-context", default: [])
+      for (k, title) in evidence {
+        if k in slots { block(above: 6pt)[#strong(title) #slots.at(k)] }
+      }
+    })
+  }
+  section("introduction", [Introduction])
+  section("methods", [Methods])
+  section("role-of-funding", [Role of the funding source])
+  section("results", [Results])
+  slots.body
+  section("discussion", [Discussion])
+  if not meta.is_blind {
+    section("author-contributions", [Contributors])
+    section("competing-interests", [Declaration of interests])
+  }
+  section("data-availability", [Data sharing])
+  if not meta.is_blind {
+    section("acknowledgements", [Acknowledgments])
+    section("funding", [Funding])
+  }
+  if slots.bib_entries.len() > 0 {
+    heading(outlined: false)[References]
+    render-bib(slots.bibliography, size: 11pt, leading: 4pt, entry-spacing: 5pt)
+  }
+  section("figure-legends", [Figure legends])
+  section("tables", [Tables])
+  section("appendix", [Appendix])
+}

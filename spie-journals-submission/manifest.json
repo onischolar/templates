@@ -1,0 +1,116 @@
+{
+  "id": "spie-journals-submission",
+  "name": {
+    "zh": "SPIE 期刊投稿稿",
+    "en": "SPIE Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Optical Engineering、Journal of Biomedical Optics、Neurophotonics 等 SPIE 期刊的投稿稿。",
+    "en": "For manuscript submissions to Optical Engineering, Journal of Biomedical Optics, Neurophotonics, and other SPIE journals."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "SPIE official journal manuscript template",
+    "url": "https://www.overleaf.com/latex/templates/spie-journal-papers-sample-manuscript-showing-style-and-formatting-specifications/vdydzwfvfvqg"
+  },
+  "citationStyle": "spie-journals",
+  "params": {
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名（与作者表一致；如未指定则不标星）",
+        "en": "Name of the single corresponding author as entered on the author list; leave blank to omit the asterisk"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金机构与资助编号",
+        "en": "Funding bodies and grant numbers"
+      }
+    },
+    "disclosures": {
+      "type": "string",
+      "label": {
+        "zh": "如实填写具名稿的利益冲突声明",
+        "en": "Actual disclosures for the named manuscript"
+      }
+    },
+    "anonymous_disclosures": {
+      "type": "string",
+      "label": {
+        "zh": "如实填写匿名稿的利益冲突声明，不含作者或关联单位",
+        "en": "Actual disclosures for blind review, with author and affiliation identifiers removed"
+      }
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿的数据可用性声明；可含实际链接",
+        "en": "Data availability statement for the named manuscript, with actual links if applicable"
+      }
+    },
+    "anonymous_data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "匿名稿的数据可用性声明，删除身份线索",
+        "en": "Data availability statement for blind review, with identifying details removed"
+      }
+    },
+    "paper": {
+      "type": "enum",
+      "default": "us-letter",
+      "options": [
+        "us-letter",
+        "a4"
+      ],
+      "label": {
+        "zh": "纸张（通常用 US Letter）",
+        "en": "Paper (normally US Letter)"
+      },
+      "optionLabels": {
+        "us-letter": {
+          "zh": "US Letter",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      }
+    },
+    "show_caption_lists": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "文末列图题和表题",
+        "en": "List figure and table captions at the end"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "funding",
+      "disclosures",
+      "data_availability"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "author-contact",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

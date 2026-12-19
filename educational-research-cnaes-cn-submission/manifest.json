@@ -1,0 +1,74 @@
+{
+  "id": "educational-research-cnaes-cn-submission",
+  "name": {
+    "zh": "《教育研究》投稿稿",
+    "en": "Educational Research (CNAES) Submission"
+  },
+  "description": {
+    "zh": "适用于《教育研究》的中文论文投稿。",
+    "en": "For Chinese-language submissions to Educational Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《教育研究》投稿须知和编辑部论文模板",
+    "url": "https://jyyj.cnaes.edu.cn/post/2"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "params": {
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "label": {
+        "zh": "匿名投稿用 review；具名个人核对用 final",
+        "en": "Use review for anonymous submission and final for a private named preview"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "省部级以上基金的全称、项目名称及编号（仅具名核对）",
+        "en": "Funding agency, project title, and grant number (named preview only)"
+      }
+    },
+    "author_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文译稿后的作者简介（仅具名核对）",
+        "en": "Author bio at the end of the translated front matter (named preview only)"
+      }
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "实证研究的通信作者姓名（与署名一致，理论稿通常留空）",
+        "en": "Exact name of corresponding author for empirical research; normally blank for theory papers"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio_en",
+      "corresponding_author"
+    ],
+    "privateSlots": [
+      "biography",
+      "author-note",
+      "author-contact",
+      "acknowledgements",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "biography",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ]
+}
