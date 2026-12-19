@@ -1,0 +1,95 @@
+{
+  "id": "bnu-undergraduate-proposal",
+  "name": {
+    "zh": "北京师范大学本科毕业论文（设计）开题报告",
+    "en": "Beijing Normal University Undergraduate Thesis Proposal"
+  },
+  "description": {
+    "zh": "适用于北京师范大学本科毕业论文（设计）开题报告。",
+    "en": "For undergraduate thesis proposals at Beijing Normal University."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "url": "https://bs.bnu.edu.cn/docs/2026-02/a496abe1cede47ca8f6c387caa58c325.pdf#page=30",
+    "label": "学校本科毕业论文手册原样"
+  },
+  "slotOrder": [
+    "research",
+    "significance",
+    "methods",
+    "planned-outline",
+    "timing",
+    "supervisor-review",
+    "department-review",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "student_no": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号",
+        "en": "Student No"
+      }
+    },
+    "department": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "所在部院系",
+        "en": "Department"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor"
+      }
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor Rank"
+      }
+    },
+    "supervisor_unit": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师单位",
+        "en": "Supervisor Unit"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_no",
+      "department",
+      "major",
+      "supervisor",
+      "supervisor_rank",
+      "supervisor_unit"
+    ],
+    "privateSlots": [
+      "supervisor-review",
+      "department-review"
+    ]
+  }
+}

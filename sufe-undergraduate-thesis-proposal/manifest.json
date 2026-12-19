@@ -1,0 +1,87 @@
+{
+  "id": "sufe-undergraduate-thesis-proposal",
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "上海财经大学本科毕业论文开题报告",
+    "en": "SUFE Undergraduate Thesis Proposal"
+  },
+  "description": {
+    "zh": "适用于上海财经大学本科毕业论文开题报告。",
+    "en": "For undergraduate thesis proposals at Shanghai University of Finance and Economics."
+  },
+  "reference": {
+    "url": "https://jwc.sufe.edu.cn/25/03/c5126a206083/page.htm",
+    "label": "上海财经大学教务处《本科毕业论文开题报告》现行 Word 表单"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "major": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "college": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "School or college"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "指导教师",
+        "en": "Adviser"
+      }
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "填表日期",
+        "en": "Date"
+      }
+    },
+    "schedule": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "进度安排，每行填阶段名称；日期；备注",
+        "en": "Schedule: stage; date; note, one row per line"
+      }
+    }
+  },
+  "slotOrder": [
+    "rationale",
+    "body",
+    "appendix",
+    "progress",
+    "advisor-opinion"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "college",
+      "advisor",
+      "date"
+    ],
+    "privateSlots": [
+      "advisor-opinion"
+    ]
+  }
+}

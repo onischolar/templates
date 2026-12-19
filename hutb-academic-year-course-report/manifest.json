@@ -1,0 +1,116 @@
+{
+  "id": "hutb-academic-year-course-report",
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "湖南工商大学本科生学年论文（课程设计）",
+    "en": "Hunan University of Technology and Business Academic Year or Course Report"
+  },
+  "description": {
+    "zh": "适用于湖南工商大学本科生的学年论文或课程设计报告。",
+    "en": "Academic year paper or course design report for undergraduates at Hunan University of Technology and Business."
+  },
+  "reference": {
+    "label": "湖南工商大学教务处：学年论文（课程设计）格式规范",
+    "url": "https://jwc.hutb.edu.cn/xzzx/sjjx1/content_64566"
+  },
+  "params": {
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "major_class": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级",
+        "en": "Major and class"
+      },
+      "setup": true
+    },
+    "student_code": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "职称",
+        "en": "Supervisor title"
+      },
+      "setup": true
+    },
+    "submit_date": {
+      "type": "string",
+      "label": {
+        "zh": "时间（年、月）",
+        "en": "Submission year and month"
+      },
+      "setup": true
+    },
+    "report_kind": {
+      "type": "select",
+      "default": "paper",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Manuscript type"
+      },
+      "options": [
+        {
+          "value": "paper",
+          "label": {
+            "zh": "学年论文",
+            "en": "Academic year paper"
+          }
+        },
+        {
+          "value": "course",
+          "label": {
+            "zh": "课程设计",
+            "en": "Course design"
+          }
+        },
+        {
+          "value": "english",
+          "label": {
+            "zh": "英语专业学年论文",
+            "en": "English-major paper"
+          }
+        }
+      ]
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "review",
+      "grade"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "review",
+    "grade"
+  ]
+}

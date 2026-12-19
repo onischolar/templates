@@ -1,0 +1,119 @@
+{
+  "id": "hutb-undergraduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "name": {
+    "zh": "湖南工商大学本科毕业论文（设计）",
+    "en": "Hunan University of Technology and Business Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于湖南工商大学普通本科的毕业论文或毕业设计。",
+    "en": "Undergraduate thesis or graduation design for Hunan University of Technology and Business."
+  },
+  "reference": {
+    "label": "湖南工商大学本科生毕业论文管理规范汇总及撰写样式",
+    "url": "https://pjb.hutb.edu.cn/zljk/zlbz/content_83887"
+  },
+  "params": {
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "major_class": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级",
+        "en": "Major and class"
+      },
+      "setup": true
+    },
+    "student_code": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "职称",
+        "en": "Supervisor title"
+      },
+      "setup": true
+    },
+    "submit_date": {
+      "type": "string",
+      "label": {
+        "zh": "时间（年、月）",
+        "en": "Submission year and month"
+      },
+      "setup": true
+    },
+    "form": {
+      "type": "select",
+      "default": "thesis",
+      "label": {
+        "zh": "稿件类别",
+        "en": "Manuscript type"
+      },
+      "options": [
+        {
+          "value": "thesis",
+          "label": {
+            "zh": "毕业论文",
+            "en": "Thesis"
+          }
+        },
+        {
+          "value": "design",
+          "label": {
+            "zh": "毕业设计",
+            "en": "Design"
+          }
+        },
+        {
+          "value": "english",
+          "label": {
+            "zh": "英语专业毕业论文",
+            "en": "English-major thesis"
+          }
+        }
+      ]
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "authorization"
+    ]
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "toc",
+    "body",
+    "bibliography",
+    "notation",
+    "appendix",
+    "acknowledgements"
+  ]
+}

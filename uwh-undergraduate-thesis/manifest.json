@@ -1,0 +1,112 @@
+{
+  "id": "uwh-undergraduate-thesis",
+  "name": {
+    "zh": "芜湖学院本科毕业设计（论文）",
+    "en": "undergraduate theses at Wuhu University"
+  },
+  "description": {
+    "zh": "适用于芜湖学院本科毕业设计（论文）。",
+    "en": "For undergraduate theses at Wuhu University."
+  },
+  "reference": {
+    "url": "https://www.uwh.edu.cn/jwc/downloads/practice/01a074b2-e66e-7df2-b944-f1b8ee1300ca",
+    "label": "芜湖学院毕业设计（论文）撰写规范2026：芜湖学院格式范例"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "lang": "zh-CN",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "supervisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor title"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "论文字数",
+        "en": "Thesis word count"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Date completed"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科类型",
+        "en": "Discipline"
+      },
+      "default": "humanities",
+      "options": [
+        "humanities",
+        "science"
+      ],
+      "optionLabels": {
+        "humanities": {
+          "zh": "文科、艺术类",
+          "en": "Humanities and arts"
+        },
+        "science": {
+          "zh": "理工科",
+          "en": "Science and engineering"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "supervisor_title"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

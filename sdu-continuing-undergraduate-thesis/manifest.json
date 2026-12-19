@@ -1,0 +1,106 @@
+{
+  "id": "sdu-continuing-undergraduate-thesis",
+  "name": {
+    "zh": "山东大学高等学历继续教育本科毕业论文",
+    "en": "Shandong University Continuing Education Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于山东大学高等学历继续教育本科毕业论文。",
+    "en": "For the Shandong University Continuing Education Undergraduate Thesis."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "山东大学高等学历继续教育本科毕业论文官方模板与撰写规范",
+    "url": "https://www.onlines.sdu.edu.cn/mh/news/info?_enctoken=e6fd5b33fd1ce94d4fb411014972f8f9&id=5112&pid=1&typeid=3"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号（考籍号）",
+        "en": "Student or candidate number"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Year of enrollment"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "教学点／学习中心",
+        "en": "Teaching or study center"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "degree_track": {
+      "type": "string",
+      "label": {
+        "zh": "学科类别",
+        "en": "Discipline"
+      },
+      "default": "文法管",
+      "options": [
+        "文法管",
+        "理医经教"
+      ],
+      "optionLabels": {
+        "文法管": {
+          "zh": "管理类、文学类、法学类",
+          "en": "Management, literature and law"
+        },
+        "理医经教": {
+          "zh": "理工类、医学类、经济学类、教育类",
+          "en": "Science, engineering, medicine, economics and education"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "year",
+      "campus",
+      "advisor",
+      "date"
+    ],
+    "privateSlots": [
+      "advisor-opinion",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

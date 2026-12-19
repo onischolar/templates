@@ -1,0 +1,136 @@
+{
+  "id": "ecut-continuing-undergraduate-thesis",
+  "name": {
+    "zh": "东华理工大学高等学历继续教育本科毕业论文（设计）",
+    "en": "East China University of Technology Continuing Education Undergraduate Thesis or Design"
+  },
+  "description": {
+    "zh": "适用于东华理工大学高等学历继续教育本科毕业论文（设计）。",
+    "en": "For the East China University of Technology Continuing Education Undergraduate Thesis or Design."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "东华理工大学高等学历继续教育本科毕业论文（设计）官方模板与撰写规范",
+    "url": "https://jxjy.ecut.edu.cn/1b/60/c9322a138080/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号（考籍号）",
+        "en": "Student or candidate number"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院（系）",
+        "en": "Department"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "advisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor’s professional rank"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位门类",
+        "en": "Degree field"
+      }
+    },
+    "degree_track": {
+      "type": "string",
+      "label": {
+        "zh": "论文所属学科",
+        "en": "Discipline"
+      },
+      "default": "文法经管师范",
+      "options": [
+        "文法经管师范",
+        "理工科"
+      ],
+      "optionLabels": {
+        "文法经管师范": {
+          "zh": "文法经管师范类",
+          "en": "Humanities, law, economics, management and education"
+        },
+        "理工科": {
+          "zh": "理工科类",
+          "en": "Science and engineering"
+        }
+      },
+      "setup": true
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "毕业材料类型",
+        "en": "Document type"
+      },
+      "default": "毕业论文",
+      "options": [
+        "毕业论文",
+        "毕业设计"
+      ],
+      "optionLabels": {
+        "毕业论文": {
+          "zh": "毕业论文",
+          "en": "Thesis"
+        },
+        "毕业设计": {
+          "zh": "毕业设计",
+          "en": "Design project"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "department",
+      "advisor",
+      "date"
+    ],
+    "privateSlots": [
+      "advisor-opinion",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "abstract-en",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

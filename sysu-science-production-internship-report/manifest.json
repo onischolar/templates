@@ -1,0 +1,548 @@
+{
+  "id": "sysu-science-production-internship-report",
+  "name": {
+    "zh": "中山大学理学院生产实习报告及考评表",
+    "en": "Sun Yat-sen University School of Science Production Internship Report"
+  },
+  "description": {
+    "zh": "适用于中山大学理学院本科生产实习报告及考评。",
+    "en": "For undergraduate production internship reports and evaluations at the School of Science of Sun Yat-sen University."
+  },
+  "lang": "zh-CN",
+  "class": "article",
+  "category": "report",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "中山大学理学院实习申请表和实习报告模板·生产实习报告表",
+    "url": "https://science.sysu.edu.cn/article/488"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "organization": {
+      "type": "string",
+      "label": {
+        "zh": "生产实习单位",
+        "en": "Internship institution"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "具体工作部门",
+        "en": "Department"
+      }
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      }
+    },
+    "start": {
+      "type": "string",
+      "label": {
+        "zh": "工作开始日期",
+        "en": "Start date"
+      }
+    },
+    "end": {
+      "type": "string",
+      "label": {
+        "zh": "工作结束日期",
+        "en": "End date"
+      }
+    },
+    "score": {
+      "type": "string",
+      "label": {
+        "zh": "学院评定分数",
+        "en": "School score"
+      }
+    },
+    "ethics": {
+      "type": "string",
+      "default": "none",
+      "options": [
+        "none",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "label": {
+        "zh": "思想品德",
+        "en": "思想品德"
+      },
+      "optionLabels": {
+        "none": {
+          "zh": "不勾选",
+          "en": "Not marked"
+        },
+        "1": {
+          "zh": "好",
+          "en": "Level 1"
+        },
+        "2": {
+          "zh": "较好",
+          "en": "Level 2"
+        },
+        "3": {
+          "zh": "一般",
+          "en": "Level 3"
+        },
+        "4": {
+          "zh": "较差",
+          "en": "Level 4"
+        },
+        "5": {
+          "zh": "很差",
+          "en": "Level 5"
+        }
+      }
+    },
+    "diligence": {
+      "type": "string",
+      "default": "none",
+      "options": [
+        "none",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "label": {
+        "zh": "工作作风",
+        "en": "工作作风"
+      },
+      "optionLabels": {
+        "none": {
+          "zh": "不勾选",
+          "en": "Not marked"
+        },
+        "1": {
+          "zh": "严谨",
+          "en": "Level 1"
+        },
+        "2": {
+          "zh": "较严谨",
+          "en": "Level 2"
+        },
+        "3": {
+          "zh": "一般",
+          "en": "Level 3"
+        },
+        "4": {
+          "zh": "较差",
+          "en": "Level 4"
+        },
+        "5": {
+          "zh": "很差",
+          "en": "Level 5"
+        }
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "default": "none",
+      "options": [
+        "none",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "label": {
+        "zh": "敬业精神",
+        "en": "敬业精神"
+      },
+      "optionLabels": {
+        "none": {
+          "zh": "不勾选",
+          "en": "Not marked"
+        },
+        "1": {
+          "zh": "强",
+          "en": "Level 1"
+        },
+        "2": {
+          "zh": "较强",
+          "en": "Level 2"
+        },
+        "3": {
+          "zh": "一般",
+          "en": "Level 3"
+        },
+        "4": {
+          "zh": "较差",
+          "en": "Level 4"
+        },
+        "5": {
+          "zh": "很差",
+          "en": "Level 5"
+        }
+      }
+    },
+    "teamwork": {
+      "type": "string",
+      "default": "none",
+      "options": [
+        "none",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "label": {
+        "zh": "团队精神",
+        "en": "团队精神"
+      },
+      "optionLabels": {
+        "none": {
+          "zh": "不勾选",
+          "en": "Not marked"
+        },
+        "1": {
+          "zh": "强",
+          "en": "Level 1"
+        },
+        "2": {
+          "zh": "较强",
+          "en": "Level 2"
+        },
+        "3": {
+          "zh": "一般",
+          "en": "Level 3"
+        },
+        "4": {
+          "zh": "较差",
+          "en": "Level 4"
+        },
+        "5": {
+          "zh": "很差",
+          "en": "Level 5"
+        }
+      }
+    },
+    "organization_skill": {
+      "type": "string",
+      "default": "none",
+      "options": [
+        "none",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "label": {
+        "zh": "组织协调能力",
+        "en": "组织协调能力"
+      },
+      "optionLabels": {
+        "none": {
+          "zh": "不勾选",
+          "en": "Not marked"
+        },
+        "1": {
+          "zh": "强",
+          "en": "Level 1"
+        },
+        "2": {
+          "zh": "较强",
+          "en": "Level 2"
+        },
+        "3": {
+          "zh": "一般",
+          "en": "Level 3"
+        },
+        "4": {
+          "zh": "较差",
+          "en": "Level 4"
+        },
+        "5": {
+          "zh": "很差",
+          "en": "Level 5"
+        }
+      }
+    },
+    "communication": {
+      "type": "string",
+      "default": "none",
+      "options": [
+        "none",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "label": {
+        "zh": "语言表达能力",
+        "en": "语言表达能力"
+      },
+      "optionLabels": {
+        "none": {
+          "zh": "不勾选",
+          "en": "Not marked"
+        },
+        "1": {
+          "zh": "强",
+          "en": "Level 1"
+        },
+        "2": {
+          "zh": "较强",
+          "en": "Level 2"
+        },
+        "3": {
+          "zh": "一般",
+          "en": "Level 3"
+        },
+        "4": {
+          "zh": "较差",
+          "en": "Level 4"
+        },
+        "5": {
+          "zh": "很差",
+          "en": "Level 5"
+        }
+      }
+    },
+    "writing": {
+      "type": "string",
+      "default": "none",
+      "options": [
+        "none",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "label": {
+        "zh": "书面表达能力",
+        "en": "书面表达能力"
+      },
+      "optionLabels": {
+        "none": {
+          "zh": "不勾选",
+          "en": "Not marked"
+        },
+        "1": {
+          "zh": "强",
+          "en": "Level 1"
+        },
+        "2": {
+          "zh": "较强",
+          "en": "Level 2"
+        },
+        "3": {
+          "zh": "一般",
+          "en": "Level 3"
+        },
+        "4": {
+          "zh": "较差",
+          "en": "Level 4"
+        },
+        "5": {
+          "zh": "很差",
+          "en": "Level 5"
+        }
+      }
+    },
+    "theory": {
+      "type": "string",
+      "default": "none",
+      "options": [
+        "none",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "label": {
+        "zh": "专业理论水平",
+        "en": "专业理论水平"
+      },
+      "optionLabels": {
+        "none": {
+          "zh": "不勾选",
+          "en": "Not marked"
+        },
+        "1": {
+          "zh": "强",
+          "en": "Level 1"
+        },
+        "2": {
+          "zh": "较强",
+          "en": "Level 2"
+        },
+        "3": {
+          "zh": "一般",
+          "en": "Level 3"
+        },
+        "4": {
+          "zh": "较差",
+          "en": "Level 4"
+        },
+        "5": {
+          "zh": "很差",
+          "en": "Level 5"
+        }
+      }
+    },
+    "application": {
+      "type": "string",
+      "default": "none",
+      "options": [
+        "none",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "label": {
+        "zh": "理论联系实际能力",
+        "en": "理论联系实际能力"
+      },
+      "optionLabels": {
+        "none": {
+          "zh": "不勾选",
+          "en": "Not marked"
+        },
+        "1": {
+          "zh": "强",
+          "en": "Level 1"
+        },
+        "2": {
+          "zh": "较强",
+          "en": "Level 2"
+        },
+        "3": {
+          "zh": "一般",
+          "en": "Level 3"
+        },
+        "4": {
+          "zh": "较差",
+          "en": "Level 4"
+        },
+        "5": {
+          "zh": "很差",
+          "en": "Level 5"
+        }
+      }
+    },
+    "interpersonal": {
+      "type": "string",
+      "default": "none",
+      "options": [
+        "none",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "label": {
+        "zh": "人际交往能力",
+        "en": "人际交往能力"
+      },
+      "optionLabels": {
+        "none": {
+          "zh": "不勾选",
+          "en": "Not marked"
+        },
+        "1": {
+          "zh": "强",
+          "en": "Level 1"
+        },
+        "2": {
+          "zh": "较强",
+          "en": "Level 2"
+        },
+        "3": {
+          "zh": "一般",
+          "en": "Level 3"
+        },
+        "4": {
+          "zh": "较差",
+          "en": "Level 4"
+        },
+        "5": {
+          "zh": "很差",
+          "en": "Level 5"
+        }
+      }
+    },
+    "overall_grade": {
+      "type": "string",
+      "default": "none",
+      "options": [
+        "none",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "label": {
+        "zh": "学院评定等级",
+        "en": "学院评定等级"
+      },
+      "optionLabels": {
+        "none": {
+          "zh": "不勾选",
+          "en": "Not marked"
+        },
+        "1": {
+          "zh": "优秀",
+          "en": "Level 1"
+        },
+        "2": {
+          "zh": "良好",
+          "en": "Level 2"
+        },
+        "3": {
+          "zh": "一般",
+          "en": "Level 3"
+        },
+        "4": {
+          "zh": "及格",
+          "en": "Level 4"
+        },
+        "5": {
+          "zh": "不及格",
+          "en": "Level 5"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "activities",
+    "purpose",
+    "body",
+    "reflection",
+    "bibliography",
+    "organization-opinion",
+    "recommendations"
+  ]
+}
