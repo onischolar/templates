@@ -17,7 +17,10 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      # Versions come from the full history.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Package templates and update catalog.json
         run: python3 scripts/build-catalog.py
       # One commit without history: jsDelivr serves this branch separately from main.
