@@ -41,7 +41,7 @@
   let area(label,data,min) = table(
     columns:(79pt,1fr),stroke:.42pt,inset:(x:6pt,y:0pt),
     table.cell(align:left+horizon,block(above:0pt,below:0pt,inset:(y:3pt),{set par(first-line-indent:0pt,leading:4pt,spacing:4pt);label})),
-    table.cell(breakable:true,block(inset:(y:6pt),above:0pt,below:0pt,
+    table.cell(align:left+top,breakable:true,block(inset:(y:6pt),above:0pt,below:0pt,
       within(data,min))))
   area([选题依据及研究内容（国内、外研究现状，初步设想及突破点；研究目标、预期成果，及可行性论述等）],if s("research")==none {s("body")} else {s("research")},247pt)
   area([理论和实践意义],s("significance"),132pt)

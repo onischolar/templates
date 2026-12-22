@@ -18,36 +18,32 @@
   },
   "params": {
     "report_kind": {
-      "type": "enum",
+      "type": "string",
       "label": {
         "zh": "报告类别",
         "en": "Report type"
       },
       "options": [
-        {
-          "value": "course",
-          "label": {
-            "zh": "课程设计报告",
-            "en": "Course design"
-          }
-        },
-        {
-          "value": "internship",
-          "label": {
-            "zh": "实习报告",
-            "en": "Internship"
-          }
-        },
-        {
-          "value": "training",
-          "label": {
-            "zh": "实训实践报告",
-            "en": "Practical training"
-          }
-        }
+        "course",
+        "internship",
+        "training"
       ],
       "default": "course",
-      "setup": true
+      "setup": true,
+      "optionLabels": {
+        "course": {
+          "zh": "课程设计报告",
+          "en": "Course design"
+        },
+        "internship": {
+          "zh": "实习报告",
+          "en": "Internship"
+        },
+        "training": {
+          "zh": "实训实践报告",
+          "en": "Practical training"
+        }
+      }
     },
     "course_name": {
       "type": "string",

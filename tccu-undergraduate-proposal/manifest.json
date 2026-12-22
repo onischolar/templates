@@ -92,80 +92,70 @@
       }
     },
     "proposal_kind": {
-      "type": "select",
+      "type": "string",
       "default": "thesis",
       "label": {
         "zh": "题目性质",
         "en": "Submission type"
       },
       "options": [
-        {
-          "value": "thesis",
-          "label": {
-            "zh": "论文",
-            "en": "Thesis"
-          }
+        "thesis",
+        "design"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis"
         },
-        {
-          "value": "design",
-          "label": {
-            "zh": "设计",
-            "en": "Design"
-          }
+        "design": {
+          "zh": "设计",
+          "en": "Design"
         }
-      ]
+      },
+      "setup": true
     },
     "proposal_origin": {
-      "type": "select",
+      "type": "string",
       "default": "research",
       "label": {
         "zh": "题目来源",
         "en": "Topic source"
       },
       "options": [
-        {
-          "value": "research",
-          "label": {
-            "zh": "科研",
-            "en": "Research"
-          }
+        "research",
+        "industry",
+        "laboratory",
+        "practice",
+        "theory",
+        "other"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "科研",
+          "en": "Research"
         },
-        {
-          "value": "industry",
-          "label": {
-            "zh": "生产",
-            "en": "Industry"
-          }
+        "industry": {
+          "zh": "生产",
+          "en": "Industry"
         },
-        {
-          "value": "laboratory",
-          "label": {
-            "zh": "实验室建设",
-            "en": "Laboratory construction"
-          }
+        "laboratory": {
+          "zh": "实验室建设",
+          "en": "Laboratory construction"
         },
-        {
-          "value": "practice",
-          "label": {
-            "zh": "社会实践",
-            "en": "Social practice"
-          }
+        "practice": {
+          "zh": "社会实践",
+          "en": "Social practice"
         },
-        {
-          "value": "theory",
-          "label": {
-            "zh": "理论研究",
-            "en": "Theory"
-          }
+        "theory": {
+          "zh": "理论研究",
+          "en": "Theory"
         },
-        {
-          "value": "other",
-          "label": {
-            "zh": "其它",
-            "en": "Other"
-          }
+        "other": {
+          "zh": "其它",
+          "en": "Other"
         }
-      ]
+      },
+      "setup": true
     }
   },
   "review": {

@@ -24,28 +24,27 @@
   ],
   "params": {
     "manuscript_kind": {
-      "type": "select",
+      "type": "string",
       "label": {
         "zh": "来稿类型",
         "en": "Manuscript type"
       },
       "options": [
-        {
-          "value": "research",
-          "label": {
-            "zh": "研究论文",
-            "en": "Research article"
-          }
-        },
-        {
-          "value": "commentary",
-          "label": {
-            "zh": "学术述评／读者评议",
-            "en": "Review or commentary"
-          }
-        }
+        "research",
+        "commentary"
       ],
-      "default": "research"
+      "default": "research",
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "commentary": {
+          "zh": "学术述评／读者评议",
+          "en": "Review or commentary"
+        }
+      },
+      "setup": true
     },
     "title_en": {
       "type": "string",

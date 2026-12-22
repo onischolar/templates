@@ -109,28 +109,27 @@
       }
     },
     "title_numbering": {
-      "type": "select",
+      "type": "string",
       "default": "chinese",
       "label": {
         "zh": "标题编号方式",
         "en": "Heading numbering"
       },
       "options": [
-        {
-          "value": "chinese",
-          "label": {
-            "zh": "一、（一）",
-            "en": "Chinese numbering"
-          }
+        "chinese",
+        "arabic"
+      ],
+      "optionLabels": {
+        "chinese": {
+          "zh": "一、（一）",
+          "en": "Chinese numbering"
         },
-        {
-          "value": "arabic",
-          "label": {
-            "zh": "1、1.1",
-            "en": "Arabic decimal numbering"
-          }
+        "arabic": {
+          "zh": "1、1.1",
+          "en": "Arabic decimal numbering"
         }
-      ]
+      },
+      "setup": true
     }
   },
   "review": {

@@ -34,7 +34,7 @@
   }
   let info(l,d,min)=table(columns:(83pt,1fr),stroke:.55pt,inset:6pt,
     table.cell(align:center+horizon,{set par(first-line-indent:0pt);text(size:10.5pt,l)}),
-    table.cell(breakable:true,if d==none {v(min)} else {context {let h=measure(d,width:331pt).height;d;if h < min {v(min - h)}}}))
+    table.cell(align:left+top,breakable:true,if d==none {v(min)} else {context {let h=measure(d,width:331pt).height;d;if h < min {v(min - h)}}}))
   info([选题意义和目标 #linebreak()（150 字以内）],s("purpose"),82pt)
   info([研究综述 #linebreak()（150 字以内）],s("previous-research"),112pt)
   info([研究内容 #linebreak()（400 字以内）],{if s("research")!=none {s("research")};if s("body")!=none {slots.body}},182pt)

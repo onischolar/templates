@@ -61,7 +61,7 @@
   show heading.where(level: 1): set text(size: 14pt)
   show heading.where(level: 1): set align(center)
   show heading.where(level: 1): set block(above: 24pt, below: 18pt)
-  show heading.where(level: 2): set text(size: 15pt)
+  show heading.where(level: 2): set text(size: 14pt)
   show heading.where(level: 2): set block(above: 24pt, below: 6pt)
   show heading.where(level: 3): set text(size: 14pt)
   show heading.where(level: 3): set block(above: 12pt, below: 6pt)

@@ -185,28 +185,27 @@
       }
     },
     "study_mode": {
-      "type": "select",
+      "type": "string",
       "default": "full",
       "label": {
         "zh": "专业硕士学习形式",
         "en": "Professional master’s study mode"
       },
       "options": [
-        {
-          "value": "full",
-          "label": {
-            "zh": "全日制",
-            "en": "Full-time"
-          }
+        "full",
+        "part"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全日制",
+          "en": "Full-time"
         },
-        {
-          "value": "part",
-          "label": {
-            "zh": "非全日制",
-            "en": "Part-time"
-          }
+        "part": {
+          "zh": "非全日制",
+          "en": "Part-time"
         }
-      ]
+      },
+      "setup": true
     }
   },
   "review": {

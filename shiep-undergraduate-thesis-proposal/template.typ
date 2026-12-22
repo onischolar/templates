@@ -74,7 +74,7 @@
   })
   table(columns:(1fr,1fr),inset:(x:8pt,y:11pt),stroke:stroke,
     [五、附件（请另附页，单独成册。）#linebreak()1. 文献综述（不少于 2000 字）#linebreak()2. 外文文献翻译（8000 英文字符）#linebreak()3. 开题答辩 PPT 文件（学院（部）选择安排）],
-    if named {[指导教师评语及评价。#linebreak()#take("advisor-comment")#linebreak()优　良　中　及格　不及格]}else{[]},
+    table.cell(align:left+top,if named {[指导教师评语及评价。#linebreak()#take("advisor-comment")#linebreak()#box(width:100%,align(center,[优　良　中　及格　不及格]))]}else{[]}),
     if named {[校外导师（签字/日期）：]}else{[]},if named {[校内导师（签字/日期）：]}else{[]})
   for (k,label) in (("literature-review",[文献综述]),("translation",[外文文献翻译]),("defense-attachment",[开题答辩 PPT 文件])) {
     if take(k)!=[] {

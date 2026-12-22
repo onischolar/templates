@@ -44,7 +44,7 @@
       cent([分散实习申请表],19pt)
       v(22pt)
       table(columns:(62pt,1fr),stroke:.6pt,inset:7pt,
-        [分散实习申请],table.cell(breakable:true,{slot("independent-application");v(135pt);align(right,[学生签字：  家长签字：  年　月　日])}),
+        [分散实习申请],table.cell(align:left+top,breakable:true,{slot("independent-application");v(135pt);align(right,[学生签字：  家长签字：  年　月　日])}),
         [实习接收单位意见],table.cell(breakable:true,{v(100pt);[□同意接收　　□不同意接收];align(right,[（单位盖章）])}))
     })
   }
@@ -82,7 +82,7 @@
         [评价项目及要求],[最高分],[实习单位评分],
         ..items.enumerate().map(((i,(t,n)))=>(t,str(n),scores.at(i,default:""))).flatten(),
         [综合实习单位评分和学院评分的课程总成绩],[合计],field("total"),
-        table.cell(colspan:3,[实习单位意见：  #slot("organization-review") #v(60pt)]),
+        table.cell(colspan:3,align:left+top,[实习单位意见：  #slot("organization-review") #v(60pt)]),
         table.cell(colspan:3,align(right,[企业盖章　　年　月　日])))
     })
   }

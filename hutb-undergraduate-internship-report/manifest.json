@@ -82,7 +82,7 @@
       "setup": true
     },
     "report_kind": {
-      "type": "select",
+      "type": "string",
       "label": {
         "zh": "实习报告类型",
         "en": "Internship report type"
@@ -90,21 +90,19 @@
       "default": "graduation",
       "setup": true,
       "options": [
-        {
-          "value": "graduation",
-          "label": {
-            "zh": "毕业实习",
-            "en": "Graduation internship"
-          }
+        "graduation",
+        "orientation"
+      ],
+      "optionLabels": {
+        "graduation": {
+          "zh": "毕业实习",
+          "en": "Graduation internship"
         },
-        {
-          "value": "orientation",
-          "label": {
-            "zh": "认知实习",
-            "en": "Familiarization internship"
-          }
+        "orientation": {
+          "zh": "认知实习",
+          "en": "Familiarization internship"
         }
-      ]
+      }
     }
   },
   "review": {

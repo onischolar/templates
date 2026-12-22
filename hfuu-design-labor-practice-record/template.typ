@@ -72,7 +72,7 @@
       [起止时间],item("time"),[地点],item("place"),
       [组织单位],item("organizer"),[活动类型],
       align(left,[#checked(..kinds.at(0)) #checked(..kinds.at(1)) \ #checked(..kinds.at(2)) #checked(..kinds.at(3))]),
-      [活动内容],table.cell(colspan:3,align(left,{
+      [活动内容],table.cell(colspan:3,align:left+top,align(left,{
         if i==1 and has("body"){s("body")}
         if has(key){s(key)}else if i!=1 or not has("body"){v(48mm)}
       })),

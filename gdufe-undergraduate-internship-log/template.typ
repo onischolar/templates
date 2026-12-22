@@ -53,8 +53,8 @@
   }
   let diary(post:[],work:[],notes:[])=table(columns:(1fr,),stroke:.5pt,inset:(x:5pt,y:6pt),
     [实习部门或岗位：#post],
-    table.cell(breakable:true,{block(sticky:true,b([实习内容：]));work}),
-    table.cell(breakable:true,{block(sticky:true,b([实习记事和体会]));notes;if notes==[]{v(56pt)}}),
+    table.cell(align:left+top,breakable:true,{block(sticky:true,b([实习内容：]));work}),
+    table.cell(align:left+top,breakable:true,{block(sticky:true,b([实习记事和体会]));notes;if notes==[]{v(56pt)}}),
   )
   log-title(date:if field("date")==""{[年　月　日　星期　　晴、阴、雨]}else{[#field("date")　星期#field("weekday")　#field("weather")]})
   diary(post:field("department"),work:slots.body,notes:slot("day-1-notes"))

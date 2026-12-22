@@ -177,7 +177,7 @@
   }
   if has("bibliography") and slots.bibliography!=none and slots.bibliography!=[]{
     block(sticky:true,above:8pt,below:6pt,mid([参考文献],font:sans,size:10.5pt))
-    show block: b=>[ #b.body]; render-bib(slots.bibliography,size:7.5pt,leading:3pt,entry-spacing:2pt,hanging-indent:12pt)
+    render-bib(slots.bibliography,size:7.5pt,leading:3pt,entry-spacing:2pt,hanging-indent:12pt)
   }
   if has("appendix"){
     v(6pt)

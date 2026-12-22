@@ -66,35 +66,32 @@
       "setup": true
     },
     "report_kind": {
-      "type": "select",
+      "type": "string",
       "default": "paper",
       "label": {
         "zh": "稿件类别",
         "en": "Manuscript type"
       },
       "options": [
-        {
-          "value": "paper",
-          "label": {
-            "zh": "学年论文",
-            "en": "Academic year paper"
-          }
+        "paper",
+        "course",
+        "english"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "学年论文",
+          "en": "Academic year paper"
         },
-        {
-          "value": "course",
-          "label": {
-            "zh": "课程设计",
-            "en": "Course design"
-          }
+        "course": {
+          "zh": "课程设计",
+          "en": "Course design"
         },
-        {
-          "value": "english",
-          "label": {
-            "zh": "英语专业学年论文",
-            "en": "English-major paper"
-          }
+        "english": {
+          "zh": "英语专业学年论文",
+          "en": "English-major paper"
         }
-      ]
+      },
+      "setup": true
     }
   },
   "review": {

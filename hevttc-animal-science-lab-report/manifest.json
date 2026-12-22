@@ -48,28 +48,27 @@
       }
     },
     "course_kind": {
-      "type": "select",
+      "type": "string",
       "default": "single",
       "label": {
         "zh": "设课形式",
         "en": "Course arrangement"
       },
       "options": [
-        {
-          "value": "single",
-          "label": {
-            "zh": "独立",
-            "en": "Standalone"
-          }
+        "single",
+        "joint"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "独立",
+          "en": "Standalone"
         },
-        {
-          "value": "joint",
-          "label": {
-            "zh": "非独立",
-            "en": "Combined"
-          }
+        "joint": {
+          "zh": "非独立",
+          "en": "Combined"
         }
-      ]
+      },
+      "setup": true
     },
     "credits": {
       "type": "string",
@@ -88,49 +87,42 @@
       }
     },
     "experiment_type": {
-      "type": "select",
+      "type": "string",
       "default": "basic",
       "label": {
         "zh": "实验类型",
         "en": "Experiment type"
       },
       "options": [
-        {
-          "value": "basic",
-          "label": {
-            "zh": "基础",
-            "en": "Basic"
-          }
+        "basic",
+        "integrated",
+        "design",
+        "innovation",
+        "other"
+      ],
+      "optionLabels": {
+        "basic": {
+          "zh": "基础",
+          "en": "Basic"
         },
-        {
-          "value": "integrated",
-          "label": {
-            "zh": "综合",
-            "en": "Integrated"
-          }
+        "integrated": {
+          "zh": "综合",
+          "en": "Integrated"
         },
-        {
-          "value": "design",
-          "label": {
-            "zh": "设计",
-            "en": "Design"
-          }
+        "design": {
+          "zh": "设计",
+          "en": "Design"
         },
-        {
-          "value": "innovation",
-          "label": {
-            "zh": "研究创新",
-            "en": "Research and innovation"
-          }
+        "innovation": {
+          "zh": "研究创新",
+          "en": "Research and innovation"
         },
-        {
-          "value": "other",
-          "label": {
-            "zh": "其它",
-            "en": "Other"
-          }
+        "other": {
+          "zh": "其它",
+          "en": "Other"
         }
-      ]
+      },
+      "setup": true
     },
     "student_no": {
       "type": "string",

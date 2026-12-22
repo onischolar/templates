@@ -80,8 +80,8 @@
       panel(caption([一、实训实践任务]))
       table(columns:(65pt,1fr,44pt,1fr),stroke:.5pt,inset:5pt,align:left+horizon,
         [地点],table.cell(colspan:3,p("practice_place")),[时间],p("practice_time"),[方式],p("practice_mode"),
-        [目的],table.cell(colspan:3,p("practice_goal")),[主要内容],table.cell(colspan:3,slot("practice-notes")),
-        [进度安排],table.cell(colspan:3,p("practice_plan")),[注意事项],table.cell(colspan:3,slot("practice-safety")))
+        [目的],table.cell(colspan:3,align:left+top,p("practice_goal")),[主要内容],table.cell(colspan:3,align:left+top,slot("practice-notes")),
+        [进度安排],table.cell(colspan:3,align:left+top,p("practice_plan")),[注意事项],table.cell(colspan:3,slot("practice-safety")))
     }
     if course {
       align(center,caption([课程设计报告文本要求]))

@@ -60,7 +60,7 @@
   set page(width:522pt,height:737pt,margin:(left:41.1pt,right:41.1pt,top:62.4pt,bottom:36.8pt),
     header:header,header-ascent:32pt,footer:none)
   set text(font:song,size:9pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
-  set par(first-line-indent:(amount:18pt,all:true),leading:19.5pt,spacing:19.5pt,justify:true)
+  set par(first-line-indent:(amount:18pt,all:true),leading:5.25pt,spacing:5.25pt,justify:true)
   v(4pt)
   let project=p("funding")
   row([#meta.title#if project!=""{footnote([基金项目: #project],numbering:"*")}],size:14pt,face:hei,lead:5pt,weight:"bold")
@@ -88,9 +88,12 @@
   show heading: hd=>context{
     let d=hd.level
     let n=if d==1{10.5pt}else{9pt}
-    let gap=if d==1{8pt}else if d==2{1.3pt}else{0pt}
-    let pre=if hd.numbering==none{[]}else{[#numbering(hd.numbering,..counter(heading).at(hd.location()))#h(.6em)]}
-    block(width:100%,sticky:true,above:gap,below:gap,row(pre+hd.body,size:n,face:if d==3{song}else{hei},lead:5pt,weight:if d==3{"regular"}else{"bold"}))
+    let gap=if d==1{8pt}else if d==2{8.8pt}else{5.25pt}
+    let pre=if hd.numbering==none{[]}else{
+      let num=numbering(hd.numbering,..counter(heading).at(hd.location()))
+      [#if d==2{text(num,font:latin-serif.slice(0,2),weight:"bold")}else{num}#h(.6em)]
+    }
+    block(width:100%,sticky:true,above:gap,below:gap,row(pre+hd.body,size:n,face:if d==3{song}else if d==2{latin-serif.slice(0,2)+zh-sans}else{hei},lead:if d>=3{5.25pt}else{5pt},weight:if d>=2{"regular"}else{"bold"}))
   }
   set figure.caption(separator:h(.55em))
   show figure.caption:set text(size:9pt,font:song)
@@ -99,6 +102,7 @@
   show figure.where(kind:image):set figure(supplement:[图],numbering:"1")
   show figure.where(kind:table):set figure(supplement:[表],numbering:"1")
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table): it=>{show figure.caption:set block(sticky:true);it}
   show table:set text(font:song,size:8pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show math.equation.where(block:true):set math.equation(numbering:"(1)",number-align:right)

@@ -56,7 +56,7 @@
       ..top-ident(),[指导教师],g("supervisor"),[职称],tc(3,g("supervisor_rank")),
       [审查小组],tc(5,[#val([组长：],"chair") #h(1em) #val([成员：],"members")]),
       [论文题目],tc(5,meta.title),[论文类型],tc(3,g("paper_type")),[选题来源],g("origin"))
-    table(columns:(1fr,1fr),stroke:.5pt,inset:6pt,align:top,rows:(285pt,),
+    table(columns:(1fr,1fr),stroke:.5pt,inset:6pt,align:left+top,rows:(285pt,),
       { [指导教师意见：]; if s("supervisor-review")!=none {parbreak();s("supervisor-review")};v(1fr);
         [签字： #h(1fr) 年　月　日] },
       { [审查小组意见：]; if s("committee-review")!=none {parbreak();s("committee-review")};v(1fr);

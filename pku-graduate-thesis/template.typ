@@ -38,11 +38,12 @@
   set text(font: latin-serif+zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
   set par(justify: true, leading: 8pt, spacing: 8pt, first-line-indent: (amount: 2em, all: true))
 
+  let present(k) = { let c=slots.at(k,default:none); c!=none and c!=[] }
   let cover = meta.at("cover_pdf", default: "")
   let blind-cover=meta.at("blind_cover_pdf",default:"")
   if meta.is_blind and blind-cover!=""{oni-embed-pdf-pages(blind-cover)}
   else if not meta.is_blind and cover != "" {
-    oni-embed-pdf-pages(cover, pages: (1,2))
+    oni-embed-pdf-pages(cover, pages: if present("copyright") {(1,)} else {(1,2)})
   } else {
     page(paper: "a4", margin: margins, header: none, footer: none)[
       #set par(first-line-indent: 0pt, justify: false)
@@ -84,11 +85,11 @@
     ]
   }
 
-  if not meta.is_blind and cover == "" {
+  if not meta.is_blind and (cover == "" or present("copyright")) {
     page(paper: "a4", margin: margins, header: none, footer: none)[
       #align(center, text(font: zh-sans, size: 16pt)[版权声明])
       #v(18pt)
-      任何收存和保管本论文各种版本的单位和个人，未经本论文作者同意，不得将本论文转借他人，亦不得随意复制、抄录、拍照或以任何方式传播。否则，引起有碍作者著作权之问题，将可能承担法律责任。
+      #if present("copyright") { slots.copyright } else [任何收存和保管本论文各种版本的单位和个人，未经本论文作者同意，不得将本论文转借他人，亦不得随意复制、抄录、拍照或以任何方式传播。否则，引起有碍作者著作权之问题，将可能承担法律责任。]
     ]
   }
 
@@ -246,6 +247,42 @@
     chapters(slots.appendix, appendix: true)
   }
   if not meta.is_blind {
-    if "acknowledgements" in slots { section([致谢], slots.acknowledgements) }
+    if present("biography") { section([个人简历], slots.biography) }
+    if present("publications") {
+      section([在学期间发表的学术论文与研究成果],{
+        set text(size:10.5pt)
+        set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
+        slots.publications
+      })
+    }
+    if present("acknowledgements") { section([致谢], slots.acknowledgements) }
+    section([北京大学学位论文原创性声明和使用授权说明],{
+      set par(leading:8pt,spacing:8pt,first-line-indent:(amount:2em,all:true),justify:true)
+      align(center,text(font:zh-serif,size:14pt,weight:"bold")[原创性声明])
+      v(12pt)
+      if present("declaration") { slots.declaration } else [
+        本人郑重声明：所呈交的学位论文，是本人在导师的指导下，独立进行研究工作所取得的成果。除文中已经注明引用的内容外，本论文不含任何其他个人或集体已经发表或撰写过的作品或成果。对本文的研究做出重要贡献的个人和集体，均已在文中以明确方式标明。本声明的法律结果由本人承担。
+      ]
+      v(12pt)
+      align(center,[论文作者签名：　　　　　日期：　　年　月　日])
+      v(18pt)
+      align(center,text(font:zh-serif,size:14pt,weight:"bold")[学位论文使用授权说明])
+      align(center,text(size:9pt)[（必须装订在提交学校图书馆的印刷本）])
+      v(8pt)
+      [本人完全了解北京大学关于收集、保存、使用学位论文的规定，即：]
+      set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
+      set list(indent:2em,body-indent:.5em,marker:[•])
+      list(
+        [按照学校要求提交学位论文的印刷本和电子版本；],
+        [学校有权保存学位论文的印刷本和电子版，并提供目录检索与阅览服务，在校园网上提供服务；],
+        [学校可以采用影印、缩印、数字化或其它复制手段保存论文；],
+        [因某种特殊原因需要延迟发布学位论文电子版，授权学校 #check(false) 一年 / #check(false) 两年 / #check(false) 三年以后，在校园网上全文发布。],
+        tight:true,
+      )
+      align(center,[（保密论文在解密后遵守此规定）])
+      v(12pt)
+      align(center,[论文作者签名：　　　　　导师签名：　　　　　])
+      align(center,[日期：　　年　月　日])
+    })
   }
 }

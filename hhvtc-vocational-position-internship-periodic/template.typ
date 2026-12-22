@@ -34,11 +34,11 @@
     [第#ordinal#if monthly [月] else [周]])
   if monthly {
     table(columns:(27mm,1fr),stroke:stroke,inset:5pt,
-      [岗位或工作内容是否变动及变动情况],m("changes"))
+      [岗位或工作内容是否变动及变动情况],table.cell(align:left+top,m("changes")))
   }
   table(columns:if monthly {(1fr,)} else {(23mm,1fr)},inset:5pt,stroke:stroke,
     ..if monthly {()} else {([本周工作主要内容],)},
-    table.cell(breakable:true,{
+    table.cell(align:left+top,breakable:true,{
     if monthly {text(if monthly {[对本月主要工作（或学习）内容描述、总结、自我评价，并写出心得体会、实习工作或教学工作建议等]} else {[]},weight:"bold")}
     show heading: set text(size:12pt,font:hei,weight:"bold")
     show heading: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
@@ -53,7 +53,7 @@
   } else if not monthly {
     for (label,body) in (([工作、学习和生活的主要收获与体会],m("experience")),([与校内专业指导教师联系情况],if named {m("teacher")} else {""}),([与辅导员联系情况],if named {m("counselor")} else {""}),([其他],m("other"))) {
       if named or label in ([其他],[工作、学习和生活的主要收获与体会]) {
-        table(columns:(23mm,1fr),inset:5pt,stroke:stroke,label,table.cell(breakable:true,if body!="" {body} else {v(12mm)}))
+        table(columns:(23mm,1fr),inset:5pt,stroke:stroke,label,table.cell(align:left+top,breakable:true,if body!="" {body} else {v(12mm)}))
       }
     }
   }
