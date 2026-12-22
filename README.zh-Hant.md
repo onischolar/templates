@@ -43,7 +43,7 @@
 
 ### 社群範本
 
-共 1001 套期刊、會議與學位論文範本，依上面的步驟放入即可使用。
+共 1003 套期刊、會議與學位論文範本，依上面的步驟放入即可使用。
 
 | 範本 | 預設引文樣式 | 依據 |
 |---|---|---|
@@ -745,6 +745,7 @@
 | [Railway Locomotive and Car Submission](railway-locomotive-and-car-cn-submission) | `gb-t-7714-2025-numeric` | [《铁道机车车辆》编辑部现行投稿模板](https://tdjc.cbpt.cnki.net/portal/journal/portal/client/download/TDJC_a6ca31d7-fa4f-4f3d-a30c-bfb23189f0ea) |
 | [Reinforcement Learning Journal paper](reinforcement-learning-journal-submission) | `association-for-computational-linguistics` | [Reinforcement Learning Journal author instructions and style files](https://rlj.org/authors-guide) |
 | [Renmin University of China undergraduate thesis](ruc-undergraduate-2026) | `china-national-standard-gb-t-7714-2015-numeric` | [中国人民大学图书馆本科毕业论文官方模板](https://lib.ruc.edu.cn/docs/2026-06/d39e8e6dbd9f485d93a1e193344f78fa.docx) |
+| [Rice University Dissertation & Thesis](rice-dissertation-thesis) | `chicago-author-date` | [Rice University Thesis Format Guidelines (Updated August 2026)](https://graduate.rice.edu/academics/candidacy-defense-thesis-submission/thesisformat) |
 | [ROBOT Journal Named and Double-Blind Submission](robot-journal-submission) | Zotero 中文样式 | [中国科学院沈阳自动化所《机器人》投稿指南和官方 Word / LaTeX 下载](https://robot.sia.cn/xiazaizhongxin) |
 | [Robotics: Science and Systems 2027 Paper](rss-2027-submission) | `springer-lecture-notes-in-computer-science-alphabetical` | [Robotics: Science and Systems 2027 official paper format and author template](https://roboticsconference.org/information/cfp/) |
 | [Royal Society of Chemistry Article Manuscript](rsc-article-submission) | `royal-society-of-chemistry` | [Royal Society of Chemistry Article templates](https://www.rsc.org/publishing/publish-with-us/publish-a-journal-article/article-templates) |
@@ -928,6 +929,7 @@
 | [TU Delft BSc and MSc Thesis Report](tudelft-bsc-msc-report) | `ieee` | [TU Delft institutional gallery: TU Delft report by Novanext](https://www.overleaf.com/latex/templates/tud-report/qrntwbrqpckw) |
 | [TU Delft Doctoral Dissertation](tudelft-doctoral-dissertation) | `apa` | [TU Delft Graduate School: Doctoral Regulations and January 2026 Title Page Manuals](https://www.tudelft.nl/en/ae/research/ae-graduate-school/forms-regulations-documents) |
 | [UAI 2027 Conference Manuscript](uai-conference-2027) | `apa` | [UAI 2027 official submission instructions](https://www.auai.org/uai2027/submission_instructions) |
+| [UC San Diego Dissertation & Thesis](ucsd-dissertation-thesis) | `american-sociological-association` | [UC San Diego Dissertation and Thesis Formatting Manual (2025–2026)](https://grad.ucsd.edu/_files/academics/formattingmanual.pdf) |
 | [undergraduate graduation design proposals at the School of Arts, Anhui Jianzhu University](ahjzu-art-undergraduate-design-proposal) | `china-national-standard-gb-t-7714-2015-numeric` | [02-艺术学院毕业设计开题报告模版2024](https://www.ahjzu.edu.cn/ysxy/2024/1205/c14267a246156/page.htm) |
 | [undergraduate theses at Hefei University](hfuu-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [合肥大学教务处实践科：5.1 封面、5.2 撰写规范、5.3 模板、6.1–6.2 声明](https://www.hfuu.edu.cn/jwc/12/46/c644a4678/page.htm) |
 | [undergraduate theses at Wuhu University](uwh-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [芜湖学院毕业设计（论文）撰写规范2026：芜湖学院格式范例](https://www.uwh.edu.cn/jwc/downloads/practice/01a074b2-e66e-7df2-b944-f1b8ee1300ca) |

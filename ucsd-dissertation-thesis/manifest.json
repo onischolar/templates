@@ -1,0 +1,197 @@
+{
+  "id": "ucsd-dissertation-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "american-sociological-association",
+  "name": {
+    "zh": "加州大学圣迭戈分校博士／硕士学位论文",
+    "en": "UC San Diego Dissertation & Thesis"
+  },
+  "description": {
+    "zh": "适用于加州大学圣迭戈分校博士及硕士学位论文，含联合博士项目。OniScholar 非官方模板。",
+    "en": "For UC San Diego doctoral dissertations and master’s theses, including joint doctoral programs. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "UC San Diego Dissertation and Thesis Formatting Manual (2025–2026)",
+    "url": "https://grad.ucsd.edu/_files/academics/formattingmanual.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose the UC San Diego dissertation or thesis format.",
+      "default": "doctorate",
+      "setup": true,
+      "options": [
+        "doctorate",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "joint_program": {
+      "type": "string",
+      "label": {
+        "zh": "联合项目",
+        "en": "Joint program"
+      },
+      "description": "Choose a partner campus for a joint doctoral program; ignored for a master’s thesis.",
+      "default": "none",
+      "setup": true,
+      "options": [
+        "none",
+        "sdsu",
+        "csusm",
+        "uci"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "非联合",
+          "en": "No partner campus"
+        },
+        "sdsu": {
+          "zh": "圣迭戈州立大学",
+          "en": "San Diego State University"
+        },
+        "csusm": {
+          "zh": "加州州立大学圣马科斯分校",
+          "en": "California State University, San Marcos"
+        },
+        "uci": {
+          "zh": "加州大学尔湾分校",
+          "en": "University of California, Irvine"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the exact degree the university will confer, e.g. Doctor of Philosophy or Master of Science.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the official program or degree title after “in”.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "学位授予年",
+        "en": "Conferral year"
+      },
+      "description": "Use the calendar year of the conferral quarter.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Chair"
+      },
+      "description": "Enter the actual name, optionally followed by |surname|campus. Use ucsd or partner for campus. Do not include the title Professor.",
+      "setup": true
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席",
+        "en": "Co-chair"
+      },
+      "description": "Optional. Enter the actual name and, for a joint degree, the campus as name|surname|campus."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One actual member per line: name|surname|campus. Supply the complete surname for sorting, and use ucsd or partner for campus."
+    },
+    "professor_titles": {
+      "type": "string",
+      "label": {
+        "zh": "教授头衔",
+        "en": "Professor titles"
+      },
+      "description": "Choose No if not every committee member uses the title Professor.",
+      "default": "true",
+      "setup": false,
+      "options": [
+        "true",
+        "false"
+      ],
+      "optionLabels": {
+        "true": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "false": {
+          "zh": "不显示",
+          "en": "Hide"
+        }
+      }
+    },
+    "copyright": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright notice"
+      },
+      "description": "Show a copyright notice; otherwise the required second page is blank."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "epigraph",
+    "abbreviations",
+    "symbols",
+    "supplemental-files",
+    "preface",
+    "acknowledgements",
+    "biography",
+    "publications",
+    "fields-of-study",
+    "abstract",
+    "body",
+    "appendix",
+    "endnotes",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "cochair",
+      "committee"
+    ],
+    "privateSlots": [
+      "biography",
+      "publications",
+      "fields-of-study",
+      "acknowledgements",
+      "dedication",
+      "epigraph",
+      "preface"
+    ]
+  }
+}
