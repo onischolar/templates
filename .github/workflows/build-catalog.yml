@@ -23,22 +23,28 @@ jobs:
           fetch-depth: 0
       - name: Package templates and update catalog.json
         run: python3 scripts/build-catalog.py
-      # One commit without history: jsDelivr serves this branch separately from main.
-      - name: Publish the packages branch
-        env:
-          TOKEN: ${{ github.token }}
+      # jsDelivr can serve catalog.json hours behind main. Pinned to a commit, the packages an
+      # older catalog names stay exactly as it describes them.
+      - name: Publish the packages to the releases branch
         run: |
-          cd packages
-          git init -q -b packages
+          git config --global user.name OniScholar
+          git config --global user.email support@onischolar.com
+          git fetch -q origin releases
+          git worktree add -q --detach ../releases FETCH_HEAD
+          rm -f ../releases/*.zip
+          cp packages/*.zip ../releases/
+          cd ../releases
           git add -A
-          git -c user.name='OniScholar' -c user.email='support@onischolar.com' commit -q -m 'Template packages'
-          git push -q -f "https://x-access-token:$TOKEN@github.com/${{ github.repository }}.git" packages
-          rm -rf .git
+          git diff --cached --quiet || git commit -q -m 'Template packages'
+          git push -q origin HEAD:releases
+          commit=$(git rev-parse HEAD)
+          cd "$GITHUB_WORKSPACE"
+          sed -i "s#/onischolar/templates/releases/#/onischolar/templates/$commit/#" catalog.json
       - name: Publish the catalog
         run: |
           git add -- catalog.json
           if ! git diff --cached --quiet; then
-            git -c user.name='OniScholar' -c user.email='support@onischolar.com' commit -m 'Update template catalog'
+            git commit -m 'Update template catalog'
             git push origin HEAD:main
           fi
       # OniScholar reads the catalog through jsDelivr first, which caches main for up to 12 hours.

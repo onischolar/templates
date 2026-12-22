@@ -1,7 +1,7 @@
 """Package every template folder and write catalog.json for OniScholar.
 
-Each folder with a manifest.json becomes packages/<id>.zip. The workflow publishes that folder
-as the `packages` branch, so main holds only the sources. The archive is byte-for-byte
+Each folder with a manifest.json becomes packages/<id>.zip. The workflow commits that folder
+to the `releases` branch, so main holds only the sources, and pins each URL to that commit. The archive is byte-for-byte
 reproducible, so the catalog only changes when a template does.
 
 OniScholar offers an update when a version is newer than the installed one. The version is the
@@ -17,7 +17,7 @@ import zipfile
 
 root = pathlib.Path(__file__).resolve().parent.parent
 packages = root / "packages"
-published = "https://raw.githubusercontent.com/onischolar/templates/packages"
+published = "https://raw.githubusercontent.com/onischolar/templates/releases"
 packages.mkdir(exist_ok=True)
 for old in packages.glob("*.zip"):
     old.unlink()
