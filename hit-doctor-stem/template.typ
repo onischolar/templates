@@ -141,7 +141,7 @@
       ]
     }
   }
-  show figure.where(kind: table): item => {
+  show figure.where(kind: table): item => context {
     show table: t => { let h = t.children.first()
       if h.func() == table.header and h.children.len() == t.columns.len() and item.numbering != none {
         let continued = context { let start = item.location()
@@ -154,7 +154,7 @@
         set table(stroke: none); show table.cell.where(y: 1): set table.cell(stroke: (top: 0.8pt, bottom: 0.5pt))
         table(columns: t.columns, align: t.align, header, ..t.children.slice(1))
       } else { t }
-    }; item
+    }; set block(breakable: measure(item.body,width:150mm).height + 26pt > 227mm); item
   }
   let running = context {
     let physical = here().page(); let roots = query(heading.where(level: 1)).filter(h => h.location().page() <= physical and (h.outlined or h.numbering != none))

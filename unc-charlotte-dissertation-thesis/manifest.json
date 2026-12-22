@@ -1,0 +1,171 @@
+{
+  "id": "unc-charlotte-dissertation-thesis",
+  "name": {
+    "zh": "北卡罗来纳大学夏洛特分校硕博学位论文",
+    "en": "UNC Charlotte Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于北卡罗来纳大学夏洛特分校的标准硕士及博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For standard theses and dissertations at UNC Charlotte. An unofficial template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UNC Charlotte ETD General Formatting Requirements, official January 2026 file",
+    "url": "https://graduateschool.charlotte.edu/wp-content/uploads/sites/1427/2026/01/Electronic-Thesis-and-Dissertation-ETD-General-Formatting-Requirements-1.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree Type"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "description": "Enter the official degree title from DegreeWorks."
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission Year"
+      },
+      "setup": true
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee Chair"
+      },
+      "setup": true,
+      "description": "Enter the chair’s name as approved by the university, with the appropriate prefix if it is part of that name."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee Members"
+      },
+      "description": "Enter member names only, one per line; exclude the chair if already entered."
+    },
+    "copyright_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright Page"
+      },
+      "default": true
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订",
+        "en": "Binding"
+      },
+      "options": [
+        "standard",
+        "bound"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "电子稿",
+          "en": "Electronic"
+        },
+        "bound": {
+          "zh": "装订稿",
+          "en": "Binding"
+        }
+      },
+      "default": "standard",
+      "description": "The bound layout uses a 1.5-inch left margin."
+    },
+    "appendix_title": {
+      "type": "string",
+      "label": {
+        "zh": "附录A标题",
+        "en": "Appendix A Title"
+      },
+      "description": "Use a real title for every appendix submitted."
+    },
+    "appendix_b_title": {
+      "type": "string",
+      "label": {
+        "zh": "附录B标题",
+        "en": "Appendix B Title"
+      }
+    },
+    "appendix_c_title": {
+      "type": "string",
+      "label": {
+        "zh": "附录C标题",
+        "en": "Appendix C Title"
+      }
+    },
+    "abbreviation_rows": {
+      "type": "string",
+      "label": {
+        "zh": "缩略词表",
+        "en": "Abbreviations"
+      },
+      "description": "Enter one item per line as abbreviation | definition."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix",
+    "appendix-b",
+    "appendix-c"
+  ],
+  "review": {
+    "privateFields": [
+      "committee_chair",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "author-bio",
+      "funding"
+    ]
+  }
+}

@@ -46,7 +46,8 @@
   show heading.where(level: 1): set text(size: 18pt, weight: "bold")
   show heading.where(level: 2): set text(size: 14pt, weight: "bold")
   show figure.caption: set text(size: 11pt)
-  show figure.caption: set par(leading: 3pt)
+  show figure.caption: set par(leading: 3pt, first-line-indent: 0pt)
+  show figure.caption: c => block(width:100%, above:0pt, below:0pt, sticky:c.kind==table, align(left,c))
   show figure.where(kind: table): set figure.caption(position: top)
   align(center, {
     set par(leading: 6pt, spacing: 3pt)

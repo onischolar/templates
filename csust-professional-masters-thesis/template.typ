@@ -152,6 +152,7 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table): set block(breakable:true)
   show figure.where(kind:table):f=>{
     show table:it=>{
       let h=it.children.at(0,default:none)

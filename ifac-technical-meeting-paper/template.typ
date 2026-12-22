@@ -62,7 +62,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   show figure.caption.where(position:top):set block(sticky:true)
   show figure.caption.where(position:top):c=>align(center,underline(c))
-  show figure.caption.where(position:bottom):set align(left)
+  show figure.caption.where(position:bottom):c=>context block(width:100%,align(left,{ set par(hanging-indent:measure([#c.supplement #c.counter.display(c.numbering).#h(.25em)]).width); c }))
   set table(stroke:.35pt,inset:2.5pt)
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   show table:set text(size:9pt)

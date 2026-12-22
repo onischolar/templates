@@ -64,7 +64,7 @@
   show figure.caption: it => context {
     let mark = if it.numbering == none { [] } else { [#it.supplement #it.counter.display(it.numbering)] }
     if it.kind == table {
-      align(left)[#if mark != [] { [#strong(mark)#linebreak()] }#it.body]
+      block(width:100%,sticky:true,align(left,[#if mark != [] { [#strong(mark)#linebreak()] }#it.body]))
     } else {
       let content = if mark == [] { it.body } else { [#strong[#mark:] #it.body] }
       layout(size => align(if measure(content).width <= size.width { center } else { left }, content))

@@ -142,6 +142,7 @@
   show figure.where(kind:image):set figure(numbering:fnum,supplement:[图])
   show figure.where(kind:table):set figure(numbering:fnum,supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table): set block(breakable:true)
   set figure.caption(separator:h(1em))
   show figure.caption:set align(center)
   show figure.caption:set text(font:black,size:10.5pt)
@@ -163,7 +164,7 @@
           block(above:4pt,below:0pt,align(right,text(size:10.5pt,[接下页])))
         })
         table(columns:it.columns,align:center+horizon,inset:it.inset,stroke:none,
-          table.header(top,table.hline(stroke:1pt),..head.children,table.hline(stroke:.55pt)),..it.children.slice(1),
+          table.header(top,table.hline(y:1,stroke:1pt),..head.children,table.hline(stroke:.55pt)),..it.children.slice(1),
           table.footer(table.hline(stroke:1pt),tail))
         [#metadata(loc)#table-end]
       }else{it}

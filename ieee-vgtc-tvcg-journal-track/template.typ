@@ -33,6 +33,7 @@
   show figure.caption: set text(font: latin-sans, size: 8pt)
   show figure.caption: set par(first-line-indent: 0pt, justify: false, leading: 2pt)
   show figure.caption.where(position: bottom): set align(left)
+  show figure.caption.where(position: bottom): it => block(width:100%,it)
   show figure.caption.where(position: top): set align(center)
   set table(inset: (x: 2pt, y: 2pt))
   show table: set text(size: 8pt)

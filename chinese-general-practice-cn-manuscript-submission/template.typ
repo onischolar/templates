@@ -108,7 +108,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   set figure(gap:5pt)
   set figure.caption(separator:h(1em))
-  show figure.caption:set align(left)
+  show figure.caption: c=>block(width:100%,sticky:c.kind==table,align(left,c))
   show figure.caption:set text(font:cn,size:fs)
   show figure.caption:set par(first-line-indent:0pt,leading:step - fs,spacing:step - fs)
   set table(stroke:none,inset:(x:2.2pt,y:2.4pt),align:center)
@@ -135,14 +135,17 @@
     let seq=f.body.at("children",default:())
     let paired=seq.len()==2 and seq.first().func()==table
     show block.where(above:.35em):v=>if not paired or v.body.func()==align{v}
+    show figure.caption.where(position:top):c=>block(width:100%,sticky:true,align(left,{
+      c
+      if paired {
+        show block.where(above:.35em):v=>if v.body.func()!=align{context plain([Table #num(f)　#v.body],edge:left)}
+        seq.last()
+      }
+    }))
     show table:t=>{
       let head=t.children.at(0,default:none)
       if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let caption=table.cell(colspan:head.children.len(),inset:0pt,context if paired and here().page()==f.location().page(){
-          show block.where(above:.35em):v=>if v.body.func()!=align{plain([Table #num(f)　#v.body],edge:left)}
-          seq.last()
-        })
-        table(columns:t.columns,align:center+horizon,table.header(caption,table.hline(stroke:.8pt),..head.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.8pt))
+        table(columns:t.columns,align:center+horizon,table.header(table.hline(stroke:.8pt),..head.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.8pt))
       }else{t}
     }
     f

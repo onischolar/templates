@@ -1,0 +1,202 @@
+{
+  "id": "usf-dissertation-thesis",
+  "name": {
+    "zh": "南佛罗里达大学硕博学位论文",
+    "en": "University of South Florida Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于南佛罗里达大学硕士及博士学位论文。由 OniScholar 制作的非官方模板。",
+    "en": "For University of South Florida theses and dissertations. An unofficial template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "USF OGS ETD Formatting Requirements and Spring 2026 Word Template",
+    "url": "https://www.usf.edu/graduate-studies/students/electronic-thesis-dissertation/etd-formatting-requirements/index.aspx"
+  },
+  "params": {
+    "degree_kind": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      },
+      "options": [
+        "masters",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "description": "Enter your official degree name."
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "major_professor": {
+      "type": "string",
+      "label": {
+        "zh": "主导师",
+        "en": "Major professor"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Enter one member per line, including credentials where applicable."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "setup": true,
+      "description": "Enter the approved Month Day, Year; do not enter a projected or signed date."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "setup": true
+    },
+    "numbering_mode": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "全文连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        }
+      },
+      "default": "continuous"
+    },
+    "dedication_alignment": {
+      "type": "string",
+      "label": {
+        "zh": "题献对齐",
+        "en": "Dedication alignment"
+      },
+      "options": [
+        "left",
+        "center"
+      ],
+      "optionLabels": {
+        "left": {
+          "zh": "左对齐",
+          "en": "Left"
+        },
+        "center": {
+          "zh": "居中",
+          "en": "Centered"
+        }
+      },
+      "default": "left"
+    },
+    "appendix_title": {
+      "type": "string",
+      "label": {
+        "zh": "附录A标题",
+        "en": "Appendix A title"
+      }
+    },
+    "appendix_b_title": {
+      "type": "string",
+      "label": {
+        "zh": "附录B标题",
+        "en": "Appendix B title"
+      }
+    },
+    "appendix_c_title": {
+      "type": "string",
+      "label": {
+        "zh": "附录C标题",
+        "en": "Appendix C title"
+      }
+    },
+    "abbreviation_rows": {
+      "type": "string",
+      "label": {
+        "zh": "缩略词表",
+        "en": "Abbreviations"
+      },
+      "description": "Enter one abbreviation and its definition per line, separated by a vertical bar."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "appendix-b",
+    "appendix-c",
+    "about-author"
+  ],
+  "review": {
+    "privateFields": [
+      "major_professor",
+      "committee",
+      "approval_date"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "about-author",
+      "biography",
+      "author-bio",
+      "funding"
+    ]
+  }
+}

@@ -162,6 +162,7 @@
   show figure.caption: set text(font:zh-serif,size:10.5pt)
   show figure.caption: set par(first-line-indent:0pt,leading:0.25em)
   show figure.where(kind:table): set figure.caption(position:top)
+  show figure.where(kind:table): set block(breakable:true)
   show table:set text(font:zh-serif,size:10.5pt)
   show table:set par(first-line-indent:0pt)
   set table(stroke:none,align:center+horizon)

@@ -121,6 +121,7 @@
   show figure.where(kind:image):set figure(supplement:[图],numbering:fig-num)
   show figure.where(kind:table):set figure(supplement:[表],numbering:fig-num)
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table): set block(breakable:true)
   show figure.caption:set align(center)
   show figure.caption:set text(font:face,size:10.5pt,weight:"bold")
   show figure.caption:set par(leading:5pt,spacing:5pt,first-line-indent:0pt)

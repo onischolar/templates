@@ -169,6 +169,7 @@
   }
   show figure.where(kind:image):set figure.caption(position:bottom)
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table): set block(breakable:true)
   set figure(gap:5pt)
   set figure.caption(separator:h(1em))
   show figure.caption:set align(center)

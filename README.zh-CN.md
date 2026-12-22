@@ -43,7 +43,7 @@
 
 ### 社区模板
 
-共 1005 套期刊、会议与学位论文模板，按上面的步骤放入即可使用。
+共 1008 套期刊、会议与学位论文模板，按上面的步骤放入即可使用。
 
 | 模板 | 默认引文样式 | 依据 |
 |---|---|---|
@@ -931,12 +931,14 @@
 | [代尔夫特理工大学博士学位论文](tudelft-doctoral-dissertation) | `apa` | [TU Delft Graduate School: Doctoral Regulations and January 2026 Title Page Manuals](https://www.tudelft.nl/en/ae/research/ae-graduate-school/forms-regulations-documents) |
 | [UAI 2027 会议论文](uai-conference-2027) | `apa` | [UAI 2027 official submission instructions](https://www.auai.org/uai2027/submission_instructions) |
 | [加州大学圣迭戈分校博士／硕士学位论文](ucsd-dissertation-thesis) | `american-sociological-association` | [UC San Diego Dissertation and Thesis Formatting Manual (2025–2026)](https://grad.ucsd.edu/_files/academics/formattingmanual.pdf) |
+| [北卡罗来纳大学夏洛特分校硕博学位论文](unc-charlotte-dissertation-thesis) | `apa` | [UNC Charlotte ETD General Formatting Requirements, official January 2026 file](https://graduateschool.charlotte.edu/wp-content/uploads/sites/1427/2026/01/Electronic-Thesis-and-Dissertation-ETD-General-Formatting-Requirements-1.pdf) |
 | [安徽建筑大学艺术学院本科毕业设计开题报告](ahjzu-art-undergraduate-design-proposal) | `china-national-standard-gb-t-7714-2015-numeric` | [02-艺术学院毕业设计开题报告模版2024](https://www.ahjzu.edu.cn/ysxy/2024/1205/c14267a246156/page.htm) |
 | [合肥大学本科毕业设计（论文）](hfuu-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [合肥大学教务处实践科：5.1 封面、5.2 撰写规范、5.3 模板、6.1–6.2 声明](https://www.hfuu.edu.cn/jwc/12/46/c644a4678/page.htm) |
 | [芜湖学院本科毕业设计（论文）](uwh-undergraduate-thesis) | `china-national-standard-gb-t-7714-2015-numeric` | [芜湖学院毕业设计（论文）撰写规范2026：芜湖学院格式范例](https://www.uwh.edu.cn/jwc/downloads/practice/01a074b2-e66e-7df2-b944-f1b8ee1300ca) |
 | [合肥大学本科毕业设计（论文）开题报告](hfuu-undergraduate-thesis-proposal) | `china-national-standard-gb-t-7714-2015-numeric` | [合肥大学教务处实践科：1.2 毕业设计（论文）开题报告](https://www.hfuu.edu.cn/jwc/12/46/c644a4678/page.htm) |
 | [芜湖学院本科毕业设计（论文）开题报告](uwh-undergraduate-thesis-proposal) | `china-national-standard-gb-t-7714-2015-numeric` | [芜湖学院2026年过程性材料模板：开题报告书](https://www.uwh.edu.cn/jwc/downloads/practice/01a074b2-e66e-7df2-b944-f1b8ee1300ca) |
 | [伦敦大学学院博士学位论文](ucl-doctoral-thesis) | `apa` | [UCL Doctoral School: Thesis preparation, submission and publishing](https://www.ucl.ac.uk/study/doctoral-school/regulations/essential-procedures-and-policies/thesis-preparation-submission-and-publishing) |
+| [阿拉斯加大学费尔班克斯分校学位论文（专著式）](uaf-dissertation-thesis) | `apa` | [UAF Graduate School AY 2026–27 Monograph Style official sample](https://www.uaf.edu/gradschool/current-students/formatting/monograph-template-26-27.pdf) |
 | [英属哥伦比亚大学奥肯那根校区学位论文](ubc-okanagan-graduate-thesis) | `harvard-cite-them-right` | [UBC Okanagan College of Graduate Studies, Thesis Preparation and Committee Recommendation Form](https://gradstudies.ok.ubc.ca/academics/thesis-and-dissertation/preparation/) |
 | [英属哥伦比亚大学温哥华校区研究生学位论文](ubc-vancouver-graduate-thesis) | `apa` | [UBC Vancouver current Graduate and Postdoctoral Studies formatting; Sample Thesis V4, 27 March 2026](https://www.grad.ubc.ca/current-students/dissertation-thesis-preparation/formatting-requirements) |
 | [加州大学伯克利分校博士学位论文](berkeley-doctoral-dissertation) | `apa` | [Berkeley Graduate Division Dissertation Writing and Filing, official standard, DE and joint examples](https://grad.berkeley.edu/academics/degree-progress/dissertation/) |
@@ -961,6 +963,7 @@
 | [上海理工大学研究生学位论文开题报告](usst-graduate-thesis-proposal) | `china-national-standard-gb-t-7714-2015-numeric` | [上海理工大学研究生学位论文开题报告原表](https://sea.usst.edu.cn/_upload/article/files/3e/64/006228ee4901a9709b4b9b53798f/c2eb524f-814f-485c-8d12-66ff219a9f9e.pdf) |
 | [上海理工大学专业硕士学位论文](usst-professional-masters-thesis) | `gb-t-7714-2015-numeric` | [上海理工大学专业学位教育中心：学位论文格式要求](https://pdec.usst.edu.cn/2026/0916/c17295a370602/page.htm) |
 | [上海理工大学本科毕业论文（设计）](usst-undergraduate-thesis) | `gb-t-7714-2015-numeric` | [上海理工大学本科毕业论文（设计）撰写规范及样本](https://chxy.usst.edu.cn/2026/0312/c17378a357249/page.htm) |
+| [南佛罗里达大学硕博学位论文](usf-dissertation-thesis) | `apa` | [USF OGS ETD Formatting Requirements and Spring 2026 Word Template](https://www.usf.edu/graduate-studies/students/electronic-thesis-dissertation/etd-formatting-requirements/index.aspx) |
 | [悉尼大学研究型学位论文（送审稿）](sydney-hdr-thesis-exam) | `apa` | [University of Sydney – Preparing your thesis](https://www.sydney.edu.au/research/graduate-research/current-students/thesis-and-examination/preparing-your-thesis.html) |
 | [东京大学公共政策大学院博士学位论文](utokyo-graspp-doctoral-thesis) | `chicago-author-date` | [The University of Tokyo GraSPP: AY2026 Guidelines for Thesis Submission](https://www.pp.u-tokyo.ac.jp/en/current-students/courses-grading/for-phd/) |
 | [多伦多大学研究生学位论文](utoronto-sgs-thesis) | `apa` | [University of Toronto SGS Producing Your Thesis and official Word template](https://www.sgs.utoronto.ca/current-students/program-completion/producing-your-thesis/) |

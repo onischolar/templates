@@ -56,6 +56,7 @@
   show figure.caption: set figure.caption(separator: h(0.5em))
   show figure.caption: set text(size: 8pt)
   show figure.caption: set align(left)
+  show figure.caption.where(kind:image): it => block(width:100%,it)
   show footnote.entry: set text(size: 7pt)
   show table: set text(size: 8pt)
   let statement(label, v) = if v != "" { heading(label); v }

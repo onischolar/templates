@@ -72,7 +72,7 @@
   show figure.caption: set par(first-line-indent:0pt,leading:3.5pt,justify:false)
   show figure.caption: it=>context {
     let caption=if it.numbering==none {it.body} else {[#strong[#it.supplement #it.counter.display(it.numbering).] #it.body]}
-    if it.kind == table { block(width:100%,sticky:true,align(left,caption)) } else { align(left,caption) }
+    if it.kind == table { block(width:100%,sticky:true,align(left,caption)) } else { block(width:100%,align(left,caption)) }
   }
   let tab-rule=if contemporary {(dash:(.5pt,1.5pt),thickness:.5pt,paint:black)} else {.45pt}
   set table(inset:(x:3pt,y:3pt),stroke:(_,y)=>(top:if y<=1 {tab-rule}))

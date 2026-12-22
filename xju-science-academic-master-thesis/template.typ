@@ -96,6 +96,7 @@
   show figure.where(kind:image):set figure(numbering:grouped,supplement:[图])
   show figure.where(kind:table):set figure(numbering:grouped,supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table): set block(breakable:true)
   show figure.caption:set text(font:face,size:11pt)
   show figure.caption:set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
   show figure.caption:set block(above:6pt,below:12pt)

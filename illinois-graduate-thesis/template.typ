@@ -48,7 +48,7 @@
   show enum: c => one(c)
   show terms: c => one(c)
   show table: c => one(c)
-  show figure.caption: c => align(left, one(text(size: 11pt, c)))
+  show figure.caption: c => block(width: 100%, above:0pt, below:0pt, sticky:c.kind==table, align(left, one(text(size:11pt,c))))
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: "illustration"): set figure(supplement: [Illustration])
   show footnote.entry: set text(size: 10pt)

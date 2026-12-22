@@ -67,7 +67,8 @@
   show figure.caption: set par(first-line-indent: 0pt, leading: 3.1pt, justify: false)
   show figure.caption: it => context {
     let mark = if it.numbering == none { [] } else { strong[#it.supplement #it.counter.display(it.numbering)] }
-    align(left)[#if mark != [] { mark; h(0.7em) }#it.body]
+    let cap = [#if mark != [] { mark; h(0.7em) }#it.body]
+    if it.kind == image { block(width:100%,align(left,cap)) } else { align(left,cap) }
   }
   show footnote.entry: set text(size: 7pt)
   show footnote.entry: set par.line(numbering: none)

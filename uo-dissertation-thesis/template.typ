@@ -46,6 +46,8 @@
   set table(align:left+top)
   show table.cell: set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt,justify:false)
   set figure(gap:8pt)
+  show figure.caption: it=>block(width:100%,above:0pt,below:0pt,align(left,single(it)))
+  show figure.caption.where(position:top): it=>block(width:100%,above:0pt,below:0pt,sticky:true,align(left,single(it)))
   set figure.caption(separator:[. ])
   show figure.caption: set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt,justify:false)
   show figure.where(kind:table): set figure.caption(position:top)
@@ -57,7 +59,14 @@
       let n=t.columns.len()
       let equal=t.columns.all(x=>x==auto)
       let table-width=if equal {468pt} else {measure(t,width:468pt).width}
-      set table(stroke:(_,y)=>(top:if y==1 {0.5pt} else {none}))
+      let header-cols=if equal {range(n).map(_=>1fr)} else {t.columns}
+      let header-cells=hd.children.filter(x=>x.func() not in (table.hline,table.vline)).map(x=>{
+        let c=x.fields()
+        let b=if x.func()==table.cell {c.at("body",default:[])} else {x}
+        grid.cell(colspan:c.at("colspan",default:1),single(b))
+      })
+      let header-height=measure(grid(columns:header-cols,inset:(x:0.7em,y:0pt),..header-cells),width:table-width).height
+      set table(stroke:none)
       show table.cell: cell => context {
         let head=cell.y==0
         let continued=head and here().page()>f.location().page()
@@ -70,6 +79,7 @@
           if head and cell.x==0 {
             if continued {place(top+left,pdf.artifact(caption))}
             place(top+left,dy:gap,line(length:table-width,stroke:0.9pt))
+            place(top+left,dy:gap+header-height+8.4pt,line(length:table-width,stroke:0.5pt))
           }
           if continued {v(gap,weak:false)}
           single(cell)

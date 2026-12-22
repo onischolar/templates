@@ -101,10 +101,10 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   set figure.caption(separator:h(.5em))
-  show figure.caption:set align(left)
+  show figure.caption: c=>block(width:100%,align(left,c))
   show figure.caption:set par(first-line-indent:0pt,leading:5pt)
-  show figure.caption.where(position:top):set block(sticky:true)
-  show figure.where(kind:image):f=>block(above:8pt,below:8pt,f)
+  show figure.caption.where(position:top): c=>block(width:100%,sticky:true,align(left,c))
+  show figure.where(kind:image):f=>block(above:8pt,below:8pt,{ show block.where(above:.35em): v=>block(width:100%,align(left,v)); f })
   set table(stroke:none,inset:(x:4pt,y:4pt))
   show table:set par(first-line-indent:0pt,leading:4pt)
   show figure.where(kind:table):f=>{

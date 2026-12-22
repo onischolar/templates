@@ -87,6 +87,7 @@
   show figure.caption: set par(first-line-indent: 0pt, leading: 3pt, justify: false)
   show figure.caption: set text(font: latin-sans, size: 8.5pt)
   show figure.caption: set align(left)
+  show figure.caption: it => block(width:100%,sticky:it.kind==table,it)
   set figure.caption(separator: [. ])
   set table(inset: (x: 2pt, y: 3pt))
   show table: set text(font: latin-sans, size: 8.5pt)

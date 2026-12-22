@@ -1,0 +1,157 @@
+{
+  "id": "uaf-dissertation-thesis",
+  "name": {
+    "zh": "阿拉斯加大学费尔班克斯分校学位论文（专著式）",
+    "en": "University of Alaska Fairbanks Thesis and Dissertation (Monograph)"
+  },
+  "description": {
+    "zh": "适用于阿拉斯加大学费尔班克斯分校专著式硕士及博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "Monograph-style master’s theses and doctoral dissertations at the University of Alaska Fairbanks. An unofficial template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UAF Graduate School AY 2026–27 Monograph Style official sample",
+    "url": "https://www.uaf.edu/gradschool/current-students/formatting/monograph-template-26-27.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document Type"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既有学位",
+        "en": "Previous Degrees"
+      },
+      "description": "Enter one degree per line, with degree, institution and year as applicable."
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation Date"
+      },
+      "setup": true,
+      "description": "Write out the month followed by the year."
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee Chair"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee Members"
+      },
+      "description": "Enter one member per line, excluding the chair."
+    },
+    "department_chair": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department Chair"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      }
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      }
+    },
+    "graduate_director": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院主任",
+        "en": "Graduate School Director"
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "abstract",
+    "plain-word-summary",
+    "acknowledgements",
+    "ai-declaration",
+    "body",
+    "landscape",
+    "bibliography",
+    "appendix",
+    "appendix-b",
+    "appendix-c"
+  ],
+  "review": {
+    "privateFields": [
+      "prior_degrees",
+      "committee_chair",
+      "committee",
+      "department_chair",
+      "dean",
+      "graduate_director"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "author-bio",
+      "funding"
+    ]
+  }
+}

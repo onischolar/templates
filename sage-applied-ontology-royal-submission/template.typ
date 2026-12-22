@@ -31,6 +31,7 @@
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption: set text(font: latin-sans, size: 8pt)
   show figure.caption: set align(left)
+  show figure.caption: it => block(width:100%,sticky:it.kind==table,it)
   show figure.caption: set par(justify: false, first-line-indent: 0pt)
   show table: set text(font: latin-sans, size: 8pt)
   show table: set table(inset: (x: 2.5pt, y: 4pt))

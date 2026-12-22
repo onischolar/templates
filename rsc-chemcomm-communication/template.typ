@@ -76,7 +76,7 @@
   show figure.where(kind: table): set figure.caption(position: top)
   set figure.caption(separator: h(0.5em))
   show figure.caption: set text(font: latin-sans, size: 8pt)
-  show figure.caption: it => align(left, it)
+  show figure.caption: it => if it.kind == image { block(width:100%,align(left,it)) } else { align(left,it) }
   show figure.caption: set par(first-line-indent: 0pt, justify: false, leading: 4pt)
   show table: set text(font: latin-sans, size: 8pt)
   show footnote.entry: set text(size: 7pt)
