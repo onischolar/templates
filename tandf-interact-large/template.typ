@@ -71,7 +71,7 @@
   show figure.caption: it=>context {
     let lbl=if it.numbering==none {[]} else {strong([#it.supplement #it.counter.display(it.numbering).])}
     let cap=[#lbl#h(7pt)#it.body]
-    if it.kind==table {align(left,block(width:100%,cap))}
+    if it.kind==table {align(left,block(sticky:it.kind == table,width:100%,cap))}
     else {
       v(12pt)
       layout(sz=>align(if measure(box(cap)).width <= sz.width {center} else {left},cap))

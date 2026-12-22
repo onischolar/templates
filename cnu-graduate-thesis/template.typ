@@ -29,10 +29,11 @@
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:0pt,justify:true)
   let phd=g("doctoral")==true
   let pro=g("professional")==true
-  let under(x)=block(width:100%,inset:(bottom:3pt),stroke:(bottom:.4pt),cen(x,n:10.5pt))
+  let under(x)=block(width:100%,inset:(bottom:3pt),stroke:(bottom:.4pt),text(x,size:10.5pt))
   leaf({
     set text(size:10.5pt)
-    grid(columns:(auto,29mm,1fr,auto,37mm),row-gutter:5pt,
+    set par(first-line-indent:0pt,justify:false)
+    grid(columns:(auto,29mm,1fr,auto,37mm),align:(x,y)=>if x in (0,3){right+top}else{left+top},row-gutter:5pt,
       [分类号：],under(g("class_code")),[],[密　级：],under(if g("classification")==""{"无"}else{g("classification")}),
       [单位代码：],under([10028]),[],[学　号：],under(p("student_id")))
     v(1fr)
@@ -44,7 +45,7 @@
     if g("subtitle")!=""{v(10pt);cen(g("subtitle"),n:20pt,font:zh-kai)}
     v(1fr)
     let rows=(("研 究 生：",author),("指导教师：",p("advisor")),("学科专业：",g("major")),("学科方向：",g("research")))
-    align(center,grid(columns:(auto,75mm),column-gutter:8pt,row-gutter:10pt,
+    pad(left:130pt,grid(columns:(75pt,75mm),align:(right+top,left+top),column-gutter:10.7pt,row-gutter:10pt,
       ..rows.map(((k,v))=>(text(k,size:15pt),text([#v],size:15pt))).flatten()))
     v(1fr);cen(g("date"),n:15pt)
   })

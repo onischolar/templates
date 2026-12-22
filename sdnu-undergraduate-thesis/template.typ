@@ -152,7 +152,7 @@
   show footnote.entry:set text(font:song,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,justify:false)
   let local(n,loc)=numbering("1-1",calc.max(1,chap.at(loc).first()),n)
-  let fnum(n)=context local(n,here())
+  let fnum(n)=local(n,here())
   show figure.where(kind:image):set figure(numbering:fnum,supplement:[图])
   show figure.where(kind:table):set figure(numbering:fnum,supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)

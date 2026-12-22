@@ -32,8 +32,8 @@
     if not blind {
       let f=(("作　　者",author),("导　　师",g("supervisor")),("培养单位","水科学研究院"),
         ("学　　号",g("student_id")),("学科专业",g("major")),("完成日期",g("submitted"))).filter(x=>x.last()!="")
-      align(center,block(width:106mm,text(size:16pt,
-        grid(columns:(38mm,1fr),row-gutter:8pt,..f.map(((k,v))=>(box([#k：]),v)).flatten()))))
+      pad(left:98.8pt,block(width:106mm,text(size:16pt,
+        grid(columns:(109.8pt,1fr),align:left+top,row-gutter:8pt,..f.map(((k,v))=>(box([#k：]),v)).flatten()))))
     }
     v(.9fr)
   })

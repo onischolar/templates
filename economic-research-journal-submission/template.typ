@@ -90,7 +90,7 @@
         let n=first.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){
           cen([续表 #if f.caption!=none{f.caption.counter.display(f.numbering)}])})
-        table(columns:(1fr,)*n,align:t.align,table.header(repeat,..first.children),..t.children.slice(1))
+        table(columns:(1fr,)*n,align:t.at("align",default:auto),table.header(repeat,..first.children),..t.children.slice(1))
       }else{t}
     }
     let styled(t)={

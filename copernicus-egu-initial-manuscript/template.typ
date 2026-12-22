@@ -72,7 +72,7 @@
       let n=levels.pos()
       if n.len()==1{"Appendix "+numbering("A",n.first())}else{numbering("A.1",..n)}
     })
-    let a(n)=context numbering("A",calc.max(1,counter(heading).get().at(0,default:1)))+str(n)
+    let a(n)=numbering("A",calc.max(1,counter(heading).get().at(0,default:1)))+str(n)
     set figure(numbering:a)
     set math.equation(numbering:n=>[(#a(n))])
     show heading.where(level:1):it=>{

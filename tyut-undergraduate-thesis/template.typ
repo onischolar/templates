@@ -138,7 +138,7 @@
     let h=counter(heading).at(loc).at(0,default:1)
     if a>0{numbering("A-1",a,n)}else if whole or h < 1{str(n)}else{numbering("1.1",h,n)}
   }
-  let fnum(n)=context local(n,here())
+  let fnum(n)=local(n,here())
   show figure.where(kind:image):set figure(numbering:fnum,supplement:[图])
   show figure.where(kind:table):set figure(numbering:fnum,supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)

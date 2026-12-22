@@ -38,10 +38,10 @@
   show heading.where(level:1):set align(center)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set text(font:song,size:10.5pt)
-  show figure.where(kind:table):set figure(supplement:[表],numbering:n=>context numbering("1-1",calc.max(1,counter(heading).get().first()),n))
-  show figure.where(kind:image):set figure(supplement:[图],numbering:n=>context numbering("1-1",calc.max(1,counter(heading).get().first()),n))
+  show figure.where(kind:table):set figure(supplement:[表],numbering:n=>numbering("1-1",calc.max(1,counter(heading).get().first()),n))
+  show figure.where(kind:image):set figure(supplement:[图],numbering:n=>numbering("1-1",calc.max(1,counter(heading).get().first()),n))
   show figure.where(kind:table):set text(size:10.5pt)
-  set math.equation(numbering:n=>context numbering("（1-1）",calc.max(1,counter(heading).get().first()),n))
+  set math.equation(numbering:n=>numbering("（1-1）",calc.max(1,counter(heading).get().first()),n))
   show footnote.entry:set text(font:song,size:9pt)
   {
     set par(first-line-indent:0pt)

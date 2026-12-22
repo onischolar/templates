@@ -103,7 +103,7 @@
     block(width:100%,sticky:true,above:6.2pt,below:6.2pt,
       text(font:sans,size:(14pt,12pt,10.5pt).at(calc.min(2,it.level - 1)),weight:if it.level==1 {"bold"}else{"regular"})[#n#it.body])
   }
-  let caption-number(n)=context [#calc.max(1,counter(heading).get().at(0,default:0))-#n]
+  let caption-number(n)=[#calc.max(1,counter(heading).get().at(0,default:0))-#n]
   show figure.where(kind:image):set figure(supplement:[图],numbering:caption-number)
   show figure.where(kind:table):set figure(supplement:[表],numbering:caption-number)
   show figure.where(kind:table):set figure.caption(position:top)
@@ -111,7 +111,7 @@
   show figure.caption:set par(leading:18.5pt,spacing:18.5pt,first-line-indent:0pt)
   show figure.caption:set align(center)
   show table:set text(size:9pt)
-  set math.equation(numbering:n=>context [(#calc.max(1,counter(heading).get().at(0,default:0))-#n)])
+  set math.equation(numbering:n=>[(#calc.max(1,counter(heading).get().at(0,default:0))-#n)])
   for (is-en,k,cap,title,kw) in (
     (false,"abstract",[摘要],meta.title,meta.keywords_list),
     (true,"abstract-en",[Abstract],g("title_en"),meta.keywords_en_list),
@@ -162,10 +162,10 @@
       counter(math.equation).update(0)
       context text(font:sans,size:12pt,weight:"bold")[#counter(heading).display(it.numbering) #it.body]
     })
-    let appendix-number(n)=context [#numbering("A",calc.max(1,counter(heading).get().first()))-#n]
+    let appendix-number(n)=[#numbering("A",calc.max(1,counter(heading).get().first()))-#n]
     show figure.where(kind:image):set figure(numbering:appendix-number)
     show figure.where(kind:table):set figure(numbering:appendix-number)
-    set math.equation(numbering:n=>context [(#numbering("A",calc.max(1,counter(heading).get().first()))-#n)])
+    set math.equation(numbering:n=>[(#numbering("A",calc.max(1,counter(heading).get().first()))-#n)])
     counter(heading).update(0)
     part("appendix")
   }

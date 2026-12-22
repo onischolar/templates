@@ -123,7 +123,7 @@
   }
   counter(page).update(1);[#metadata(none)<scau-body>];counter(heading).update(0)
   let group(loc)=query(<scau-app>).filter(it=>it.location().page() <= loc.page()).len()
-  let fid(n)=context{
+  let fid(n)={
     let x=group(here())
     if x > 0{[#numbering("A",x)#n]}else{[#n]}
   }

@@ -183,7 +183,7 @@ SOFTWARE.
   set figure.caption(separator:h(.55em))
   show figure.caption:set text(font:face,size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,leading:6pt)
-  show figure.caption:it=>block(width:100%,align(center,it))
+  show figure.caption:it=>block(sticky:it.kind==table,width:100%,align(center,it))
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)

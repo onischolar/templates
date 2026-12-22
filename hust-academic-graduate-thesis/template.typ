@@ -20,6 +20,7 @@
   set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:24pt,all:true),leading:8pt,spacing:8pt,justify:true)
   let naked(c)=page(paper:"a4",margin:(x:28mm,y:28mm),header:none,footer:none,c)
+  let cover-fields(rows,x,colon-x,value-x,mark,gutter)=block(width:100%,inset:(left:x - 28mm),grid(columns:(colon-x - x,value-x - colon-x,1fr),row-gutter:gutter,align:left+top,..rows.map(((k,v))=>(k,mark,v)).flatten()))
   if not blind{
     naked({
       set par(first-line-indent:0pt,leading:7pt,spacing:7pt,justify:false)
@@ -30,8 +31,7 @@
         if checked{align(center+horizon,text(size:8pt,font:latin-serif)[✓])}))
       v(13pt);title([（学术型　#square(true)　专业型　#square(false)）],16pt,font:zh-serif,weight:"regular");v(32pt)
       title(meta.title,22pt);v(1fr)
-      align(center,block(width:126mm,text(size:16pt,grid(columns:(39mm,1fr),row-gutter:12pt,
-        [学位申请人：],author,[学 科 专 业：],g("major"),[指 导 老 师：],p("supervisor"),[副 导 师：],p("additional"),[答 辩 日 期：],g("date_zh")))))
+      text(size:16pt,cover-fields((([学位申请人],author),([学 科 专 业],g("major")),([指 导 老 师],p("supervisor")),([副 导 师],p("additional")),([答 辩 日 期],g("date_zh"))),159.42pt,258.68pt,315.42pt,[：],12pt))
       v(79pt)
     })
     if level=="博士"{
@@ -47,7 +47,7 @@
       set par(first-line-indent:0pt,leading:8pt,spacing:8pt,justify:false)
       v(38pt);title(if level=="博士"{[A Dissertation Submitted in Partial Fulfillment of The Requirements for The Degree of #g("degree_en")]}else{[A Thesis Submitted in Partial Fulfillment of The Requirements for The Degree of #g("degree_en")]},15pt,font:latin-serif)
       v(45pt);title(g("title_en"),19pt,font:latin-serif);v(1fr)
-      align(center,block(width:119mm,grid(columns:(34mm,1fr),row-gutter:10pt,[Candidate:],auth-en,[Major:],g("major_en"),[Supervisor:],p("supervisor_en"))))
+      cover-fields((([Candidate],auth-en),([Major],g("major_en")),([Supervisor],p("supervisor_en"))),109.8pt,194.88pt,266.49pt,[:],10pt)
       v(1fr);title([Huazhong University of Science and Technology],15pt,font:latin-serif)
       v(6pt);title([Wuhan 430074, P. R. China],14pt,font:latin-serif);v(6pt);title(g("date_en"),14pt,font:latin-serif);v(37pt)
     })}

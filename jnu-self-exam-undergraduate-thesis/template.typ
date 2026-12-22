@@ -109,7 +109,7 @@
   }
   set math.equation(supplement:[式],number-align:right)
   let chap=counter(heading)
-  set figure(numbering:n=>context{
+  set figure(numbering:n=>{
     let here-ch=chap.get().at(0,default:1)
     str(here-ch)+"-"+str(n)
   })

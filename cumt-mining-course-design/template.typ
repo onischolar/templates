@@ -75,7 +75,7 @@
     counter(page).update(1)
     [#metadata(none) <true-body-start>]
     {
-      let chapter(n)=context numbering("1-1",calc.max(1,counter(heading).get().first()),n)
+      let chapter(n)=numbering("1-1",calc.max(1,counter(heading).get().first()),n)
       show figure: set figure(numbering:chapter)
       show math.equation: set math.equation(numbering:chapter)
       show heading.where(level:1):h=>{

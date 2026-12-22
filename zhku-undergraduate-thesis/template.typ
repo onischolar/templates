@@ -28,7 +28,7 @@
     if g("subtitle")!=""{v(6pt);align(right,paint([——#g("subtitle")],n:18pt,f:zh-kai))}
     v(21mm)
     let row(l,c)=(paint(l,n:18pt,f:zh-kai,w:"bold"),paint(c,n:15pt))
-    align(center,block(width:81%,grid(columns:(43mm,1fr),row-gutter:6pt,
+    align(center,block(width:81%,grid(columns:(43mm,1fr),row-gutter:6pt,align:left+top,
       ..(row([姓　　名],ns.join("、")),row([院（系）],val("college")),row([专业班级],val("class_major")),
       row([学　　号],val("student_id")),row([指导教师],val("advisor")),row([职称／职务],val("advisor_post")),
       row([论文答辩日期],val("completion"))).flatten())))

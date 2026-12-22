@@ -44,7 +44,7 @@
       v(49pt);mid(meta.title,26pt,font:zh-kai,weight:"bold");v(1fr)
       let rows=(([研 究 生 姓 名：],author),([学　　　　 号：],p("student_id")),([指导教师姓名、职称：],p("supervisor"))) + (if professional{(([校外导师姓名、职称：],p("external_supervisor")),([专 业 类 别（领域）：],g("discipline")))}
          else{(([学 科、专 业 名 称：],g("discipline")),([研　究　方　向：],g("research")))})
-      align(center,block(width:134mm,grid(columns:(56mm,1fr),row-gutter:12pt,..rows.map(((k,x))=>(align(right,k),x)).flatten())))
+      align(center,block(width:134mm,grid(columns:(56mm,1fr),row-gutter:12pt,align:(right+top,left+top),..rows.map(((k,x))=>(k,{set par(first-line-indent:0pt,justify:false);x})).flatten())))
       v(1fr);mid(g("date_zh"),14pt);v(12pt)
     })
     if g("title_en")!="" or s("abstract-en")!=[]{

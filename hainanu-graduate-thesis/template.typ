@@ -164,7 +164,7 @@
   [#metadata(none) <hainanu-main>]
   set footnote(numbering:"1")
   show footnote.entry:set text(font:face,size:10.5pt)
-  let figure-number(n)=context{
+  let figure-number(n)={
     let a=app.get().first()
     if a>0{numbering("A1",a,n)}else{numbering("1.1",counter(heading).get().at(0,default:1),n)}
   }

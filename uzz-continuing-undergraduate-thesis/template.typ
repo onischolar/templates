@@ -125,7 +125,7 @@
     footer-descent: 9mm, header: running)
   counter(page).update(1)
   {
-    show figure: set figure(numbering: n => context numbering("1-1", calc.max(1, counter(heading).get().first()), n))
+    show figure: set figure(numbering: n => numbering("1-1", calc.max(1, counter(heading).get().first()), n))
     show heading.where(level: 1): h => {
       if h.numbering != none {
         counter(figure.where(kind: image)).update(0)

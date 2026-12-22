@@ -43,7 +43,7 @@
     let c=if hd.numbering==none or hd.level==1{hd.body}else{context [#counter(heading).display(hd.numbering)#h(.4em)#hd.body]}
     align(if hd.level==1{center}else{left},text(c,font:f,size:12pt,weight:"bold"))
   })
-  show math.equation.where(block:true):set math.equation(numbering:i=>context numbering("(1-1)",counter(heading).get().at(0,default:0),i))
+  show math.equation.where(block:true):set math.equation(numbering:i=>numbering("(1-1)",counter(heading).get().at(0,default:0),i))
   show raw.where(block:false):box.with(fill:luma(240),inset:(x:3pt,y:0pt),radius:2pt)
   show raw.where(block:true):r=>block(width:100%,inset:8pt,fill:luma(240),radius:4pt,{
     if r.lang!=none{align(right,text(r.lang,size:9pt,style:"italic",fill:gray))}

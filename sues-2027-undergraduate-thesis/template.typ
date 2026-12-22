@@ -85,7 +85,7 @@
   if names.len()>0{v(12pt);align(center,[#tx(names.join("、"),f:zh-kai) #tx(g("student_id"),f:latin-serif)]);v(18pt)}
   let pics=figure.where(kind:image)
   let tabs=figure.where(kind:table)
-  let chapter-number(n)=context numbering("1.1",counter(heading).get().first(default:1),n)
+  let chapter-number(n)=numbering("1.1",counter(heading).get().first(default:1),n)
   show pics: set figure(supplement:[图],numbering:chapter-number)
   show tabs: set figure(supplement:[表],numbering:chapter-number)
   show tabs: set figure.caption(position:top)
@@ -103,7 +103,7 @@
     }
     f
   }
-  show math.equation.where(block:true): set math.equation(numbering:n=>context numbering("(1.1)",counter(heading).get().first(default:1),n))
+  show math.equation.where(block:true): set math.equation(numbering:n=>numbering("(1.1)",counter(heading).get().first(default:1),n))
   show heading.where(level:1): it=>{
     if it.numbering!=none{
       counter(pics).update(0)

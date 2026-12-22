@@ -45,8 +45,8 @@
       }
       let nz=person.filter(x=>x.last()!="")
       if nz.len()>0{
-        align(center,grid(columns:(auto,1fr),column-gutter:14pt,row-gutter:11pt,
-          ..nz.map(((k,v))=>(text-at([#k：],n:16pt,f:fang),text-at(v,n:16pt,f:fang))).flatten()))
+        align(center,grid(columns:(112pt,1fr),align:(right+top,left+top),column-gutter:14pt,row-gutter:11pt,
+          ..nz.map(((k,v))=>({set par(first-line-indent:0pt,justify:false);text-at([#k：],n:16pt,f:fang)},{set par(first-line-indent:0pt,justify:false);text-at(v,n:16pt,f:fang)})).flatten()))
       }
       v(1fr)
       if not b and g("deposit_date")!=""{centered(g("deposit_date"),n:16pt)}

@@ -168,7 +168,7 @@
     let n=counter(footnote).at(loc).first()
     [#link(loc,text(font:hei,size:10.5pt,numbering("①",n)))#h(.75em)#it.note.body]
   }
-  let fnum(n)=context numbering("1.1",calc.max(1,chapter.at(here()).first()),n)
+  let fnum(n)=numbering("1.1",calc.max(1,chapter.at(here()).first()),n)
   show ref:it=>context{
     let f=it.element
     if f==none or f.func()!=figure or f.kind not in (image,table){it}
@@ -207,7 +207,7 @@
   show table:set text(font:song,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,justify:false)
   show math.equation.where(block:true):set math.equation(number-align:right,
-    numbering:n=>context [(#numbering("1-1",calc.max(1,chapter.at(here()).first()),n))],supplement:none)
+    numbering:n=>[(#numbering("1-1",calc.max(1,chapter.at(here()).first()),n))],supplement:none)
   show math.equation.where(block:true):set block(above:7pt,below:7pt)
   let first=true
   for it in children(slots.body){

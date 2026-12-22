@@ -79,7 +79,7 @@
     let lead=if it.numbering==none {[]} else {
       [#text(tracking:1pt,weight:"bold",upper(it.supplement)) #strong(it.counter.display(it.numbering))#sep]
     }
-    align(left,block(width:100%,above:3pt,below:4pt,[#lead #it.body]))
+    align(left,block(sticky:it.kind == table,width:100%,above:3pt,below:4pt,[#lead #it.body]))
   }
   set table(inset:(x:4pt,y:3pt),stroke:(_,y)=>(top:if y<=1 {0.5pt} else {0.25pt+luma(205)}))
   let marks=meta.at("table_note_markers",default:"").clusters()

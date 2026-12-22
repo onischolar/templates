@@ -60,7 +60,7 @@
     if it.numbering!=none{counter(math.equation).update(0)}
     it
   }
-  set math.equation(numbering:n=>context{
+  set math.equation(numbering:n=>{
     let sec=calc.max(1,counter(heading).get().at(0,default:1))
     "("+str(sec)+"."+str(n)+")"
   })
@@ -103,7 +103,7 @@
       let n=args.pos()
       if n.len()==1{"Appendix "+numbering("A.",n.first())}else{numbering("A.1.",..n)}
     })
-    set math.equation(numbering:n=>context{
+    set math.equation(numbering:n=>{
       let a=numbering("A",calc.max(1,counter(heading).get().at(0,default:1)))
       "("+a+"."+str(n)+")"
     })

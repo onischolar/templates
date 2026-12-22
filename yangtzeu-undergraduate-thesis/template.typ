@@ -13,7 +13,7 @@
   let next()=pagebreak(weak:true)
   let chapter-no=state("yangtzeu.chapter",0)
   let current=state("yangtzeu.title",[])
-  let num(n)=context {
+  let num(n)={
     let k=chapter-no.get()
     if k>0 { numbering("1-1",k,n) } else { str(n) }
   }

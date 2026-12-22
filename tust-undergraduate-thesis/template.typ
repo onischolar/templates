@@ -178,7 +178,7 @@
     let a=app.at(loc).first()
     if a>0{numbering(if eq{"A-1"}else{"A.1"},a,n)}else if humanities{str(n)}else{numbering("1.1",chapter.at(loc).first(),n)}
   }
-  let fnum(n)=context local(n,here())
+  let fnum(n)=local(n,here())
   show figure.where(kind:image):set figure(numbering:fnum,supplement:[图])
   show figure.where(kind:table):set figure(numbering:fnum,supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
@@ -218,7 +218,7 @@
   }
   show table:set text(font:face,size:11pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:3pt)
-  show math.equation.where(block:true):set math.equation(numbering:n=>context [(式#local(n,here(),eq:true))],number-align:right,supplement:none)
+  show math.equation.where(block:true):set math.equation(numbering:n=>[(式#local(n,here(),eq:true))],number-align:right,supplement:none)
   show math.equation.where(block:true):set block(above:6pt,below:6pt)
   let reset()={counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
   let first=true

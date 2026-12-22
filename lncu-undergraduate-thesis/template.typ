@@ -36,7 +36,7 @@
   show heading.where(level:4): set text(size:12pt,font:cn)
   show heading.where(level:4): set block(above:6.5pt,below:6.5pt)
   show heading.where(level:4): h=>block(inset:(left:24pt),h)
-  let chapfig(k)=context {
+  let chapfig(k)={
     let hs=counter(heading).get()
     [#calc.max(1,hs.at(0,default:1)).#calc.max(1,hs.at(1,default:1))-#k]
   }

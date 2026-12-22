@@ -10,7 +10,7 @@
   let next() = pagebreak(weak: true)
   let running = state("cadmo.running", [])
   let chapter-no = state("cadmo.chapter", "")
-  let number(n) = context {
+  let number(n) = {
     let c = chapter-no.get()
     if c == "" { str(n) } else { [#c.#n] }
   }
@@ -72,7 +72,7 @@
 
   {
     set text(font: latin-sans + zh-sans)
-    move(dx: -24pt, image("ETHlogo.pdf", width: 2in))
+    move(dx: -24pt, image("ETHlogo.png", width: 2in, alt: "ETH Zurich"))
     v(.65fr)
     align(center, text(size: 25pt, weight: "bold", meta.title))
     v(1in)
@@ -129,7 +129,59 @@
   }
   if named {
     next()
-    set page(margin: 0pt, numbering: none, header: none, footer: none)
-    image("declaration-originality.pdf", width: 210mm, height: 297mm)
+    // Native declaration reproduces the school’s current printable form. Nothing is signed or pre-selected.
+    set page(margin: (left: 25mm, right: 25mm, top: 12mm, bottom: 20.5mm), numbering: none, header: none, footer: none)
+    set text(font: latin-sans, lang: "en", size: 9.5pt, fill: black, top-edge: 1em, bottom-edge: 0pt)
+    set par(justify: false, first-line-indent: 0pt, leading: 2pt, spacing: 2pt)
+    show link: set text(fill: blue)
+    let fixed(body) = block(width: 100%, above: 0pt, below: 0pt, body)
+    let line-row() = block(width: 100%, height: 19.8pt, above: 0pt, below: 0pt,
+      align(bottom, pad(left: 5.4pt, right: 5.4pt, pdf.artifact(line(length: 100%, stroke: .45pt)))))
+    let double-rows() = grid(columns: (1fr, 1fr), column-gutter: 6pt, row-gutter: 0pt,
+      ..range(4).map(_ => (line-row(), line-row())).flatten())
+    let option(body) = grid(columns: (22pt, 1fr), column-gutter: 6pt, align: left + top,
+      pad(left: 7pt, top: 1pt, pdf.artifact(rect(width: 6pt, height: 6pt, stroke: .5pt))), body)
+    image("ETHlogo.png", width: 195pt, alt: "ETH Zurich")
+    v(9pt)
+    {
+      show heading.where(level: 1): it => fixed(text(size: 12pt, weight: "bold", it.body))
+      heading(level: 1, numbering: none, outlined: false, bookmarked: true)[Declaration of originality]
+    }
+    v(6pt)
+    fixed([The signed declaration of originality is a component of every written paper or thesis authored during the course of studies. #strong[In consultation with the supervisor], one of the following two options must be selected:])
+    v(10pt)
+    fixed(option([I hereby declare that I authored the work in question independently, i.e. that no one helped me to author it. Suggestions from the supervisor regarding language and content are excepted. I used no generative artificial intelligence technologies#super[1].]))
+    v(9pt)
+    fixed(option([I hereby declare that I authored the work in question independently. In doing so I only used the authorised aids, which included suggestions from the supervisor regarding language and content and generative artificial intelligence technologies. The use of the latter and the respective source declarations proceeded in consultation with the supervisor.]))
+    v(11pt)
+    fixed(strong[Title of paper or thesis:])
+    v(4pt)
+    pad(x: 5.7pt, block(width: 100%, height: 35pt, stroke: .48pt))
+    v(9pt)
+    fixed(strong[Authored by:])
+    fixed(text(size: 8pt, style: "italic")[If the work was compiled in a group, the names of all authors are required.])
+    v(9pt)
+    fixed(grid(columns: (1fr, 1fr), column-gutter: 6pt, strong[Last name(s):], strong[First name(s):]))
+    v(4pt)
+    double-rows()
+    v(7pt)
+    fixed([With my signature I confirm the following:])
+    v(3pt)
+    list(marker: [−], indent: 7pt, body-indent: 5pt, spacing: 3.5pt,
+      [I have adhered to the rules set out in the #link("https://ethz.ch/content/dam/ethz/associates/ethlibrary-dam/documents/ETH_Zurich_Citation-Guidelines.pdf")[Citation Guidelines].],
+      [I have documented all methods, data and processes truthfully and fully.],
+      [I have mentioned all persons who were significant facilitators of the work.])
+
+    v(9pt)
+    fixed([I am aware that the work may be screened electronically for originality.])
+    v(9pt)
+    fixed(grid(columns: (1fr, 1fr), column-gutter: 6pt, strong[Place, date], strong[Signature(s)]))
+    double-rows()
+    v(4pt)
+    pad(left: 80mm, text(size: 8pt, style: "italic")[If the work was compiled in a group, the names of all authors are required. Through their signatures they vouch jointly for the entire content of the written work.])
+    v(1fr)
+    pdf.artifact(line(length: 144pt, stroke: .5pt))
+    v(4pt)
+    text(size: 9pt)[#super[1] For further information please consult the ETH Zurich websites, e.g. #link("https://ethz.ch/en/the-eth-zurich/education/ai-in-education.html")[https://ethz.ch/en/the-eth-zurich/education/ai-in-education.html] and #link("https://library.ethz.ch/en/researching-and-publishing/scientific-writing-at-eth-zurich.html")[https://library.ethz.ch/en/researching-and-publishing/scientific-writing-at-eth-zurich.html] (subject to change).]
   }
 }

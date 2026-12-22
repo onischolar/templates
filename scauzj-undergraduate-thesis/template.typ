@@ -27,8 +27,8 @@
     v(2mm);cen([毕业论文（设计）],n:28pt,f:zh-kai,w:"bold")
     v(17mm);cen(meta.title,n:22pt,f:zh-sans+latin-serif,w:"bold");if g("subtitle")!=""{cen([——#g("subtitle")],n:16pt,f:zh-sans+latin-serif)}
     v(30mm)
-    let fld(c)=block(width:100%,stroke:(bottom:.4pt),inset:(bottom:3pt),cen(c,n:14pt,f:zh-kai+latin-serif,l:5pt))
-    align(center,block(width:75%,grid(columns:(35mm,1fr),row-gutter:8pt,
+    let fld(c)=block(width:100%,stroke:(bottom:.4pt),inset:(bottom:3pt),align(left,paint(c,n:14pt,f:zh-kai+latin-serif)))
+    align(center,block(width:75%,grid(columns:(35mm,1fr),align:left+top,row-gutter:8pt,
       ..(([学　　院],val("college")),([年级专业],val("grade_major")),([学　　号],val("student_id")),([学生姓名],ns.join("、")),([指导教师],val("advisor")),).map(((l,c))=>(paint(l,n:14pt,f:zh-kai+latin-serif),fld(c))).flatten())))
     v(1fr)
     if val("completion")!=""{cen(val("completion"),n:16pt,f:zh-sans)}

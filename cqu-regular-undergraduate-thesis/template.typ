@@ -29,7 +29,7 @@
     v(55pt)
     let fields=if b{(([专　　业：],g("major")),)}else{(
       ([学　　生：],a),([学　　号：],p("student_id")),([指导教师：],p("supervisor")),([专　　业：],g("major")))}
-    align(center,text(font:hei,size:16pt,grid(columns:(7em,1fr),row-gutter:11pt,..fields.flatten())))
+    pad(left:126.4pt,text(font:hei,size:16pt,grid(columns:(80pt,1fr),align:left+top,row-gutter:11pt,..fields.map(((k,v))=>(box(k),v)).flatten())))
     if not b{
       v(36pt);c([重庆大学#p("college")],n:18pt,font:hei);v(13pt);c(p("date"),n:16pt,font:hei)
     }

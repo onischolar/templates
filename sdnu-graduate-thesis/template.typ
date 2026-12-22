@@ -89,7 +89,7 @@
     if meta.keywords_en_list.len()>0{block({set par(first-line-indent:0pt);[#strong[Keywords:] #meta.keywords_en_list.join("; ")]})}
     newpage()
   }
-  let num(n)=context numbering("1-1",calc.max(1,counter(heading).get().first()),n)
+  let num(n)=numbering("1-1",calc.max(1,counter(heading).get().first()),n)
   set figure(numbering:num)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])

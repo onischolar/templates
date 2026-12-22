@@ -46,7 +46,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set text(size:8pt)
   show figure.caption:set par(first-line-indent:0pt,leading:2pt,justify:false)
-  show figure.caption.where(position:top):it=>context align(center,block({
+  show figure.caption.where(position:top):it=>context align(center,block(sticky:true,{
     set par(first-line-indent:0pt,leading:2pt)
     [#it.supplement #it.counter.display(it.numbering)]
     linebreak()

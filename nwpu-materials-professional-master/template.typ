@@ -15,10 +15,10 @@
   set document(title: meta.title, author: if meta.is_blind { () } else { meta.authors.map(a => a.name) })
   set text(font: zh-serif, size: 12pt, lang: "zh", top-edge: 0.8em, bottom-edge: 0pt)
   set par(leading: 10.4pt, spacing: 10.4pt, justify: true, first-line-indent: (amount: 2em, all: true))
-  let names(en: false) = {
+  let names(en: false, outer:false) = {
     let a = personal(if en { "adviser_in_en" } else { "adviser_in" })
     let b = personal(if en { "adviser_out_en" } else { "adviser_out" })
-    if a != "" and b != "" { grid(columns: (1fr,1fr), column-gutter: 1em, a,b) }
+    if a != "" and b != "" { if outer and (a.len()>20 or b.len()>20){grid(columns:1,align:left+top,row-gutter:2pt,a,b)}else{grid(columns: (1fr,1fr), column-gutter: 1em, a,b)} }
     else if a != "" { a } else { b }
   }
   let cover-body = {
@@ -29,16 +29,17 @@
       text(size:10.5pt)[分类号],text(size:10.5pt,g("classification")),
       text(size:10.5pt)[密级],text(size:10.5pt,g("secret",default:"公开")),
       text(size:10.5pt)[学号],text(size:10.5pt,personal("student_id"))))
-    v(269pt)
-    grid(columns:(24mm,1fr),column-gutter:6pt,[题　目],align(center,block(width:100%,{
+    let long-cover=(personal("adviser_in").len()>20 and personal("adviser_out").len()>20) or (g("major").len()+personal("school").len()+meta.title.len()>150)
+    if long-cover{v(235pt);v(1fr)}else{v(269pt)}
+    grid(columns:(24mm,1fr),column-gutter:6pt,align:left+top,[题　目],align(left,block(width:100%,{
       text(meta.title,size:22pt,font:hei,weight:"bold")
       if g("subtitle")!=""{parbreak();text(g("subtitle"),size:16pt,font:hei)}
       line(length:100%,stroke:.7pt)
     })))
     v(24pt); align(center,text(size:16pt)[作　者　#author])
-    v(1fr)
-    align(center,block(width:126mm,text(size:16pt,grid(columns:(36mm,1fr),row-gutter:8pt,
-      [专业领域], g("major"), [指导教师], names(), [培养单位], personal("school"), [申请日期], personal("application_date")))))
+    v(if long-cover{0.15fr}else{1fr})
+    align(center,block(width:126mm,text(size:16pt,grid(columns:(36mm,1fr),align:left+top,row-gutter:8pt,
+      [专业领域], g("major"), [指导教师], names(outer:true), [培养单位], personal("school"), [申请日期], personal("application_date")))))
     v(20pt)
   }
   if personal("cover") != "" { oni-embed-pdf-pages(personal("cover"), pages:g("cover_pages", default:(1,))) }

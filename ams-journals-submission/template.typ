@@ -109,7 +109,7 @@
     counter(figure.where(kind:table)).update(0)
     counter(math.equation).update(0)
     set heading(numbering:"A.1")
-    let a(n)=context numbering("A",calc.max(1,counter(heading).get().at(0,default:1)))+str(n)
+    let a(n)=numbering("A",calc.max(1,counter(heading).get().at(0,default:1)))+str(n)
     set figure(numbering:a)
     set math.equation(numbering:n=>[(#a(n))])
     show heading.where(level:1):it=>{

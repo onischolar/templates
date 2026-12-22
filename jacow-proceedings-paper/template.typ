@@ -38,7 +38,7 @@
       let s=cbody.at("text",default:"")
       [#p#cbody#if s!="" and not (s.ends-with(".") or s.ends-with("?") or s.ends-with("!")){[.]}]
     }
-    layout(l=>block(width:100%,if measure(x).width<=l.width{align(center,x)}else{x}))
+    layout(l=>block(sticky:c.kind == table,width:100%,if measure(x).width<=l.width{align(center,x)}else{x}))
   }
   set figure(gap:4pt)
   set table(stroke:(_,y)=>if y<=1{(top:.5pt)}else{none},inset:(x:3pt,y:2pt))

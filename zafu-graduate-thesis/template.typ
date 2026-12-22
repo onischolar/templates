@@ -119,7 +119,7 @@
     set par(first-line-indent:0pt,leading:22pt - sz,spacing:22pt - sz,justify:false)
     block(sticky:true,width:100%,above:if d==1{0pt}else{8pt},below:if d==1{22pt}else{6pt},tx(prefix+h.body,size:sz,font:ch,weight:"bold"))
   }
-  let by-chapter(n)=context{
+  let by-chapter(n)={
     let h=query(heading.where(level:1).before(here())).last(default:none)
     if h==none{str(n)}
     else if h.body==[引言] or h.body==[绪论] or h.body==[结论]{h.body+str(n)}

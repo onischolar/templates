@@ -209,7 +209,7 @@
   [#metadata(none)#main]
   set footnote(numbering:"1")
   show footnote.entry:set text(size:10.5pt)
-  let local-n(n)=context figure-n(n,here())
+  let local-n(n)=figure-n(n,here())
   show figure.where(kind:image):set figure(numbering:local-n,supplement:[图])
   show figure.where(kind:table):set figure(numbering:local-n,supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)

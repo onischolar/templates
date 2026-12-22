@@ -129,7 +129,7 @@
   let ai=counter("shzu-app")
   let own(k)=figure.where(kind:k)
   let reset()={for k in (image,table){counter(own(k)).update(0)};counter(math.equation.where(block:true)).update(0)}
-  let grouped(n)=context{
+  let grouped(n)={
     let a=ai.get().first()
     let c=calc.max(1,counter(heading).get().first())
     [#if a>0{numbering("A",a)}else{c}-#n]

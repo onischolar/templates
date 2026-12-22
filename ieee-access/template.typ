@@ -83,7 +83,7 @@
     let suffix=if it.kind==table {""} else {"."}
     let mark=if it.numbering==none {[]} else {text(fill:blue)[#prefix #it.counter.display(it.numbering)#suffix]}
     if it.kind==table {
-      align(center)[#mark#if mark!=[] {linebreak()}#text(font:latin-serif,size:8pt,weight:"regular",smallcaps(it.body))]
+      block(sticky:true,align(center)[#mark#if mark!=[] {linebreak()}#text(font:latin-serif,size:8pt,weight:"regular",smallcaps(it.body))])
     } else { align(left)[#mark#if mark!=[] {h(0.8em)}#it.body] }
   }
   set table(inset:(x:3pt,y:2pt), stroke:(_,y)=>(top:if y==0 {0.65pt}else if y==1 {0.4pt}))

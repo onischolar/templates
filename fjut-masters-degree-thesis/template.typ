@@ -109,7 +109,7 @@
       if it.depth==1{ctr(q+it.body,size:sz)}else{t(q+it.body,size:sz,font:hf,b:true)})
   }
   show heading:style
-  let chapter-num(i)=context numbering("1-1",calc.max(1,counter(heading).get().first()),i)
+  let chapter-num(i)=numbering("1-1",calc.max(1,counter(heading).get().first()),i)
   let reset()={counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
   show figure.where(kind:image):set figure(supplement:[图],numbering:chapter-num,gap:10pt)
   show figure.where(kind:table):set figure(supplement:[表],numbering:chapter-num,gap:9pt)
@@ -141,7 +141,7 @@
     pb();heading([附录],numbering:none);counter(heading).update(0);reset()
     {
       set heading(numbering:"A.1")
-      let ap(i)=context numbering("A-1",calc.max(1,counter(heading).get().first()),i)
+      let ap(i)=numbering("A-1",calc.max(1,counter(heading).get().first()),i)
       show figure.where(kind:image):set figure(numbering:ap)
       show figure.where(kind:table):set figure(numbering:ap)
       set math.equation(numbering:i=>[(#ap(i))])

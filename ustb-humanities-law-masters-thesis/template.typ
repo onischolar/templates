@@ -48,15 +48,15 @@
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:7pt,spacing:11pt,justify:true)
   let line-field(x)=block(width:100%,inset:(bottom:4pt),stroke:(bottom:.45pt),[#x])
-  let fields(rows,n:15pt)=align(center,block(width:85%,grid(columns:(7em,1fr),column-gutter:6pt,row-gutter:14pt,
-    ..rows.map(((k,v))=>(text(k,font:face,size:n),line-field(text([#v],size:n)))).flatten())))
+  let fields(rows,n:15pt,value-left:false)=align(center,block(width:85%,grid(columns:(7em,1fr),column-gutter:6pt,row-gutter:14pt,align:if value-left{(right+top,left+top)}else{auto},
+    ..rows.map(((k,v))=>(text(k,font:face,size:n),line-field(if value-left {set par(first-line-indent:0pt,justify:false);text([#v],size:n)} else {text([#v],size:n)}))).flatten())))
   leaf({
     align(right,block(width:46%,grid(columns:(auto,1fr),column-gutter:3pt,row-gutter:8pt,
       strong[密　　　　级：],line-field(p("classification")),strong[加密论文编号：],line-field([]))))
     v(1.25fr)
     cen([#text([论文题目：],size:15pt)#named-title],n:18pt,w:"bold")
     v(1.4fr)
-    fields((("学　　号：",p("student_id")),("研 究 生：",author),("专业名称：",g("major"))))
+    fields((("学　　号：",p("student_id")),("研 究 生：",author),("专业名称：",g("major"))),value-left:true)
     v(1fr);cen(p("date"),n:15pt)
   });back()
   if not anonymous{

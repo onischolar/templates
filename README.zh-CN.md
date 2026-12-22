@@ -43,7 +43,7 @@
 
 ### 社区模板
 
-共 1004 套期刊、会议与学位论文模板，按上面的步骤放入即可使用。
+共 1005 套期刊、会议与学位论文模板，按上面的步骤放入即可使用。
 
 | 模板 | 默认引文样式 | 依据 |
 |---|---|---|
@@ -251,6 +251,7 @@
 | [中华医学会中文论著投稿稿（文后图表）](cjim-submission) | Zotero 中文样式 | [中华内科杂志及中华心血管病杂志作者须知](https://cs.medjournals.cn/cn/zhnkzz/authors) |
 | [中华医学会中文论著投稿稿（随文图表）](cma-inline-cn-research-submission) | Zotero 中文样式 | [中华医学会期刊投稿格式样例与各刊现行作者须知](https://cs.medjournals.cn/cn/zhfckzz/authors) |
 | [CogSci 2027 完整会议论文](cogsci-2027-full-paper) | `apa` | [Cognitive Science Society 2027 full paper author kit](https://github.com/neilbramley/cogscisoc) |
+| [科罗拉多矿业学院硕博学位论文](colorado-school-of-mines-thesis) | `ieee` | [Mines OGS Thesis Formatting Checklist, Spring 2025](https://graduatestudies.mines.edu/wp-content/uploads/sites/60/2025/04/Thesis-Formatting-Checklist_Mines_OGS_Spring-2025.docx) |
 | [哥伦比亚大学 GSAS 博士学位论文](columbia-gsas-phd) | `apa` | [Columbia University GSAS Formatting Guidelines and Dissertation Template](https://www.gsas.columbia.edu/content/formatting-guidelines-and-dissertation-template) |
 | [中国传媒大学宁夏自考本科毕业论文](cuc-ningxia-self-study-thesis) | `gb-t-7714-2015-numeric` | [中国传媒大学宁夏高等教育自学考试本科毕业论文写作要求（实施细则附件一）](https://m.zikao365.com/ningxia/news/zh20211130103659.shtml) |
 | [《计算机工程》2026 投稿](computer-engineering-submission) | Zotero 中文样式 | [《计算机工程》编辑部下载中心：2026年7月投稿模板、图形与参考文献规范](https://www.ecice06.com/CN/column/column33.shtml) |

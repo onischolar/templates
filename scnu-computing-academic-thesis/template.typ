@@ -180,7 +180,7 @@
   [#metadata(none) <scnu-after-recto> #metadata(none) <scnu-main-start>]
   set footnote(numbering:"①")
   show footnote.entry:set text(font:face,size:10.5pt)
-  let nr(n)=context{
+  let nr(n)={
     let app=counter("scnu-app").get().first()
     if app>0{numbering("A.1",app,n)}else{numbering("1.1",counter(heading).get().at(0,default:1),n)}
   }

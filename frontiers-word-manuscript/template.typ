@@ -50,7 +50,7 @@
   show figure.caption: set par(first-line-indent:0pt,justify:false)
   show figure.caption: it=>context {
     let prefix=if it.numbering==none {[]} else {strong([#it.supplement #it.counter.display(it.numbering). ])}
-    align(left,block(width:100%,[#prefix#it.body]))
+    align(left,block(sticky:it.kind == table,width:100%,[#prefix#it.body]))
   }
   set table(stroke:(_,y)=>(top:if y<=1 {0.5pt}),inset:(x:4pt,y:3pt))
   show table: set text(size:12pt)

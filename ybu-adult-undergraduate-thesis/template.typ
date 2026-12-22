@@ -110,12 +110,12 @@
     counter(math.equation).update(0)
   }
   let appmode=state("ybu-appendix",false)
-  let formula(n)=context {
+  let formula(n)={
     let v=counter(heading).get().at(0,default:0)
     if appmode.get(){[(#numbering("A",calc.max(1,v))#n)]}
     else{[(#calc.max(1,v)-#n)]}
   }
-  let seq(n)=context {
+  let seq(n)={
     let v=counter(heading).get().at(0,default:0)
     if appmode.get(){[#numbering("A",calc.max(1,v))#n]}
     else{[#calc.max(1,v)-#n]}
@@ -124,7 +124,7 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.caption:it=>block(width:100%,align(center,it.supplement+it.counter.display(seq)+h(1em)+it.body))
+  show figure.caption:it=>block(sticky:it.kind == table,width:100%,align(center,it.supplement+it.counter.display(seq)+h(1em)+it.body))
   set math.equation(numbering:formula,supplement:[式])
   let parts(c)=if c.func()==[].func(){c.children}else{(c,)}
   let captioned(x)=x.func()==heading and x.depth==1

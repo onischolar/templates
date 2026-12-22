@@ -32,7 +32,7 @@
     let a=n.pos()
     if a.len()==1 {[Chapitre #a.first()]} else {numbering("1.1",..a)}
   }
-  let fig-num(n)=context {
+  let fig-num(n)={
     let ch=counter(heading).get().at(0,default:0)
     if ch>0 {numbering("1-1",ch,n)} else {numbering("1",n)}
   }

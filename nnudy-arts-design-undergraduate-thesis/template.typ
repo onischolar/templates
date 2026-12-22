@@ -96,7 +96,7 @@
   pb()
   set page(..paper,header:hdr,header-ascent:7mm,numbering:"1",footer:folio("1"),footer-descent:10mm)
   counter(page).update(1)
-  let fmt(n)=context{
+  let fmt(n)={
     let a=counter(heading).get().first()
     numbering("1–1",if a < 1{1}else{a},n)
   }

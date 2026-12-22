@@ -1,0 +1,151 @@
+{
+  "id": "colorado-school-of-mines-thesis",
+  "name": {
+    "zh": "科罗拉多矿业学院硕博学位论文",
+    "en": "Colorado School of Mines Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于科罗拉多矿业学院硕士和博士学位论文。由 OniScholar 制作的非官方模板。",
+    "en": "For Colorado School of Mines theses and dissertations. An unofficial template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "Mines OGS Thesis Formatting Checklist, Spring 2025",
+    "url": "https://graduatestudies.mines.edu/wp-content/uploads/sites/60/2025/04/Thesis-Formatting-Checklist_Mines_OGS_Spring-2025.docx"
+  },
+  "slotOrder": [
+    "abstract",
+    "symbols",
+    "abbreviations",
+    "acknowledgements",
+    "dedication",
+    "body",
+    "landscape",
+    "bibliography",
+    "appendix",
+    "appendix-landscape",
+    "appendix-b",
+    "appendix-c",
+    "appendix-d"
+  ],
+  "params": {
+    "degree_kind": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "masters",
+      "options": [
+        "masters",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "doctoral": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        }
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学位项目",
+        "en": "Degree program"
+      },
+      "setup": true,
+      "description": "Enter the official degree program, not a track or specialty."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "one_and_half",
+      "options": [
+        "one_and_half",
+        "double"
+      ],
+      "optionLabels": {
+        "one_and_half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional; leave blank to omit the unnumbered copyright page."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "setup": true
+    },
+    "co_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      }
+    },
+    "program_head": {
+      "type": "string",
+      "label": {
+        "zh": "负责人",
+        "en": "Program head"
+      },
+      "setup": true
+    },
+    "program_head_title": {
+      "type": "string",
+      "label": {
+        "zh": "职务",
+        "en": "Position"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "author-bio",
+      "funding"
+    ],
+    "privateFields": [
+      "advisor",
+      "co_advisor",
+      "program_head",
+      "program_head_title",
+      "department"
+    ]
+  }
+}

@@ -112,7 +112,7 @@
   pb()
   set page(..paper,header:hdr,header-ascent:9.5mm,numbering:"1",footer:folio("1"),footer-descent:12.5mm)
   counter(page).update(1)
-  let figfmt(n)=context{
+  let figfmt(n)={
     let k=counter(heading).get().first()
     numbering("1－1",calc.max(k,1),n)
   }
@@ -130,7 +130,7 @@
   if has("appendix"){
     pb();counter(heading).update(0)
     set heading(numbering:(a,..b)=>if b.pos().len()==0{[附录#a]}else{numbering("1.1",a,..b)})
-    let appfmt(n)=context numbering("A－1",calc.max(counter(heading).get().first(),1),n)
+    let appfmt(n)=numbering("A－1",calc.max(counter(heading).get().first(),1),n)
     show figure.where(kind:image):set figure(numbering:appfmt)
     show figure.where(kind:table):set figure(numbering:appfmt)
     set math.equation(numbering:n=>[(#appfmt(n))])

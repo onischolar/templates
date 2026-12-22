@@ -31,7 +31,7 @@
   show figure.caption:c=>context{
     set par(first-line-indent:0pt,justify:false,leading:6pt)
     let lab=if c.numbering==none{[]}else{strong([#c.supplement #c.counter.display(c.numbering)])}
-    if c.kind==table{align(center,lab);align(center,strong(c.body))}
+    if c.kind==table{block(width:100%,sticky:true,{align(center,lab);align(center,strong(c.body))})}
     else{block(width:100%,[#lab#if lab!=[]{[. ]}#c.body])}
   }
   set table(stroke:(_,y)=>if y<=1{(top:.5pt)}else{none},inset:(x:3pt,y:3pt))

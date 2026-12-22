@@ -27,7 +27,7 @@
       let fields=(("学　　号",g("student_id")),("姓　　名",names.join("、")),("学科专业",g("major")),
         ("指导教师",g("advisor")),("",g("coadvisor")),("培养单位",g("college"))).filter(r=>r.last()!="")
       if fields.len()>0{
-        align(center,grid(columns:(7em,290pt),column-gutter:6pt,row-gutter:12pt,
+        align(center,grid(columns:(7em,290pt),align:left+top,column-gutter:6pt,row-gutter:12pt,
           ..fields.map(((k,v))=>(if k==""{[]}else{[#k：]},v)).flatten()))
       }
       if g("date")!=""{v(22.68pt);cent(g("date"),n:16pt,f:face,w:"regular")}

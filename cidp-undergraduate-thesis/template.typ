@@ -117,7 +117,7 @@
     number-align: center + bottom, footer-descent: 9mm)
   counter(page).update(1)
   {
-    let chapter-number(n) = context numbering("1-1",
+    let chapter-number(n) = numbering("1-1",
       calc.max(1, counter(heading).get().first()), n)
     show figure: set figure(numbering: chapter-number)
     show math.equation: set math.equation(numbering: chapter-number)

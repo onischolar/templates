@@ -32,7 +32,7 @@
   show figure.caption:c=>context{
     set par(first-line-indent:0pt,leading:2pt)
     let lab=if c.numbering==none{[]}else{smallcaps([#c.supplement #c.counter.display(c.numbering)])}
-    block(width:100%,align(center,text(size:8pt,[#lab#if lab!=[]{if c.kind==table{[—]}else{[. ]}}#smallcaps(c.body)])))
+    block(sticky:c.kind == table,width:100%,align(center,text(size:8pt,[#lab#if lab!=[]{if c.kind==table{[—]}else{[. ]}}#smallcaps(c.body)])))
   }
   set table(stroke:(_,y)=>if y<=1{(top:.5pt)}else{none},inset:(x:3pt,y:3pt))
   show table:set text(size:12pt)
@@ -120,9 +120,9 @@
       let prefix=if body.filter(h1).len()>1{[Appendix #numbering("A",k)]}else{[Appendix]}
       block(width:100%,sticky:true,above:13pt,below:13pt,align(center,strong([#prefix#if h.body!=[] and h.body!=[Appendix]{[. #h.body]}])))
     }
-    let appno(..ns)=context numbering("A",chapter.get().at(0,default:1))+str(ns.pos().at(0,default:1))
+    let appno(..ns)=numbering("A",chapter.get().at(0,default:1))+str(ns.pos().at(0,default:1))
     set figure(numbering:appno)
-    set math.equation(numbering:(..ns)=>context [\(#appno(..ns)\)])
+    set math.equation(numbering:(..ns)=>[\(#appno(..ns)\)])
     for x in body {
       if h1(x){
         index+=1

@@ -98,7 +98,7 @@
       align(if d==1{center}else{left},tx(n+h.body,size:sz,b:true)))
   }
   show heading:sty
-  let fmt(n)=context numbering("1.1",calc.max(1,counter(heading).get().first()),n)
+  let fmt(n)=numbering("1.1",calc.max(1,counter(heading).get().first()),n)
   show figure.where(kind:image):set figure(supplement:[图],numbering:fmt)
   show figure.where(kind:table):set figure(supplement:[表],numbering:fmt)
   show figure.where(kind:table):set figure.caption(position:top)

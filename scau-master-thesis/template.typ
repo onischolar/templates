@@ -148,7 +148,7 @@
   }
   counter(page).update(1);[#metadata(none)<scau-body>];counter(heading).update(0)
   let group(loc)=query(<scau-app>).filter(it=>it.location().page() <= loc.page()).len()
-  let fid(n)=context{
+  let fid(n)={
     let x=group(here())
     if x > 0{[#numbering("A",x)#n]}else{[#n]}
   }
@@ -158,7 +158,7 @@
   set figure.caption(separator:h(1em))
   set figure(gap:4pt)
   let chapter(loc)=query(heading.where(level:1)).filter(x=>x.numbering!=none and x.location().page()<=loc.page() and x.location().position().y<=loc.position().y or x.numbering!=none and x.location().page() < loc.page()).len()
-  set math.equation(numbering:n=>context [（#calc.max(1,chapter(here()))#text(".")#n）],number-align:right)
+  set math.equation(numbering:n=>[（#calc.max(1,chapter(here()))#text(".")#n）],number-align:right)
   show heading.where(level:1):it=>{
     if it.numbering!=none{
       if doctorate{new()}

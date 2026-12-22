@@ -86,7 +86,7 @@
     block(sticky:true,above:sz,below:sz,t(p+h.body,size:sz,b:true))
   }
   show heading:sty
-  let seq(n)=context numbering("1-1",calc.max(1,counter(heading).get().first()),n)
+  let seq(n)=numbering("1-1",calc.max(1,counter(heading).get().first()),n)
   show figure.where(kind:image):set figure(supplement:[图],numbering:seq)
   show figure.where(kind:table):set figure(supplement:[表],numbering:seq)
   show figure.where(kind:table):set figure.caption(position:top)

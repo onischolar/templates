@@ -86,7 +86,7 @@
       hd.body
     })
   }
-  set math.equation(numbering:n=>context [(#calc.max(counter(heading).get().first(default:0),1).#n)],number-align:end,supplement:[式])
+  set math.equation(numbering:n=>[(#calc.max(counter(heading).get().first(default:0),1).#n)],number-align:end,supplement:[式])
   show heading.where(level:1):it=>{counter(math.equation).update(0);it}
   set footnote(numbering:"1)")
   show footnote.entry:set text(size:9pt)

@@ -221,10 +221,10 @@
   set math.equation(supplement:[式],number-align:right)
 
   let ch=counter(heading)
-  let fig-n=if ug{n=>context str(ch.get().at(0,default:1))+"-"+str(n)}else{"1"}
+  let fig-n=if ug{n=>str(ch.get().at(0,default:1))+"-"+str(n)}else{"1"}
   show figure.where(kind:image):set figure(numbering:fig-n)
   show figure.where(kind:table):set figure(numbering:fig-n)
-  set math.equation(numbering:if ug{n=>context [（#str(ch.get().at(0,default:1))-#str(n)）]}else{"(1)"})
+  set math.equation(numbering:if ug{n=>[（#str(ch.get().at(0,default:1))-#str(n)）]}else{"(1)"})
   for item in xs{
     if ch1(item){
       if is-double and item.body==[文献综述]{pagebreak(weak:true,to:"odd")}else{new()}

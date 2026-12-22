@@ -81,8 +81,8 @@
       row([申请学位：], get("degree_name")) + row([学科或类别：], get("discipline")) +
       row([所在单位：], private("school")) + row([答辩日期：], get("defence_date")) + row([授予学位单位：], school))
     }
-    align(center, block(width: 94%, text(size: 14pt,
-      grid(columns: (auto, 1fr), row-gutter: 9.8pt, column-gutter: 8pt, ..fields))))
+    align(center, block(width: 94%, inset: (left: if en { 0pt } else { 79.8pt }), text(size: 14pt,
+      grid(columns: (auto, 1fr), row-gutter: 9.8pt, column-gutter: 8pt, align: if en { auto } else { (right + top, left + top) }, ..fields))))
     v(0.65fr)
   })
   title-sheet(); if title-en != "" { title-sheet(en: true) }

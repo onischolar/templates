@@ -140,7 +140,7 @@
       }else{
         let l=numbering("A",calc.max(1,a))
         set figure(numbering:k=>[#l#k])
-        set math.equation(numbering:k=>[(#l-#k)]);c
+        set math.equation(numbering:k=>[(#l#[-]#k)]);c
       }
     }
   }

@@ -111,7 +111,7 @@
     }
   }
   let end(t,listed:true)=heading(t,numbering:none,outlined:listed)
-  let fig-num(n)=context{
+  let fig-num(n)={
     let a=app-index.get().first()
     let k=counter(heading).get().first()
     if a>0{[附录 #(a)-#n]}else{[#calc.max(1,k)-#n]}

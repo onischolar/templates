@@ -120,7 +120,7 @@
     }
     f
   }
-  show math.equation.where(block:true):set math.equation(numbering:n=>context{
+  show math.equation.where(block:true):set math.equation(numbering:n=>{
     let a=app.get().first();let ch=calc.max(1,chapt.get().first())
     if a>0{[(#numbering("A",a)#n)]}else{[(#numbering("1.1",ch,n))]}
   },number-align:right)

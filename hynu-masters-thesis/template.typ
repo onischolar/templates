@@ -14,7 +14,7 @@
   let next()=pagebreak(weak:true)
   let lead=5.5pt
   let chapter-no=state("hynu.chapter",0)
-  let num(n)=context {
+  let num(n)={
     let k=chapter-no.get()
     if k>0 { numbering("1-1",k,n) } else { str(n) }
   }

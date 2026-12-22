@@ -90,7 +90,7 @@
   [#metadata(none)<tccu-main-start>]
   fmt([引言],s("introduction"))
   {
-    let chap(n)=context numbering("1-1",calc.max(1,counter(heading).get().first()),n)
+    let chap(n)=numbering("1-1",calc.max(1,counter(heading).get().first()),n)
     show figure: set figure(numbering:chap)
     show math.equation: set math.equation(numbering:chap)
     show heading.where(level:1):h=>{

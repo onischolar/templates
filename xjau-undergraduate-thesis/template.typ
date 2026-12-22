@@ -28,7 +28,7 @@
     v(28mm);cen([本科生毕业论文（设计）],n:32pt,f:zh-sans,w:"regular")
     v(25mm)
     let row(l,c)=(paint(l,n:15pt,w:"bold"),block(width:100%,stroke:(bottom:.45pt),inset:(bottom:2pt),paint(c,n:15pt)))
-    align(center,block(width:84%,grid(columns:(32mm,1fr),row-gutter:9pt,
+    align(center,block(width:84%,grid(columns:(32mm,1fr),row-gutter:9pt,align:(right+top,left+top),
       ..(row([题　目：],meta.title),row([姓　名：],ns.join("、")),row([学　号：],val("student_id")),
       row([学　院：],val("college")),row([专　业：],g("major")),row([班　级：],val("class_name")),
       row([指导教师：],[#val("advisor") #if val("advisor_post")!=""{[(#val("advisor_post"))]}]),

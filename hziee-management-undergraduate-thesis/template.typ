@@ -74,7 +74,7 @@
     else{block(sticky:true,above:7pt,below:7pt,inset:(left:2em),t(c,size:12pt))}
   }
   show heading:sty
-  let seq(i)=context numbering("1-1",calc.max(1,counter(heading).get().first()),i)
+  let seq(i)=numbering("1-1",calc.max(1,counter(heading).get().first()),i)
   show figure.where(kind:image):set figure(supplement:[图],numbering:seq)
   show figure.where(kind:table):set figure(supplement:[表],numbering:seq)
   show figure.where(kind:table):set figure.caption(position:top)

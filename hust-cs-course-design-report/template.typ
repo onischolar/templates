@@ -54,7 +54,7 @@
   }
   set page(..paper,header:if blind{none}else{running},header-ascent:10mm,footer:folio("1"),numbering:none)
   counter(page).update(1)
-  let cap-number(i)=context{
+  let cap-number(i)={
     let h=counter(heading).get()
     if h.len()>=2{numbering("1-1-1",h.first(),h.at(1),i)}
     else if h.len()==1{numbering("1-1",h.first(),i)}else{str(i)}

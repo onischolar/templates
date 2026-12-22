@@ -35,7 +35,7 @@
   let appendix-mode=state("sufe-appendix",false)
   let section=counter(heading)
   let part-no=counter("sufe-part")
-  let refno(n)=context{
+  let refno(n)={
     let lead=if appendix-mode.get(){numbering("A",calc.max(1,section.get().first()))}else{str(part-no.get().first())}
     [#(lead)-#n]
   }

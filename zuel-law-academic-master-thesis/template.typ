@@ -50,8 +50,8 @@
       ("申 请 者 类 别：",g("applicant_category")),
       ..(if anonymous{()}else{(("申请者学习方式：",g("attendance")),)}),("学　科　门　类：",g("discipline")),("专　业　名　称：",g("major")),
       ("研　究　方　向：",g("research")),("入　学　时　间：",p("admission")))
-    align(center,block(width:88%,grid(columns:(auto,1fr),column-gutter:5pt,row-gutter:6pt,
-      ..rows.map(((k,v))=>(text(k,size:14pt),box(width:100%,stroke:(bottom:.5pt),inset:(bottom:3pt),text([#v],size:14pt)))).flatten())))
+    align(center,block(width:88%,grid(columns:(auto,1fr),column-gutter:5pt,row-gutter:6pt,align:(right+top,left+top),
+      ..rows.map(((k,v))=>(text(k,size:14pt),block(width:100%,stroke:(bottom:.5pt),inset:(bottom:3pt),text([#v],size:14pt)))).flatten())))
     v(25mm);cen(if g("date")==""{[年　　月　　日]}else{g("date")},n:16pt,font:zh-sans,w:"bold")
   })
   leaf({
@@ -147,7 +147,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:4pt)
   let serial=state("zuel-chapter",0)
   let appendix-no=state("zuel-appendix",0)
-  let fig-no(n)=context if appendix-no.get()>0{[#numbering("A",appendix-no.get())#n]}else{[#calc.max(1,serial.get())-#n]}
+  let fig-no(n)=if appendix-no.get()>0{[#numbering("A",appendix-no.get())#n]}else{[#calc.max(1,serial.get())-#n]}
   show figure.where(kind:image):set figure(supplement:[图],numbering:fig-no)
   show figure.where(kind:table):set figure(supplement:[表],numbering:fig-no)
   show figure.where(kind:table):set figure.caption(position:top)

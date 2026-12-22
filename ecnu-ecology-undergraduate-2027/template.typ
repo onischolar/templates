@@ -46,8 +46,8 @@
       ("班　级",g("class_group")),("指导教师",g("supervisor")),("职　称",g("supervisor_title"))).filter(x=>x.last()!="")
     if not blind and fields.len()>0 {
       set text(size:14pt)
-      align(center,block(width:107mm,grid(columns:(28mm,1fr),row-gutter:4pt,column-gutter:2mm,
-        ..fields.map(((a,b))=>(box([#a：]),block(width:100%,inset:(bottom:1pt),stroke:(bottom:.5pt),b))).flatten())))
+      align(center,move(dx:-10.8pt,block(width:107mm,grid(columns:(28mm,1fr),align:(right+top,left+top),row-gutter:4pt,column-gutter:2mm,
+        ..fields.map(((a,b))=>([#a：],block(width:100%,inset:(bottom:1pt),stroke:(bottom:.5pt),b))).flatten()))))
     }
     v(.58fr)
     if g("submitted")!="" and not blind {center-text(g("submitted"),size:14pt,font:zh-serif)}

@@ -44,7 +44,7 @@
     set par(first-line-indent:0pt,leading:2pt,justify:false)
     let mark=if it.numbering==none{[]}else{strong([#it.supplement #it.counter.display(it.numbering). ])}
     let cap=[#mark#it.body]
-    if measure(cap,width:10000pt).width<=s.width{align(center,cap)}else{block(width:100%,cap)}
+    if measure(cap,width:10000pt).width<=s.width{if it.kind==table{block(width:100%,sticky:true,align(center,cap))}else{align(center,cap)}}else{block(sticky:it.kind==table,width:100%,cap)}
   })
   show table:set text(size:9pt)
   show table:set par(first-line-indent:0pt,leading:2pt)

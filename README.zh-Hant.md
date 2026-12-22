@@ -43,7 +43,7 @@
 
 ### 社群範本
 
-共 1004 套期刊、會議與學位論文範本，依上面的步驟放入即可使用。
+共 1005 套期刊、會議與學位論文範本，依上面的步驟放入即可使用。
 
 | 範本 | 預設引文樣式 | 依據 |
 |---|---|---|
@@ -251,6 +251,7 @@
 | [CMA Chinese Research Submission with End Matter Figures](cjim-submission) | Zotero 中文样式 | [中华内科杂志及中华心血管病杂志作者须知](https://cs.medjournals.cn/cn/zhnkzz/authors) |
 | [CMA Chinese Research Submission with Inline Figures](cma-inline-cn-research-submission) | Zotero 中文样式 | [中华医学会期刊投稿格式样例与各刊现行作者须知](https://cs.medjournals.cn/cn/zhfckzz/authors) |
 | [CogSci 2027 Full Paper](cogsci-2027-full-paper) | `apa` | [Cognitive Science Society 2027 full paper author kit](https://github.com/neilbramley/cogscisoc) |
+| [Colorado School of Mines Thesis and Dissertation](colorado-school-of-mines-thesis) | `ieee` | [Mines OGS Thesis Formatting Checklist, Spring 2025](https://graduatestudies.mines.edu/wp-content/uploads/sites/60/2025/04/Thesis-Formatting-Checklist_Mines_OGS_Spring-2025.docx) |
 | [Columbia University GSAS PhD Dissertation](columbia-gsas-phd) | `apa` | [Columbia University GSAS Formatting Guidelines and Dissertation Template](https://www.gsas.columbia.edu/content/formatting-guidelines-and-dissertation-template) |
 | [Communication University of China Ningxia self-study undergraduate thesis](cuc-ningxia-self-study-thesis) | `gb-t-7714-2015-numeric` | [中国传媒大学宁夏高等教育自学考试本科毕业论文写作要求（实施细则附件一）](https://m.zikao365.com/ningxia/news/zh20211130103659.shtml) |
 | [Computer Engineering (China), 2026 Submission](computer-engineering-submission) | Zotero 中文样式 | [《计算机工程》编辑部下载中心：2026年7月投稿模板、图形与参考文献规范](https://www.ecice06.com/CN/column/column33.shtml) |

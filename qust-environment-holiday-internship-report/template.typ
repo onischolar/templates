@@ -28,7 +28,7 @@
     v(1fr)
     let ff=(([学生姓名：],names.join("、")),([所在班级：],pr("class_group")),([实习单位：],pr("employer")),
       ([实习时间：],[#g("date_from")　至　#g("date_to")]))
-    align(center,block(width:145mm,grid(columns:(auto,1fr),row-gutter:21pt,column-gutter:4pt,
+    align(center,block(width:145mm,grid(columns:(auto,1fr),align:left+top,row-gutter:21pt,column-gutter:4pt,
       ..ff.map(f=>(text(font:hei,size:16pt,f.first()),text(font:song,size:16pt,f.last()))).flatten())))
     v(.6fr)
     align(center,text(font:hei,size:14pt,college))

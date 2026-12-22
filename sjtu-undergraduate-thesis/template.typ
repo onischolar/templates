@@ -167,14 +167,14 @@
     block(width:100%,sticky:true,above:if it.level==1{40pt}else{14pt},below:if it.level==1 and it.numbering!=none{78pt}else if it.level==1{32pt}else{8pt},
       align(if it.level==1{center}else{left},text(font:sans,size:(16pt,14pt,12pt).at(calc.min(2,it.level - 1)),weight:"bold")[#number#it.body]))
   }
-  let chapter-figure(n)=context [#calc.max(1,counter(heading).get().at(0,default:1))-#n]
+  let chapter-figure(n)=[#calc.max(1,counter(heading).get().at(0,default:1))-#n]
   show figure.where(kind:image):set figure(supplement:if side{[Fig.]}else{[图]},numbering:chapter-figure)
   show figure.where(kind:table):set figure(supplement:if side{[Table]}else{[表]},numbering:chapter-figure)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set text(size:10.5pt)
   show figure.caption:set par(leading:5pt,spacing:5pt,first-line-indent:0pt)
   show figure.caption:set align(center)
-  set math.equation(numbering:n=>context [(#calc.max(1,counter(heading).get().at(0,default:1))-#n)])
+  set math.equation(numbering:n=>[(#calc.max(1,counter(heading).get().at(0,default:1))-#n)])
   slots.body
   let section(l,contents)={
     skip()

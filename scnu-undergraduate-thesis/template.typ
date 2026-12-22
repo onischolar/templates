@@ -98,7 +98,7 @@
   show figure.caption:set text(font:zh,size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt)
   set figure.caption(separator:h(.5em))
-  let by-chapter(c)=context {
+  let by-chapter(c)={
     let n=counter(heading).get().at(0,default:1)
     numbering("1-1",calc.max(n,1),c)
   }

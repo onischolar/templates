@@ -37,7 +37,7 @@
     v(27mm)
     if not blind{
       set text(size:14pt,weight:"bold")
-      align(center,grid(columns:(29mm,60mm),row-gutter:10pt,
+      align(center,grid(columns:(29mm,60mm),align:(right+top,left+top),row-gutter:10pt,
         [专　业：],[汉语国际教育],[届　别：],p("cohort"),[姓　名：],authors.join("、"),[导　师：],p("advisor")))
     }
   })

@@ -27,7 +27,7 @@
   show heading: set text(size: 10pt, weight: "bold")
   show heading.where(level: 1): set align(center)
   show heading.where(level: 3): set text(style:"italic")
-  set math.equation(numbering: n => context numbering("(1.1)", counter(heading).get().first(default: 0), n))
+  set math.equation(numbering: n => numbering("(1.1)", counter(heading).get().first(default: 0), n))
   show heading.where(level: 1): it => { counter(math.equation).update(0); it }
   set figure.caption(separator: [. ])
   show figure.where(kind: table): set figure.caption(position: top)

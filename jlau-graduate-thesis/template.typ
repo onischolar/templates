@@ -143,7 +143,7 @@
       if not blank(here().page()) { head(label) }
     })
   counter(page).update(1)
-  let fig-number(n) = context numbering(dash, calc.max(1, counter(heading).get().first()), n)
+  let fig-number(n) = numbering(dash, calc.max(1, counter(heading).get().first()), n)
   set figure(numbering: fig-number)
   set figure.caption(separator: [　])
   set math.equation(numbering: n => [(#fig-number(n))], number-align: end)
@@ -172,7 +172,7 @@
     counter(math.equation).update(0)
     {
       set heading(numbering: "A.1")
-      let app(k) = context numbering("A.1", calc.max(1, counter(heading).get().first()), k)
+      let app(k) = numbering("A.1", calc.max(1, counter(heading).get().first()), k)
       set figure(numbering: app)
       set math.equation(numbering: n => [(#app(n))])
       slots.appendix

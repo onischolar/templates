@@ -129,7 +129,7 @@
       numbering(if equation{"1-1"}else{"1.1"},calc.max(1,chapter.at(loc).first()),n)
     }
   }
-  let fig-num(n)=context locnum(n,here())
+  let fig-num(n)=locnum(n,here())
   show figure.where(kind:image):set figure(numbering:fig-num,supplement:[图])
   show figure.where(kind:table):set figure(numbering:fig-num,supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
@@ -156,7 +156,7 @@
   }
   show table:set text(font:song,size:10.5pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:(10.5pt / 4))
-  show math.equation.where(block:true):set math.equation(numbering:n=>context [（#locnum(n,here(),equation:true)）],number-align:right,supplement:none)
+  show math.equation.where(block:true):set math.equation(numbering:n=>[（#locnum(n,here(),equation:true)）],number-align:right,supplement:none)
   show math.equation.where(block:true):set block(above:6pt,below:6pt)
   let reset()={counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
   let first=true

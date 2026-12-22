@@ -52,7 +52,7 @@
     set text(size:10pt)
     set par(first-line-indent:0pt,leading:3pt,justify:false)
     let lab=if c.numbering==none{[]}else{strong([#c.supplement #c.counter.display(c.numbering)])}
-    block(width:100%,[#lab #c.body])
+    block(sticky:c.kind == table,width:100%,[#lab #c.body])
   }
   set table(stroke:(_,y)=>if y<=1{(top:.5pt)}else{none},inset:(x:3pt,y:3pt))
   show table:set text(size:10pt)

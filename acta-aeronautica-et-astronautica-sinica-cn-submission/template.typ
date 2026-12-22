@@ -167,7 +167,7 @@
       let p=counter(heading).at(u.location()).first()
       field([附录#numbering("A",p)#h(.6em)#u.body],size:10.5pt,font:sans,sticky:true)
     }
-    let appendix-number(n)=context numbering("A1",calc.max(1,counter(heading).get().first()),n)
+    let appendix-number(n)=numbering("A1",calc.max(1,counter(heading).get().first()),n)
     set math.equation(numbering:n=>[(#appendix-number(n))])
     show figure.where(kind:image):set figure(numbering:appendix-number)
     show figure.where(kind:table):set figure(numbering:appendix-number)

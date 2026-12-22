@@ -19,7 +19,7 @@
     else {numbering("1.1",..n)}
   }
   let skip()=pagebreak(weak:true)
-  let chap-fig(n)=context [#calc.max(1,counter(heading).get().at(0,default:1))-#n]
+  let chap-fig(n)=[#calc.max(1,counter(heading).get().at(0,default:1))-#n]
   let title-bar=align(center,block(width:100%,inset:(bottom:2pt),stroke:(bottom:.75pt),align(center,text(font:serif,size:9pt,meta.title))))
   let foot= context align(center,text(font:latin-serif,size:9pt)[- #counter(page).display("1") -])
   set document(title:meta.title,author:names)
@@ -136,7 +136,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:5.2pt,spacing:5.2pt)
   show figure.caption:set align(center)
   show table:set text(size:10.5pt)
-  set math.equation(numbering:n=>context [(#calc.max(1,counter(heading).get().at(0,default:1))-#n)])
+  set math.equation(numbering:n=>[(#calc.max(1,counter(heading).get().at(0,default:1))-#n)])
   slots.body
   if named and take("acknowledgements")!=[] {skip();heading([致谢],numbering:none);take("acknowledgements")}
   if slots.bibliography not in (none,[]) {

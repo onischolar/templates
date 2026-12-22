@@ -8,7 +8,7 @@
   let field(k) = meta.at(k, default: "")
   let cn = zh-serif + latin-serif
   let label(k, v) = block[#k：#v]
-  let num(n) = context numbering("1.1", calc.max(1, counter(heading).get().first()), n)
+  let num(n) = numbering("1.1", calc.max(1, counter(heading).get().first()), n)
   let reset(h) = {
     if h.numbering != none {
       counter(figure.where(kind: image)).update(0)

@@ -78,7 +78,7 @@
       pad(left:if d>=4{21pt}else{0pt},align(if d==1{center}else{left},text(c,font:zh-sans,size:n,weight:"bold")))
     })
   }
-  let seq(i)=context numbering("1-1",counter(heading).get().at(0,default:0),i)
+  let seq(i)=numbering("1-1",counter(heading).get().at(0,default:0),i)
   show figure.where(kind:image):set figure(supplement:[图],numbering:seq)
   show figure.where(kind:table):set figure(supplement:[表],numbering:seq)
   show figure.where(kind:table):set figure.caption(position:top)
@@ -87,7 +87,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show table:set text(font:face,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
-  show math.equation.where(block:true):set math.equation(numbering:i=>context numbering("(1-1)",counter(heading).get().at(0,default:0),i))
+  show math.equation.where(block:true):set math.equation(numbering:i=>numbering("(1-1)",counter(heading).get().at(0,default:0),i))
   for x in nodes(slots.body){
     if x.func()==heading and x.depth==1{
       for k in (image,table){counter(figure.where(kind:k)).update(0)}

@@ -67,11 +67,11 @@
   show table:set text(font:face,size:10pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   let section-index=counter(heading)
-  let cap(i)=context numbering("1.1",section-index.get().at(0,default:0),i)
+  let cap(i)=numbering("1.1",section-index.get().at(0,default:0),i)
   show figure.where(kind:image):set figure(supplement:[图],numbering:cap)
   show figure.where(kind:table):set figure(supplement:[表],numbering:cap)
   show figure.where(kind:table):set figure.caption(position:top)
-  show math.equation.where(block:true):set math.equation(numbering:i=>context numbering("(1.1)",section-index.get().at(0,default:0),i))
+  show math.equation.where(block:true):set math.equation(numbering:i=>numbering("(1.1)",section-index.get().at(0,default:0),i))
   let major(c)=c.func()==heading and c.depth==1
   let xs=nodes(slots.body)
   for c in xs{

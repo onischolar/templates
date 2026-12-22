@@ -35,7 +35,7 @@
     if it.numbering != none { counter(math.equation).update(0) }
     it
   }
-  set math.equation(numbering: n => context {
+  set math.equation(numbering: n => {
     "(" + str(calc.max(1, counter(heading).get().at(0, default: 1))) + "." + str(n) + ")"
   })
   show figure.where(kind: image): set figure(supplement: [Fig.])
@@ -82,7 +82,7 @@
       if xs.pos().len() == 1 { "Appendix " + numbering("A.", xs.pos().first()) }
       else { numbering("A.1.", ..xs.pos()) }
     })
-    set math.equation(numbering: n => context {
+    set math.equation(numbering: n => {
       "(" + numbering("A", calc.max(1, counter(heading).get().at(0, default: 1))) + "." + str(n) + ")"
     })
     slots.appendix
