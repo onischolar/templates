@@ -1,6 +1,7 @@
 """Package every template folder and write catalog.json for OniScholar.
 
-Each folder with a manifest.json becomes packages/<id>.zip. The archive is byte-for-byte
+Each folder with a manifest.json becomes packages/<id>.zip. The workflow publishes that folder
+as the `packages` branch, so main holds only the sources. The archive is byte-for-byte
 reproducible, so the catalog only changes when a template does.
 """
 import hashlib
@@ -10,6 +11,7 @@ import zipfile
 
 root = pathlib.Path(__file__).resolve().parent.parent
 packages = root / "packages"
+published = "https://raw.githubusercontent.com/onischolar/templates/packages"
 packages.mkdir(exist_ok=True)
 for old in packages.glob("*.zip"):
     old.unlink()
@@ -27,9 +29,10 @@ for manifest in sorted(root.glob("*/manifest.json")):
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             archive.writestr(info, file.read_bytes())
-    row["packagePath"] = package.relative_to(root).as_posix()
+    row["packageUrl"] = f"{published}/{package.name}"
     row["sha256"] = hashlib.sha256(package.read_bytes()).hexdigest()
     catalog.append(row)
 
-(root / "catalog.json").write_text(json.dumps({"templates": catalog}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+rows = ",\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in catalog)
+(root / "catalog.json").write_text(f'{{"templates":[\n{rows}\n]}}\n', encoding="utf-8")
 print(f"{len(catalog)} templates")
