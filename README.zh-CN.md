@@ -43,7 +43,7 @@
 
 ### 社区模板
 
-共 1003 套期刊、会议与学位论文模板，按上面的步骤放入即可使用。
+共 1004 套期刊、会议与学位论文模板，按上面的步骤放入即可使用。
 
 | 模板 | 默认引文样式 | 依据 |
 |---|---|---|
@@ -953,6 +953,7 @@
 | [墨尔本大学研究型研究生学位论文](unimelb-research-thesis) | `apa` | [Preparation of Graduate Research Theses Process](https://gradresearch.unimelb.edu.au/processes/preparation-of-graduate-research-theses) |
 | [密歇根大学 Rackham 音乐创作博士学位论文](michigan-rackham-dma-composition) | `apa` | [Rackham Graduate School: D.M.A. Formatting Guidelines](https://rackham.umich.edu/wp-content/uploads/2022/11/dma-formatting-guidelines.pdf) |
 | [密歇根大学 Rackham 博士学位论文](michigan-rackham-dissertation) | `apa` | [Rackham Graduate School: Doctoral Dissertation Formatting Guidelines](https://rackham.umich.edu/navigating-your-degree/formatting-guidelines/) |
+| [俄勒冈大学硕博学位论文](uo-dissertation-thesis) | `apa` | [University of Oregon Thesis and Dissertation Style and Policy Manual, Revised December 2023](https://graduatestudies.uoregon.edu/sites/default/files/2023-07/2023-style-manual.pdf) |
 | [昆士兰大学研究型学位论文](uq-hdr-thesis) | `apa` | [UQ Thesis Preliminary Pages and current format rules](https://my.uq.edu.au/node/1707/5) |
 | [北京科技大学本科生毕业设计（论文）选题报告](ustb-undergraduate-topic-report) | `gb-t-7714-2015-numeric` | [教务处选题报告样板页汇集（正式打印样）](https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/bysh/xgxzc/e799336511254ffca8f0da2ce15711c4.htm) |
 | [中国科学技术大学本科毕业论文（设计）](ustc-undergraduate-2026) | `china-national-standard-gb-t-7714-2015-numeric` | [中国科学技术大学本科毕业论文（设计）](https://www.teach.ustc.edu.cn/?attachment_id=13867) |

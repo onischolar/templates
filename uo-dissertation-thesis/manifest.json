@@ -1,0 +1,208 @@
+{
+  "id": "uo-dissertation-thesis",
+  "name": {
+    "zh": "俄勒冈大学硕博学位论文",
+    "en": "University of Oregon Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于俄勒冈大学硕士及博士学位论文，OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for University of Oregon theses and dissertations."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Oregon Thesis and Dissertation Style and Policy Manual, Revised December 2023",
+    "url": "https://graduatestudies.uoregon.edu/sites/default/files/2023-07/2023-style-manual.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-supplement",
+    "biography",
+    "vita-schools",
+    "vita-degrees",
+    "vita-interests",
+    "vita-experience",
+    "vita-awards",
+    "publications",
+    "acknowledgements",
+    "dedication",
+    "body",
+    "appendix",
+    "endnotes",
+    "bibliography",
+    "supplemental-files"
+  ],
+  "params": {
+    "degree_kind": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      },
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree name, such as Doctor of Philosophy or Master of Science.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Official Oregon major or master’s program name.",
+      "setup": true
+    },
+    "graduation_term": {
+      "type": "string",
+      "label": {
+        "zh": "毕业学期",
+        "en": "Graduation term"
+      },
+      "description": "Include the degree conferral year, e.g. Fall 2026.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Use the degree conferral year; a year in the graduation term is used when this field is empty."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Enter the actual advisor. In a master’s thesis, if the committee head is a chair rather than an advisor, use Chair instead.",
+      "setup": true
+    },
+    "co_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-advisor"
+      },
+      "description": "Optional, for doctoral dissertations."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Chair"
+      },
+      "description": "For a master’s thesis, use either Advisor or Chair for the committee head."
+    },
+    "core_members": {
+      "type": "string",
+      "label": {
+        "zh": "核心委员",
+        "en": "Core members"
+      },
+      "description": "For doctoral dissertations. One actual name per line."
+    },
+    "institutional_representative": {
+      "type": "string",
+      "label": {
+        "zh": "校方代表",
+        "en": "Institutional representative"
+      },
+      "description": "For doctoral dissertations."
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Members"
+      },
+      "description": "For master’s theses. One actual name per line."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "setup": true,
+      "options": [
+        "double",
+        "one_and_half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one_and_half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "double"
+    },
+    "cc_license": {
+      "type": "string",
+      "label": {
+        "zh": "许可协议",
+        "en": "CC license"
+      },
+      "description": "Optional; enter the exact Creative Commons license name if choosing to apply it."
+    },
+    "cc_url": {
+      "type": "string",
+      "label": {
+        "zh": "许可链接",
+        "en": "CC URL"
+      },
+      "description": "Optional; enter the official URL for the license chosen."
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "biography",
+      "vita-schools",
+      "vita-degrees",
+      "vita-interests",
+      "vita-experience",
+      "vita-awards",
+      "publications",
+      "acknowledgements",
+      "dedication",
+      "author-bio",
+      "funding"
+    ],
+    "privateFields": [
+      "advisor",
+      "co_advisor",
+      "chair",
+      "core_members",
+      "institutional_representative",
+      "members"
+    ]
+  }
+}

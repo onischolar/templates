@@ -43,7 +43,7 @@ A template you add takes precedence over a built-in one with the same name.
 
 ### Community templates
 
-1003 journal, conference and thesis templates. Add any of them with the steps above.
+1004 journal, conference and thesis templates. Add any of them with the steps above.
 
 | Template | Default citation style | Based on |
 |---|---|---|
@@ -953,6 +953,7 @@ A template you add takes precedence over a built-in one with the same name.
 | [University of Melbourne Graduate Research Thesis](unimelb-research-thesis) | `apa` | [Preparation of Graduate Research Theses Process](https://gradresearch.unimelb.edu.au/processes/preparation-of-graduate-research-theses) |
 | [University of Michigan Rackham D.M.A. in Composition](michigan-rackham-dma-composition) | `apa` | [Rackham Graduate School: D.M.A. Formatting Guidelines](https://rackham.umich.edu/wp-content/uploads/2022/11/dma-formatting-guidelines.pdf) |
 | [University of Michigan Rackham Doctoral Dissertation](michigan-rackham-dissertation) | `apa` | [Rackham Graduate School: Doctoral Dissertation Formatting Guidelines](https://rackham.umich.edu/navigating-your-degree/formatting-guidelines/) |
+| [University of Oregon Thesis and Dissertation](uo-dissertation-thesis) | `apa` | [University of Oregon Thesis and Dissertation Style and Policy Manual, Revised December 2023](https://graduatestudies.uoregon.edu/sites/default/files/2023-07/2023-style-manual.pdf) |
 | [University of Queensland HDR Thesis](uq-hdr-thesis) | `apa` | [UQ Thesis Preliminary Pages and current format rules](https://my.uq.edu.au/node/1707/5) |
 | [University of Science and Technology Beijing Undergraduate Topic Report](ustb-undergraduate-topic-report) | `gb-t-7714-2015-numeric` | [教务处选题报告样板页汇集（正式打印样）](https://jwc.ustb.edu.cn/fylm/xs/pyfahkcsz/bysh/xgxzc/e799336511254ffca8f0da2ce15711c4.htm) |
 | [University of Science and Technology of China undergraduate thesis](ustc-undergraduate-2026) | `china-national-standard-gb-t-7714-2015-numeric` | [中国科学技术大学本科毕业论文（设计）](https://www.teach.ustc.edu.cn/?attachment_id=13867) |

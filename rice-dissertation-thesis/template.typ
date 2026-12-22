@@ -34,6 +34,7 @@
   set heading(numbering:"1.1")
   show heading: set par(first-line-indent:0pt)
   show heading: set text(size:12pt)
+  show heading: set block(above:leading,below:leading,sticky:true)
   show link: set text(fill:black)
   show list: it=>noindent(it)
   show enum: it=>noindent(it)
@@ -98,7 +99,7 @@
   {
     set par(spacing:0pt)
     v(19.74pt)
-    abstract-line(h1([ABSTRACT]))
+    {show heading: set block(above:0pt,below:0pt); abstract-line(h1([ABSTRACT]))}
     v(29.4pt)
     abstract-line(title)
     v(29.4pt)

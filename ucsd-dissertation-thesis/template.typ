@@ -46,6 +46,7 @@
   set par(leading: 15.6pt, spacing: 15.6pt, first-line-indent: (amount: 36pt, all: true), justify: false)
   show heading: set text(size: 12pt, weight: "regular")
   show heading: set par(first-line-indent: 0pt)
+  show heading: set block(above: 15.6pt, below: 15.6pt, sticky: true)
   show link: set text(fill: black)
   show footnote.entry: it => single(text(size: 10pt, it))
   show list: it => noindent(it)
@@ -196,7 +197,11 @@
   }
   next()
   v(1.5in)
-  no-indent-heading("ABSTRACT OF THE " + upper(kind))
+  {
+    // The official abstract is a separate title block; retain its established geometry.
+    show heading: set block(above: 0pt, below: 6.43pt)
+    no-indent-heading("ABSTRACT OF THE " + upper(kind))
+  }
   v(24pt)
   align(center, single(meta.title))
   v(24pt)
