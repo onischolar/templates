@@ -1,0 +1,181 @@
+{
+  "id": "stbu-undergraduate-thesis",
+  "name": {
+    "zh": "四川工商学院本科毕业论文（设计）",
+    "en": "Sichuan Technology and Business University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于四川工商学院本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and graduation designs at Sichuan Technology and Business University."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "数字艺术与设计学院2027届本科毕业论文（设计）撰写、编辑说明及格式模版",
+    "url": "https://ysxy.stbu.edu.cn/info/1441/91531.htm"
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "abstract-en",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "major",
+      "cohort",
+      "supervisor",
+      "second_supervisor",
+      "cover_date",
+      "security_year",
+      "college",
+      "security_class"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "封面及正文副标题（可留空）",
+        "en": "Chinese subtitle"
+      },
+      "default": ""
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题（可留空）",
+        "en": "English subtitle"
+      },
+      "default": ""
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Full major name"
+      },
+      "default": "",
+      "setup": true
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "年级（如2023级）",
+        "en": "Cohort"
+      },
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor"
+      },
+      "default": "",
+      "setup": true
+    },
+    "second_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师姓名（无第二导师可留空）",
+        "en": "Second supervisor"
+      },
+      "default": ""
+    },
+    "cover_date": {
+      "type": "string",
+      "label": {
+        "zh": "填写封面的实际年月",
+        "en": "Cover date"
+      },
+      "default": "",
+      "setup": true
+    },
+    "security_year": {
+      "type": "string",
+      "label": {
+        "zh": "保密论文填写学校确认的解密年份",
+        "en": "Declassification year"
+      },
+      "default": ""
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "填写所在学院全称",
+        "en": "Full college name"
+      },
+      "default": "",
+      "setup": true
+    },
+    "heading_track": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号类别",
+        "en": "Heading numbering track"
+      },
+      "default": "art",
+      "options": [
+        "art",
+        "stem"
+      ],
+      "optionLabels": {
+        "art": {
+          "zh": "文管艺术类：一、（一）1.",
+          "en": "Humanities, management, design"
+        },
+        "stem": {
+          "zh": "工科（外语）类：1、1.1、1.1.1",
+          "en": "Engineering and foreign languages"
+        }
+      },
+      "setup": true
+    },
+    "security_class": {
+      "type": "string",
+      "label": {
+        "zh": "按学校确认填写保密状态",
+        "en": "Confidentiality determined by the school"
+      },
+      "default": "blank",
+      "options": [
+        "blank",
+        "secret",
+        "public"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "secret": {
+          "zh": "保密",
+          "en": "Confidential"
+        },
+        "public": {
+          "zh": "不保密",
+          "en": "Not confidential"
+        }
+      }
+    }
+  }
+}

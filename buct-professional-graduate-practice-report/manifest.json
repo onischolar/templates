@@ -1,0 +1,116 @@
+{
+  "id": "buct-professional-graduate-practice-report",
+  "name": {
+    "zh": "北京化工大学专业学位研究生专业实践总结报告",
+    "en": "Beijing University of Chemical Technology Professional Graduate Practice Summary Report"
+  },
+  "description": {
+    "zh": "适用于北京化工大学专业学位硕士、博士研究生的专业实践总结报告。"
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "version": "1.0.0",
+  "status": "draft",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "北京化工大学研究生院2026年专业实践答辩工作通知附件1、3",
+    "url": "https://graduate.buct.edu.cn/2026/0701/c1397a221042/page.htm"
+  },
+  "slotOrder": [
+    "practice-purpose",
+    "practice-progress",
+    "practice-outcomes",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "author",
+      "student_id",
+      "college",
+      "major",
+      "internal_supervisor",
+      "external_supervisor",
+      "report_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "declaration"
+    ]
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "培养层次"
+      },
+      "default": "none",
+      "options": [
+        "none",
+        "doctor",
+        "master"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "尚未选择",
+          "en": "Not Selected"
+        },
+        "doctor": {
+          "zh": "博士研究生",
+          "en": "Doctoral Student"
+        },
+        "master": {
+          "zh": "硕士研究生",
+          "en": "Master’s student"
+        }
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "真实学号"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院全称"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "实际专业"
+      },
+      "setup": true
+    },
+    "internal_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "实际校内导师姓名"
+      },
+      "setup": true
+    },
+    "external_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "实际校外导师姓名"
+      },
+      "setup": true
+    },
+    "report_date": {
+      "type": "string",
+      "label": {
+        "zh": "实际填表日期"
+      },
+      "setup": true
+    }
+  }
+}

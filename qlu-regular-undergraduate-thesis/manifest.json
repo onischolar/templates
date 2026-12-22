@@ -1,0 +1,181 @@
+{
+  "id": "qlu-regular-undergraduate-thesis",
+  "name": {
+    "zh": "齐鲁工业大学普通类本科毕业论文（设计）",
+    "en": "Qilu University of Technology Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于齐鲁工业大学普通类本科毕业论文和毕业设计。",
+    "en": "For regular undergraduate theses and graduation projects at Qilu University of Technology."
+  },
+  "version": "1.0.0",
+  "status": "draft",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "updatedAt": "2026-12-21",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "齐鲁工业大学2026版毕业论文模板附件A（普通类）",
+    "url": "https://ysxy.qlu.edu.cn/2026/0305/c1646a272679/page.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "affiliation",
+      "affiliations",
+      "email",
+      "author",
+      "student_id",
+      "school",
+      "major_class",
+      "supervisor",
+      "cohort",
+      "date_year",
+      "date_month",
+      "date_day",
+      "originality_date",
+      "authorization_date",
+      "supervisor_date",
+      "originality_signature",
+      "authorization_signature",
+      "supervisor_signature",
+      "student_name"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学部（学院）"
+      },
+      "setup": true
+    },
+    "major_class": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名"
+      },
+      "setup": true
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届别（只填四位年份）"
+      }
+    },
+    "date_year": {
+      "type": "string",
+      "label": {
+        "zh": "完成年"
+      },
+      "setup": true
+    },
+    "date_month": {
+      "type": "string",
+      "label": {
+        "zh": "完成月"
+      },
+      "setup": true
+    },
+    "date_day": {
+      "type": "string",
+      "label": {
+        "zh": "完成日"
+      },
+      "setup": true
+    },
+    "keywords": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词（分号分隔）"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词（分号分隔）"
+      }
+    },
+    "originality_date": {
+      "type": "string",
+      "label": {
+        "zh": "原创性声明日期"
+      }
+    },
+    "authorization_date": {
+      "type": "string",
+      "label": {
+        "zh": "使用授权作者日期"
+      }
+    },
+    "supervisor_date": {
+      "type": "string",
+      "label": {
+        "zh": "使用授权导师日期"
+      }
+    },
+    "originality_signature": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "原创性声明作者签名（选填本人授权使用、预裁至签名大小的PDF）"
+      }
+    },
+    "authorization_signature": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "使用授权作者签名（选填本人授权使用、预裁至签名大小的PDF）"
+      }
+    },
+    "supervisor_signature": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "使用授权导师签名（选填本人授权使用、预裁至签名大小的PDF）"
+      }
+    },
+    "toc": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "生成目录"
+      },
+      "setup": true
+    },
+    "student_name": {
+      "type": "string",
+      "label": {
+        "zh": "学生姓名（封面用；未填时取作者）"
+      }
+    }
+  }
+}

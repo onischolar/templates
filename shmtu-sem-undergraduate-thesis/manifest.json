@@ -1,0 +1,134 @@
+{
+  "id": "shmtu-sem-undergraduate-thesis",
+  "name": {
+    "zh": "上海海事大学经济管理学院本科毕业论文（设计）",
+    "en": "Shanghai Maritime University SEM Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于上海海事大学经济管理学院本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and designs at Shanghai Maritime University’s School of Economics and Management."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "version": "1.0.0",
+  "status": "draft",
+  "lang": "zh-CN",
+  "updatedAt": "2026-12-22",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海海事大学经济管理学院：本科毕业论文参考样例及撰写规范（附件1、2）",
+    "url": "https://sem.shmtu.edu.cn/ug/2024/1112/c10991a240252/page.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "author",
+      "email",
+      "affiliation",
+      "affiliations",
+      "student_id",
+      "college",
+      "major",
+      "cohort",
+      "supervisor",
+      "completion_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications"
+    ]
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题（选填）"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称"
+      },
+      "setup": true
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "班级"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师"
+      },
+      "setup": true
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "完成时间（年、月）"
+      },
+      "setup": true
+    },
+    "keywords": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词（分号分隔）"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词（用分号和空格分隔）"
+      }
+    },
+    "heading_scheme": {
+      "type": "string",
+      "default": "decimal",
+      "label": {
+        "zh": "章节编号式样"
+      },
+      "options": [
+        "decimal",
+        "chinese"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "1、1.1、1.1.1",
+          "en": "1, 1.1, 1.1.1"
+        },
+        "chinese": {
+          "zh": "一、（一）、1.",
+          "en": "一、（一）、1."
+        }
+      },
+      "setup": true
+    }
+  }
+}

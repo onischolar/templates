@@ -1,0 +1,71 @@
+{
+  "id": "philological-studies-wenxian-cn-submission",
+  "name": {
+    "zh": "文献",
+    "en": "Wen Xian"
+  },
+  "description": {
+    "zh": "适用于国家图书馆主办的《文献》中文投稿稿。",
+    "en": "Chinese-language submissions to Wen Xian, published by the National Library of China."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "国家图书馆《文献》杂志稿约",
+    "url": "https://www.nlc.cn/pcab/zx/xw/20250915_2647928.shtml"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "具名稿题注的课题来源和实际批准编号"
+      }
+    },
+    "details": {
+      "type": "string",
+      "label": {
+        "zh": "另附作者介绍的研究方向、联系方式和学术简历；每条一行，稿件盲态不印"
+      }
+    },
+    "documents": {
+      "type": "string",
+      "label": {
+        "zh": "具名排版内容（匿名模式始终只输出审稿正文）"
+      },
+      "options": [
+        "both",
+        "article",
+        "author"
+      ],
+      "default": "both",
+      "optionLabels": {
+        "both": {
+          "zh": "正文与另起页的作者介绍",
+          "en": "Main text with author bio on a separate page"
+        },
+        "article": {
+          "zh": "仅正文",
+          "en": "Main Text Only"
+        },
+        "author": {
+          "zh": "仅作者介绍（投稿时另附）",
+          "en": "Author Biography Only (Submit Separately)"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix"
+  ],
+  "class": "article"
+}

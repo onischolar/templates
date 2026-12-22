@@ -1,0 +1,94 @@
+{
+  "id": "fudan-cce-undergraduate-thesis",
+  "name": {
+    "zh": "复旦大学夜大学本科毕业论文",
+    "en": "Fudan University Continuing Education Evening Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于复旦大学终身教育学院夜大学本科毕业论文。",
+    "en": "For evening undergraduate theses at Fudan University's School of Lifelong Education."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "复旦大学终身教育学院夜大学2027年春季毕业论文安排、封套及正文规定",
+    "url": "https://cce.fudan.edu.cn/10/97/c14015a790679/page.htm"
+  },
+  "params": {
+    "program_grade": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称和年级",
+        "en": "Program and cohort"
+      },
+      "default": "",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文完成日期",
+        "en": "Completion date"
+      },
+      "default": "",
+      "setup": true
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "学生联系电话",
+        "en": "Student telephone"
+      },
+      "default": ""
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "学生邮箱",
+        "en": "Student email"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "abstract-en",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "program_grade",
+      "student_id",
+      "supervisor",
+      "submission_date",
+      "telephone",
+      "email"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

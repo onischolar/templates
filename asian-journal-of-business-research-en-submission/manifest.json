@@ -1,0 +1,101 @@
+{
+  "id": "asian-journal-of-business-research-en-submission",
+  "name": {
+    "en": "Asian Journal of Business Research — English Manuscript",
+    "zh": "Asian Journal of Business Research 英文来稿"
+  },
+  "description": {
+    "en": "For English research articles submitted to the Asian Journal of Business Research, from initial submission to the author’s final manuscript.",
+    "zh": "适用于 Asian Journal of Business Research 的英文研究论文投稿及作者定稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "AJBR Submission Guideline and manuscript templates",
+    "url": "https://ajbr.co.nz/submissionguideline"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "author_city",
+      "author_country",
+      "author_shipping",
+      "funding_statement",
+      "author_bio"
+    ]
+  },
+  "params": {
+    "export_part": {
+      "type": "string",
+      "default": "final",
+      "label": {
+        "en": "Separate files, author’s final manuscript, or combined local proof",
+        "zh": "输出独立文件、作者定稿或合并校阅稿"
+      },
+      "options": [
+        "preview",
+        "cover",
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Combined local proof only",
+          "zh": "合并校阅（非投稿文件）"
+        },
+        "cover": {
+          "en": "Separate author cover",
+          "zh": "独立署名封面"
+        },
+        "review": {
+          "en": "Separate anonymous manuscript",
+          "zh": "独立匿名稿"
+        },
+        "final": {
+          "en": "Author’s final manuscript",
+          "zh": "作者定稿"
+        }
+      },
+      "setup": true
+    },
+    "author_city": {
+      "type": "string",
+      "label": {
+        "en": "Author cities or states, one line per author (blank lines keep author order)",
+        "zh": "作者城市或州，按署名顺序一人一行，缺项留空行"
+      }
+    },
+    "author_country": {
+      "type": "string",
+      "label": {
+        "en": "Author countries, one line per author (blank lines keep author order)",
+        "zh": "作者国家，按署名顺序一人一行，缺项留空行"
+      }
+    },
+    "author_shipping": {
+      "type": "string",
+      "label": {
+        "en": "Author postal addresses, one line per author (blank lines keep author order)",
+        "zh": "作者通讯地址，按署名顺序一人一行，缺项留空行"
+      }
+    },
+    "practical_implications": {
+      "type": "string",
+      "label": {
+        "en": "Practical implications for Asian business (500–650 words); leave empty if already in the manuscript",
+        "zh": "对亚洲商业实践的启示（500–650词；已在正文写明则留空）"
+      }
+    }
+  }
+}

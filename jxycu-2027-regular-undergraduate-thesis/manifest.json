@@ -1,0 +1,224 @@
+{
+  "id": "jxycu-2027-regular-undergraduate-thesis",
+  "name": {
+    "zh": "宜春学院普通本科毕业论文",
+    "en": "Yichun University undergraduate thesis"
+  },
+  "description": {
+    "zh": "适用于宜春学院采用通用写作规范的普通本科毕业论文。",
+    "en": "For regular undergraduate theses using Yichun University’s general requirements."
+  },
+  "class": "thesis",
+  "version": "1.0.0",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "status": "draft",
+  "updatedAt": "2026-12-21",
+  "reference": {
+    "label": "宜春学院教务处 2027 届毕业论文附件4",
+    "url": "https://jwc.jxycu.edu.cn/2026/1204/c3185a157283/page.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "affiliation",
+      "affiliations",
+      "email",
+      "author",
+      "student_id",
+      "school",
+      "major",
+      "grade",
+      "supervisor",
+      "supervisor_rank",
+      "external_supervisor",
+      "external_supervisor_rank",
+      "year",
+      "month",
+      "originality_date",
+      "authorization_author_date",
+      "authorization_supervisor_date",
+      "originality_signature",
+      "authorization_author",
+      "authorization_supervisor"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "declaration"
+    ]
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文标题"
+      }
+    },
+    "author": {
+      "type": "string",
+      "label": {
+        "zh": "姓名"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业"
+      },
+      "setup": true
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "年级"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师"
+      },
+      "setup": true
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称"
+      },
+      "setup": true
+    },
+    "external_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师"
+      }
+    },
+    "external_supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师职称"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "封面年份（仅填数字）"
+      },
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "封面月份（仅填数字）"
+      },
+      "setup": true
+    },
+    "originality_date": {
+      "type": "string",
+      "label": {
+        "zh": "原创性申明签署日期"
+      }
+    },
+    "authorization_author_date": {
+      "type": "string",
+      "label": {
+        "zh": "版权授权作者签署日期"
+      }
+    },
+    "authorization_supervisor_date": {
+      "type": "string",
+      "label": {
+        "zh": "版权授权导师签署日期"
+      }
+    },
+    "keywords": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词（分号隔开）"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词（分号隔开）"
+      }
+    },
+    "originality_signature": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "原创性申明作者签名（选填本人已签署、裁到签名部分的 PDF）"
+      }
+    },
+    "authorization_author": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "版权授权作者签名（选填本人已签署、裁到签名部分的 PDF）"
+      }
+    },
+    "authorization_supervisor": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "版权授权导师签名（选填本人已签署、裁到签名部分的 PDF）"
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "章、节、小节编号方式"
+      },
+      "options": [
+        "理工农医",
+        "文科"
+      ],
+      "default": "理工农医",
+      "setup": true,
+      "optionLabels": {
+        "理工农医": {
+          "zh": "理工农医",
+          "en": "Science, engineering, agriculture, and medicine"
+        },
+        "文科": {
+          "zh": "文科",
+          "en": "Humanities and social sciences"
+        }
+      }
+    },
+    "toc": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录"
+      },
+      "default": true,
+      "setup": true
+    }
+  }
+}

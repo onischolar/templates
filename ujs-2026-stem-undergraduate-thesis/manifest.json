@@ -1,0 +1,103 @@
+{
+  "id": "ujs-2026-stem-undergraduate-thesis",
+  "name": {
+    "zh": "江苏大学本科毕业设计（论文）（理工农医教）",
+    "en": "Jiangsu University STEM, Agriculture, Medicine and Education Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于江苏大学采用理工农医教通用版式的本科毕业论文和毕业设计说明书。"
+  },
+  "lang": "zh-CN",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-22",
+  "status": "draft",
+  "category": "thesis",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "江苏大学教务处2026版规范及理工农医教附件3的合规维护稿",
+    "url": "https://github.com/Infinitems599/UJSThesis2026/tree/cee0d933d3201a14fae3057c7ebb60effe464c27"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "params": {
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院名称"
+      },
+      "setup": true
+    },
+    "class_group": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "实际学号"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师实际姓名"
+      },
+      "setup": true
+    },
+    "supervisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师实际职称"
+      },
+      "setup": true
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "实际完成年月（如2026年6月）"
+      },
+      "setup": true
+    },
+    "figure_lists": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "生成插图和附表清单（需要时开启）"
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author",
+      "authors",
+      "affiliation",
+      "affiliations",
+      "email",
+      "school",
+      "class_group",
+      "student_id",
+      "supervisor",
+      "supervisor_title",
+      "completion_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  },
+  "class": "thesis"
+}

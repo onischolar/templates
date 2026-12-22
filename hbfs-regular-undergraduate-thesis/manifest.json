@@ -1,0 +1,150 @@
+{
+  "id": "hbfs-regular-undergraduate-thesis",
+  "name": {
+    "zh": "湖北经济学院法商学院普通本科毕业论文（设计）",
+    "en": "HBFS General Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于湖北经济学院法商学院采用中文通用格式的普通本科毕业论文和毕业设计。",
+    "en": "For HBFS undergraduate theses and designs using its general Chinese-language format."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "version": "1.0.0",
+  "status": "draft",
+  "lang": "zh-CN",
+  "updatedAt": "2026-12-21",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "湖北经济学院法商学院本科毕业论文规范（通用版）及附件2、3、6",
+    "url": "https://www.hbfs.edu.cn/jwjx/7d/9c/c4364a359836/pagem.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "email",
+      "affiliation",
+      "affiliations",
+      "author",
+      "student_id",
+      "school",
+      "cohort",
+      "major",
+      "supervisor",
+      "supervisor_rank",
+      "integrity_date",
+      "integrity_signature",
+      "archive_number",
+      "graduation_year"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "params": {
+    "author": {
+      "type": "string",
+      "label": {
+        "zh": "学生姓名"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "系（部）全称"
+      },
+      "setup": true
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "年级"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师"
+      },
+      "setup": true
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称"
+      },
+      "setup": true
+    },
+    "integrity_date": {
+      "type": "string",
+      "label": {
+        "zh": "原创性声明签名日期"
+      }
+    },
+    "keywords": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词（分号分隔）"
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词（逗号分隔）"
+      }
+    },
+    "integrity_signature": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "zh": "原创性声明作者签名（选填本人已签署、预裁到签名范围的PDF）"
+      }
+    },
+    "toc": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "生成目录"
+      },
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届别年份"
+      },
+      "setup": true
+    },
+    "archive_number": {
+      "type": "string",
+      "label": {
+        "zh": "存档编号（留空时只印栏目名）"
+      }
+    }
+  }
+}

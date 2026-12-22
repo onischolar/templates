@@ -1,0 +1,84 @@
+{
+  "id": "journal-of-fluid-mechanics-en-standard-submission",
+  "name": {
+    "en": "Journal of Fluid Mechanics — Standard Article Submission",
+    "zh": "Journal of Fluid Mechanics 常规投稿稿"
+  },
+  "description": {
+    "en": "For English-language Standard Article submissions to the Journal of Fluid Mechanics.",
+    "zh": "适用于 Journal of Fluid Mechanics 的英文常规论文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Journal of Fluid Mechanics — Preparing your materials",
+    "url": "https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/information/author-instructions/preparing-your-materials"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "running_authors",
+      "funding_statement",
+      "author_contributions",
+      "competing_interests",
+      "data_availability"
+    ]
+  },
+  "params": {
+    "msc_codes": {
+      "type": "string",
+      "label": {
+        "en": "MSC classification codes",
+        "zh": "MSC 学科分类代码"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Short article title for the running head",
+        "zh": "页眉短题名"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "en": "Author names for the running head",
+        "zh": "页眉作者名"
+      }
+    },
+    "review_spacing": {
+      "type": "string",
+      "label": {
+        "en": "Review spacing",
+        "zh": "审稿行距"
+      },
+      "options": [
+        "standard",
+        "referee"
+      ],
+      "default": "standard",
+      "optionLabels": {
+        "standard": {
+          "en": "Standard (with line numbers)",
+          "zh": "标准单行（带行号）"
+        },
+        "referee": {
+          "en": "Double-spaced referee copy",
+          "zh": "双倍行距审稿稿"
+        }
+      },
+      "setup": true
+    }
+  }
+}

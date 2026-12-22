@@ -1,0 +1,169 @@
+{
+  "id": "gdafc-vocational-graduation-thesis",
+  "name": {
+    "zh": "广东茂名农林科技职业学院高职毕业设计（论文）",
+    "en": "GDAFC Vocational Graduation Design or Thesis"
+  },
+  "description": {
+    "zh": "适用于广东茂名农林科技职业学院采用校级通用版式的高职毕业设计和毕业论文。",
+    "en": "For vocational graduation designs and theses using the general format of Guangdong Maoming Vocational College of Agriculture and Forestry."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "version": "1.0.0",
+  "status": "draft",
+  "updatedAt": "2026-12-22",
+  "reference": {
+    "url": "https://www.gdafc.edu.cn/jwb/info/1062/1160.htm",
+    "label": "广东茂名农林科技职业学院教务部：广茂农〔2023〕82号附件1、4"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题（不填破折号）",
+        "en": "Subtitle without dash"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系部全称",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "班级全称",
+        "en": "Class"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "完成年月",
+        "en": "Completion year and month"
+      },
+      "setup": true
+    },
+    "author_signature_date": {
+      "type": "string",
+      "label": {
+        "zh": "作者实际签署日期（留空便于手写）",
+        "en": "Actual author signature date, leave blank to handwrite"
+      }
+    },
+    "supervisor_signature_date": {
+      "type": "string",
+      "label": {
+        "zh": "导师实际签署日期（留空便于手写）",
+        "en": "Actual supervisor signature date, leave blank to handwrite"
+      }
+    },
+    "assignment_start": {
+      "type": "string",
+      "label": {
+        "zh": "任务书实际发出日期",
+        "en": "Assignment issue date"
+      }
+    },
+    "assignment_end": {
+      "type": "string",
+      "label": {
+        "zh": "任务实际完成期限",
+        "en": "Assignment due date"
+      }
+    },
+    "degree_work": {
+      "type": "string",
+      "label": {
+        "zh": "毕业成果类别",
+        "en": "Graduation work"
+      },
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "design"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "毕业论文",
+          "en": "Thesis"
+        },
+        "design": {
+          "zh": "毕业设计",
+          "en": "Graduation design"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "assignment-scope",
+    "assignment-plan",
+    "assignment-resources",
+    "abstract",
+    "preface",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "department",
+      "major",
+      "cohort",
+      "student_id",
+      "supervisor",
+      "completion_date",
+      "author_signature_date",
+      "supervisor_signature_date",
+      "assignment_start",
+      "assignment_end",
+      "author",
+      "authors",
+      "email",
+      "affiliation",
+      "affiliations"
+    ],
+    "privateSlots": [
+      "assignment-scope",
+      "assignment-plan",
+      "assignment-resources",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "author-note"
+    ]
+  }
+}

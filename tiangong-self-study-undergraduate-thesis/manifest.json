@@ -1,0 +1,181 @@
+{
+  "id": "tiangong-self-study-undergraduate-thesis",
+  "name": {
+    "zh": "天津工业大学高等教育自学考试本科毕业论文",
+    "en": "Tiangong University Self-study Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于天津工业大学高等教育自学考试本科毕业论文。",
+    "en": "For undergraduate theses in higher-education self-study examinations at Tiangong University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "天津工业大学继续教育学院2026年下半年自考申请通知附件5",
+    "url": "https://jxjy.tiangong.edu.cn/2026/0916/c7218a117524/page.htm"
+  },
+  "params": {
+    "academy": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "default": "",
+      "setup": true
+    },
+    "student_class": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级",
+        "en": "Class"
+      },
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor"
+      },
+      "default": "",
+      "setup": true
+    },
+    "rank": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor rank"
+      },
+      "default": "",
+      "setup": true
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "届别（仅填年份）",
+        "en": "Graduation cohort year"
+      },
+      "default": ""
+    },
+    "cover_month": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月",
+        "en": "Cover date"
+      },
+      "default": "",
+      "setup": true
+    },
+    "project_type": {
+      "type": "string",
+      "label": {
+        "zh": "课题类型",
+        "en": "Project type"
+      },
+      "default": ""
+    },
+    "schedule_span": {
+      "type": "string",
+      "label": {
+        "zh": "任务起止日期",
+        "en": "Assignment period"
+      },
+      "default": ""
+    },
+    "proposal_date": {
+      "type": "string",
+      "label": {
+        "zh": "开题报告日期",
+        "en": "Proposal date"
+      },
+      "default": ""
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "正文题序形式",
+        "en": "Heading sequence"
+      },
+      "options": [
+        "four",
+        "three"
+      ],
+      "default": "four",
+      "optionLabels": {
+        "four": {
+          "zh": "章、1.1、1.1.1、（1）、①",
+          "en": "Chapter, 1.1, 1.1.1, (1), ①"
+        },
+        "three": {
+          "zh": "章、1.1、（1）、①",
+          "en": "Chapter, 1.1, (1), ①"
+        }
+      },
+      "setup": true
+    },
+    "forms": {
+      "type": "boolean",
+      "label": {
+        "zh": "排印空白任务书、开题及评阅考核附表",
+        "en": "Include assignment, proposal and unsigned assessment forms"
+      },
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "abstract-en",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "assignment-purpose",
+    "assignment-schedule",
+    "assignment-references",
+    "assignment-note",
+    "proposal-context",
+    "proposal-content",
+    "proposal-goal",
+    "proposal-plan",
+    "proposal-conditions"
+  ],
+  "review": {
+    "privateFields": [
+      "academy",
+      "major",
+      "student_class",
+      "supervisor",
+      "rank",
+      "cohort",
+      "cover_month",
+      "project_type",
+      "schedule_span",
+      "proposal_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "assignment-purpose",
+      "assignment-schedule",
+      "assignment-references",
+      "assignment-note",
+      "proposal-context",
+      "proposal-content",
+      "proposal-goal",
+      "proposal-plan",
+      "proposal-conditions"
+    ]
+  }
+}

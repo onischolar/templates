@@ -1,0 +1,82 @@
+{
+  "id": "publishing-journal-cn-submission",
+  "name": {
+    "zh": "《出版科学》投稿稿",
+    "en": "Publishing Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《出版科学》的中文投稿稿。",
+    "en": "For Chinese-language submissions to Publishing Journal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://www.zotero.org/styles/chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "武汉大学《出版科学》稿件格式规范",
+    "url": "https://cbkx.whu.edu.cn/jwk3/cbkx/CN/column/item4.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名"
+      },
+      "default": ""
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号"
+      },
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金名称、项目名称及项目编号"
+      },
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址"
+      },
+      "default": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者电子邮箱"
+      },
+      "default": ""
+    },
+    "biography": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介（姓名、工作单位、职称、学历、研究领域）"
+      },
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence_address",
+      "correspondence_email",
+      "biography"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

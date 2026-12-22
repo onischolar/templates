@@ -1,0 +1,124 @@
+{
+  "id": "hznu-undergraduate-course-paper",
+  "name": {
+    "zh": "杭州师范大学课程考核论文",
+    "en": "Hangzhou Normal University Course Assessment Paper"
+  },
+  "description": {
+    "zh": "适用于杭州师范大学采用课程论文考核的通识课论文。"
+  },
+  "class": "article",
+  "category": "coursework",
+  "status": "draft",
+  "lang": "zh-CN",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-22",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "杭州师范大学生命与环境科学学院期末通知及附件3内课程论文考核格式",
+    "url": "https://cls.hznu.edu.cn/c/2026-11-19/3222160.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "考核封面学院（仅填校名后的学院部分）"
+      },
+      "setup": true
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "实际学年（如2026—2027）"
+      },
+      "setup": true
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "考核学期"
+      },
+      "options": [
+        "一",
+        "二"
+      ],
+      "optionLabels": {
+        "一": {
+          "zh": "第一学期",
+          "en": "First semester"
+        },
+        "二": {
+          "zh": "第二学期",
+          "en": "Second semester"
+        }
+      },
+      "setup": true
+    },
+    "course": {
+      "type": "string",
+      "label": {
+        "zh": "课程名称（不加书名号）"
+      },
+      "setup": true
+    },
+    "course_teacher": {
+      "type": "string",
+      "label": {
+        "zh": "任课教师姓名"
+      },
+      "setup": true
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号"
+      },
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "论文副标题（如有）"
+      }
+    },
+    "requirements": {
+      "type": "string",
+      "label": {
+        "zh": "任课教师另行公布的考核要求（留空采用校样原文）"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author",
+      "authors",
+      "affiliation",
+      "email",
+      "college",
+      "academic_year",
+      "semester",
+      "course",
+      "course_teacher",
+      "class_name",
+      "student_id"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "declaration"
+    ]
+  }
+}

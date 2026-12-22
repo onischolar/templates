@@ -1,0 +1,69 @@
+{
+  "id": "fudan-education-forum-cn-submission",
+  "name": {
+    "zh": "复旦教育论坛",
+    "en": "Fudan Education Forum"
+  },
+  "description": {
+    "zh": "适用于《复旦教育论坛》投稿稿件。",
+    "en": "Submission manuscript for Fudan Education Forum."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "《复旦教育论坛》2026年8月编排规范",
+    "url": "https://fef.fudan.edu.cn/wfdjyltwbpgf/list.htm"
+  },
+  "params": {
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "编辑部已确认的收稿日期（YYYY-MM-DD；未收到通知时留空；仅署名稿）"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金名称及项目编号；多项用分号（仅署名稿）"
+      }
+    },
+    "bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介：姓名、出生年、性别、民族、籍贯、单位、职称与学位；多人用分号（仅署名稿）"
+      }
+    },
+    "chapters": {
+      "type": "string",
+      "label": {
+        "zh": "大段落标题样式"
+      },
+      "default": "numbered",
+      "options": [
+        "numbered",
+        "plain"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "居中并编号",
+          "en": "Centered, Numbered"
+        },
+        "plain": {
+          "zh": "居中不编号",
+          "en": "Centered, Unnumbered"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "class": "article"
+}

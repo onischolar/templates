@@ -1,0 +1,80 @@
+{
+  "id": "taylor-francis-standard-word-submission",
+  "name": {
+    "zh": "Taylor & Francis 通用期刊投稿稿",
+    "en": "Taylor & Francis Standard Word Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 Taylor & Francis 通用 Word 版式的期刊投稿稿件。",
+    "en": "Submission manuscript for journals using the standard Taylor & Francis Word author layout."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Taylor & Francis Author Services: Formatting and templates (Word 2016 & 2019)",
+    "url": "https://authorservices.taylorandfrancis.com/publishing-your-research/writing-your-paper/formatting-and-templates/"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "declaration",
+    "funding",
+    "data_availability",
+    "bibliography",
+    "appendix",
+    "end_matter_floats",
+    "contributors"
+  ],
+  "review": {
+    "privateFields": [
+      "contact_address"
+    ]
+  },
+  "params": {
+    "document": {
+      "type": "string",
+      "label": {
+        "zh": "导出范围（盲审始终隐藏身份页）",
+        "en": "Output range (anonymous mode never prints an identity page)"
+      },
+      "default": "all",
+      "options": [
+        "all",
+        "main",
+        "title-page"
+      ],
+      "optionLabels": {
+        "all": {
+          "zh": "题名页与正文",
+          "en": "Title page and manuscript"
+        },
+        "main": {
+          "zh": "仅正文",
+          "en": "Manuscript only"
+        },
+        "title-page": {
+          "zh": "仅题名页",
+          "en": "Title page only"
+        }
+      },
+      "setup": true
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址（匿名隐藏）",
+        "en": "Correspondence address (hidden in anonymous review)"
+      }
+    },
+    "subject_codes": {
+      "type": "string",
+      "label": {
+        "zh": "学科分类代码（期刊如有要求时填写）",
+        "en": "Subject classification codes, if required by the journal"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "ztbu-undergraduate-thesis",
+  "name": {
+    "zh": "郑州工商学院本科毕业论文（设计）",
+    "en": "Zhengzhou Technology and Business University Undergraduate Thesis and Design"
+  },
+  "description": {
+    "zh": "适用于郑州工商学院本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and capstone designs at Zhengzhou Technology and Business University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "郑州工商学院本科毕业论文（设计）撰写规范及正式样张",
+    "url": "https://www.ztbu.edu.cn/uploadfile/files/2023/05/06/20230506200046586001.pdf#page=53"
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "abstract-en",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "params": {
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "填写院部全称",
+        "en": "School / department"
+      },
+      "default": "",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "填写学号",
+        "en": "Student ID"
+      },
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "填写专业名称",
+        "en": "Major"
+      },
+      "default": "",
+      "setup": true
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "填写届别（如2027届）",
+        "en": "Graduation cohort"
+      },
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "填写指导教师姓名，不填职称",
+        "en": "Supervisor name only"
+      },
+      "default": "",
+      "setup": true
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "填写完成年月日",
+        "en": "Completion date"
+      },
+      "default": "",
+      "setup": true
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "封面稿型",
+        "en": "Document type"
+      },
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "design"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "本科毕业论文",
+          "en": "Undergraduate thesis"
+        },
+        "design": {
+          "zh": "本科毕业设计",
+          "en": "Undergraduate design"
+        }
+      },
+      "setup": true
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号体系",
+        "en": "Heading numbering"
+      },
+      "default": "arabic",
+      "options": [
+        "arabic",
+        "chinese"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "数字编号（1、1.1、1.1.1）",
+          "en": "Arabic decimal"
+        },
+        "chinese": {
+          "zh": "中文编号（一、（一）1.）",
+          "en": "Chinese hierarchical"
+        }
+      },
+      "setup": true
+    },
+    "object_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图、表、公式编号方式",
+        "en": "Figure, table and equation numbering"
+      },
+      "default": "chapter",
+      "options": [
+        "chapter",
+        "global"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "按章编号（如图2-1）",
+          "en": "By chapter"
+        },
+        "global": {
+          "zh": "全文连续编号（如图6）",
+          "en": "Continuous"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college",
+      "student_id",
+      "major",
+      "cohort",
+      "supervisor",
+      "completion_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

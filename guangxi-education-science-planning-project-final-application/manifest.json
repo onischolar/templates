@@ -1,0 +1,227 @@
+{
+  "id": "guangxi-education-science-planning-project-final-application",
+  "name": {
+    "zh": "广西教育科学规划课题结题申请书",
+    "en": "Guangxi Education Science Planning Project Completion Application"
+  },
+  "description": {
+    "zh": "适用于广西教育科学规划重点、一般、委托重点及其他按通用流程办理的专项课题结题申请。",
+    "en": "For completion applications under the Guangxi Education Science Plan’s regular final appraisal process."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "url": "https://www.gxnu.edu.cn/2026/0920/c4327a350113/page.htm",
+    "label": "广西师范大学2026年下半年结题通知附件4"
+  },
+  "params": {
+    "project_id": {
+      "type": "string",
+      "label": {
+        "zh": "课题编号"
+      },
+      "default": "",
+      "setup": true
+    },
+    "lead": {
+      "type": "string",
+      "label": {
+        "zh": "课题负责人（留空用第一作者）"
+      },
+      "default": ""
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "负责人所在单位"
+      },
+      "default": "",
+      "setup": true
+    },
+    "period": {
+      "type": "string",
+      "label": {
+        "zh": "课题研究起止时间"
+      },
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "填表日期"
+      },
+      "default": "",
+      "setup": true
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "手机号码"
+      },
+      "default": ""
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "电子信箱"
+      },
+      "default": ""
+    },
+    "identity": {
+      "type": "string",
+      "label": {
+        "zh": "身份证号"
+      },
+      "default": ""
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址"
+      },
+      "default": ""
+    },
+    "postal": {
+      "type": "string",
+      "label": {
+        "zh": "邮政编码"
+      },
+      "default": ""
+    },
+    "changes": {
+      "type": "string",
+      "label": {
+        "zh": "课题变更情况（没有请填无）"
+      },
+      "default": ""
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "每行一个课题组成员：姓名｜性别｜工作单位｜专业职称｜行政职务｜研究分工｜身份证号（无须填写签名）"
+      },
+      "default": ""
+    },
+    "results": {
+      "type": "string",
+      "label": {
+        "zh": "每行一项：成果名称｜作者姓名｜成果形式｜字数｜时间或完成年月｜出版单位或发表报刊信息｜获奖、转载等情况"
+      },
+      "default": ""
+    },
+    "approved": {
+      "type": "string",
+      "label": {
+        "zh": "批准资助金额（元）"
+      },
+      "default": ""
+    },
+    "actual": {
+      "type": "string",
+      "label": {
+        "zh": "实际资助总金额（元）"
+      },
+      "default": ""
+    },
+    "years": {
+      "type": "string",
+      "label": {
+        "zh": "五个年度，以｜分隔"
+      },
+      "default": ""
+    },
+    "funds": {
+      "type": "string",
+      "label": {
+        "zh": "每行：开支项目｜第1年｜第2年｜第3年｜第4年｜第5年｜总计"
+      },
+      "default": ""
+    },
+    "sum_totals": {
+      "type": "string",
+      "label": {
+        "zh": "经费合计：第1年｜第2年｜第3年｜第4年｜第5年｜总计"
+      },
+      "default": ""
+    },
+    "appraisal": {
+      "type": "string",
+      "label": {
+        "zh": "鉴定形式"
+      },
+      "options": [
+        "会议鉴定",
+        "通讯鉴定"
+      ],
+      "optionLabels": {
+        "会议鉴定": {
+          "zh": "会议鉴定",
+          "en": "Panel Review"
+        },
+        "通讯鉴定": {
+          "zh": "通讯鉴定",
+          "en": "Correspondence Review"
+        }
+      }
+    },
+    "staff_scope": {
+      "type": "string",
+      "label": {
+        "zh": "成员名额"
+      },
+      "default": "高校及其他单位",
+      "options": [
+        "高校及其他单位",
+        "中小学和教育行政部门"
+      ],
+      "optionLabels": {
+        "高校及其他单位": {
+          "zh": "高校及其他单位",
+          "en": "Higher Education Institutions and Other Organizations"
+        },
+        "中小学和教育行政部门": {
+          "zh": "中小学和教育行政部门",
+          "en": "Primary and Secondary Schools and Education Authorities"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "project_id",
+      "lead",
+      "unit",
+      "period",
+      "date",
+      "phone",
+      "email",
+      "identity",
+      "address",
+      "postal",
+      "changes",
+      "members",
+      "approved",
+      "actual",
+      "years",
+      "funds",
+      "sum_totals"
+    ],
+    "privateSlots": [
+      "review-opinion",
+      "exemption"
+    ]
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "bibliography",
+    "work-report",
+    "review-opinion",
+    "similarity-report",
+    "exemption"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "suse-continuing-undergraduate-thesis",
+  "name": {
+    "zh": "四川轻化工大学高等学历继续教育本科毕业论文（设计）",
+    "en": "Sichuan University of Science & Engineering Continuing Education Undergraduate Thesis or Design"
+  },
+  "description": {
+    "zh": "适用于四川轻化工大学高等学历继续教育本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and graduation designs in continuing education at Sichuan University of Science & Engineering."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "四川轻化工大学继续教育学院2026年下半年资料规范、毕业论文（设计）原文格式模板",
+    "url": "https://jjy.suse.edu.cn/2026/1026/c3078a218080/page.htm"
+  },
+  "params": {
+    "student_no": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      },
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "本科专业全称",
+        "en": "Degree program"
+      },
+      "default": "",
+      "setup": true
+    },
+    "student_class": {
+      "type": "string",
+      "label": {
+        "zh": "所在班级",
+        "en": "Class"
+      },
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名",
+        "en": "Supervisor"
+      },
+      "default": "",
+      "setup": true
+    },
+    "defense_month": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Defense year and month"
+      },
+      "default": "",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "abstract-en",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_no",
+      "major",
+      "student_class",
+      "supervisor",
+      "defense_month"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

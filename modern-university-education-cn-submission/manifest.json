@@ -1,0 +1,81 @@
+{
+  "id": "modern-university-education-cn-submission",
+  "name": {
+    "zh": "现代大学教育",
+    "en": "Modern University Education"
+  },
+  "description": {
+    "zh": "适用于《现代大学教育》投稿稿件。",
+    "en": "Submission manuscript for Modern University Education."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《现代大学教育》投稿须知及编校范式",
+    "url": "https://mue.csu.edu.cn/news/tougaoxuzhi.htm"
+  },
+  "params": {
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址及邮编（仅独立署名页）"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话（仅独立署名页）"
+      }
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱（仅独立署名页）"
+      }
+    },
+    "bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介：按编辑部格式填写姓名、出生年、性别、民族、籍贯及学校或单位、职称、学位等（仅独立署名页）"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "课题信息（仅独立署名页）"
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出：署名信息单独成页、匿名时仅生成正文"
+      },
+      "default": "both",
+      "options": [
+        "both",
+        "title"
+      ],
+      "optionLabels": {
+        "both": {
+          "zh": "独立署名页与正文完整预览",
+          "en": "Full preview with separate author page and main text"
+        },
+        "title": {
+          "zh": "仅独立署名页",
+          "en": "Separate Author Title Page Only"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "abstract-en",
+    "acknowledgements"
+  ],
+  "class": "article"
+}

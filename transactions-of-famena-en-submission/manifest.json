@@ -1,0 +1,92 @@
+{
+  "id": "transactions-of-famena-en-submission",
+  "name": {
+    "en": "Transactions of FAMENA",
+    "zh": "Transactions of FAMENA"
+  },
+  "description": {
+    "en": "For English manuscripts submitted to Transactions of FAMENA.",
+    "zh": "适用于 Transactions of FAMENA 英文投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "ieee",
+  "version": "1.0.0",
+  "reference": {
+    "label": "Transactions of FAMENA official author guides and manuscript template",
+    "url": "https://famena.fsb.hr/guides-for-authors/"
+  },
+  "review": {
+    "privateFields": [
+      "author_short",
+      "funding",
+      "submitted"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "en": "Actual short title for the running head",
+        "zh": "奇偶页眉的真实短题"
+      }
+    },
+    "author_short": {
+      "type": "string",
+      "label": {
+        "en": "Actual abbreviated author byline for the running head",
+        "zh": "奇偶页眉的真实作者简写"
+      }
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "en": "Actual submission date, if recorded",
+        "zh": "实际投稿日期（已记录时填写）"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "en": "Actual UDC classification, if assigned",
+        "zh": "真实UDC分类号（已分配时填写）"
+      }
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "en": "Actual assigned DOI, if supplied",
+        "zh": "已正式分配的DOI（可选）"
+      }
+    },
+    "first_indent": {
+      "type": "boolean",
+      "label": {
+        "en": "Use the official optional 10 mm first-line indent",
+        "zh": "启用规范允许的10毫米首行缩进"
+      },
+      "default": true,
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "en": "Actual funding for acknowledgements",
+        "zh": "致谢真实资助"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "declaration",
+    "bibliography",
+    "appendix"
+  ]
+}

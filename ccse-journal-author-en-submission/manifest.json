@@ -1,0 +1,125 @@
+{
+  "id": "ccse-journal-author-en-submission",
+  "name": {
+    "en": "CCSE journal submission",
+    "zh": "CCSE 期刊投稿稿"
+  },
+  "description": {
+    "en": "For manuscripts submitted to English Language Teaching, International Education Studies, and Asian Social Science.",
+    "zh": "适用于 English Language Teaching、International Education Studies 和 Asian Social Science 的英文投稿稿。"
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "apa",
+  "version": "1.0.0",
+  "reference": {
+    "label": "CCSE author guide for English Language Teaching, with shared manuscript and title-page templates",
+    "url": "https://www.ccsenet.org/journal/index.php/elt/submission/authorGuide"
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "excluded_reviewers",
+      "reviewer_1",
+      "reviewer_2",
+      "reviewer_3",
+      "reviewer_4",
+      "reviewer_5"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "author-statements"
+    ]
+  },
+  "params": {
+    "manuscript_part": {
+      "type": "string",
+      "label": {
+        "en": "Export separate files for submission",
+        "zh": "单独导出盲审正文或作者信息页（具名预览供自查）"
+      },
+      "default": "preview",
+      "options": [
+        "preview",
+        "anonymous-manuscript",
+        "title-page"
+      ],
+      "optionLabels": {
+        "preview": {
+          "en": "Combined preview for authors",
+          "zh": "具名合并预览"
+        },
+        "anonymous-manuscript": {
+          "en": "Separate anonymized manuscript",
+          "zh": "单独匿名正文"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "单独作者信息页"
+        }
+      },
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "en": "Actual funding statement for the title page",
+        "zh": "作者信息页的真实资助声明"
+      }
+    },
+    "excluded_reviewers": {
+      "type": "string",
+      "label": {
+        "en": "Names of requested excluded reviewers, if any",
+        "zh": "建议回避的审稿人姓名（可选）"
+      }
+    },
+    "reviewer_1": {
+      "type": "string",
+      "label": {
+        "en": "Optional reviewer 1: name | email | affiliation | research area | ORCID",
+        "zh": "建议审稿人 1（可选）：姓名 | 邮箱 | 单位 | 研究领域 | ORCID"
+      }
+    },
+    "reviewer_2": {
+      "type": "string",
+      "label": {
+        "en": "Optional reviewer 2: name | email | affiliation | research area | ORCID",
+        "zh": "建议审稿人 2（可选）：姓名 | 邮箱 | 单位 | 研究领域 | ORCID"
+      }
+    },
+    "reviewer_3": {
+      "type": "string",
+      "label": {
+        "en": "Optional reviewer 3: name | email | affiliation | research area | ORCID",
+        "zh": "建议审稿人 3（可选）：姓名 | 邮箱 | 单位 | 研究领域 | ORCID"
+      }
+    },
+    "reviewer_4": {
+      "type": "string",
+      "label": {
+        "en": "Optional reviewer 4: name | email | affiliation | research area | ORCID",
+        "zh": "建议审稿人 4（可选）：姓名 | 邮箱 | 单位 | 研究领域 | ORCID"
+      }
+    },
+    "reviewer_5": {
+      "type": "string",
+      "label": {
+        "en": "Optional reviewer 5: name | email | affiliation | research area | ORCID",
+        "zh": "建议审稿人 5（可选）：姓名 | 邮箱 | 单位 | 研究领域 | ORCID"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "notes",
+    "appendix",
+    "author-statements",
+    "declaration"
+  ]
+}

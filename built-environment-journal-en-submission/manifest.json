@@ -1,0 +1,98 @@
+{
+  "id": "built-environment-journal-en-submission",
+  "name": {
+    "zh": "《Built Environment Journal》英文投稿稿",
+    "en": "Built Environment Journal English Submission"
+  },
+  "description": {
+    "zh": "适用于《Built Environment Journal》的英文学术论文投稿。",
+    "en": "For English-language research manuscripts submitted to Built Environment Journal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UiTM Built Environment Journal – current author guidelines and two submission templates",
+    "url": "https://journal.uitm.edu.my/index.php/BEJ/guidelines"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "cover_only": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "只导出期刊单独要求的题名页（关闭匿名；正文请用匿名另导出）",
+        "en": "Export the required title page only (named mode); export the manuscript separately in blind mode"
+      },
+      "setup": true
+    },
+    "author_biographies": {
+      "type": "string",
+      "label": {
+        "zh": "题名页：作者实际简介，每位作者一行并标姓名",
+        "en": "Title page: actual author biographies, one named paragraph per author"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "题名页：致谢及资助（如实填写）",
+        "en": "Title page: actual acknowledgements and funding statement"
+      }
+    },
+    "coi": {
+      "type": "string",
+      "label": {
+        "zh": "题名页：利益冲突声明（如实填写）",
+        "en": "Title page: actual conflict-of-interest statement"
+      }
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "题名页：作者贡献（如实填写）",
+        "en": "Title page: actual author contributions"
+      }
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "题名页：伦理声明（由作者根据研究情况如实填写）",
+        "en": "Title page: actual ethics statement chosen and supplied by the author"
+      }
+    },
+    "ai_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "盲稿：生成式 AI 使用声明（按期刊要求如实填写，不含身份信息）",
+        "en": "Anonymous manuscript: actual non-identifying generative-AI statement"
+      }
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "盲稿：数据可用性或补充材料声明（不含身份信息）",
+        "en": "Anonymous manuscript: actual non-identifying data or supplementary-materials statement"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_biographies",
+      "funding",
+      "coi",
+      "contributions",
+      "ethics"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

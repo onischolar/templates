@@ -1,0 +1,105 @@
+{
+  "id": "hkust-cse-undergraduate-final-report",
+  "name": {
+    "zh": "香港科技大学计算机科学及工程学系本科毕业设计／论文最终报告",
+    "en": "HKUST CSE Undergraduate FYP/FYT Final Report"
+  },
+  "description": {
+    "zh": "适用于香港科技大学计算机科学及工程学系的本科毕业设计或毕业论文最终报告。",
+    "en": "For final-year project or final-year thesis final reports in the Department of Computer Science and Engineering at HKUST."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "status": "draft",
+  "lang": "en",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-22",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "HKUST CSE Final Report Structure",
+    "url": "https://cse.hkust.edu.hk/ct/fyp/reports/report_structure.html"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "project_code": {
+      "type": "string",
+      "label": {
+        "en": "FYP/FYT project code exactly as assigned"
+      },
+      "setup": true
+    },
+    "course_code": {
+      "type": "string",
+      "label": {
+        "en": "Official course code"
+      },
+      "setup": true
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "en": "Academic year, as printed on the title page"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "en": "Advisor name and academic title"
+      },
+      "setup": true
+    },
+    "project_type": {
+      "type": "string",
+      "default": "FYP",
+      "label": {
+        "en": "Report type"
+      },
+      "options": [
+        "FYP",
+        "FYT"
+      ],
+      "optionLabels": {
+        "FYP": {
+          "en": "Final Year Project (FYP)",
+          "zh": "毕业项目（FYP）"
+        },
+        "FYT": {
+          "en": "Final Year Thesis (FYT)",
+          "zh": "毕业论文（FYT）"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "en": "Actual submission date"
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "project_code",
+      "advisor",
+      "submission_date",
+      "author",
+      "authors",
+      "email",
+      "affiliation"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "biography",
+      "funding"
+    ]
+  }
+}

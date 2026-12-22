@@ -1,0 +1,89 @@
+{
+  "id": "acta-polytechnica-ctu-en-review-submission",
+  "name": {
+    "en": "Acta Polytechnica and CTU Proceedings — Review Manuscript",
+    "zh": "Acta Polytechnica 与 CTU Proceedings 审稿稿"
+  },
+  "description": {
+    "en": "For original research submissions to Acta Polytechnica and conference paper submissions to Acta Polytechnica CTU Proceedings.",
+    "zh": "适用于 Acta Polytechnica 研究论文投稿和 Acta Polytechnica CTU Proceedings 会议论文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "elsevier-with-titles",
+  "reference": {
+    "label": "Czech Technical University — Acta Polytechnica submission templates",
+    "url": "https://ojs.cvut.cz/ojs/index.php/ap/about/submissions"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "symbols",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "running_authors",
+      "declarations"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "params": {
+    "venue": {
+      "type": "string",
+      "default": "journal",
+      "label": {
+        "en": "Submission venue",
+        "zh": "投稿刊或会议论文集"
+      },
+      "options": [
+        "journal",
+        "proceedings"
+      ],
+      "optionLabels": {
+        "journal": {
+          "en": "Acta Polytechnica",
+          "zh": "Acta Polytechnica"
+        },
+        "proceedings": {
+          "en": "Acta Polytechnica CTU Proceedings",
+          "zh": "Acta Polytechnica CTU Proceedings"
+        }
+      },
+      "setup": true
+    },
+    "preprint_date": {
+      "type": "string",
+      "label": {
+        "en": "Actual preprint date (YYYY-MM-DD); leave blank for undated PREPRINT",
+        "zh": "真实预印稿日期（YYYY-MM-DD）；留空只显示 PREPRINT"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "en": "Short author names as they should appear in the running header",
+        "zh": "页眉真实作者简名"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Running title when the full title is too long",
+        "zh": "题名过长时填写页眉短题名"
+      }
+    },
+    "declarations": {
+      "type": "string",
+      "label": {
+        "en": "Actual declarations, when applicable",
+        "zh": "适用时的真实声明"
+      }
+    }
+  }
+}

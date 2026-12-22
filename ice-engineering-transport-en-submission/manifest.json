@@ -1,0 +1,86 @@
+{
+  "id": "ice-engineering-transport-en-submission",
+  "name": {
+    "zh": "ICE Transport 投稿稿",
+    "en": "ICE Transport Submission"
+  },
+  "description": {
+    "zh": "适用于 Proceedings of the Institution of Civil Engineers – Transport 的英文研究论文投稿稿。",
+    "en": "English research manuscript for submission to Proceedings of the Institution of Civil Engineers – Transport."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "emerald-harvard",
+  "reference": {
+    "label": "ICE Engineering – Author Guidelines",
+    "url": "https://www.emerald.com/journals/author-guidance/1632/ice-engineering-author-guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出内容",
+        "en": "Document output"
+      },
+      "default": "preview",
+      "options": [
+        "preview",
+        "main",
+        "tables",
+        "figures",
+        "author-details"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "主稿与各独立部分合并预览",
+          "en": "Combined proof of the manuscript and separate parts"
+        },
+        "main": {
+          "zh": "独立论文主稿",
+          "en": "Separate research manuscript"
+        },
+        "tables": {
+          "zh": "独立表稿",
+          "en": "Separate tables"
+        },
+        "figures": {
+          "zh": "原尺寸图件排样",
+          "en": "Proof of original figure artwork"
+        },
+        "author-details": {
+          "zh": "独立作者简介与致谢页",
+          "en": "Separate author biographies and acknowledgements"
+        }
+      },
+      "setup": true
+    },
+    "author_biographies": {
+      "type": "string",
+      "label": {
+        "zh": "实际作者简介（各一行，仅独立资料）",
+        "en": "Actual author biographies (one line per author, separate document only)"
+      }
+    },
+    "funding_statement": {
+      "type": "string",
+      "label": {
+        "zh": "实际资金及资助方作用（独立致谢文件）",
+        "en": "Actual sources of funding and the funder’s role (separate acknowledgements document)"
+      }
+    },
+    "notation": {
+      "type": "string",
+      "label": {
+        "zh": "实际符号说明",
+        "en": "Actual notation and definitions"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_biographies",
+      "funding_statement"
+    ]
+  }
+}

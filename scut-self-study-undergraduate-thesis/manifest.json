@@ -1,0 +1,84 @@
+{
+  "id": "scut-self-study-undergraduate-thesis",
+  "name": {
+    "zh": "华南理工大学高等教育自学考试本科毕业论文（设计）",
+    "en": "South China University of Technology Self-study Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于华南理工大学高等教育自学考试社会考生中文本科毕业论文（设计）。"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "status": "draft",
+  "lang": "zh-CN",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-22",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "华南理工大学自考毕业论文考核通知附2撰写规范与附3本科封面原件",
+    "url": "https://sce.scut.edu.cn/zkpx/2026/0727/c25782a633082/page.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "params": {
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "实际届别（含“届”字）"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "实际专业名称"
+      },
+      "setup": true
+    },
+    "admission_id": {
+      "type": "string",
+      "label": {
+        "zh": "本人准考证号"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "实际指导教师；无指导教师时可填斜线"
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "实际提交日期（年月日）"
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author",
+      "authors",
+      "affiliation",
+      "email",
+      "cohort",
+      "major",
+      "admission_id",
+      "advisor",
+      "submission_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "funding"
+    ]
+  }
+}

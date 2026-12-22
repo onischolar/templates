@@ -1,0 +1,91 @@
+{
+  "id": "fuji-technology-press-four-journals-word-en-submission",
+  "name": {
+    "en": "Fuji Technology Press — Four-Journal Word Submission",
+    "zh": "Fuji Technology Press 四刊 Word 投稿稿"
+  },
+  "description": {
+    "en": "For English submissions to Journal of Disaster Research, Journal of Robotics and Mechatronics, International Journal of Automation Technology, and Journal of Advanced Computational Intelligence and Intelligent Informatics.",
+    "zh": "适用于 Journal of Disaster Research、Journal of Robotics and Mechatronics、International Journal of Automation Technology 和 Journal of Advanced Computational Intelligence and Intelligent Informatics 的英文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "Fuji Technology Press — Author Guidelines and Word Manuscript Templates",
+    "url": "https://www.fujipress.jp/jdr/dr-authors/"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "funding_statement",
+      "ai_declaration"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "params": {
+    "journal": {
+      "type": "string",
+      "default": "jdr",
+      "label": {
+        "en": "Target journal",
+        "zh": "投稿期刊"
+      },
+      "options": [
+        "jdr",
+        "jrm",
+        "ijat",
+        "jaciii"
+      ],
+      "optionLabels": {
+        "jdr": {
+          "en": "Journal of Disaster Research",
+          "zh": "Journal of Disaster Research"
+        },
+        "jrm": {
+          "en": "Journal of Robotics and Mechatronics",
+          "zh": "Journal of Robotics and Mechatronics"
+        },
+        "ijat": {
+          "en": "International Journal of Automation Technology",
+          "zh": "International Journal of Automation Technology"
+        },
+        "jaciii": {
+          "en": "Journal of Advanced Computational Intelligence and Intelligent Informatics",
+          "zh": "Journal of Advanced Computational Intelligence and Intelligent Informatics"
+        }
+      },
+      "setup": true
+    },
+    "paper_type": {
+      "type": "string",
+      "label": {
+        "en": "Manuscript type as named by the journal",
+        "zh": "稿件类别（使用所选期刊的正式名称）"
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Short title for the running head",
+        "zh": "页眉短题名"
+      }
+    },
+    "ai_declaration": {
+      "type": "string",
+      "label": {
+        "en": "Author’s disclosure of AI use, if applicable",
+        "zh": "人工智能使用披露（如适用）"
+      }
+    }
+  }
+}

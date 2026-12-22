@@ -1,0 +1,111 @@
+{
+  "id": "bttc-literature-undergraduate-thesis",
+  "name": {
+    "zh": "包头师范学院文学院本科毕业论文",
+    "en": "Baotou Teachers College School of Literature Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于包头师范学院文学院本科毕业论文。"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "status": "draft",
+  "lang": "zh-CN",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-22",
+  "citationStyle": "gb-t-7714-2015-note",
+  "reference": {
+    "label": "包头师范学院文学院毕业论文规范说明与参考格式",
+    "url": "https://wxy.bttc.edu.cn/__local/2/FA/01/98DA5C0B3152C150937766F0CE1_A5FFB9EF_5C998.pdf?e=.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "封面学号"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "封面专业"
+      },
+      "setup": true
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "封面班级"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名"
+      },
+      "setup": true
+    },
+    "advisor_rank": {
+      "type": "string",
+      "options": [
+        "讲师",
+        "副教授",
+        "教授"
+      ],
+      "label": {
+        "zh": "指导教师职称（仅选实际职称）"
+      },
+      "optionLabels": {
+        "讲师": {
+          "zh": "讲师",
+          "en": "Lecturer"
+        },
+        "副教授": {
+          "zh": "副教授",
+          "en": "Associate Professor"
+        },
+        "教授": {
+          "zh": "教授",
+          "en": "Professor"
+        }
+      },
+      "setup": true
+    },
+    "completion_month": {
+      "type": "string",
+      "label": {
+        "zh": "实际完成年月（如二〇二七年六月）"
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author",
+      "authors",
+      "affiliation",
+      "email",
+      "student_id",
+      "major",
+      "class_name",
+      "advisor",
+      "advisor_rank",
+      "completion_month"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "funding"
+    ]
+  }
+}

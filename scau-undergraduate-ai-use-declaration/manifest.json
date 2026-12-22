@@ -1,0 +1,108 @@
+{
+  "id": "scau-undergraduate-ai-use-declaration",
+  "name": {
+    "zh": "华南农业大学本科毕业论文（设计）AI工具使用情况说明表",
+    "en": "South China Agricultural University Undergraduate AI Tool Use Disclosure"
+  },
+  "description": {
+    "zh": "适用于华南农业大学本科毕业论文（设计）的 AI 工具使用情况说明。",
+    "en": "For AI tool use disclosures accompanying undergraduate theses and capstone projects at South China Agricultural University."
+  },
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "华南农业大学2027届本科毕业论文（设计）校级通知附件5",
+    "url": "https://dongke.scau.edu.cn/2026/1116/c711a451608/page.htm"
+  },
+  "slotOrder": [
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "college",
+      "major",
+      "advisor",
+      "ai_use_status",
+      "tool_entries",
+      "review_verified"
+    ]
+  },
+  "params": {
+    "ai_use_status": {
+      "type": "string",
+      "label": {
+        "zh": "据实选择 AI 工具使用情况（不默认确认）",
+        "en": "Select the actual AI use status; unconfirmed by default"
+      },
+      "default": "unselected",
+      "options": [
+        "unselected",
+        "used",
+        "unused"
+      ],
+      "optionLabels": {
+        "unselected": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "used": {
+          "zh": "已使用 AI 工具（附5-1）",
+          "en": "AI tools used (5-1)"
+        },
+        "unused": {
+          "zh": "未使用 AI 工具（附5-2）",
+          "en": "No AI tools used (5-2)"
+        }
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student ID"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学生所在学院",
+        "en": "College"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学生专业",
+        "en": "Major"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名（不是签字）",
+        "en": "Supervisor name, not signature"
+      }
+    },
+    "tool_entries": {
+      "type": "string",
+      "label": {
+        "zh": "已使用时逐行填：工具名称及版本 | 使用范围 | 生成内容和所在章节",
+        "en": "If used: one item per line, Tool and version | Scope | Output and location"
+      }
+    },
+    "review_verified": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "指导教师确已审核（未审核请保留关闭；不代签）",
+        "en": "Supervisor has actually reviewed the form (leave off if unreviewed; does not sign)"
+      }
+    }
+  }
+}

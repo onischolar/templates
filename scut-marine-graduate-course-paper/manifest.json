@@ -1,0 +1,159 @@
+{
+  "id": "scut-marine-graduate-course-paper",
+  "name": {
+    "zh": "华南理工大学海洋科学与工程学院研究生课程论文",
+    "en": "SCUT School of Marine Science and Engineering Graduate Course Paper"
+  },
+  "description": {
+    "zh": "适用于华南理工大学海洋科学与工程学院硕士、博士研究生的课程论文。"
+  },
+  "lang": "zh-CN",
+  "class": "article",
+  "category": "coursework",
+  "version": "1.0.0",
+  "status": "draft",
+  "reference": {
+    "label": "华南理工大学海洋科学与工程学院研究生培养及学位管理：研究生课程论文模板",
+    "url": "https://www2.scut.edu.cn/marine/xzzq/list.psp"
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生实际学号"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "实际提交日期（年、月、日）"
+      },
+      "setup": true
+    },
+    "course_code": {
+      "type": "string",
+      "label": {
+        "zh": "课程实际编号"
+      },
+      "setup": true
+    },
+    "course_name": {
+      "type": "string",
+      "label": {
+        "zh": "课程全称"
+      },
+      "setup": true
+    },
+    "instructor": {
+      "type": "string",
+      "label": {
+        "zh": "任课教师姓名"
+      },
+      "setup": true
+    },
+    "term": {
+      "type": "string",
+      "label": {
+        "zh": "实际学期（如2026–2027学年第二学期）"
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题名"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别"
+      },
+      "options": [
+        "硕士",
+        "博士"
+      ],
+      "default": "硕士",
+      "setup": true,
+      "optionLabels": {
+        "硕士": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "博士": {
+          "zh": "博士",
+          "en": "PhD"
+        }
+      }
+    },
+    "study_mode": {
+      "type": "string",
+      "label": {
+        "zh": "实际学习形式"
+      },
+      "options": [
+        "全日制",
+        "非全日制"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "全日制": {
+          "zh": "全日制",
+          "en": "Full-Time"
+        },
+        "非全日制": {
+          "zh": "非全日制",
+          "en": "Part-time"
+        }
+      }
+    },
+    "body_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言（英文须学院同意）"
+      },
+      "options": [
+        "中文",
+        "英文"
+      ],
+      "default": "中文",
+      "setup": true,
+      "optionLabels": {
+        "中文": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "英文": {
+          "zh": "英文",
+          "en": "English"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author",
+      "authors",
+      "student_id",
+      "date",
+      "course_code",
+      "course_name",
+      "instructor",
+      "term",
+      "study_mode"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "declaration"
+    ]
+  }
+}

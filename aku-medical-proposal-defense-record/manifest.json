@@ -1,0 +1,152 @@
+{
+  "id": "aku-medical-proposal-defense-record",
+  "name": {
+    "zh": "安康学院医学院本科毕业论文（设计）开题答辩记录表",
+    "en": "Ankang University School of Medicine Undergraduate Proposal Defense Record"
+  },
+  "description": {
+    "zh": "适用于安康学院医学院本科毕业论文或毕业设计的开题答辩记录。",
+    "en": "For records of undergraduate thesis or project proposal defenses at Ankang University’s School of Medicine."
+  },
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "version": "1.0.0",
+  "status": "draft",
+  "updatedAt": "2026-12-21",
+  "reference": {
+    "label": "安康学院医学院2027届本科毕业论文（设计）开题答辩通知附件三",
+    "url": "https://yxy.aku.edu.cn/info/1040/5202.htm"
+  },
+  "slotOrder": [
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "class": "article",
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名及职称"
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业、年级"
+      }
+    },
+    "meeting_date": {
+      "type": "string",
+      "label": {
+        "zh": "开题日期（请填真实年月日）"
+      }
+    },
+    "venue": {
+      "type": "string",
+      "label": {
+        "zh": "开题地点"
+      }
+    },
+    "member1": {
+      "type": "string",
+      "label": {
+        "zh": "答辩小组第一位成员姓名"
+      }
+    },
+    "rank1": {
+      "type": "string",
+      "label": {
+        "zh": "第一位成员职称"
+      }
+    },
+    "member2": {
+      "type": "string",
+      "label": {
+        "zh": "答辩小组第二位成员姓名"
+      }
+    },
+    "rank2": {
+      "type": "string",
+      "label": {
+        "zh": "第二位成员职称"
+      }
+    },
+    "member3": {
+      "type": "string",
+      "label": {
+        "zh": "答辩小组第三位成员姓名"
+      }
+    },
+    "rank3": {
+      "type": "string",
+      "label": {
+        "zh": "第三位成员职称"
+      }
+    },
+    "decision_date": {
+      "type": "string",
+      "label": {
+        "zh": "开题小组签字日期（签名须手签）"
+      }
+    },
+    "decision": {
+      "type": "string",
+      "default": "none",
+      "label": {
+        "zh": "开题小组意见（按实际结果选择）"
+      },
+      "options": [
+        "none",
+        "accept",
+        "decline"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "暂不选择",
+          "en": "Skip for now"
+        },
+        "accept": {
+          "zh": "同意开题",
+          "en": "Approve Proposal"
+        },
+        "decline": {
+          "zh": "不同意开题",
+          "en": "Do not approve proposal"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "author",
+      "student_id",
+      "advisor",
+      "program",
+      "member1",
+      "member2",
+      "member3",
+      "rank1",
+      "rank2",
+      "rank3",
+      "venue",
+      "meeting_date",
+      "decision",
+      "decision_date",
+      "email",
+      "affiliation",
+      "affiliations"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "id": "hainan-university-research-project-application",
+  "name": {
+    "zh": "海南省高等学校科学研究项目申请书",
+    "en": "Hainan University Research Project Application"
+  },
+  "description": {
+    "zh": "适用于海南省高等学校科学研究重点、一般和自筹项目立项申请。",
+    "en": "For key, general, and self-funded university research project applications in Hainan."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "三亚学院科研处2027年度当前征集附件2",
+    "url": "https://kyc.sanyau.edu.cn/2026/1110/c1320a460826/page.htm"
+  },
+  "params": {
+    "lead": {
+      "type": "string",
+      "label": {
+        "zh": "申请人（不填时使用第一作者）"
+      },
+      "default": ""
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类（二级学科）"
+      },
+      "default": "",
+      "setup": true
+    },
+    "category_kind": {
+      "type": "string",
+      "label": {
+        "zh": "项目类别"
+      },
+      "options": [
+        "重点项目",
+        "一般项目",
+        "自筹项目"
+      ],
+      "optionLabels": {
+        "重点项目": {
+          "zh": "重点项目",
+          "en": "Key Project"
+        },
+        "一般项目": {
+          "zh": "一般项目",
+          "en": "General Project"
+        },
+        "自筹项目": {
+          "zh": "自筹项目",
+          "en": "Self-funded project"
+        }
+      },
+      "setup": true
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话"
+      },
+      "default": "",
+      "setup": true
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱"
+      },
+      "default": "",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "所在学校"
+      },
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "申请日期（真实年、月、日）"
+      },
+      "default": "",
+      "setup": true
+    },
+    "budget": {
+      "type": "string",
+      "label": {
+        "zh": "申请金额（万元）"
+      },
+      "default": ""
+    },
+    "period": {
+      "type": "string",
+      "label": {
+        "zh": "起止年月"
+      },
+      "default": ""
+    },
+    "gender": {
+      "type": "string",
+      "label": {
+        "zh": "性别"
+      },
+      "default": ""
+    },
+    "age": {
+      "type": "string",
+      "label": {
+        "zh": "年龄"
+      },
+      "default": ""
+    },
+    "rank": {
+      "type": "string",
+      "label": {
+        "zh": "职称"
+      },
+      "default": ""
+    },
+    "education": {
+      "type": "string",
+      "label": {
+        "zh": "最后学历"
+      },
+      "default": ""
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "最后学位"
+      },
+      "default": ""
+    },
+    "history": {
+      "type": "string",
+      "label": {
+        "zh": "科研工作简历，每行：时间｜项目名称｜获奖情况（最多五项）"
+      },
+      "default": ""
+    },
+    "group_counts": {
+      "type": "string",
+      "label": {
+        "zh": "总人数｜高级｜中级｜初级｜博士｜硕士｜学士"
+      },
+      "default": ""
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "每行一位成员：姓名｜年龄｜职称｜专业｜所在单位｜项目中的分工（最多七人，签名另签）"
+      },
+      "default": ""
+    },
+    "total": {
+      "type": "string",
+      "label": {
+        "zh": "实际经费预算合计（万元）"
+      },
+      "default": ""
+    },
+    "budget_explanation": {
+      "type": "string",
+      "label": {
+        "zh": "合计说明"
+      },
+      "default": ""
+    },
+    "direct_total": {
+      "type": "string",
+      "label": {
+        "zh": "直接经费小计（万元）"
+      },
+      "default": ""
+    },
+    "direct": {
+      "type": "string",
+      "label": {
+        "zh": "直接费用，每行：科目｜金额（万元）｜说明"
+      },
+      "default": ""
+    },
+    "indirect_total": {
+      "type": "string",
+      "label": {
+        "zh": "间接经费小计（万元）"
+      },
+      "default": ""
+    },
+    "indirect": {
+      "type": "string",
+      "label": {
+        "zh": "间接费用，每行：科目｜金额（万元）｜说明"
+      },
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "lead",
+      "phone",
+      "email",
+      "school",
+      "date",
+      "gender",
+      "age",
+      "rank",
+      "education",
+      "degree",
+      "history",
+      "group_counts",
+      "members",
+      "total",
+      "budget_explanation",
+      "direct_total",
+      "direct",
+      "indirect_total",
+      "indirect"
+    ],
+    "privateSlots": [
+      "foundation",
+      "partner-review",
+      "school-review"
+    ]
+  },
+  "slotOrder": [
+    "body",
+    "abstract",
+    "bibliography",
+    "status-review",
+    "references",
+    "targets",
+    "approach",
+    "innovation",
+    "schedule",
+    "outcomes",
+    "foundation",
+    "partner-review",
+    "school-review"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "porta-linguarum-en-submission",
+  "name": {
+    "zh": "Porta Linguarum 英文投稿稿",
+    "en": "Porta Linguarum English Submission"
+  },
+  "description": {
+    "zh": "适用于 Porta Linguarum 的英文研究论文投稿稿。",
+    "en": "English research manuscript for submission to Porta Linguarum."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Universidad de Granada Porta Linguarum official submission guidelines",
+    "url": "https://www.ugr.es/~portalin/documentos%20inicio/PAPER%20SUBMISSION%20GUIDELINES_OJS_v9.htm"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "default": "preview",
+      "label": {
+        "zh": "输出部分",
+        "en": "Output part"
+      },
+      "options": [
+        "preview",
+        "cover",
+        "anonymous"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "署名页和匿名正文（校对）",
+          "en": "Title sheet and anonymous manuscript (proof)"
+        },
+        "cover": {
+          "zh": "仅署名页",
+          "en": "Title sheet only"
+        },
+        "anonymous": {
+          "zh": "仅匿名正文",
+          "en": "Anonymous manuscript only"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "实际西班牙语题名",
+        "en": "Actual Spanish title"
+      }
+    },
+    "abstract_es": {
+      "type": "string",
+      "label": {
+        "zh": "实际西班牙语摘要",
+        "en": "Actual Spanish abstract"
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "实际西班牙语关键词，用逗号分开",
+        "en": "Actual Spanish keywords, separated by commas"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "署名页：通讯电话",
+        "en": "Title sheet: contact phone number"
+      }
+    },
+    "biographies": {
+      "type": "string",
+      "label": {
+        "zh": "署名页：实际作者简介，按作者每位一行",
+        "en": "Title sheet: actual author biographies, one per line in order"
+      }
+    },
+    "funding_statement": {
+      "type": "string",
+      "label": {
+        "zh": "署名页：实际资助",
+        "en": "Title sheet: actual funding"
+      }
+    },
+    "originality_statement": {
+      "type": "string",
+      "label": {
+        "zh": "署名页：作者实际确认的原创性与投稿状态声明",
+        "en": "Title sheet: author-confirmed originality and submission statement"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "telephone",
+      "biographies",
+      "funding_statement",
+      "originality_statement"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

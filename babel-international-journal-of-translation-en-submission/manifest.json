@@ -1,0 +1,91 @@
+{
+  "id": "babel-international-journal-of-translation-en-submission",
+  "name": {
+    "zh": "Babel 英文投稿稿",
+    "en": "Babel English Submission"
+  },
+  "description": {
+    "zh": "适用于翻译研究期刊 Babel 的英文研究论文投稿稿。",
+    "en": "English research manuscript for submission to Babel: International Journal of Translation."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Babel – Guidelines for Authors",
+    "url": "https://www.benjamins.com/catalog/babel/guidelines"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "输出内容",
+        "en": "Document output"
+      },
+      "default": "preview",
+      "options": [
+        "preview",
+        "main",
+        "title"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "作者信息核对页与匿名稿预览",
+          "en": "Author-data proof and anonymous manuscript preview"
+        },
+        "main": {
+          "zh": "独立匿名主稿",
+          "en": "Separate anonymous manuscript"
+        },
+        "title": {
+          "zh": "作者信息核对页（供投稿系统录入）",
+          "en": "Author-data proof for entering details in Editorial Manager"
+        }
+      },
+      "setup": true
+    },
+    "author_postal_addresses": {
+      "type": "string",
+      "label": {
+        "zh": "每位作者的完整邮寄地址（按署名顺序一人一行）",
+        "en": "Complete street addresses (one line per author in author order)"
+      }
+    },
+    "author_telephones": {
+      "type": "string",
+      "label": {
+        "zh": "每位作者的实际联系电话（按署名顺序一人一行）",
+        "en": "Actual telephone numbers (one line per author in author order)"
+      }
+    },
+    "french_abstract": {
+      "type": "string",
+      "label": {
+        "zh": "实际法语摘要（若已有）",
+        "en": "Actual French abstract, if available"
+      }
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "实际法语关键词（若已有）",
+        "en": "Actual French keywords, if available"
+      }
+    },
+    "funding_statement": {
+      "type": "string",
+      "label": {
+        "zh": "实际资助信息（供投稿系统录入，不进匿名稿）",
+        "en": "Actual funding details for Editorial Manager, not the anonymous manuscript"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_postal_addresses",
+      "author_telephones",
+      "funding_statement"
+    ]
+  }
+}

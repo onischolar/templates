@@ -1,0 +1,128 @@
+{
+  "id": "usts-math-undergraduate-thesis",
+  "name": {
+    "zh": "苏州科技大学数学科学学院本科毕业设计（论文）",
+    "en": "Suzhou University of Science and Technology Mathematics Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于苏州科技大学数学科学学院本科毕业论文和毕业设计说明书。"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-22",
+  "status": "draft",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "苏州科技大学教务处教通〔2024〕114号（2026年10月在用）与学校毕业设计（论文）样式",
+    "url": "https://bylw.usts.edu.cn/bysj/NewsDetail.aspx?ConfigurationID=8F0lgC4y7Ho%3D&HomePageManagementID=9lTW4iMBktQ%3D"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系全称"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称"
+      },
+      "setup": true
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "年级"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "实际学号"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师实际姓名"
+      },
+      "setup": true
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "实际成绩（未评定请留空）"
+      }
+    },
+    "completion_year": {
+      "type": "string",
+      "label": {
+        "zh": "封面年份（如二〇二七）"
+      },
+      "setup": true
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "毕业文书性质"
+      },
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "design"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "毕业论文",
+          "en": "Graduation thesis"
+        },
+        "design": {
+          "zh": "毕业设计",
+          "en": "Graduation project"
+        }
+      },
+      "setup": true
+    },
+    "supervisor_secondary": {
+      "type": "string",
+      "label": {
+        "zh": "第二行实际指导教师（如无留空）"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author",
+      "authors",
+      "email",
+      "affiliation",
+      "affiliations",
+      "department",
+      "major",
+      "cohort",
+      "student_id",
+      "supervisor",
+      "grade",
+      "completion_year",
+      "supervisor_secondary"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

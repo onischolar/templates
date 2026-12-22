@@ -1,0 +1,106 @@
+{
+  "id": "hbpu-continuing-undergraduate-thesis",
+  "name": {
+    "zh": "湖北理工学院成人高等教育与自考本科毕业设计（论文）",
+    "en": "Hubei Polytechnic University Adult and Self-study Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于湖北理工学院成人高等教育及高等教育自学考试本科毕业设计和论文。"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "version": "1.0.0",
+  "status": "draft",
+  "updatedAt": "2026-12-21",
+  "reference": {
+    "label": "湖北理工学院继续教育学院2027届毕业设计（论文）工作安排附件1和附件3",
+    "url": "https://jxjy.hbpu.edu.cn/info/1022/1990.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "params": {
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "届别（填写四位公元年）"
+      },
+      "default": "2027",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师（有两位时按主次填写完整姓名）"
+      },
+      "setup": true
+    },
+    "supervisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称（与教师顺序一致）"
+      },
+      "setup": true
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "实际完成日期（例：2027年4月5日）"
+      },
+      "setup": true
+    },
+    "student_category": {
+      "type": "string",
+      "label": {
+        "zh": "学生类型"
+      },
+      "default": "adult",
+      "options": [
+        "adult",
+        "self"
+      ],
+      "optionLabels": {
+        "adult": {
+          "zh": "成人高等教育学生",
+          "en": "Adult higher education student"
+        },
+        "self": {
+          "zh": "自学考试学生",
+          "en": "Self-study examination student"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author",
+      "authors",
+      "email",
+      "affiliation",
+      "affiliations",
+      "major",
+      "supervisor",
+      "supervisor_title",
+      "completion_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

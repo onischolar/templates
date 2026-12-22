@@ -1,0 +1,97 @@
+{
+  "id": "geophysical-journal-international-en-submission",
+  "name": {
+    "en": "Geophysical Journal International — Referee Manuscript",
+    "zh": "Geophysical Journal International 投稿审稿稿"
+  },
+  "description": {
+    "en": "For Geophysical Journal International research manuscripts submitted for peer review.",
+    "zh": "适用于 Geophysical Journal International 研究论文投稿。"
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "geophysical-journal-international",
+  "reference": {
+    "label": "Oxford Academic — Geophysical Journal International: Instructions to Authors",
+    "url": "https://academic.oup.com/gji/pages/General_Instructions"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence_address",
+      "running_authors"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "params": {
+    "review_format": {
+      "type": "string",
+      "label": {
+        "en": "Referee format",
+        "zh": "审稿版式"
+      },
+      "options": [
+        "referee",
+        "mreferee"
+      ],
+      "default": "referee",
+      "optionLabels": {
+        "referee": {
+          "en": "Standard (referee)",
+          "zh": "普通（referee）"
+        },
+        "mreferee": {
+          "en": "Mathematics-intensive (mreferee)",
+          "zh": "数学密集（mreferee）"
+        }
+      },
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "en": "Short running title",
+        "zh": "页眉短题名"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "en": "Short running author names",
+        "zh": "页眉作者简写"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "en": "Actual correspondence address, if different from affiliations",
+        "zh": "与作者单位不同时填写真实通讯地址"
+      }
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "en": "Data availability statement (actual statement and repository/identifier)",
+        "zh": "数据可用性声明（实际说明与存储地址或标识符）"
+      }
+    },
+    "section_numbers": {
+      "type": "boolean",
+      "label": {
+        "en": "Number body headings",
+        "zh": "正文章节编号"
+      },
+      "default": true,
+      "setup": true
+    }
+  }
+}

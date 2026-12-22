@@ -1,0 +1,135 @@
+{
+  "id": "nchu-ce-2027-undergraduate-thesis",
+  "name": {
+    "zh": "南昌航空大学继续教育本科毕业设计（论文）",
+    "en": "Nanchang Hangkong University Continuing Education Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于南昌航空大学职业与继续教育学院高等学历继续教育的本科毕业论文和毕业设计。"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "version": "1.0.0",
+  "status": "draft",
+  "updatedAt": "2026-12-22",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南昌航空大学继续教育2027上半年毕业设计通知附6本科毕业设计（论文）手册",
+    "url": "https://jxjy.nchu.edu.cn/jxgl/jwdt/content_196559"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "params": {
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "纸质封面的班级学号"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导老师实际姓名"
+      },
+      "setup": true
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "封面年月（例：2027年4月）"
+      },
+      "setup": true
+    },
+    "task_requirements": {
+      "type": "string",
+      "label": {
+        "zh": "任务书：导师填写的原始资料及要求"
+      }
+    },
+    "task_schedule": {
+      "type": "string",
+      "label": {
+        "zh": "任务书：导师填写的工作内容与进度"
+      }
+    },
+    "task_references": {
+      "type": "string",
+      "label": {
+        "zh": "任务书：导师提供的资料"
+      }
+    },
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "毕业论文类别"
+      },
+      "default": "degree",
+      "options": [
+        "degree",
+        "ordinary"
+      ],
+      "optionLabels": {
+        "degree": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "ordinary": {
+          "zh": "普通毕业论文",
+          "en": "Standard graduation thesis"
+        }
+      },
+      "setup": true
+    },
+    "task_book": {
+      "type": "boolean",
+      "label": {
+        "zh": "普通毕业论文附任务书"
+      },
+      "default": false,
+      "setup": true
+    },
+    "ordinary_originality": {
+      "type": "boolean",
+      "label": {
+        "zh": "普通毕业论文附原创性声明与版权授权书"
+      },
+      "default": false,
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author",
+      "authors",
+      "email",
+      "affiliation",
+      "affiliations",
+      "major",
+      "student_id",
+      "supervisor",
+      "completion_date",
+      "task_requirements",
+      "task_schedule",
+      "task_references"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}
