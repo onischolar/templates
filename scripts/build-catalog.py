@@ -1,12 +1,16 @@
-"""Package every template folder and write catalog.json for OniScholar.
+"""Package every template folder and write the two catalogs for OniScholar.
 
-Each folder with a manifest.json becomes packages/<id>.zip. The workflow commits that folder
-to the `releases` branch, so main holds only the sources, and pins each URL to that commit. The archive is byte-for-byte
-reproducible, so the catalog only changes when a template does.
+A template is a folder with a manifest.json, in the folder of its kind; its name is the template's id. It becomes
+packages/<id>.zip, which the workflow commits to the `releases` branch, so main holds only the sources, and pins each
+URL to that commit. The archive is byte-for-byte reproducible, so the catalog only changes when a template does.
+
+catalog/catalog.json lists every template and is published on the `catalog` branch. catalog.json, on main, is for
+OniScholar up to 0.18: it leaves out the templates whose manifest says they `requires` a later version.
 
 OniScholar offers an update when a version is newer than the installed one. The version is the
 date of the template's last change, with a counter for further changes on that day: 2026.12.22,
-then 2026.12.22.2. Verified templates ship with the app and keep the version they declare.
+then 2026.12.22.2. Moving a folder is not a change. Verified templates ship with the app and keep the version
+they declare.
 """
 import hashlib
 import json
@@ -22,14 +26,20 @@ packages.mkdir(exist_ok=True)
 for old in packages.glob("*.zip"):
     old.unlink()
 
+manifests = sorted((file for file in root.rglob("*/manifest.json")), key=lambda file: file.parent.name)
+ids = {file.parent.name for file in manifests}
+assert len(ids) == len(manifests), "two templates have the same id"
+
+# A moved file has the status R100, and only its neighbours that really changed are listed as A or M.
 log = subprocess.run(
-    ["git", "log", "--format=@%cd", "--date=format-local:%Y.%-m.%-d", "--name-only"],
+    ["git", "-c", "core.quotePath=false", "log", "--format=@%cd", "--date=format-local:%Y.%-m.%-d", "--name-status",
+     "-M100%", "--diff-filter=AMD"],
     cwd=root, env={**os.environ, "TZ": "UTC"}, capture_output=True, text=True, check=True,
 ).stdout
 changes = {}
 for commit in log.split("@")[1:]:
     day, *files = commit.split("\n")
-    for folder in {file.split("/")[0] for file in files if "/" in file}:
+    for folder in {part for file in files for part in file.split("\t")[-1].split("/")[:-1] if part in ids}:
         changes.setdefault(folder, []).append(day)
 
 
@@ -40,7 +50,7 @@ def version(folder):
 
 
 catalog = []
-for manifest in sorted(root.glob("*/manifest.json")):
+for manifest in manifests:
     folder = manifest.parent
     row = json.loads(manifest.read_text(encoding="utf-8"))
     assert row["id"] == folder.name, f"{folder.name}: id must match the folder"
@@ -59,6 +69,14 @@ for manifest in sorted(root.glob("*/manifest.json")):
     row["sha256"] = hashlib.sha256(package.read_bytes()).hexdigest()
     catalog.append(row)
 
-rows = ",\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in catalog)
-(root / "catalog.json").write_text(f'{{"templates":[\n{rows}\n]}}\n', encoding="utf-8")
+
+
+def write(file, rows):
+    lines = ",\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows)
+    file.parent.mkdir(exist_ok=True)
+    file.write_text(f'{{"templates":[\n{lines}\n]}}\n', encoding="utf-8")
+
+
+write(root / "catalog" / "catalog.json", catalog)
+write(root / "catalog.json", [row for row in catalog if "requires" not in row])
 print(f"{len(catalog)} templates")

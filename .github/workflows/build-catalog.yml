@@ -39,8 +39,20 @@ jobs:
           git push -q origin HEAD:releases
           commit=$(git rev-parse HEAD)
           cd "$GITHUB_WORKSPACE"
-          sed -i "s#/onischolar/templates/releases/#/onischolar/templates/$commit/#" catalog.json
-      - name: Publish the catalog
+          sed -i "s#/onischolar/templates/releases/#/onischolar/templates/$commit/#" catalog.json catalog/catalog.json
+      # Every template, for OniScholar 0.18.4 and later. The branch holds this one file.
+      - name: Publish the full catalog to the catalog branch
+        run: |
+          blob=$(git hash-object -w catalog/catalog.json)
+          tree=$(printf '100644 blob %s\tcatalog.json\n' "$blob" | git mktree)
+          parent=$(git ls-remote origin refs/heads/catalog | cut -f1)
+          if [ -n "$parent" ]; then
+            git fetch -q origin catalog
+            if [ "$(git rev-parse "$parent^{tree}")" = "$tree" ]; then exit 0; fi
+          fi
+          commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m 'Template catalog')
+          git push -q origin "$commit:refs/heads/catalog"
+      - name: Publish the catalog for OniScholar up to 0.18
         run: |
           git add -- catalog.json
           if ! git diff --cached --quiet; then
@@ -48,5 +60,7 @@ jobs:
             git push origin HEAD:main
           fi
       # OniScholar reads the catalog through jsDelivr first, which caches main for up to 12 hours.
-      - name: Refresh the jsDelivr copy
-        run: curl -fsS https://purge.jsdelivr.net/gh/onischolar/templates@main/catalog.json
+      - name: Refresh the jsDelivr copies
+        run: |
+          curl -fsS https://purge.jsdelivr.net/gh/onischolar/templates@main/catalog.json
+          curl -fsS https://purge.jsdelivr.net/gh/onischolar/templates@catalog/catalog.json
