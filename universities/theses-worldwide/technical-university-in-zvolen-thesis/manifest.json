@@ -1,0 +1,228 @@
+{
+  "id": "technical-university-in-zvolen-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "sk-SK",
+  "requires": "0.18.4",
+  "citationStyle": "iso690-author-date-sk",
+  "name": {
+    "zh": "兹沃伦技术大学学位论文",
+    "en": "Technical University in Zvolen Thesis"
+  },
+  "description": {
+    "zh": "适用于兹沃伦技术大学本科、硕士（工程师）和博士学位论文。OniScholar 社区模板。",
+    "en": "For bachelor’s, engineer’s/master’s and doctoral theses at the Technical University in Zvolen. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Organizačná smernica č. 17/2025, effective 17 September 2025 (current published file February 2026)",
+    "url": "https://www.tuzvo.sk/sites/default/files/Organizacna_smernica_%25C4%258D_17_2025_Zaverecne_rigorozne_habilitacne_prace.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Thesis type"
+      },
+      "description": "Select the degree classification of the thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bakalárska práca"
+        },
+        "master": {
+          "zh": "硕士或工程师",
+          "en": "Diplomová práca"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Dizertačná práca"
+        }
+      }
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "院系版式",
+        "en": "Faculty layout"
+      },
+      "description": "Choose the university-wide annex or the published faculty layout.",
+      "setup": true,
+      "default": "general",
+      "options": [
+        "general",
+        "technology",
+        "ecology"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "校级通用",
+          "en": "University-wide annex"
+        },
+        "technology": {
+          "zh": "技术学院",
+          "en": "Faculty of Technology"
+        },
+        "ecology": {
+          "zh": "生态与环境学院",
+          "en": "Faculty of Ecology and Environmental Sciences"
+        }
+      }
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official name of the faculty.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Study programme"
+      },
+      "description": "Enter the official study programme.",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Field of study"
+      },
+      "description": "Enter the official field of study.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "Training department"
+      },
+      "description": "Enter the responsible training unit or department.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter all titles and the full name of the supervisor.",
+      "setup": true
+    },
+    "consultant": {
+      "type": "string",
+      "label": {
+        "zh": "顾问",
+        "en": "Consultant"
+      },
+      "description": "Enter the consultant’s full name and academic titles, if assigned."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year, e.g. 2026.",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "地点",
+        "en": "Place"
+      },
+      "description": "Enter the city for the title page.",
+      "default": "Zvolen"
+    },
+    "record_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Record number"
+      },
+      "description": "Enter the official thesis registration number if assigned."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter a subtitle only if the official thesis title has one."
+    },
+    "author_sort": {
+      "type": "string",
+      "label": {
+        "zh": "书目作者名",
+        "en": "Bibliographic name"
+      },
+      "description": "Enter the approved surname-first name for the bibliographic record."
+    },
+    "place_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the date of signature; leave empty for manual signing."
+    },
+    "keywords_sk": {
+      "type": "string",
+      "label": {
+        "zh": "斯语关键词",
+        "en": "Slovak keywords"
+      },
+      "description": "For non-Slovak theses, enter three to five Slovak keywords separated by semicolons."
+    }
+  },
+  "slotOrder": [
+    "assignment",
+    "bibliographic-record",
+    "declaration",
+    "acknowledgements",
+    "abstract-sk",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "errata",
+    "introduction",
+    "body",
+    "conclusion",
+    "summary-sk",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "record_number",
+      "supervisor",
+      "consultant",
+      "place_date",
+      "author_sort"
+    ],
+    "privateSlots": [
+      "assignment",
+      "bibliographic-record",
+      "declaration",
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

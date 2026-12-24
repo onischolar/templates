@@ -47,7 +47,14 @@
     }
 
   })
-  place(top,scope:"parent",float:true,clearance:8pt,front)
+  context{
+    if query(footnote).len()>0{
+      set page(columns:1)
+      front
+    }else{
+      place(top,scope:"parent",float:true,clearance:8pt,front)
+    }
+  }
   v(9pt)
   let first=s("body").at("children",default:(s("body"),)).find(x=>x.func()==heading and x.depth==1)
   let offset=if first!=none and first.body in ([引言],[前言],[绪论],[Introduction]){1}else{0}

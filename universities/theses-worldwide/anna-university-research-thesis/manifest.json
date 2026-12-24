@@ -1,0 +1,166 @@
+{
+  "id": "anna-university-research-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-IN",
+  "citationStyle": "the-university-of-western-australia-harvard",
+  "name": {
+    "zh": "安娜大学研究型硕士与博士学位论文",
+    "en": "Anna University Research Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于安娜大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For M.S. (by Research) and doctoral theses at Anna University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Regulations for M.S. (By Research) + Ph.D., R 2025, thesis guidelines and Annexures II–V",
+    "url": "http://cfr.annauniv.edu/research/regulation/MSP.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree printed on the thesis title page.",
+      "setup": true,
+      "options": [
+        "ms",
+        "phd"
+      ],
+      "optionLabels": {
+        "ms": {
+          "zh": "研究型硕士",
+          "en": "M.S. (by Research)"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        }
+      },
+      "default": "phd"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official faculty name. Supply an authorized university emblem with descriptive alt text in the Cover logo section.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "Enter month and year, e.g. January 2026.",
+      "setup": true
+    },
+    "research_place": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Research institution"
+      },
+      "description": "Enter the department, college and place where the research was carried out.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s full name and academic title.",
+      "setup": true
+    },
+    "advisor_details": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor affiliation"
+      },
+      "description": "Enter academic designation, department and full address. Do not include administrative titles."
+    },
+    "joint_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Joint supervisor"
+      },
+      "description": "Enter the joint supervisor’s full name if applicable."
+    },
+    "joint_details": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师单位",
+        "en": "Joint supervisor affiliation"
+      },
+      "description": "Enter academic designation, department and full institutional address."
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Submission stage"
+      },
+      "description": "For the final stage, provide the signed viva certificate and board minutes in the appropriate sections.",
+      "setup": true,
+      "options": [
+        "evaluation",
+        "final"
+      ],
+      "optionLabels": {
+        "evaluation": {
+          "zh": "送审稿",
+          "en": "Evaluation thesis"
+        },
+        "final": {
+          "zh": "终稿",
+          "en": "Final post-viva thesis"
+        }
+      },
+      "default": "evaluation"
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "viva-certificate",
+    "viva-minutes",
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography",
+    "bib_manual",
+    "publications",
+    "published-papers",
+    "plagiarism-report"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_details",
+      "joint_advisor",
+      "joint_details",
+      "research_place"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "viva-certificate",
+      "viva-minutes",
+      "declaration",
+      "acknowledgements",
+      "publications",
+      "published-papers",
+      "plagiarism-report"
+    ]
+  }
+}

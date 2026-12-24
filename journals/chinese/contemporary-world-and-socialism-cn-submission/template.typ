@@ -76,8 +76,19 @@
       })
     }
   }
-  place(top,scope:"parent",float:true,front)
+  let front-note()={
   if has-note{footnote(numbering:_=>[],[\* #notes.join(linebreak())])}
+  }
+  context{
+    if query(footnote).len()>(if has-note{1}else{0}){
+      set page(columns:1)
+      front
+      front-note()
+    }else{
+    place(top,scope:"parent",float:true,front)
+      front-note()
+    }
+  }
   set figure(numbering:"1",gap:4pt)
   set figure.caption(separator:h(.8em))
   show figure.where(kind:image):set figure(supplement:[图])

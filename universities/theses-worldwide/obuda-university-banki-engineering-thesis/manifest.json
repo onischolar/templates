@@ -1,0 +1,137 @@
+{
+  "id": "obuda-university-banki-engineering-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "hu-HU",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "欧布达大学班基工程学院学位论文",
+    "en": "Óbuda University Bánki Faculty Engineering Theses"
+  },
+  "description": {
+    "zh": "适用于欧布达大学班基·多纳特机械与安全工程学院本科、硕士学位论文。OniScholar 社区模板。",
+    "en": "For BSc and MSc theses at Óbuda University’s Bánki Donát Faculty of Mechanical and Safety Engineering. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "A szakdolgozat és diplomamunka formai követelménye, 2026.12.09",
+    "url": "https://bgk.uni-obuda.hu/wp-content/uploads/2026/12/A-szakdolgozat-es-diplomamunka-formai-kovetelmenye_2026.12.09.docx"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Select BSc or MSc. Put authorised logo in logo and a faint watermark image in cover-emblem if available.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "default": "bachelor",
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "BSc thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "MSc thesis"
+        }
+      }
+    },
+    "registration": {
+      "type": "string",
+      "label": {
+        "zh": "学籍号",
+        "en": "Registration number"
+      },
+      "description": "Enter the student record number (törzskönyvi szám).",
+      "setup": true
+    },
+    "neptun": {
+      "type": "string",
+      "label": {
+        "zh": "Neptun 代码",
+        "en": "Neptun code"
+      },
+      "description": "Enter the candidate’s Neptun code for the declaration.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Enter the year printed on the cover, for example 2026.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter date of signing the declaration, for example 2026.12.09.",
+      "setup": true
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用",
+        "en": "AI use"
+      },
+      "description": "Choose whether AI was used; if used, list tools in the ai-tools slot after references.",
+      "setup": true,
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "no": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "logo",
+    "cover-emblem",
+    "assignment",
+    "declaration",
+    "introduction",
+    "body",
+    "abstract",
+    "abstract-en",
+    "bibliography",
+    "ai-tools",
+    "abbreviations",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "registration",
+      "neptun",
+      "submission_date"
+    ],
+    "privateSlots": [
+      "assignment",
+      "declaration",
+      "ai-tools"
+    ]
+  }
+}

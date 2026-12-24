@@ -86,10 +86,21 @@
       })
     })
   }
-  place(top,scope:"parent",float:true,clearance:pitch,front)
+  let front-note()={
   if fund{
     footnote(numbering:n=>[],[\* 基金项目：#g("funding")])
     counter(footnote).update(0)
+  }
+  }
+  context{
+    if query(footnote).len()>(if fund{1}else{0}){
+      set page(columns:1)
+      front
+      front-note()
+    }else{
+    place(top,scope:"parent",float:true,clearance:pitch,front)
+      front-note()
+    }
   }
   set figure(numbering:"1",gap:5pt)
   set figure.caption(separator:h(.8em))

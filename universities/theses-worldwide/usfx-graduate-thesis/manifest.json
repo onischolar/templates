@@ -1,0 +1,188 @@
+{
+  "id": "usfx-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-BO",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "丘基萨卡圣方济各萨维尔皇家大学研究生论文",
+    "en": "Universidad San Francisco Xavier de Chuquisaca Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于丘基萨卡圣方济各萨维尔皇家大学硕士、博士学位论文及文章式论文。OniScholar 社区模板。",
+    "en": "For master’s and doctoral theses, graduate research work and article-format theses at USFX. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Guía de estructura y formato de trabajos de modalidad de graduación posgradual, OIN-ACDM-006 versión 1, marzo 2025",
+    "url": "https://usfx.bo/Documentos/GUIA_DE_ESTRUCTURA_Y_FORMATO_DE_TRABAJOS_DE_MOD_DE_GRADUACION_POSGRADUAL_2025.pdf"
+  },
+  "params": {
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Choose the official graduation mode; article-format work follows the approved article structure within the main chapters.",
+      "setup": true,
+      "options": [
+        "master-thesis",
+        "master-work",
+        "master-article",
+        "doctor",
+        "doctor-article"
+      ],
+      "optionLabels": {
+        "master-thesis": {
+          "zh": "硕士学位论文",
+          "en": "Tesis de grado"
+        },
+        "master-work": {
+          "zh": "硕士研究论文",
+          "en": "Trabajo de grado"
+        },
+        "master-article": {
+          "zh": "硕士文章式论文",
+          "en": "Tesis de grado formato artículo"
+        },
+        "doctor": {
+          "zh": "博士学位论文",
+          "en": "Tesis doctoral"
+        },
+        "doctor-article": {
+          "zh": "博士文章式论文",
+          "en": "Tesis doctoral formato artículo"
+        }
+      },
+      "default": "master-thesis"
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose the Times-style serif or Arial-style sans serif allowed by CEPI.",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Times-style serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Arial-style sans"
+        }
+      },
+      "default": "serif"
+    },
+    "paragraph": {
+      "type": "string",
+      "label": {
+        "zh": "段落方式",
+        "en": "Paragraph separation"
+      },
+      "description": "Choose the official extra spacing or 1.27 cm first-line indent, used consistently.",
+      "setup": true,
+      "options": [
+        "spacing",
+        "indent"
+      ],
+      "optionLabels": {
+        "spacing": {
+          "zh": "段间空白",
+          "en": "Extra paragraph spacing"
+        },
+        "indent": {
+          "zh": "段首缩进",
+          "en": "First-line indent"
+        }
+      },
+      "default": "spacing"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the official programme name. Add the authorised USFX imagotype with alt text in Cover Logo.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Tutor"
+      },
+      "description": "Enter the degree abbreviation and full tutor name, e.g. Dr. Elena Garcia.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-tutor"
+      },
+      "description": "Doctoral modes: enter the academic title abbreviation and full co-tutor name if applicable."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission, e.g. 2026.",
+      "setup": true
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the presentation month and year, e.g. Diciembre de 2026.",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter three to seven keywords separated by semicolons for the English abstract."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "declaration",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "declaration",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

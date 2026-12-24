@@ -1,0 +1,286 @@
+{
+  "id": "ufv-academic-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "requires": "0.18.4",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "维索萨联邦大学学位论文",
+    "en": "Universidade Federal de Viçosa Academic Thesis"
+  },
+  "description": {
+    "zh": "适用于维索萨联邦大学本科结业论文、硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For undergraduate final papers, master’s dissertations, and doctoral theses at Universidade Federal de Viçosa. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Normalização de trabalhos acadêmicos (UFV), 2026-2; NBR 14724:2025, NBR 6023:2025, NBR 10520:2023",
+    "url": "https://www.bbt.ufv.br/wp-content/uploads/2026/08/NORMALIZACAO-DE-TRABALHOS-ACADEMICOS_UFV_2026-2.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree type.",
+      "setup": true,
+      "options": [
+        "tcc",
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "tcc": {
+          "zh": "本科",
+          "en": "Undergraduate (TCC)"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Body font"
+      },
+      "description": "Select the permitted serif or sans-serif typeface.",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif"
+        }
+      },
+      "default": "serif"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the official undergraduate or postgraduate programme name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year, e.g. 2026.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Adviser"
+      },
+      "description": "Enter the full name of your adviser.",
+      "setup": true
+    },
+    "co_supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisers"
+      },
+      "description": "Enter the names of any co-advisers."
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Override the standard degree wording, e.g. Licenciado em História."
+    },
+    "nature_note": {
+      "type": "string",
+      "label": {
+        "zh": "论文性质",
+        "en": "Nature of work"
+      },
+      "description": "Override the title-page statement for your programme, joint supervision or other approved wording."
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the official approval date, e.g. 10 de dezembro de 2026."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee"
+      },
+      "description": "Enter undergraduate examiners, separated with semicolons."
+    },
+    "bibliographic_author": {
+      "type": "string",
+      "label": {
+        "zh": "书目作者名",
+        "en": "Bibliographic author"
+      },
+      "description": "Enter surname in capitals followed by given names, e.g. SILVA, Ana Maria. Insert the library-supplied catalog card in the catalog slot."
+    },
+    "date_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文日期",
+        "en": "Portuguese date"
+      },
+      "description": "Enter the Portuguese date for the abstract reference, e.g. fevereiro de 2026."
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文日期",
+        "en": "English date"
+      },
+      "description": "Enter the English date for the abstract reference, e.g. February 2026."
+    },
+    "title_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Enter the Portuguese title for the abstract if the manuscript is in English."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English translation for the abstract reference."
+    },
+    "capes_support": {
+      "type": "string",
+      "label": {
+        "zh": "CAPES 资助",
+        "en": "CAPES support"
+      },
+      "description": "Select Yes only if the work received CAPES support; the required acknowledgment is then printed.",
+      "options": [
+        "unset",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      },
+      "default": "unset"
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "打印方式",
+        "en": "Print mode"
+      },
+      "description": "Select one-sided or double-sided printing for TCC. Master’s and doctoral work always remains one-sided.",
+      "options": [
+        "recto",
+        "duplex"
+      ],
+      "optionLabels": {
+        "recto": {
+          "zh": "单面",
+          "en": "One-sided"
+        },
+        "duplex": {
+          "zh": "双面",
+          "en": "Double-sided (TCC only)"
+        }
+      },
+      "default": "recto",
+      "setup": false
+    },
+    "other_keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter the English keywords separated by semicolons, ending with a period."
+    },
+    "other_keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Enter the Portuguese keywords separated by semicolons, ending with a period."
+    }
+  },
+  "slotOrder": [
+    "catalog",
+    "errata",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisors",
+      "committee",
+      "bibliographic_author",
+      "nature_note",
+      "defence_date"
+    ],
+    "privateSlots": [
+      "catalog",
+      "approval",
+      "dedication",
+      "acknowledgements",
+      "epigraph"
+    ]
+  }
+}

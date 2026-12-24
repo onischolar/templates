@@ -1,0 +1,218 @@
+{
+  "id": "moldova-state-university-mathematics-informatics-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ro-MD",
+  "citationStyle": "iso690-numeric-en",
+  "name": {
+    "zh": "摩尔多瓦国立大学数学与信息学院学位论文",
+    "en": "Moldova State University Mathematics and Informatics Thesis"
+  },
+  "description": {
+    "zh": "适用于摩尔多瓦国立大学数学与信息学院年度、本科与硕士论文，支持罗语、俄语与英语。OniScholar 社区模板。",
+    "en": "For Moldova State University Faculty of Mathematics and Informatics year, bachelor and master theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Ghid metodic pentru elaborarea tezelor de an, de licență și de master (Editura USM 2024; ISBN 978-9975-62-686-6)",
+    "url": "https://fmi.usm.md/wp-content/uploads/2025/02/bragaru_ungureanu_teze-de-an-licenta-master_r4_ro.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Choose the thesis type.",
+      "setup": true,
+      "options": [
+        "year",
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "year": {
+          "zh": "年度论文",
+          "en": "Year thesis"
+        },
+        "bachelor": {
+          "zh": "本科论文",
+          "en": "Bachelor thesis"
+        },
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        }
+      },
+      "default": "master"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Select the department responsible for the defence.",
+      "setup": true,
+      "options": [
+        "informatics",
+        "mathematics"
+      ],
+      "optionLabels": {
+        "informatics": {
+          "zh": "计算机科学",
+          "en": "Informatics"
+        },
+        "mathematics": {
+          "zh": "数学",
+          "en": "Mathematics"
+        }
+      },
+      "default": "informatics"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study programme"
+      },
+      "description": "Enter the programme code and full name in the manuscript language.",
+      "setup": true
+    },
+    "programme_ro": {
+      "type": "string",
+      "label": {
+        "zh": "罗语专业",
+        "en": "Romanian programme"
+      },
+      "description": "Enter the programme code and name in Romanian for the parallel cover and annotation."
+    },
+    "title_ro": {
+      "type": "string",
+      "label": {
+        "zh": "罗语题名",
+        "en": "Romanian title"
+      },
+      "description": "Enter the Romanian title for the first cover for non-Romanian theses."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title for the English annotation."
+    },
+    "name_ro": {
+      "type": "string",
+      "label": {
+        "zh": "罗语姓名",
+        "en": "Romanian author name"
+      },
+      "description": "Enter surname and given name in Romanian or Latin script if the primary name is in Cyrillic."
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department head"
+      },
+      "description": "Enter the department head’s name and academic title.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Scientific supervisor"
+      },
+      "description": "Enter the supervisor’s name and academic title.",
+      "setup": true
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Group"
+      },
+      "description": "Enter the student group, e.g. I-123."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission, e.g. 2026.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Statement date"
+      },
+      "description": "Enter the date on which you will sign the declaration."
+    },
+    "year_cover": {
+      "type": "string",
+      "label": {
+        "zh": "年度论文封面",
+        "en": "Year thesis cover"
+      },
+      "description": "For Russian or English year theses only, the faculty permits a single bilingual title page.",
+      "options": [
+        "dual",
+        "single"
+      ],
+      "optionLabels": {
+        "dual": {
+          "zh": "双封面",
+          "en": "Two title pages"
+        },
+        "single": {
+          "zh": "单封面",
+          "en": "Single bilingual title page"
+        }
+      },
+      "default": "dual"
+    },
+    "keywords_ro": {
+      "type": "string",
+      "label": {
+        "zh": "罗语关键词",
+        "en": "Romanian keywords"
+      },
+      "description": "Enter Romanian annotation keywords separated by commas."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-ro",
+    "abstract-en",
+    "abstract-structure",
+    "abstract-ro-structure",
+    "abstract-en-structure",
+    "abbreviations",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "name_ro",
+      "head",
+      "advisor",
+      "group",
+      "date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

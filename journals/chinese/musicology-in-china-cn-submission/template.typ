@@ -58,7 +58,7 @@
     }
   }
   context{
-    if measure(front,width:453pt).height+measure(bio,width:220pt).height < 535pt{
+    if query(footnote).len()==0 and measure(front,width:453pt).height+measure(bio,width:220pt).height < 535pt{
       place(top,scope:"parent",float:true,clearance:24pt,front)
       if has(bio){place(bottom,scope:"parent",float:true,clearance:12pt,
         block(width:100%,align(right,block(width:49%,bio))))}

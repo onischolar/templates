@@ -1,0 +1,161 @@
+{
+  "id": "university-of-dar-es-salaam-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "name": {
+    "zh": "达累斯萨拉姆大学硕博士学位论文",
+    "en": "University of Dar es Salaam Graduate Theses and Dissertations"
+  },
+  "description": {
+    "zh": "适用于达累斯萨拉姆大学硕士及博士学位论文（英国英语）。OniScholar 社区模板。",
+    "en": "For master’s and doctoral theses and dissertations at the University of Dar es Salaam in British English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "General Regulations and Guidelines for Postgraduate Programmes, April 2018, section 14 and Appendix V (current official DPGS format page)",
+    "url": "https://www.udsm.ac.tz/sites/default/files/2025-12/General%20Regulations%20and%20Guidelines%20for%20Postgraduate%20Programmes%202018.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位论文类型",
+        "en": "Degree type"
+      },
+      "description": "Select master or doctorate, thesis by research or coursework dissertation.",
+      "setup": true,
+      "options": [
+        "master-dissertation",
+        "master-thesis",
+        "doctoral-dissertation",
+        "doctoral-thesis"
+      ],
+      "default": "master-dissertation",
+      "optionLabels": {
+        "master-dissertation": {
+          "zh": "硕士课程型论文",
+          "en": "Master’s dissertation"
+        },
+        "master-thesis": {
+          "zh": "硕士研究型论文",
+          "en": "Master’s thesis"
+        },
+        "doctoral-dissertation": {
+          "zh": "博士课程型论文",
+          "en": "Doctoral dissertation"
+        },
+        "doctoral-thesis": {
+          "zh": "博士研究型论文",
+          "en": "Doctoral thesis"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Full degree name"
+      },
+      "description": "Enter the degree title, e.g. Master of Science (Marine Biology).",
+      "setup": true
+    },
+    "short_degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Short degree name"
+      },
+      "description": "Enter the cover degree abbreviation, e.g. M.Sc. (Marine Biology).",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter subtitle in title case if applicable.",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Completion date"
+      },
+      "description": "Enter month and year of final corrections.",
+      "setup": true
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "提交阶段",
+        "en": "Submission stage"
+      },
+      "description": "Select examination (initial) or acceptance (final).",
+      "setup": true,
+      "options": [
+        "examination",
+        "acceptance"
+      ],
+      "default": "examination",
+      "optionLabels": {
+        "examination": {
+          "zh": "送审",
+          "en": "For examination"
+        },
+        "acceptance": {
+          "zh": "最终接受",
+          "en": "For acceptance"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the first supervisor’s full name.",
+      "setup": false
+    },
+    "supervisor_2": {
+      "type": "string",
+      "label": {
+        "zh": "第二指导教师",
+        "en": "Second supervisor"
+      },
+      "description": "Enter second supervisor name if applicable.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "certification",
+    "declaration",
+    "copyright",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "abstract",
+    "abstract-sw",
+    "accompanying-material",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "supervisor_2"
+    ],
+    "privateSlots": [
+      "certification",
+      "declaration",
+      "copyright",
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

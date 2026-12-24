@@ -1,0 +1,119 @@
+{
+  "id": "uab-alba-iulia-filse-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ro-RO",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "阿尔巴尤利亚1918年12月1日大学教育系学位论文",
+    "en": "1 Decembrie 1918 University of Alba Iulia Educational Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于阿尔巴尤利亚1918年12月1日大学历史、文学与教育科学学院教师教育系本科和硕士学位论文。OniScholar 社区模板。",
+    "en": "For bachelor’s and master’s theses of the teacher training department at 1 Decembrie 1918 University of Alba Iulia. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Ghid de elaborare și prezentare a lucrării de licență și disertație, 2025 (published PDF January 2026), FILSE DPPD",
+    "url": "https://www.uab.ro/media/documente/Ghid_licenta_disertatie_2025_-_ultimate.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Choose the bachelor’s or master’s final dissertation.",
+      "setup": true,
+      "default": "bachelor",
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Lucrare de licență"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Lucrare de disertație"
+        }
+      }
+    },
+    "specialization": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialization"
+      },
+      "description": "Enter the official specialization, e.g. Management educațional.",
+      "setup": true
+    },
+    "study_form": {
+      "type": "string",
+      "label": {
+        "zh": "学习方式",
+        "en": "Study mode"
+      },
+      "description": "Choose daytime or distance learning.",
+      "setup": true,
+      "default": "ZI",
+      "options": [
+        "ZI",
+        "ID"
+      ],
+      "optionLabels": {
+        "ZI": {
+          "zh": "全日制",
+          "en": "ZI – Daytime"
+        },
+        "ID": {
+          "zh": "远程",
+          "en": "ID – Distance learning"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Scientific supervisor"
+      },
+      "description": "Enter the academic titles and full supervisor name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission, e.g. 2026.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "abstract",
+    "abstract-en",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  }
+}

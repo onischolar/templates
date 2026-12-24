@@ -1,0 +1,247 @@
+{
+  "id": "university-of-presov-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "sk-SK",
+  "requires": "0.18.4",
+  "citationStyle": "iso690-author-date-sk",
+  "name": {
+    "zh": "普雷绍夫大学学位论文",
+    "en": "University of Prešov Theses"
+  },
+  "description": {
+    "zh": "适用于普雷绍夫大学本科、硕士、博士和 Rigorosum 资格论文。OniScholar 社区模板。",
+    "en": "For Bachelor, Master, Doctoral and Rigorosum theses at the University of Prešov. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Smernica o náležitostiach záverečných prác (effective 24 March 2025) and official library sample pages",
+    "url": "https://www.unipo.sk/public/media/0190/Smernica_ZP_2025_2025_03_17.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位论文类型",
+        "en": "Typ práce"
+      },
+      "description": "Select the thesis type specified by the university.",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor",
+        "rigor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bakalárska práca"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Diplomová práca"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Dizertačná práca"
+        },
+        "rigor": {
+          "zh": "Rigorosum 资格论文",
+          "en": "Rigorózna práca"
+        }
+      },
+      "default": "master",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Fakulta"
+      },
+      "description": "Enter the official faculty or university-wide unit.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "学习项目",
+        "en": "Študijný program"
+      },
+      "description": "Enter the official study programme.",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Študijný odbor"
+      },
+      "description": "Enter the official field of study.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "Školiace pracovisko"
+      },
+      "description": "Enter the supervising department or institute.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Školiteľ"
+      },
+      "description": "Enter the supervisor’s full name with academic titles.",
+      "setup": true
+    },
+    "consultant": {
+      "type": "string",
+      "label": {
+        "zh": "协助导师",
+        "en": "Konzultant"
+      },
+      "description": "Enter the designated consultant if appointed."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Rok"
+      },
+      "description": "Enter the year of submission, e.g. 2026.",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "提交地点",
+        "en": "Miesto"
+      },
+      "description": "Enter place of submission.",
+      "default": "Prešov"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Podnázov"
+      },
+      "description": "Enter a subtitle if applicable."
+    },
+    "faculty_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学术院名",
+        "en": "Faculty (EN)"
+      },
+      "description": "Enter the approved English faculty name."
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文培养单位",
+        "en": "Department (EN)"
+      },
+      "description": "Enter the approved English department or institute name."
+    },
+    "faculty_abbr": {
+      "type": "string",
+      "label": {
+        "zh": "学院缩写",
+        "en": "Skratka fakulty"
+      },
+      "description": "Enter the official abbreviated faculty name, e.g. FF PU."
+    },
+    "author_sort": {
+      "type": "string",
+      "label": {
+        "zh": "书目作者姓名",
+        "en": "Meno v bibliografii"
+      },
+      "description": "Enter the author’s surname and given name, including titles, e.g. NOVÁK, Peter."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Dátum odovzdania"
+      },
+      "description": "Enter the actual date of submission, e.g. 14. 4. 2026."
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "人工智能使用",
+        "en": "Použitie AI"
+      },
+      "description": "Select the truthful AI usage declaration; leave undecided until confirmed.",
+      "options": [
+        "unknown",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "unknown": {
+          "zh": "未选择",
+          "en": "Nevybrané"
+        },
+        "no": {
+          "zh": "未使用",
+          "en": "Nepoužil(a)"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Použil(a)"
+        }
+      },
+      "default": "unknown",
+      "setup": false
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用说明",
+        "en": "Vyhlásenie AI"
+      },
+      "description": "State the actual tool, purpose and verified use; cite where required."
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "国际十进分类号",
+        "en": "MDT / UDC"
+      },
+      "description": "Optional Universal Decimal Classification code."
+    }
+  },
+  "slotOrder": [
+    "assignment",
+    "declaration",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "glossary",
+    "introduction",
+    "body",
+    "conclusion",
+    "resume",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "consultant",
+      "author_sort"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "assignment"
+    ]
+  }
+}

@@ -71,9 +71,20 @@
       })
     }
   }
-  place(top,scope:"parent",float:true,clearance:pitch,front)
+  let front-note()={
   if not meta.is_blind and g("funding")!=""{
     footnote(numbering:fund-mark,[#super("*") #g("funding")])
+  }
+  }
+  context{
+    if query(footnote).len()>(if not meta.is_blind and g("funding")!=""{1}else{0}){
+      set page(columns:1)
+      front
+      front-note()
+    }else{
+    place(top,scope:"parent",float:true,clearance:pitch,front)
+      front-note()
+    }
   }
   set figure(numbering:"1",gap:5pt)
   set figure.caption(separator:h(.8em))

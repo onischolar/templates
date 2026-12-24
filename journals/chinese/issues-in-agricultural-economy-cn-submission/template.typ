@@ -45,7 +45,7 @@
    let n=if x.numbering==none {[]} else {numbering(x.numbering,..counter(heading).at(x.location()))}
    if j < 2{
     let h=face([#n#x.body],if j==0{12pt}else{10.5pt},if j==0{zh-kai}else{zh-sans},weight:if j==0{"regular"}else{"bold"})
-    if j==0 and counter(heading).at(x.location()).first()==1{
+    if j==0 and counter(heading).at(x.location()).first()==1 and query(footnote).len()==0{
      place(top+center,scope:"parent",float:true,clearance:5.5pt,block(width:100%,align(center,h)))
     }else{block(width:100%,sticky:true,above:6.5pt,below:5.5pt,{
      set par(first-line-indent:0pt,justify:false)
@@ -104,7 +104,7 @@
  let front=()
  if p(f("funding")){front.push([项目来源：#f("funding")])}
  if corr!=none{front.push([#corr.name 为本文通讯作者])}
- place(top,scope:"parent",float:true,clearance:0pt,{
+ let front-matter={
  v(39pt)
  pa([#face(meta.title,24pt,zh-kai)#if not meta.is_blind and front.len()>0{super("*")}])
  if p(f("subtitle")){v(7pt);pa(face(f("subtitle"),14pt,zh-fangsong))}
@@ -122,13 +122,25 @@
   if meta.keywords_list.len()>0{par([#black[关键词：]#meta.keywords_list.join("；")])}
  }
  v(8pt)
- })
- if not meta.is_blind and front.len()>0{place(bottom,scope:"parent",float:true,clearance:5pt,block(width:100%,{
+ }
+ let front-note()={
+  if not meta.is_blind and front.len()>0{place(bottom,scope:"parent",float:true,clearance:5pt,block(width:100%,{
    set text(font:zh-serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
    set par(first-line-indent:0pt,leading:3.8pt,spacing:3.8pt,justify:false)
    line(length:34%,stroke:.36pt);v(2.4pt)
    [#text("*",size:6.5pt)#h(.65em)#front.join([；])]
   }))}
+ }
+ context{
+  if query(footnote).len()>0{
+   set page(columns:1)
+   front-matter
+   front-note()
+  }else{
+   place(top,scope:"parent",float:true,clearance:0pt,front-matter)
+   front-note()
+  }
+ }
  {
   {
    show footnote:q=>{

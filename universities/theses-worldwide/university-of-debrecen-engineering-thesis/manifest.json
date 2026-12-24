@@ -1,0 +1,134 @@
+{
+  "id": "university-of-debrecen-engineering-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "hu-HU",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "德布勒森大学工程学院学位论文",
+    "en": "University of Debrecen Faculty of Engineering Thesis"
+  },
+  "description": {
+    "zh": "适用于德布勒森大学工程学院本科、硕士和专业进修学位论文。OniScholar 社区模板。",
+    "en": "For the University of Debrecen Faculty of Engineering BSc, MSc and postgraduate specialisation theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "SZAKDOLGOZAT / DIPLOMAMUNKA FORMAI KÖVETELMÉNY, 2025 április",
+    "url": "https://epito.unideb.hu/sites/default/files/inline-files/DE-MK_dolgozat_formai-kovetelmeny_0.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree programme level.",
+      "setup": true,
+      "options": [
+        "bsc",
+        "msc",
+        "postgraduate"
+      ],
+      "optionLabels": {
+        "bsc": {
+          "zh": "本科",
+          "en": "BSc"
+        },
+        "msc": {
+          "zh": "硕士",
+          "en": "MSc"
+        },
+        "postgraduate": {
+          "zh": "专业进修",
+          "en": "Postgraduate specialisation"
+        }
+      },
+      "default": "bsc"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the full programme name in the language of your thesis.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year, e.g. 2026.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Neptun code"
+      },
+      "description": "Enter your Neptun code for the internal and printed submission only.",
+      "setup": true
+    },
+    "archive_mode": {
+      "type": "string",
+      "label": {
+        "zh": "存档版本",
+        "en": "Archive version"
+      },
+      "description": "Choose public DEA if the thesis must omit the task sheet, declarations and Neptun code.",
+      "options": [
+        "internal",
+        "public"
+      ],
+      "optionLabels": {
+        "internal": {
+          "zh": "校内提交",
+          "en": "Internal submission"
+        },
+        "public": {
+          "zh": "公开存档",
+          "en": "Public DEA deposit"
+        }
+      },
+      "default": "internal"
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the date of signing, e.g. 24/12/2026."
+    }
+  },
+  "slotOrder": [
+    "task-sheet",
+    "declaration",
+    "abstract",
+    "abstract-hu",
+    "abstract-en",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "programme",
+      "date"
+    ],
+    "privateSlots": [
+      "task-sheet",
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

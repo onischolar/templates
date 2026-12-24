@@ -58,7 +58,7 @@
     if counter(page).get().first()==1 and has(notes){notes}
   })
   context{
-    if measure(front,width:482pt).height>625pt{
+    if query(footnote).len()>0 or measure(front,width:482pt).height>625pt{
       set page(columns:1)
       front
     }else{

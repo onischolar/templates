@@ -75,7 +75,7 @@
     if named and has(g("funding_en")){row([Fund program: #g("funding_en")],font:latin-serif,size:9pt,pitch:15pt)}
   })
   context{
-    if measure(front,width:481.9pt).height>635pt{
+    if query(footnote).len()>0 or measure(front,width:481.9pt).height>635pt{
       set page(columns:1)
       front
     }else{place(top,scope:"parent",float:true,clearance:8pt,front)}

@@ -59,7 +59,7 @@
     })
   }else{[]}
   context{
-    if measure(front,width:481.9pt).height+measure(notes,width:481.9pt).height>620pt{
+    if query(footnote).len()>0 or measure(front,width:481.9pt).height+measure(notes,width:481.9pt).height>620pt{
       set page(columns:1)
       if has(notes){place(bottom,float:true,clearance:12pt,notes)}
       front

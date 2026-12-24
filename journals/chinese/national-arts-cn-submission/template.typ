@@ -154,7 +154,7 @@
   // A columns() element yields full-width notes but can defer short notes a
   // page and collide with restarted circled numbers on multi-page manuscripts.
   context{
-    if measure(front,width:width).height>510pt{
+    if query(footnote).len()>0 or measure(front,width:width).height>510pt{
       set page(..frame,columns:1)
       front
     }else{

@@ -1,0 +1,203 @@
+{
+  "id": "university-of-ibadan-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-NG",
+  "citationStyle": "harvard-university-of-leeds",
+  "name": {
+    "zh": "伊巴丹大学硕博士学位论文",
+    "en": "University of Ibadan Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于伊巴丹大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s dissertations and doctoral theses at the University of Ibadan. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Guidelines for Writing Theses and Dissertations and UIMS, revised edition May 2023",
+    "url": "https://pgcollege.ui.edu.ng/forms/MANUALOFSTYLE.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the master’s dissertation or doctoral thesis.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s dissertation"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral thesis"
+        }
+      },
+      "default": "master"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official award name, e.g. Master of Science or Doctor of Philosophy.",
+      "setup": true
+    },
+    "study_mode": {
+      "type": "string",
+      "label": {
+        "zh": "学习方式",
+        "en": "Study mode"
+      },
+      "description": "Select full-time or part-time candidate title-page format.",
+      "setup": true,
+      "options": [
+        "full",
+        "part"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全日制",
+          "en": "Full-time"
+        },
+        "part": {
+          "zh": "非全日制",
+          "en": "Part-time"
+        }
+      },
+      "default": "full"
+    },
+    "qualification": {
+      "type": "string",
+      "label": {
+        "zh": "已有学历",
+        "en": "Qualification"
+      },
+      "description": "Enter your existing degrees and awarding institutions.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Matric number"
+      },
+      "description": "Enter the University matriculation number.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the department’s official name, e.g. History.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official faculty name, e.g. Arts.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "Enter the submission month and year, e.g. May 2026.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s full name and title.",
+      "setup": true
+    },
+    "supervisor_details": {
+      "type": "string",
+      "label": {
+        "zh": "导师资料",
+        "en": "Supervisor details"
+      },
+      "description": "Enter qualifications, designation, department and institution; use separate lines as needed."
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the co-supervisor’s name and title, if applicable."
+    },
+    "cosupervisor_details": {
+      "type": "string",
+      "label": {
+        "zh": "副导师资料",
+        "en": "Co-supervisor details"
+      },
+      "description": "Enter academic qualifications and institutional details if applicable."
+    },
+    "external_institution": {
+      "type": "string",
+      "label": {
+        "zh": "外部单位",
+        "en": "External institution"
+      },
+      "description": "Enter the full institutional address if the degree research was carried out elsewhere."
+    },
+    "award_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Award date"
+      },
+      "description": "Leave blank until the Postgraduate College confirms the award; the Secretary signs the flyleaf."
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "glossary",
+    "symbols",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "qualification",
+      "student_id",
+      "supervisor",
+      "supervisor_details",
+      "cosupervisor",
+      "cosupervisor_details",
+      "external_institution",
+      "award_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

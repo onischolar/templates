@@ -141,32 +141,27 @@
   }
   set math.equation(numbering:"(1)",supplement:[式],number-align:right)
   set footnote(numbering:n=>numbering("①",n))
-  show footnote: f=>context{
-    let pos=f.location()
-    let idx=query(footnote).position(x=>x.location()==pos)
-    let tag=label("jcad-note-"+str(if idx==none{0}else{idx}))
-    let order=counter(footnote).at(pos).first()
-    let mark=numbering("①",calc.max(1,order))
-    link(tag,super(mark))
-    place(bottom+left,scope:"parent",float:true,clearance:4pt,block(width:100%,{
-      set text(font:face,size:8pt,top-edge:1em,bottom-edge:0pt)
-      set par(first-line-indent:0pt,leading:7.4pt,spacing:7.4pt,justify:true)
-      if order==1{line(length:29mm,stroke:.5pt);v(2pt)}
-      [#metadata(none)#tag]
-      [#link(pos,mark) #f.body]
-    }))
-  }
-  set footnote.entry(separator:[],clearance:0pt,gap:0pt,indent:0pt)
-  show footnote.entry:_=>[]
+  set footnote.entry(separator:line(length:29mm,stroke:.5pt),clearance:4pt,gap:2pt,indent:0pt)
+  show footnote.entry:set text(font:face,size:8pt,top-edge:1em,bottom-edge:0pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:7.4pt,spacing:7.4pt,justify:true)
   let theorem=(Theorem:"定理",Definition:"定义",Lemma:"引理",Proof:"证明",Proposition:"命题",Corollary:"推论",Algorithm:"算法")
   show figure.where(kind:"theorem").or(figure.where(kind:"definition"),figure.where(kind:"lemma"),figure.where(kind:"proof"),figure.where(kind:"proposition"),figure.where(kind:"corollary"),figure.where(kind:"algorithm")):it=>{
     show regex("^(Theorem|Definition|Lemma|Proof|Proposition|Corollary|Algorithm)"):t=>text(theorem.at(t.text),font:hei,weight:"bold")
     it
   }
-  if measure(front(),width:480.25pt).height < 510pt{
-    place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,front()))
-  }else{set page(columns:1);front()}
-  if under{place(bottom,scope:"parent",float:true,clearance:6pt,block(width:100%,{line(length:29mm,stroke:.5pt);v(3pt);foot()}))}
+  let front-note()={
+    if under{place(bottom,scope:"parent",float:true,clearance:6pt,block(width:100%,{line(length:29mm,stroke:.5pt);v(3pt);foot()}))}
+  }
+  context{
+    if query(footnote).len()==0 and measure(front(),width:480.25pt).height < 510pt{
+      place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,front()))
+      front-note()
+    }else{
+      set page(columns:1)
+      front()
+      front-note()
+    }
+  }
   slots.body
   if not blind and s("acknowledgements")!=[]{block(sticky:true,middle([致谢],font:hei,fs:14pt,weight:"bold"));s("acknowledgements")}
   if (slots.at("bibliography",default:none) not in (none,[],[ ])){

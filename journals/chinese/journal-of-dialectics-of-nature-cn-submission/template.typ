@@ -111,7 +111,7 @@
     })
   }else{[]}
   context{
-    if oni-exceeds-page([#front #notes #v(12pt)]){
+    if query(footnote).len()>0 or oni-exceeds-page([#front #notes #v(12pt)]){
       set page(columns:1)
       front
       if notes!=[]{notes}

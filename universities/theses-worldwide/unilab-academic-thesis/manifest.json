@@ -1,0 +1,286 @@
+{
+  "id": "unilab-academic-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "requires": "0.18.4",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "国际葡语非裔巴西融合大学学位论文",
+    "en": "Unilab Academic Thesis"
+  },
+  "description": {
+    "zh": "适用于国际葡语非裔巴西融合大学本科结业、硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For undergraduate final papers, master’s dissertations, and doctoral theses at Universidade da Integração Internacional da Lusofonia Afro-Brasileira. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Sibiuni, Manual de normalização de trabalhos acadêmicos da Unilab, 2ª ed. 2025 (revised and expanded), and official Word model linked on p. 9",
+    "url": "https://unilab.edu.br/wp-content/uploads/2025/10/Manual-de-normalizacao-de-trabalhos-academicos-da-Unilab-ago-2025-1.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree type.",
+      "setup": true,
+      "options": [
+        "tcc",
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "tcc": {
+          "zh": "本科",
+          "en": "Undergraduate (TCC)"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "tcc"
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Body font"
+      },
+      "description": "Choose one of the permitted serif or sans-serif designs.",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif"
+        }
+      },
+      "default": "serif"
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Institute"
+      },
+      "description": "Enter the official institute name, e.g. Instituto de Humanidades.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the official course or postgraduate programme.",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter the campus city, e.g. Redenção.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of deposit, e.g. 2026.",
+      "setup": true
+    },
+    "qualification": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Qualification"
+      },
+      "description": "Enter the full degree name, e.g. Bacharel em Administração Pública."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle, if applicable."
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Adviser"
+      },
+      "description": "Enter the full name. Use the logo slot to insert the official Unilab logo, and catalog for the library-issued catalog card.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-adviser"
+      },
+      "description": "Enter the name of any co-adviser."
+    },
+    "nature_note": {
+      "type": "string",
+      "label": {
+        "zh": "论文性质",
+        "en": "Nature of work"
+      },
+      "description": "Override the title-page statement if your programme requires different wording."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Approval date"
+      },
+      "description": "Enter approval date, e.g. 20/12/2026."
+    },
+    "supervisor_institution": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Adviser affiliation"
+      },
+      "description": "Enter the adviser’s institution if different from Unilab."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Examining board"
+      },
+      "description": "Enter each examiner as name | institution; separate multiple examiners by semicolons."
+    },
+    "abstract_language": {
+      "type": "string",
+      "label": {
+        "zh": "外文摘要语言",
+        "en": "Foreign abstract language"
+      },
+      "description": "Select the language of the required foreign abstract.",
+      "options": [
+        "en",
+        "es",
+        "fr",
+        "other"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        },
+        "es": {
+          "zh": "西班牙文",
+          "en": "Spanish"
+        },
+        "fr": {
+          "zh": "法文",
+          "en": "French"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      },
+      "default": "en"
+    },
+    "foreign_abstract_label": {
+      "type": "string",
+      "label": {
+        "zh": "外文摘要标题",
+        "en": "Foreign abstract title"
+      },
+      "description": "Enter the official title in another approved language."
+    },
+    "foreign_keyword_label": {
+      "type": "string",
+      "label": {
+        "zh": "外文关键词标题",
+        "en": "Foreign keyword label"
+      },
+      "description": "Enter the keyword heading in the selected other language."
+    },
+    "other_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "外文关键词",
+        "en": "Foreign-language keywords"
+      },
+      "description": "Enter the foreign keywords in lowercase, separated by semicolons and ending with a period."
+    },
+    "other_keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Enter Portuguese keywords in lowercase, separated by semicolons and ending with a period."
+    },
+    "extra_abstract_title": {
+      "type": "string",
+      "label": {
+        "zh": "额外摘要标题",
+        "en": "Extra abstract title"
+      },
+      "description": "Enter the heading for a second foreign-language abstract."
+    }
+  },
+  "slotOrder": [
+    "logo",
+    "catalog",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abstract-extra",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "supervisor_institution",
+      "committee",
+      "approval_date",
+      "nature_note"
+    ],
+    "privateSlots": [
+      "catalog",
+      "approval",
+      "dedication",
+      "acknowledgements",
+      "epigraph"
+    ]
+  }
+}

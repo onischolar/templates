@@ -1,0 +1,171 @@
+{
+  "id": "university-of-szczecin-efz-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pl-PL",
+  "requires": "0.18.4",
+  "citationStyle": "studia-bas",
+  "name": {
+    "zh": "什切青大学经济金融管理学院学位论文",
+    "en": "University of Szczecin Economics, Finance and Management Theses"
+  },
+  "description": {
+    "zh": "适用于什切青大学经济、金融与管理学院本科、工程师及硕士学位论文。OniScholar 社区模板。",
+    "en": "For bachelor’s, engineering and master’s theses at the University of Szczecin Faculty of Economics, Finance and Management. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Zarządzenie nr 22/2026, załącznik nr 2 (26.11.2026)",
+    "url": "https://efz.usz.edu.pl/wp-content/uploads/Zarzadzenie_nr_22-26-Zalacznik_nr_2-szczegolowe_zalecenia_formalne_dotyczace_przygotowania_prac_dyplomowych.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Choose bachelor, engineering or master’s thesis.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "engineer",
+        "master"
+      ],
+      "default": "bachelor",
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s"
+        },
+        "engineer": {
+          "zh": "工程师",
+          "en": "Engineering"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field of study"
+      },
+      "description": "Enter the field of study. If available, place your authorised faculty wordmark in the logo slot.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the album or student record number.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s full name and academic title.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Enter the year on the title page.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the date when you will sign the declarations.",
+      "setup": false
+    },
+    "profile": {
+      "type": "string",
+      "label": {
+        "zh": "培养类型",
+        "en": "Study profile"
+      },
+      "description": "Enter General Academic or Practical, in the manuscript language.",
+      "setup": false
+    },
+    "study_year": {
+      "type": "string",
+      "label": {
+        "zh": "学习年级",
+        "en": "Year of study"
+      },
+      "description": "Enter the current year of study.",
+      "setup": false
+    },
+    "study_form": {
+      "type": "string",
+      "label": {
+        "zh": "学习方式",
+        "en": "Form of study"
+      },
+      "description": "Enter full-time or part-time, in the manuscript language.",
+      "setup": false
+    },
+    "consent": {
+      "type": "string",
+      "label": {
+        "zh": "开放授权",
+        "en": "Access consent"
+      },
+      "description": "Choose whether you consent to access to the thesis.",
+      "setup": false,
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "default": "unspecified",
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "同意",
+          "en": "Consent"
+        },
+        "no": {
+          "zh": "不同意",
+          "en": "Do not consent"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "logo",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "other-sources",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "date",
+      "supervisor",
+      "consent"
+    ]
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "id": "university-of-education-winneba-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GH",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "温尼巴教育大学研究生学位论文",
+    "en": "University of Education, Winneba Graduate Thesis and Project"
+  },
+  "description": {
+    "zh": "适用于温尼巴教育大学研究生学位论文、学位研究报告及项目。OniScholar 社区模板。",
+    "en": "For graduate theses, dissertations and projects at the University of Education, Winneba. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Postgraduate Students’ Guide for Thesis Preparation, October 2025, Board of School of Graduate Studies",
+    "url": "https://uew.edu.gh/sites/default/files/2026-02/postgraduate_students_guide_for_thesis_preparation.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree category"
+      },
+      "description": "Choose the degree category. Physical binding: doctoral black, research master dark green, non-research master navy.",
+      "setup": true,
+      "options": [
+        "doctor",
+        "research",
+        "coursework",
+        "diploma"
+      ],
+      "optionLabels": {
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "research": {
+          "zh": "研究型硕士",
+          "en": "Research master’s"
+        },
+        "coursework": {
+          "zh": "授课型硕士",
+          "en": "Non-research master’s"
+        },
+        "diploma": {
+          "zh": "研究生文凭",
+          "en": "Postgraduate diploma"
+        }
+      },
+      "default": "research"
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Choose the wording required by your programme.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "研究报告",
+          "en": "Dissertation"
+        },
+        "project": {
+          "zh": "项目",
+          "en": "Project"
+        }
+      },
+      "default": "thesis"
+    },
+    "award": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Award name"
+      },
+      "description": "Enter the full degree name, e.g. Doctor of Philosophy or Master of Education.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the programme name, e.g. Social Studies.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the full official department name. Add the authorised university logo with meaningful alt text in Cover Logo.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official faculty name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Submission year"
+      },
+      "description": "Enter effective submission year under the guide’s soft-bound or resubmission rules.",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Submission month"
+      },
+      "description": "Enter submission month for the title page, e.g. October.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Principal supervisor"
+      },
+      "description": "Enter the principal supervisor’s full name.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the co-supervisor’s name, if applicable."
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the signed declaration date."
+    },
+    "supervisor_date": {
+      "type": "string",
+      "label": {
+        "zh": "导师签署日期",
+        "en": "Supervisor signing date"
+      },
+      "description": "Enter the principal supervisor’s signature date."
+    },
+    "co_date": {
+      "type": "string",
+      "label": {
+        "zh": "副导师签署日期",
+        "en": "Co-supervisor signing date"
+      },
+      "description": "Enter the co-supervisor’s signature date, if applicable."
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Viva date"
+      },
+      "description": "Enter the date of the oral examination."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Examining chairperson"
+      },
+      "description": "Enter name, title, faculty and institution, on separate lines if needed."
+    },
+    "internal_examiner": {
+      "type": "string",
+      "label": {
+        "zh": "校内评审",
+        "en": "Internal examiner"
+      },
+      "description": "Enter name, title, faculty and institution."
+    },
+    "external_examiner": {
+      "type": "string",
+      "label": {
+        "zh": "校外评审",
+        "en": "External examiner"
+      },
+      "description": "Enter name, title, department, institution and country."
+    },
+    "vice_dean": {
+      "type": "string",
+      "label": {
+        "zh": "副院长",
+        "en": "Vice Dean"
+      },
+      "description": "Enter current Vice Dean of the School of Graduate Studies."
+    },
+    "vice_dean_date": {
+      "type": "string",
+      "label": {
+        "zh": "副院长签署日期",
+        "en": "Vice Dean signing date"
+      },
+      "description": "Enter the approval sheet signing date, when certified."
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Supervisory chair"
+      },
+      "description": "Enter name, title, faculty and institution."
+    },
+    "member1": {
+      "type": "string",
+      "label": {
+        "zh": "委员一",
+        "en": "Committee member 1"
+      },
+      "description": "Enter name, title, faculty and institution."
+    },
+    "member2": {
+      "type": "string",
+      "label": {
+        "zh": "委员二",
+        "en": "Committee member 2"
+      },
+      "description": "Enter name, title, faculty and institution."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Dean"
+      },
+      "description": "Enter current Dean of the School of Graduate Studies."
+    },
+    "dean_date": {
+      "type": "string",
+      "label": {
+        "zh": "院长签署日期",
+        "en": "Dean signing date"
+      },
+      "description": "Enter the approval sheet signing date once awarded."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "copyright",
+    "declaration",
+    "dedication",
+    "acknowledgements",
+    "approval",
+    "approval-two",
+    "abbreviations",
+    "glossary",
+    "abstract",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "publications"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "declaration_date",
+      "supervisor_date",
+      "co_date",
+      "defence_date",
+      "chair",
+      "internal_examiner",
+      "external_examiner",
+      "vice_dean",
+      "vice_dean_date",
+      "committee_chair",
+      "member1",
+      "member2",
+      "dean",
+      "dean_date"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "declaration",
+      "dedication",
+      "acknowledgements",
+      "approval",
+      "approval-two",
+      "publications"
+    ]
+  }
+}

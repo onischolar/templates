@@ -1,0 +1,241 @@
+{
+  "id": "islamia-university-of-bahawalpur-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-PK",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "巴哈瓦尔布尔伊斯兰大学学位论文",
+    "en": "The Islamia University of Bahawalpur Thesis and Synopsis"
+  },
+  "description": {
+    "zh": "适用于巴哈瓦尔布尔伊斯兰大学本科、硕士及博士学位论文和研究计划。OniScholar 社区模板。",
+    "en": "For bachelor’s, master’s and doctoral theses and research synopses at The Islamia University of Bahawalpur. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "IUB Guidelines for Synopsis/Thesis Writing, 84th AS&R Board, notice 525 (14 June 2024)",
+    "url": "https://iub.edu.pk/uploads/2340/1718381659-iub-guidelines-for-thesis-writing.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the degree shown on both title pages.",
+      "setup": true,
+      "options": [
+        "bs",
+        "ms",
+        "mphil",
+        "phd"
+      ],
+      "optionLabels": {
+        "bs": {
+          "zh": "本科",
+          "en": "BS (Hons)"
+        },
+        "ms": {
+          "zh": "硕士",
+          "en": "MS"
+        },
+        "mphil": {
+          "zh": "研究型硕士",
+          "en": "MPhil"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "PhD"
+        }
+      },
+      "default": "phd"
+    },
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Document type"
+      },
+      "description": "Choose the complete thesis or the research synopsis.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "synopsis"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "synopsis": {
+          "zh": "研究计划",
+          "en": "Synopsis"
+        }
+      },
+      "default": "thesis"
+    },
+    "version": {
+      "type": "string",
+      "label": {
+        "zh": "提交版本",
+        "en": "Submission stage"
+      },
+      "description": "Choose hardbound final submission to include the approval certificate.",
+      "setup": true,
+      "options": [
+        "final",
+        "draft"
+      ],
+      "optionLabels": {
+        "final": {
+          "zh": "装订终稿",
+          "en": "Hardbound final"
+        },
+        "draft": {
+          "zh": "审阅稿",
+          "en": "Review draft"
+        }
+      },
+      "default": "final"
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Subject"
+      },
+      "description": "Enter the official subject name, e.g. Mathematics.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Registration number"
+      },
+      "description": "Enter your university registration number.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the department or institute name. Add the authorised university monogram with alt text in Cover Logo.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official faculty name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of degree completion, e.g. 2026.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the full name of the supervisor.",
+      "setup": true
+    },
+    "supervisor_designation": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor designation"
+      },
+      "description": "Enter academic designation and department or institute.",
+      "setup": true
+    },
+    "father_name": {
+      "type": "string",
+      "label": {
+        "zh": "父亲姓名",
+        "en": "Father’s name"
+      },
+      "description": "Enter the father’s full name for the official declarations."
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the co-supervisor name and designation, if applicable."
+    },
+    "examiner1": {
+      "type": "string",
+      "label": {
+        "zh": "评审专家一",
+        "en": "External examiner 1"
+      },
+      "description": "Enter the first external examiner’s full name."
+    },
+    "examiner2": {
+      "type": "string",
+      "label": {
+        "zh": "评审专家二",
+        "en": "External examiner 2"
+      },
+      "description": "Enter the second external examiner’s full name."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "负责人",
+        "en": "Chair or director"
+      },
+      "description": "Enter the department chairman or director’s full name."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "declaration",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "body",
+    "publications",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "supervisor_designation",
+      "father_name",
+      "cosupervisor",
+      "examiner1",
+      "examiner2",
+      "chair"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "declaration",
+      "approval",
+      "dedication",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

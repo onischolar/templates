@@ -120,7 +120,7 @@
     v(13pt)
   }
   context{
-    if measure(front,width:full).height>560pt{
+    if query(footnote).len()>0 or measure(front,width:full).height>560pt{
       set page(columns:1); front
     }else{
       place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,front))

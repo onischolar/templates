@@ -1,0 +1,191 @@
+{
+  "id": "usac-engineering-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-GT",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "危地马拉圣卡洛斯大学工学院硕博学位论文",
+    "en": "Universidad de San Carlos de Guatemala Engineering Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于危地马拉圣卡洛斯大学工学院专业硕士、学术硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For professional master’s, academic master’s, and doctoral theses in the Faculty of Engineering at Universidad de San Carlos de Guatemala. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Escuela de Estudios de Postgrado, Facultad de Ingeniería: lineamientos finales de tres grados del 18 de mayo de 2023; portal vigente 2026",
+    "url": "https://postgrado.ingenieria.usac.edu.gt/plantillas-de-linguistica/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the official engineering graduate degree format.",
+      "setup": true,
+      "options": [
+        "arts",
+        "science",
+        "doctoral"
+      ],
+      "default": "arts",
+      "optionLabels": {
+        "arts": {
+          "zh": "专业硕士",
+          "en": "Master of Arts / Professional"
+        },
+        "science": {
+          "zh": "学术硕士",
+          "en": "Master of Science / Academic"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Programme"
+      },
+      "description": "Enter the official Spanish programme name. Insert the authorized university seal in the logo slot, with alt text.",
+      "setup": true
+    },
+    "credential": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Enter the exact academic degree awarded on the inner title page.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor’s professional title and full name.",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Enter Spanish month and year, for example diciembre de 2026.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "开题批准日期",
+        "en": "Protocol approval date"
+      },
+      "description": "Enter the date of the protocol/EPS approval, as applicable.",
+      "setup": true
+    },
+    "professional_prefix": {
+      "type": "string",
+      "label": {
+        "zh": "职业头衔",
+        "en": "Professional title"
+      },
+      "description": "Enter your professional abbreviation, such as Ing. or Mtr."
+    },
+    "research_line": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research line"
+      },
+      "description": "Enter the doctoral research line or emphasis, when applicable."
+    },
+    "board": {
+      "type": "string",
+      "label": {
+        "zh": "理事会",
+        "en": "Board members"
+      },
+      "description": "Seven names separated by semicolons: dean, five vocales I–V, secretary."
+    },
+    "exam_panel": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会",
+        "en": "Exam panel"
+      },
+      "description": "Five names separated by semicolons: dean, three examiners, secretary."
+    },
+    "title_size": {
+      "type": "string",
+      "label": {
+        "zh": "题名字号",
+        "en": "Title size"
+      },
+      "description": "Use the same official 10–12 pt title size on all three title pages.",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "default": "12",
+      "optionLabels": {
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 pt",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "logo",
+    "committee",
+    "declaration",
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "glossary",
+    "abstract",
+    "problem",
+    "objectives",
+    "methodology-summary",
+    "introduction",
+    "body",
+    "conclusion",
+    "recommendations",
+    "bibliography",
+    "appendix",
+    "annex"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "approval_date",
+      "professional_prefix",
+      "board",
+      "exam_panel"
+    ],
+    "privateSlots": [
+      "committee",
+      "declaration",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

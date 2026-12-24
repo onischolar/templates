@@ -1,0 +1,223 @@
+{
+  "id": "upsi-graduate-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-MY",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "苏丹依德里斯教育大学硕博士学位论文",
+    "en": "Universiti Pendidikan Sultan Idris Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于苏丹依德里斯教育大学研究生院硕士与博士论文，支持英语及马来语。OniScholar 社区模板。",
+    "en": "For Universiti Pendidikan Sultan Idris master’s dissertations and doctoral theses in English and Malay. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Guidelines to Writing Thesis/Dissertation, Senate 16 May 2023, updated November 2024",
+    "url": "https://postgrad.upsi.edu.my/thesis/1-1_ThesisEng.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree and study mode.",
+      "setup": true,
+      "options": [
+        "master-research",
+        "master-mixed",
+        "master-coursework",
+        "phd",
+        "edd",
+        "psy"
+      ],
+      "optionLabels": {
+        "master-research": {
+          "zh": "硕士（研究）",
+          "en": "Master’s by research"
+        },
+        "master-mixed": {
+          "zh": "硕士（混合）",
+          "en": "Master’s by research and coursework"
+        },
+        "master-coursework": {
+          "zh": "硕士（课程）",
+          "en": "Master’s by coursework"
+        },
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "psy": {
+          "zh": "心理学博士",
+          "en": "Doctor of Psychology"
+        }
+      },
+      "default": "master-research"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位项目",
+        "en": "Programme"
+      },
+      "description": "Enter the full degree programme for the master’s cover, e.g. Education.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official faculty name in the manuscript language.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year, e.g. 2026.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Matric number"
+      },
+      "description": "Enter your University matriculation number.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s full name.",
+      "setup": true
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Select the permitted text family and corresponding size.",
+      "setup": true,
+      "options": [
+        "serif12",
+        "sans11"
+      ],
+      "optionLabels": {
+        "serif12": {
+          "zh": "衬线 12pt",
+          "en": "Times New Roman 12 pt"
+        },
+        "sans11": {
+          "zh": "无衬线 11pt",
+          "en": "Arial 11 pt"
+        }
+      },
+      "default": "serif12"
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译名",
+        "en": "Translated title"
+      },
+      "description": "Enter the thesis title in the other abstract language (Malay or English).",
+      "setup": true
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the date of signing; confirm the current official declaration forms before final submission."
+    },
+    "access": {
+      "type": "string",
+      "label": {
+        "zh": "查阅方式",
+        "en": "Library access"
+      },
+      "description": "Select the current 2025 library declaration category. Leave unselected if deciding later.",
+      "options": [
+        "unselected",
+        "open",
+        "limited",
+        "confidential",
+        "embargo"
+      ],
+      "optionLabels": {
+        "unselected": {
+          "zh": "未选",
+          "en": "Not yet selected"
+        },
+        "open": {
+          "zh": "开放",
+          "en": "Open access"
+        },
+        "limited": {
+          "zh": "限制",
+          "en": "Limited"
+        },
+        "confidential": {
+          "zh": "保密",
+          "en": "Confidential"
+        },
+        "embargo": {
+          "zh": "禁阅两年",
+          "en": "Two-year embargo"
+        }
+      },
+      "default": "unselected"
+    },
+    "access_reason": {
+      "type": "string",
+      "label": {
+        "zh": "限制说明",
+        "en": "Access reason"
+      },
+      "description": "Enter the restriction period or two-year embargo reason; attach any required supporting letter at submission."
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "acknowledgements",
+    "abstract",
+    "abstract-ms",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "declaration_date",
+      "access_reason"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

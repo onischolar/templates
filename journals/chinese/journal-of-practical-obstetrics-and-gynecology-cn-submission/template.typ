@@ -71,12 +71,7 @@
     }
 
   })
-  context{
-    if measure(front,width:501.7pt).height>635pt{
-      set page(columns:1)
-      front
-    }else{place(top,scope:"parent",float:true,clearance:8pt,front)}
-  }
+  let front-note()={
   if named{
     let emails=authors.map(a=>a.at("email",default:"")).filter(has).dedup()
     if emails.len()>0 or ("funding","correspondence","phone","contact_address").any(k=>has(g(k))){
@@ -87,6 +82,17 @@
         }
         if emails.len()>0{row([E-mail: #emails.join("; ")],size:8pt,pitch:13pt)}
       }))
+    }
+  }
+  }
+  context{
+    if query(footnote).len()>0 or measure(front,width:501.7pt).height>635pt{
+      set page(columns:1)
+      front
+      front-note()
+    }else{
+      place(top,scope:"parent",float:true,clearance:8pt,front)
+      front-note()
     }
   }
   v(9pt)
