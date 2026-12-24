@@ -1,0 +1,138 @@
+{
+  "id": "journal-of-industrial-technological-economics-cn-submission",
+  "name": {
+    "zh": "《工业技术经济》中文投稿稿",
+    "en": "Journal of Industrial Technological Economics Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《工业技术经济》的中文经济管理研究论文投稿。",
+    "en": "For Chinese economics and management research articles submitted to Journal of Industrial Technological Economics."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "《工业技术经济》官网投稿须知（2026年12月现行）",
+    "url": "https://www.gyjsjj.com/CN/column/column6.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the corresponding English title."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "Enter the Chinese Library Classification code."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "Enter only the confirmed document code, if assigned."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter the actual editorial receipt date, if supplied."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Enter the project type, specific grant title, and project number."
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Enter the publication DOI only if already assigned."
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "Enter each author name, affiliation, position/title, degree or student status, and research interests."
+    },
+    "author_contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Author contacts"
+      },
+      "description": "Enter complete addresses, phone numbers and emails for all authors."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle without the leading dash."
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题名",
+        "en": "English subtitle"
+      },
+      "description": "Enter the corresponding optional English subtitle."
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classification"
+      },
+      "description": "Enter the assigned JEL classification codes, separated by semicolons."
+    },
+    "aigc": {
+      "type": "string",
+      "label": {
+        "zh": "人工智能使用说明",
+        "en": "AI use disclosure"
+      },
+      "description": "If applicable, describe tools, process, role and contribution of AI use; otherwise leave blank."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "received_date",
+      "doi",
+      "author_bio",
+      "author_contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

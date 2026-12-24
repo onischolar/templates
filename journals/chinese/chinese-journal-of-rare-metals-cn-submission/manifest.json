@@ -1,0 +1,124 @@
+{
+  "id": "chinese-journal-of-rare-metals-cn-submission",
+  "name": {
+    "zh": "稀有金属投稿",
+    "en": "Chinese Journal of Rare Metals Submission"
+  },
+  "description": {
+    "zh": "适用于《稀有金属》研究论文、综合评述和研究简报等稿件投稿。",
+    "en": "For research articles, reviews and communications submitted to Chinese Journal of Rare Metals."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《稀有金属》官网现行论文模板（2021-07-14）及投稿须知、2021英文长摘要规范",
+    "url": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/Editor/2021/0714/zxjs/bfba319f-af16-4598-b795-890b69b5f35e.doc"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5.csl",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际中图分类号。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "编辑部要求时填写。",
+      "default": "",
+      "setup": false
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "填写实际修回日期。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及项目编号。",
+      "default": "",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、籍贯、学位、职称和研究方向。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、职称、电话及邮箱。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "correspondence",
+      "received",
+      "revised"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

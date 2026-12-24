@@ -1,0 +1,113 @@
+{
+  "id": "world-bridges-cn-submission",
+  "name": {
+    "zh": "世界桥梁投稿",
+    "en": "World Bridges Submission"
+  },
+  "description": {
+    "zh": "适用于《世界桥梁》桥梁工程研究、设计施工、检测加固及综述等中文论文投稿。",
+    "en": "For Chinese research, design, construction, inspection, strengthening and review manuscripts submitted to World Bridges."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "中铁大桥科学研究院《世界桥梁》现行来稿简则及2026年第3期原刊题录",
+    "url": "http://qky.ztmbec.com/qky/cpyyw61/qkzz/sjql/709956/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5.csl",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际分类号。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部要求的标志码，例如A。",
+      "default": "",
+      "setup": false
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部提供后填写；初投稿留空。",
+      "default": "",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部提供后填写；初投稿留空。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写正式基金项目名称与编号。",
+      "default": "",
+      "setup": false
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "Funding (English)"
+      },
+      "description": "填写对应英文项目名称与编号。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者姓名、职称、学历及研究方向。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact"
+      },
+      "description": "填写通信地址、邮编、电话及电子邮箱。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

@@ -1,0 +1,85 @@
+{
+  "id": "journal-of-nanjing-university-humanities-social-sciences-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《南京大学学报（哲学·人文科学·社会科学）》投稿论文",
+    "en": "Journal of Nanjing University (Philosophy, Humanities and Social Sciences) Submission"
+  },
+  "description": {
+    "zh": "适用于《南京大学学报（哲学·人文科学·社会科学）》投稿，含双语摘要及页下注释、著者—出版年两种引文稿式。",
+    "en": "Submissions to the Journal of Nanjing University (Philosophy, Humanities and Social Sciences), supporting bilingual abstracts and footnote or author-date citations."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl",
+  "reference": {
+    "label": "2007联合启事与近期原刊题录及南京大学公开原刊样张",
+    "url": "https://www.xb.ecnu.edu.cn/cb/39/c40422a510777/page.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文论文题名。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者姓名、工作单位、职务、职称和学位。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助项目名称及编号。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "填写通信地址、电话及邮箱。"
+    },
+    "reference_layout": {
+      "type": "string",
+      "label": {
+        "zh": "书目体例",
+        "en": "Reference layout"
+      },
+      "options": [
+        "notes",
+        "author-date"
+      ],
+      "optionLabels": {
+        "notes": {
+          "zh": "页下注释",
+          "en": "Footnotes"
+        },
+        "author-date": {
+          "zh": "著者—出版年",
+          "en": "Author-date"
+        }
+      },
+      "default": "notes",
+      "description": "默认为页下注。若选择著者—年，需在稿件引文设置同时选用对应原样式。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ]
+}

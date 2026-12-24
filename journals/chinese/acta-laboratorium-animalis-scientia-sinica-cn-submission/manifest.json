@@ -1,0 +1,89 @@
+{
+  "id": "acta-laboratorium-animalis-scientia-sinica-cn-submission",
+  "name": {
+    "zh": "中国实验动物学报投稿稿",
+    "en": "Acta Laboratorium Animalis Scientia Sinica Submission"
+  },
+  "description": {
+    "zh": "适用于《中国实验动物学报》研究论著、综述和研究快报投稿。",
+    "en": "A Chinese-language submission layout for research articles, reviews and brief reports in Acta Laboratorium Animalis Scientia Sinica."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "2026年第8期编辑部稿约及现行官网格式要求",
+    "url": "https://coaa.istic.ac.cn/openjournal/periodicalArticle/0120260801453671"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金来源及项目编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "Funding in English"
+      },
+      "description": "填写对应的英文资助项目与编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、职称、学位、研究方向和邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、职称、研究方向及邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

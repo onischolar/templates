@@ -1,0 +1,97 @@
+{
+  "id": "journal-of-chemical-engineering-of-chinese-universities-cn-submission",
+  "name": {
+    "zh": "高校化学工程学报 投稿稿",
+    "en": "Journal of Chemical Engineering of Chinese Universities Submission"
+  },
+  "description": {
+    "zh": "适用于《高校化学工程学报》研究论文、重要综述及研究简报中文投稿。",
+    "en": "Chinese-language research papers, reviews and short communications for the Journal of Chemical Engineering of Chinese Universities."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "《高校化学工程学报》官网现行投稿指南及作者中心论文模板",
+    "url": "https://gxhx.cbpt.cnki.net/EditorB2N/PromptPageInfo.aspx?t=v&c=1"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "例如 TQ465.92。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "例如 A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、籍贯、单位及职称或学位。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信联系人",
+        "en": "Corresponding contact"
+      },
+      "description": "填写姓名、详细通讯地址及电子邮件。"
+    },
+    "statement": {
+      "type": "string",
+      "label": {
+        "zh": "声明",
+        "en": "Declaration"
+      },
+      "description": "如需要，填写研究伦理、AI 使用或其他说明。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "symbols",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

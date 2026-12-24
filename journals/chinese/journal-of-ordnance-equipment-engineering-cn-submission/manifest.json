@@ -1,0 +1,104 @@
+{
+  "id": "journal-of-ordnance-equipment-engineering-cn-submission",
+  "name": {
+    "zh": "兵器装备工程学报投稿",
+    "en": "Journal of Ordnance Equipment Engineering Submission"
+  },
+  "description": {
+    "zh": "适用于《兵器装备工程学报》的通用学术稿件排版。",
+    "en": "General academic manuscript layout for Journal of Ordnance Equipment Engineering submissions."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《兵器装备工程学报》官网写作模板（2022-10-05）及现行投稿要求",
+    "url": "https://bzxb.cqut.edu.cn/upload/file/20221005/20221005120738_1552.docx"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写实际分类号，多项以分号分隔。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "如论著填A。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金名称、项目编号，多项以分号隔开。",
+      "default": "",
+      "setup": false
+    },
+    "corresponding_name": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名",
+        "en": "Corresponding author name"
+      },
+      "description": "填写与作者列表一致的通信作者姓名。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence_en": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者邮箱",
+        "en": "Corresponding email"
+      },
+      "description": "填写通信作者实际邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、学历、职称、研究方向及联系方式。",
+      "default": "",
+      "setup": false
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author bio"
+      },
+      "description": "填写实际姓名、职称、学位及研究方向等。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "corresponding_name",
+      "correspondence_en",
+      "first_author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

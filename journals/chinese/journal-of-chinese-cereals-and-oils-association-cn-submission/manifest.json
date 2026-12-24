@@ -1,0 +1,105 @@
+{
+  "id": "journal-of-chinese-cereals-and-oils-association-cn-submission",
+  "name": {
+    "zh": "中国粮油学报投稿稿",
+    "en": "Journal of the Chinese Cereals and Oils Association Submission"
+  },
+  "description": {
+    "zh": "适用于《中国粮油学报》中文投稿稿，含双语题名摘要、双栏正文、中文图表题和双语参考文献。",
+    "en": "Chinese-language submission to the Journal of the Chinese Cereals and Oils Association, with bilingual title and abstracts, two-column text, Chinese figure and table captions, and bilingual references."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF.csl",
+  "reference": {
+    "label": "中国粮油学报投稿要求（2026年6月更新）",
+    "url": "https://zglyxb.ijournals.cn/uploadfile/zglyxb/20260630/%E3%80%8A%E4%B8%AD%E5%9B%BD%E7%B2%AE%E6%B2%B9%E5%AD%A6%E6%8A%A5%E3%80%8B%E6%8A%95%E7%A8%BF%E8%A6%81%E6%B1%82%EF%BC%882026%E5%B9%B46%E6%9C%88%E6%9B%B4%E6%96%B0%EF%BC%89.doc"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号，如 TK428。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年份、性别、民族、籍贯、职称、学历和研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、邮箱及联系资料。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "收到编辑部确认后填写 YYYY-MM-DD。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写文献标识码，如 A。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部确认后填写文章编号。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

@@ -1,0 +1,117 @@
+{
+  "id": "bulletin-of-national-natural-science-foundation-of-china-cn-submission",
+  "name": {
+    "zh": "中国科学基金投稿稿",
+    "en": "Bulletin of National Natural Science Foundation of China Submission"
+  },
+  "description": {
+    "zh": "适用于《中国科学基金》研究进展、科学论坛、管理纵横和科技评述等中文论文投稿。",
+    "en": "A Chinese-language manuscript layout for research, forum, management and review articles in Bulletin of National Natural Science Foundation of China."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%A4%8D%E7%89%A9%E9%81%97%E4%BC%A0%E8%B5%84%E6%BA%90%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "编辑部现行投稿须知与官方投稿模板（2025年7月修订）",
+    "url": "https://www.scicloudcenter.com/BNSFC/fileNotLogin/view/1949652869238353920"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的日期。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "填写编辑部确认的修回日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金类别和批准号，不填写项目具体名称。"
+    },
+    "title_note": {
+      "type": "string",
+      "label": {
+        "zh": "题名说明",
+        "en": "Title note"
+      },
+      "description": "如依据双清论坛讨论整理，填写说明。"
+    },
+    "equal_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Equal contribution"
+      },
+      "description": "填写共同第一作者姓名及贡献说明。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及电子邮箱。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author bio"
+      },
+      "description": "填写第一作者简短介绍。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author bio"
+      },
+      "description": "填写通信作者简短介绍，个人简介总数不超过三位。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "received_date",
+      "revised_date",
+      "corresponding_bio",
+      "title_note",
+      "equal_contribution",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

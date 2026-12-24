@@ -1,0 +1,97 @@
+{
+  "id": "southeast-culture-cn-submission",
+  "name": {
+    "zh": "《东南文化》投稿稿",
+    "en": "Southeast Culture Submission"
+  },
+  "description": {
+    "zh": "适用于《东南文化》文化遗产、考古与博物馆学论文投稿。",
+    "en": "For heritage, archaeological and museum studies submissions to Southeast Culture."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "《东南文化》2026年11月3日投稿指南及注释范例、插图要求",
+    "url": "https://dnwh.cbpt.cnki.net/portal/journal/portal/client/news/dnwh_0a96be87-490b-49ff-90aa-bee7b5d1b2cc"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English translation of the article title."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "Enter the Chinese Library Classification code, e.g. K87."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "Enter the document code, e.g. A."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter the editorial office’s assigned receipt date, if available."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "Enter the project title and grant identifier."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "Enter postal code, address, telephone and email."
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "Enter name, sex, birth date, workplace, profession and research interests."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "author_bio",
+      "received_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

@@ -176,7 +176,7 @@
   set page(numbering:none,footer:none)
   if has(s("bibliography")) or has(s("bib_manual")){
     heading(level:1,outlined:false,numbering:none,[REFERENCES])
-    if has(s("bib_manual")){s("bib_manual")}else{render-bib(s("bibliography"),size:14pt,leading:lead,entry-spacing:lead,hanging-indent:1.25cm)}
+    render-bib(s("bibliography"),size:14pt,leading:lead,entry-spacing:lead,hanging-indent:1.25cm)
   }
   if has(s("appendix")){
     next()

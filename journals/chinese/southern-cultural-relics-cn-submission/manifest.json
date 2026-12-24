@@ -1,0 +1,104 @@
+{
+  "id": "southern-cultural-relics-cn-submission",
+  "name": {
+    "zh": "《南方文物》投稿稿",
+    "en": "Southern Cultural Relics Submission"
+  },
+  "description": {
+    "zh": "适用于《南方文物》考古研究、发掘简报和学术论文投稿。",
+    "en": "For archaeological research, excavation reports and scholarly submissions to Southern Cultural Relics."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "《南方文物》2026年第1期、2025年第5期公开原刊及编辑部来稿说明",
+    "url": "https://www.sohu.com/a/1014067973_121119016"
+  },
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "Enter the Chinese Library Classification code, e.g. K87."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "Enter the document code, e.g. A."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "Enter the project title and grant identifier."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "Enter the address, telephone and email for editorial correspondence."
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "Enter the author name, affiliation and professional title if required."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "description": "Choose research article or excavation report for the heading numbering.",
+      "default": "research",
+      "options": [
+        "research",
+        "excavation"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "学术论文",
+          "en": "Research article"
+        },
+        "excavation": {
+          "zh": "发掘简报",
+          "en": "Excavation report"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

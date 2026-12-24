@@ -1,0 +1,64 @@
+{
+  "id": "refractories-cn-submission",
+  "name": {
+    "zh": "耐火材料 投稿稿",
+    "en": "Refractories Submission"
+  },
+  "description": {
+    "zh": "适用于《耐火材料》研究论文、综述等中文投稿稿件。",
+    "en": "Chinese-language research and review manuscripts for Refractories (Naihuo Cailiao)."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《耐火材料》编辑部稿约及原刊文献格式",
+    "url": "https://www.nhcl.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=1643#page=3"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目全称及编号；无资助留空。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年月、学位、职称和研究领域。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "填写第一作者详细通信地址、电话或邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

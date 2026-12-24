@@ -1,0 +1,106 @@
+{
+  "id": "journal-of-the-chinese-rare-earth-society-cn-submission",
+  "name": {
+    "zh": "中国稀土学报投稿稿",
+    "en": "Journal of the Chinese Rare Earth Society Submission"
+  },
+  "description": {
+    "zh": "适用于《中国稀土学报》中文学术论文、综合评述和研究简报投稿。",
+    "en": "A Chinese-language submission layout for research articles, reviews and short communications in Journal of the Chinese Rare Earth Society."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "现行官网投稿指南及2025年11月重上传的中文投稿Word模板",
+    "url": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/Editor/2025/1114/xtxb/0821129c-2b64-4fb4-b0af-f557bc580e87.doc"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部要求的文献标志码。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写省部级以上基金项目及批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、学历学位、职称、研究方向和邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写姓名、出生年、性别、学历、职称、研究方向及电话邮箱。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认日期。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revised date"
+      },
+      "description": "填写编辑部确认日期。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "received_date",
+      "revised_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

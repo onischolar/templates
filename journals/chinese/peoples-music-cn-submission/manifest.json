@@ -1,0 +1,62 @@
+{
+  "id": "peoples-music-cn-submission",
+  "name": {
+    "zh": "人民音乐投稿稿",
+    "en": "People’s Music Submission"
+  },
+  "description": {
+    "zh": "适用于《人民音乐》理论文章、音乐评论及学术述评的中文投稿稿，采用连续圈码文末注释。",
+    "en": "For Chinese-language research articles, reviews and scholarly reports submitted to People's Music, with consecutively numbered circled endnotes."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "2026年第2期编辑部来稿说明及原貌试读（授权电子版）",
+    "url": "https://www.qikan.com.cn/original/9C0B5D67-8E41-4B1D-8A56-80C467A96465/2026/02.html"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者姓名、职务、职称及必要的作者简介。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact details"
+      },
+      "description": "填详细通讯地址、邮编、电子邮箱、座机及手机。"
+    }
+  },
+  "slotOrder": [
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

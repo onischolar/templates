@@ -1,0 +1,124 @@
+{
+  "id": "chemical-journal-of-chinese-universities-cn-submission",
+  "name": {
+    "zh": "高等学校化学学报投稿稿",
+    "en": "Chemical Journal of Chinese Universities Submission"
+  },
+  "description": {
+    "zh": "适用于《高等学校化学学报》论文、综述、快报及其他学术稿件投稿。",
+    "en": "A Chinese-language submission layout for articles, reviews and communications in Chemical Journal of Chinese Universities."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8C%96%E5%AD%A6%E8%BF%9B%E5%B1%95/%E5%8C%96%E5%AD%A6%E8%BF%9B%E5%B1%95.csl",
+  "reference": {
+    "label": "2026年第9期征稿简则及2026年官方正式原刊",
+    "url": "https://coaa.istic.ac.cn/openjournal/periodicalArticle/0120260901253245"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金类别和批准号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "Funding in English"
+      },
+      "description": "填写相应的英文资助名称和编号。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "联系人简介",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、性别、学位、职称、学术职务及邮箱。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "article",
+        "communication",
+        "review",
+        "account",
+        "perspective",
+        "highlight"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "论文",
+          "en": "Article"
+        },
+        "communication": {
+          "zh": "快报",
+          "en": "Communication"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "account": {
+          "zh": "专论",
+          "en": "Account"
+        },
+        "perspective": {
+          "zh": "展望",
+          "en": "Perspective"
+        },
+        "highlight": {
+          "zh": "亮点",
+          "en": "Highlight"
+        }
+      },
+      "default": "article",
+      "setup": true,
+      "description": "快报不排中文摘要；其他稿件按实际填写。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

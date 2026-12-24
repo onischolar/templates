@@ -1,0 +1,131 @@
+{
+  "id": "chinese-journal-of-interventional-imaging-and-therapy-cn-submission",
+  "name": {
+    "zh": "中国介入影像与治疗学 投稿稿",
+    "en": "Chinese Journal of Interventional Imaging and Therapy Submission"
+  },
+  "description": {
+    "zh": "适用于《中国介入影像与治疗学》研究论著、综述、经验交流及个案报道投稿。",
+    "en": "Research, review, experience and case-report manuscripts for Chinese Journal of Interventional Imaging and Therapy."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《中国介入影像与治疗学》2026现行官方杂志稿约第1、2节",
+    "url": "https://www.cjiit.com/cjiit/ch/first_menu.aspx?parent_id=2010042814123001"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目来源及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、性别、职称、学历、研究方向及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、电子邮箱。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "研究论著",
+        "综述",
+        "经验交流",
+        "个案报道"
+      ],
+      "optionLabels": {
+        "研究论著": {
+          "zh": "研究论著",
+          "en": "Original research"
+        },
+        "综述": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "经验交流": {
+          "zh": "经验交流",
+          "en": "Experience report"
+        },
+        "个案报道": {
+          "zh": "个案报道",
+          "en": "Case report"
+        }
+      },
+      "default": "研究论著",
+      "setup": true,
+      "description": "研究论著、综述有双语摘要；经验交流和个案报道不设摘要。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "据实填写利益冲突；如确无冲突，填写全体作者声明无利益冲突。"
+    },
+    "author_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "按署名顺序填写研究设计、分析、撰写等贡献。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中国图书馆分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写文献标识码。"
+    }
+  },
+  "slotOrder": [
+    "abstract-en",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "author_contribution"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

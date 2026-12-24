@@ -1,0 +1,124 @@
+{
+  "id": "sichuan-journal-of-zoology-cn-submission",
+  "name": {
+    "zh": "四川动物投稿",
+    "en": "Sichuan Journal of Zoology Submission"
+  },
+  "description": {
+    "zh": "适用于《四川动物》研究论文、研究简报和综述稿件投稿。",
+    "en": "For research papers, short communications, and reviews submitted to Sichuan Journal of Zoology."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《四川动物》杂志稿约（2025年12月修订）",
+    "url": "https://www.scdwzz.com/info/4878?lang=zh"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%85%BD%E7%B1%BB%E5%AD%A6%E6%8A%A5/%E5%85%BD%E7%B1%BB%E5%AD%A6%E6%8A%A5.csl",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际中图分类号。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "编辑部要求时填写。",
+      "default": "",
+      "setup": false
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部提供后填写，初稿留空。",
+      "default": "",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "接受日期",
+        "en": "Acceptance date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及资助编号。",
+      "default": "",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、出生年、性别、学位、职称、研究方向及电子邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者及电子邮箱。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "correspondence",
+      "received",
+      "accepted"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "beijing-archives-cn-submission",
+  "name": {
+    "zh": "北京档案投稿",
+    "en": "Beijing Archives Submission"
+  },
+  "description": {
+    "zh": "适用于《北京档案》理论探讨、业务研究、史料研究及其他档案学栏目论文投稿。",
+    "en": "For archival theory, practice, historical research and related submissions to Beijing Archives."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《北京档案》编辑部2025-03-16投稿指南（官方微信转载）及主办方2026年第11期刊物",
+    "url": "https://eshukan.com/sci/scidisplayj.aspx?jid=9665&jtype=0"
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金或课题名称及项目编号。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、性别、出生年、学历、职务职称、研究方向等，多作者分段。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact information"
+      },
+      "description": "填写单位、通讯地址、手机号码及电子邮箱。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

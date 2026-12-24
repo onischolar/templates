@@ -1,0 +1,98 @@
+{
+  "id": "modern-economic-research-cn-submission",
+  "name": {
+    "zh": "现代经济探讨投稿稿",
+    "en": "Modern Economic Research Submission"
+  },
+  "description": {
+    "zh": "适用于《现代经济探讨》理论研究、实证研究论文投稿。",
+    "en": "A Chinese-language submission layout for theoretical and empirical research in Modern Economic Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%AE%A1%E7%90%86%E4%B8%96%E7%95%8C/%E7%AE%A1%E7%90%86%E4%B8%96%E7%95%8C.csl",
+  "reference": {
+    "label": "江苏省社会科学院2020年4月2日现行官方投稿须知",
+    "url": "https://www.jsass.org.cn/skzy/xsqk/xdjjtl/tgxz/202004/t20200402_13221.html"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "需要时填写副标题。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、职称或职务、学位、单位等。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及联系邮箱。"
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "填写通讯地址及邮编。"
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "填写联系电话。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "contact_address",
+      "contact_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

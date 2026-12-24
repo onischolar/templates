@@ -1,0 +1,121 @@
+{
+  "id": "journal-of-shandong-sport-university-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《山东体育学院学报》投稿论文",
+    "en": "Journal of Shandong Sport University Submission"
+  },
+  "description": {
+    "zh": "适用于《山东体育学院学报》中文投稿论文，含中英文题名摘要及首页作者资料。",
+    "en": "Chinese manuscripts for Journal of Shandong Sport University, including bilingual abstracts and first-page author information."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "山东体育学院学报官网论文模板、投稿须知与2025年第4期原刊",
+    "url": "https://sdtyxb.cbpt.cnki.net/EditorHN/PromptPageInfo.aspx?c=3&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "实词首字母大写，虚词通常小写。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": "例如 G80-051；可留空。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "例如 A。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部给定日期；未提供则留空。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "编辑部给定日期；未提供则留空。"
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": "编辑部给定日期；未提供则留空。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目全称及正式批准编号。"
+    },
+    "author_profile": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "第一作者姓名、出生年、性别、籍贯、学位、职称及研究方向。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名及联系邮箱。"
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "详细通信地址及联系电话。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_profile",
+      "corresponding",
+      "contact_address"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

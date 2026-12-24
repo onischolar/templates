@@ -1,0 +1,81 @@
+{
+  "id": "financial-review-cn-submission",
+  "name": {
+    "zh": "金融评论投稿",
+    "en": "Financial Review Submission"
+  },
+  "description": {
+    "zh": "适用于《金融评论》经济金融研究论文、研究综述及学术评论投稿。",
+    "en": "For original research, reviews, and academic commentary submitted to Financial Review."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《金融评论》投稿要求与体例规范（2026年8月25日版）",
+    "url": "https://jrpl.ajcass.com/Home/Show/?ChannelID=12052&itemid=146971"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E9%87%91%E8%9E%8D%E8%AF%84%E8%AE%BA/%E9%87%91%E8%9E%8D%E8%AF%84%E8%AE%BA.csl",
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "若有副标题，填写文字，不必输入破折号。",
+      "default": "",
+      "setup": false
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English subtitle"
+      },
+      "description": "填写对应英文副标题。",
+      "default": "",
+      "setup": false
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classification"
+      },
+      "description": "填写3个JEL分类号，用空格分隔，例如 G28 G34 O33。",
+      "default": "",
+      "setup": false
+    },
+    "author_info": {
+      "type": "string",
+      "label": {
+        "zh": "作者信息",
+        "en": "Author details"
+      },
+      "description": "逐位填写姓名、单位、职务、职称、学位、邮箱、电话、研究领域，并注明通信作者。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金类别、项目名称及批准号，不超过3项。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_info",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

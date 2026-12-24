@@ -1,0 +1,147 @@
+{
+  "id": "journal-of-jilin-university-medicine-edition-cn-submission",
+  "name": {
+    "zh": "吉林大学学报（医学版）投稿稿",
+    "en": "Journal of Jilin University (Medicine Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《吉林大学学报（医学版）》中文医学论著和综述稿件投稿。",
+    "en": "A Chinese-language submission layout for research articles and reviews in Journal of Jilin University (Medicine Edition)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "编辑部采编系统现行征稿简则（2026年核验，GB/T 7714—2025）及2026年第4期样文",
+    "url": "https://bqeb.cbpt.cnki.net/EditorAN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写文献标志码，如 A。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅填写编辑部确认编号。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "仅填写已确认DOI。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received"
+      },
+      "description": "填写编辑部确认日期。"
+    },
+    "accepted_date": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted"
+      },
+      "description": "填写编辑部确认日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金来源全称及批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、籍贯、职称、学位及研究方向。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、职称、硕士或博士导师资格及邮箱。"
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "description": "涉及人或动物研究时填写真实伦理审批信息和知情同意情况。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突声明",
+        "en": "Conflict of interest"
+      },
+      "description": "填写实际利益冲突声明。"
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献声明",
+        "en": "Author contributions"
+      },
+      "description": "按作者署名顺序填写真实贡献。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received_date",
+      "accepted_date",
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "contributions"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

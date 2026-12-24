@@ -1,0 +1,73 @@
+{
+  "id": "journal-of-public-administration-cn-submission",
+  "name": {
+    "zh": "公共行政评论投稿",
+    "en": "Journal of Public Administration Submission"
+  },
+  "description": {
+    "zh": "适用于《公共行政评论》公共管理研究论文、理论综述、书评等中文稿件投稿。",
+    "en": "For research articles, theoretical reviews and book reviews submitted to Journal of Public Administration (China)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "中山大学《公共行政评论》官网现行稿件体例（2022年7月修订）",
+    "url": "https://jpa.sysu.edu.cn/gjtl/index.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%85%AC%E5%85%B1%E8%A1%8C%E6%94%BF%E8%AF%84%E8%AE%BA/%E5%85%AC%E5%85%B1%E8%A1%8C%E6%94%BF%E8%AF%84%E8%AE%BA.csl",
+  "params": {
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写作者姓名、学术经历及研究方向，合计300字以内。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写通讯地址、邮政编码、电话和电子邮件。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "多人合作可填写通信作者姓名及邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目正式名称与编号。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "correspondence",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

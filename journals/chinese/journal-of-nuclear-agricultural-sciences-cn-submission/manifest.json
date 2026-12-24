@@ -1,0 +1,99 @@
+{
+  "id": "journal-of-nuclear-agricultural-sciences-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《核农学报》投稿论文",
+    "en": "Journal of Nuclear Agricultural Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《核农学报》中文单栏投稿稿件，含双语摘要、图表题及首页作者信息。",
+    "en": "Single-column Chinese submissions for Journal of Nuclear Agricultural Sciences, with bilingual abstracts, captions and author metadata."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "《核农学报》2026年6月30日现行投稿模板",
+    "url": "https://www.hnxb.org.cn/CN/column/item8.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "按英文标题大小写规范填写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "不超过4项，填写正式项目名称及每项一个批准编号。"
+    },
+    "author_profile": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "姓名、性别、职称、研究方向及邮箱。"
+    },
+    "corresponding_index": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者序号",
+        "en": "Corresponding author number"
+      },
+      "description": "按作者列表中的位置填写，例如 2。"
+    },
+    "corresponding_second_index": {
+      "type": "string",
+      "label": {
+        "zh": "共同通信序号",
+        "en": "Co-corresponding author number"
+      },
+      "description": "另一通信作者的位置；没有则留空。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名、性别、职称、研究方向及邮箱。"
+    },
+    "corresponding_second": {
+      "type": "string",
+      "label": {
+        "zh": "共同通信作者",
+        "en": "Co-corresponding author"
+      },
+      "description": "第二通信作者资料；没有则留空。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_profile",
+      "corresponding",
+      "corresponding_second",
+      "corresponding_index",
+      "corresponding_second_index"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "peoples-education-cn-submission",
+  "name": {
+    "zh": "人民教育 投稿稿",
+    "en": "People’s Education Submission"
+  },
+  "description": {
+    "zh": "适用于《人民教育》教育研究、教育叙事及评论投稿稿。",
+    "en": "Chinese-language education research, practice and commentary submissions to People’s Education."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《人民教育》2025年编辑部栏目征稿及2026年第15–16期原刊研究稿式",
+    "url": "https://cte.ahnu.edu.cn/info/1481/4101.htm"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "研究论文可填摘要关键词；教育叙事、评论等按实际稿件填写。",
+      "options": [
+        "research",
+        "practice"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research"
+        },
+        "practice": {
+          "zh": "教育叙事或评论",
+          "en": "Practice or commentary"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者姓名、职称、职务或研究领域；多名作者依署名顺序。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助方、项目名称及编号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写投稿联系邮箱、电话或地址。"
+    },
+    "statement": {
+      "type": "string",
+      "label": {
+        "zh": "声明",
+        "en": "Declaration"
+      },
+      "description": "如需说明网络传播授权或其他事项，请填写。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "如稿件附有英文摘要，可填写英文题名。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

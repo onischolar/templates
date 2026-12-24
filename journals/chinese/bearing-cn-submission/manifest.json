@@ -1,0 +1,98 @@
+{
+  "id": "bearing-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《轴承》投稿论文",
+    "en": "Bearing Submission"
+  },
+  "description": {
+    "zh": "适用于《轴承》的中文科技论文投稿，支持中英文摘要、图表题和双语参考文献。",
+    "en": "Chinese-language scientific manuscripts for Bearing, with bilingual abstracts, figure and table captions and references."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "2025年12月31日核对的编辑部投稿须知（官网转载），2026刊例及2013原刊图",
+    "url": "https://www.eshukan.com/sci/scidisplayj.aspx?jid=6637&jtype=0"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文论文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "例如 O241.6。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写性别、出生年月、学位、职称和主要研究方向。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者姓名及联系邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写通讯地址、电话号码及邮箱。"
+    },
+    "corresponding_index": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者序号",
+        "en": "Corresponding author index"
+      },
+      "description": "填写通讯作者在作者列表中的序号，例如2。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding",
+      "contact",
+      "corresponding_index"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

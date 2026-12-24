@@ -1,0 +1,81 @@
+{
+  "id": "journal-of-tsinghua-university-philosophy-social-sciences-cn-submission",
+  "name": {
+    "zh": "《清华大学学报（哲学社会科学版）》投稿稿",
+    "en": "Journal of Tsinghua University (Philosophy and Social Sciences) Submission"
+  },
+  "description": {
+    "zh": "适用于《清华大学学报（哲学社会科学版）》人文社会科学学术论文投稿。",
+    "en": "Humanities and social-science research submissions to the Journal of Tsinghua University (Philosophy and Social Sciences)."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6%EF%BC%88%E4%BA%BA%E6%96%87%E7%A4%BE%E7%A7%91%EF%BC%89/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6%EF%BC%88%E4%BA%BA%E6%96%87%E7%A4%BE%E7%A7%91%EF%BC%89.csl",
+  "reference": {
+    "label": "官网投稿须知及清华大学2025研究生指南附录H综合性期刊文献引证技术规范",
+    "url": "https://qhdz.cbpt.cnki.net/EditorH3N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的对应英文。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写作者姓名、机构正式全称及城市、邮编，如有补充职称一并填写。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "填写联系人的通信地址、邮编、联系电话及电子邮箱。"
+    },
+    "reference_list": {
+      "type": "boolean",
+      "label": {
+        "zh": "文末参考文献",
+        "en": "Reference list"
+      },
+      "default": false,
+      "description": "采用著者-出版年体例时开启；注释体例通常关闭。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "transactions-of-atmospheric-sciences-cn-submission",
+  "name": {
+    "zh": "大气科学学报 投稿稿",
+    "en": "Transactions of Atmospheric Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《大气科学学报》研究论文、综述和研究简报等中文投稿。",
+    "en": "Chinese-language research articles, reviews and communications for Transactions of Atmospheric Sciences."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%9E%97%E4%B8%9A%E7%A7%91%E5%AD%A6/%E6%9E%97%E4%B8%9A%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "《大气科学学报》现行官方征稿简则（2026年官网）",
+    "url": "http://dqkxxb.cnjournals.org/dqkxxb/site/menu/20091014101831001"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目来源及编号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系人",
+        "en": "Contact author"
+      },
+      "description": "填写论文联系人姓名及电子邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

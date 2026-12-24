@@ -206,7 +206,8 @@
   }
   if has(s("bibliography")) or has(s("bib_manual")){
     section(tr([Literatura],[References]),{
-      if has(s("bib_manual")){s("bib_manual")}else{
+      if has(s("bib_manual")){s("bib_manual"); parbreak()}
+    {
         let entries=slots.at("bib_entries",default:())
         if entries.len()>0{
           let numbered=entries.sorted(key:e=>e.at("order",default:e.index)).enumerate().map(((i,e))=>{
@@ -214,7 +215,7 @@
             e
           })
           oni-bib-default(mode:"hanging",entries:numbered,leading:lead,entry-spacing:lead,hanging-indent:0pt)
-        }else{render-bib(s("bibliography"),leading:lead,hanging-indent:14pt)}
+        }
       }
     },break-page:true)
   }

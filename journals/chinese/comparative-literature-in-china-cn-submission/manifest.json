@@ -1,0 +1,99 @@
+{
+  "id": "comparative-literature-in-china-cn-submission",
+  "name": {
+    "zh": "中国比较文学投稿论文",
+    "en": "Comparative Literature in China Submission"
+  },
+  "description": {
+    "zh": "适用于《中国比较文学》的单作者学术论文及书评投稿。",
+    "en": "For single-author academic articles and book reviews submitted to Comparative Literature in China."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "modern-language-association",
+  "reference": {
+    "label": "《中国比较文学》论文格式规范（2024年11月修订）",
+    "url": "https://clc.shisu.edu.cn/CN/column/column146.shtml"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "中英文正副标题分别填写；中文合计不宜超过35字。",
+      "setup": false
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English subtitle"
+      },
+      "description": "英文副标题，可留空。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "本刊限一名作者；填姓名、单位部门、学位职称职务、方向。",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "邮寄地址、邮编、电话及邮箱。",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目全称和编号，置作者简介末尾。",
+      "setup": false
+    },
+    "bibliography_mode": {
+      "type": "string",
+      "label": {
+        "zh": "书目方式",
+        "en": "Bibliography mode"
+      },
+      "description": "手录按本刊双语规范输入完整条目；正文直接引用也可手录。",
+      "options": [
+        "auto",
+        "manual"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "自动 MLA",
+          "en": "Automatic MLA"
+        },
+        "manual": {
+          "zh": "手录精排",
+          "en": "Manual exact format"
+        }
+      },
+      "default": "auto",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

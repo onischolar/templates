@@ -1,0 +1,99 @@
+{
+  "id": "journal-of-commercial-economics-cn-submission",
+  "requires": "0.18.4",
+  "name": {
+    "zh": "《商业经济研究》投稿稿",
+    "en": "Journal of Commercial Economics Submission"
+  },
+  "description": {
+    "zh": "适用于《商业经济研究》的商业经济、消费、物流、流通、贸易和管理研究论文投稿。",
+    "en": "For submissions on commercial economics, consumption, logistics, circulation, trade and management to Journal of Commercial Economics."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "2026年官网现行投稿须知及第23期官方原刊",
+    "url": "http://www.j-ce.com.cn/zxtg.asp"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名对应的英文译名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金课题",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及项目编号，多项以分号分隔。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、出生年、学位、职称及研究方向。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写通信地址和邮编。"
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "填写作者有效联系电话。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "可填实际中图分类号，例如 F719。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "可填实际文献标识码，例如 A。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact",
+      "phone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

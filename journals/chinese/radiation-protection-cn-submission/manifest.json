@@ -1,0 +1,94 @@
+{
+  "id": "radiation-protection-cn-submission",
+  "name": {
+    "zh": "辐射防护投稿",
+    "en": "Radiation Protection Submission"
+  },
+  "description": {
+    "zh": "适用于《辐射防护》学术论文、研究报告、工作简报、经验交流和综述投稿。",
+    "en": "For research papers, reports, brief communications and reviews submitted to Radiation Protection."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "中国辐射防护学会《投稿指南》（现行官网）及编辑部参考文献规范 GB/T 7714—2015",
+    "url": "https://www.csrp.org.cn/tgzn"
+  },
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际中图分类号，未要求可不填。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助项目正式名称、编号。",
+      "default": "",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、性别、年月、毕业学校及专业、学历、职称、邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及电子邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revision date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "correspondence",
+      "received",
+      "revised"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

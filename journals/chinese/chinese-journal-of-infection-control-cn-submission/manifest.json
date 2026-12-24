@@ -1,0 +1,107 @@
+{
+  "id": "chinese-journal-of-infection-control-cn-submission",
+  "name": {
+    "zh": "中国感染控制杂志投稿稿",
+    "en": "Chinese Journal of Infection Control Submission"
+  },
+  "description": {
+    "zh": "适用于《中国感染控制杂志》2026版中文论文投稿，含结构式双语摘要、双语图表题、作者贡献与利益冲突声明。",
+    "en": "Chinese-language submission to Chinese Journal of Infection Control, with structured bilingual abstracts, bilingual captions and author contribution and conflict statements."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF.csl",
+  "reference": {
+    "label": "中国感染控制杂志投稿模板2.0（2026-10-27）",
+    "url": "https://zggrkzzz.ijournals.cn/uploadfile/zggrkzzz/20261027/中国感染控制杂志投稿模板2.0.docx"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号，如 TK428。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年份、性别、民族、籍贯、职称、学历和研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、邮箱及联系资料。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "收到编辑部确认后填写 YYYY-MM-DD。"
+    },
+    "contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "据实际情况填写每名作者具体贡献。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "据实说明是否存在利益冲突及具体情况。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "received",
+      "contribution",
+      "conflict"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

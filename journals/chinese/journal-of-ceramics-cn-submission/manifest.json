@@ -1,0 +1,104 @@
+{
+  "id": "journal-of-ceramics-cn-submission",
+  "name": {
+    "zh": "陶瓷学报投稿",
+    "en": "Journal of Ceramics Submission"
+  },
+  "description": {
+    "zh": "适用于《陶瓷学报》陶瓷材料、工艺、装备及陶瓷艺术研究论文与综述投稿。",
+    "en": "For ceramic materials, processes, equipment, ceramic art research articles and reviews submitted to Journal of Ceramics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《陶瓷学报》官方投稿指南（2026现行）及2026-10-13模板发布页",
+    "url": "https://qkzzs.jci.edu.cn/tcxb/tgzx/tgzn.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%A1%85%E9%85%B8%E7%9B%90%E5%AD%A6%E6%8A%A5/%E7%A1%85%E9%85%B8%E7%9B%90%E5%AD%A6%E6%8A%A5.csl",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写实际中图分类号。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "例如论著填A。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及编号，多项以分号隔开。",
+      "default": "",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author bio"
+      },
+      "description": "填写姓名、出生年月、性别、职称、学位。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及电子邮件。",
+      "default": "",
+      "setup": false
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author bio"
+      },
+      "description": "填写姓名、职称、学位、单位、通信地址及邮编。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写联系电话及电子邮箱。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "correspondence",
+      "corresponding_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

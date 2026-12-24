@@ -1,0 +1,215 @@
+{
+  "id": "khon-kaen-university-graduate-thesis",
+  "requires": "0.18.7",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "th-TH",
+  "citationStyle": "nlm-citation-sequence-brackets-no-et-al",
+  "name": {
+    "zh": "孔敬大学研究生学位论文",
+    "en": "Khon Kaen University Graduate Thesis and Independent Study"
+  },
+  "description": {
+    "zh": "适用于孔敬大学硕士、博士学位论文和独立研究报告。OniScholar 社区模板。",
+    "en": "For master’s and doctoral theses and independent study at Khon Kaen University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate School Announcement No. 106/2023, format guideline for electronic thesis and independent study; Graduate Student Handbook 2569 (2026)",
+    "url": "https://gsbooks.gs.kku.ac.th/69/manual/files/m04.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose a doctoral thesis, master’s thesis or independent study.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor",
+        "independent"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral thesis"
+        },
+        "independent": {
+          "zh": "独立研究",
+          "en": "Independent study"
+        }
+      }
+    },
+    "title_th": {
+      "type": "string",
+      "label": {
+        "zh": "泰文题名",
+        "en": "Thai title"
+      },
+      "description": "Enter the approved Thai title (needed for both manuscript languages).",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the approved English title, preserving the spelling of technical terms.",
+      "setup": true
+    },
+    "name_th": {
+      "type": "string",
+      "label": {
+        "zh": "泰文姓名",
+        "en": "Thai name"
+      },
+      "description": "Enter your registered Thai name with the honorary prefix, if applicable.",
+      "setup": true
+    },
+    "name_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English name"
+      },
+      "description": "Enter your registered English name with the honorary prefix, if applicable.",
+      "setup": true
+    },
+    "award_th": {
+      "type": "string",
+      "label": {
+        "zh": "泰文学位",
+        "en": "Thai award"
+      },
+      "description": "Enter the official Thai degree and discipline, e.g. Master of Science in Statistics (in Thai).",
+      "setup": true
+    },
+    "award_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位",
+        "en": "English award"
+      },
+      "description": "Enter the full English degree and discipline. Add an authorised KKU emblem with alt text in Cover Logo.",
+      "setup": true
+    },
+    "year_be": {
+      "type": "string",
+      "label": {
+        "zh": "佛历年份",
+        "en": "Buddhist year"
+      },
+      "description": "Enter the Buddhist Era graduation year, e.g. 2569.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "公历年份",
+        "en": "Gregorian year"
+      },
+      "description": "Enter the Gregorian graduation year, e.g. 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Enter the full academic title and name in the manuscript language. Use one reference style throughout; default Vancouver.",
+      "setup": true
+    },
+    "advisor_th": {
+      "type": "string",
+      "label": {
+        "zh": "泰文导师",
+        "en": "Thai advisor"
+      },
+      "description": "Enter the advisor’s academic title and Thai name for the Thai abstract."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English advisor"
+      },
+      "description": "Enter the advisor’s academic title and English name for the English abstract."
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-advisor"
+      },
+      "description": "Enter co-advisor names with full titles, if applicable."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Examination committee"
+      },
+      "description": "Enter committee names and roles; use semicolons to separate members."
+    },
+    "dean_faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "Faculty dean"
+      },
+      "description": "Enter faculty dean’s name and academic title, or leave empty for a multidisciplinary programme."
+    },
+    "dean_graduate": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate School dean"
+      },
+      "description": "Enter the Graduate School dean’s name and academic title."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "approval",
+    "abstract-th",
+    "abstract-en",
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "name_th",
+      "name_en",
+      "advisor",
+      "advisor_th",
+      "advisor_en",
+      "coadvisor",
+      "committee",
+      "dean_faculty",
+      "dean_graduate"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "approval",
+      "dedication",
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

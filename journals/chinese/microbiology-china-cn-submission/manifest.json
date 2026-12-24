@@ -1,0 +1,321 @@
+{
+  "id": "microbiology-china-cn-submission",
+  "name": {
+    "zh": "微生物学通报 投稿稿",
+    "en": "Microbiology China Submission"
+  },
+  "description": {
+    "zh": "适用于《微生物学通报》研究论文、综述、教改论文和数据论文投稿。",
+    "en": "Research, review, education and data manuscripts for Microbiology China."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《微生物学通报》2026-04-03官方写作模板及2026-10-19数据论文模板",
+    "url": "https://wswxtb.ijournals.cn/uploadfile/wswxtbcn/20260403/%E3%80%8A%E5%BE%AE%E7%94%9F%E7%89%A9%E5%AD%A6%E9%80%9A%E6%8A%A5%E3%80%8B%E5%86%99%E4%BD%9C%E6%A8%A1%E6%9D%BF2026.doc"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "普通稿用于研究论文或综述；数据稿增加中英文数据集简介。",
+      "options": [
+        "regular",
+        "data"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "普通稿",
+          "en": "Research / review"
+        },
+        "data": {
+          "zh": "数据论文",
+          "en": "Data paper"
+        }
+      },
+      "default": "regular",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "填写基金中文名称和编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文资助",
+        "en": "Funding in English"
+      },
+      "description": "填写基金英文名称和编号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者邮箱",
+        "en": "Corresponding author email"
+      },
+      "description": "填写通信作者的单位电子邮箱。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "接受日期",
+        "en": "Accepted"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "online": {
+      "type": "string",
+      "label": {
+        "zh": "在线发表日期",
+        "en": "Published online"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "author_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "填写各作者姓名及其实际贡献。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "据实填写作者利益冲突公开声明。"
+    },
+    "equal_authors": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Equal first authors"
+      },
+      "description": "填写共同第一作者姓名，多位用中文逗号分隔。"
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性",
+        "en": "Data availability"
+      },
+      "description": "填写数据集仓库名及 DOI 或网址。"
+    },
+    "dataset_title": {
+      "type": "string",
+      "label": {
+        "zh": "数据库(集)名称",
+        "en": "Title"
+      },
+      "description": "仅数据论文填写对应数据集信息。"
+    },
+    "dataset_title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文数据库(集)名称",
+        "en": "Title (English)"
+      },
+      "description": "仅数据论文填写对应英文信息。"
+    },
+    "dataset_authors": {
+      "type": "string",
+      "label": {
+        "zh": "数据集作者",
+        "en": "Data author(s)"
+      },
+      "description": "仅数据论文填写对应数据集信息。"
+    },
+    "dataset_authors_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者",
+        "en": "Data author(s) (English)"
+      },
+      "description": "仅数据论文填写对应英文信息。"
+    },
+    "dataset_contact": {
+      "type": "string",
+      "label": {
+        "zh": "数据集通信作者",
+        "en": "Data corresponding author"
+      },
+      "description": "仅数据论文填写对应数据集信息。"
+    },
+    "dataset_contact_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文通信作者",
+        "en": "Data corresponding author (English)"
+      },
+      "description": "仅数据论文填写对应英文信息。"
+    },
+    "dataset_summary": {
+      "type": "string",
+      "label": {
+        "zh": "数据内容简介",
+        "en": "Database/Dataset composition"
+      },
+      "description": "仅数据论文填写对应数据集信息。"
+    },
+    "dataset_summary_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文数据内容简介",
+        "en": "Database/Dataset composition (English)"
+      },
+      "description": "仅数据论文填写对应英文信息。"
+    },
+    "dataset_period": {
+      "type": "string",
+      "label": {
+        "zh": "数据产生时间",
+        "en": "Time range (data generation time)"
+      },
+      "description": "仅数据论文填写对应数据集信息。"
+    },
+    "dataset_period_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文数据产生时间",
+        "en": "Time range (data generation time) (English)"
+      },
+      "description": "仅数据论文填写对应英文信息。"
+    },
+    "dataset_area": {
+      "type": "string",
+      "label": {
+        "zh": "数据集地理区域",
+        "en": "Geographical scope"
+      },
+      "description": "仅数据论文填写对应数据集信息。"
+    },
+    "dataset_area_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文地理区域",
+        "en": "Geographical scope (English)"
+      },
+      "description": "仅数据论文填写对应英文信息。"
+    },
+    "dataset_size": {
+      "type": "string",
+      "label": {
+        "zh": "数据集文件大小",
+        "en": "File size"
+      },
+      "description": "仅数据论文填写对应数据集信息。"
+    },
+    "dataset_size_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文文件大小",
+        "en": "File size (English)"
+      },
+      "description": "仅数据论文填写对应英文信息。"
+    },
+    "dataset_volume": {
+      "type": "string",
+      "label": {
+        "zh": "数据集数据量",
+        "en": "Data volume"
+      },
+      "description": "仅数据论文填写对应数据集信息。"
+    },
+    "dataset_volume_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文数据量",
+        "en": "Data volume (English)"
+      },
+      "description": "仅数据论文填写对应英文信息。"
+    },
+    "dataset_format": {
+      "type": "string",
+      "label": {
+        "zh": "数据集数据格式",
+        "en": "Data format"
+      },
+      "description": "仅数据论文填写对应数据集信息。"
+    },
+    "dataset_format_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文数据格式",
+        "en": "Data format (English)"
+      },
+      "description": "仅数据论文填写对应英文信息。"
+    },
+    "dataset_url": {
+      "type": "string",
+      "label": {
+        "zh": "数据存储地址",
+        "en": "Data link"
+      },
+      "description": "仅数据论文填写对应数据集信息。"
+    },
+    "dataset_url_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文数据存储地址",
+        "en": "Data link (English)"
+      },
+      "description": "仅数据论文填写对应英文信息。"
+    },
+    "dataset_citation": {
+      "type": "string",
+      "label": {
+        "zh": "数据引用格式",
+        "en": "Data citation"
+      },
+      "description": "填写正式数据引用格式，仅数据论文。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "correspondence",
+      "equal_authors",
+      "author_contribution",
+      "received",
+      "accepted",
+      "online",
+      "dataset_authors",
+      "dataset_authors_en",
+      "dataset_contact",
+      "dataset_contact_en"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

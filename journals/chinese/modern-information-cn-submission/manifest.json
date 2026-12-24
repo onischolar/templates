@@ -1,0 +1,107 @@
+{
+  "id": "modern-information-cn-submission",
+  "name": {
+    "zh": "《现代情报》投稿稿",
+    "en": "Journal of Modern Information Submission"
+  },
+  "description": {
+    "zh": "适用于《现代情报》中文学术论文投稿及网络首发稿件。",
+    "en": "Research manuscripts for submission and online-first formatting in Journal of Modern Information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "2026-04-21投稿指南及2025-11-25网络首发Word模板",
+    "url": "https://www.xdqb.net/rc-pub/front/item/info?itemId=16344"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名，实词首字母大写。",
+      "setup": true
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "CLC"
+      },
+      "description": "填写中图法四级或五级分类号。",
+      "setup": true
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "最多两项，填写基金名、课题名和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "非通信作者姓名、出生年、职称、研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名、出生年、职称、研究方向和联系方式。"
+    },
+    "author_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "逐位填写作者实际贡献。"
+    },
+    "supporting_data": {
+      "type": "string",
+      "label": {
+        "zh": "支撑数据",
+        "en": "Supporting data"
+      },
+      "description": "填写实际数据名称、存储位置或获取方式。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "author_contribution"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

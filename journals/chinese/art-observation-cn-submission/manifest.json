@@ -1,0 +1,72 @@
+{
+  "id": "art-observation-cn-submission",
+  "name": {
+    "zh": "《美术观察》投稿稿",
+    "en": "Art Observation Submission"
+  },
+  "description": {
+    "zh": "适用于《美术观察》美术学栏目中外美术史、美术理论学术研究论文投稿。",
+    "en": "Scholarly research manuscripts on art history and art theory for the Art Studies section of Art Observation."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "《美术观察》2024年11月美术学栏目稿约及来稿体例、2025年投审稿系统",
+    "url": "https://www.artobservation.com/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的对应英文。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写作者姓名、单位、职称及主要研究方向。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "填写通信地址、邮编、电话及电子邮件。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

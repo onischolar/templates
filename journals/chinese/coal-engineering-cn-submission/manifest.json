@@ -1,0 +1,89 @@
+{
+  "id": "coal-engineering-cn-submission",
+  "name": {
+    "zh": "煤炭工程 投稿稿",
+    "en": "Coal Engineering Submission"
+  },
+  "description": {
+    "zh": "适用于《煤炭工程》设计、研究、工程管理等学术论文投稿。",
+    "en": "Research, engineering design and management manuscripts for Coal Engineering."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《煤炭工程》投稿须知公开转载与山东科技大学公开2025年第7期原刊首页",
+    "url": "https://journal.yuanpingjia.com.cn/Journal/Details/7206"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中图分类号，如 TH137。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写至少一个资助项目全称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、职称、学位、研究方向、通信地址、邮箱及电话。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "如有，填写姓名、职称、研究方向、通信地址及邮箱电话。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received"
+      },
+      "description": "编辑部确认日期后填写。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写文献标识码，如 A。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

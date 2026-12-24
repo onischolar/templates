@@ -1,0 +1,98 @@
+{
+  "id": "world-history-cn-submission",
+  "name": {
+    "zh": "世界历史 投稿稿",
+    "en": "World History Submission"
+  },
+  "description": {
+    "zh": "适用于《世界历史》专题论文、研究述评与书评投稿，含逐页圆码注释和独立作者信息页。",
+    "en": "Research articles, review essays and book reviews for World History, with per-page circled footnotes and a separate author information sheet."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "《世界历史》编辑部2019-08-01引文注释修订与2026年第十届论坛现行要求",
+    "url": "https://eshistory.tjnu.edu.cn/info/1493/6551.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名对应。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "按署名次序注明姓名、出生年月、职称和研究方向。"
+    },
+    "degree_school": {
+      "type": "string",
+      "label": {
+        "zh": "学位院校",
+        "en": "Degree institution"
+      },
+      "description": "填最后学位取得院校及学位。"
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写工作通讯地址、邮编。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填电话和电子邮箱。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助方、项目名称和编号。"
+    },
+    "statement": {
+      "type": "string",
+      "label": {
+        "zh": "声明",
+        "en": "Declaration"
+      },
+      "description": "填写需向编辑部说明的事项。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "degree_school",
+      "address",
+      "correspondence",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

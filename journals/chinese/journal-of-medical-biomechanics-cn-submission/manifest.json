@@ -1,0 +1,93 @@
+{
+  "id": "journal-of-medical-biomechanics-cn-submission",
+  "name": {
+    "zh": "医用生物力学投稿",
+    "en": "Journal of Medical Biomechanics Submission"
+  },
+  "description": {
+    "zh": "适用于《医用生物力学》中文论著、述评、综述和研究简报投稿。",
+    "en": "For Chinese-language research articles, perspectives, reviews and brief reports submitted to Journal of Medical Biomechanics."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《医用生物力学》官网现行撰稿要求（2024年投稿指南）",
+    "url": "http://www.mechanobiology.cn/yyswlx/site/menus/20240219152030001"
+  },
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写省部级以上基金或攻关项目名称、基金号。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、职称、电话、电子信箱。",
+      "default": "",
+      "setup": false
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际中图分类号。",
+      "default": "",
+      "setup": false
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "received",
+      "revised"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

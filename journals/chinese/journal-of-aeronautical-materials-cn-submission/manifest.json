@@ -1,0 +1,115 @@
+{
+  "id": "journal-of-aeronautical-materials-cn-submission",
+  "name": {
+    "zh": "《航空材料学报》中文投稿稿",
+    "en": "Journal of Aeronautical Materials Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《航空材料学报》的中文材料科学学术论文、综述和研究快报投稿。",
+    "en": "For Chinese-language materials science research articles and reviews submitted to Journal of Aeronautical Materials."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "《航空材料学报》现行论文模板（2025.01）及参考文献著录要求（GB/T 7714—2025，2026.04）",
+    "url": "https://jam.biam.ac.cn/CN/column/column214.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title; capitalize the first word and proper nouns."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "Enter the official funding names and grant numbers."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter the editorially confirmed received date."
+    },
+    "accepted_date": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": "Enter the editorially confirmed acceptance date."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author notes"
+      },
+      "description": "Enter corresponding-author biography and postal address, if required."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "Enter the subject classification code."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "Enter the assigned editorial code."
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "Enter the article number once assigned."
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Enter the DOI after editorial confirmation."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "received_date",
+      "accepted_date",
+      "corresponding_bio",
+      "article_number",
+      "doi"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

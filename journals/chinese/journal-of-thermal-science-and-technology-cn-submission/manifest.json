@@ -1,0 +1,81 @@
+{
+  "id": "journal-of-thermal-science-and-technology-cn-submission",
+  "name": {
+    "zh": "《热科学与技术》投稿稿",
+    "en": "Journal of Thermal Science and Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《热科学与技术》中文学术论文、综述和研究简报投稿。",
+    "en": "Chinese research manuscripts, review articles and short communications for Journal of Thermal Science and Technology."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《热科学与技术》2025年第4期刊内投稿须知转载（2026年7月更新）",
+    "url": "https://www.eshukan.com/sci/scidisplayj.aspx?jid=7539&jtype=0"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名，通常不超过10个实词。",
+      "setup": true
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写1至3个实际分类号，分号分隔。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金正式名称及编号，编号用括号；多项用分号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、民族、籍贯、学位、职称、研究方向及联系方式。"
+    },
+    "advisor_bio": {
+      "type": "string",
+      "label": {
+        "zh": "导师简介",
+        "en": "Advisor biography"
+      },
+      "description": "填写导师姓名、出生年、性别、民族、籍贯、学位、职称、研究方向及联系方式。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "advisor_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

@@ -1,0 +1,124 @@
+{
+  "id": "library-development-cn-submission",
+  "name": {
+    "zh": "《图书馆建设》中文投稿稿",
+    "en": "Library Development Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《图书馆建设》的中文研究论文和综述投稿。",
+    "en": "For Chinese research articles and reviews submitted to Library Development."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《图书馆建设》官网投稿简要指南（2025-09查证转载）",
+    "url": "https://eshukan.com/sci/scidisplayj.aspx?jid=9812&jtype=0"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the corresponding English title."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "Enter the Chinese Library Classification code."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "Enter only the confirmed document code, if assigned."
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "Enter only the assigned article number, if supplied."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Enter the funding program, project title, and grant number."
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Enter the publication DOI only if already assigned."
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "Enter names, birth years, affiliations, positions, academic titles, research interests and emails."
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "Enter the author’s current correspondence address and postal code."
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Phone"
+      },
+      "description": "Enter the current phone number for editorial communications."
+    },
+    "contact_email": {
+      "type": "string",
+      "label": {
+        "zh": "联系邮箱",
+        "en": "Contact email"
+      },
+      "description": "Enter an active email for editorial communications."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact_address",
+      "contact_phone",
+      "contact_email",
+      "article_number",
+      "doi"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

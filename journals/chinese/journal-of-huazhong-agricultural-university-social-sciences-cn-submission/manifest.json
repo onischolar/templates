@@ -1,0 +1,103 @@
+{
+  "id": "journal-of-huazhong-agricultural-university-social-sciences-cn-submission",
+  "name": {
+    "zh": "华中农业大学学报（社会科学版）投稿",
+    "en": "Journal of Huazhong Agricultural University (Social Sciences Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《华中农业大学学报（社会科学版）》农业经济、农村社会、土地问题等学术论文投稿。",
+    "en": "For agricultural economics, rural society, land issues and other research submissions to Journal of Huazhong Agricultural University (Social Sciences Edition)."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "华中农业大学期刊社《华中农业大学学报（社会科学版）》投稿指南（2020-04-23，2026官网仍发布）",
+    "url": "https://qks.hzau.edu.cn/info/1054/1575.htm"
+  },
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际中图分类号。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "编辑部要求时填写。",
+      "default": "",
+      "setup": false
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供后填写，初稿留空。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及项目编号。",
+      "default": "",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年月、性别、学位、职称、研究方向及联系方式。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、电话及邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "innovation": {
+      "type": "string",
+      "label": {
+        "zh": "创新点简介",
+        "en": "Innovation summary"
+      },
+      "description": "概括本论文实际创新之处。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "correspondence",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

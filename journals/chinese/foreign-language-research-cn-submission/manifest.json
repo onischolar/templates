@@ -1,0 +1,79 @@
+{
+  "id": "foreign-language-research-cn-submission",
+  "name": {
+    "zh": "《外语学刊》投稿稿",
+    "en": "Foreign Language Research Submission"
+  },
+  "description": {
+    "zh": "适用于《外语学刊》的语言学、翻译学及外语教育研究投稿，支持匿名审稿。",
+    "en": "Anonymous and named submissions in linguistics, translation and foreign language education for Foreign Language Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "《外语学刊》编辑部现行投稿须知（投稿阶段无强制体例）",
+    "url": "https://outl.cbpt.cnki.net/EditorIN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "如有副题，填写实际副题。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及编号，匿名时不显示。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者职称、研究方向及通讯方式，匿名时不显示。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Correspondence"
+      },
+      "description": "填写联系人、通信地址、邮编及邮箱，匿名时不显示。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

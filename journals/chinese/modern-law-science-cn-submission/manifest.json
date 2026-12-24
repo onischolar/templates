@@ -1,0 +1,112 @@
+{
+  "id": "modern-law-science-cn-submission",
+  "name": {
+    "zh": "现代法学投稿稿",
+    "en": "Modern Law Science Submission"
+  },
+  "description": {
+    "zh": "适用于《现代法学》法学论文投稿，包括连续尾注和逐页圈码脚注版式。",
+    "en": "A manuscript template for Modern Law Science with continuous endnotes or publication-style circled page footnotes."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89.csl",
+  "reference": {
+    "label": "《现代法学》2019年9月24日征稿启事及2026年第4期原刊",
+    "url": "https://qks.swupl.edu.cn/docs/2026-08/d4ede177cba743e38feafa4ce567e468.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "编辑部要求时填写，如 A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、出生年份、单位、职称及研究方向。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期。"
+    },
+    "note_mode": {
+      "type": "string",
+      "label": {
+        "zh": "注释位置",
+        "en": "Note placement"
+      },
+      "description": "投稿选连续尾注；按成刊体例排印时选逐页圈码脚注。",
+      "options": [
+        "end",
+        "foot"
+      ],
+      "optionLabels": {
+        "end": {
+          "zh": "投稿尾注",
+          "en": "Submission endnotes"
+        },
+        "foot": {
+          "zh": "成刊脚注",
+          "en": "Publication footnotes"
+        }
+      },
+      "default": "end",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "received_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

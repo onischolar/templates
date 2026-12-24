@@ -1,0 +1,51 @@
+{
+  "id": "chinese-journal-of-public-health-cn-submission",
+  "name": {
+    "zh": "中国公共卫生投稿",
+    "en": "Chinese Journal of Public Health Submission"
+  },
+  "description": {
+    "zh": "适用于《中国公共卫生》预防医学、公共卫生及流行病学研究论文投稿。",
+    "en": "For preventive medicine, epidemiology and public health manuscript submissions to Chinese Journal of Public Health."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《中国公共卫生》官网投稿格式要求（2023年），现行图表及参考文献规范",
+    "url": "https://www.zgggws.com/tougaogeshiyaoqiu"
+  },
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称与编号，例如国家自然科学基金（12345678）。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、出生年、职称、学位及研究方向。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

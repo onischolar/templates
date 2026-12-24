@@ -1,0 +1,72 @@
+{
+  "id": "ecological-science-cn-submission",
+  "name": {
+    "zh": "生态科学中文投稿论文",
+    "en": "Ecological Science Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《生态科学》研究论文、研究简报及综述投稿。",
+    "en": "For research articles, reports and reviews submitted to Ecological Science."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《生态科学》编辑部投稿指南（2022年官网稿约转载）、2023年42卷1期原刊、2026年45卷3期著录",
+    "url": "https://journal.yuanpingjia.com.cn/Journal/Details/6694"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "例如 X171.4。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称及批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、出生年、研究方向及邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通信作者姓名、职称、研究方向及邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

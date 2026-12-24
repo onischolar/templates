@@ -1,0 +1,147 @@
+{
+  "id": "journal-of-deep-space-exploration-cn-submission",
+  "name": {
+    "zh": "深空探测学报（中英文）中文投稿稿",
+    "en": "Journal of Deep Space Exploration Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《深空探测学报（中英文）》中文论文投稿，采用双语摘要、研究亮点、双栏正文及中英文图表题。",
+    "en": "Chinese-language submission to the Journal of Deep Space Exploration, with bilingual abstracts, highlights and captions and two-column text."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF.csl",
+  "reference": {
+    "label": "期刊编辑部现行下载中心：中文投稿范例（2014起供下载）及用稿要求、Highlights附件",
+    "url": "https://jdse.bit.edu.cn/sktcxb/xiazaizhongxin"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号，如 TK428。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、职称、学历、研究方向和邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及电子邮箱，与第一作者相同时不填。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "收到编辑部确认后填写 YYYY-MM-DD。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "收到编辑部确认后填写 YYYY-MM-DD。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "如 A（研究论文）。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部给定后填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部给定后填写。"
+    },
+    "highlights_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文亮点",
+        "en": "Highlights"
+      },
+      "description": "填写3–6条英文亮点，每条独立成句。"
+    },
+    "highlights_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文亮点",
+        "en": "Highlights in Chinese"
+      },
+      "description": "提供每条英文亮点对应的中文译文。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "据实际情况说明利益冲突及编委参与情况。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "received",
+      "revised",
+      "conflict"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

@@ -183,7 +183,8 @@
       set text(size:10pt)
       set align(left)
       set par(first-line-indent:0pt,leading:0pt,spacing:0pt,justify:false)
-      if has(s("bib_manual")){s("bib_manual")}else{
+      if has(s("bib_manual")){s("bib_manual"); parbreak()}
+    {
         let entries=slots.at("bib_entries",default:()).sorted(key:e=>{
           let group=if e.at("type",default:"") in ("legislation","regulation","statute","webpage","report"){2}else if e.at("lang",default:"en") in ("bg","ru","uk","sr","mk"){0}else{1}
           (group,e.at("order",default:e.index))
@@ -194,7 +195,7 @@
             e
           })
           oni-bib-default(mode:"hanging",entries:numbered,leading:0pt,entry-spacing:0pt,hanging-indent:0pt)
-        }else{render-bib(s("bibliography"),size:10pt,leading:0pt,entry-spacing:0pt,hanging-indent:0pt)}
+        }
       }
     })
   }

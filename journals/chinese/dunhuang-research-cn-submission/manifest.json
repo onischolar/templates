@@ -1,0 +1,88 @@
+{
+  "id": "dunhuang-research-cn-submission",
+  "name": {
+    "zh": "敦煌研究投稿稿",
+    "en": "Dunhuang Research Submission"
+  },
+  "description": {
+    "zh": "适用于《敦煌研究》敦煌学、石窟考古与艺术、历史文献等学术论文投稿。",
+    "en": "For scholarly submissions to Dunhuang Research in Dunhuang studies, cave archaeology, art and historical documents."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《敦煌研究》现行投稿须知入口及2025年第2期原刊",
+    "url": "https://www.dhyj.net.cn/CN/column/column2.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写论文对应的中图分类号，如 K879.2。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写文献标识码，如 A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写课题名称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、出生年月、籍贯、单位、职务、学位和研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact details"
+      },
+      "description": "填写通讯地址、邮编、电话、电子信箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

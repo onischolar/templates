@@ -1,0 +1,155 @@
+{
+  "id": "journal-of-clinical-pediatrics-cn-submission",
+  "name": {
+    "zh": "临床儿科杂志投稿稿",
+    "en": "Journal of Clinical Pediatrics Submission"
+  },
+  "description": {
+    "zh": "适用于《临床儿科杂志》中文论文投稿，含双语摘要、图表题、独立声明及文末图表。",
+    "en": "Chinese-language submission to Journal of Clinical Pediatrics, with bilingual abstracts and captions, independent declarations and end-matter illustrations."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF.csl",
+  "reference": {
+    "label": "新华医院发布《临床儿科杂志》稿约（2026年版）",
+    "url": "https://y.dxy.cn/hospital/5156/1050967.html"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写含义一致的英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "如有需要，填写作者职务及联系信息。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名和电子邮箱。"
+    },
+    "report_type": {
+      "type": "string",
+      "label": {
+        "zh": "报告类型",
+        "en": "Report type"
+      },
+      "description": "例如随机对照临床试验、观察性研究、系统综述。"
+    },
+    "trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册",
+        "en": "Trial registration"
+      },
+      "description": "填写注册机构和真实注册号；无则留空。"
+    },
+    "contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Authors contribution"
+      },
+      "description": "逐位说明作者实际贡献。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interests"
+      },
+      "description": "声明所有可能的利益冲突，确无则明确说明。"
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理说明",
+        "en": "Ethics statement"
+      },
+      "description": "填写真实批准号、知情同意或动物权利说明。"
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI辅助声明",
+        "en": "AI disclosure"
+      },
+      "description": "如使用AI，说明用途及相关声明。"
+    },
+    "ethics_type": {
+      "type": "string",
+      "options": [
+        "human",
+        "animal"
+      ],
+      "default": "human",
+      "label": {
+        "zh": "伦理类型",
+        "en": "Ethics type"
+      },
+      "optionLabels": {
+        "human": {
+          "zh": "人体研究",
+          "en": "Human research"
+        },
+        "animal": {
+          "zh": "动物研究",
+          "en": "Animal research"
+        }
+      },
+      "description": "涉及伦理时选择对应声明标题。",
+      "setup": true
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "例如 R72。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contribution"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

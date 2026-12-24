@@ -1,0 +1,115 @@
+{
+  "id": "surface-technology-cn-submission",
+  "name": {
+    "zh": "表面技术中文投稿",
+    "en": "Surface Technology Chinese-language Submission"
+  },
+  "description": {
+    "zh": "适用于《表面技术（中英文）》中文研究论文和综述投稿，含初投稿双盲格式及录用后署名格式。",
+    "en": "For Chinese-language original research and review submissions to Surface Technology, with anonymous and named manuscript layouts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《表面技术》2024年6月27日中文论文模板、2024年6月28日文献格式及2025年7月9日投稿须知",
+    "url": "https://www.surface-techj.com/CN/item/downloadFile.do?id=17"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写论文分类号，例如 TG147。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按编辑部要求填写文献标识码，例如 A。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称、项目编号，例如国家自然科学基金（12345678）。",
+      "default": "",
+      "setup": false
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "Funding in English"
+      },
+      "description": "填写英文基金项目及编号。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写出生年、性别、单位、职称、学位、研究方向和邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者简介",
+        "en": "Biography in English"
+      },
+      "description": "填写作者对应英文简介。",
+      "default": "",
+      "setup": false
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "录用后按编辑部确认的真实日期填，如 2026-11-10。",
+      "default": "",
+      "setup": false
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revised date"
+      },
+      "description": "按实际修订日期填写，如 2026-12-10。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "author_bio",
+      "author_bio_en",
+      "received_date",
+      "revised_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

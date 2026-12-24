@@ -1,0 +1,97 @@
+{
+  "id": "spacecraft-engineering-cn-submission",
+  "name": {
+    "zh": "航天器工程投稿稿",
+    "en": "Spacecraft Engineering Submission"
+  },
+  "description": {
+    "zh": "适用于《航天器工程》中文学术研究、科技评述和工程管理论文投稿。",
+    "en": "A Chinese-language submission layout for scholarly research, reviews and engineering management papers in Spacecraft Engineering."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%94%B5%E6%9C%BA%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5/%E4%B8%AD%E5%9B%BD%E7%94%B5%E6%9C%BA%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "2026年第4期编辑部征稿简则及编辑部稿约公开转载",
+    "url": "https://opaj.napstic.cn/periodicalArticle/0120260903695205"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写文献标志码，如 A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称及批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、性别、学位、职称及研究领域。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写联系人姓名、电话和邮箱。"
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写详细地址及邮政编码。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "contact_address"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

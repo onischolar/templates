@@ -1,0 +1,71 @@
+{
+  "id": "sub-national-fiscal-research-cn-submission",
+  "name": {
+    "zh": "地方财政研究投稿稿",
+    "en": "Sub National Fiscal Research Submission"
+  },
+  "description": {
+    "zh": "适用于《地方财政研究》的中文学术论文投稿，包含内容提要、关键词、基金项目和参考文献。",
+    "en": "For Chinese-language submissions to Sub National Fiscal Research, with a Chinese abstract, keywords, funding and references."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "《地方财政研究》编辑部官方投稿须知（2026年12月核对）",
+    "url": "https://dfcz.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号，如 TK428。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写作者姓名、职务、职称、学历及研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写联系人、通讯地址、邮编、电话及邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

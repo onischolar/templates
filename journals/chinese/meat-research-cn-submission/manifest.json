@@ -1,0 +1,165 @@
+{
+  "id": "meat-research-cn-submission",
+  "name": {
+    "zh": "《肉类研究》投稿稿",
+    "en": "Meat Research Submission"
+  },
+  "description": {
+    "zh": "适用于《肉类研究》的中文、英文研究论文、学术综述及技术成果报告投稿，支持中英稿件版式。",
+    "en": "For Chinese- and English-language research articles, reviews and technical reports submitted to Meat Research."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "《肉类研究》2026投稿写作模板及2026年12月正式原刊",
+    "url": "https://www.rlyj.net.cn/CN/tougaozhinan"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title matching the Chinese title."
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "Enter the Chinese Library Classification number."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "Enter A or B according to the editorial classification."
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "Enter only the number assigned by the editorial office."
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Enter the assigned DOI."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter the editorially confirmed date, e.g. 2026-01-01."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "Enter official project names and grant numbers."
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "Enter name, birth year, ORCID, gender, degree, position, research area and email."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "Enter the corresponding author’s name, birth year, ORCID, gender, position, research area and email."
+    },
+    "citation_cn": {
+      "type": "string",
+      "label": {
+        "zh": "中文引文格式",
+        "en": "Chinese recommended citation"
+      },
+      "description": "Enter the editorially confirmed Chinese recommended citation."
+    },
+    "citation_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文引文格式",
+        "en": "English recommended citation"
+      },
+      "description": "Enter the editorially confirmed English recommended citation."
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AIGC使用声明",
+        "en": "AI use disclosure"
+      },
+      "description": "Identify tools and their purpose if required by the editorial guidance."
+    },
+    "manuscript_lang": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语种",
+        "en": "Manuscript language"
+      },
+      "options": [
+        "zh",
+        "en"
+      ],
+      "optionLabels": {
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "zh",
+      "setup": true,
+      "description": "Select Chinese or English manuscript order; enter both titles and abstracts."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "doi",
+      "article_number",
+      "received_date",
+      "funding",
+      "first_author_bio",
+      "corresponding_bio",
+      "citation_cn",
+      "citation_en"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

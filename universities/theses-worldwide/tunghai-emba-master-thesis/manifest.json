@@ -1,0 +1,129 @@
+{
+  "id": "tunghai-emba-master-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "東海大學高階經營管理碩士論文",
+    "en": "Tunghai University EMBA Master’s Thesis"
+  },
+  "description": {
+    "zh": "適用於東海大學高階經營管理碩士在職專班論文。OniScholar 社群範本",
+    "en": "For the Executive Master of Business Administration thesis at Tunghai University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "東海管院高階經營管理碩士在職專班碩士論文參考格式（109.08.25修，現行下載）",
+    "url": "https://emba.thu.edu.tw/Download/Download/?id=d063c687-3229-40ee-be28-722cd62ccdae"
+  },
+  "params": {
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name and degree or title.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the other language."
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "For English theses, enter Chinese keywords separated by Chinese list commas."
+    },
+    "output-mode": {
+      "type": "string",
+      "label": {
+        "zh": "輸出用途",
+        "en": "Output type"
+      },
+      "description": "Choose electronic thesis or paper submission. Paper includes the outer cover and required blank leaf.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子論文",
+          "en": "Electronic thesis"
+        },
+        "print": {
+          "zh": "紙本論文",
+          "en": "Printed thesis"
+        }
+      }
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Publication month"
+      },
+      "description": "Enter the publication month as YYYY-MM, e.g. 2026-06.",
+      "setup": true
+    },
+    "subtitle-zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文副題",
+        "en": "Chinese subtitle"
+      },
+      "description": "Enter the optional Chinese subtitle, if separate from the main title."
+    }
+  },
+  "slotOrder": [
+    "watermark",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

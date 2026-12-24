@@ -1,0 +1,125 @@
+{
+  "id": "freshwater-fisheries-cn-submission",
+  "name": {
+    "zh": "《淡水渔业》中文投稿稿",
+    "en": "Freshwater Fisheries Submission"
+  },
+  "description": {
+    "zh": "适用于《淡水渔业》研究论文、研究简报与综述中文投稿。",
+    "en": "For research articles, brief reports, and reviews in Chinese submitted to Freshwater Fisheries."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《淡水渔业》官网投稿须知、2026年第2期实际原刊",
+    "url": "https://dsyy.cbpt.cnki.net/EditorCN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "ethics-statement",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "Enter the CLC code if available."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "Enter the assigned document code."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter the confirmed received date."
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revision date"
+      },
+      "description": "Enter the confirmed revision date."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Enter each grant name and number."
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "Enter name, gender, birth year, degree, title and research focus."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者信息",
+        "en": "Corresponding author information"
+      },
+      "description": "Enter additional corresponding-author information, if any."
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者电话",
+        "en": "First author phone"
+      },
+      "description": "Enter the first author’s telephone number."
+    },
+    "corresponding_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者电话",
+        "en": "Corresponding author phone"
+      },
+      "description": "Enter the corresponding author’s telephone number."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "received_date",
+      "revised_date",
+      "contact_phone",
+      "corresponding_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

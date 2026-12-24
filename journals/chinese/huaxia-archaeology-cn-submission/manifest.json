@@ -1,0 +1,82 @@
+{
+  "id": "huaxia-archaeology-cn-submission",
+  "name": {
+    "zh": "华夏考古投稿稿",
+    "en": "Huaxia Archaeology Submission"
+  },
+  "description": {
+    "zh": "适用于《华夏考古》考古调查报告、发掘简报及学术论文投稿。",
+    "en": "For excavation reports, archaeological surveys and scholarly submissions to Huaxia Archaeology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8D%97%E6%96%B9%E6%B0%91%E6%97%8F%E8%80%83%E5%8F%A4/%E5%8D%97%E6%96%B9%E6%B0%91%E6%97%8F%E8%80%83%E5%8F%A4.csl",
+  "reference": {
+    "label": "《华夏考古》2026年第2期目录及投稿须知、2025年第3期及2026年第2期原刊",
+    "url": "https://www.hnswwkgyjy.cn/NewsView.php?News_ID=2833"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、工作单位、职称和研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact details"
+      },
+      "description": "填写通讯地址、邮编、电话、邮件。"
+    },
+    "writing_team": {
+      "type": "string",
+      "label": {
+        "zh": "执笔",
+        "en": "Writers"
+      },
+      "description": "集体署名发掘报告可列出实际执笔人员。"
+    },
+    "field_team": {
+      "type": "string",
+      "label": {
+        "zh": "附记",
+        "en": "Investigation team"
+      },
+      "description": "填写调查、发掘、绘图、摄影及整理人员。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "writing_team",
+      "field_team"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

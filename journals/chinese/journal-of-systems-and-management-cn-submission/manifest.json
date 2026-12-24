@@ -1,0 +1,115 @@
+{
+  "id": "journal-of-systems-and-management-cn-submission",
+  "name": {
+    "zh": "《系统管理学报》投稿稿",
+    "en": "Journal of Systems & Management Submission"
+  },
+  "description": {
+    "zh": "适用于《系统管理学报》中文研究论文、综述及案例研究投稿。",
+    "en": "Chinese research articles, reviews and case studies submitted to the Journal of Systems & Management."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E5%85%AC%E8%B7%AF%E5%AD%A6%E6%8A%A5/%E4%B8%AD%E5%9B%BD%E5%85%AC%E8%B7%AF%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《系统管理学报》官方投稿指南及2025年第34卷第3期正式原刊",
+    "url": "https://xtglxb.sjtu.edu.cn/CN/column/item96.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应的英文题名。",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "有副标题时填写，不需重复破折号。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写实际中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写正式文献标志码，例如A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目大类及真实项目编号；匿名稿不显示。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、出生年份、性别、职称、研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通信作者姓名、出生年份、性别、职称、研究方向及邮箱。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供正式日期后填写。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revision date"
+      },
+      "description": "编辑部提供正式日期后填写。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "received",
+      "revised"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

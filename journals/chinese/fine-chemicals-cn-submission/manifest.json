@@ -1,0 +1,145 @@
+{
+  "id": "fine-chemicals-cn-submission",
+  "name": {
+    "zh": "精细化工投稿",
+    "en": "Fine Chemicals Submission"
+  },
+  "description": {
+    "zh": "适用于《精细化工》研究论文、技术研究及综述稿件投稿。",
+    "en": "For research articles, technical studies and reviews submitted to Fine Chemicals."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《精细化工》格式模板、稿件修改细则（2026版，2026-11-18官网更新）",
+    "url": "https://jxhg.ijournals.cn/jxhg/site/menu/20130902044747001"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E5%AD%A6%E6%8A%A5/%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E5%AD%A6%E6%8A%A5.csl",
+  "params": {
+    "section_name": {
+      "type": "string",
+      "label": {
+        "zh": "栏目",
+        "en": "Section"
+      },
+      "description": "填写编辑部确定的栏目名，未确定时留空。",
+      "default": "",
+      "setup": false
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际分类号，例如 TQ630。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "submission_id": {
+      "type": "string",
+      "label": {
+        "zh": "稿件编号",
+        "en": "Manuscript number"
+      },
+      "description": "投稿系统返回的实际编号。",
+      "default": "",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "定用日期",
+        "en": "Acceptance date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写正式基金全名与资助批准号。",
+      "default": "",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、学位。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系人",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、出生年、性别、职称、电话、邮箱。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "correspondence",
+      "received",
+      "accepted",
+      "submission_id"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

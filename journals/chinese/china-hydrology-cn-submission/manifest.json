@@ -1,0 +1,98 @@
+{
+  "id": "china-hydrology-cn-submission",
+  "name": {
+    "zh": "《水文》投稿稿",
+    "en": "Journal of China Hydrology Submission"
+  },
+  "description": {
+    "zh": "适用于《水文》的中文水文、水资源及相关研究论文投稿。",
+    "en": "Chinese research manuscripts in hydrology and water resources submitted to Journal of China Hydrology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《水文》来稿须知转载及2024网络首发录用定稿（2025年第2期正式刊出）",
+    "url": "https://faculty.nuist.edu.cn/yangna/zh_CN/lwcg/64980/content/129991.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名，实词首字母大写。",
+      "setup": true
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "CLC"
+      },
+      "description": "填写中图法四级或五级分类号。",
+      "setup": true
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者出生年、性别、籍贯、学历、职称、研究方向及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者出生年、学历、职称、研究方向及邮箱。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部规定的文献标识码。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

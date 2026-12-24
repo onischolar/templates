@@ -1,0 +1,83 @@
+{
+  "id": "journal-of-propulsion-technology-cn-submission",
+  "name": {
+    "zh": "推进技术投稿",
+    "en": "Journal of Propulsion Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《推进技术》学术论文和综述投稿稿件。",
+    "en": "For original research and review submissions to Journal of Propulsion Technology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《推进技术》编辑部2025年投稿指南、2026年第47卷第3期原刊",
+    "url": "https://files.sciengine.com/gridfs/1924288840424488960/2025%E6%8A%95%E7%A8%BF%E6%8C%87%E5%8D%97_HDPrint.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF.csl",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写本论文的中图分类号，例如 T-0。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目全称和编号。",
+      "default": "",
+      "setup": false
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "Funding (English)"
+      },
+      "description": "填写项目英文全称和编号。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者姓名、职称、学位和研究方向。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、学位、职称、研究方向和电子邮箱。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

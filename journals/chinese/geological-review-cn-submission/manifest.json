@@ -1,0 +1,185 @@
+{
+  "id": "geological-review-cn-submission",
+  "name": {
+    "zh": "地质论评投稿",
+    "en": "Geological Review Submission"
+  },
+  "description": {
+    "zh": "适用于《地质论评》专题细解、学术研究、综述及窥斑速报稿件投稿。",
+    "en": "For theme papers, original research, reviews and express letters submitted to Geological Review."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《地质论评》投稿须知、初审要点、终稿修改及英文摘要格式（2023年现行文件）",
+    "url": "https://geo.ijournals.cn/georev/georev/site/menu/20080617224107001"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%AD%E8%89%BA%E5%AD%A6%E6%8A%A5/%E5%9B%AD%E8%89%BA%E5%AD%A6%E6%8A%A5.csl",
+  "params": {
+    "abstract_format": {
+      "type": "string",
+      "label": {
+        "zh": "英文摘要格式",
+        "en": "Abstract format"
+      },
+      "options": [
+        "structured",
+        "unstructured"
+      ],
+      "optionLabels": {
+        "structured": {
+          "zh": "结构式",
+          "en": "Structured"
+        },
+        "unstructured": {
+          "zh": "非结构式",
+          "en": "Unstructured"
+        }
+      },
+      "default": "structured",
+      "setup": true,
+      "description": "结构式英文摘要内写Objectives、Methods、Results、Conclusions。综述可选非结构式。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及批准编号，首页脚注。",
+      "default": "",
+      "setup": false
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "Funding in English"
+      },
+      "description": "填写英文项目名称和项目编号，用于末尾英文摘要。",
+      "default": "",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、职称、学术经历和电子邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "first_author_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者英文简介",
+        "en": "First author in English"
+      },
+      "description": "Fill in the first author’s name, degree, research interests and email.",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者姓名、学术经历和电子邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence_en": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者英文简介",
+        "en": "Corresponding author in English"
+      },
+      "description": "Fill in the corresponding author’s name, degree, research interests and email.",
+      "default": "",
+      "setup": false
+    },
+    "acknowledgements_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文致谢",
+        "en": "Acknowledgements in English"
+      },
+      "description": "填写英文致谢，可省略个人致谢。",
+      "default": "",
+      "setup": false
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "revision": {
+      "type": "string",
+      "label": {
+        "zh": "改回日期",
+        "en": "Revision date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "online": {
+      "type": "string",
+      "label": {
+        "zh": "网络首发日期",
+        "en": "Online publication date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "editor": {
+      "type": "string",
+      "label": {
+        "zh": "责任编辑",
+        "en": "Editor"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "first_author_bio",
+      "first_author_bio_en",
+      "correspondence",
+      "correspondence_en",
+      "acknowledgements_en",
+      "received",
+      "revision",
+      "online",
+      "editor",
+      "doi"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "global-review-cn-submission",
+  "name": {
+    "zh": "《国际展望》投稿稿",
+    "en": "Global Review (Chinese Journal) Submission"
+  },
+  "description": {
+    "zh": "适用于中文版《国际展望》的国际问题研究学术论文投稿。",
+    "en": "Chinese-language international affairs research manuscripts submitted to Global Review."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%BD%E9%99%85%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6/%E5%9B%BD%E9%99%85%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "2026更新版注释规范及官网投稿须知",
+    "url": "https://www.siis.org.cn/updates/cms/cms/202601/29100051hm9j.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "abstract-en",
+    "acknowledgements"
+  ],
+  "requires": "0.18.4",
+  "class": "article",
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "填写实际副题，无须自带破折号。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。",
+      "setup": true
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "各作者姓名、学历、职称、研究方向、单位及邮编。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "填写作者实际电话、电子邮件及邮编。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际资助项目名称及编号。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际分类号，如D815。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部规定的文献标识码。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

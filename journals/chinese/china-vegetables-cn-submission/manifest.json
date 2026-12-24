@@ -1,0 +1,97 @@
+{
+  "id": "china-vegetables-cn-submission",
+  "name": {
+    "zh": "中国蔬菜投稿",
+    "en": "China Vegetables Submission"
+  },
+  "description": {
+    "zh": "适用于《中国蔬菜》宏观报道、专论综述、研究论文、品种选育及栽培管理投稿。",
+    "en": "For industry reports, reviews, research papers, cultivar breeding and practical cultivation manuscripts submitted to China Vegetables."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《中国蔬菜》官网投稿指南、栏目介绍及学术论文稿件写作要求（官网现行）",
+    "url": "https://www.cnveg.org/CN/column/column3.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%85%BD%E7%B1%BB%E5%AD%A6%E6%8A%A5/%E5%85%BD%E7%B1%BB%E5%AD%A6%E6%8A%A5.csl",
+  "params": {
+    "article_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件栏目",
+        "en": "Article category"
+      },
+      "options": [
+        "research",
+        "application"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "宏观报道及学术论文",
+          "en": "Industry reports and research"
+        },
+        "application": {
+          "zh": "应用技术",
+          "en": "Practical techniques"
+        }
+      },
+      "default": "research",
+      "setup": true,
+      "description": "学术论文需要中英文摘要与关键词；应用技术不需要英文摘要与关键词。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "省、部级以上资助来源与批准编号。",
+      "default": "",
+      "setup": false
+    },
+    "author_info": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、单位、职称、详细通讯地址、邮编、电话。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名、电子邮箱及联系电话。",
+      "default": "",
+      "setup": false
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_info",
+      "correspondence",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

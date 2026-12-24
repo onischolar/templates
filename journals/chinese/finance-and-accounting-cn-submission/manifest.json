@@ -1,0 +1,159 @@
+{
+  "id": "finance-and-accounting-cn-submission",
+  "name": {
+    "zh": "财务与会计投稿稿",
+    "en": "Finance & Accounting Submission"
+  },
+  "description": {
+    "zh": "适用于《财务与会计》中文投稿稿，含作者信息表。",
+    "en": "For Chinese-language submissions to Finance & Accounting, including the author information form."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "reference": {
+    "label": "中国财政杂志社《财务与会计》2019年8月22日投稿文章格式说明（现行）",
+    "url": "https://www.zgcznet.com/pub/cjzzs/cjqk/cwykj/cwtgxz/index.html"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "多个编号用分号隔开。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "按稿约填写A至E。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目全称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "按姓名、单位、职务或职称顺序填写，多人分号隔开。"
+    },
+    "column": {
+      "type": "string",
+      "label": {
+        "zh": "建议栏目",
+        "en": "Suggested section"
+      },
+      "description": "填写拟投栏目。"
+    },
+    "gender": {
+      "type": "string",
+      "label": {
+        "zh": "性别",
+        "en": "Gender"
+      },
+      "description": "按作者顺序填写。"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "最高学历/学位",
+        "en": "Education / degree"
+      },
+      "description": "按作者顺序填写最高学历或学位。"
+    },
+    "position": {
+      "type": "string",
+      "label": {
+        "zh": "职务/职称",
+        "en": "Position"
+      },
+      "description": "按作者顺序填写职务或职称。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "填写联系电话等。"
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱",
+        "en": "Email"
+      },
+      "description": "填写联系人邮箱。"
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "填写联系人通讯地址。"
+    },
+    "postcode": {
+      "type": "string",
+      "label": {
+        "zh": "邮编",
+        "en": "Postal code"
+      },
+      "description": "填写通讯地址邮编。"
+    },
+    "remarks": {
+      "type": "string",
+      "label": {
+        "zh": "备注",
+        "en": "Remarks"
+      },
+      "description": "填写其他投稿说明。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "仅在编辑部要求英文资料时填写。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "gender",
+      "degree",
+      "position",
+      "correspondence",
+      "email",
+      "address",
+      "postcode",
+      "remarks"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

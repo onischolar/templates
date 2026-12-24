@@ -1,0 +1,87 @@
+{
+  "id": "hot-working-technology-cn-submission",
+  "name": {
+    "zh": "《热加工工艺》投稿稿",
+    "en": "Hot Working Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《热加工工艺》金属材料及热加工工艺研究论文投稿。",
+    "en": "Materials and metalworking research submissions to Hot Working Technology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%A1%85%E9%85%B8%E7%9B%90%E5%AD%A6%E6%8A%A5/%E7%A1%85%E9%85%B8%E7%9B%90%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《热加工工艺》官方现行投稿指南（含AI辅助声明）",
+    "url": "https://rjggy.net/submission-guidelines"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。",
+      "setup": true
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "例如 TG146；有多项可用分号隔开。",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金正式全称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First-author biography"
+      },
+      "description": "填写第一作者姓名、职称或学位、研究方向及电子邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者简介及邮箱。"
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用声明",
+        "en": "AI use statement"
+      },
+      "description": "如使用AI辅助润色或排版，填写实际工具名称及用途。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ]
+  }
+}

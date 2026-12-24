@@ -1,0 +1,115 @@
+{
+  "id": "water-resources-and-power-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《水电能源科学》投稿论文",
+    "en": "Water Resources and Power Submission"
+  },
+  "description": {
+    "zh": "适用于《水电能源科学》的中文科技论文投稿，单栏、1.5倍行距，含双语摘要和图表题。",
+    "en": "Chinese-language submissions to Water Resources and Power, with single-column, 1.5-line-spacing layout and bilingual abstracts and captions."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "2026年12月5日新版论文编写格式及要求，2027年第1期起参考文献规则及2026年脚注格式",
+    "url": "https://sdny.cbpt.cnki.net/portal/journal/portal/client/index"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文论文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "例如 O241.6。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写性别、出生年月、学位、职称和主要研究方向。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者姓名及联系邮箱。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供时填写，例如2026-12-05。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "编辑部提供时填写。"
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "接受日期",
+        "en": "Accepted date"
+      },
+      "description": "编辑部提供时填写。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "按稿件类型填写，例如A。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding",
+      "received",
+      "revised",
+      "accepted"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

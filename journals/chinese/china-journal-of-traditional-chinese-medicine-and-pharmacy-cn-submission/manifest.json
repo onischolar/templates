@@ -1,0 +1,83 @@
+{
+  "id": "china-journal-of-traditional-chinese-medicine-and-pharmacy-cn-submission",
+  "name": {
+    "zh": "中华中医药杂志投稿",
+    "en": "China Journal of Traditional Chinese Medicine and Pharmacy Submission"
+  },
+  "description": {
+    "zh": "适用于《中华中医药杂志》论著、临床研究、实验研究及综述等中文稿件投稿。",
+    "en": "For Chinese-language research articles, clinical and experimental studies, and reviews submitted to China Journal of Traditional Chinese Medicine and Pharmacy."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《中华中医药杂志》2026年第11期稿约官方记录及公开稿约细则、原刊样张",
+    "url": "https://coaa.istic.ac.cn/openjournal/periodicalArticle/0120261201663150"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A.csl",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "填写基金正式名称和项目编号，如××基金项目（No.123）。",
+      "default": "",
+      "setup": false
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金资助",
+        "en": "Funding (English)"
+      },
+      "description": "填写与中文一致的官方英文基金名称及编号。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名及详细通信地址、邮编、固定电话、传真和邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "补充通信地址、邮编、电话、传真和邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "article_kind": {
+      "type": "string",
+      "label": {
+        "zh": "栏目",
+        "en": "Article type"
+      },
+      "description": "填写实际栏目，如论著、临床研究或综述；没有则留空。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "correspondence",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

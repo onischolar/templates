@@ -190,7 +190,7 @@
   if has(s("bibliography")) or has(s("bib_manual")){
     section([REFERENCIAS BIBLIOGRÁFICAS],{
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
-      if has(s("bib_manual")){s("bib_manual")}else{render-bib(s("bibliography"),size:fs,leading:lead,entry-spacing:lead,hanging-indent:1.25cm)}
+      render-bib(s("bibliography"),size:fs,leading:lead,entry-spacing:lead,hanging-indent:1.25cm)
     })
   }
   if has(s("appendix")){

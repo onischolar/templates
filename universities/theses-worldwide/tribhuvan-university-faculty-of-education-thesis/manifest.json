@@ -1,0 +1,206 @@
+{
+  "id": "tribhuvan-university-faculty-of-education-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.7",
+  "citationStyle": "apa-6th-edition",
+  "name": {
+    "zh": "特里布文大学教育学院学位论文",
+    "en": "Tribhuvan University Faculty of Education Theses"
+  },
+  "description": {
+    "zh": "适用于特里布文大学教育学院教育硕士、哲学硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For M.Ed., MPhil and PhD theses at Tribhuvan University’s Faculty of Education. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Faculty of Education Master Thesis Guideline (2020; posted 2023), and MPhil/PhD Guidelines (June 2026)",
+    "url": "https://portal.tu.edu.np/downloads/Thesis_Guideline_2020_FINAL_Wi_2023_06_18_21_39_48.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Select M.Ed. (APA 6); for MPhil or PhD select APA 7 in manuscript citation settings.",
+      "setup": true,
+      "options": [
+        "med",
+        "mphil",
+        "phd"
+      ],
+      "optionLabels": {
+        "med": {
+          "zh": "教育硕士",
+          "en": "M.Ed."
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "MPhil"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "PhD"
+        }
+      },
+      "default": "med"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the official department name.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter your subject or specialization, e.g. English Education.",
+      "setup": true
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校区",
+        "en": "Campus"
+      },
+      "description": "Enter your campus or central department name.",
+      "setup": true
+    },
+    "place": {
+      "type": "string",
+      "label": {
+        "zh": "地点",
+        "en": "Place"
+      },
+      "description": "Enter your campus location, e.g. Kathmandu.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year as printed in the thesis.",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Enter the submission month for MPhil or PhD."
+    },
+    "registration": {
+      "type": "string",
+      "label": {
+        "zh": "注册号",
+        "en": "TU registration no."
+      },
+      "description": "Enter your university registration number."
+    },
+    "exam_symbol": {
+      "type": "string",
+      "label": {
+        "zh": "考试编号",
+        "en": "Exam symbol no."
+      },
+      "description": "Enter your M.Ed. examination symbol and year."
+    },
+    "submitted_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the actual date of submission."
+    },
+    "viva_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Viva date"
+      },
+      "description": "Enter your actual thesis viva date."
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the full name of your supervisor."
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Head of department"
+      },
+      "description": "Enter the full name of the head of department."
+    },
+    "external": {
+      "type": "string",
+      "label": {
+        "zh": "外审专家",
+        "en": "External examiner"
+      },
+      "description": "Enter the full name of the external examiner."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院主任",
+        "en": "Director GSE"
+      },
+      "description": "Enter the full name of the Graduate School of Education director."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Enter the full name of the Dean."
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "recommendation",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "registration",
+      "exam_symbol",
+      "submitted_date",
+      "viva_date",
+      "supervisor",
+      "head",
+      "external",
+      "director",
+      "dean"
+    ],
+    "privateSlots": [
+      "declaration",
+      "recommendation",
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

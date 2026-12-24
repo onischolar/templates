@@ -1,0 +1,165 @@
+{
+  "id": "china-pharmacy-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《中国药房》投稿稿",
+    "en": "China Pharmacy Submission"
+  },
+  "description": {
+    "zh": "适用于《中国药房》的药事管理、药学研究、循证药学、药物经济学及其他学术论文投稿。",
+    "en": "Research submissions on pharmacy management, pharmaceutical sciences, evidence-based pharmacy and pharmacoeconomics for China Pharmacy."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "2026年第37卷第1期刊载编辑部正式稿约及当期样稿",
+    "url": "https://net.china-pharmacy.com/2026/202601/files/basic-html/page147.html"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名含义一致，实义单词首字母大写。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "例如 A。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部实际提供的收稿日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称和基金号。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写实际中图分类号，例如 TK51。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、出生年、职称、学位、研究方向及邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系邮箱",
+        "en": "Contact email"
+      },
+      "description": "填写通信作者实际邮箱。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者职称、学位、研究方向及邮箱。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件栏目",
+        "en": "Article type"
+      },
+      "description": "选择稿件实际投稿栏目。",
+      "options": [
+        "药事管理",
+        "药学研究",
+        "药物经济学",
+        "药物与临床",
+        "药学服务",
+        "智慧药学",
+        "循证药学",
+        "综述",
+        "指南与共识"
+      ],
+      "default": "药学研究",
+      "setup": true,
+      "optionLabels": {
+        "药事管理": {
+          "zh": "药事管理",
+          "en": "Pharmacy management"
+        },
+        "药学研究": {
+          "zh": "药学研究",
+          "en": "Pharmaceutical sciences"
+        },
+        "药物经济学": {
+          "zh": "药物经济学",
+          "en": "Pharmacoeconomics"
+        },
+        "药物与临床": {
+          "zh": "药物与临床",
+          "en": "Drugs and clinical pharmacy"
+        },
+        "药学服务": {
+          "zh": "药学服务",
+          "en": "Pharmacy services"
+        },
+        "智慧药学": {
+          "zh": "智慧药学",
+          "en": "Smart pharmacy"
+        },
+        "循证药学": {
+          "zh": "循证药学",
+          "en": "Evidence-based pharmacy"
+        },
+        "综述": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "指南与共识": {
+          "zh": "指南与共识",
+          "en": "Guidelines and consensus"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received",
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

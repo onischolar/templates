@@ -1,0 +1,106 @@
+{
+  "id": "journal-of-chengdu-sport-university-cn-submission",
+  "name": {
+    "zh": "成都体育学院学报投稿稿",
+    "en": "Journal of Chengdu Sport University Submission"
+  },
+  "description": {
+    "zh": "适用于《成都体育学院学报》中文论文投稿，含双语摘要、图表题及作者贡献声明。",
+    "en": "Chinese research manuscript for Journal of Chengdu Sport University, with bilingual abstracts and captions and an author contribution statement."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《成都体育学院学报》官方投稿须知（官网现行入口）及2022年4月15日编辑部投稿说明",
+    "url": "https://cdtyxb.cdsu.edu.cn/cdtyxyxb/submission-guidelines"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "例如 G80-054。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "例如 A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称与项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、学历、职称、研究方向和邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、学历、职称、研究方向和邮箱。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "收到编辑部确认后填写。"
+    },
+    "contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献声明",
+        "en": "Author contribution"
+      },
+      "description": "按作者分别填写其具体贡献。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "received",
+      "contribution"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

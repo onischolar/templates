@@ -1,0 +1,107 @@
+{
+  "id": "chinese-internal-combustion-engine-engineering-cn-submission",
+  "name": {
+    "zh": "内燃机工程投稿稿",
+    "en": "Chinese Internal Combustion Engine Engineering Submission"
+  },
+  "description": {
+    "zh": "适用于《内燃机工程》中文稿件投稿，含双语题名摘要、双栏正文及中英文图表题。",
+    "en": "For Chinese-language submissions to Chinese Internal Combustion Engine Engineering, with bilingual title, abstract and captions and two-column text."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF.csl",
+  "reference": {
+    "label": "《内燃机工程》2026年1月7日写作及排版规范Word模板",
+    "url": "https://nrjgc.alljournals.cn/uploadfile/news_images/cicee/2026-01-07/%E8%AE%BA%E6%96%87%E6%A8%A1%E6%9D%BF%E4%B8%8B%E8%BD%BD.doc"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号，如 TK428。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "Funding in English"
+      },
+      "description": "填写基金名称的正式英文及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、职称、学历、研究方向和邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及电子邮箱，与第一作者相同时不填。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "收到编辑部确认后填写 YYYY-MM-DD。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "收到编辑部确认后填写 YYYY-MM-DD。"
+    }
+  },
+  "slotOrder": [
+    "abstract-en",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "author_bio",
+      "correspondence",
+      "received",
+      "revised"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

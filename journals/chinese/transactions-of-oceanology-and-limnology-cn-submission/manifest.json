@@ -1,0 +1,80 @@
+{
+  "id": "transactions-of-oceanology-and-limnology-cn-submission",
+  "name": {
+    "zh": "海洋湖沼通报投稿论文",
+    "en": "Transactions of Oceanology and Limnology Submission"
+  },
+  "description": {
+    "zh": "适用于《海洋湖沼通报》海洋及湖沼科学研究论文、调查实验报告和综述投稿。",
+    "en": "For marine and limnological research papers, survey and experimental reports, and reviews submitted to Transactions of Oceanology and Limnology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《海洋湖沼通报》现行官方投稿入口、2026年参考文献和中英著录；2017年原刊作版式辅助",
+    "url": "https://journal32.magtechjournal.com/journalx_hyhztb/authorLogOn.action"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "例如 S753。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按文章类型填写，例如 A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称及批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填姓名、出生年、学位、职称、研究方向及邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填姓名、出生年、学位、职称、研究方向及邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

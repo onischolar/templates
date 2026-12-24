@@ -1,0 +1,82 @@
+{
+  "id": "journal-of-functional-materials-cn-submission",
+  "name": {
+    "zh": "功能材料投稿",
+    "en": "Journal of Functional Materials Submission"
+  },
+  "description": {
+    "zh": "适用于《功能材料》原创性研究论文、综述及材料科学与工程类研究稿件投稿。",
+    "en": "For original research and review manuscripts submitted to Journal of Functional Materials."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《功能材料》官网2026-12-07论文模板及现行投稿指南、参考文献著录规则",
+    "url": "https://www.gncl.cn/CN/column/column8.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%A1%85%E9%85%B8%E7%9B%90%E5%AD%A6%E6%8A%A5/%E7%A1%85%E9%85%B8%E7%9B%90%E5%AD%A6%E6%8A%A5.csl",
+  "params": {
+    "classification": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写最多三个分类号，以分号分隔。",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "例如论著填A。",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金正式名称及项目编号。",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、出生年份、职称、学历及研究方向。",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "最多两位通信作者，填写姓名及电子邮箱。",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

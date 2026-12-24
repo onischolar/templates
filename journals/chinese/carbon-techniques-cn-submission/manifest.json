@@ -1,0 +1,108 @@
+{
+  "id": "carbon-techniques-cn-submission",
+  "name": {
+    "zh": "炭素技术投稿稿",
+    "en": "Carbon Techniques Submission"
+  },
+  "description": {
+    "zh": "适用于《炭素技术》的研究论文、综述、技术交流及工业技术稿件，包含独立图文摘要和支持信息。",
+    "en": "For research articles, reviews and technical communications submitted to Carbon Techniques, with graphical abstract and supporting information sections."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《炭素技术》2024-11-14版投稿须知及官网挂载论文模板",
+    "url": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/Editor/2024/1114/tsjs/f75fc377-ba52-4601-bba8-542fdccaafae.docx"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写分类号，如 TQ127.11。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部要求的文献标志码，如 A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称与项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者姓名、职称与研究方向。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者姓名、职称与电子邮件。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "仅在编辑部已确认收稿日期时填写。"
+    },
+    "graphical_abstract_text": {
+      "type": "string",
+      "label": {
+        "zh": "图文摘要说明",
+        "en": "Graphical abstract description"
+      },
+      "description": "填写图文摘要简短说明，不超过80字；图请在图文摘要区插入，建议11.4cm×6cm以内、600dpi。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "graphical-abstract",
+    "supporting-contents",
+    "supporting-information"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "received_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

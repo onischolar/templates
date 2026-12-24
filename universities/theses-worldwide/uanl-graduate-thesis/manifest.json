@@ -1,0 +1,137 @@
+{
+  "id": "uanl-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-MX",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "新莱昂自治大学硕士与博士论文",
+    "en": "Universidad Autónoma de Nuevo León Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于新莱昂自治大学硕士和博士学位论文的校级规范。OniScholar 社区模板。",
+    "en": "For UANL master’s and doctoral theses under the university-wide format. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Manual de Estilo para Presentación de Tesis de Postgrado, approved 7 July 1995; UANL 2025 references; Reglamento General del Sistema de Posgrado art. 139",
+    "url": "https://www.dgb.uanl.mx/bibliotecas/burrf/servicios/documentos/manualdeestiloparapresentaciondetesisuanl.pdf"
+  },
+  "slotOrder": [
+    "university-logo",
+    "acknowledgements",
+    "dedication",
+    "symbols",
+    "nomenclature",
+    "abstract",
+    "abstract-contributions",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Choose the graduate degree level.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree wording, e.g. Maestro en Ciencias.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official faculty name in Spanish.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full name of the thesis supervisor.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "One member and committee role per line.",
+      "default": ""
+    },
+    "graduate_head": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院负责人",
+        "en": "Graduate division head"
+      },
+      "description": "Name of the head of the Graduate Studies Division.",
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Month and year, e.g. Diciembre 2026.",
+      "default": "",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "地点",
+        "en": "Location"
+      },
+      "description": "University location in the summary, e.g. Monterrey, N. L.",
+      "default": "Monterrey, Nuevo León"
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Study area"
+      },
+      "description": "Official field of study in Spanish.",
+      "default": ""
+    }
+  },
+  "requires": "0.18.4"
+}

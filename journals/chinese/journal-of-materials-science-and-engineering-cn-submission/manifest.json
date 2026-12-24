@@ -1,0 +1,109 @@
+{
+  "id": "journal-of-materials-science-and-engineering-cn-submission",
+  "name": {
+    "zh": "《材料科学与工程学报》中文投稿稿",
+    "en": "Journal of Materials Science and Engineering Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《材料科学与工程学报》的中文研究论文、评述论文及研究简报投稿。",
+    "en": "For Chinese research articles, reviews and research briefs submitted to the Journal of Materials Science and Engineering."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《材料科学与工程学报》浙江大学编辑部官方投稿指南（2014下载版，结合2026现行稿约）",
+    "url": "https://mse.zju.edu.cn/2014/1030/c35980a2049929/pagem.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the corresponding English title."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "Enter the Chinese Library Classification code."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Enter the funding program, project title, and grant number."
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "Enter first author name, birth year, year of highest degree, academic title, research areas and email."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author"
+      },
+      "description": "Enter corresponding author name and email, if supplied."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Choose research article, review, or an unsectioned research brief without a Chinese abstract.",
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "评述论文",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "研究简报",
+          "en": "Research brief"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

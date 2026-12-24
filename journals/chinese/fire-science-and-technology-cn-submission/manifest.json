@@ -1,0 +1,92 @@
+{
+  "id": "fire-science-and-technology-cn-submission",
+  "name": {
+    "zh": "消防科学与技术投稿",
+    "en": "Fire Science and Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《消防科学与技术》学术研究论文和综述类论文投稿。",
+    "en": "For original research and review manuscripts submitted to Fire Science and Technology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《消防科学与技术》2026-05-20官网现行投稿须知、2026-12-08模板下载索引及2026年第9期原刊",
+    "url": "https://www.xfkj.com.cn/CN/column/column6.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8D%97%E4%BA%AC%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%8D%97%E4%BA%AC%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "params": {
+    "article_kind": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "栏目",
+        "en": "Article category"
+      },
+      "description": "填写投递的栏目，例如建筑防火设计。",
+      "setup": false
+    },
+    "classification": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写学科对应的中图分类号。",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "如论著填写A，未知可留空。",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目正式名称及编号。",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、单位、职称、学历、研究方向与联系地址。",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、单位、电话及邮箱。",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

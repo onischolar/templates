@@ -1,0 +1,205 @@
+{
+  "id": "an-najah-national-university-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ar-PS",
+  "requires": "0.18.7",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "纳贾赫国立大学学位论文",
+    "en": "An-Najah National University Theses"
+  },
+  "description": {
+    "zh": "适用于纳贾赫国立大学阿拉伯语与英语硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For Arabic and English master’s theses and PhD dissertations at An-Najah National University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "الدليل المختصر للمواصفات الفنية والهيكلية لإعداد الرسائل الجامعية، 2025–2026",
+    "url": "https://fgs.najah.edu/media/filer_public/29/19/2919e115-321e-493e-b4a0-85cf41027c3e/tlymt_ktb_lrsyl_ljmy.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Select master’s thesis or PhD dissertation.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "PhD dissertation"
+        }
+      },
+      "default": "master"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter programme name; place the official emblem image in the logo-ar or logo-en manuscript slot.",
+      "setup": true
+    },
+    "program_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言专业",
+        "en": "Other-language programme"
+      },
+      "description": "Enter programme name for the other-language cover; add its emblem in the corresponding logo-ar or logo-en slot.",
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言题名",
+        "en": "Other-language title"
+      },
+      "description": "Enter the title on the other-language cover.",
+      "setup": true
+    },
+    "author_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言作者",
+        "en": "Other-language author"
+      },
+      "description": "Enter the candidate’s name in the other cover language."
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter the supervisor names in the thesis language.",
+      "setup": true
+    },
+    "supervisors_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言导师",
+        "en": "Other-language supervisors"
+      },
+      "description": "Enter supervisor names in the other cover language."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年份",
+        "en": "Defence year"
+      },
+      "description": "Enter the year of the thesis defence.",
+      "setup": true
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the actual thesis defence date."
+    },
+    "examiner1": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员一",
+        "en": "Examiner 1"
+      },
+      "description": "Enter the first examiner’s full name."
+    },
+    "examiner2": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员二",
+        "en": "Examiner 2"
+      },
+      "description": "Enter the second examiner’s full name."
+    },
+    "examiner3": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员三",
+        "en": "Examiner 3"
+      },
+      "description": "Enter the third examiner’s full name."
+    },
+    "keywords_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言关键词",
+        "en": "Other-language keywords"
+      },
+      "description": "Enter 5–7 keywords separated by semicolons."
+    },
+    "heading_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Choose numbered or unnumbered chapter and subheadings.",
+      "setup": true,
+      "default": "numbered",
+      "options": [
+        "numbered",
+        "unnumbered"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "unnumbered": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "logo-ar",
+    "logo-en",
+    "approval",
+    "publication-acceptance",
+    "dedication",
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract-en",
+    "abstract-ar"
+  ],
+  "review": {
+    "privateFields": [
+      "author_other",
+      "supervisors",
+      "supervisors_other",
+      "defence_date",
+      "examiner1",
+      "examiner2",
+      "examiner3"
+    ],
+    "privateSlots": [
+      "approval",
+      "publication-acceptance",
+      "dedication",
+      "acknowledgements",
+      "declaration"
+    ]
+  }
+}

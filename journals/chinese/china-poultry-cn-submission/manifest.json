@@ -1,0 +1,106 @@
+{
+  "id": "china-poultry-cn-submission",
+  "name": {
+    "zh": "中国家禽投稿稿",
+    "en": "China Poultry Submission"
+  },
+  "description": {
+    "zh": "适用于《中国家禽》中文研究论文、研究简报和文献综述投稿。",
+    "en": "A Chinese-language manuscript layout for research papers, research notes, and reviews in China Poultry."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《中国家禽》编辑部征稿启事1.2–1.5（可信全文转载，2026-01-27指南核对）",
+    "url": "https://www.vzazhi.com/article/show/id/23195"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写相应英文题名，实词首字母大写。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中图分类号，如 S831.2。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写文献标识码，如 A。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "description": "填写实际投稿日期。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revision date"
+      },
+      "description": "填写实际修回日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金来源及编号，不超过三项。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "依署名顺序填写第一作者及同等贡献作者出生年、性别、学位、职称、研究方向和邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通讯作者姓名、出生年、性别、学历、职称、研究方向和邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received_date",
+      "revised_date",
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

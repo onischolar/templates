@@ -1,0 +1,202 @@
+{
+  "id": "new-chemical-materials-cn-submission",
+  "name": {
+    "zh": "《化工新型材料》中文投稿稿",
+    "en": "New Chemical Materials Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《化工新型材料》的研究论文及综述论文中文投稿。",
+    "en": "For Chinese research articles and reviews submitted to New Chemical Materials."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "《化工新型材料》官网现行研究论文/综述投稿样张及参考文献格式（2026年12月查阅）",
+    "url": "https://www.hgxx.org/joweb/hgxx/CN/lwmb"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the corresponding English title."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "Enter the Chinese Library Classification code."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "Enter only the confirmed document code, if assigned."
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "Enter only the assigned article number, if supplied."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter the actual editorial receipt date, if supplied."
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "Enter the actual revision date, if supplied."
+    },
+    "accepted_date": {
+      "type": "string",
+      "label": {
+        "zh": "接受日期",
+        "en": "Acceptance date"
+      },
+      "description": "Enter the actual editorial acceptance date, if supplied."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Enter the funding program, project title, and grant number."
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "Enter name, birth year, gender, position, title and research focus."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "Enter corresponding author name, position, research focus, and email."
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Enter the publication DOI only if already assigned."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select research or review to apply the corresponding official sample body spacing.",
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述论文",
+          "en": "Review article"
+        }
+      },
+      "setup": true
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系人",
+        "en": "Contact person"
+      },
+      "description": "Enter the manuscript contact name."
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "Enter the mailing address and postcode."
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "Enter the actual submission contact phone."
+    },
+    "contact_email": {
+      "type": "string",
+      "label": {
+        "zh": "联系邮箱",
+        "en": "Contact email"
+      },
+      "description": "Enter the actual submission contact email."
+    },
+    "rights_statement": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Rights statement"
+      },
+      "description": "Enter any actual objection to the journal distribution arrangement."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "corresponding_bio",
+      "article_number",
+      "received_date",
+      "revised_date",
+      "accepted_date",
+      "doi",
+      "contact",
+      "contact_address",
+      "contact_phone",
+      "contact_email",
+      "rights_statement"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

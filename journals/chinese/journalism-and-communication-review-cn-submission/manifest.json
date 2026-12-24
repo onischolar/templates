@@ -1,0 +1,123 @@
+{
+  "id": "journalism-and-communication-review-cn-submission",
+  "name": {
+    "zh": "新闻与传播评论投稿稿",
+    "en": "Journalism & Communication Review Submission"
+  },
+  "description": {
+    "zh": "适用于《新闻与传播评论》的中文研究论文、理论论文及述评投稿。",
+    "en": "For Chinese-language research articles, theoretical studies and reviews submitted to Journalism & Communication Review."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%A7%91%E5%AD%A6%E4%B8%8E%E7%A4%BE%E4%BC%9A/%E7%A7%91%E5%AD%A6%E4%B8%8E%E7%A4%BE%E4%BC%9A.csl",
+  "reference": {
+    "label": "现行官方《新闻与传播评论》出版规范（2018年1月6日）、门户论文模板及2026年第3期原刊",
+    "url": "https://journal.whu.edu.cn/uploadfiles/20180930za7zp_7157.pdf"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写副标题，不重复主标题或破折号。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的完整英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中图分类号，如 G206。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部要求的代码，如 A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助项目名称、项目编号。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "仅在编辑部已给出收稿日期时填写。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、学历、职称等作者简介。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写电话、通讯地址、邮编等联系信息。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅在编辑部已分配编号后填写。"
+    },
+    "editor": {
+      "type": "string",
+      "label": {
+        "zh": "责任编辑",
+        "en": "Handling editor"
+      },
+      "description": "仅在编辑部确认责任编辑后填写。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "received_date",
+      "author_bio",
+      "contact",
+      "article_number",
+      "editor"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

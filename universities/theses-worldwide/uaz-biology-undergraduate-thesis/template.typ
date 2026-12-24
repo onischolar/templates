@@ -216,7 +216,7 @@
       section(if p("bibliography_heading",d:"literatura")=="bibliografia"{[BIBLIOGRAFÍA]}else{[LITERATURA CITADA]},{
         set align(left)
         set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
-        if has(s("bib_manual")){s("bib_manual")}else{render-bib(s("bibliography"),leading:lead,entry-spacing:lead,hanging-indent:12.7mm)}
+        render-bib(s("bibliography"),leading:lead,entry-spacing:lead,hanging-indent:12.7mm)
       })
     }
     if has(s("appendix")) or has(s("annex")){

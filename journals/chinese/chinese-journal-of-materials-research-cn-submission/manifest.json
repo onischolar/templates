@@ -1,0 +1,97 @@
+{
+  "id": "chinese-journal-of-materials-research-cn-submission",
+  "name": {
+    "zh": "《材料研究学报》中文投稿稿",
+    "en": "Chinese Journal of Materials Research Submission"
+  },
+  "description": {
+    "zh": "适用于《材料研究学报》的中文研究论文、专题评述投稿。",
+    "en": "For Chinese research articles and topical reviews submitted to Chinese Journal of Materials Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E6%A0%B8%E7%89%A9%E7%90%86%E8%AF%84%E8%AE%BA/%E5%8E%9F%E5%AD%90%E6%A0%B8%E7%89%A9%E7%90%86%E8%AF%84%E8%AE%BA.csl",
+  "reference": {
+    "label": "《材料研究学报》官方网站投稿指南与2026年第5期正式全文",
+    "url": "https://www.cjmr.org/CN/column/column60.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English manuscript title."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "Enter the classification code if known."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "Enter the document category code if assigned."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金资助",
+        "en": "Funding"
+      },
+      "description": "Enter each fund’s full name and approved grant number."
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "Enter name, gender, birth year and degree or professional title."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者信息",
+        "en": "Corresponding author details"
+      },
+      "description": "Enter each corresponding author’s name, title, research area and contact details."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter editor-confirmed receipt and revision dates only."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "received_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

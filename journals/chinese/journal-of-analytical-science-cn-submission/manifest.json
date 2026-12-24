@@ -1,0 +1,81 @@
+{
+  "id": "journal-of-analytical-science-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《分析科学学报》投稿论文",
+    "en": "Journal of Analytical Science Submission"
+  },
+  "description": {
+    "zh": "适用于《分析科学学报》中文投稿，按官方通栏稿件体例排版，含中英文摘要及图表题。",
+    "en": "For Chinese submissions to Journal of Analytical Science, with the official single-column format, bilingual abstracts and captions."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8C%96%E5%AD%A6%E8%BF%9B%E5%B1%95/%E5%8C%96%E5%AD%A6%E8%BF%9B%E5%B1%95.csl",
+  "reference": {
+    "label": "《分析科学学报》官网论文模板及投稿须知",
+    "url": "https://fxkx.cbpt.cnki.net/EditorIN/PromptPageInfo.aspx?c=3&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名含义一致的英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目类别、名称及批准编号。"
+    },
+    "author_profile": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "第一作者姓名、学位、电话及邮箱。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "通信作者姓名、性别、学位、研究方向及邮箱。"
+    },
+    "corresponding_index": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者序号",
+        "en": "Corresponding author number"
+      },
+      "description": "按作者列表顺序填写，例如 2。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_profile",
+      "corresponding",
+      "corresponding_index"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "id": "acta-physiologica-sinica-submission",
+  "name": {
+    "zh": "生理学报 投稿稿",
+    "en": "Acta Physiologica Sinica Submission"
+  },
+  "description": {
+    "zh": "适用于《生理学报》中英文研究论文、研究快报、实验方法和综述等投稿稿件。",
+    "en": "Chinese and English submission manuscripts for Acta Physiologica Sinica, including research articles, rapid reports, methods and reviews."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%94%9F%E6%80%81%E5%AD%A6%E6%8A%A5/%E7%94%9F%E6%80%81%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《生理学报》投稿须知（2026年1月30日修订）",
+    "url": "https://actaps.sinh.ac.cn/pdf/xuzhi.pdf"
+  },
+  "params": {
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "description": "中文题名、摘要填默认字段，英文填对应英文字段。",
+      "options": [
+        "zh",
+        "en"
+      ],
+      "optionLabels": {
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "zh",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件栏目",
+        "en": "Article type"
+      },
+      "description": "选择实际投稿栏目。",
+      "options": [
+        "research",
+        "rapid",
+        "method",
+        "review",
+        "history",
+        "discussion",
+        "book"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Original Article"
+        },
+        "rapid": {
+          "zh": "研究快报",
+          "en": "Rapid Report"
+        },
+        "method": {
+          "zh": "实验方法",
+          "en": "Experimental Method"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "history": {
+          "zh": "科海拾贝",
+          "en": "Physiology Matters"
+        },
+        "discussion": {
+          "zh": "读编往来/学术争鸣",
+          "en": "Letter to the Editor"
+        },
+        "book": {
+          "zh": "书评",
+          "en": "Book Review"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "中文基金项目",
+        "en": "Funding (Chinese)"
+      },
+      "description": "填写中文资助全称及批准号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "Funding (English)"
+      },
+      "description": "填写基金的正式英文名称及编号。"
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "眉题",
+        "en": "Running title"
+      },
+      "description": "输入短题名，不超过70个字符（含空格）。",
+      "setup": true
+    },
+    "equal_contributors": {
+      "type": "string",
+      "label": {
+        "zh": "共同一作",
+        "en": "Equal contribution"
+      },
+      "description": "写明贡献相同的实际作者姓名。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者简介",
+        "en": "Corresponding author"
+      },
+      "description": "填写性别、年龄、学位、职称、电话、传真。"
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "输入通信地址及邮政编码。"
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文总字数",
+        "en": "Word count"
+      },
+      "description": "填写实际文章字数（不含参考文献）。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写准确中图法分类号，例如R33。"
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AIGC使用声明",
+        "en": "AIGC disclosure"
+      },
+      "description": "根据实际使用情况填写工具、用途、时间及核查说明。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "correspondence",
+      "contact_address",
+      "equal_contributors",
+      "running_title"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

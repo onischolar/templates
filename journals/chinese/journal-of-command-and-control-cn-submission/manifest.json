@@ -1,0 +1,64 @@
+{
+  "id": "journal-of-command-and-control-cn-submission",
+  "name": {
+    "zh": "指挥与控制学报投稿论文",
+    "en": "Journal of Command and Control Submission"
+  },
+  "description": {
+    "zh": "适用于《指挥与控制学报》学术论文、综述及研究报告的投稿和录用修改稿。",
+    "en": "For research articles, reviews and reports submitted to Journal of Command and Control, including accepted revisions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF.csl",
+  "reference": {
+    "label": "指挥与控制学报编辑部投稿指南及现行Word论文模板；2026年第12卷5期原刊",
+    "url": "https://www.jc2.org.cn/supplement/preview/bab1d730-b752-4b0a-a1b1-9f33a44b703d"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称及批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者简介（如需）。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通信作者姓名、出生年、籍贯及学位等。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "resources-science-cn-submission",
+  "name": {
+    "zh": "《资源科学》中文投稿稿",
+    "en": "Resources Science Submission"
+  },
+  "description": {
+    "zh": "适用于《资源科学》研究论文、综述与评论中文稿件投稿。",
+    "en": "For Chinese research, review and commentary submissions to Resources Science."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%BA%BA%E6%96%87%E5%9C%B0%E7%90%86/%E4%BA%BA%E6%96%87%E5%9C%B0%E7%90%86.csl",
+  "reference": {
+    "label": "《资源科学》官网投稿指南及2026年第1、7期原刊",
+    "url": "https://www.resci.cn/CN/column/item762.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Enter each funding project as name (grant number)."
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "Enter birth year, gender, title, degree and research focus."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者信息",
+        "en": "Corresponding author information"
+      },
+      "description": "Enter the corresponding author biography if applicable."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter the confirmed date, YYYY-MM-DD."
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revised date"
+      },
+      "description": "Enter the confirmed revised date, YYYY-MM-DD."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "received_date",
+      "revised_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

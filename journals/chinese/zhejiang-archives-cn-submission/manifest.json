@@ -1,0 +1,82 @@
+{
+  "id": "zhejiang-archives-cn-submission",
+  "name": {
+    "zh": "浙江档案 投稿稿",
+    "en": "Zhejiang Archives Submission"
+  },
+  "description": {
+    "zh": "适用于《浙江档案》学术探讨、业务研究、海外视野及档案领域的中文论文投稿。",
+    "en": "Chinese-language scholarly and professional manuscript submissions to Zhejiang Archives."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "《浙江档案》2026年投稿指南",
+    "url": "https://zjda.cbpt.cnki.net/portal/journal/portal/client/news/ZJDA_0a96be87-490b-49ff-90aa-bee7b5d1b2cc"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金信息",
+        "en": "Funding"
+      },
+      "description": "填写项目类型、名称及编号。"
+    },
+    "author_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "列明各作者在研究、资料、撰写等方面的实际贡献。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者姓名、学历职称、研究方向和联系信息。"
+    },
+    "author_admin": {
+      "type": "string",
+      "label": {
+        "zh": "投稿行政信息",
+        "en": "Editorial-only details"
+      },
+      "description": "仅编辑部需要时填写身份及稿酬收款资料，勿用于公开稿。"
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "样刊寄送地址",
+        "en": "Postal address"
+      },
+      "description": "填写样刊收件人、详细地址、邮编及电话。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_contribution",
+      "author_bio",
+      "author_admin",
+      "postal_address"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

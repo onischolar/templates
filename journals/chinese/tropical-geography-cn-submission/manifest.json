@@ -1,0 +1,107 @@
+{
+  "id": "tropical-geography-cn-submission",
+  "name": {
+    "zh": "《热带地理》投稿稿",
+    "en": "Tropical Geography Submission"
+  },
+  "description": {
+    "zh": "适用于《热带地理》的地理学研究论文、综述及研究进展投稿。",
+    "en": "Research articles, reviews and research advances submitted to Tropical Geography."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%AD%E8%89%BA%E5%AD%A6%E6%8A%A5/%E5%9B%AD%E8%89%BA%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "编辑部2024年2月稿件格式要求及官网投稿指南",
+    "url": "https://www.rddl.com.cn/attached/file/20240222/20240222171637_691.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名，实词首字母大写。",
+      "setup": true
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "CLC"
+      },
+      "description": "填写中图法四级或五级分类号。",
+      "setup": true
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金名称及编号，原则上不超过三项。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者出生年、性别、民族、籍贯、职称、学位、研究方向和邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者出生年、性别、民族、籍贯、职称、学位、研究方向和邮箱。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部规定的文献标识码。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Contact address"
+      },
+      "description": "填写详细通信地址、邮编、电话及电子邮箱。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

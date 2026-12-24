@@ -1,0 +1,89 @@
+{
+  "id": "architectural-journal-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《建筑学报》投稿论文",
+    "en": "Architectural Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《建筑学报》研究论文，支持匿名投稿、具名录用定稿及图表来源说明。",
+    "en": "For Architectural Journal research manuscripts, with anonymous submission, named accepted manuscripts and figure source statements."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "编辑部关于稿件（2019转载）、2026论文投稿规范转载及2025-12-12作者院校公开录用定稿",
+    "url": "https://jg.zzuit.edu.cn/__local/0/AD/02/4E18FB76E8D66607100E7C8D8FB_4EEF7C61_1236D5.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文论文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及编号；匿名稿不显示。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写作者单位、职称及研究方向；匿名稿不显示。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact information"
+      },
+      "description": "填写联系电话、通讯地址及邮编；匿名稿不显示。"
+    },
+    "corresponding_index": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者序号",
+        "en": "Corresponding author index"
+      },
+      "description": "填写通讯作者在作者列表中的序号，例如2。"
+    },
+    "figure_sources": {
+      "type": "string",
+      "label": {
+        "zh": "图表来源",
+        "en": "Figure and table sources"
+      },
+      "description": "汇总图表来源，如均为作者绘制。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "contact",
+      "author_bio",
+      "corresponding_index"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

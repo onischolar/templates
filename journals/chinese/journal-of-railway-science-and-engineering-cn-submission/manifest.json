@@ -1,0 +1,83 @@
+{
+  "id": "journal-of-railway-science-and-engineering-cn-submission",
+  "name": {
+    "zh": "铁道科学与工程学报投稿",
+    "en": "Journal of Railway Science and Engineering Submission"
+  },
+  "description": {
+    "zh": "适用于《铁道科学与工程学报》铁路、城市轨道交通及工程技术研究论文投稿。",
+    "en": "For railway, urban transportation, and engineering research submissions to Journal of Railway Science and Engineering."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《铁道科学与工程学报》官网现行投稿须知（2026年12月查核）",
+    "url": "http://jrse.csu.edu.cn/zh/info/1173/"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写文章分类号，例如 U213.2。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写编辑部所需作者简介：姓名、出生年、性别、籍贯、职称、学位及研究方向。",
+      "default": "",
+      "setup": false
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通信作者姓名、出生年、性别、籍贯、职称、学位、研究方向和邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目类别及编号，例如国家自然科学基金项目（12345678）。",
+      "default": "",
+      "setup": false
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Contact phone"
+      },
+      "description": "填写作者真实联系电话。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_bio",
+      "author_bio",
+      "funding",
+      "phone"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

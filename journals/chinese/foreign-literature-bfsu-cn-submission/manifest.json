@@ -1,0 +1,123 @@
+{
+  "id": "foreign-literature-bfsu-cn-submission",
+  "name": {
+    "zh": "外国文学 投稿稿",
+    "en": "Foreign Literature Submission"
+  },
+  "description": {
+    "zh": "适用于北京外国语大学主办的《外国文学》中文研究论文投稿稿件。",
+    "en": "Chinese-language research manuscripts submitted to Foreign Literature, hosted by Beijing Foreign Studies University."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "modern-language-association",
+  "reference": {
+    "label": "北京外国语大学《外国文学》现行投稿须知及2018-01-01体例说明",
+    "url": "https://wxs.bfsu.edu.cn/info/1123/1124.htm"
+  },
+  "params": {
+    "invited": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "description": "普通来稿限单作者；编辑部约稿方可合作署名。",
+      "setup": true,
+      "default": "regular",
+      "options": [
+        "regular",
+        "invited"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "普通来稿",
+          "en": "Regular submission"
+        },
+        "invited": {
+          "zh": "编辑部约稿",
+          "en": "Invited submission"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "如有副标题，填写不带破折号的文字。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写准确中图分类号，如 I109。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按编辑部要求填写，如 A。"
+    },
+    "funding1": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目一",
+        "en": "Funding 1"
+      },
+      "description": "填写项目名称和编号；最多两项。"
+    },
+    "funding2": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目二",
+        "en": "Funding 2"
+      },
+      "description": "如有第二个项目，填写项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、性别、出生年、单位邮编、邮箱、学位职称、研究领域及近年著作。"
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Contact address"
+      },
+      "description": "单位地址与通信地址不同时，填写通信地址。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "funding1",
+      "funding2",
+      "author_bio",
+      "contact_address"
+    ],
+    "privateSlots": [
+      "author-note",
+      "acknowledgements"
+    ]
+  }
+}

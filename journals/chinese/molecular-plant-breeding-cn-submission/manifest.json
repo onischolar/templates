@@ -1,0 +1,116 @@
+{
+  "id": "molecular-plant-breeding-cn-submission",
+  "name": {
+    "zh": "《分子植物育种》中文投稿稿",
+    "en": "Molecular Plant Breeding Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《分子植物育种》的研究论文、研究报告、评述与展望及研究资源稿件。",
+    "en": "For research articles, reports, reviews and resource manuscripts submitted to Molecular Plant Breeding."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E9%81%A5%E6%84%9F%E5%AD%A6%E6%8A%A5/%E9%81%A5%E6%84%9F%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《分子植物育种》官网现行投稿样张与论文编写指南（2026年12月查阅）",
+    "url": "https://molplantbreed.org/index.php/index/index/download"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "栏目",
+        "en": "Article type"
+      },
+      "description": "Select the manuscript category.",
+      "options": [
+        "研究论文",
+        "研究报告",
+        "评述与展望",
+        "研究资源",
+        "数据分析",
+        "技术主题"
+      ],
+      "optionLabels": {
+        "研究论文": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "研究报告": {
+          "zh": "研究报告",
+          "en": "Research Report"
+        },
+        "评述与展望": {
+          "zh": "评述与展望",
+          "en": "Review and Progress"
+        },
+        "研究资源": {
+          "zh": "研究资源",
+          "en": "Resource"
+        },
+        "数据分析": {
+          "zh": "数据分析",
+          "en": "Analysis"
+        },
+        "技术主题": {
+          "zh": "技术主题",
+          "en": "Technology Feature"
+        }
+      },
+      "default": "研究论文",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the corresponding English title using title case."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "Enter corresponding author and institutional email if not supplied in author details."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Enter funding source and grant number."
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "Describe the actual contributions of each author."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_bio",
+      "funding",
+      "contributions"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

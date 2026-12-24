@@ -1,0 +1,114 @@
+{
+  "id": "journal-of-forest-and-environment-cn-submission",
+  "name": {
+    "zh": "《森林与环境学报》中文投稿稿",
+    "en": "Journal of Forest and Environment Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《森林与环境学报》的中文科研论文投稿。",
+    "en": "For Chinese-language research article submissions to Journal of Forest and Environment."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E4%B8%AD%E6%96%87%E5%85%A8%E8%A7%92%E8%A5%BF%E6%96%87%E5%8D%8A%E8%A7%92%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E4%B8%AD%E6%96%87%E5%85%A8%E8%A7%92%E8%A5%BF%E6%96%87%E5%8D%8A%E8%A7%92%EF%BC%89.csl",
+  "reference": {
+    "label": "《森林与环境学报》稿件格式规范、文献标识和字体字号（2026-09-30）",
+    "url": "https://fjlxyxb.fafu.edu.cn/#/DocumentList?ColumnId=18"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title corresponding to the Chinese title in sentence case."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "Enter the CLC classification, e.g. S66."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "Enter the classification code, e.g. A."
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "Enter the article number assigned by the journal, if available."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter the journal receipt date, if assigned, e.g. 2026-03-17."
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "Enter the date the revised manuscript was returned, if applicable."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "Enter project names and grant numbers; separate multiple grants with semicolons."
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "Enter name, birth year, gender, position or student status, research area and email."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "Enter name, birth year, gender, title, research area and email."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "received_date",
+      "revised_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

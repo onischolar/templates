@@ -1,0 +1,130 @@
+{
+  "id": "pressure-vessel-technology-cn-submission",
+  "name": {
+    "zh": "压力容器投稿稿",
+    "en": "Pressure Vessel Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《压力容器》中文学术论文、研究报告与综述类投稿。",
+    "en": "For Chinese-language research articles, research reports and reviews submitted to Pressure Vessel Technology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "reference": {
+    "label": "《压力容器》官方论文模板及2026年第3期原刊",
+    "url": "https://ylrq.cbpt.cnki.net/EditorE3N/PromptPageInfo.aspx?c=3&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中图分类号，如 TQ325.1。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "编辑部要求时填写，如 A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称、内容和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、出生年、学历、职称和研究方向。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、职称、研究方向及电子邮箱。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部已确认日期时填写。"
+    },
+    "intro_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "引言编号",
+        "en": "Introduction numbering"
+      },
+      "description": "若首节为引言，选择从0开始；否则选择从1开始。",
+      "options": [
+        "zero",
+        "one"
+      ],
+      "optionLabels": {
+        "zero": {
+          "zh": "从0开始",
+          "en": "Start at 0"
+        },
+        "one": {
+          "zh": "从1开始",
+          "en": "Start at 1"
+        }
+      },
+      "default": "zero",
+      "setup": true
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "编辑部已确认日期时填写。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "received_date",
+      "revised_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

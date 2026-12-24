@@ -1,0 +1,194 @@
+{
+  "id": "progress-in-physics-cn-en-submission",
+  "name": {
+    "zh": "《物理学进展》中英文投稿稿",
+    "en": "Progress in Physics Submission"
+  },
+  "description": {
+    "zh": "适用于《物理学进展》中英文综述、专题评述和研究论文投稿。",
+    "en": "Chinese and English review, colloquium and research articles for Progress in Physics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《物理学进展》2026-12-16官方中英文模板及作者指南",
+    "url": "https://pip.nju.edu.cn/CN/column/column7.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文稿对应的英文题名。"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿填写对应中文题名。"
+    },
+    "authors_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文作者",
+        "en": "Chinese authors"
+      },
+      "description": "英文稿填写完整中文作者名和标记。"
+    },
+    "affiliations_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文单位",
+        "en": "Chinese affiliations"
+      },
+      "description": "英文稿填写中文单位、城市及邮编。"
+    },
+    "abstract_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文摘要",
+        "en": "Chinese abstract"
+      },
+      "description": "英文稿填写对应的中文摘要，约100至200字。"
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿填写对应3–7个中文词，用分号隔开。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写中文基金名称及编号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及实际邮箱。"
+    },
+    "submission_layout": {
+      "type": "string",
+      "label": {
+        "zh": "投稿版式",
+        "en": "Submission layout"
+      },
+      "description": "英文稿可选宽边距双行距（旧英文投稿指南）。",
+      "default": "formatted",
+      "setup": true,
+      "options": [
+        "formatted",
+        "review"
+      ],
+      "optionLabels": {
+        "formatted": {
+          "zh": "官方模板版式",
+          "en": "Official template"
+        },
+        "review": {
+          "zh": "英文宽边送审版",
+          "en": "English wide-margin review"
+        }
+      }
+    },
+    "show_contents": {
+      "type": "string",
+      "label": {
+        "zh": "目录",
+        "en": "Contents"
+      },
+      "description": "官方模板显示正文目录，可按稿件类型选择。",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写实际中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部要求的文献标识码（例如A）。"
+    },
+    "pacs": {
+      "type": "string",
+      "label": {
+        "zh": "PACS编号",
+        "en": "PACS codes"
+      },
+      "description": "填写英文稿实际PACS分类编号。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址电话",
+        "en": "Correspondence details"
+      },
+      "description": "填写通信作者准确邮寄地址及电话。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "仅在编辑部提供实际日期后填写。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors_zh",
+      "affiliations_zh",
+      "funding",
+      "correspondence",
+      "contact",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

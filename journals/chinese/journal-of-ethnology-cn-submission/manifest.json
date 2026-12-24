@@ -1,0 +1,154 @@
+{
+  "id": "journal-of-ethnology-cn-submission",
+  "name": {
+    "zh": "民族学刊投稿",
+    "en": "Journal of Ethnology Submission"
+  },
+  "description": {
+    "zh": "适用于《民族学刊》民族学、人类学及相关社会科学研究论文投稿。",
+    "en": "For ethnology, anthropology and related social science research articles submitted to the Journal of Ethnology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《民族学刊》2025-11-19最新论文格式模板及投稿须知",
+    "url": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/mzxk/media/web/2025/11/19/%E8%AE%BA%E6%96%87%E6%A8%A1%E6%9D%BF.doc"
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      },
+      "description": "填写中文副标题，不需输入破折号。",
+      "default": "",
+      "setup": false
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English subtitle"
+      },
+      "description": "填写对应英文副标题，不需输入破折号。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确认的文献标识码，如A。",
+      "default": "",
+      "setup": false
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "填写编辑部确认的正式文章编号。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写各作者姓名、出生年、性别、民族、单位、职称、学位及研究方向。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际项目名称、来源和编号。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者联系方式",
+        "en": "Corresponding author contact"
+      },
+      "description": "填写通信作者的邮寄地址、邮编、电话及邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics statement"
+      },
+      "description": "如涉及人类研究，在匿名稿中填写不含身份信息的真实伦理与知情同意说明。",
+      "default": "",
+      "setup": false
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Date received"
+      },
+      "description": "仅填写编辑部确认的收稿日期。",
+      "default": "",
+      "setup": false
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Date revised"
+      },
+      "description": "仅填写编辑部确认的修改稿接收日期。",
+      "default": "",
+      "setup": false
+    },
+    "final_named": {
+      "type": "boolean",
+      "label": {
+        "zh": "录用定稿",
+        "en": "Accepted manuscript"
+      },
+      "description": "仅录用后开启，使具名稿文末英文部分显示作者和单位。匿名稿始终不显示。",
+      "default": false,
+      "setup": false
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写编辑部确认的中图分类号。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "contact",
+      "received_date",
+      "revised_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

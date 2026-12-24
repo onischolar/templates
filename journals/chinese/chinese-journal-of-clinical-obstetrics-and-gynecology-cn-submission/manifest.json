@@ -1,0 +1,122 @@
+{
+  "id": "chinese-journal-of-clinical-obstetrics-and-gynecology-cn-submission",
+  "name": {
+    "zh": "中国妇产科临床杂志投稿",
+    "en": "Chinese Journal of Clinical Obstetrics and Gynecology Submission"
+  },
+  "description": {
+    "zh": "适用于《中国妇产科临床杂志》论著、短篇论著、综述、病例报告及其他学术稿件投稿。",
+    "en": "For research articles, short research articles, reviews, case reports and other academic manuscripts submitted to Chinese Journal of Clinical Obstetrics and Gynecology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《中国妇产科临床杂志》官方2023-08-14现行稿约与2026年第1期论著、短篇及综述原稿",
+    "url": "https://www.obgyncn.com/CN/column/item10.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A.csl",
+  "params": {
+    "article_kind": {
+      "type": "string",
+      "default": "research",
+      "label": {
+        "zh": "稿件栏目",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "short",
+        "review",
+        "case",
+        "other"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research article"
+        },
+        "short": {
+          "zh": "短篇论著",
+          "en": "Short research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        },
+        "other": {
+          "zh": "其他栏目",
+          "en": "Other article type"
+        }
+      },
+      "setup": true,
+      "description": "论著用中英文结构摘要，短篇论著可只填中文，综述用简明摘要。"
+    },
+    "other_kind": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他栏目",
+        "en": "Other article type"
+      },
+      "description": "仅选择其他栏目时填写，例如专家论坛。",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写正式基金名称及项目编号。",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及联系邮箱。",
+      "setup": false
+    },
+    "correspondence_en": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "英文通信作者",
+        "en": "Corresponding author (English)"
+      },
+      "description": "填写通信作者英文姓名和邮箱。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First-author biography"
+      },
+      "description": "填写第一作者姓名、性别、籍贯、出生年月及职称。",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "correspondence_en",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

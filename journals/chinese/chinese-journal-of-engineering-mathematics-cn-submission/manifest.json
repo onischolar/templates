@@ -1,0 +1,115 @@
+{
+  "id": "chinese-journal-of-engineering-mathematics-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《工程数学学报》投稿论文",
+    "en": "Chinese Journal of Engineering Mathematics Submission"
+  },
+  "description": {
+    "zh": "适用于《工程数学学报》中文学术论文投稿，含中英文摘要、学科分类号及双语参考文献。",
+    "en": "For Chinese manuscripts submitted to the Chinese Journal of Engineering Mathematics, with bilingual abstracts, classification codes and references."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "官网2022年5月6日投稿指南，2024年10月10日模板目录及2026卷43期3论文信息",
+    "url": "https://jgsx-csiam.org.cn/CN/column/column12.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文论文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "例如 O241.6。"
+    },
+    "ams": {
+      "type": "string",
+      "label": {
+        "zh": "AMS分类号",
+        "en": "AMS classification"
+      },
+      "description": "填写美国数学评论2010分类号，例如 65N30。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及项目编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "English funding"
+      },
+      "description": "填写英文基金项目名称与编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写性别、出生年月、学位、职称和主要研究方向。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者姓名及联系邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写通讯地址、电话号码及邮箱。"
+    },
+    "corresponding_index": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者序号",
+        "en": "Corresponding author index"
+      },
+      "description": "填写通讯作者在作者列表中的序号，例如2。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "author_bio",
+      "corresponding",
+      "contact",
+      "corresponding_index"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

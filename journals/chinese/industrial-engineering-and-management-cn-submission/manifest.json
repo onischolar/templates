@@ -1,0 +1,107 @@
+{
+  "id": "industrial-engineering-and-management-cn-submission",
+  "name": {
+    "zh": "《工业工程与管理》投稿稿",
+    "en": "Industrial Engineering and Management Submission"
+  },
+  "description": {
+    "zh": "适用于《工业工程与管理》学术论文投稿，含文后研究领域相关性说明。",
+    "en": "Research submissions to Industrial Engineering and Management, including the statement of research scope relevance."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海交通大学主办《工业工程与管理》编辑部现行投稿须知",
+    "url": "https://gygc.cbpt.cnki.net/EditorB2N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目全称及编号，匿名时隐藏。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者",
+        "en": "First author"
+      },
+      "description": "填写第一作者职称、研究方向及联系方式。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者简介、通讯地址、邮编及联系方式。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中图分类号。",
+      "setup": true
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写适用的文献标识码。",
+      "setup": true
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部实际收稿日期，未获日期可留空。"
+    },
+    "journal_relevance": {
+      "type": "string",
+      "label": {
+        "zh": "领域相关性",
+        "en": "Scope relevance"
+      },
+      "description": "填写研究领域、稿件与本刊刊登范围的关联及创新点。",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

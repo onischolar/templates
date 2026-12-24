@@ -1,0 +1,111 @@
+{
+  "id": "scientia-sinica-terrae-cn-submission",
+  "name": {
+    "zh": "中国科学：地球科学 投稿稿",
+    "en": "Scientia Sinica Terrae Submission"
+  },
+  "description": {
+    "zh": "适用于《中国科学：地球科学》中文版论文、评述、动态、点评、观点、争鸣和经典永流传投稿。",
+    "en": "Chinese-language submissions to Scientia Sinica Terrae, including research, reviews, updates, commentary, perspectives, debate and classic papers."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%EF%BC%9A%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%EF%BC%9A%E5%9C%B0%E7%90%83%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "《中国科学：地球科学》2026年中文版投稿须知",
+    "url": "https://files.sciengine.com/gridfs/2021877499130019840/2026-%E4%B8%AD%E6%96%87%E5%88%8A%E6%8A%95%E7%A8%BF%E9%A1%BB%E7%9F%A5ok.pdf"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件栏目",
+        "en": "Article type"
+      },
+      "description": "论文、评述及经典永流传需摘要和关键词；其他栏目不排摘要和关键词。",
+      "options": [
+        "research",
+        "review",
+        "dynamic",
+        "commentary",
+        "perspective",
+        "debate",
+        "classic"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "评述",
+          "en": "Review"
+        },
+        "dynamic": {
+          "zh": "动态",
+          "en": "Research update"
+        },
+        "commentary": {
+          "zh": "点评",
+          "en": "Commentary"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "debate": {
+          "zh": "争鸣",
+          "en": "Discussion"
+        },
+        "classic": {
+          "zh": "经典永流传",
+          "en": "Classic papers"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "填写资助部门全称、项目名称和批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "评述栏目填写第一作者简介和已发表的代表性论文。"
+    },
+    "statement": {
+      "type": "string",
+      "label": {
+        "zh": "声明",
+        "en": "Declaration"
+      },
+      "description": "填写需向编辑部说明的事项。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

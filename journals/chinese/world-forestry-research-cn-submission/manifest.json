@@ -1,0 +1,89 @@
+{
+  "id": "world-forestry-research-cn-submission",
+  "name": {
+    "zh": "《世界林业研究》投稿稿",
+    "en": "World Forestry Research Submission"
+  },
+  "description": {
+    "zh": "适用于《世界林业研究》综合述评、专题论述、各国林业和相关研究稿件投稿。",
+    "en": "Review papers, topical discussions, international forestry and related manuscripts for World Forestry Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《世界林业研究》主办院官刊稿约；现行投稿要求采用GB/T7714–2015（可信转载）",
+    "url": "https://journals.caf.ac.cn/data/article/sjlyyj/preview/pdf/sjlyyj_618cf009-8781-4c2f-840e-f1dc55fa5af6.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目全称及编号，匿名时隐藏。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者姓名、出生年、性别、民族、籍贯、职称、学位、研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、出生年、职称、学位、研究方向及邮箱。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际中图分类号，例如TH117。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "description": "填写实际投稿日期，例如2026-08-25。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

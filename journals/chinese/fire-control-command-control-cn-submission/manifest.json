@@ -1,0 +1,113 @@
+{
+  "id": "fire-control-command-control-cn-submission",
+  "name": {
+    "zh": "《火力与指挥控制》投稿稿",
+    "en": "Fire Control & Command Control Submission"
+  },
+  "description": {
+    "zh": "适用于《火力与指挥控制》的普通学术稿件投稿排版。",
+    "en": "Academic manuscript layout for submissions to Fire Control & Command Control."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "编辑部网站公开投稿须知，2026年第11期稿约元数据及较新编辑部稿约转载互证",
+    "url": "https://hlyz.cbpt.cnki.net/EditorDN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实省部级及以上基金项目正式名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者简历，包括姓名、学位、职称与电子邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、学位、职称及电子邮箱。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "有副题时填写，不含前置破折号。"
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题",
+        "en": "English subtitle"
+      },
+      "description": "填写对应英文副题。"
+    },
+    "author_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "分别填写各作者真实的研究、撰写或修改贡献。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact information"
+      },
+      "description": "填写第一作者的通信地址、邮编、电话与邮箱。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写论文适用的真实中图分类号。",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "author_contribution",
+      "contact"
+    ]
+  }
+}

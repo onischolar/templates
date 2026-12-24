@@ -1,0 +1,129 @@
+{
+  "id": "research-and-development-management-cn-submission",
+  "name": {
+    "zh": "《研究与发展管理》投稿稿",
+    "en": "R&D Management Submission"
+  },
+  "description": {
+    "zh": "适用于《研究与发展管理》的学术研究论文投稿。",
+    "en": "Research manuscripts for R&D Management."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "编辑部2026年11月13日《研究与发展管理》论文格式模板（新版）",
+    "url": "http://www.rdmana.net/uploadfile/news_images/yjyfz/2026-11-13/%E3%80%8A%E7%A0%94%E7%A9%B6%E4%B8%8E%E5%8F%91%E5%B1%95%E7%AE%A1%E7%90%86%E3%80%8B%E8%AE%BA%E6%96%87%E6%A0%BC%E5%BC%8F%E6%A8%A1%E6%9D%BF-%E6%96%B0.doc"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的对应英文。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "填写副题，不含破折号。"
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题",
+        "en": "English subtitle"
+      },
+      "description": "填写英文副题。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用的中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写稿件的文献标识码。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写实际日期，例如2026-01-01。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revision date"
+      },
+      "description": "填写实际修订日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、出生年、性别、学位、职称及研究方向。"
+    },
+    "article_no": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "填写编辑部确认的正式文章编号，未分配时留空。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "填写已分配的 DOI，未分配时留空。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "received",
+      "revised",
+      "funding",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "petrochemical-technology-cn-submission",
+  "name": {
+    "zh": "石油化工投稿",
+    "en": "Petrochemical Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《石油化工》研究与开发、工业技术及进展述评稿件投稿。",
+    "en": "For research and development, industrial technology, and review manuscripts submitted to Petrochemical Technology."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《石油化工》2026年第7期征稿简则记录及2024年第11期完整编辑部稿约",
+    "url": "https://coaa.istic.ac.cn/openjournal/periodicalArticle/0120260900127493"
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写实际TQ类中图分类号。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "如为论著填A。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称与实际批准编号。",
+      "default": "",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年月、性别、籍贯、电话及电子邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、通信地址及电子邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "symbols": {
+      "type": "string",
+      "label": {
+        "zh": "符号说明",
+        "en": "Nomenclature"
+      },
+      "description": "物理量符号超过5项时填写名称、意义和单位。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

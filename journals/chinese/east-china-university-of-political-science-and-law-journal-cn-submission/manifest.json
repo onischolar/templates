@@ -1,0 +1,89 @@
+{
+  "id": "east-china-university-of-political-science-and-law-journal-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《华东政法大学学报》初投稿论文",
+    "en": "ECUPL Journal Initial Submission"
+  },
+  "description": {
+    "zh": "适用于《华东政法大学学报》初投稿论文，含目次、独立作者信息页及正文注释。",
+    "en": "Initial submissions to ECUPL Journal, with a contents box, separate author information page and footnotes."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南大CSSCI刊方投稿须知及2026年第2期刊内投稿须知",
+    "url": "https://cssrac.nju.edu.cn/xscb/lyqk/20200524/i82642.html"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文论文题名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "如需要可填写副标题。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写学位、职称、研究方向等信息。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact information"
+      },
+      "description": "填写联系电话、通讯地址及邮箱。"
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "合著稿填写各作者的具体贡献。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact",
+      "contributions"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

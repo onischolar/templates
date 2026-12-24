@@ -1,0 +1,80 @@
+{
+  "id": "lithologic-reservoirs-cn-submission",
+  "name": {
+    "zh": "岩性油气藏中文投稿论文",
+    "en": "Lithologic Reservoirs Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《岩性油气藏》中文研究论文和综述投稿。",
+    "en": "For Chinese-language research articles and reviews submitted to Lithologic Reservoirs."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%A4%A9%E7%84%B6%E6%B0%94%E5%B7%A5%E4%B8%9A/%E5%A4%A9%E7%84%B6%E6%B0%94%E5%B7%A5%E4%B8%9A.csl",
+  "reference": {
+    "label": "《岩性油气藏》2023-09-15编辑部投稿须知，2015年中国石油大学收录编辑部稿件要求，2026年第38卷第1期原刊",
+    "url": "https://www.cup.edu.cn/geosci/docs/2015-06/20150610101239948106.pdf"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "如 TE122 或 P618.13。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称及批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填第一作者姓名、出生年、职称、学位、方向、通信地址、电话及邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填通信作者姓名、出生年、职称、学位、方向、电话及邮箱。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "如 A。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

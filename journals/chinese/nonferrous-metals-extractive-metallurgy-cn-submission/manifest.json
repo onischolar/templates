@@ -1,0 +1,214 @@
+{
+  "id": "nonferrous-metals-extractive-metallurgy-cn-submission",
+  "name": {
+    "zh": "有色金属（冶炼部分）投稿稿",
+    "en": "Nonferrous Metals (Extractive Metallurgy) Submission"
+  },
+  "description": {
+    "zh": "适用于《有色金属（冶炼部分）》中文投稿，含官网刊样与单栏审稿版式、双语图表题和文末英文长摘要。",
+    "en": "Chinese-language submission to Nonferrous Metals (Extractive Metallurgy), with official-sample and review layouts, bilingual captions and a separate extended English abstract."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "reference": {
+    "label": "《有色金属（冶炼部分）》官网论文模板（2026-02）及英文长摘要规范（2026-01）",
+    "url": "https://mete.cbpt.cnki.net/portal/journal/portal/client/news/605cafa821d8e4ae7e12b8399d5d5b4f"
+  },
+  "params": {
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版式",
+        "en": "Manuscript layout"
+      },
+      "description": "按官网刊样双栏，或采用稿件指南允许的单栏双倍行距。",
+      "options": [
+        "journal",
+        "review"
+      ],
+      "optionLabels": {
+        "journal": {
+          "zh": "官网刊样 双栏",
+          "en": "Official sample, two columns"
+        },
+        "review": {
+          "zh": "单栏双倍审稿稿",
+          "en": "Single-column, double-spaced review"
+        }
+      },
+      "default": "journal",
+      "setup": true
+    },
+    "format_reason": {
+      "type": "string",
+      "label": {
+        "zh": "单栏说明",
+        "en": "Single-column reason"
+      },
+      "description": "选单栏审稿稿时填写采用非刊样排版的理由。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名对应的英文题名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "例如 TF811。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "例如 A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助方、项目名称及编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "Funding in English"
+      },
+      "description": "填写对应英文资助名称、项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、学位、职称及联系方式。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、职称、电子邮箱及ORCID（如有）。"
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文第一作者",
+        "en": "First author details in English"
+      },
+      "description": "填写英文姓名、电话和电子邮箱。"
+    },
+    "correspondence_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文通信作者",
+        "en": "Corresponding author in English"
+      },
+      "description": "填写英文姓名、电话和电子邮箱。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "按稿件实际类别选择研究论文、综述、快报或专辑。",
+      "options": [
+        "research",
+        "review",
+        "brief",
+        "special"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "快报",
+          "en": "Communication"
+        },
+        "special": {
+          "zh": "专辑文章",
+          "en": "Special issue"
+        }
+      },
+      "default": "research"
+    },
+    "special_issue": {
+      "type": "string",
+      "label": {
+        "zh": "专辑名称",
+        "en": "Special issue"
+      },
+      "description": "如投专题，填写编辑部公布的专题名称；普通论文留空。"
+    },
+    "contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contribution"
+      },
+      "description": "按作者分别填写各自贡献。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "填写实际利益冲突披露。"
+    },
+    "statement": {
+      "type": "string",
+      "label": {
+        "zh": "声明",
+        "en": "Declaration"
+      },
+      "description": "填写研究伦理、使用AI或其他需声明情况。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "symbols",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "author_bio",
+      "correspondence",
+      "author_en",
+      "correspondence_en",
+      "contribution"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

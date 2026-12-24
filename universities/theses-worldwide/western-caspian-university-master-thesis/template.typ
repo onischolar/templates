@@ -258,7 +258,7 @@
     if has(s("bibliography")) or has(s("bib_manual")){
       section(tr([İSTİFADƏ EDİLMİŞ ƏDƏBİYYAT SİYAHISI],[СПИСОК ИСПОЛЬЗОВАННОЙ ЛИТЕРАТУРЫ],[LIST OF REFERENCES]),{
         set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
-        if has(s("bib_manual")){s("bib_manual")}else{render-bib(s("bibliography"),hanging-indent:0pt)}
+        render-bib(s("bibliography"),hanging-indent:0pt)
       })
     }
     if has(s("appendix")){

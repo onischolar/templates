@@ -1,0 +1,158 @@
+{
+  "id": "chinese-journal-of-evidence-based-pediatrics-cn-submission",
+  "name": {
+    "zh": "中国循证儿科杂志投稿",
+    "en": "Chinese Journal of Evidence-Based Pediatrics Submission"
+  },
+  "description": {
+    "zh": "适用于《中国循证儿科杂志》论著、循证研究、临床指南、专家共识、病例报告等论文投稿。",
+    "en": "For research articles, evidence-based studies, guidelines, consensus statements and case reports submitted to Chinese Journal of Evidence-Based Pediatrics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《中国循证儿科杂志》官网现行稿件格式（GB/T 7714—2025）及撰稿要求",
+    "url": "https://www.cjebp.cn/CN/column/column4.shtml"
+  },
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "params": {
+    "article_kind": {
+      "type": "string",
+      "label": {
+        "zh": "栏目",
+        "en": "Article type"
+      },
+      "description": "填写实际栏目，例如论著、病例报告或指南。",
+      "default": "",
+      "setup": false
+    },
+    "affiliation_labels": {
+      "type": "string",
+      "label": {
+        "zh": "单位标号",
+        "en": "Affiliation labels"
+      },
+      "description": "按作者顺序首次出现的不同单位填写标号，如1a;1b;2。可留空。",
+      "default": "",
+      "setup": false
+    },
+    "affiliation_display": {
+      "type": "string",
+      "label": {
+        "zh": "中文单位行",
+        "en": "Grouped affiliations"
+      },
+      "description": "如同医院不同科室需合并，可填写：1 某医院，某市，a 科室甲，b 科室乙。",
+      "default": "",
+      "setup": false
+    },
+    "affiliation_display_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文单位行",
+        "en": "Grouped affiliations (English)"
+      },
+      "description": "填写与中文分组相同的英文机构及科室，标号保持一致。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名及真实邮箱；多人可逐项列明。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文通信作者",
+        "en": "Corresponding author (English)"
+      },
+      "description": "填写英文姓名及真实邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "co_first": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first authors"
+      },
+      "description": "填写共同第一作者的中文姓名，用分号隔开。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写正式基金名称及编号；无资助则留空。",
+      "default": "",
+      "setup": false
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "Funding (English)"
+      },
+      "description": "填写基金正式英文名称与编号。",
+      "default": "",
+      "setup": false
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突声明",
+        "en": "Conflict of interest"
+      },
+      "description": "据实说明商业或非商业资助及作者利益冲突，不预设无冲突。",
+      "default": "",
+      "setup": false
+    },
+    "group_members": {
+      "type": "string",
+      "label": {
+        "zh": "协作组成员",
+        "en": "Group members"
+      },
+      "description": "协作研究或共识可填写单位和参与人员名单。",
+      "default": "",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部提供后填写，初投稿留空。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "affiliation_labels",
+      "affiliation_display",
+      "affiliation_display_en",
+      "correspondence",
+      "correspondence_en",
+      "co_first",
+      "funding",
+      "funding_en",
+      "group_members"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

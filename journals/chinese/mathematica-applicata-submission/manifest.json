@@ -1,0 +1,147 @@
+{
+  "id": "mathematica-applicata-submission",
+  "name": {
+    "zh": "应用数学 投稿稿",
+    "en": "Mathematica Applicata Submission"
+  },
+  "description": {
+    "zh": "适用于《应用数学》中英文研究论文投稿稿件。",
+    "en": "Chinese- and English-language research manuscripts submitted to Mathematica Applicata."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《应用数学》投稿指南（2024-02-28）及现行中英文投稿模板（2021-04-16更新）",
+    "url": "https://yisu.cbpt.cnki.net/portal/journal/portal/client/news/YISU_0a96be87-490b-49ff-90aa-bee7b5d1b2cc"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号，如 O221。",
+      "setup": true
+    },
+    "ams": {
+      "type": "string",
+      "label": {
+        "zh": "AMS主题分类",
+        "en": "AMS subject classification"
+      },
+      "description": "填写 AMS(2010) 主题分类号，用分号分隔。",
+      "setup": true
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿填写中文译题；中文稿直接填写主标题。"
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿填写对应中文关键词，用分号分隔。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按编辑部要求填写，如 A。"
+    },
+    "article_id": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article ID"
+      },
+      "description": "仅在编辑部给出正式编号后填写。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "仅在已知正式收稿日期时填写。"
+    },
+    "volume_issue": {
+      "type": "string",
+      "label": {
+        "zh": "卷期",
+        "en": "Volume and issue"
+      },
+      "description": "仅在编辑部给出正式卷期时填写。"
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "仅填写实际出版年份。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者性别、籍贯、职称及研究方向等。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写联系电话及电子邮箱。"
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "填写用于页眉的简短题名；未填时采用主标题。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "abstract-en",
+    "abstract-zh"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

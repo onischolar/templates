@@ -1,0 +1,301 @@
+{
+  "id": "up-diliman-college-of-science-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-PH",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "菲律宾大学迪里曼分校理学院硕博论文",
+    "en": "University of the Philippines Diliman College of Science Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于菲律宾大学迪里曼分校理学院硕士学位论文与博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations in the College of Science, University of the Philippines Diliman. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "College of Science Style & Format Manual for Thesis and Dissertations, July 2004, revised September 2021 (official 2024 upload)",
+    "url": "https://science.upd.edu.ph/wp-content/uploads/2024/06/revised_Style-and-Format-Manual_Revised-September-2021.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "default": "master",
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "credential": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Enter the exact degree and field, e.g. Master of Science in Biology.",
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "论文公开类别",
+        "en": "Thesis classification"
+      },
+      "description": "I patentable/registerable; P personal publication; C third-party confidential; F regular publicly available.",
+      "setup": true,
+      "options": [
+        "I",
+        "P",
+        "C",
+        "F"
+      ],
+      "default": "F",
+      "optionLabels": {
+        "I": {
+          "zh": "I 可申请专利",
+          "en": "I Patentable or registerable"
+        },
+        "P": {
+          "zh": "P 作者拟自行出版",
+          "en": "P Author publication"
+        },
+        "C": {
+          "zh": "C 第三方保密",
+          "en": "C Confidential third-party"
+        },
+        "F": {
+          "zh": "F 普通公开",
+          "en": "F Regular public"
+        }
+      }
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "研究所",
+        "en": "Institute"
+      },
+      "description": "Enter your institute or department. Add authorized seal in logo slot with alt text.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Adviser"
+      },
+      "description": "Enter adviser name with academic qualifications.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month and year"
+      },
+      "description": "Enter month and year of graduation, e.g. June 2026, not submission date.",
+      "setup": true
+    },
+    "co_adviser": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-adviser"
+      },
+      "description": "Enter co-adviser if applicable."
+    },
+    "readers": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Readers"
+      },
+      "description": "Separate reader names with semicolons."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "研究所负责人",
+        "en": "Director / Chair"
+      },
+      "description": "Enter the institute director / chair / coordinator."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Enter the dean of the College of Science."
+    },
+    "chapter_number": {
+      "type": "string",
+      "label": {
+        "zh": "章编号",
+        "en": "Chapter numbering"
+      },
+      "description": "Arabic or Roman chapter numbers; choose one consistently.",
+      "setup": true,
+      "options": [
+        "arabic",
+        "roman"
+      ],
+      "default": "arabic",
+      "optionLabels": {
+        "arabic": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic"
+        },
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman"
+        }
+      }
+    },
+    "figure_number": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure/table numbering"
+      },
+      "description": "Continuous numbers throughout or decimal numbering by chapter.",
+      "setup": true,
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "default": "continuous",
+      "optionLabels": {
+        "continuous": {
+          "zh": "全文连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "按章编号",
+          "en": "By chapter"
+        }
+      }
+    },
+    "page_position": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Select one location consistently throughout the thesis.",
+      "setup": true,
+      "options": [
+        "bottom",
+        "top"
+      ],
+      "default": "bottom",
+      "optionLabels": {
+        "bottom": {
+          "zh": "页底居中",
+          "en": "Bottom centre"
+        },
+        "top": {
+          "zh": "页首右侧",
+          "en": "Top right"
+        }
+      }
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订方式",
+        "en": "Binding layout"
+      },
+      "description": "Single-sided pages or facing pages with mirrored binding margins.",
+      "options": [
+        "single",
+        "facing"
+      ],
+      "default": "single",
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single-sided"
+        },
+        "facing": {
+          "zh": "对开双面",
+          "en": "Facing pages"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出类型",
+        "en": "Output type"
+      },
+      "description": "Main academic manuscript or separately printed hardbound front cover.",
+      "options": [
+        "manuscript",
+        "bound-cover"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "论文正文",
+          "en": "Manuscript"
+        },
+        "bound-cover": {
+          "zh": "装订封面",
+          "en": "Bound front cover"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "logo",
+    "declaration",
+    "approval",
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "vita",
+    "abstract",
+    "abbreviations",
+    "preface",
+    "body",
+    "appendix",
+    "notes",
+    "glossary",
+    "bibliography",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "co_adviser",
+      "readers",
+      "director",
+      "dean"
+    ],
+    "privateSlots": [
+      "declaration",
+      "approval",
+      "dedication",
+      "acknowledgements",
+      "vita",
+      "copyright"
+    ]
+  }
+}

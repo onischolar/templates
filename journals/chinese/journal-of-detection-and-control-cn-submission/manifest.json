@@ -1,0 +1,98 @@
+{
+  "id": "journal-of-detection-and-control-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《探测与控制学报》投稿论文",
+    "en": "Journal of Detection & Control Submission"
+  },
+  "description": {
+    "zh": "适用于《探测与控制学报》的中文科技论文投稿，含中英文摘要及编号三线表。",
+    "en": "Chinese-language manuscript formatting for Journal of Detection & Control, with bilingual abstracts and numbered tables."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "2023年第4期编辑部《对论文的要求》刊内文章转载及2026投稿规范整理",
+    "url": "https://m.fx361.com/news/2023/1221/22794568.html"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文论文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "例如 O241.6。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写性别、出生年月、学位、职称和主要研究方向。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者姓名及联系邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写通讯地址、电话号码及邮箱。"
+    },
+    "corresponding_index": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者序号",
+        "en": "Corresponding author index"
+      },
+      "description": "填写通讯作者在作者列表中的序号，例如2。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding",
+      "contact",
+      "corresponding_index"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

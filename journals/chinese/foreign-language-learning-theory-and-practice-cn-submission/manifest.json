@@ -1,0 +1,84 @@
+{
+  "id": "foreign-language-learning-theory-and-practice-cn-submission",
+  "name": {
+    "zh": "外语教学理论与实践投稿",
+    "en": "Foreign Language Learning Theory and Practice Submission"
+  },
+  "description": {
+    "zh": "适用于《外语教学理论与实践》外语教学、语言学研究及书评投稿。",
+    "en": "For research articles on foreign language learning and teaching, linguistics, and book reviews submitted to Foreign Language Learning Theory and Practice."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《外语教学理论与实践》官网投稿指南（现行）",
+    "url": "https://www.teachlanguage.ecnu.edu.cn/CN/column/column6.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%A4%96%E8%AF%AD%E6%95%99%E5%AD%A6%E4%B8%8E%E7%A0%94%E7%A9%B6/%E5%A4%96%E8%AF%AD%E6%95%99%E5%AD%A6%E4%B8%8E%E7%A0%94%E7%A9%B6.csl",
+  "params": {
+    "author_education": {
+      "type": "string",
+      "label": {
+        "zh": "学历",
+        "en": "Degrees"
+      },
+      "description": "逐位作者填写姓名及学历，例如张三：博士；李四：硕士。",
+      "default": "",
+      "setup": false
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "逐位作者填写联系电话。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "填写通信地址、邮编及联系人。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者简介与研究领域。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称及编号，印在独立作者信息页。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_education",
+      "phone",
+      "correspondence",
+      "author_bio",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

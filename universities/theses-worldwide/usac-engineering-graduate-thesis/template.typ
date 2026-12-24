@@ -265,7 +265,7 @@
   if has(s("bibliography")) or has(s("bib_manual")){
     section([REFERENCIAS],{
       set par(first-line-indent:0pt,leading:lead,spacing:29.4pt,justify:true)
-      if has(s("bib_manual")){s("bib_manual")}else{render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:29.4pt,hanging-indent:1.27cm)}
+      render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:29.4pt,hanging-indent:1.27cm)
     })
   }
   let extras(title,key,supp,prefix)=if has(s(key)){

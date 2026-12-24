@@ -1,0 +1,133 @@
+{
+  "id": "highway-cn-submission",
+  "name": {
+    "zh": "《公路》中文投稿稿",
+    "en": "Highway Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《公路》的中文道路、桥梁、公路养护及交通工程研究论文投稿。",
+    "en": "For Chinese-language road, bridge, highway maintenance and transportation engineering research submissions to Highway."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E5%85%AC%E8%B7%AF%E5%AD%A6%E6%8A%A5/%E4%B8%AD%E5%9B%BD%E5%85%AC%E8%B7%AF%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《公路》投稿格式模板-202612（最新版，2026年12月21日）",
+    "url": "https://www.chn-highway.com.cn/CN/item/downloadFile.do?id=11"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the matching English title."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "Enter the CLC category, if assigned."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "Enter the confirmed document code."
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "Enter the editorially assigned article number, if known."
+    },
+    "issue_year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年份",
+        "en": "Issue year"
+      },
+      "description": "Enter only the confirmed publication year; leave blank before assignment."
+    },
+    "issue_month": {
+      "type": "string",
+      "label": {
+        "zh": "出版月份",
+        "en": "Issue month"
+      },
+      "description": "Enter only the confirmed issue month."
+    },
+    "issue_number": {
+      "type": "string",
+      "label": {
+        "zh": "期号",
+        "en": "Issue number"
+      },
+      "description": "Enter only the confirmed issue number."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "Enter the project category, name and grant number."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter the actual editorial receipt date."
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "Enter academic background, position and brief career details; submit any identity document privately to the editor."
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系信息",
+        "en": "Author contact"
+      },
+      "description": "Enter the contact name, address, telephone and email; keep identity document numbers out of the review manuscript."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "received_date",
+      "article_number",
+      "issue_year",
+      "issue_month",
+      "issue_number",
+      "first_author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

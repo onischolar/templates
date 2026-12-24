@@ -1,0 +1,82 @@
+{
+  "id": "journal-of-biosafety-cn-submission",
+  "name": {
+    "zh": "生物安全学报 投稿稿",
+    "en": "Journal of Biosafety Submission"
+  },
+  "description": {
+    "zh": "适用于《生物安全学报（中英文）》研究论文、综述及研究简报等中文投稿。",
+    "en": "Chinese-language research, review and short communication submissions to Journal of Biosafety."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2025-author-date",
+  "reference": {
+    "label": "《生物安全学报（中英文）》2026-12-03官方投稿Word模板",
+    "url": "http://www.jbscn.net/uploadfile/swuaqxbcn/20261203/%E3%80%8A%E7%94%9F%E7%89%A9%E5%AE%89%E5%85%A8%E5%AD%A6%E6%8A%A5%EF%BC%88%E4%B8%AD%E8%8B%B1%E6%96%87%EF%BC%89%E3%80%8B%E6%8A%95%E7%A8%BF%E6%A8%A1%E7%89%88.docx"
+  },
+  "params": {
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "接受日期",
+        "en": "Accepted"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目来源及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、性别、职称、学历、研究方向及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、电子邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received",
+      "accepted",
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

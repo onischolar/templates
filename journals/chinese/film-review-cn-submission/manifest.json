@@ -1,0 +1,81 @@
+{
+  "id": "film-review-cn-submission",
+  "name": {
+    "zh": "电影评介 投稿稿",
+    "en": "Film Review Submission"
+  },
+  "description": {
+    "zh": "适用于《电影评介》电影理论、评论、文化及影视产业论文投稿。",
+    "en": "Film theory, criticism, culture and industry submissions to Film Review."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "《电影评介》编辑部2024年5月最新修订投稿须知（官方公众号转载）",
+    "url": "https://www.eshukan.com/bd_show.aspx?cid=1&id=179972"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金信息",
+        "en": "Funding"
+      },
+      "description": "填写项目类型、名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "依次填写最多两位作者姓名、性别、籍贯、单位、职称学位、研究方向。"
+    },
+    "mail_address": {
+      "type": "string",
+      "label": {
+        "zh": "样刊邮寄地址",
+        "en": "Mailing address"
+      },
+      "description": "填写样刊快递地址及邮编。"
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "手机号码",
+        "en": "Phone"
+      },
+      "description": "填写作者联系电话。"
+    },
+    "contact_email": {
+      "type": "string",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email"
+      },
+      "description": "填写作者电子邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "mail_address",
+      "phone",
+      "contact_email"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

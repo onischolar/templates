@@ -1,0 +1,115 @@
+{
+  "id": "materials-china-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《中国材料进展》投稿论文",
+    "en": "Materials China Submission"
+  },
+  "description": {
+    "zh": "适用于《中国材料进展》中文双栏投稿论文，含中英文摘要及双语图表题。",
+    "en": "Chinese two-column submissions to Materials China, with bilingual abstracts and captions."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "reference": {
+    "label": "官网写作及排版规范（2019年修订，现行下载）",
+    "url": "http://www.mat-china.com/Upload/Park/407665f4-2636-4cc1-b5f4-9d945441d1c3.doc"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名含义一致，实义单词首字母大写。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "例如 TK9；TM4。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "例如 A。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部实际提供的收稿日期。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revised date"
+      },
+      "description": "编辑部实际提供的修订日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称和基金号。"
+    },
+    "first_author": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者信息",
+        "en": "First author details"
+      },
+      "description": "填写第一作者出生年、性别、职称、研究方向及邮箱。"
+    },
+    "corresponding_index": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者序号",
+        "en": "Corresponding author index"
+      },
+      "description": "通信作者在作者列表中的序号，例如 2。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者信息",
+        "en": "Corresponding author details"
+      },
+      "description": "填写通信作者姓名、职称和邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received",
+      "revised",
+      "funding",
+      "first_author",
+      "corresponding_index",
+      "corresponding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

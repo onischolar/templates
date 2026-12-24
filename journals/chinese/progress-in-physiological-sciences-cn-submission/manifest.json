@@ -1,0 +1,114 @@
+{
+  "id": "progress-in-physiological-sciences-cn-submission",
+  "name": {
+    "zh": "《生理科学进展》投稿稿",
+    "en": "Progress in Physiological Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《生理科学进展》的综述、专论及相关学术稿件投稿。",
+    "en": "Reviews, monographs and related academic manuscripts submitted to Progress in Physiological Sciences."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A.csl",
+  "reference": {
+    "label": "编辑部2026-03-30投稿文章模板及现行投稿征稿",
+    "url": "http://physiol.bjmu.edu.cn/CN/column/column6.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名，实词首字母大写。",
+      "setup": true
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "CLC"
+      },
+      "description": "填写中图法四级或五级分类号。",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金项目和编号，按项目级别从高到低。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者",
+        "en": "First author"
+      },
+      "description": "填写学历、职称、研究方向、邮箱及电话。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写学历、职称、研究方向、至少两个研究领域关键词和邮箱。"
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用声明",
+        "en": "AI use disclosure"
+      },
+      "description": "如实填写是否使用AI；如使用，注明产品、版本及稿件处理内容。",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "1.5",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

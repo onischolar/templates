@@ -1,0 +1,165 @@
+{
+  "id": "bulletin-of-botanical-research-cn-submission",
+  "name": {
+    "zh": "植物研究中文投稿",
+    "en": "Bulletin of Botanical Research Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《植物研究》研究论文、综述文章和前瞻观点等中文稿件投稿。",
+    "en": "For Chinese-language original papers, review articles and viewpoints submitted to Bulletin of Botanical Research."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《植物研究》2026-04-10官方投稿Word、2026-05-12定稿要求、2026-07-01新国标及2026年第6期原刊",
+    "url": "https://bbr.nefu.edu.cn/CN/column/column6.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写实际分类号，多项以分号分隔。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "如论著填A。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金名称、项目编号，多项以分号隔开。",
+      "default": "",
+      "setup": false
+    },
+    "corresponding_name": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名",
+        "en": "Corresponding author name"
+      },
+      "description": "填写与作者列表一致的姓名，多位用分号分隔。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence_en": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者邮箱",
+        "en": "Corresponding email"
+      },
+      "description": "填写通信作者实际邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、学历、职称及主要研究方向。",
+      "default": "",
+      "setup": false
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author bio"
+      },
+      "description": "填写实际姓名、职称、学位及研究方向等。",
+      "default": "",
+      "setup": false
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "Funding in English"
+      },
+      "description": "填写实际基金名称及编号的英文信息。",
+      "default": "",
+      "setup": false
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部实际确认的收稿日期。",
+      "default": "",
+      "setup": false
+    },
+    "plate_notes": {
+      "type": "string",
+      "label": {
+        "zh": "图版说明",
+        "en": "Plate legend"
+      },
+      "description": "填写文末附加图版说明，需中英文对应。",
+      "default": "",
+      "setup": false
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "选择期刊实际投稿栏目。",
+      "options": [
+        "research",
+        "review",
+        "viewpoint"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Original Paper"
+        },
+        "review": {
+          "zh": "综述文章",
+          "en": "Review Article"
+        },
+        "viewpoint": {
+          "zh": "前瞻观点",
+          "en": "Viewpoint"
+        }
+      },
+      "default": "research",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "corresponding_name",
+      "correspondence_en",
+      "first_author_bio",
+      "corresponding_bio",
+      "funding_en",
+      "received_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

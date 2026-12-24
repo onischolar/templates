@@ -1,0 +1,112 @@
+{
+  "id": "university-education-science-cn-submission",
+  "name": {
+    "zh": "大学教育科学投稿稿",
+    "en": "University Education Science Submission"
+  },
+  "description": {
+    "zh": "适用于《大学教育科学》中文论文投稿，含中英文摘要、中文层级标题、文后参考文献及自我评价。",
+    "en": "Chinese-language submission to University Education Science, including bilingual abstracts, Chinese heading numbering, references and author self-assessment."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "大学教育科学现行投稿系统稿约及官方投稿格式样本",
+    "url": "http://dxjykx.cnmanu.cn/Web/CommonPage.aspx?Id=12"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号，如 G640。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写文献标识码，如 A。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部确认后填写文章编号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、单位、职称、研究方向等。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部确认后填写日期。"
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "全文字数",
+        "en": "Word count"
+      },
+      "description": "填写全文字数。"
+    },
+    "self_evaluation": {
+      "type": "string",
+      "label": {
+        "zh": "自我评价",
+        "en": "Self-assessment"
+      },
+      "description": "用200—300字说明文章的创新、学术意义与不足，勿含身份信息。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

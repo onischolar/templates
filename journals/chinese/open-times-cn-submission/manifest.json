@@ -1,0 +1,106 @@
+{
+  "id": "open-times-cn-submission",
+  "name": {
+    "zh": "《开放时代》中文投稿稿",
+    "en": "Open Times Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《开放时代》的中文社会科学与人文学术论文投稿，支持夹注书目及连续阿拉伯数字尾注。",
+    "en": "For Chinese-language social science and humanities research submitted to Open Times, with author-date references and consecutively numbered endnotes."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BC%80%E6%94%BE%E6%97%B6%E4%BB%A3/%E5%BC%80%E6%94%BE%E6%97%B6%E4%BB%A3.csl",
+  "reference": {
+    "label": "《开放时代》2026年1月1日起施行投稿体例",
+    "url": "https://www.opentimes.cn/UploadFiles/File/202601/63904768449328976636547.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter an English title if the author elects to supply one."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "Enter the research project names and official grant numbers."
+    },
+    "author_info": {
+      "type": "string",
+      "label": {
+        "zh": "作者信息",
+        "en": "Author information"
+      },
+      "description": "Enter affiliations, academic positions and titles for the named version."
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact information"
+      },
+      "description": "Enter postal address and telephone. Provide identity information separately to the editorial office."
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "人工智能使用说明",
+        "en": "AI disclosure"
+      },
+      "description": "State tool name, developer, version, purpose, generated portions and verification if applicable."
+    },
+    "citation_form": {
+      "type": "string",
+      "label": {
+        "zh": "引用体例",
+        "en": "Citation form"
+      },
+      "options": [
+        "mixed",
+        "notes"
+      ],
+      "optionLabels": {
+        "mixed": {
+          "zh": "夹注与尾注",
+          "en": "In-text and endnotes"
+        },
+        "notes": {
+          "zh": "仅尾注",
+          "en": "Endnotes only"
+        }
+      },
+      "default": "mixed",
+      "setup": true,
+      "description": "Use the original author-date style for in-text references. For automatic note-only citations, select a note style in manuscript settings."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "notes"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_info",
+      "contact",
+      "ai_disclosure"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

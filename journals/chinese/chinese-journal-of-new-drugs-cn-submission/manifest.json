@@ -1,0 +1,121 @@
+{
+  "id": "chinese-journal-of-new-drugs-cn-submission",
+  "name": {
+    "zh": "中国新药杂志投稿",
+    "en": "Chinese Journal of New Drugs Submission"
+  },
+  "description": {
+    "zh": "适用于《中国新药杂志》新药研究、综述、临床研究、药剂、药理及述评投稿。",
+    "en": "For submissions to Chinese Journal of New Drugs, including original research, reviews, clinical research, pharmaceutics, pharmacology and new drug reviews."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "中国科协期刊平台2026现行下载区《文章模板》11分类Word文件及2026年第35卷21期原刊",
+    "url": "https://castjournals.cast.org.cn/joweb/zgxyzz/CN/download"
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "params": {
+    "article_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版式",
+        "en": "Manuscript layout"
+      },
+      "options": [
+        "general",
+        "clinical",
+        "new-drug-review",
+        "pharmaceutics",
+        "pharmacology"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "通用（综述、药分、药化等）",
+          "en": "General (reviews, analysis, chemistry, etc.)"
+        },
+        "clinical": {
+          "zh": "临床研究",
+          "en": "Clinical research"
+        },
+        "new-drug-review": {
+          "zh": "新药述评",
+          "en": "New drug review"
+        },
+        "pharmaceutics": {
+          "zh": "药剂研究",
+          "en": "Pharmaceutics"
+        },
+        "pharmacology": {
+          "zh": "药理研究",
+          "en": "Pharmacology"
+        }
+      },
+      "default": "general",
+      "setup": true,
+      "description": "按拟投稿栏目选。从官网对应文章模板确定页面与标题级别。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号，例如 R95。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部要求的文献标志码，如 A。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目全称与编号。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、职称、研究方向和电子邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者姓名、职称、研究方向、电话和邮箱。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

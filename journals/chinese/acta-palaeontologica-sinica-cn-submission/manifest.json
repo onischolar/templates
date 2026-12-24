@@ -1,0 +1,104 @@
+{
+  "id": "acta-palaeontologica-sinica-cn-submission",
+  "name": {
+    "zh": "古生物学报投稿论文",
+    "en": "Acta Palaeontologica Sinica Submission"
+  },
+  "description": {
+    "zh": "适用于《古生物学报》的中文研究论文和综述投稿。",
+    "en": "For Chinese research articles and reviews submitted to Acta Palaeontologica Sinica."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%AD%E8%89%BA%E5%AD%A6%E6%8A%A5/%E5%9B%AD%E8%89%BA%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《古生物学报》官方2020征稿简则及2021稿件格式Word",
+    "url": "http://gswxb.cnjournals.cn/gswxb/site/menu/2009093095442001"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "initial",
+        "revision",
+        "accepted"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial submission"
+        },
+        "revision": {
+          "zh": "修改稿",
+          "en": "Revised manuscript"
+        },
+        "accepted": {
+          "zh": "录用稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "default": "initial",
+      "description": "修改稿自动添加连续行号并使用1.5倍行距；正式录用稿无需行号。",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "基金名称及编号。",
+      "setup": false
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者信息",
+        "en": "Corresponding author details"
+      },
+      "description": "姓名、职称、电子邮箱。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "需要时填写作者简介；不填则不显示。",
+      "setup": false
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目英文",
+        "en": "Funding in English"
+      },
+      "description": "基金名称英文译文及编号。",
+      "setup": false
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Contact address"
+      },
+      "description": "通信地址和邮政编码。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

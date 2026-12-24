@@ -1,0 +1,80 @@
+{
+  "id": "theoretical-investigation-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《理论探讨》投稿论文",
+    "en": "Theoretical Investigation Submission"
+  },
+  "description": {
+    "zh": "适用于《理论探讨》中文初投稿，含摘要、关键词、作者简介及基金项目。",
+    "en": "Chinese initial manuscripts for Theoretical Investigation, with abstract, keywords, author details and funding."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "中共黑龙江省委党校《理论探讨》主办单位信息及投稿须知转载",
+    "url": "https://hljswdx.org.cn/info/1235/7811.htm"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "无副题留空。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "栏目要求英文题名时填写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目正式全称和批准编号。"
+    },
+    "author_profile": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "姓名、出生年、性别、民族、籍贯、职务、职称和研究方向。"
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "填写作者通讯地址、邮编和电话。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_profile",
+      "contact_address"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

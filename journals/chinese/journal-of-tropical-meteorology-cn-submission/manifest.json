@@ -1,0 +1,123 @@
+{
+  "id": "journal-of-tropical-meteorology-cn-submission",
+  "name": {
+    "zh": "《热带气象学报》中文投稿稿",
+    "en": "Journal of Tropical Meteorology (Chinese) Submission"
+  },
+  "description": {
+    "zh": "适用于《热带气象学报》中文版中文投稿论文。",
+    "en": "For Chinese manuscript submissions to the Chinese edition of the Journal of Tropical Meteorology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《热带气象学报》现行投稿须知及2026.04官方Word投稿格式模板",
+    "url": "https://rdqxxb.itmm.org.cn/news/tougaozhinan.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "Enter the classification code if known."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "Enter an assigned document code if known."
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Enter an assigned DOI only."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter an editor-confirmed date."
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revision date"
+      },
+      "description": "Enter an editor-confirmed revision date."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "Enter each grant name and number, including funding level."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "Enter gender, birth year, hometown, academic degree, title and research direction."
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Contact phone"
+      },
+      "description": "Enter the contact phone number."
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Mailing address"
+      },
+      "description": "Enter the full mailing address and postal code."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "corresponding_bio",
+      "received_date",
+      "revised_date",
+      "contact_phone",
+      "contact_address"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

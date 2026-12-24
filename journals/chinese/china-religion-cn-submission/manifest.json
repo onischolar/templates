@@ -1,0 +1,83 @@
+{
+  "id": "china-religion-cn-submission",
+  "name": {
+    "zh": "中国宗教投稿",
+    "en": "China Religion Submission"
+  },
+  "description": {
+    "zh": "适用于《中国宗教》理论、研究、文化及史鉴类中文文章投稿。",
+    "en": "For Chinese-language theory, research, cultural and historical manuscripts submitted to China Religion."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "中国宗教杂志社2024-01-31现行文字投稿使用手册及2026年第1期官网原文",
+    "url": "https://www.chinareligion.cn/static/content/tzgg/2024-02-02/9000000006128.html"
+  },
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "params": {
+    "article_kind": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "栏目",
+        "en": "Article category"
+      },
+      "description": "填写栏目，例如理论、研究或史鉴。",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助项目名称及编号。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者所属单位及职务、研究方向等。",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写联系人姓名和电子邮箱。",
+      "setup": false
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "填写投稿用的联系电话。",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "phone"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

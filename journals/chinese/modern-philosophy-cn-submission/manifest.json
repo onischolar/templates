@@ -1,0 +1,113 @@
+{
+  "id": "modern-philosophy-cn-submission",
+  "name": {
+    "zh": "现代哲学投稿",
+    "en": "Modern Philosophy Submission"
+  },
+  "description": {
+    "zh": "适用于《现代哲学》哲学研究论文、学术讨论及译稿投稿。",
+    "en": "For philosophical research articles, scholarly discussions and authorized translations submitted to Modern Philosophy."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《现代哲学》现行投稿指南（2022-05-30）及官方稿件格式（2020年第1期第160页）",
+    "url": "https://mphilosophy.sysu.edu.cn/article/24544"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl",
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写中文副标题，不需输入破折号。",
+      "default": "",
+      "setup": false
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English subtitle"
+      },
+      "description": "填写对应英文副标题。",
+      "default": "",
+      "setup": false
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "按编辑部要求填写。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写第一个基金项目和批准编号。",
+      "default": "",
+      "setup": false
+    },
+    "funding2": {
+      "type": "string",
+      "label": {
+        "zh": "第二基金项目",
+        "en": "Second funding"
+      },
+      "description": "仅第二个资助项目及批准编号，最多两项。",
+      "default": "",
+      "setup": false
+    },
+    "author_info": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写实际作者姓名、工作单位及职称，可多位。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写实际联系姓名、单位、电话及邮箱；匿名稿隐藏。",
+      "default": "",
+      "setup": false
+    },
+    "translation_source": {
+      "type": "string",
+      "label": {
+        "zh": "译稿来源",
+        "en": "Translation source"
+      },
+      "description": "译稿填写原作完整出处及作者授权情况。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding2",
+      "author_info",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

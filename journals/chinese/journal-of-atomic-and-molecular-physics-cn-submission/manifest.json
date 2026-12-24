@@ -1,0 +1,134 @@
+{
+  "id": "journal-of-atomic-and-molecular-physics-cn-submission",
+  "name": {
+    "zh": "原子与分子物理学报中文投稿论文",
+    "en": "Journal of Atomic and Molecular Physics Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《原子与分子物理学报》中文研究论文、快报及综述投稿。",
+    "en": "For Chinese-language research manuscripts, rapid communications, and reviews submitted to Journal of Atomic and Molecular Physics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E6%A0%B8%E7%89%A9%E7%90%86%E8%AF%84%E8%AE%BA/%E5%8E%9F%E5%AD%90%E6%A0%B8%E7%89%A9%E7%90%86%E8%AF%84%E8%AE%BA.csl",
+  "reference": {
+    "label": "原子与分子物理学报编辑部正式投稿须知及2026年四川大学期刊说明",
+    "url": "https://jamp.ijournals.cn/jamp/ch/common_item.aspx?child=0&flag=1&is_three_menu=0&menu_id=20060615000000003&parent_id=20060613000000002"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "例如 S753。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称及批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填姓名、出生年、学位、职称、研究方向及邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填姓名、出生年、学位、职称、研究方向及邮箱。"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "投稿须知允许1.5至2倍行距。",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "1.5",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "快报正文不设章节编号。",
+      "options": [
+        "article",
+        "rapid",
+        "review"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "rapid": {
+          "zh": "快报",
+          "en": "Rapid communication"
+        },
+        "review": {
+          "zh": "综合评述",
+          "en": "Review"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "innovation": {
+      "type": "string",
+      "label": {
+        "zh": "创新点",
+        "en": "Innovation statement"
+      },
+      "description": "简明说明理论或研究方法上的创新点。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

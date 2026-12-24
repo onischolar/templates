@@ -1,0 +1,169 @@
+{
+  "id": "china-brewing-cn-submission",
+  "name": {
+    "zh": "中国酿造投稿论文",
+    "en": "China Brewing Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《中国酿造》中文研究论文、综述及技术成果报告投稿。",
+    "en": "For Chinese research articles, reviews and technical reports submitted to China Brewing."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "2026年《中国酿造》投稿写作模板（2026-11-27更新）",
+    "url": "https://manu61.magtech.com.cn/zgnz/attached/file/20261127/20261127141327_711.doc"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写《中国图书馆分类法》分类号，例如 TS261。",
+      "setup": false
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名",
+        "en": "Corresponding author"
+      },
+      "description": "与中文作者名单中的姓名一致；双导师用中文分号分隔。",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目全称与编号，例如某基金项目（20260001）。",
+      "setup": false
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写日期，例如 2026-01-01。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、出生年、ORCID、职称、研究方向及电子邮箱。",
+      "setup": false
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "姓名、出生年、ORCID、职称、研究方向及电子邮箱。",
+      "setup": false
+    },
+    "first_author_phone": {
+      "type": "string",
+      "label": {
+        "zh": "执笔作者电话",
+        "en": "Contact phone"
+      },
+      "description": "填写编辑部可联系的手机号，投稿稿件显示，不用于刊发。",
+      "setup": false
+    },
+    "publication_doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部给出的 DOI；未分配时留空。",
+      "setup": false
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅填写编辑部已分配的文章编号。",
+      "setup": false
+    },
+    "recommended_citation": {
+      "type": "string",
+      "label": {
+        "zh": "推荐引用格式",
+        "en": "Recommended citation"
+      },
+      "description": "编辑部给出的中英文推荐引用格式，未确定时留空。",
+      "setup": false
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用声明",
+        "en": "AI usage disclosure"
+      },
+      "description": "如使用生成式 AI，注明工具和用途；未填写时不印。",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "A 为学术论文，B 为实用性技术成果报告。",
+      "setup": true,
+      "default": "A",
+      "options": [
+        "A",
+        "B"
+      ],
+      "optionLabels": {
+        "A": {
+          "zh": "A 学术论文",
+          "en": "A Academic paper"
+        },
+        "B": {
+          "zh": "B 技术报告",
+          "en": "B Technical report"
+        }
+      }
+    },
+    "intro_heading": {
+      "type": "string",
+      "label": {
+        "zh": "前言标题",
+        "en": "Introduction heading"
+      },
+      "description": "若正文第一个一级标题为前言，选择不编号；否则保持正常编号。",
+      "options": [
+        "numbered",
+        "unnumbered"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "正常编号",
+          "en": "Number all headings"
+        },
+        "unnumbered": {
+          "zh": "首标题不编号",
+          "en": "Unnumber first heading"
+        }
+      },
+      "default": "numbered",
+      "setup": true
+    }
+  },
+  "requires": "0.18.4"
+}

@@ -1,6 +1,7 @@
-#import "/__oni__/prelude.typ": latin-serif
+#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  show: oni-academic-defaults
   let get(k,d:"")=meta.at(k,default:d)
   let has(x)=x not in ("",none,[],())
   let blind=get("is_blind")==true
@@ -49,20 +50,25 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
   show figure.caption:c=>block(sticky:c.kind == table,width:100%,[#if c.numbering!=none{[#strong[#c.supplement #c.counter.display(c.numbering).] ]}#c.body])
-  set table(stroke:(x,y)=>if y==0{(bottom:.5pt)}else{none},inset:(x:5pt,y:3pt))
+  set table(inset:(x:5pt,y:3pt),align:(x,y)=>if x==0 {left+top}else{center+top})
   show table.cell:set par(leading:2pt,spacing:2pt)
-  show table:t=>block(stroke:(top:.5pt,bottom:.5pt),breakable:true,t)
   let nomen=get("nomenclature")
   if has(nomen){band("Nomenclature");nomen;parbreak()}
   show figure.where(kind:image):set figure(supplement:[Fig.])
-  {
-    show figure.where(kind:image):f=>context{
-      let n=f.counter.get().first()
-      if f.caption!=none{[#metadata((n:n,body:f.caption.body)) <fem-leg>]}
-      block(width:100%,above:lead,below:lead,[Fig. #n here])
+  show figure.where(kind:image):f=>context{
+    let parts=oni-parts(f)
+    if parts==none {return f}
+    let n=f.counter.get().first()
+    if parts.title!=none {
+      [#metadata((n:n,body:parts.title,translated:parts.translated,note:parts.note)) <fem-leg>]
     }
-    slots.body
+    block(width:100%,above:lead,below:lead,{
+      align(center,parts.body)
+      align(center,strong[Fig. #n])
+      parts.footnotes
+    })
   }
+  slots.body
   let ack=slots.at("acknowledgements",default:none)
   if not blind and has(ack){band("Acknowledgements");ack;parbreak()}
   let ds=if blind{()}else{(
@@ -90,7 +96,10 @@
     if legs.len()>0{
       band("Figure captions")
       for e in legs{
-        [#link(e.location(),[Fig. #e.value.n.]) #e.value.body];parbreak()
+        [#link(e.location(),[Fig. #e.value.n.]) #e.value.body]
+        if e.value.translated!=none {parbreak(); e.value.translated}
+        if e.value.note!=none {parbreak();e.value.note}
+        parbreak()
       }
     }
   }

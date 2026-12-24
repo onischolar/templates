@@ -1,0 +1,91 @@
+{
+  "id": "collected-essays-on-finance-and-economics-cn-submission",
+  "name": {
+    "zh": "财经论丛投稿",
+    "en": "Collected Essays on Finance and Economics Submission"
+  },
+  "description": {
+    "zh": "适用于《财经论丛》经济、管理、金融及财会类研究论文投稿，具备独立作者信息首页。",
+    "en": "For research submissions to Collected Essays on Finance and Economics, with a separate author-information page."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《财经论丛》稿件格式规范（2026年12月22日版）及2026年1月21日投稿须知",
+    "url": "https://cjlc.zufe.edu.cn/attached/file/20261222/20261222110253_558.pdf"
+  },
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      },
+      "description": "如确有副标题，填文字即可；期刊不建议副标题。",
+      "default": "",
+      "setup": false
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English subtitle"
+      },
+      "description": "填写对应英文副标题，不必输入冒号。",
+      "default": "",
+      "setup": false
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写论文中图分类号，例如 F713.55。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部要求的文献标识码，例如 A。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "逐位填写姓名、出生年份、单位、职称、学位及籍贯等。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称和编号，总项目编号不超过3个。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

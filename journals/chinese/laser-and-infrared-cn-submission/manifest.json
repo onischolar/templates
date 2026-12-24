@@ -1,0 +1,97 @@
+{
+  "id": "laser-and-infrared-cn-submission",
+  "name": {
+    "zh": "激光与红外投稿稿",
+    "en": "Laser & Infrared Submission"
+  },
+  "description": {
+    "zh": "适用于《激光与红外》一般光电子学术论文和综述投稿的通用版式。",
+    "en": "A general academic manuscript layout for research and reviews submitted to Laser & Infrared."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%94%B5%E6%9C%BA%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5/%E4%B8%AD%E5%9B%BD%E7%94%B5%E6%9C%BA%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《激光与红外》编辑部投稿指南（2026年现行，GB/T 7714—2025）",
+    "url": "https://jgyhw.ijournals.cn/jgyhw/site/menu/20191119140512001"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中图分类号，多个以分号分开。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者出生年、性别、民族、学位、职称、研究方向和邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通信作者简介；有相关保密要求时不填。"
+    },
+    "postal_contact": {
+      "type": "string",
+      "label": {
+        "zh": "邮寄联系人",
+        "en": "Postal contact"
+      },
+      "description": "填写编辑部邮递联系人姓名、手机和详细地址。匿名稿自动隐藏。"
+    },
+    "innovation": {
+      "type": "string",
+      "label": {
+        "zh": "创新点",
+        "en": "Innovation"
+      },
+      "description": "简述研究成果的主要创新点。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "postal_contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

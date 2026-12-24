@@ -1,0 +1,116 @@
+{
+  "id": "acta-geoscientica-sinica-cn-submission",
+  "name": {
+    "zh": "《地球学报》中文投稿稿",
+    "en": "Acta Geoscientica Sinica Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《地球学报》的中文研究论文、综述与快报投稿。",
+    "en": "For Chinese research articles, reviews and short communications submitted to Acta Geoscientica Sinica."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%AD%E8%89%BA%E5%AD%A6%E6%8A%A5/%E5%9B%AD%E8%89%BA%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《地球学报》论文模板（2024版，正式刊载）",
+    "url": "https://www.fx361.com/page/2024/0120/23442687.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the corresponding English title."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "Enter the Chinese Library Classification code."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter the actual editorial receipt date, if supplied."
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "Enter the actual revision date, if supplied."
+    },
+    "accepted_date": {
+      "type": "string",
+      "label": {
+        "zh": "接受日期",
+        "en": "Acceptance date"
+      },
+      "description": "Enter the actual editorial acceptance date, if supplied."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Enter the source and grant number of each funding project."
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "Enter first author name, sex, birth year, degree/title, research interests, mailing address, postal code, and email."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author name and academic contact details."
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Enter the publication DOI only if already assigned."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "corresponding_bio",
+      "received_date",
+      "revised_date",
+      "accepted_date",
+      "doi"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

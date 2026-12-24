@@ -1,0 +1,19 @@
+{
+  "id": "modern-urban-research-cn-submission",
+  "name": {"zh": "现代城市研究投稿论文", "en": "Modern Urban Research Submission"},
+  "description": {"zh": "适用于《现代城市研究》研究论文、综述及评论性稿件投稿。", "en": "For research articles, reviews and commentaries submitted to Modern Urban Research."},
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "reference": {"label": "《现代城市研究》编辑部投稿须知（公开转载；官网原入口失效）", "url": "https://journal.yuanpingjia.com.cn/Journal/Details/6295"},
+  "params": {
+    "clc": {"type": "string", "label": {"zh": "中图分类号", "en": "CLC code"}, "description": "例如 TU984。", "setup": true},
+    "author_bio": {"type": "string", "label": {"zh": "作者职务职称", "en": "Author positions"}, "description": "填各作者职务、职称，按署名顺序分列。"},
+    "contact": {"type": "string", "label": {"zh": "通信信息", "en": "Contact details"}, "description": "填通信地址、邮编及联系电话。"},
+    "funding": {"type": "string", "label": {"zh": "基金项目", "en": "Funding"}, "description": "填资助名称及编号。"}
+  },
+  "slotOrder": ["abstract", "abstract-en", "body", "appendix", "notes", "bibliography", "acknowledgements"],
+  "review": {"privateFields": ["author_bio", "contact", "funding"], "privateSlots": ["acknowledgements"]}
+}

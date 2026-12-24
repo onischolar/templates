@@ -53,6 +53,7 @@
     }
   }
   show:oni-academic-defaults
+  show:oni-caption-en-above
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:(x:20mm,y:20mm),header:none,footer:none)
   set text(font:cn,size:10.5pt,top-edge:1em,bottom-edge:0pt,lang:"zh")

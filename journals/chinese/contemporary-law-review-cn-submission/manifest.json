@@ -1,0 +1,80 @@
+{
+  "id": "contemporary-law-review-cn-submission",
+  "name": {
+    "zh": "当代法学投稿论文",
+    "en": "Contemporary Law Review Submission"
+  },
+  "description": {
+    "zh": "适用于《当代法学》法学研究论文投稿，作者信息独立首页，正文匿名，按脚注体例编排。",
+    "en": "For Contemporary Law Review submissions, with a separate author-information first page and an anonymous article using footnote citations."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89.csl",
+  "reference": {
+    "label": "吉林大学《当代法学》编辑部现行投稿须知及2026年3期注释体例；2025年第1期原刊",
+    "url": "https://ddfx.cbpt.cnki.net/EditorBN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "abstract-en",
+    "acknowledgements"
+  ],
+  "requires": "0.18.4",
+  "class": "article",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者职称、学历及其他简介。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "填写各作者联系电话及通讯信息。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实基金名称和项目编号；匿名稿隐藏。"
+    },
+    "section": {
+      "type": "string",
+      "label": {
+        "zh": "栏目",
+        "en": "Section"
+      },
+      "description": "如稿件栏目已确定，填写栏目名称。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

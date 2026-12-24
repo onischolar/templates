@@ -1,0 +1,126 @@
+{
+  "id": "journal-of-quantum-optics-cn-submission",
+  "name": {
+    "zh": "量子光学学报投稿论文",
+    "en": "Journal of Quantum Optics Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《量子光学学报》的中文学术论文投稿，包含审稿稿与征稿简则版式。",
+    "en": "For Chinese research submissions to Journal of Quantum Optics, in review or author-guideline manuscript format."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "reference": {
+    "label": "《量子光学学报》2026年10月9日投稿论文模板、征稿简则及中英文摘要编写要求",
+    "url": "https://lzgx.cbpt.cnki.net/portal/journal/portal/client/download/lzgx_54253c13-816a-4cda-85b4-048f7444fa78?title=%E4%B8%8B%E8%BD%BD%E4%B8%AD%E5%BF%83"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版式",
+        "en": "Manuscript format"
+      },
+      "options": [
+        "review",
+        "guide"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "审稿稿",
+          "en": "Review manuscript"
+        },
+        "guide": {
+          "zh": "简则版",
+          "en": "Author guidelines"
+        }
+      },
+      "default": "review",
+      "description": "审稿稿按官方Word小四、1.5倍；简则版按征稿简则五号、单倍。",
+      "setup": true
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写两个中图分类号。",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目类别、名称与编号。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、籍贯、身份、研究方向、联系方式，50字内。",
+      "setup": false
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、邮箱和电话。",
+      "setup": false
+    },
+    "equal_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "共同一作",
+        "en": "Equal contribution"
+      },
+      "description": "填写共同一作姓名与贡献说明。",
+      "setup": false
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "填写通讯地址及邮编。",
+      "setup": false
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "由编辑确认后填写。",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "由编辑确认后填写实际 DOI。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en",
+    "appendix"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "studies-on-marxism-cn-submission",
+  "name": {
+    "zh": "马克思主义研究投稿稿",
+    "en": "Studies on Marxism Submission"
+  },
+  "description": {
+    "zh": "适用于《马克思主义研究》中文论文投稿，含内容提要、页内重新编号的脚注和文末参考文献。",
+    "en": "Chinese-language submission to Studies on Marxism, with an abstract, per-page footnote numbering and end references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "马克思主义研究官方投稿须知及2025年9月注释体例规范",
+    "url": "https://mkszyyj.ajcass.com/Show/11787?itemid=159014"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "编辑部需要英文资料时填写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "题名注",
+        "en": "Title note"
+      },
+      "description": "填写基金项目及编号或题名说明，以星号标注。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、单位、职称及研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Author contact"
+      },
+      "description": "填写电子邮箱、通信地址等投稿信息。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

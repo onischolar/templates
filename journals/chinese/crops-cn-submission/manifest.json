@@ -1,0 +1,107 @@
+{
+  "id": "crops-cn-submission",
+  "name": {
+    "zh": "作物杂志投稿稿",
+    "en": "Crops Submission"
+  },
+  "description": {
+    "zh": "适用于《作物杂志》中文农业科技研究论文与综述投稿。",
+    "en": "A Chinese-language submission layout for agricultural science research and review manuscripts in Crops."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AD%A6%E6%8A%A5/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "编辑部现行投稿须知（2026年核验）及2026年第5期样文",
+    "url": "http://zwzz.chinacrops.org/CN/column/column121.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助项目名称及批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、职称、研究方向及邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写姓名、职称、研究方向及邮箱。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认日期。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "填写编辑部确认日期。"
+    },
+    "online_date": {
+      "type": "string",
+      "label": {
+        "zh": "网络出版日期",
+        "en": "Online publication date"
+      },
+      "description": "填写编辑部确认的网络出版日期。"
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用声明",
+        "en": "AI use statement"
+      },
+      "description": "使用人工智能工具时填写工具名及实际用途。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "received_date",
+      "revised_date",
+      "online_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

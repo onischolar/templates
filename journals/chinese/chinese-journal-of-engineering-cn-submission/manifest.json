@@ -1,0 +1,89 @@
+{
+  "id": "chinese-journal-of-engineering-cn-submission",
+  "name": {
+    "zh": "《工程科学学报》投稿稿",
+    "en": "Chinese Journal of Engineering Submission"
+  },
+  "description": {
+    "zh": "适用于《工程科学学报》的工程科学研究论文和学术综述投稿。",
+    "en": "Engineering research articles and reviews for the Chinese Journal of Engineering."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E5%AD%A6%E6%8A%A5/%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "主办官网当前论文模板（Word最后更新2026-07-13）及征稿简则",
+    "url": "https://cje.ustb.edu.cn/xiazaizhongxin"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的对应英文。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写实际日期，例如2026-01-01。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称及项目编号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信联系人的姓名、单位、电话、电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "填写第一作者和通信联系人的通信地址及邮编。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "CLC code"
+      },
+      "description": "填写实际中图分类号，例如 TG142.7。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "received",
+      "funding",
+      "correspondence",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

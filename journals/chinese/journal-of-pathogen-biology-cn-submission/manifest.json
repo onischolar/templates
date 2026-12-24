@@ -1,0 +1,101 @@
+{
+  "id": "journal-of-pathogen-biology-cn-submission",
+  "name": {
+    "zh": "中国病原生物学杂志投稿论文",
+    "en": "Journal of Pathogen Biology Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《中国病原生物学杂志》中文论文投稿。",
+    "en": "For Chinese submissions to Journal of Pathogen Biology."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A.csl",
+  "reference": {
+    "label": "《中国病原生物学杂志》2026年第2期稿约及官网Word格式示例",
+    "url": "https://www.cjpb.org.cn/page/129.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "基金正式名称及编号，如 No. 123456。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、出生年份、性别、籍贯、学历、职称、研究方向及邮箱。",
+      "setup": false
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名、单位地址、邮箱及电话。",
+      "setup": false
+    },
+    "first_author_contact": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者联系方式",
+        "en": "First author contact"
+      },
+      "description": "详细通信地址、邮编、邮箱及手机号。",
+      "setup": false
+    },
+    "corresponding_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者联系方式",
+        "en": "Corresponding author contact"
+      },
+      "description": "详细通信地址、邮编、邮箱及手机号。",
+      "setup": false
+    },
+    "article_kind": {
+      "type": "string",
+      "options": [
+        "research",
+        "review"
+      ],
+      "default": "research",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "optionLabels": {
+        "research": {
+          "zh": "论著及研究",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述及教学",
+          "en": "Review or teaching article"
+        }
+      },
+      "description": "论著采用官方示例结构；综述使用分级编号。",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures"
+  ]
+}

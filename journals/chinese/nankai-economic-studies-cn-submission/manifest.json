@@ -1,0 +1,80 @@
+{
+  "id": "nankai-economic-studies-cn-submission",
+  "name": {
+    "zh": "南开经济研究投稿稿",
+    "en": "Nankai Economic Studies Submission"
+  },
+  "description": {
+    "zh": "适用于《南开经济研究》中文学术论文投稿，作者资料独立成页，正文供匿名评审。",
+    "en": "For Chinese-language submissions to Nankai Economic Studies, with separate author information and an anonymous review manuscript."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "《南开经济研究》编辑部现行来稿须知（2026年12月核对官网）",
+    "url": "https://nkes.nankai.edu.cn/#/FixedBody?ItemId=30"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、职称、研究方向及联系方式。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称和编号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact information"
+      },
+      "description": "填写邮箱及电话号码。"
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classification"
+      },
+      "description": "填写如 O32、O31、D83。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "abstract-en",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

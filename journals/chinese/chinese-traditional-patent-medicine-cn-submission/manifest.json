@@ -1,0 +1,124 @@
+{
+  "id": "chinese-traditional-patent-medicine-cn-submission",
+  "name": {
+    "zh": "《中成药》中文投稿稿",
+    "en": "Chinese Traditional Patent Medicine Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《中成药》的中文研究论文、综述及科研报道投稿，支持中英文四要素摘要。",
+    "en": "For Chinese-language research articles, reviews and research reports submitted to Chinese Traditional Patent Medicine, with bilingual structured abstracts."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《中成药》现行官网投稿须知（含2025年修订参考文献例）",
+    "url": "https://www.zcyjournal.com/submission.html"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title; capitalize the first word and proper nouns."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "Enter official grant names and numbers, ordered by funding level."
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "Enter name, birth year, gender, degree, academic position, research area and email."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "Enter the corresponding author’s name, degree, position, research area and email."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter the editorially confirmed receipt date."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "Enter the classification number, if assigned."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "Enter the document code, if assigned."
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "Enter the number assigned by the editorial office."
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Enter only the DOI assigned by the editorial office."
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "description": "Enter approving institution and approval number where applicable."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "corresponding_bio",
+      "received_date",
+      "article_number",
+      "doi",
+      "ethics"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

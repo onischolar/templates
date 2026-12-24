@@ -1,0 +1,72 @@
+{
+  "id": "aerospace-materials-and-technology-cn-submission",
+  "name": {
+    "zh": "宇航材料工艺 投稿稿",
+    "en": "Aerospace Materials & Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《宇航材料工艺》学术论文、综述等中文投稿稿件。",
+    "en": "Chinese-language research manuscripts and reviews submitted to Aerospace Materials & Technology."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《宇航材料工艺》稿件编排要求（官网现行指定版，2019）",
+    "url": "https://www.yhclgy.com/uploadfile/news_images/yhclgy/2019-10-18/20190815165229001.pdf"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图法分类号",
+        "en": "CLC"
+      },
+      "description": "填写准确分类号，例如TB3。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目全称及批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、学位、职称和研究领域。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "填写通信地址、邮编、邮箱和联系电话。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

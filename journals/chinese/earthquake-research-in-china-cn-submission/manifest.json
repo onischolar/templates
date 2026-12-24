@@ -1,0 +1,84 @@
+{
+  "id": "earthquake-research-in-china-cn-submission",
+  "name": {
+    "zh": "中国地震投稿",
+    "en": "Earthquake Research in China Submission"
+  },
+  "description": {
+    "zh": "适用于《中国地震》学术论文、综述或评述稿件投稿。",
+    "en": "For research papers and review articles submitted to Earthquake Research in China."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《中国地震》现行投稿提示",
+    "url": "http://zgdz.eq-j.cn/zgdz/site/menu/20201201135014001"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9C%B0%E7%90%83%E7%89%A9%E7%90%86%E5%AD%A6%E6%8A%A5/%E5%9C%B0%E7%90%83%E7%89%A9%E7%90%86%E5%AD%A6%E6%8A%A5.csl",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "项目类别",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称和资助编号。",
+      "default": "",
+      "setup": false
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、性别、出生年、职称、研究领域和电子邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者姓名、简介及电子邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    },
+    "revision": {
+      "type": "string",
+      "label": {
+        "zh": "修定日期",
+        "en": "Revision date"
+      },
+      "description": "编辑部提供后填写。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "correspondence",
+      "received",
+      "revision"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

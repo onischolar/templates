@@ -1,0 +1,80 @@
+{
+  "id": "modern-chemical-industry-cn-submission",
+  "name": {
+    "zh": "现代化工投稿稿",
+    "en": "Modern Chemical Industry Submission"
+  },
+  "description": {
+    "zh": "适用于《现代化工》专论与评述、技术进展、科研与开发、工业技术和分析测试投稿。",
+    "en": "A Chinese-language submission layout for articles and reviews in Modern Chemical Industry."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "编辑部现行官网2016年9月8日投稿指南及参考文献著录附录",
+    "url": "https://www.xdhg.com.cn/joweb/xdhg/CN/tgxz"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及编号，多项用分号分隔。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写出生年、性别、职称、学位、方向和联系方式。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及联系方式。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

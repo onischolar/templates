@@ -1,0 +1,73 @@
+{
+  "id": "chinese-calligraphy-cn-submission",
+  "name": {
+    "zh": "中国书法投稿稿",
+    "en": "Chinese Calligraphy Submission"
+  },
+  "description": {
+    "zh": "适用于《中国书法》中文学术论文投稿，采用文末注释及独立图版位置标识。",
+    "en": "For Chinese-language scholarly submissions to Chinese Calligraphy, with endnotes and separate plate positions."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《中国书法》杂志社官方公众号2021年8月27日有关来稿说明",
+    "url": "https://mp.weixin.qq.com/s/WSiArN5-j9MUOHVbVF2c5w"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助项目全称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "姓名、单位、职称及研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "通讯地址、邮编、联系电话。"
+    },
+    "plate_preview": {
+      "type": "boolean",
+      "label": {
+        "zh": "图版预览",
+        "en": "Plate preview"
+      },
+      "description": "默认只标位置，图版另附；预览时才显示图片。",
+      "default": false,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

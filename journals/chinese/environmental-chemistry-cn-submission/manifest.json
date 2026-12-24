@@ -1,0 +1,106 @@
+{
+  "id": "environmental-chemistry-cn-submission",
+  "name": {
+    "zh": "环境化学投稿稿",
+    "en": "Environmental Chemistry Submission"
+  },
+  "description": {
+    "zh": "适用于《环境化学》中文研究论文和综述的投稿版式。",
+    "en": "A manuscript layout for Chinese-language research and review submissions to Environmental Chemistry."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%86%9C%E4%B8%9A%E6%9C%BA%E6%A2%B0%E5%AD%A6%E6%8A%A5/%E5%86%9C%E4%B8%9A%E6%9C%BA%E6%A2%B0%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《环境化学》投稿要求、2026年第45卷第1期正式论文p436–444",
+    "url": "https://files.sciengine.com/pdfs/0254-6108/2A19D8A6134447EEA533626C53DE9AF0.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "如 X172；O6。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "如 A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称、项目编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "Funding in English"
+      },
+      "description": "填写英文基金项目名称及编号。"
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信联系人",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信联系人姓名及电子邮箱。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填编辑部确认的收稿日期。"
+    },
+    "received_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文收稿日期",
+        "en": "Received date in English"
+      },
+      "description": "如 June 15, 2026。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "corresponding_info",
+      "received_date",
+      "received_date_en"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "southwest-finance-cn-submission",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "name": {
+    "zh": "《西南金融》投稿论文",
+    "en": "Southwest Finance Submission"
+  },
+  "description": {
+    "zh": "适用于《西南金融》中文投稿论文，含首页摘要、基金项目与作者资料。",
+    "en": "Chinese manuscript submissions to Southwest Finance, including the first-page abstract, funding and author details."
+  },
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《西南金融》官方网站投稿须知及2026年第2期原刊",
+    "url": "https://scjr.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "填写副题；无副题留空。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "栏目要求英文信息时填写。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": "例如 F327。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "例如 A。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅填写编辑部正式提供的编号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目全称及批准编号。"
+    },
+    "author_profile": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "姓名、籍贯、学历、工作单位、职称及研究方向。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "联系人",
+        "en": "Contact person"
+      },
+      "description": "联系人姓名、邮编、电话及邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_profile",
+      "corresponding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

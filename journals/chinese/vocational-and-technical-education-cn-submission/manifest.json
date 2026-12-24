@@ -1,0 +1,103 @@
+{
+  "id": "vocational-and-technical-education-cn-submission",
+  "name": {
+    "zh": "职业技术教育投稿",
+    "en": "Vocational and Technical Education Submission"
+  },
+  "description": {
+    "zh": "适用于《职业技术教育》职业教育理论、实证研究及改革实践论文投稿。",
+    "en": "For theoretical, empirical and reform-practice manuscripts submitted to Vocational and Technical Education."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "编辑部2026-08-06征稿启事、2024-12-30现行用稿规范与投稿须知",
+    "url": "https://zyjsjy.jlenu.edu.cn/info/1011/11341.htm"
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写副标题文字，不用重复破折号。",
+      "default": "",
+      "setup": false
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": "如 G719.2。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "如 A。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目类型、名称、编号及主持人，通常不超过三项。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写各作者姓名、出生年、性别、单位、职称、职务、学历、研究方向。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者简介",
+        "en": "Author biography (English)"
+      },
+      "description": "填写所有作者的英文简介，含单位与研究方向。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "填写通信地址、邮编、电话和邮箱。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "author_bio_en",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

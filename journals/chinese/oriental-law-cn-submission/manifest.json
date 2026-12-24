@@ -1,0 +1,80 @@
+{
+  "id": "oriental-law-cn-submission",
+  "name": {
+    "zh": "《东方法学》投稿稿",
+    "en": "Oriental Law Submission"
+  },
+  "description": {
+    "zh": "适用于《东方法学》的法学研究论文，具名与匿名审稿版可分别排出。",
+    "en": "Legal research submissions to Oriental Law, with named and anonymized review versions."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89.csl",
+  "reference": {
+    "label": "编辑部2026-11-10第6期《投稿须知及注释体例》，2026-08-01正式投审稿公告及现行规范",
+    "url": "https://dffx.cbpt.cnki.net/portal/journal/portal/client/paper/8e91d8b666cdd9e20745daad0141fe70"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "abstract-en",
+    "acknowledgements"
+  ],
+  "requires": "0.18.4",
+  "class": "article",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。",
+      "setup": true
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "依序填写姓名、性别、工作单位、职称、联系地址、邮编、联系电话及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "填写实际通讯地址、邮编及电话。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实基金名称和项目编号；匿名稿隐藏。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "有副题时填写，不含前置破折号。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "feed-research-cn-submission",
+  "name": {
+    "zh": "饲料研究中文投稿论文",
+    "en": "Feed Research Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《饲料研究》动物营养、饲料研究试验论文和综述投稿。",
+    "en": "For research articles and reviews submitted to Feed Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《饲料研究》编辑部2019-01-01起执行投稿须知，现挂2018年试验及综述论文模板；2026年49卷18期著录",
+    "url": "https://slyj.cbpt.cnki.net/EditorDN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "例如 X171.4。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称及批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、出生年、研究方向及邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通信作者姓名、职称、研究方向及邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

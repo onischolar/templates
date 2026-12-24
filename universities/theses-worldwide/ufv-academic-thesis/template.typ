@@ -270,7 +270,7 @@
     end-section(tr([REFERÊNCIAS],[REFERENCES]),{
       set align(left)
       set par(first-line-indent:0pt,leading:0pt,spacing:12pt,justify:false)
-      if has(s("bib_manual")){s("bib_manual")}else{render-bib(s("bibliography"),leading:0pt,entry-spacing:12pt,hanging-indent:0pt)}
+      render-bib(s("bibliography"),leading:0pt,entry-spacing:12pt,hanging-indent:0pt)
     })
   }
   if has(s("glossary")){end-section(tr([GLOSSÁRIO],[GLOSSARY]),s("glossary"))}

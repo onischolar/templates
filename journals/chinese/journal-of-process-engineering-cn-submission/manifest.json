@@ -1,0 +1,156 @@
+{
+  "id": "journal-of-process-engineering-cn-submission",
+  "name": {
+    "zh": "过程工程学报投稿论文",
+    "en": "The Chinese Journal of Process Engineering Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《过程工程学报》研究型和综述性中文论文投稿。",
+    "en": "For Chinese research and review articles submitted to The Chinese Journal of Process Engineering."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B%E7%90%86%E8%AE%BA%E4%B8%8E%E5%AE%9E%E8%B7%B5/%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B%E7%90%86%E8%AE%BA%E4%B8%8E%E5%AE%9E%E8%B7%B5.csl",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《过程工程学报》官方研究型/综述论文模板（2022-12-30）",
+    "url": "https://jproeng.ipe.ac.cn/CN/column/column307.shtml"
+  },
+  "params": {
+    "article_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述论文",
+          "en": "Review article"
+        }
+      },
+      "default": "research",
+      "setup": true,
+      "description": "研究论文可填图文摘要，综述可填中英文学习要点。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "例如 TQ460.6+4。",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "例如 A。",
+      "setup": false
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部提供的编号，未分配留空。",
+      "setup": false
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名",
+        "en": "Corresponding authors"
+      },
+      "description": "按作者栏姓名填写，多位用中文分号分隔。",
+      "setup": false
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Correspondence"
+      },
+      "description": "姓名、职称、学位、邮箱。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、性别、职称、学位、E-mail。",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目名称、项目级别及批准号。",
+      "setup": false
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "例如 2026-01-01。",
+      "setup": false
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "例如 2026-03-01。",
+      "setup": false
+    },
+    "online_date": {
+      "type": "string",
+      "label": {
+        "zh": "网络发表日期",
+        "en": "Published online"
+      },
+      "description": "由编辑部提供，如 2026-05-01。",
+      "setup": false
+    },
+    "citation_info": {
+      "type": "string",
+      "label": {
+        "zh": "引用方式",
+        "en": "Suggested citation"
+      },
+      "description": "编辑部已确定的中英文引用格式，未分配留空。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract-en",
+    "graphical-abstract",
+    "highlights-en",
+    "abstract",
+    "highlights",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

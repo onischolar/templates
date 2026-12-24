@@ -1,0 +1,125 @@
+{
+  "id": "journal-of-plant-resources-and-environment-cn-submission",
+  "name": {
+    "zh": "《植物资源与环境学报》中文投稿稿",
+    "en": "Journal of Plant Resources and Environment Submission"
+  },
+  "description": {
+    "zh": "适用于《植物资源与环境学报》研究论文、研究简报和综述的中文投稿。",
+    "en": "For Chinese research articles, research briefs and reviews submitted to the Journal of Plant Resources and Environment."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《植物资源与环境学报》现行征稿简则、2026年第35卷第6期",
+    "url": "https://zwzy.jib.ac.cn/Article/List_zgjz.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix",
+    "plate-notes"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "Enter a classification code if known."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "Enter an assigned document code if known."
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "Enter an editor-confirmed date only."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "Enter each grant name and number."
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "Enter name, birth year, gender, ethnicity, hometown, degree, title and research field."
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者信息",
+        "en": "Corresponding author details"
+      },
+      "description": "Enter additional corresponding-author contact information."
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Contact phone"
+      },
+      "description": "Enter the author contact phone number."
+    },
+    "contact_qq": {
+      "type": "string",
+      "label": {
+        "zh": "QQ号",
+        "en": "QQ number"
+      },
+      "description": "Enter QQ contact number if supplied."
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Mailing address"
+      },
+      "description": "Enter the full mailing address including postal code."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "received_date",
+      "contact_phone",
+      "contact_qq",
+      "contact_address"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

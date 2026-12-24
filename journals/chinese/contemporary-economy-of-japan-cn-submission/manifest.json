@@ -1,0 +1,112 @@
+{
+  "id": "contemporary-economy-of-japan-cn-submission",
+  "name": {
+    "zh": "现代日本经济投稿",
+    "en": "Contemporary Economy of Japan Submission"
+  },
+  "description": {
+    "zh": "适用于《现代日本经济》日本经济、产业、贸易与投资、财政金融及政策研究文章投稿。",
+    "en": "For research submissions on Japanese economics, industry, trade, investment, finance and policy to Contemporary Economy of Japan."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《现代日本经济》采编系统现行投稿须知；2026年第3期原刊格式",
+    "url": "https://xdrj.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?t=v&c=1"
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号，例如 F133.13。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写文献标识码，例如 A。",
+      "default": "",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部提供后填写，初投稿留空。",
+      "default": "",
+      "setup": false
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部提供后填写，初投稿留空。",
+      "default": "",
+      "setup": false
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供后填写，初投稿留空。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写正式项目名称及基金编号。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写姓名、出生年、性别、民族、籍贯、学历、单位和职称职务。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写投稿联系人的真实电话、通信地址和邮箱。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

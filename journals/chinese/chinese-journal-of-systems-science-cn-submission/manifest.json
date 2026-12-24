@@ -1,0 +1,122 @@
+{
+  "id": "chinese-journal-of-systems-science-cn-submission",
+  "name": {
+    "zh": "《系统科学学报》投稿稿",
+    "en": "Chinese Journal of Systems Science Submission"
+  },
+  "description": {
+    "zh": "适用于《系统科学学报》的系统哲学、系统科学及应用研究论文投稿。",
+    "en": "For systems philosophy, systems science and applied research submissions to Chinese Journal of Systems Science."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "《系统科学学报》2026年10月14日官方论文模板及最新版投稿须知",
+    "url": "https://xtbz.cbpt.cnki.net/EditorBN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle without its leading dash, if applicable."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title, capitalizing major words."
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English subtitle"
+      },
+      "description": "Enter the English subtitle, if applicable."
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "Enter the Chinese Library Classification code, e.g. N94."
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "Enter the assigned document code, if available."
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "Enter the article number assigned by the journal, if available."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "Enter the project title and grant number."
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "Enter each author’s name, birth year, sex, origin, affiliation, degree, title and research interests."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系人地址",
+        "en": "Contact and address"
+      },
+      "description": "Enter contact name, postal address, postal code, telephone and email."
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献声明",
+        "en": "Author contributions"
+      },
+      "description": "Enter each author and their specific contribution."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contributions",
+      "article_number"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}
