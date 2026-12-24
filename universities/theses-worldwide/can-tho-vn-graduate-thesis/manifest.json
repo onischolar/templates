@@ -1,0 +1,249 @@
+{
+  "id": "can-tho-vn-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "vi-VN",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "芹苴大学学位论文",
+    "en": "Can Tho University Thesis"
+  },
+  "description": {
+    "zh": "适用于芹苴大学越语硕士、博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Vietnamese master’s and doctoral theses at Can Tho University."
+  },
+  "reference": {
+    "label": "QĐ1799/QĐ-ĐHCT, 18 June 2021, Graduate Thesis Guide; 2023 thesis deposit procedure",
+    "url": "https://gs.ctu.edu.vn/quy-dinh/quy-dinh-cua-truong.html"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select degree. Choose APA or IEEE in manuscript citation settings as required by your department.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        },
+        "doctor": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        }
+      },
+      "default": "master"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the degree major in Vietnamese.",
+      "setup": true
+    },
+    "major_code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码",
+        "en": "Major code"
+      },
+      "description": "Enter official major code.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter submission year.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and full name.",
+      "setup": true
+    },
+    "supervisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter declaration date, for example ngày 24 tháng 12 năm 2026.",
+      "setup": false
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter official student or doctoral registration number.",
+      "setup": true
+    },
+    "specialization": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialization"
+      },
+      "description": "Enter specialization if applicable.",
+      "setup": false
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty"
+      },
+      "description": "Enter faculty name if required by your academic unit.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual completed defense date.",
+      "setup": false
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Chair"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "secretary": {
+      "type": "string",
+      "label": {
+        "zh": "秘书",
+        "en": "Secretary"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "reviewer1": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人1",
+        "en": "Reviewer 1"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "reviewer2": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人2",
+        "en": "Reviewer 2"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "reviewer3": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人3",
+        "en": "Reviewer 3"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "member1": {
+      "type": "string",
+      "label": {
+        "zh": "委员1",
+        "en": "Member 1"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "member2": {
+      "type": "string",
+      "label": {
+        "zh": "委员2",
+        "en": "Member 2"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "delegated_reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "授权评阅人",
+        "en": "Delegated reviewer"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "declaration",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "publications",
+    "appendix",
+    "committee_evidence",
+    "revision_confirmation",
+    "similarity_report"
+  ],
+  "review": {
+    "privateMeta": [
+      "supervisor",
+      "supervisor2",
+      "declaration_date",
+      "student_id",
+      "defense_date",
+      "chair",
+      "secretary",
+      "reviewer1",
+      "reviewer2",
+      "reviewer3",
+      "member1",
+      "member2",
+      "delegated_reviewer"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications",
+      "approval",
+      "committee_evidence",
+      "revision_confirmation",
+      "similarity_report"
+    ]
+  }
+}

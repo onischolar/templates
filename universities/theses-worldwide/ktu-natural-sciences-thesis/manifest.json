@@ -1,0 +1,231 @@
+{
+  "id": "ktu-natural-sciences-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "卡拉德尼兹技术大学自然科学研究生院学位论文",
+    "en": "Karadeniz Technical University Graduate School of Natural and Applied Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于卡拉德尼兹技术大学自然科学研究生院土耳其语硕士、博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses at the Graduate School of Natural and Applied Sciences."
+  },
+  "reference": {
+    "label": "Fen Bilimleri Enstitüsü Tez Yazım Kılavuzu, Haziran 2023",
+    "url": "https://www.ktu.edu.tr/dosyalar/fbe_fe8c3.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the department name without Anabilim Dalı.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and legal name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Jury chair"
+      },
+      "description": "Enter the title and full name of the chair."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Jury members"
+      },
+      "description": "Enter other member names, one per line."
+    },
+    "decision": {
+      "type": "string",
+      "label": {
+        "zh": "审批编号",
+        "en": "Approval decision"
+      },
+      "description": "Enter the actual institute board decision and number."
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Enter the submission month in Turkish, e.g. NİSAN.",
+      "setup": true
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Enter your ORCID.",
+      "setup": false
+    },
+    "advisor_orcid": {
+      "type": "string",
+      "label": {
+        "zh": "导师ORCID",
+        "en": "Supervisor ORCID"
+      },
+      "description": "Enter your supervisor’s ORCID.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the date DD / MM / YYYY.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date DD / MM / YYYY.",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Director"
+      },
+      "description": "Enter academic title and legal name.",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English program"
+      },
+      "description": "Enter the graduate program name in English.",
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English supervisor"
+      },
+      "description": "Enter supervisor name and title in English.",
+      "setup": false
+    },
+    "main_pages": {
+      "type": "string",
+      "label": {
+        "zh": "正文页数",
+        "en": "Main pages"
+      },
+      "description": "Enter the final count of main-text pages.",
+      "setup": false
+    },
+    "appendix_pages": {
+      "type": "string",
+      "label": {
+        "zh": "附录页数",
+        "en": "Appendix pages"
+      },
+      "description": "Enter the final count of appendix pages.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "chair",
+      "committee",
+      "decision",
+      "orcid",
+      "advisor_orcid",
+      "advisor_en",
+      "director",
+      "defense_date",
+      "submission_date"
+    ],
+    "privateSlots": [
+      "logo",
+      "acknowledgements",
+      "ethics",
+      "approval",
+      "cv",
+      "vita"
+    ]
+  },
+  "slotOrder": [
+    "logo",
+    "acknowledgements",
+    "ethics",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "cv",
+    "vita"
+  ]
+}

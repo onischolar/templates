@@ -1,0 +1,338 @@
+{
+  "id": "sdu-social-sciences-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "izmir-katip-celebi-universitesi-sosyal-bilimler-enstitusu",
+  "name": {
+    "zh": "苏莱曼德米雷尔大学社会科学研究生院学位论文",
+    "en": "Süleyman Demirel University Institute of Social Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于苏莱曼德米雷尔大学社会科学研究生院土耳其语硕士和博士学位论文，采用脚注引文方式。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses using the footnote citation format."
+  },
+  "reference": {
+    "label": "SBE Tez Yazım Kılavuzu Yönergesi, Senate 28.07.2020 No.549/1",
+    "url": "https://sosyalbilimler.sdu.edu.tr/assets/uploads/sites/102/files/tez-yazim-kilavuzu-yonergesi-27082020.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the department name without Anabilim Dalı.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and legal name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Jury members"
+      },
+      "description": "Enter one jury member per line as Name | University | accept, revise, or reject."
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Enter the submission month in Turkish, e.g. NİSAN.",
+      "setup": true
+    },
+    "month_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文月份",
+        "en": "English month"
+      },
+      "description": "Enter the month for the English abstract, e.g. December.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date DD / MM / YYYY.",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English program"
+      },
+      "description": "Enter the graduate program name in English.",
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English supervisor"
+      },
+      "description": "Enter supervisor name and title in English.",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Enter the funding institution and grant number, if applicable.",
+      "setup": false
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the university student number.",
+      "setup": true
+    },
+    "new_title": {
+      "type": "string",
+      "label": {
+        "zh": "更改后题名",
+        "en": "Revised title"
+      },
+      "description": "Enter only if the jury requested a revised title.",
+      "setup": false
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor affiliation"
+      },
+      "description": "Enter the university of the supervisor.",
+      "setup": false
+    },
+    "jury_vote": {
+      "type": "string",
+      "label": {
+        "zh": "表决方式",
+        "en": "Jury vote"
+      },
+      "description": "Enter the actual voting mode.",
+      "setup": false,
+      "options": [
+        "unselected",
+        "unanimous",
+        "majority"
+      ],
+      "optionLabels": {
+        "unselected": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "unanimous": {
+          "zh": "一致",
+          "en": "Unanimous"
+        },
+        "majority": {
+          "zh": "多数",
+          "en": "Majority"
+        }
+      },
+      "default": "unselected"
+    },
+    "jury_result": {
+      "type": "string",
+      "label": {
+        "zh": "答辩结果",
+        "en": "Defense result"
+      },
+      "description": "Choose the actual defense outcome.",
+      "setup": false,
+      "options": [
+        "unselected",
+        "accept",
+        "revise",
+        "reject",
+        "absent"
+      ],
+      "optionLabels": {
+        "unselected": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "accept": {
+          "zh": "通过",
+          "en": "Accepted"
+        },
+        "revise": {
+          "zh": "修改",
+          "en": "Revision"
+        },
+        "reject": {
+          "zh": "不通过",
+          "en": "Rejected"
+        },
+        "absent": {
+          "zh": "缺席",
+          "en": "Absent"
+        }
+      },
+      "default": "unselected"
+    },
+    "advisor_result": {
+      "type": "string",
+      "label": {
+        "zh": "导师意见",
+        "en": "Supervisor result"
+      },
+      "description": "Choose the actual result of the supervisor.",
+      "setup": false,
+      "options": [
+        "unselected",
+        "accept",
+        "revise",
+        "reject"
+      ],
+      "optionLabels": {
+        "unselected": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "accept": {
+          "zh": "同意",
+          "en": "Accepted"
+        },
+        "revise": {
+          "zh": "修改",
+          "en": "Revision"
+        },
+        "reject": {
+          "zh": "反对",
+          "en": "Rejected"
+        }
+      },
+      "default": "unselected"
+    },
+    "oath_date": {
+      "type": "string",
+      "label": {
+        "zh": "宣誓日期",
+        "en": "Oath date"
+      },
+      "description": "Enter the date DD/MM/YYYY.",
+      "setup": false
+    },
+    "publication_count": {
+      "type": "string",
+      "label": {
+        "zh": "成果",
+        "en": "Publications"
+      },
+      "description": "Enter publications if relevant.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "advisor_en",
+      "advisor_affiliation",
+      "advisor_result",
+      "committee",
+      "student_id",
+      "jury_vote",
+      "jury_result",
+      "defense_date",
+      "oath_date",
+      "new_title",
+      "funding",
+      "publication_count"
+    ],
+    "privateSlots": [
+      "approval",
+      "ethics",
+      "originality",
+      "dedication",
+      "acknowledgements",
+      "preface",
+      "cv",
+      "vita",
+      "logo",
+      "institute-logo"
+    ]
+  },
+  "slotOrder": [
+    "logo",
+    "institute-logo",
+    "approval",
+    "ethics",
+    "originality",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "preface",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "cv",
+    "vita"
+  ]
+}

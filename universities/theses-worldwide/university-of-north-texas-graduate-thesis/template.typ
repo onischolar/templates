@@ -28,16 +28,16 @@
  set par(first-line-indent:(amount:36pt,all:true),leading:gap,spacing:gap,justify:false)
  set heading(numbering:none,bookmarked:true)
  show heading:set text(size:12pt,weight:"regular")
- show heading:set par(first-line-indent:0pt,leading:gap,justify:false)
- show heading:set block(above:gap,below:gap,sticky:true)
+ show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:4)):set par(first-line-indent:0pt,leading:gap,justify:false)
+ show heading.where(level:1).or(heading.where(level:2),heading.where(level:3),heading.where(level:4)):set block(above:gap,below:gap,sticky:true)
  show heading.where(level:1):set align(center)
  show heading.where(level:2):set text(weight:"bold")
  show heading.where(level:2):set align(center)
  show heading.where(level:3):set text(weight:"bold")
  show heading.where(level:4):set text(weight:"bold",style:"italic")
  let terminal(c)=if c.fields().at("text",default:"").ends-with("."){c}else{[#c.]}
- show heading.where(level:5):h=>strong(terminal(h.body))
- show heading.where(level:6):h=>strong(emph(terminal(h.body)))
+ show heading.where(level:5):h=>strong(terminal(h.body)) + [ ]
+ show heading.where(level:6):h=>strong(emph(terminal(h.body))) + [ ]
  let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed)
  let flush(c,leading:1.8pt)={
    set par(first-line-indent:0pt,leading:leading,spacing:leading,justify:false)
@@ -169,25 +169,12 @@
    if h!=none or body.any(useful){all.push((h,body))}
    all
  }
- let run-in(a)={
-   let res=()
-   let pending=false
-   for x in a{
-     if x.func()==heading and x.fields().at("level",default:x.fields().at("depth",default:0)) in (5,6){
-       res.push(parbreak());res.push(box(x));res.push([ ]);pending=true
-     }else if pending and (x.func() in (parbreak,linebreak) or x in ([],[ ])){
-     }else if pending and x.func()==par{
-       res.push(x.body);res.push(parbreak());pending=false
-     }else{res.push(x);pending=false}
-   }
-   res.join()
- }
  for (i,(h,c)) in parts(s("body")).enumerate(){
    if i>0{flip()}
    let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
    if anchor {c.first()}
    if h!=none{head([CHAPTER #str(i+1)#linebreak()#upper(h.body)])}
-   run-in(if anchor {c.slice(1)}else{c})
+   oni-run-in-headings((if anchor {c.slice(1)}else{c}).join(),levels:(5,6))
  }
  if has("appendix"){
    for (i,(h,c)) in parts(s("appendix"),appendix:true).enumerate(){
@@ -198,7 +185,7 @@
      if anchor {c.first()}
      head(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]})
      let body=if anchor {c.slice(1)}else{c}
-     if body.any(y=>y.func() not in (parbreak,metadata,(context []).func()) and y not in ([],[ ])){flip();run-in(body)}
+     if body.any(y=>y.func() not in (parbreak,metadata,(context []).func()) and y not in ([],[ ])){flip();oni-run-in-headings(body.join(),levels:(5,6))}
    }
  }
  if slots.at("bib_entries",default:()).len()>0 or has("bibliography"){

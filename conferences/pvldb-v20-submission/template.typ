@@ -28,8 +28,10 @@
   set text(font: latin-serif, size: 9pt, lang: "en", hyphenate: true, top-edge: .8em, bottom-edge: -.2em)
   set par(justify: true, leading: 2pt, spacing: 2pt, first-line-indent: 10pt)
   set heading(numbering: "1.1", supplement: [Section])
-  show heading: set par(first-line-indent: 0pt, justify: false)
-  show heading: set block(above: 8.25pt, below: 2.75pt, sticky: true)
+  show heading.where(level: 1): set par(first-line-indent: 0pt, justify: false)
+  show heading.where(level: 2): set par(first-line-indent: 0pt, justify: false)
+  show heading.where(level: 1): set block(above: 8.25pt, below: 2.75pt, sticky: true)
+  show heading.where(level: 2): set block(above: 8.25pt, below: 2.75pt, sticky: true)
   show heading.where(depth: 1): set text(size: 11pt, weight: "bold")
   show heading.where(depth: 2): set text(size: 11pt, weight: "bold")
   let caps(body) = { show regex("[a-z]+"): it => upper(it.text); body }
@@ -38,13 +40,7 @@
     if it.numbering != none { counter(heading).display(it.numbering); h(5pt) }
     caps(it.body)
   })
-  let run(c) = {
-    let carry = false
-    for n in c.at("children", default: (c,)) {
-      if n.func() == heading and n.depth in (3, 4) { parbreak(); n; carry = true }
-      else if not carry or n.func() not in (parbreak, linebreak) { n; carry = false }
-    }
-  }
+
   show heading.where(depth: 3): h => context {
     let num = if h.numbering == none { [] } else { [#numbering(h.numbering, ..counter(heading).at(h.location())) ] }
     [#text(font: latin-sans, style: "italic")[#num#h.body.] ]
@@ -121,14 +117,14 @@
       [The source code, data, and/or other artifacts have been made available at #link(artifact, artifact).]
     })
   }
-  run(slots.body)
+  oni-run-in-headings(slots.body, levels: (3, 4))
   if not blind and slots.at("acknowledgements", default: []) != [] {
     heading(numbering: none, [Acknowledgments]); slots.acknowledgements
   }
   if slots.at("appendix", default: []) != [] {
     set heading(numbering: "A.1")
     counter(heading).update(0)
-    run(slots.appendix)
+    oni-run-in-headings(slots.appendix, levels: (3, 4))
   }
   if slots.at("bibliography", default: none) not in (none,[]) {
     heading(numbering: none, [References])

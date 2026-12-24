@@ -73,12 +73,12 @@
     else if hd.depth==1{
       block(sticky:true,above:12pt,below:12pt,[#if hd.numbering!=none{numbering(hd.numbering,..counter(heading).at(hd.location()))}#h(.7em)#hd.body])
     }else{
-      [#if hd.numbering!=none{numbering(hd.numbering,..counter(heading).at(hd.location()))}#h(.7em)#hd.body#h(1em)]
+      [#h(-24pt)#if hd.numbering!=none{numbering(hd.numbering,..counter(heading).at(hd.location()))}#h(.7em)#hd.body#h(1em)]
     }
   }
   show heading:set text(font:zh-strong,size:12pt,weight:"bold")
-  show heading:set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:false)
-  show heading:set block(sticky:true,above:12pt,below:12pt)
+  show heading.where(level:1):set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt,justify:false)
+  show heading.where(level:1):set block(sticky:true,above:12pt,below:12pt)
   show heading.where(level:1):set align(left)
   set math.equation(numbering:"(1)",number-align:right)
   show footnote.entry:set text(font:zh-serif,size:8pt)
@@ -144,26 +144,6 @@
       })
     }
   }
-  let run-in(content)={
-    let seq=content.fields().at("children",default:(content,))
-    let i=0
-    while i < seq.len() {
-      let x=seq.at(i)
-      if x.func()==heading and x.depth in (2,3){
-        let j=i+1
-        while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j += 1}
-        let t=seq.at(j,default:none)
-        if t==none or t.func() in (heading,figure,list,enum,block,math.equation){x;i += 1}
-        else{
-          let end=j
-          while end < seq.len() and not (seq.at(end).func() in (parbreak,heading,figure,list,enum,block,math.equation)){end += 1}
-          for anchor in seq.slice(i+1,j).filter(z=>z.func()==metadata){anchor}
-          par(first-line-indent:0pt,[#x#seq.slice(j,end).join()])
-          i=end
-        }
-      }else{x;i += 1}
-    }
-  }
   let has-abstract=ok(sl("abstract")) or ok(sl("abstract-en"))
   // Title and abstracts do not consume visible body page numbers.
   if not blind and ok(g("funding")){place(bottom,float:true,clearance:12pt,row([#text("*") #strong[基金项目：]#g("funding")],fs:12pt,pitch:27.6pt))}
@@ -177,8 +157,8 @@
   set page(numbering:"1",number-align:center)
   {
     show figure:f=>if moving(f){[]}else{f}
-    run-in(body)
-    if ok(sl("appendix")){heading(numbering:none)[附录];run-in(sl("appendix"))}
+    oni-run-in-headings(body,levels:(2,3))
+    if ok(sl("appendix")){heading(numbering:none)[附录];oni-run-in-headings(sl("appendix"),levels:(2,3))}
   }
   if not blind and ok(sl("acknowledgements")){row([#strong[致谢：]#sl("acknowledgements")],fs:12pt,pitch:27.6pt)}
   if ok(sl("bibliography")){

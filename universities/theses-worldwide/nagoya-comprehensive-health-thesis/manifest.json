@@ -1,0 +1,111 @@
+{
+  "id": "nagoya-comprehensive-health-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "vancouver",
+  "name": {
+    "zh": "名古屋大学综合保健学硕博学位论文",
+    "en": "Nagoya University Comprehensive Health Sciences Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于名古屋大学大学院医学系研究科综合保健学专攻硕士及博士学位论文，支持日英稿件，OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Japanese and English master’s and doctoral theses in Comprehensive Health Sciences, Nagoya University."
+  },
+  "reference": {
+    "label": "Comprehensive Health Sciences Master’s Thesis Guide April 2025 and Doctoral Thesis Guide September 16, 2026",
+    "url": "https://www.met.nagoya-u.ac.jp/KYOUMU/PDF2/tebiki-m.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose master’s or doctoral thesis. A doctoral thesis names only the degree candidate.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "年度",
+        "en": "Academic year"
+      },
+      "description": "Enter the academic year, e.g. 2026.",
+      "setup": true
+    },
+    "course": {
+      "type": "string",
+      "label": {
+        "zh": "课程方向",
+        "en": "Course"
+      },
+      "description": "Choose the applicable course in Comprehensive Health Sciences.",
+      "setup": true,
+      "default": "nursing",
+      "options": [
+        "nursing",
+        "medical-technology",
+        "rehabilitation"
+      ],
+      "optionLabels": {
+        "nursing": {
+          "zh": "护理学",
+          "en": "Nursing"
+        },
+        "medical-technology": {
+          "zh": "医疗技术学",
+          "en": "Medical Technology"
+        },
+        "rehabilitation": {
+          "zh": "康复治疗学",
+          "en": "Rehabilitation Therapy"
+        }
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题目",
+        "en": "Translated title"
+      },
+      "description": "Enter the English title for a Japanese thesis, or the Japanese title for an English thesis.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter your official student number, as required on the master’s cover and abstract pages.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the full name and academic title of your supervisor.",
+      "setup": true
+    }
+  },
+  "requires": "0.18.4"
+}

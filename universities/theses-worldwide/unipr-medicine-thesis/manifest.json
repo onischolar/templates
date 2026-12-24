@@ -1,0 +1,271 @@
+{
+  "id": "unipr-medicine-thesis",
+  "name": {
+    "zh": "帕尔马大学医学与护理学学位论文",
+    "en": "University of Parma Medicine and Nursing Thesis"
+  },
+  "description": {
+    "zh": "帕尔马大学医学与护理学院本硕博学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for University of Parma medicine and nursing bachelor, master and doctoral theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "vancouver",
+  "reference": {
+    "label": "Nursing Thesis Guidelines, revised 22 Dec 2025; Nursing MSc rules; 2027 PhD cover facsimiles",
+    "url": "https://corsi.unipr.it/sites/default/files/2026-01/LINEE%20DI%20INDIRIZZO%20PER%20LA%20STESURA%20DELLA%20TESI%20DI%20LAUREA%20IN%20INFERMIERISTICA.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography",
+    "sitografia",
+    "acknowledgements"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select bachelor, master or doctoral thesis.",
+      "setup": true,
+      "default": "magistrale",
+      "options": [
+        "laurea",
+        "magistrale",
+        "ciclo_unico",
+        "dottorato"
+      ],
+      "optionLabels": {
+        "laurea": {
+          "zh": "本科",
+          "en": "Laurea triennale"
+        },
+        "magistrale": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        },
+        "dottorato": {
+          "zh": "博士",
+          "en": "Dottorato di ricerca"
+        },
+        "ciclo_unico": {
+          "zh": "医学本硕连读",
+          "en": "Laurea magistrale a ciclo unico"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree program"
+      },
+      "description": "Enter the official degree programme, e.g. Infermieristica.",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter name and title, e.g. Prof.ssa Maria Rossi.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "For a bachelor thesis, enter the optional co-supervisor (not the examination reviewer)."
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter academic year or doctoral start–end years, e.g. 2023/2024 – 2025/2026.",
+      "setup": true
+    },
+    "cycle": {
+      "type": "string",
+      "label": {
+        "zh": "博士届次",
+        "en": "Doctoral cycle"
+      },
+      "description": "Enter the doctoral cycle, e.g. XXXIX."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter an optional subtitle."
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Document language"
+      },
+      "description": "Use English if authorised by your programme.",
+      "default": "it",
+      "options": [
+        "it",
+        "en"
+      ],
+      "optionLabels": {
+        "it": {
+          "zh": "意大利语",
+          "en": "Italiano"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "title_it": {
+      "type": "string",
+      "label": {
+        "zh": "意文题名",
+        "en": "Italian title"
+      },
+      "description": "Enter the Italian title for an English-language thesis.",
+      "setup": false
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校区",
+        "en": "Campus"
+      },
+      "description": "Enter the study location, e.g. Parma or Piacenza.",
+      "setup": false
+    },
+    "tutor": {
+      "type": "string",
+      "label": {
+        "zh": "辅导教师",
+        "en": "Tutor"
+      },
+      "description": "Enter the optional clinical tutor.",
+      "setup": false
+    },
+    "coordinator": {
+      "type": "string",
+      "label": {
+        "zh": "博士协调人",
+        "en": "Coordinator"
+      },
+      "description": "Enter the PhD programme coordinator.",
+      "setup": false
+    },
+    "cotutelle": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养高校",
+        "en": "Joint university"
+      },
+      "description": "Enter the foreign co-tutelle university name if applicable.",
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Bachelor nursing: 12 pt double or 14 pt 1.5 spacing. Other degrees use 12 pt double.",
+      "setup": true,
+      "default": "12",
+      "options": [
+        "12",
+        "14"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅双倍",
+          "en": "12 pt double"
+        },
+        "14": {
+          "zh": "14 磅1.5倍",
+          "en": "14 pt 1.5 spacing"
+        }
+      }
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "description": "Choose serif or sans-serif as permitted by the nursing guide.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif"
+        }
+      }
+    },
+    "vertical_margin": {
+      "type": "string",
+      "label": {
+        "zh": "上下页边距",
+        "en": "Vertical margins"
+      },
+      "description": "Choose 25 or 30 mm as permitted for nursing theses.",
+      "setup": true,
+      "default": "25",
+      "options": [
+        "25",
+        "30"
+      ],
+      "optionLabels": {
+        "25": {
+          "zh": "25 毫米",
+          "en": "25 mm"
+        },
+        "30": {
+          "zh": "30 毫米",
+          "en": "30 mm"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "tutor",
+      "coordinator"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "acknowledgements"
+    ]
+  }
+}

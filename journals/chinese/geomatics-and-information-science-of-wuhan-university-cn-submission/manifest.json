@@ -1,0 +1,136 @@
+{
+  "id": "geomatics-and-information-science-of-wuhan-university-cn-submission",
+  "name": {
+    "zh": "《武汉大学学报（信息科学版）》投稿稿",
+    "en": "Geomatics and Information Science of Wuhan University Submission"
+  },
+  "description": {
+    "zh": "适用于《武汉大学学报（信息科学版）》匿名投稿和审稿通过后的具名退修稿。",
+    "en": "For anonymous submissions and named post-review revisions to Geomatics and Information Science of Wuhan University."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《武汉大学学报（信息科学版）》官网投稿论文模板及中英文摘要写作规范（2026年12月下载）",
+    "url": "https://ch.whu.edu.cn/xiazaizhongxin"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%89.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "投稿和修改阶段双盲；审稿通过后退修可具名。匿名评审开关优先。",
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名退修",
+          "en": "Named post-review revision"
+        }
+      },
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "按论文主题填写实际中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "学术论文通常为A。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填编辑部确认的真实日期。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "仅填已分配的真实DOI。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅填编辑部正式分配的文章编号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、学位、职称、研究方向、电子邮箱。"
+    },
+    "corresponding_details": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Correspondence"
+      },
+      "description": "姓名、学位、职称、电子邮箱。"
+    },
+    "reference_translation": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献英文著录",
+        "en": "English reference text"
+      },
+      "description": "每行 引文键｜真实英文著录（置于中文原条目前）；勿编造英译。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_details"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

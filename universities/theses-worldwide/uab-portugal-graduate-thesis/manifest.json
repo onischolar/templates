@@ -1,0 +1,244 @@
+{
+  "id": "uab-portugal-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-PT",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "葡萄牙开放大学硕博士论文",
+    "en": "Universidade Aberta Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于葡萄牙开放大学硕博士学位论文、项目及实习报告。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s and doctoral theses, projects and internship reports at Universidade Aberta, Portugal."
+  },
+  "reference": {
+    "label": "Normas de apresentação de trabalhos académicos (Universidade Aberta, 2022, ISBN 978-972-674-917-2; current regulations page)",
+    "url": "https://portal.uab.pt/dsd/wp-content/uploads/sites/19/2022/02/Normas-Teses-Dissertacoes_2022.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s or doctoral thesis cover.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位项目",
+        "en": "Programme"
+      },
+      "description": "Enter the degree program and any doctoral specialty.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s degree, name, category and institution.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Enter the month and year of submission, e.g. julho de 2026.",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the co-supervisor’s degree, name, category and institution, if applicable."
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译名",
+        "en": "Translated title"
+      },
+      "description": "Title in the language of the other abstract."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Enter three to five Portuguese keywords in alphabetical order."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter three to five English keywords in alphabetical order."
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "字体版式",
+        "en": "Body font"
+      },
+      "description": "Choose a permitted serif or sans-serif body size.",
+      "setup": true,
+      "default": "serif12",
+      "options": [
+        "serif12",
+        "sans12"
+      ],
+      "optionLabels": {
+        "serif12": {
+          "zh": "衬线12点",
+          "en": "Serif 12 pt"
+        },
+        "sans12": {
+          "zh": "无衬线12点",
+          "en": "Sans-serif 12 pt"
+        }
+      }
+    },
+    "short-title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": "Enter an optional abbreviated thesis title for the running header."
+    },
+    "degree-kind": {
+      "type": "string",
+      "label": {
+        "zh": "硕士成果类型",
+        "en": "Master’s work"
+      },
+      "description": "Choose dissertation, project or internship report for the master’s degree.",
+      "setup": true,
+      "default": "dissertation",
+      "options": [
+        "dissertation",
+        "project",
+        "report"
+      ],
+      "optionLabels": {
+        "dissertation": {
+          "zh": "论文",
+          "en": "Dissertation"
+        },
+        "project": {
+          "zh": "项目报告",
+          "en": "Project report"
+        },
+        "report": {
+          "zh": "实习报告",
+          "en": "Internship report"
+        }
+      }
+    },
+    "output-mode": {
+      "type": "string",
+      "label": {
+        "zh": "输出用途",
+        "en": "Output type"
+      },
+      "description": "Electronic has no blank pages. Print includes outer cover and recto bibliography and annexes.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子稿",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "打印稿",
+          "en": "Print"
+        }
+      }
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialization"
+      },
+      "description": "Enter the official specialization, if applicable."
+    },
+    "citation_hint": {
+      "type": "string",
+      "label": {
+        "zh": "引文要求",
+        "en": "Citation guidance"
+      },
+      "description": "APA 7 is the default. Select NP 405 in citation settings if required by your supervisor."
+    },
+    "signature-date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Enter the integrity statement date. Sign this page by hand or digitally, or supply your signed declaration."
+    }
+  },
+  "slotOrder": [
+    "copyright",
+    "acknowledgements",
+    "funding",
+    "dedication",
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "abstract-pt",
+    "abstract-extended",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "annex",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "cosupervisor"
+    ],
+    "privateSlots": [
+      "copyright",
+      "acknowledgements",
+      "funding",
+      "dedication",
+      "declaration"
+    ]
+  }
+}

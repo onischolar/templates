@@ -1,0 +1,88 @@
+{
+  "id": "plant-physiology-journal-cn-submission",
+  "name": {
+    "zh": "植物生理学报投稿稿",
+    "en": "Plant Physiology Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《植物生理学报》中文论文投稿，含单栏1.5倍行距、中英文题名摘要、双语图表题及著者年参考文献。",
+    "en": "Chinese manuscript submissions to Plant Physiology Journal with single-column 1.5 spacing, bilingual captions and author–year references."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%A4%8D%E7%89%A9%E7%94%9F%E7%90%86%E5%AD%A6%E6%8A%A5/%E6%A4%8D%E7%89%A9%E7%94%9F%E7%90%86%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《植物生理学报》现行官方投稿须知",
+    "url": "https://www.scicloudcenter.com/PPJ/fileNotLogin/instructions"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "仅填有正式编号的项目名称及编号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者邮箱，提交联系资料请另填通讯地址字段。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference correction"
+      },
+      "description": "每行引用键=完整真实题录，不含编号。"
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Contact address"
+      },
+      "description": "填写地址、邮编、电话，在文末供编辑部联系。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "只填写编辑部已确认的日期。"
+    },
+    "accepted_date": {
+      "type": "string",
+      "label": {
+        "zh": "接收日期",
+        "en": "Accepted date"
+      },
+      "description": "只填写编辑部已确认的日期。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "contact_address"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

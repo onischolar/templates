@@ -1,4 +1,4 @@
-#import "/__oni__/prelude.typ": latin-serif
+#import "/__oni__/prelude.typ": latin-serif, oni-run-in-headings
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   let get(k,d:"")=meta.at(k,default:d)
@@ -59,21 +59,13 @@
   let convert(node)={
     if node.func()==footnote and node.has("body"){marker(node)}
     else if node.has("children"){
-      let runin=false
-      for x in node.children{
-        if runin and x.func()==parbreak{runin=false}
-        else{
-          convert(x)
-          let level=if x.has("level"){x.level}else if x.has("depth"){x.depth}else{1}
-          runin=x.func()==heading and level>=3
-        }
-      }
+      for x in node.children{convert(x)}
     }
     else if node.func()==strong{strong(convert(node.body))}
     else if node.func()==emph{emph(convert(node.body))}
     else{node}
   }
-  convert(slots.body)
+  convert(oni-run-in-headings(slots.body,levels:range(3,11)))
   if not blind and has(slots.at("acknowledgements",default:none)){head1("Acknowledgements");slots.acknowledgements}
   context{
     let notes=query(kind)
@@ -91,5 +83,5 @@
     (slots.at("bib_manual", default: none))
       if entries.len()>0{oni-bib-default(mode:"hanging",entries:entries,hanging-indent:.5in,leading:lead,entry-spacing:lead+6pt)}
   }
-  if has(slots.at("appendix",default:none)){convert(slots.appendix)}
+  if has(slots.at("appendix",default:none)){convert(oni-run-in-headings(slots.appendix,levels:range(3,11)))}
 }

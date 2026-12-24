@@ -5,7 +5,7 @@
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let names = authors.map(a=>a.name)
-  let affiliated(a)=a.affiliation.split("; ").filter(s=>s!="")
+  let affiliated(a)=a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")
   let affs=authors.map(affiliated).flatten().dedup()
   let blue=rgb("#00629b")
   let subgray=rgb("#58595b")
@@ -86,11 +86,13 @@
       block(sticky:true,align(center)[#mark#if mark!=[] {linebreak()}#text(font:latin-serif,size:8pt,weight:"regular",smallcaps(it.body))])
     } else { align(left)[#mark#if mark!=[] {h(0.8em)}#it.body] }
   }
-  set table(inset:(x:3pt,y:2pt), stroke:(_,y)=>(top:if y==0 {0.65pt}else if y==1 {0.4pt}))
-  show table: it=>context {
+  set table(inset:(x:3pt,y:2pt), stroke:(_,y)=>(top:if y==0 {0.65pt}, bottom:if y==0 {0.4pt}))
+  let ieee-table(it, floating:false)=context {
     let start=here()
+    let initial=counter(footnote).at(start).first()
     let notes=counter("ieee-access-table-notes")
     align(center,block(breakable:true,stroke:(bottom:0.65pt),{
+      set footnote(numbering:if floating {n=>numbering("a",calc.max(1,n - initial))}else{"1"})
       show footnote: fn=>context {
         notes.step()
         context {
@@ -100,9 +102,13 @@
       }
       it
     }))
-    for item in query(<ieee-access-table-note>).filter(m=>m.value.table==start) {
+    if not floating {for item in query(<ieee-access-table-note>).filter(m=>m.value.table==start) {
       align(left,block(text(size:8pt)[#super(item.value.marker)#h(0.3em)#item.value.body]))
-    }
+    }}
+  }
+  show figure.where(kind:table): f=>{
+    show table: t=>ieee-table(t,floating:f.scope=="parent" and f.placement!=none)
+    f
   }
   show table: set text(size:8pt)
   show table: set par(first-line-indent:0pt,leading:3pt)

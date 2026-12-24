@@ -1,0 +1,241 @@
+{
+  "id": "bern-medical-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-CH",
+  "citationStyle": "vancouver",
+  "name": {
+    "zh": "伯尔尼大学医学学位论文",
+    "en": "University of Bern Medical Master’s Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于伯尔尼大学人医硕士、人医与牙医博士论文，OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for University of Bern Master of Medicine and Dr. med./Dr. med. dent. dissertations."
+  },
+  "reference": {
+    "label": "Medical Faculty Einreichen einer Dissertation July 2026, November 2026 title forms; DCR current MA 2024 Word templates",
+    "url": "https://www.medizin.unibe.ch/unibe/portal/fak_medizin/content/e505560/e1824870/Merkblatt_Einreichen_der_Dissertation_07_2026_ger.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose human medicine master’s, Dr. med., or Dr. med. dent.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor-med",
+        "doctor-dent"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "人医硕士",
+          "en": "Master of Medicine"
+        },
+        "doctor-med": {
+          "zh": "人医博士",
+          "en": "Dr. med."
+        },
+        "doctor-dent": {
+          "zh": "牙医博士",
+          "en": "Dr. med. dent."
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose the thesis language. French and Italian master’s theses use the official English cover.",
+      "setup": true,
+      "default": "de",
+      "options": [
+        "de",
+        "en",
+        "fr",
+        "it"
+      ],
+      "optionLabels": {
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "it": {
+          "zh": "意大利语",
+          "en": "Italian"
+        }
+      }
+    },
+    "study_design": {
+      "type": "string",
+      "label": {
+        "zh": "研究类型",
+        "en": "Study design"
+      },
+      "description": "Master’s only: enter the type of work, e.g. Literature review.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Master’s only: enter the matriculation number.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Master’s only: enter the hand-in date.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter full titles and names of the supervising person(s).",
+      "setup": true
+    },
+    "advisor_unit": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor affiliation"
+      },
+      "description": "Master’s only: clinic or institution and location of supervisor.",
+      "setup": false
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "合作导师",
+        "en": "Co-advisor"
+      },
+      "description": "Enter a co-advisor or additional thesis supervisor’s full name, if applicable.",
+      "setup": false
+    },
+    "second_unit": {
+      "type": "string",
+      "label": {
+        "zh": "合作导师单位",
+        "en": "Co-advisor affiliation"
+      },
+      "description": "Master’s only: clinic/institute, location and director, as applicable.",
+      "setup": false
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "机构",
+        "en": "Clinic or institute"
+      },
+      "description": "Doctorate: enter the exact official clinic or institute phrase, including Inselspital Bern or Universität Bern.",
+      "setup": true
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "机构负责人",
+        "en": "Director"
+      },
+      "description": "Doctorate: enter the title and full name of the clinic or institute director.",
+      "setup": true
+    },
+    "origin": {
+      "type": "string",
+      "label": {
+        "zh": "籍贯",
+        "en": "Place of origin"
+      },
+      "description": "Doctorate: Swiss citizen e.g. von Belp BE; others e.g. aus Deutschland. For joint work, enter each in author order.",
+      "setup": false
+    },
+    "publication_state": {
+      "type": "string",
+      "label": {
+        "zh": "发表状态",
+        "en": "Publication status"
+      },
+      "description": "Doctorate only: select an unpublished, accepted or published work or an offprint.",
+      "setup": false,
+      "default": "unpublished",
+      "options": [
+        "unpublished",
+        "accepted",
+        "published",
+        "offprint"
+      ],
+      "optionLabels": {
+        "unpublished": {
+          "zh": "未发表",
+          "en": "Unpublished"
+        },
+        "accepted": {
+          "zh": "已录用",
+          "en": "Accepted"
+        },
+        "published": {
+          "zh": "已发表",
+          "en": "Published"
+        },
+        "offprint": {
+          "zh": "抽印本",
+          "en": "Offprint"
+        }
+      }
+    },
+    "publication": {
+      "type": "string",
+      "label": {
+        "zh": "发表信息",
+        "en": "Publication details"
+      },
+      "description": "Doctorate only: enter journal, volume, pages and year, when applicable.",
+      "setup": false
+    },
+    "director_title": {
+      "type": "string",
+      "label": {
+        "zh": "负责人称谓",
+        "en": "Director title"
+      },
+      "description": "Doctorate: choose the German title of the clinic/institute director.",
+      "setup": false,
+      "default": "Direktor",
+      "options": [
+        "Direktor",
+        "Direktorin"
+      ],
+      "optionLabels": {
+        "Direktor": {
+          "zh": "主任（男）",
+          "en": "Director (male)"
+        },
+        "Direktorin": {
+          "zh": "主任（女）",
+          "en": "Director (female)"
+        }
+      }
+    }
+  }
+}

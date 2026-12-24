@@ -1,0 +1,485 @@
+{
+  "id": "sfu-thesis",
+  "name": {
+    "zh": "西伯利亚联邦大学学位论文",
+    "en": "Siberian Federal University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "西伯利亚联邦大学本科、硕士、专家、工程毕业设计说明书及科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Siberian Federal University academic theses, diploma projects and research dissertations."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008-numeric-alphabetical",
+  "reference": {
+    "label": "University standard STU 7.5-07-2021, effective 20 December 2021, Appendix B–Zh, R–U; current 2026/27 GIA listing and GOST R 7.0.11-2011",
+    "url": "https://ikit.sfu-kras.ru/sites/default/files/page_files/sfu-stu-7.5-07-291121-s-podp.pdf"
+  },
+  "slotOrder": [
+    "approval-supplement",
+    "assignment",
+    "abstract-cover-verso",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "abbreviations",
+    "glossary",
+    "bibliography",
+    "appendix",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the degree or diploma project standard.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "specialist",
+        "project-eskd",
+        "project-spds",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "specialist": {
+          "zh": "专家论文",
+          "en": "Specialist thesis"
+        },
+        "project-eskd": {
+          "zh": "工程设计ESKD",
+          "en": "Diploma project (ESKD)"
+        },
+        "project-spds": {
+          "zh": "工程设计SPDS",
+          "en": "Diploma project (SPDS)"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        }
+      }
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "description": "Choose Russian or English manuscript labels.",
+      "default": "ru",
+      "setup": true,
+      "options": [
+        "ru",
+        "en"
+      ],
+      "optionLabels": {
+        "ru": {
+          "zh": "俄语",
+          "en": "Russian"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "文档类型",
+        "en": "Document type"
+      },
+      "description": "Research degrees: export the dissertation or independent author abstract.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "referat"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis"
+        },
+        "referat": {
+          "zh": "作者摘要",
+          "en": "Author abstract"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Academic theses permit single or 1.5 spacing; research dissertations use 1.5.",
+      "default": "1.5",
+      "setup": true,
+      "options": [
+        "1",
+        "1.5"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      }
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Institute"
+      },
+      "description": "Enter the official institute name.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the full department name.",
+      "default": "",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码名称",
+        "en": "Field of study"
+      },
+      "description": "Enter your programme code and field name.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor or scientific consultant name.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "profile": {
+      "type": "string",
+      "label": {
+        "zh": "硕士项目",
+        "en": "Master programme"
+      },
+      "description": "Enter the master programme code and name.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor rank"
+      },
+      "description": "Enter position, degree and rank.",
+      "default": "",
+      "setup": false
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department head"
+      },
+      "description": "Enter initials and surname.",
+      "default": "",
+      "setup": false
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date.",
+      "default": "",
+      "setup": false
+    },
+    "reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Reviewer"
+      },
+      "description": "Enter the reviewer's name.",
+      "default": "",
+      "setup": false
+    },
+    "reviewer_rank": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人职称",
+        "en": "Reviewer rank"
+      },
+      "description": "Enter the reviewer's position and academic degree.",
+      "default": "",
+      "setup": false
+    },
+    "review_control": {
+      "type": "string",
+      "label": {
+        "zh": "规范审核人",
+        "en": "Standards reviewer"
+      },
+      "description": "Enter the standards reviewer name.",
+      "default": "",
+      "setup": false
+    },
+    "consultant1": {
+      "type": "string",
+      "label": {
+        "zh": "顾问一",
+        "en": "Consultant 1"
+      },
+      "description": "Enter the name of the first consultant.",
+      "default": "",
+      "setup": false
+    },
+    "consultant1_section": {
+      "type": "string",
+      "label": {
+        "zh": "顾问一负责部分",
+        "en": "Consultant 1 section"
+      },
+      "description": "Enter the consultant's section or topic.",
+      "default": "",
+      "setup": false
+    },
+    "consultant2": {
+      "type": "string",
+      "label": {
+        "zh": "顾问二",
+        "en": "Consultant 2"
+      },
+      "description": "Enter the name of the second consultant.",
+      "default": "",
+      "setup": false
+    },
+    "consultant2_section": {
+      "type": "string",
+      "label": {
+        "zh": "顾问二负责部分",
+        "en": "Consultant 2 section"
+      },
+      "description": "Enter the consultant's section or topic.",
+      "default": "",
+      "setup": false
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Training group"
+      },
+      "description": "Enter the student group code.",
+      "default": "",
+      "setup": false
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "科研专业",
+        "en": "Scientific specialty"
+      },
+      "description": "Enter scientific speciality code and name.",
+      "default": "",
+      "setup": false
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Science branch"
+      },
+      "description": "Enter the Russian genitive adjective, e.g. технических.",
+      "default": "технических",
+      "setup": false
+    },
+    "science_branch_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学科",
+        "en": "Science branch in English"
+      },
+      "description": "Enter the English field, e.g. Technical Sciences.",
+      "default": "Technical Sciences",
+      "setup": false
+    },
+    "graphic_sheets": {
+      "type": "string",
+      "label": {
+        "zh": "图纸页数",
+        "en": "Graphic sheets"
+      },
+      "description": "Enter the number of separate drawing sheets, e.g. 7.",
+      "default": "",
+      "setup": false
+    },
+    "project_code": {
+      "type": "string",
+      "label": {
+        "zh": "设计项目编号",
+        "en": "Project designation"
+      },
+      "description": "Enter the full project designation according to section 9.",
+      "default": "",
+      "setup": false
+    },
+    "department_short": {
+      "type": "string",
+      "label": {
+        "zh": "系简称",
+        "en": "Department abbreviation"
+      },
+      "description": "Enter the department abbreviation used in the drawing stamp.",
+      "default": "",
+      "setup": false
+    },
+    "numbering_scope": {
+      "type": "string",
+      "label": {
+        "zh": "图表公式编号",
+        "en": "Object numbering"
+      },
+      "description": "Choose continuous numbering or numbering by chapter.",
+      "default": "continuous",
+      "setup": false,
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "分章",
+          "en": "By chapter"
+        }
+      }
+    },
+    "manual_reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "手写文献条数",
+        "en": "Manual reference count"
+      },
+      "description": "If references are supplied manually, enter their number for the abstract statistics.",
+      "default": "",
+      "setup": false
+    },
+    "stamp_author": {
+      "type": "string",
+      "label": {
+        "zh": "图签作者",
+        "en": "Stamp author"
+      },
+      "description": "Enter initials and surname only, as required for the engineering drawing stamp.",
+      "default": "",
+      "setup": false
+    },
+    "stamp_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "图签导师",
+        "en": "Stamp supervisor"
+      },
+      "description": "Enter initials and surname only, as required for the engineering drawing stamp.",
+      "default": "",
+      "setup": false
+    },
+    "stamp_control": {
+      "type": "string",
+      "label": {
+        "zh": "图签审查人",
+        "en": "Stamp reviewer"
+      },
+      "description": "Enter initials and surname only, as required for the engineering drawing stamp.",
+      "default": "",
+      "setup": false
+    },
+    "stamp_head": {
+      "type": "string",
+      "label": {
+        "zh": "图签审批人",
+        "en": "Stamp approver"
+      },
+      "description": "Enter initials and surname only, as required for the engineering drawing stamp.",
+      "default": "",
+      "setup": false
+    },
+    "appendix_continuation": {
+      "type": "string",
+      "label": {
+        "zh": "附录续页标题",
+        "en": "Appendix continuation"
+      },
+      "description": "For an appendix consisting entirely of a table, select appendix continuation instead of table continuation.",
+      "default": "table",
+      "setup": false,
+      "options": [
+        "table",
+        "appendix"
+      ],
+      "optionLabels": {
+        "table": {
+          "zh": "表格",
+          "en": "Table continuation"
+        },
+        "appendix": {
+          "zh": "附录",
+          "en": "Appendix continuation"
+        }
+      }
+    }
+  }
+}

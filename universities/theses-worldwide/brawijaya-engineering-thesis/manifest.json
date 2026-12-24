@@ -1,0 +1,231 @@
+{
+  "id": "brawijaya-engineering-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "布拉维加亚大学工程学院学位论文",
+    "en": "Universitas Brawijaya Faculty of Engineering Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于布拉维加亚大学工程学院本科、硕士和博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for undergraduate and master’s theses and doctoral dissertations in the Faculty of Engineering at Universitas Brawijaya."
+  },
+  "reference": {
+    "label": "Pedoman Penulisan Skripsi, Tesis, Disertasi Fakultas Teknik Universitas Brawijaya (2016), current faculty guide confirmed 2025",
+    "url": "https://teknik.ub.ac.id/wp-content/uploads/2019/10/Pedoman-skripsi-FT-UB-2016.NEW_.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Choose the degree level.",
+      "default": "Skripsi",
+      "options": [
+        "Skripsi",
+        "Tesis",
+        "Disertasi"
+      ],
+      "optionLabels": {
+        "Skripsi": {
+          "zh": "本科",
+          "en": "Undergraduate thesis"
+        },
+        "Tesis": {
+          "zh": "硕士",
+          "en": "Master thesis"
+        },
+        "Disertasi": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        }
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter the NIM.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official study program name.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the department name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter the submission month and year, such as Desember 2026.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the degree name, if different from the default."
+    },
+    "specialization": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Specialization"
+      },
+      "description": "Enter the concentration or academic interest."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter supervisors’ names and qualifications, one per line.",
+      "setup": true
+    },
+    "advisor_short": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名",
+        "en": "Supervisor names"
+      },
+      "description": "Enter the supervisors’ names without qualifications for the summary."
+    },
+    "advisor_id": {
+      "type": "string",
+      "label": {
+        "zh": "导师编号",
+        "en": "Supervisor IDs"
+      },
+      "description": "Enter NIP or NIK numbers, one per line."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Examiners"
+      },
+      "description": "Enter names and degrees, one per line."
+    },
+    "program_head": {
+      "type": "string",
+      "label": {
+        "zh": "专业主任",
+        "en": "Program head"
+      },
+      "description": "Enter the program head’s name and qualifications."
+    },
+    "head_id": {
+      "type": "string",
+      "label": {
+        "zh": "主任编号",
+        "en": "Program head ID"
+      },
+      "description": "Enter the chair’s NIP."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date of approval or defense."
+    },
+    "examiner_decree": {
+      "type": "string",
+      "label": {
+        "zh": "评审决议号",
+        "en": "Examiner decree"
+      },
+      "description": "Enter the examiner appointment decree number."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title."
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English program"
+      },
+      "description": "Enter the official English study program name."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "approval",
+    "originality",
+    "plagiarism-certificate",
+    "dedication",
+    "biography",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "preface",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_short",
+      "advisor_id",
+      "committee",
+      "program_head",
+      "head_id",
+      "approval_date",
+      "examiner_decree"
+    ],
+    "privateSlots": [
+      "approval",
+      "originality",
+      "plagiarism-certificate",
+      "dedication",
+      "biography",
+      "acknowledgements",
+      "preface"
+    ]
+  }
+}

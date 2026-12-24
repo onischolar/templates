@@ -1,0 +1,525 @@
+{
+  "id": "tomsk-polytechnic-university-thesis",
+  "name": {
+    "zh": "托木斯克理工大学学位论文",
+    "en": "Tomsk Polytechnic University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "托木斯克理工大学本科、专家、硕士及科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for TPU bachelor, specialist, master and research dissertations."
+  },
+  "category": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008-numeric",
+  "reference": {
+    "label": "Order 307-1/од 3 Nov 2022, Annexes Ж–П; current 2026 research cover and author's abstract; GOST R 7.0.11-2011",
+    "url": "https://portal.tpu.ru/standard/final_attestation/vkr/Tab/prikaz_307-1_od_03.11.2022.pdf"
+  },
+  "slotOrder": [
+    "learning-outcomes",
+    "assignment",
+    "calendar-plan",
+    "group-contributions",
+    "abstract",
+    "introduction",
+    "glossary",
+    "abbreviations",
+    "body",
+    "finance-assignment",
+    "finance",
+    "social-assignment",
+    "social",
+    "conclusion",
+    "publications",
+    "bibliography",
+    "foreign-section",
+    "appendix",
+    "abstract-cover-verso",
+    "referat-qr",
+    "illustrations"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the academic or research degree.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "specialist",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        },
+        "specialist": {
+          "zh": "专家学位",
+          "en": "Specialist"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出",
+        "en": "Output"
+      },
+      "description": "Research degrees may export a separate author’s abstract.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "referat"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "referat": {
+          "zh": "论文摘要",
+          "en": "Author’s abstract"
+        }
+      }
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field"
+      },
+      "description": "Programme code or title, when specified by your institute.",
+      "default": "",
+      "setup": true
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Group"
+      },
+      "description": "Enter the student group number.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the full name of your supervisor.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor rank"
+      },
+      "description": "Enter the academic degree and academic rank.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the thesis submission year.",
+      "default": "",
+      "setup": true
+    },
+    "research_institute": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "School or academic unit as printed on the cover.",
+      "default": "",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "研究学科",
+        "en": "Scientific specialty"
+      },
+      "description": "Enter the approved scientific specialty code and name.",
+      "default": "",
+      "setup": false
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "科学门类",
+        "en": "Branch of science"
+      },
+      "description": "Enter the Russian genitive form, for example филологических.",
+      "default": "филологических",
+      "setup": false
+    },
+    "science_branch_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文门类",
+        "en": "English branch"
+      },
+      "description": "Enter the English science branch, for example Philological Sciences.",
+      "default": "Philological Sciences",
+      "setup": false
+    },
+    "approval": {
+      "type": "string",
+      "label": {
+        "zh": "项目负责人",
+        "en": "Programme director"
+      },
+      "description": "Name and initials of programme director authorizing defense.",
+      "default": "",
+      "setup": false
+    },
+    "approval_rank": {
+      "type": "string",
+      "label": {
+        "zh": "负责人职称",
+        "en": "Director credentials"
+      },
+      "description": "Academic degree and title of programme director.",
+      "default": "",
+      "setup": false
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Programme"
+      },
+      "description": "Name of your educational programme.",
+      "default": "",
+      "setup": true
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Language"
+      },
+      "description": "Select Russian or permitted foreign-language English research manuscript.",
+      "default": "ru",
+      "setup": false,
+      "options": [
+        "ru",
+        "en"
+      ],
+      "optionLabels": {
+        "ru": {
+          "zh": "俄语",
+          "en": "Russian"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Academic thesis: choose 12 or 14 pt; research dissertation: 14 pt.",
+      "default": "14",
+      "setup": false,
+      "options": [
+        "12",
+        "14"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "14": {
+          "zh": "14 磅",
+          "en": "14 pt"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "School department or research centre (НОЦ).",
+      "default": "",
+      "setup": true
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC分类号",
+        "en": "UDC"
+      },
+      "description": "Universal Decimal Classification number, e.g. 004.8.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor_position": {
+      "type": "string",
+      "label": {
+        "zh": "导师岗位",
+        "en": "Supervisor position"
+      },
+      "description": "Academic position of supervisor.",
+      "default": "",
+      "setup": false
+    },
+    "consultant": {
+      "type": "string",
+      "label": {
+        "zh": "顾问",
+        "en": "Consultant"
+      },
+      "description": "Name of additional consultant, if assigned.",
+      "default": "",
+      "setup": false
+    },
+    "consultant_rank": {
+      "type": "string",
+      "label": {
+        "zh": "顾问职称",
+        "en": "Consultant rank"
+      },
+      "description": "Position, degree and title.",
+      "default": "",
+      "setup": false
+    },
+    "finance_consultant": {
+      "type": "string",
+      "label": {
+        "zh": "财务顾问",
+        "en": "Finance consultant"
+      },
+      "description": "Name of finance and resource-efficiency consultant.",
+      "default": "",
+      "setup": false
+    },
+    "finance_rank": {
+      "type": "string",
+      "label": {
+        "zh": "财务顾问职称",
+        "en": "Finance credentials"
+      },
+      "description": "Position, degree and academic title.",
+      "default": "",
+      "setup": false
+    },
+    "social_consultant": {
+      "type": "string",
+      "label": {
+        "zh": "社会责任顾问",
+        "en": "Social consultant"
+      },
+      "description": "Name of social-responsibility consultant.",
+      "default": "",
+      "setup": false
+    },
+    "social_rank": {
+      "type": "string",
+      "label": {
+        "zh": "社会顾问职称",
+        "en": "Social credentials"
+      },
+      "description": "Position, degree and academic title.",
+      "default": "",
+      "setup": false
+    },
+    "norm_controller": {
+      "type": "string",
+      "label": {
+        "zh": "格式审核人",
+        "en": "Norm controller"
+      },
+      "description": "Name of norm controller, where applicable.",
+      "default": "",
+      "setup": false
+    },
+    "norm_rank": {
+      "type": "string",
+      "label": {
+        "zh": "审核人职称",
+        "en": "Controller credentials"
+      },
+      "description": "Position, degree and academic title.",
+      "default": "",
+      "setup": false
+    },
+    "approval_position": {
+      "type": "string",
+      "label": {
+        "zh": "负责人岗位",
+        "en": "Director position"
+      },
+      "description": "Programme director position.",
+      "default": "",
+      "setup": false
+    },
+    "abstract_counts": {
+      "type": "string",
+      "label": {
+        "zh": "摘要统计",
+        "en": "Abstract counts"
+      },
+      "description": "E.g. 80 с., 12 рис., 4 табл., 35 источников, 2 прил.",
+      "default": "",
+      "setup": false
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Location where the dissertation was written, e.g. Томск.",
+      "default": "Томск",
+      "setup": false
+    },
+    "title_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄文题目",
+        "en": "Russian title"
+      },
+      "description": "Russian title for supplementary cover of a foreign-language dissertation.",
+      "default": "",
+      "setup": false
+    },
+    "author_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄文作者",
+        "en": "Russian author"
+      },
+      "description": "Author name in Russian for supplementary title page.",
+      "default": "",
+      "setup": false
+    },
+    "specialty_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄文专业",
+        "en": "Russian specialty"
+      },
+      "description": "Specialty code and name in Russian.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄文导师",
+        "en": "Russian supervisor"
+      },
+      "description": "Supervisor name and credentials in Russian.",
+      "default": "",
+      "setup": false
+    },
+    "institution_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄文单位",
+        "en": "Russian institution"
+      },
+      "description": "Full Russian name of institution where work was performed.",
+      "default": "",
+      "setup": false
+    },
+    "research_organization": {
+      "type": "string",
+      "label": {
+        "zh": "科研单位",
+        "en": "Research institution"
+      },
+      "description": "Full official institution name where the dissertation was completed.",
+      "default": "",
+      "setup": false
+    },
+    "foreign_title": {
+      "type": "string",
+      "label": {
+        "zh": "外文部分题目",
+        "en": "Foreign-section title"
+      },
+      "description": "Title of the foreign-language section as approved by the supervisor.",
+      "default": "",
+      "setup": false
+    },
+    "foreign_consultant": {
+      "type": "string",
+      "label": {
+        "zh": "外文部分顾问",
+        "en": "Section consultant"
+      },
+      "description": "Name of the school consultant for the foreign-language section.",
+      "default": "",
+      "setup": false
+    },
+    "foreign_rank": {
+      "type": "string",
+      "label": {
+        "zh": "外文顾问职称",
+        "en": "Consultant rank"
+      },
+      "description": "Academic position, degree and title of section consultant.",
+      "default": "",
+      "setup": false
+    },
+    "linguist": {
+      "type": "string",
+      "label": {
+        "zh": "语言顾问",
+        "en": "Language consultant"
+      },
+      "description": "Name of language consultant for foreign-language section.",
+      "default": "",
+      "setup": false
+    },
+    "linguist_rank": {
+      "type": "string",
+      "label": {
+        "zh": "语言顾问职称",
+        "en": "Language consultant rank"
+      },
+      "description": "Academic position, degree and title.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "class": "thesis"
+}

@@ -1,0 +1,326 @@
+{
+  "id": "uff-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "弗鲁米嫩塞联邦大学硕博士学位论文",
+    "en": "Fluminense Federal University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于弗鲁米嫩塞联邦大学葡萄牙语硕、博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For Portuguese-language master’s dissertations and doctoral theses at Fluminense Federal University. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "UFF, Apresentação de trabalhos monográficos de conclusão de curso, 10th revised edition (2012), still linked by current graduate programmes; ABNT 2024/2025 updates",
+    "url": "https://www.telecom.uff.br/pet/petws/downloads/modelos/Apresentacao_Trabalhos_Monograficos_de_Conclusao_de_Curso_Ed_10.pdf"
+  },
+  "slotOrder": [
+    "errata",
+    "catalogue-card",
+    "approval-document",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "consulted-works",
+    "appendix",
+    "annex",
+    "glossary",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Select the degree wording and gender used by your programme.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ],
+      "optionLabels": {
+        "Mestre": {
+          "zh": "硕士（阳性）",
+          "en": "Master (masc.)"
+        },
+        "Mestra": {
+          "zh": "硕士（阴性）",
+          "en": "Master (fem.)"
+        },
+        "Doutor": {
+          "zh": "博士（阳性）",
+          "en": "Doctor (masc.)"
+        },
+        "Doutora": {
+          "zh": "博士（阴性）",
+          "en": "Doctor (fem.)"
+        }
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Academic unit"
+      },
+      "description": "Official academic centre or faculty.",
+      "default": "",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree field"
+      },
+      "description": "Official degree field, e.g. Educação.",
+      "default": "",
+      "setup": true
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Research concentration area, e.g. Engenharia de Construção Civil.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Academic title and full advisor name.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-advisor"
+      },
+      "description": "Academic title and full co-advisor name, if applicable.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Official campus city, e.g. Niterói, RJ.",
+      "default": "Niterói, RJ",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of deposit, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Choose Times-equivalent serif or Arial-equivalent sans as required by your programme.",
+      "default": "serif",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English descriptors separated by semicolons.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "Examiner title and name|institution, separated by semicolons. No actual signatures in the deposit copy.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Approval date, e.g. 24/11/2026.",
+      "default": ""
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Programme"
+      },
+      "description": "Official graduate programme, e.g. Engenharia Elétrica.",
+      "default": "",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle, in sentence case.",
+      "default": ""
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Volume number for works in multiple volumes.",
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助致谢",
+        "en": "Funding acknowledgement"
+      },
+      "description": "Provide CAPES or other funder acknowledgement as required, including the official wording if applicable.",
+      "default": ""
+    },
+    "printing": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Printing"
+      },
+      "description": "Select digital one-sided layout or mirrored margins for duplex text.",
+      "default": "digital",
+      "options": [
+        "digital",
+        "duplex"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子单面",
+          "en": "Digital"
+        },
+        "duplex": {
+          "zh": "双面印刷",
+          "en": "Duplex"
+        }
+      }
+    },
+    "keyword_punctuation": {
+      "type": "string",
+      "label": {
+        "zh": "关键词分隔",
+        "en": "Keyword punctuation"
+      },
+      "description": "Use current ABNT semicolons or the 2012 UFF guide periods.",
+      "default": "current",
+      "options": [
+        "current",
+        "manual"
+      ],
+      "optionLabels": {
+        "current": {
+          "zh": "分号",
+          "en": "Semicolons"
+        },
+        "manual": {
+          "zh": "句号",
+          "en": "Periods"
+        }
+      }
+    },
+    "figure_caption": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption"
+      },
+      "description": "Use current ABNT above or the original 2012 UFF manual below.",
+      "default": "current",
+      "options": [
+        "current",
+        "manual"
+      ],
+      "optionLabels": {
+        "current": {
+          "zh": "图上",
+          "en": "Above"
+        },
+        "manual": {
+          "zh": "图下",
+          "en": "Below"
+        }
+      }
+    },
+    "bib_heading": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "Bibliography heading"
+      },
+      "description": "Use current ABNT Referências or the UFF guide Obras citadas.",
+      "default": "references",
+      "options": [
+        "references",
+        "works"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "Referências"
+        },
+        "works": {
+          "zh": "引用文献",
+          "en": "Obras citadas"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4"
+}

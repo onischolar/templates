@@ -1,0 +1,181 @@
+{
+  "id": "vnua-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "vi-VN",
+  "citationStyle": "harvard-limerick",
+  "name": {
+    "zh": "越南农业学院学位论文",
+    "en": "Vietnam National University of Agriculture Thesis"
+  },
+  "description": {
+    "zh": "适用于越南农业学院越语研究型硕士、应用型项目和博士论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Vietnamese master’s theses, applied projects and doctoral dissertations at Vietnam National University of Agriculture."
+  },
+  "reference": {
+    "label": "2025 QĐ2286 PhD appendix 1; master/project appendix 8 as linked in 2026 defence notice",
+    "url": "https://vnua.edu.vn/van-ban-quy-che-quy-dinh/id/e13e3d7b-5e2b-463f-8f3e-316c9677695c"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose master thesis, applied graduation project or doctoral dissertation.",
+      "setup": true,
+      "options": [
+        "master",
+        "project",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        },
+        "project": {
+          "zh": "应用项目",
+          "en": "Applied project"
+        },
+        "doctor": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        }
+      },
+      "default": "master"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the degree major in Vietnamese.",
+      "setup": true
+    },
+    "major_code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码",
+        "en": "Major code"
+      },
+      "description": "Enter official major code.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter submission year.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and full name.",
+      "setup": true
+    },
+    "supervisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter declaration date, for example ngày 24 tháng 12 năm 2026.",
+      "setup": false
+    },
+    "student_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English name"
+      },
+      "description": "Enter the Latin-script name for the English abstract.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title for the thesis abstract.",
+      "setup": false
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English major"
+      },
+      "description": "Enter the official English programme name.",
+      "setup": false
+    },
+    "cover_color": {
+      "type": "string",
+      "label": {
+        "zh": "封面颜色",
+        "en": "Cover colour"
+      },
+      "description": "Burgundy follows the written guide; blue is the master sample variant.",
+      "setup": true,
+      "options": [
+        "burgundy",
+        "blue"
+      ],
+      "default": "burgundy",
+      "optionLabels": {
+        "burgundy": {
+          "zh": "酒红",
+          "en": "Burgundy"
+        },
+        "blue": {
+          "zh": "蓝色（硕士）",
+          "en": "Blue (master)"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "logo",
+    "declaration",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "abstract",
+    "abstract-en",
+    "body",
+    "publications",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateMeta": [
+      "supervisor",
+      "supervisor2",
+      "declaration_date",
+      "student_en"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

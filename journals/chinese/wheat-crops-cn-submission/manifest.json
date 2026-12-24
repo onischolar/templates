@@ -1,0 +1,102 @@
+{
+  "id": "wheat-crops-cn-submission",
+  "name": {
+    "zh": "《麦类作物学报》投稿稿",
+    "en": "Journal of Triticeae Crops Submission"
+  },
+  "description": {
+    "zh": "适用于《麦类作物学报》中文学术论文投稿。",
+    "en": "For Chinese research manuscripts submitted to Journal of Triticeae Crops."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《麦类作物学报》2024-05-14投稿须知（编辑部稿约转载）及2026正式期刊",
+    "url": "https://www.vzazhi.com/article/show/id/22934"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金项目和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、出生年、职称、研究方向和电子邮件，匿名稿隐藏。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、职称及电子邮件，匿名稿隐藏。"
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "正文栏数",
+        "en": "Body columns"
+      },
+      "options": [
+        "双栏",
+        "单栏"
+      ],
+      "optionLabels": {
+        "双栏": {
+          "zh": "双栏",
+          "en": "Two columns"
+        },
+        "单栏": {
+          "zh": "单栏",
+          "en": "One column"
+        }
+      },
+      "default": "双栏",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note"
+    ]
+  },
+  "requires": "0.18.4"
+}

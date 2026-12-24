@@ -1,15 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 
-#let apa-run-in(body) = {
-  let pending = false
-  for piece in (if body.func() == [].func() { body.children } else { (body,) }) {
-    if pending and piece.func() == parbreak {
-      [ ]
-    } else { piece }
-    pending = piece.func() == heading and piece.at("depth", default: 1) in (4, 5)
-  }
-}
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
@@ -113,7 +104,7 @@
     pagebreak()
   }
   align(center, strong(meta.title))
-  apa-run-in(slots.body)
+  oni-run-in-headings(slots.body)
   if slots.bibliography != none and slots.bibliography != [] {
     pagebreak()
     heading[References]
@@ -151,8 +142,8 @@
           set figure(supplement:[Appendix],numbering:x=>if n>1{letter}else{[]})
           show figure: set align(center)
           show figure.caption: cap=>if breaks.len()==0{block(width:100%,align(center,strong(cap.body)))}else{[]}
-          combined.join()
-        }else{combined.join()}
+          oni-run-in-headings(combined.join())
+        }else{oni-run-in-headings(combined.join())}
       }
     }
   }

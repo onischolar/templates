@@ -29,6 +29,7 @@
   ])
   set figure(placement:none,gap:6pt)
   set figure.caption(position:bottom,separator:[. ])
+  show figure.where(kind:table): set figure.caption(position:top)
   show figure:set par.line(numbering:none)
   show figure.where(kind:image):set figure(supplement:[Fig.])
   show figure.where(kind:table):set block(breakable:true)

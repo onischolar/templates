@@ -1,0 +1,194 @@
+{
+  "id": "milano-statale-humanities-thesis",
+  "name": {
+    "zh": "米兰大学人文学院学位论文",
+    "en": "University of Milan Humanities Thesis"
+  },
+  "description": {
+    "zh": "适用于米兰大学人文学院本科、硕士和博士学位论文，自行添加获准的校徽。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar thesis template for Humanities bachelor, master and doctoral programmes at the University of Milan. Supply an authorized logo."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Vademecum propedeutico alla stesura della tesi (2026); Humanities degree guides and AIR PhD sample",
+    "url": "https://beniculturali.cdl.unimi.it/sites/lc20/files/2026-10/vademecum%20v2.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "dedication",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "appendix",
+    "bibliography",
+    "ai-declaration"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the bachelor, master or doctoral cover.",
+      "setup": true,
+      "default": "magistrale",
+      "options": [
+        "laurea",
+        "magistrale",
+        "dottorato"
+      ],
+      "optionLabels": {
+        "laurea": {
+          "zh": "本科",
+          "en": "Laurea triennale"
+        },
+        "magistrale": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        },
+        "dottorato": {
+          "zh": "博士",
+          "en": "Dottorato di ricerca"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the official Italian degree or doctoral programme name.",
+      "setup": true,
+      "default": "Scienze dei Beni Culturali"
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter names and academic titles of the supervisor or tutors.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Optional co-supervisor name and title."
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the matricola shown on your title page.",
+      "setup": true
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter the academic year, e.g. 2025/2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle agreed with the supervisor."
+    },
+    "cycle": {
+      "type": "string",
+      "label": {
+        "zh": "博士届次",
+        "en": "PhD cycle"
+      },
+      "description": "Enter the doctoral cycle, e.g. XXXVIII."
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "博士院系",
+        "en": "Doctoral department"
+      },
+      "description": "Enter the official department of affiliation."
+    },
+    "sector": {
+      "type": "string",
+      "label": {
+        "zh": "学科代码",
+        "en": "Disciplinary sector"
+      },
+      "description": "Enter the official SSD or GSD, if applicable."
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Enter your ORCID, if required."
+    },
+    "coordinator": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目负责人",
+        "en": "PhD coordinator"
+      },
+      "description": "Enter the official doctoral coordinator."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select 1.5 or double spacing per your supervisor’s instruction.",
+      "setup": true,
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "student_id",
+      "orcid",
+      "coordinator"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "ai-declaration",
+      "cover-logo"
+    ]
+  }
+}

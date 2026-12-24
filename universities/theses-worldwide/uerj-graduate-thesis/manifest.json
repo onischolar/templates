@@ -1,0 +1,287 @@
+{
+  "id": "uerj-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "里约热内卢州立大学硕博士学位论文",
+    "en": "Rio de Janeiro State University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于里约热内卢州立大学葡萄牙语硕、博士学位论文电子提交。OniScholar 制作的非官方模板。",
+    "en": "For Portuguese-language UERJ master’s dissertations and doctoral theses for electronic deposit. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Rede Sirius UERJ Roteiro, 2nd revised edition (2012), November 2023 ABNT update, OS 001/2024 (mandatory)",
+    "url": "https://www.rsirius.uerj.br/extras/downloads/roteiro_de_teses_e_dissertacoes.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "title-watermark",
+    "catalogue-card",
+    "reproduction-authorization",
+    "errata",
+    "approval-document",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Select the degree wording and gender used by your programme.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ],
+      "optionLabels": {
+        "Mestre": {
+          "zh": "硕士（阳性）",
+          "en": "Master (masc.)"
+        },
+        "Mestra": {
+          "zh": "硕士（阴性）",
+          "en": "Master (fem.)"
+        },
+        "Doutor": {
+          "zh": "博士（阳性）",
+          "en": "Doctor (masc.)"
+        },
+        "Doutora": {
+          "zh": "博士（阴性）",
+          "en": "Doctor (fem.)"
+        }
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Academic unit"
+      },
+      "description": "Official academic centre or faculty.",
+      "default": "",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree field"
+      },
+      "description": "Official degree field, e.g. Educação.",
+      "default": "",
+      "setup": true
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Research concentration area, e.g. Engenharia de Construção Civil.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Academic title and full advisor name.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-advisor"
+      },
+      "description": "Academic title and full co-advisor name, if applicable.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Official city of defence, e.g. Rio de Janeiro.",
+      "default": "Rio de Janeiro",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of deposit, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Choose Times-equivalent serif or Arial-equivalent sans as required by your programme.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English descriptors separated by semicolons.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "Advisor first, examiner title and name|institution; separate each examiner with a semicolon.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Approval date, e.g. 24/11/2026.",
+      "default": ""
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Programme"
+      },
+      "description": "Official graduate programme, e.g. Engenharia Elétrica.",
+      "default": "",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle, in sentence case.",
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty or institute"
+      },
+      "description": "Official faculty, institute or school name.",
+      "default": "",
+      "setup": true
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Volume number for works in multiple volumes.",
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助致谢",
+        "en": "Funding acknowledgement"
+      },
+      "description": "Provide CAPES or other funder acknowledgement as required, including the official wording if applicable.",
+      "default": ""
+    },
+    "citation_author": {
+      "type": "string",
+      "label": {
+        "zh": "摘要引文作者",
+        "en": "Abstract reference author"
+      },
+      "description": "Bibliographic author form, e.g. SILVA, Maria da. Optional; derived from the full name if omitted.",
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Translated title for the abstract reference.",
+      "default": ""
+    },
+    "advisor_on_committee": {
+      "type": "string",
+      "label": {
+        "zh": "导师参评",
+        "en": "Advisor on committee"
+      },
+      "description": "If the advisor is not a committee member, list the advisor separately above the committee.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "参评",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "不参评",
+          "en": "No"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4"
+}

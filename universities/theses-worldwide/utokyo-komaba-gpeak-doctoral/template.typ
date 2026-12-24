@@ -12,11 +12,12 @@
     else if "abridged-edition" in slots { "Doctoral Dissertation (Abridged)" } else { "Doctoral Dissertation" }
   let ja = if "reference-thesis" in slots { "参考論文" }
     else if "abridged-edition" in slots { "博士論文（要約）" } else { "博士論文" }
-  let ja-text(c) = text(lang: "ja", c)
+  let ja-text(c) = oni-passage("ja", c)
   let next() = pagebreak(weak: true)
   let volume = g("volume_label")
   let heading-page(t, c) = { next(); heading(numbering: none)[#t]; c }
   let name-text = if "japanese-main-title" in slots { ja-text(names) } else { text(names) }
+  let title-text = if "japanese-main-title" in slots { ja-text(meta.title) } else { text(meta.title) }
   set document(title: meta.title, author: if named { meta.authors.map(a => a.name) } else { () })
   set page(paper: "a4", margin: 30mm, numbering: none, number-align: center + bottom)
   set text(font: latin-serif + zh-serif, lang: meta.lang_code, size: 10pt, top-edge: 1em, bottom-edge: 0pt)
@@ -31,7 +32,7 @@
     align(center, {
       v(35mm)
       block(text(size: 13pt)[Abstract])
-      block(meta.title)
+      block(title-text)
       if translated { block(ja-text("（" + translation + "）")) }
       if named and names != "" { block(name-text) }
       v(64mm)
@@ -63,7 +64,7 @@
       block(text(size: 16pt, kind))
       block(ja-text(ja))
       v(1fr)
-      block(text(size: 15pt, meta.title))
+      block(text(size: 15pt, title-text))
       if translated { block(ja-text("（" + translation + "）")) }
       v(1fr)
       if named and names != "" { block(name-text) }
@@ -76,7 +77,7 @@
     v(29mm)
     pad(left: 10mm, right: 6mm, grid(
       columns: (46mm, 1fr), column-gutter: 3mm, row-gutter: 6pt,
-      text(size: 16pt)[Title of Dissertation], text(size: 14pt, meta.title),
+      text(size: 16pt)[Title of Dissertation], text(size: 14pt, title-text),
       ..if translated { ([], text(size: 14pt, ja-text("（" + translation + "）"))) } else { () },
     ))
     v(28mm)

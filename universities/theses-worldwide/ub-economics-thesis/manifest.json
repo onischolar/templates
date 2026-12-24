@@ -1,0 +1,219 @@
+{
+  "id": "ub-economics-thesis",
+  "name": {
+    "zh": "巴塞罗那大学学位论文（本硕经管学院）",
+    "en": "University of Barcelona Thesis (Economics and Business TFG / CAF TFM)"
+  },
+  "description": {
+    "zh": "适用于巴塞罗那大学博士论文、经济与企业学院本科毕业论文和精算金融硕士论文。OniScholar 制作的非官方模板。",
+    "en": "For doctoral theses, Economics and Business undergraduate TFG, and Actuarial and Financial Sciences TFM. An unofficial template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "es-ES",
+  "citationStyle": "elsevier-harvard",
+  "reference": {
+    "label": "UB doctoral regulation (28 February 2024); Economics & Business TFG instructions; CAF TFM instructions (2026–2027)",
+    "url": "https://web.ub.edu/es/web/facultat-economia-empresa/reglamento-y-normativas"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-ca",
+    "abstract-en",
+    "symbols",
+    "body",
+    "sustainability",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Select undergraduate, CAF master’s or doctoral thesis.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        },
+        "bachelor": {
+          "zh": "经管本科",
+          "en": "Economics undergraduate TFG"
+        },
+        "master": {
+          "zh": "精算金融硕士",
+          "en": "CAF master’s TFM"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Official undergraduate degree or doctoral program name.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Doctoral faculty name, if required.",
+      "default": "",
+      "setup": true
+    },
+    "advisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Full names of supervisors, separated by line breaks or commas.",
+      "default": "",
+      "setup": true
+    },
+    "tutor": {
+      "type": "string",
+      "label": {
+        "zh": "辅导教师",
+        "en": "Tutor"
+      },
+      "description": "Full name of doctoral tutor if different from the supervisor.",
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Submission month and year.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Academic year, for example 2026–2027.",
+      "default": "",
+      "setup": true
+    },
+    "title_ca": {
+      "type": "string",
+      "label": {
+        "zh": "加泰罗尼亚文题名",
+        "en": "Catalan title"
+      },
+      "description": "Required Catalan title for non-Catalan doctoral theses.",
+      "default": ""
+    },
+    "keywords_ca": {
+      "type": "string",
+      "label": {
+        "zh": "加泰罗尼亚文关键词",
+        "en": "Catalan keywords"
+      },
+      "description": "Enter Catalan keywords separated by semicolons.",
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title for the undergraduate abstract.",
+      "default": ""
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文用字",
+        "en": "Body font"
+      },
+      "description": "Undergraduate choice: Times-style 12 pt or Arial-style 11 pt.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线体",
+          "en": "Serif 12 pt"
+        },
+        "sans": {
+          "zh": "无衬线体",
+          "en": "Sans 11 pt"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Undergraduate department, when included on the cover.",
+      "default": ""
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用情况",
+        "en": "AI use statement"
+      },
+      "description": "Select the truthful statement for the CAF appendix. Leave unchecked if undecided.",
+      "default": "pending",
+      "options": [
+        "pending",
+        "none",
+        "yes"
+      ],
+      "optionLabels": {
+        "pending": {
+          "zh": "待确认",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "No AI use"
+        },
+        "yes": {
+          "zh": "使用过",
+          "en": "AI used"
+        }
+      }
+    },
+    "ai_tools": {
+      "type": "string",
+      "label": {
+        "zh": "AI 工具",
+        "en": "AI tools"
+      },
+      "description": "One tool per line using Tool | purpose | affected sections. CAF master’s only.",
+      "default": ""
+    }
+  },
+  "class": "thesis"
+}

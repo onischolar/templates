@@ -1,0 +1,349 @@
+{
+  "id": "financial-university-thesis",
+  "name": {
+    "zh": "俄罗斯金融大学学位论文",
+    "en": "Financial University under the Government of the Russian Federation Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "俄罗斯联邦政府金融大学本硕、专家及科学学位论文和独立作者摘要。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Financial University bachelor, specialist, master and research dissertations, with a separate author abstract."
+  },
+  "category": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Order No.1659/o of 30 June 2026 (for 2027 submissions), appendices 8–10; Research Dissertation Guide, 2022 edition",
+    "url": "https://www.fa.ru/upload/medialibrary/04f/y9aqt83o6j61cdnof3nk3ripwf26umdb/Prikaz-po-osnovnoy-deyatelnosti-_1659_o-ot-30.06.2026-_Ob-utverzhdenii-Polozheniya-o-vypusknoy-kvalifik.pdf"
+  },
+  "slotOrder": [
+    "abstract-cover-verso",
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "abbreviations",
+    "glossary",
+    "bibliography",
+    "illustrations",
+    "appendix",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose a degree. For research degrees, select the GOST numeric citation style in manuscript settings.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "specialist",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        },
+        "specialist": {
+          "zh": "专家学位",
+          "en": "Specialist"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出",
+        "en": "Output"
+      },
+      "description": "Research degrees may export the separate author abstract.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "referat"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "referat": {
+          "zh": "作者摘要",
+          "en": "Author abstract"
+        }
+      }
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field"
+      },
+      "description": "Programme code or title, when specified by your institute.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the full name of your supervisor.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor rank"
+      },
+      "description": "Enter the academic degree and academic rank.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the thesis submission year.",
+      "default": "",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "研究学科",
+        "en": "Scientific specialty"
+      },
+      "description": "Enter the approved scientific specialty code and name.",
+      "default": "",
+      "setup": false
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "科学门类",
+        "en": "Branch of science"
+      },
+      "description": "Enter the Russian genitive form, for example филологических.",
+      "default": "экономических",
+      "setup": false
+    },
+    "science_branch_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文门类",
+        "en": "English branch"
+      },
+      "description": "Enter the English science branch, for example Philological Sciences.",
+      "default": "Economic Sciences",
+      "setup": false
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Language"
+      },
+      "description": "Choose English only when required by your programme or when preparing an approved translation.",
+      "default": "ru",
+      "setup": true,
+      "options": [
+        "ru",
+        "en"
+      ],
+      "optionLabels": {
+        "ru": {
+          "zh": "俄语",
+          "en": "Russian"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "consultant": {
+      "type": "string",
+      "label": {
+        "zh": "顾问",
+        "en": "Consultant"
+      },
+      "description": "Name of additional consultant, if assigned.",
+      "default": "",
+      "setup": false
+    },
+    "consultant_rank": {
+      "type": "string",
+      "label": {
+        "zh": "顾问职称",
+        "en": "Consultant rank"
+      },
+      "description": "Position, degree and title.",
+      "default": "",
+      "setup": false
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Location where the dissertation was written, e.g. Томск.",
+      "default": "Москва",
+      "setup": false
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Group"
+      },
+      "description": "Enter the academic group code, e.g. М25-501.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the faculty, institute or branch name.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the name of your department.",
+      "default": "",
+      "setup": true
+    },
+    "profile": {
+      "type": "string",
+      "label": {
+        "zh": "培养方向",
+        "en": "Profile"
+      },
+      "description": "Enter the profile or programme name.",
+      "default": "",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department head"
+      },
+      "description": "Enter the head of department’s name.",
+      "default": "",
+      "setup": false
+    },
+    "director_rank": {
+      "type": "string",
+      "label": {
+        "zh": "系主任职称",
+        "en": "Head’s rank"
+      },
+      "description": "Enter academic degree and title.",
+      "default": "",
+      "setup": false
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the date of departmental approval.",
+      "default": "",
+      "setup": false
+    },
+    "work_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Work type"
+      },
+      "description": "Select only a special work format when applicable.",
+      "default": "regular",
+      "setup": false,
+      "options": [
+        "regular",
+        "project",
+        "startup",
+        "collective"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "普通论文",
+          "en": "Regular thesis"
+        },
+        "project": {
+          "zh": "项目",
+          "en": "Project"
+        },
+        "startup": {
+          "zh": "创业项目",
+          "en": "Startup"
+        },
+        "collective": {
+          "zh": "集体论文",
+          "en": "Collective thesis"
+        }
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Select 13 or 14 points as allowed by the school.",
+      "default": "14",
+      "setup": false,
+      "options": [
+        "13",
+        "14"
+      ],
+      "optionLabels": {
+        "13": {
+          "zh": "13 pt",
+          "en": "13 pt"
+        },
+        "14": {
+          "zh": "14 pt",
+          "en": "14 pt"
+        }
+      }
+    }
+  },
+  "class": "thesis"
+}

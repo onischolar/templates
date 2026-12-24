@@ -1,0 +1,306 @@
+{
+  "id": "samara-university-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008-numeric",
+  "name": {
+    "zh": "萨马拉国立研究型大学学位论文",
+    "en": "Samara University Thesis"
+  },
+  "description": {
+    "zh": "适用于俄罗斯萨马拉国立研究型大学本科、专家、硕士及科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for bachelor, specialist, master and research dissertations at Samara University."
+  },
+  "reference": {
+    "label": "STO 02068410-004-2018, amendments 4; 2023 postgraduate final assessment §2.6 and GOST R 7.0.11-2011",
+    "url": "https://repo.ssau.ru/jspui/handle/123456789/38759"
+  },
+  "slotOrder": [
+    "assignment",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "abbreviations",
+    "glossary",
+    "publications",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the academic or research degree.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "specialist",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "specialist": {
+          "zh": "专家",
+          "en": "Specialist"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        }
+      }
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Institute"
+      },
+      "description": "Academic only: enter the institute name without the preceding Russian label.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学部",
+        "en": "Faculty"
+      },
+      "description": "Academic only: enter the faculty name without the preceding Russian label.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Academic only: enter the department name without the preceding Russian label.",
+      "default": "",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field"
+      },
+      "description": "Academic only: enter the code and official field or specialty.",
+      "default": "",
+      "setup": true
+    },
+    "profile": {
+      "type": "string",
+      "label": {
+        "zh": "方向",
+        "en": "Profile"
+      },
+      "description": "Academic only: enter the profile or programme.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor or consultant"
+      },
+      "description": "Enter the full name or initials and surname.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor rank"
+      },
+      "description": "Enter the academic degree and title.",
+      "default": "",
+      "setup": true
+    },
+    "consultant": {
+      "type": "string",
+      "label": {
+        "zh": "顾问",
+        "en": "Consultant"
+      },
+      "description": "Enter the consultant name if appointed.",
+      "default": "",
+      "setup": false
+    },
+    "consultant2": {
+      "type": "string",
+      "label": {
+        "zh": "第二顾问",
+        "en": "Second consultant"
+      },
+      "description": "Enter the second consultant name if appointed.",
+      "default": "",
+      "setup": false
+    },
+    "norm_reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "规范审核人",
+        "en": "Standards reviewer"
+      },
+      "description": "Enter the standards review official if appointed.",
+      "default": "",
+      "setup": false
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Head of department"
+      },
+      "description": "Enter the name for approval on the assignment.",
+      "default": "",
+      "setup": false
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the date of assignment approval.",
+      "default": "",
+      "setup": false
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Group"
+      },
+      "description": "Enter academic group code on the assignment.",
+      "default": "",
+      "setup": false
+    },
+    "graphic_sheets": {
+      "type": "string",
+      "label": {
+        "zh": "图纸数量",
+        "en": "Graphic sheets"
+      },
+      "description": "Enter counts and formats of the separately submitted graphic documentation, if any.",
+      "default": "",
+      "setup": false
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "科学专业",
+        "en": "Research specialty"
+      },
+      "description": "Research only: specialty code and name.",
+      "default": "",
+      "setup": false
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "科学门类",
+        "en": "Branch of science"
+      },
+      "description": "Research only: Russian genitive plural, e.g. технических.",
+      "default": "технических",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter year of defence.",
+      "default": "2026",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "description": "Academic only: choose 12 or 14 pt, both permitted by the standard.",
+      "default": "14",
+      "setup": false,
+      "options": [
+        "12",
+        "14"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "14": {
+          "zh": "14 磅",
+          "en": "14 pt"
+        }
+      }
+    },
+    "numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表公式编号",
+        "en": "Figure, table and equation numbering"
+      },
+      "description": "Use continuous numbering for academic degrees or chapter numbering for research degrees, or select explicitly.",
+      "default": "auto",
+      "setup": false,
+      "options": [
+        "auto",
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "分章",
+          "en": "By chapter"
+        },
+        "auto": {
+          "zh": "按学位",
+          "en": "By degree"
+        }
+      }
+    },
+    "manual_reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "文献数量",
+        "en": "Manual reference count"
+      },
+      "description": "If you use a manually written bibliography, enter its number of references for the abstract statistics.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

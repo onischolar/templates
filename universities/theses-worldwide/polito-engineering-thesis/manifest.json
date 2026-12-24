@@ -1,0 +1,234 @@
+{
+  "id": "polito-engineering-thesis",
+  "name": {
+    "zh": "都灵理工大学学位论文",
+    "en": "Politecnico di Torino Thesis"
+  },
+  "description": {
+    "zh": "适用于都灵理工大学工程专业本科、硕士及博士论文，并提供化学与材料工程硕士版式。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for Politecnico di Torino engineering bachelor, master and doctoral theses, including Chemical and Materials Engineering."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "Student Guide 2026–2027, Engineering thesis guide (2024 cover), doctoral Word template (37th cycle onwards)",
+    "url": "https://didattica.polito.it/guida/2027/it/stesura_della_tesi?cds=488&sdu=37"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "license",
+    "originality",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "dedication",
+    "introduction",
+    "body",
+    "conclusion",
+    "symbols",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree format.",
+      "setup": true,
+      "default": "magistrale",
+      "options": [
+        "laurea",
+        "magistrale",
+        "dottorato"
+      ],
+      "optionLabels": {
+        "laurea": {
+          "zh": "本科",
+          "en": "Laurea triennale"
+        },
+        "magistrale": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        },
+        "dottorato": {
+          "zh": "博士",
+          "en": "Dottorato di ricerca"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the full degree or doctoral programme name.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the official supervisor name and title.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter a co-supervisor if applicable to your doctorate."
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic years"
+      },
+      "description": "Enter the academic year, e.g. 2025/2026.",
+      "setup": true
+    },
+    "cycle": {
+      "type": "string",
+      "label": {
+        "zh": "博士届次",
+        "en": "PhD cycle"
+      },
+      "description": "Enter your doctoral cycle, e.g. XXXIX."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter an optional descriptive subtitle."
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "标题语言",
+        "en": "Heading language"
+      },
+      "description": "Select Italian or English headings to match your manuscript.",
+      "setup": true,
+      "default": "it",
+      "options": [
+        "it",
+        "en"
+      ],
+      "optionLabels": {
+        "it": {
+          "zh": "意大利语",
+          "en": "Italian"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会",
+        "en": "Examination committee"
+      },
+      "description": "Enter committee members and their institutions; each on its own line."
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Enter the relevant academic college if required."
+    },
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届次",
+        "en": "Graduation session"
+      },
+      "description": "Enter the graduation session, e.g. Settembre 2026.",
+      "setup": true
+    },
+    "partners": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养单位",
+        "en": "Partner universities"
+      },
+      "description": "Enter the names of the partner universities for a joint doctoral degree."
+    },
+    "license_notice": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明选项",
+        "en": "License notice"
+      },
+      "description": "Choose CC BY-NC-ND 4.0 only if it is the approved license for your dissertation.",
+      "default": "none",
+      "options": [
+        "none",
+        "cc"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "不自动声明",
+          "en": "No automatic declaration"
+        },
+        "cc": {
+          "zh": "CC BY-NC-ND 4.0",
+          "en": "CC BY-NC-ND 4.0"
+        }
+      }
+    },
+    "body_format": {
+      "type": "string",
+      "label": {
+        "zh": "正文版式",
+        "en": "Body format"
+      },
+      "description": "Use the general engineering format or the Chemical and Materials Engineering master guide.",
+      "setup": true,
+      "default": "general",
+      "options": [
+        "general",
+        "materials"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "工程通用",
+          "en": "General engineering"
+        },
+        "materials": {
+          "zh": "化学与材料硕士",
+          "en": "Chemical and Materials MSc"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "license",
+      "originality",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

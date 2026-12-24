@@ -1,0 +1,258 @@
+{
+  "id": "nycu-graduate-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "國立陽明交通大學博碩士學位論文",
+    "en": "National Yang Ming Chiao Tung University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於國立陽明交通大學碩士及博士學位論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s theses and doctoral dissertations at National Yang Ming Chiao Tung University."
+  },
+  "reference": {
+    "label": "國立陽明交通大學博碩士學位論文格式規範（教務處2026-10-05現行版）",
+    "url": "https://www.nycu.edu.tw/userfiles/aach/files/20261005122512913.pdf"
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the official department or degree program name in the manuscript language.",
+      "setup": true
+    },
+    "department-translation": {
+      "type": "string",
+      "label": {
+        "zh": "系所譯名",
+        "en": "Department translation"
+      },
+      "description": "Enter the department or program in the other language.",
+      "setup": true
+    },
+    "college-en": {
+      "type": "string",
+      "label": {
+        "zh": "學院英文名",
+        "en": "College in English"
+      },
+      "description": "Enter the official college name in English for the title page.",
+      "setup": false
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter official advisor name(s) in the manuscript language, one per line.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter official advisor name(s) in the other language, one per line.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Exam committee"
+      },
+      "description": "Enter official committee names, one per line; signatures must be obtained separately."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "系所主管",
+        "en": "Department chair"
+      },
+      "description": "Enter the name only if your department requires a signature."
+    },
+    "heading-style": {
+      "type": "string",
+      "label": {
+        "zh": "節次編號",
+        "en": "Section numbering"
+      },
+      "description": "Choose decimal numbering or Traditional Chinese section labels.",
+      "default": "decimal",
+      "options": [
+        "decimal",
+        "chinese"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "數字",
+          "en": "Decimal"
+        },
+        "chinese": {
+          "zh": "中文節次",
+          "en": "Chinese section labels"
+        }
+      }
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "For English theses, enter five to seven Chinese keywords separated by Chinese list commas."
+    },
+    "submission-roc": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC month and year"
+      },
+      "description": "Enter the upload month in ROC Chinese numerals, e.g. year 115 month 6.",
+      "setup": true
+    },
+    "submission-en": {
+      "type": "string",
+      "label": {
+        "zh": "西元年月",
+        "en": "Gregorian month and year"
+      },
+      "description": "Enter the same upload month in English, e.g. June 2026.",
+      "setup": true
+    },
+    "degree-field": {
+      "type": "string",
+      "label": {
+        "zh": "學位領域",
+        "en": "Degree field"
+      },
+      "description": "Enter the degree field for the title page, e.g. Engineering."
+    },
+    "study-field": {
+      "type": "string",
+      "label": {
+        "zh": "專業領域",
+        "en": "Field of study"
+      },
+      "description": "Enter the title-page field of study, e.g. Electrical Engineering."
+    },
+    "approval-date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the official defense date for the printed approval form."
+    },
+    "output-mode": {
+      "type": "string",
+      "label": {
+        "zh": "輸出用途",
+        "en": "Output type"
+      },
+      "description": "Electronic: submit signed forms separately. Print: include supplied signed forms and blank back cover.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子論文",
+          "en": "Electronic manuscript"
+        },
+        "print": {
+          "zh": "紙本裝訂",
+          "en": "Printed binding"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "authorization",
+    "embargo",
+    "recommendation",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "format-form",
+    "coauthor-contribution",
+    "submitted-work-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation",
+      "committee",
+      "chair",
+      "approval-date"
+    ],
+    "privateSlots": [
+      "authorization",
+      "embargo",
+      "recommendation",
+      "approval",
+      "acknowledgements",
+      "format-form",
+      "coauthor-contribution",
+      "submitted-work-declaration"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

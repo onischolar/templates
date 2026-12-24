@@ -88,32 +88,11 @@
     let ns=args.pos()
     if ns.len()>0 and unnumbered-intro{ns.at(0) -= 1};if ns.len()<=2 and ns.first()>0{ns.map(str).join(".")}else{none}
   })
-  show heading:set block(sticky:true,above:5.25pt,below:5.25pt)
-  show heading:set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:1).or(heading.where(level:2)):set block(sticky:true,above:5.25pt,below:5.25pt)
+  show heading.where(level:1).or(heading.where(level:2)):set par(first-line-indent:0pt,justify:false)
   show heading:set text(font:zh-strong,size:10.5pt,weight:"bold")
   show heading.where(level:1):set text(font:zh-serif,size:12pt,weight:"regular")
   show heading.where(level:3):set text(font:zh-kai,size:10.5pt,weight:"regular")
-  let run-in(body) = {
-    let seq=body.fields().at("children",default:(body,))
-    let i=0
-    while i < seq.len(){
-      let x=seq.at(i)
-      if x.func()==heading and x.at("depth",default:0)==3{
-        let j=i+1
-        while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j+=1}
-        let z=seq.at(j,default:none)
-        if z==none or z.func() in (heading,figure,list,enum,block,math.equation){x;i+=1}
-        else{
-          let end=j
-          while end < seq.len() and not (seq.at(end).func() in (parbreak,heading,figure,list,enum,block,math.equation)){end+=1}
-          box(width:0pt,height:0pt,hide(x))
-          for anchor in seq.slice(i+1,j).filter(v=>v.func()==metadata){anchor}
-          par(first-line-indent:2em,[#text(font:zh-kai)[#x.body]#h(2em)#seq.slice(j,end).join()])
-          i=end
-        }
-      }else{x;i+=1}
-    }
-  }
   show figure.where(kind:image):set figure(supplement:[图],numbering:"1")
   show figure.where(kind:table):set figure(supplement:[表],numbering:"1")
   show figure.where(kind:image):set figure.caption(position:bottom)
@@ -161,9 +140,10 @@
     }else{t}
   }
   set math.equation(numbering:"(1)",number-align:end)
-  run-in(rawbody)
+  show heading.where(level:3):it=>text(font:zh-kai,weight:"regular",it.body) + h(2em)
+  oni-run-in-headings(rawbody,levels:(3,))
   if p(get("ethics")){full([#strong[动物伦理：]#get("ethics")],pitch:15.75pt,above:6pt)}
-  if p(slot("appendix")){heading(numbering:none)[附录];run-in(slot("appendix"))}
+  if p(slot("appendix")){heading(numbering:none)[附录];oni-run-in-headings(slot("appendix"),levels:(3,))}
   if named and p(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}
   let manual=(slots.at("bib_manual", default: none))
   if p(manual) or slots.bib_entries.len()>0{

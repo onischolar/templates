@@ -1,0 +1,335 @@
+{
+  "id": "anadolu-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "阿纳多卢大学研究生学位论文",
+    "en": "Anadolu University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于阿纳多卢大学研究生院土耳其语硕士、博士及艺术学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s, doctoral and proficiency-in-art theses at Anadolu University."
+  },
+  "reference": {
+    "label": "Lisansüstü Eğitim Enstitüsü Tez Yazım Kılavuzu, Senate Decision 11, 16 July 2024",
+    "url": "https://cdn.anadolu.edu.tr/files/anadolu-cms/GVz7XYek/file/lee-tez-yazim-kilavuzu-12-06-2024-mobil-78a788919db84666.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor",
+        "arts"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        },
+        "arts": {
+          "zh": "艺术博士",
+          "en": "Proficiency in art"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official department name.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Programme"
+      },
+      "description": "Enter the official graduate programme.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the academic title and name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English translation of your thesis title.",
+      "setup": true
+    },
+    "date_month": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Enter the month and year of approval, e.g. Aralık 2026.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year on the inner cover, e.g. 2026.",
+      "setup": true
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Printing"
+      },
+      "description": "Choose single-sided or double-sided printing; chapters start on odd pages in double-sided mode.",
+      "setup": true,
+      "default": "single",
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single-sided"
+        },
+        "double": {
+          "zh": "双面",
+          "en": "Double-sided"
+        }
+      }
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "Generative AI use"
+      },
+      "description": "Choose the truthful declaration and supply the actual uses if applicable.",
+      "setup": true,
+      "default": "undecided",
+      "options": [
+        "undecided",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "undecided": {
+          "zh": "未声明",
+          "en": "Not yet declared"
+        },
+        "no": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      }
+    },
+    "graphic_type": {
+      "type": "string",
+      "label": {
+        "zh": "图类别",
+        "en": "Image category"
+      },
+      "description": "Choose the label for image figures: diagrams/graphs (Şekil) or photos/maps (Görsel).",
+      "setup": true,
+      "default": "figure",
+      "options": [
+        "figure",
+        "visual"
+      ],
+      "optionLabels": {
+        "figure": {
+          "zh": "图及图形",
+          "en": "Diagrams and graphs"
+        },
+        "visual": {
+          "zh": "照片及地图",
+          "en": "Photos and maps"
+        }
+      }
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学科",
+        "en": "Department in English"
+      },
+      "description": "Enter the department name in English."
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文项目",
+        "en": "Programme in English"
+      },
+      "description": "Enter the programme name in English."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "Supervisor in English"
+      },
+      "description": "Enter the title and name for the English abstract."
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the title and name of the second supervisor."
+    },
+    "coadvisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文第二导师",
+        "en": "Co-supervisor in English"
+      },
+      "description": "Enter the second supervisor’s title and name in English."
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文年月",
+        "en": "Month and year in English"
+      },
+      "description": "Enter the approval month and year in English."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Enter one committee member per line, in the approved order; use name | institution."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Director"
+      },
+      "description": "Enter the institute director’s official name."
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the date of the declarations."
+    },
+    "ai_tools": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具",
+        "en": "AI tools"
+      },
+      "description": "Enter the actual generative AI tools."
+    },
+    "ai_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "AI用途",
+        "en": "AI purposes"
+      },
+      "description": "Describe the real support received from AI tools."
+    },
+    "ack_kind": {
+      "type": "string",
+      "label": {
+        "zh": "致谢标题",
+        "en": "Acknowledgment title"
+      },
+      "description": "Choose ÖN SÖZ or TEŞEKKÜR by entering the corresponding words.",
+      "default": "TEŞEKKÜR"
+    },
+    "version": {
+      "type": "string",
+      "label": {
+        "zh": "提交方式",
+        "en": "Submission version"
+      },
+      "description": "Enter digital for the national repository or print for institute submission; signatures are never fabricated.",
+      "default": "digital"
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "advisor_en",
+      "coadvisor",
+      "coadvisor_en",
+      "committee",
+      "director",
+      "defense_date",
+      "declaration_date",
+      "ai_use",
+      "ai_tools",
+      "ai_purpose"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "biography",
+      "cv-public"
+    ]
+  },
+  "slotOrder": [
+    "funding",
+    "approval",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "declaration",
+    "ai-declaration",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography",
+    "cv-public"
+  ]
+}

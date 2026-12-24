@@ -1,0 +1,158 @@
+{
+  "id": "uqam-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-CA",
+  "citationStyle": "universite-du-quebec-a-montreal",
+  "name": {
+    "zh": "魁北克大学蒙特利尔分校硕士及博士学位论文",
+    "en": "Université du Québec à Montréal Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于魁北克大学蒙特利尔分校硕士和博士学位论文。OniScholar 非官方模板。",
+    "en": "For master’s and doctoral theses at Université du Québec à Montréal. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "UQAM official Guide de présentation, Autumn 2021 revision, active 2026; Word template and 25 November 2022 user guide",
+    "url": "https://guidemt.uqam.ca/gabarit-et-mise-en-page/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose a master’s thesis or doctorate.",
+      "setup": true,
+      "default": "doctor",
+      "options": [
+        "doctor",
+        "master"
+      ],
+      "optionLabels": {
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorat"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Maîtrise"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the official degree programme name.",
+      "setup": true
+    },
+    "deposit_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Deposit date"
+      },
+      "description": "Enter the month and year of final deposit, e.g. décembre 2026.",
+      "setup": true
+    },
+    "french_title": {
+      "type": "string",
+      "label": {
+        "zh": "法语题名",
+        "en": "French title"
+      },
+      "description": "Enter the French title when the manuscript is written in another authorized language."
+    },
+    "english_title": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English version of the thesis title, if provided."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter 4 or 5 English keywords."
+    },
+    "justify": {
+      "type": "string",
+      "label": {
+        "zh": "对齐方式",
+        "en": "Paragraph alignment"
+      },
+      "description": "Choose left alignment (recommended) or justified text.",
+      "setup": true,
+      "default": "left",
+      "options": [
+        "left",
+        "justified"
+      ],
+      "optionLabels": {
+        "left": {
+          "zh": "左对齐",
+          "en": "Left"
+        },
+        "justified": {
+          "zh": "两端对齐",
+          "en": "Justified"
+        }
+      }
+    },
+    "bib_title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Choose Bibliographie or Références as appropriate.",
+      "default": "bibliography",
+      "options": [
+        "bibliography",
+        "references"
+      ],
+      "optionLabels": {
+        "bibliography": {
+          "zh": "Bibliographie",
+          "en": "Bibliography"
+        },
+        "references": {
+          "zh": "Références",
+          "en": "References"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "dedication",
+    "foreword",
+    "abbreviations",
+    "symbols",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "supplement",
+    "bibliography",
+    "glossary",
+    "index"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

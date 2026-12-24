@@ -1,0 +1,144 @@
+{
+  "id": "uii-management-undergraduate-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "harvard-cite-them-right",
+  "name": {
+    "zh": "印度尼西亚伊斯兰大学管理学本科论文",
+    "en": "Universitas Islam Indonesia Management Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于印度尼西亚伊斯兰大学经济与商业学院管理学本科学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for the Management undergraduate thesis at the Faculty of Business and Economics, Universitas Islam Indonesia."
+  },
+  "reference": {
+    "label": "Pedoman Tugas Akhir Skripsi, Edisi 2021 (current official Management portal)",
+    "url": "https://management.uii.ac.id/mahasiswa/"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the student identification number (NIM).",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the completion year, e.g. 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter supervisor names and titles, one per line.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter the signing city, e.g. Yogyakarta."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Examiners"
+      },
+      "description": "Enter the committee chair first, then other examiners, one per line."
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Enter the official study concentration if applicable.",
+      "setup": true
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Enter the dean’s name and academic title for the examination approval."
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "The guide names A4/kuarto and 21 × 27 cm. Choose the required paper size.",
+      "setup": true,
+      "default": "A4",
+      "options": [
+        "A4",
+        "Quarto"
+      ],
+      "optionLabels": {
+        "A4": {
+          "zh": "A4（21×29.7厘米）",
+          "en": "A4 (21 × 29.7 cm)"
+        },
+        "Quarto": {
+          "zh": "四开（21×27厘米）",
+          "en": "Kuarto (21 × 27 cm)"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "originality",
+    "approval",
+    "examination",
+    "dedication",
+    "motto",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "approval_date",
+      "committee",
+      "director"
+    ],
+    "privateSlots": [
+      "originality",
+      "approval",
+      "examination",
+      "dedication",
+      "motto",
+      "acknowledgements"
+    ]
+  }
+}

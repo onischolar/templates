@@ -79,7 +79,9 @@
   }
   let body=slot("body"); set heading(numbering:"1.1.1.1")
   show heading:set block(sticky:true,above:5pt,below:4pt)
-  show heading:set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:1):set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:3):set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:4):set par(first-line-indent:0pt,justify:false)
   show heading:set text(font:zh-sans,size:10.5pt)
   show heading.where(level:1):set text(font:zh-sans,size:11.8pt,weight:"bold")
   show heading.where(level:3):set text(font:zh-serif,size:10.5pt,weight:"bold")
@@ -126,27 +128,17 @@
     }else{t}
   }
   set math.equation(numbering:"(1)",number-align:end)
-  let run-in(body)={
-    let seq=body.fields().at("children",default:(body,))
-    let i=0
-    while i < seq.len(){
-      let x=seq.at(i)
-      let next=seq.slice(i + 1).find(y=>y.func()==heading)
-      if x.func()==heading and x.depth==2 and (next==none or next.depth<=2){
-        let j=i + 1; while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j += 1}
-        let t=seq.at(j,default:none)
-        if t==none or t.func() in (heading,figure,list,enum,block,math.equation){x;i += 1}
-        else {
-          let end=j; while end < seq.len() and not (seq.at(end).func() in (parbreak,heading,figure,list,enum,block,math.equation)){end += 1}
-          box(width:0pt,height:0pt,hide(x))
-          for anchor in seq.slice(i + 1,j).filter(z=>z.func()==metadata){anchor}
-          context par(first-line-indent:0pt,[#numbering("1.1.1",..counter(heading).get())#h(.6em)#x.body#h(2em)#seq.slice(j,end).join()])
-          i=end
-        }
-      }else{x;i += 1}
-    }
+  show heading.where(level:2):it=>context{
+    let next=query(selector(heading).after(it.location())).first(default:none)
+    let n=if it.numbering==none{[]}else{numbering(it.numbering,..counter(heading).at(it.location()))}
+    if next==none or next.depth<=2{
+      [#text(font:zh-serif,weight:"regular")[#n#h(.6em)#it.body]#h(2em)]
+    }else{block(width:100%,sticky:true,above:5pt,below:4pt,{
+      set par(first-line-indent:0pt,justify:false)
+      [#n#h(.6em)#it.body]
+    })}
   }
-  let main={run-in(body)
+  let main={oni-run-in-headings(body,levels:(2,))
   if p(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
   if not cover and p(get("conflict")){row([#strong[利益冲突：]#get("conflict")],fs:10.3pt,pitch:13.7pt)}
   }

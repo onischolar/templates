@@ -1,0 +1,159 @@
+{
+  "id": "aix-marseille-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "name": {
+    "zh": "艾克斯马赛大学博士学位论文",
+    "en": "Aix-Marseille University Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于艾克斯马赛大学法文及联合培养博士学位论文。OniScholar 非官方模板。",
+    "en": "For French-language doctoral theses and international cotutelle at Aix-Marseille University. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "AMU doctoral manuscript style sheet (2025-09-29 revision) and current doctoral-school instructions",
+    "url": "https://scd-aix-marseille-universite.github.io/wordamu/"
+  },
+  "params": {
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter the name of the doctoral school, e.g. École doctorale d’histoire.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Laboratory"
+      },
+      "description": "Enter the laboratory name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Enter the official doctoral discipline.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner university"
+      },
+      "description": "Enter the official co-awarding institution only for a cotutelle."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the full defense date, e.g. 18 décembre 2026.",
+      "setup": true
+    },
+    "author_name": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Enter the first name and surname in capitals, if different from the metadata."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury"
+      },
+      "description": "Enter one line per member as Name | Title and institution | Role, matching ADUM.",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter keywords in English, separated by dashes or commas."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the approved subtitle, if applicable."
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialty"
+      },
+      "description": "Enter the ADUM specialty, if applicable.",
+      "setup": true
+    },
+    "nnt": {
+      "type": "string",
+      "label": {
+        "zh": "国家论文编号",
+        "en": "NNT"
+      },
+      "description": "Enter the National Thesis Number assigned after the defense."
+    },
+    "affidavit_place": {
+      "type": "string",
+      "label": {
+        "zh": "声明地点",
+        "en": "Declaration place"
+      },
+      "description": "Enter the city where the declaration was signed."
+    },
+    "affidavit_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the actual signature date."
+    }
+  },
+  "slotOrder": [
+    "affidavit",
+    "publications",
+    "conferences",
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "jury",
+      "author_name",
+      "affidavit_place",
+      "affidavit_date",
+      "nnt"
+    ],
+    "privateSlots": [
+      "affidavit",
+      "publications",
+      "conferences",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

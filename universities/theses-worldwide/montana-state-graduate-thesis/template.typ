@@ -94,8 +94,8 @@
  set par(first-line-indent:indent,leading:15.6pt,spacing:15.6pt,justify:false)
  show link:set text(fill:black)
  show heading:set text(size:12pt,weight:"regular")
- show heading:set par(first-line-indent:0pt,leading:15.6pt)
- show heading:set block(above:27.6pt,below:25.8pt,sticky:true)
+ show heading.where(level:1).or(heading.where(level:2),heading.where(level:3)):set par(first-line-indent:0pt,leading:15.6pt)
+ show heading.where(level:1).or(heading.where(level:2),heading.where(level:3)):set block(above:27.6pt,below:25.8pt,sticky:true)
  block(width:100%,height:149.2pt,above:0pt,below:0pt,align(center+bottom,block(width:408pt,align(center,{
   set par(leading:15.6pt,spacing:15.6pt,first-line-indent:0pt)
   pyramid(title)
@@ -229,40 +229,15 @@
    }
    block(width:50%,above:27.6pt,below:13.8pt,sticky:true,align(left,single(if chosen==none{underline(it.body)}else{[ #chosen.first()#linebreak()#underline(chosen.last()) ]})))
   }
-  let raw=s("body")
-  let xs=if raw.has("children"){raw.children}else{(raw,)}
-  let level(x)=if x.func()==heading{x.fields().at("depth",default:x.fields().at("level",default:1))}else{0}
-  let i=0
-  while i < xs.len(){
-   let x=xs.at(i)
-   i+=1
-   if level(x)==4{
-    while i < xs.len() and xs.at(i).func() ==parbreak{i+=1}
-    let last=i
-    while last < xs.len() and xs.at(last).func() not in (heading,parbreak,figure,table,list,enum,math.equation){
-     last+=1
+  show heading.where(level:4):it=>underline(it.body) + (if it.body.fields().at("text",default:"").ends-with(".") or it.body.fields().at("text",default:"").ends-with(":"){[ ]}else{[. ]})
+  let spaced = {
+    let contents=s("body")
+    for item in contents.at("children",default:(contents,)){
+      if item.func()==heading and item.at("depth",default:item.at("level",default:1))==4{v(13.8pt)}
+      item
     }
-    context {
-     let ch=measure(box(underline(x.body))).width
-     block(width:100%,above:27.6pt,below:15.6pt,sticky:true,{
-      show heading.where(level:4):it=>block(above:0pt,below:0pt,underline(it.body))
-      set par(first-line-indent:indent,leading:15.6pt,spacing:15.6pt)
-      if i < last and ch < 360pt{
-       place(top+left,dx:36pt,x)
-       h(ch)
-       let a=x.body.fields().at("text",default:"")
-       if not a.ends-with(".") and not a.ends-with(":"){[. ]}
-       else{[ ]}
-       xs.slice(i,last).join()
-      }else{
-       x
-       if i < last {xs.slice(i,last).join()}
-      }
-     })
-    }
-    i=last
-   }else{x}
   }
+  oni-run-in-headings(spaced,levels:(4,))
  }
  let divider(t,subtitle:none,anchor:none)={
   flip()

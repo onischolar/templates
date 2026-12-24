@@ -1,0 +1,301 @@
+{
+  "id": "usp-abnt-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "圣保罗大学ABNT硕博士学位论文",
+    "en": "Universidade de São Paulo ABNT Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于圣保罗大学采用ABNT规范的硕士和博士学位论文电子稿。OniScholar 制作的非官方模板。",
+    "en": "For digital master’s dissertations and doctoral theses using the USP ABNT guidelines. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "ABCD USP Diretrizes para apresentação de dissertações e teses da USP, Parte I ABNT, 5th edition (2024, July 2026 revision)",
+    "url": "https://livrosabertos.abcd.usp.br/portaldelivrosUSP/pt_BR/catalog/download/1353/1233/7374?inline=1"
+  },
+  "slotOrder": [
+    "catalogue-card",
+    "errata",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "list-quadros",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "recommendations",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Select the degree wording and gender used by your programme.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ],
+      "optionLabels": {
+        "Mestre": {
+          "zh": "硕士（阳性）",
+          "en": "Master (masc.)"
+        },
+        "Mestra": {
+          "zh": "硕士（阴性）",
+          "en": "Master (fem.)"
+        },
+        "Doutor": {
+          "zh": "博士（阳性）",
+          "en": "Doctor (masc.)"
+        },
+        "Doutora": {
+          "zh": "博士（阴性）",
+          "en": "Doctor (fem.)"
+        }
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Academic unit"
+      },
+      "description": "Official USP unit name, e.g. Escola Politécnica.",
+      "default": "",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree field"
+      },
+      "description": "Official field after em, e.g. Ciências.",
+      "default": "",
+      "setup": true
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Research concentration area, e.g. Engenharia de Construção Civil.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Academic title and full advisor name.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-advisor"
+      },
+      "description": "Academic title and full co-advisor name, if applicable.",
+      "default": ""
+    },
+    "advisor_label": {
+      "type": "string",
+      "label": {
+        "zh": "导师称谓",
+        "en": "Advisor label"
+      },
+      "description": "Select the label as applicable.",
+      "default": "Orientador/a",
+      "options": [
+        "Orientador/a",
+        "Orientador",
+        "Orientadora"
+      ],
+      "optionLabels": {
+        "Orientador/a": {
+          "zh": "导师",
+          "en": "Advisor"
+        },
+        "Orientador": {
+          "zh": "导师（阳性）",
+          "en": "Advisor (masc.)"
+        },
+        "Orientadora": {
+          "zh": "导师（阴性）",
+          "en": "Advisor (fem.)"
+        }
+      }
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "City of deposit, e.g. São Paulo.",
+      "default": "São Paulo",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of deposit, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "version": {
+      "type": "string",
+      "label": {
+        "zh": "论文版本",
+        "en": "Version"
+      },
+      "description": "Choose original or corrected version following the defence.",
+      "default": "Versão Original",
+      "setup": true,
+      "options": [
+        "Versão Original",
+        "Versão Corrigida"
+      ],
+      "optionLabels": {
+        "Versão Original": {
+          "zh": "原始版",
+          "en": "Original version"
+        },
+        "Versão Corrigida": {
+          "zh": "修订版",
+          "en": "Corrected version"
+        }
+      }
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Choose Times-equivalent serif or Arial-equivalent sans as required by your programme.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation for the mandatory English abstract.",
+      "default": "",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English descriptors separated by periods.",
+      "default": ""
+    },
+    "committee_count": {
+      "type": "string",
+      "label": {
+        "zh": "评委人数",
+        "en": "Committee size"
+      },
+      "description": "Blank examiner lines for the defence; select the number required by the programme.",
+      "default": "3",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "optionLabels": {
+        "2": {
+          "zh": "2",
+          "en": "2"
+        },
+        "3": {
+          "zh": "3",
+          "en": "3"
+        },
+        "4": {
+          "zh": "4",
+          "en": "4"
+        },
+        "5": {
+          "zh": "5",
+          "en": "5"
+        },
+        "6": {
+          "zh": "6",
+          "en": "6"
+        },
+        "7": {
+          "zh": "7",
+          "en": "7"
+        }
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "Optional name|institution|result per member, separated by semicolons. Leave blank before defence.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter only when known, e.g. 20/11/2026.",
+      "default": ""
+    }
+  },
+  "requires": "0.18.4"
+}

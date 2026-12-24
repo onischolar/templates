@@ -47,16 +47,6 @@
     let n=counter(heading).at(it.location())
     text(size:10pt,weight:"regular",style:"italic",[#nums(..n) #it.body: ])
   }
-  let nodes(c)=if c.has("children"){c.children}else{(c,)}
-  let run(c)={
-    let skip=false
-    for x in nodes(c){
-      let run-in=x.func()==heading and (x.depth==3 or x.depth==4)
-      if run-in{parbreak();x;skip=true}
-      else if skip and (x.func()==parbreak or x.func()==linebreak){none}
-      else{x;skip=false}
-    }
-  }
   set math.equation(numbering:"(1)",number-align:end)
   set figure.caption(separator:h(.45em))
   show figure.where(kind:image):set figure(supplement:[Fig.])
@@ -136,10 +126,10 @@
     block({set text(size:9pt,weight:"bold");set par(first-line-indent:0pt,leading:2pt)
       [#emph[Abstract]—#abstracts.join(parbreak())]})
   }
-  run(slots.body)
+  oni-run-in-headings(slots.body,levels:(3,4))
   if not blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgment];slots.acknowledgements}
   if "ethics-considerations" in slots{heading(numbering:none)[Ethics Considerations];slots.at("ethics-considerations")}
   if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:0pt)}
-  if "appendix" in slots{heading(numbering:none)[Appendix];run(slots.appendix)}
+  if "appendix" in slots{heading(numbering:none)[Appendix];oni-run-in-headings(slots.appendix,levels:(3,4))}
   if has-doi and "artifact-appendix" in slots{heading(numbering:none)[Artifact Appendix];slots.at("artifact-appendix")}
 }

@@ -1,0 +1,417 @@
+{
+  "id": "akdeniz-social-sciences-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa-tr",
+  "name": {
+    "zh": "阿克代尼兹大学社会科学研究生院学位论文",
+    "en": "Akdeniz University Graduate School of Social Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于阿克代尼兹大学社会科学研究生院土耳其语硕士、博士学位论文，含2026秋及以前、2027春起两版。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses at Akdeniz University’s Graduate School of Social Sciences."
+  },
+  "reference": {
+    "label": "2022-06-28 regulation and 2026-11-12 guide (effective spring 2027)",
+    "url": "https://sosyalbilim.akdeniz.edu.tr/tr/tez_islemleri-2633"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official Anabilim Dalı.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the academic title and complete name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title used in the English abstract.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of completion.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the optional second supervisor’s title and name."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual acceptance date."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Enter each member in the approved order as name | university | faculty, one person per line."
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Print mode"
+      },
+      "description": "Select double-sided body only if the thesis exceeds 500 pages.",
+      "default": "single",
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single-sided"
+        },
+        "double": {
+          "zh": "双面",
+          "en": "Double-sided"
+        }
+      }
+    },
+    "version": {
+      "type": "string",
+      "label": {
+        "zh": "提交方式",
+        "en": "Submission"
+      },
+      "description": "Electronic copy has no wet signatures; printed copy has signature spaces.",
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "paper"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子版",
+          "en": "Electronic"
+        },
+        "paper": {
+          "zh": "印刷版",
+          "en": "Printed"
+        }
+      }
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the date of your declaration."
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "规范版本",
+        "en": "Regulation"
+      },
+      "description": "Choose by thesis start date. For spring 2027 or later, also choose APA 7 in citation settings.",
+      "setup": true,
+      "default": "old",
+      "options": [
+        "old",
+        "new"
+      ],
+      "optionLabels": {
+        "old": {
+          "zh": "2026秋及以前",
+          "en": "Fall 2026 or earlier"
+        },
+        "new": {
+          "zh": "2027春起",
+          "en": "Spring 2027 or later"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Program"
+      },
+      "description": "Enter your official programme name, e.g. Sosyoloji.",
+      "setup": true
+    },
+    "chapter_style": {
+      "type": "string",
+      "label": {
+        "zh": "章标题式样",
+        "en": "Chapter structure"
+      },
+      "description": "New regulation only: select numbered or ordinal chapter plan.",
+      "default": "ordinal",
+      "options": [
+        "numeric",
+        "ordinal"
+      ],
+      "optionLabels": {
+        "numeric": {
+          "zh": "数字章",
+          "en": "Numbered"
+        },
+        "ordinal": {
+          "zh": "文字序数章",
+          "en": "Ordinal"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter the student number for the similarity statement."
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Enter the approved graduation date."
+    },
+    "report_id": {
+      "type": "string",
+      "label": {
+        "zh": "报告编号",
+        "en": "Report number"
+      },
+      "description": "Enter the Turnitin assignment or submission number."
+    },
+    "report_date": {
+      "type": "string",
+      "label": {
+        "zh": "报告日期",
+        "en": "Report date"
+      },
+      "description": "Enter the similarity report date."
+    },
+    "similarity_excl": {
+      "type": "string",
+      "label": {
+        "zh": "不含引文比例",
+        "en": "Excluding quotations"
+      },
+      "description": "Enter the actual percentage, including the percent sign."
+    },
+    "similarity_incl": {
+      "type": "string",
+      "label": {
+        "zh": "含引文比例",
+        "en": "Including quotations"
+      },
+      "description": "Enter the actual percentage, including the percent sign."
+    },
+    "report_pages": {
+      "type": "string",
+      "label": {
+        "zh": "报告页数",
+        "en": "Report pages"
+      },
+      "description": "Enter the number of pages analysed."
+    },
+    "ai_choice": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用情况",
+        "en": "AI declaration"
+      },
+      "description": "Select the declaration that applies to your thesis.",
+      "default": "blank",
+      "options": [
+        "none",
+        "used",
+        "blank"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "未使用",
+          "en": "No AI used"
+        },
+        "used": {
+          "zh": "使用AI",
+          "en": "AI used"
+        },
+        "blank": {
+          "zh": "未填",
+          "en": "Not filled"
+        }
+      }
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Enter your ORCID identifier."
+    },
+    "cv_education": {
+      "type": "string",
+      "label": {
+        "zh": "教育经历",
+        "en": "Education"
+      },
+      "description": "Enter degrees, institutions and graduation years."
+    },
+    "cv_experience": {
+      "type": "string",
+      "label": {
+        "zh": "工作经历",
+        "en": "Work experience"
+      },
+      "description": "Enter positions, organisations and years."
+    },
+    "cv_languages": {
+      "type": "string",
+      "label": {
+        "zh": "外语水平",
+        "en": "Languages"
+      },
+      "description": "Enter languages and relevant exam results."
+    },
+    "cv_projects": {
+      "type": "string",
+      "label": {
+        "zh": "项目经历",
+        "en": "Projects"
+      },
+      "description": "Enter projects, funders and dates."
+    },
+    "report_decision": {
+      "type": "string",
+      "label": {
+        "zh": "相似度结论",
+        "en": "Similarity decision"
+      },
+      "description": "For the old form, select the supervisor’s actual decision.",
+      "default": "blank",
+      "options": [
+        "blank",
+        "within",
+        "reason"
+      ],
+      "optionLabels": {
+        "blank": {
+          "zh": "未填",
+          "en": "Not filled"
+        },
+        "within": {
+          "zh": "未超限",
+          "en": "Within limits"
+        },
+        "reason": {
+          "zh": "超限说明",
+          "en": "Requires explanation"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "committee",
+      "student_id",
+      "coadvisor",
+      "defense_date",
+      "declaration_date",
+      "graduation_date",
+      "report_id",
+      "report_date",
+      "similarity_excl",
+      "similarity_incl",
+      "report_pages",
+      "orcid",
+      "cv_education",
+      "cv_experience",
+      "cv_languages",
+      "cv_projects",
+      "report_decision"
+    ],
+    "privateSlots": [
+      "approval",
+      "ethics",
+      "similarity",
+      "ai-declaration",
+      "acknowledgements",
+      "funding",
+      "cv",
+      "report-reason"
+    ]
+  },
+  "slotOrder": [
+    "logo",
+    "approval",
+    "ethics",
+    "ai-declaration",
+    "similarity",
+    "report-reason",
+    "funding",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "cv"
+  ]
+}

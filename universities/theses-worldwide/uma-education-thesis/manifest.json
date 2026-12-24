@@ -1,0 +1,208 @@
+{
+  "id": "uma-education-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-ES",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "马拉加大学学位论文（教育学院本硕）",
+    "en": "University of Málaga Thesis (Education TFG/TFM)"
+  },
+  "description": {
+    "zh": "适用于马拉加大学教育学院本科、教师教育硕士及博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For Málaga Education undergraduate, teacher education master’s and doctoral theses. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Education TFG regulation 17 November 2026; TFM regulation 13 March 2025 and current MAES guide; doctoral regulation 4/2022, modified 24 October 2023",
+    "url": "https://www.uma.es/facultad-de-ciencias-de-la-educacion/info/128777/normativa/"
+  },
+  "slotOrder": [
+    "university-logo",
+    "declaration",
+    "ai-declaration",
+    "antiplagiarism",
+    "supervisor-report",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "publications",
+    "conclusions",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree level"
+      },
+      "description": "Choose TFG, TFM or doctoral thesis.",
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Undergraduate TFG"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s TFM"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree programme"
+      },
+      "description": "Official full programme name; each degree uses its own default.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor/director’s name as officially recorded.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同指导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "Additional supervisor or co-supervisor, if applicable.",
+      "default": ""
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "For TFG/TFM, enter the academic year, e.g. 2026-2027.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date of submission"
+      },
+      "description": "Enter the date and locality, e.g. Salamanca, junio de 2027.",
+      "default": "",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Separate keywords with semicolons.",
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation of the Spanish title for the credit page.",
+      "default": "",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialty"
+      },
+      "description": "Enter the MAES specialty or undergraduate study track, if applicable.",
+      "default": "",
+      "setup": true
+    },
+    "tutor": {
+      "type": "string",
+      "label": {
+        "zh": "学术导师",
+        "en": "Academic tutor"
+      },
+      "description": "Doctoral academic tutor if distinct from the thesis director.",
+      "default": "",
+      "setup": false
+    },
+    "cotutelle": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养校",
+        "en": "Cotutelle university"
+      },
+      "description": "For a joint PhD, enter the name of the partner university.",
+      "default": "",
+      "setup": false
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Optional volume number if the doctoral thesis has more than one volume.",
+      "default": "",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Short title"
+      },
+      "description": "Optional abbreviated thesis title for running header.",
+      "default": "",
+      "setup": false
+    },
+    "doctoral_type": {
+      "type": "string",
+      "label": {
+        "zh": "博士论文类型",
+        "en": "Doctoral format"
+      },
+      "description": "Choose monograph or publication-based thesis.",
+      "default": "monograph",
+      "options": [
+        "monograph",
+        "compendium"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著式",
+          "en": "Monograph"
+        },
+        "compendium": {
+          "zh": "论文合集",
+          "en": "Publication-based"
+        }
+      }
+    }
+  }
+}

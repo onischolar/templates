@@ -1,0 +1,158 @@
+{
+  "id": "tum-cit-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "慕尼黑工业大学 CIT 学位论文",
+    "en": "Technical University of Munich CIT Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于慕尼黑工业大学计算、信息与技术学院信息学本科及硕士论文，以及学校通用博士论文（OniScholar 非官方模板）。",
+    "en": "An unofficial template by OniScholar for TUM CIT Informatics bachelor’s and master’s theses and the university-wide doctoral dissertation title page."
+  },
+  "reference": {
+    "label": "TUM CIT Abschlussarbeit Informatik (current online requirements); Promotionsordnung, 26.09.2024, Anlage 1",
+    "url": "https://www.cit.tum.de/cit/studium/studierende/abschlussarbeit-abschluss/informatik/"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      },
+      "description": "Select the degree and its prescribed title page.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree programme"
+      },
+      "description": "German programme name for the bachelor’s or master’s title page.",
+      "setup": true,
+      "default": "Informatik"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English title for the bachelor’s or master’s inner title page.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Doctoral awarding school as approved by TUM.",
+      "setup": true,
+      "default": "TUM School of Computation, Information and Technology"
+    },
+    "examiner": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Examiner(s)"
+      },
+      "description": "Academic titles and names; use one examiner per line for the dissertation.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor(s)"
+      },
+      "description": "Academic titles and full names, for bachelor’s or master’s theses.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Official submission date of the thesis.",
+      "setup": true
+    },
+    "doctor_degree": {
+      "type": "string",
+      "label": {
+        "zh": "博士学位名称",
+        "en": "Doctoral degree"
+      },
+      "description": "Full German grammatical form from the approved doctoral title page.",
+      "setup": true,
+      "default": "eines Doktors der Naturwissenschaften (Dr. rer. nat.)"
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Chair"
+      },
+      "description": "Full academic title and name of the doctoral examination chair."
+    },
+    "acceptance_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Acceptance date"
+      },
+      "description": "Date approved by the doctoral school, once known."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "examiner",
+      "advisor",
+      "submission_date",
+      "chair",
+      "acceptance_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration-originality",
+      "ai-declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "declaration-originality",
+    "ai-declaration",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

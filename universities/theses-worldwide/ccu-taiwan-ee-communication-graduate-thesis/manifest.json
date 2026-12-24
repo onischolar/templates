@@ -1,0 +1,164 @@
+{
+  "id": "ccu-taiwan-ee-communication-graduate-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "國立中正大學電機與通訊工程碩博士學位論文",
+    "en": "National Chung Cheng University Electrical and Communications Engineering Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於國立中正大學電機、通訊工程研究所碩博士論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s and doctoral theses of the Electrical and Communications Engineering institutes at National Chung Cheng University."
+  },
+  "reference": {
+    "label": "國立中正大學電機/通訊工程研究所碩博士學位論文格式規範（111.7.11版）",
+    "url": "https://ee.ccu.edu.tw/var/file/97/1097/img/1525/566681450.pdf"
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the institute name in the manuscript language, e.g. Graduate Institute of Electrical Engineering.",
+      "setup": true
+    },
+    "department-translation": {
+      "type": "string",
+      "label": {
+        "zh": "系所譯名",
+        "en": "Department translation"
+      },
+      "description": "Enter the department or program in the other language."
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name and degree or title.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the other language."
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "For English theses, enter Chinese keywords separated by Chinese list commas."
+    },
+    "output-mode": {
+      "type": "string",
+      "label": {
+        "zh": "輸出用途",
+        "en": "Output type"
+      },
+      "description": "Electronic: exclude signed committee approval; Print: insert signed approval and include a back cover.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子論文",
+          "en": "Electronic manuscript"
+        },
+        "print": {
+          "zh": "紙本裝訂",
+          "en": "Printed binding"
+        }
+      }
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Publication month"
+      },
+      "description": "Enter the publication month as YYYY-MM, e.g. 2026-06.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "watermark",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements",
+      "vita"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

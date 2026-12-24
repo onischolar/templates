@@ -1,0 +1,126 @@
+{
+  "id": "doshisha-law-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "chicago-notes-bibliography",
+  "name": {
+    "zh": "同志社大学法学研究科硕博论文",
+    "en": "Doshisha University Graduate School of Law Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于同志社大学法学研究科横排硕士论文、硕士论文梗概及博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for horizontal master’s theses, independent master’s synopses and doctoral dissertations at Doshisha University Graduate School of Law."
+  },
+  "reference": {
+    "label": "AY2026–2027 Graduate School of Law master’s submission requirements and official Word template; current doctoral formal requirements",
+    "url": "https://law.doshisha.ac.jp/law/research/masteroutline.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select the master thesis, separate synopsis or doctoral dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "master-summary",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        },
+        "master-summary": {
+          "zh": "硕士论文梗概",
+          "en": "Master thesis synopsis"
+        },
+        "doctor": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专攻",
+        "en": "Major"
+      },
+      "description": "Enter the official program name in the cover language.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生编号",
+        "en": "Student ID"
+      },
+      "description": "Enter your student ID exactly as issued by the university.",
+      "setup": true
+    },
+    "entry_year": {
+      "type": "string",
+      "label": {
+        "zh": "入学年度",
+        "en": "Entry year"
+      },
+      "description": "Enter the enrollment year for the doctoral title page.",
+      "setup": false
+    },
+    "photo_page": {
+      "type": "string",
+      "label": {
+        "zh": "照片页",
+        "en": "Photo page"
+      },
+      "description": "Include the master print submission page for attaching the required 4 x 5.3 cm photo.",
+      "setup": false,
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Omit"
+        }
+      }
+    },
+    "back_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "文末页码",
+        "en": "Back matter pages"
+      },
+      "description": "Choose separate page numbering or no numbers for references and appendices.",
+      "setup": false,
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "yes": {
+          "zh": "单独编号",
+          "en": "Separate series"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4"
+}

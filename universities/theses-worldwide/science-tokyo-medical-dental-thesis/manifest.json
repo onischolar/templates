@@ -1,0 +1,161 @@
+{
+  "id": "science-tokyo-medical-dental-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "nlm-citation-sequence-superscript-year-only-no-issue",
+  "name": {
+    "zh": "东京科学大学医齿学综合研究科硕博论文",
+    "en": "Institute of Science Tokyo Medical and Dental Sciences Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于东京科学大学医齿学综合研究科硕士和生命理工医疗科学专攻理学、工学博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s theses and doctoral theses in science or engineering, Graduate School of Medical and Dental Sciences, Institute of Science Tokyo."
+  },
+  "reference": {
+    "label": "Degree application packages for March 2027 (updated November 2026), Master’s Thesis Layout and Specifications and Doctor’s Dissertation example",
+    "url": "https://www.tmd.ac.jp/for-students/16_4e0135b7e86ee/16_4e0136ea9ba75_5cdcae780eb81/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the actual degree. Doctoral options are for the Biomedical Sciences and Engineering program.",
+      "setup": true,
+      "default": "master-medical",
+      "options": [
+        "master-medical",
+        "master-dental",
+        "master-science",
+        "master-engineering",
+        "master-oral",
+        "master-health",
+        "master-global",
+        "doctor-science",
+        "doctor-engineering"
+      ],
+      "optionLabels": {
+        "master-medical": {
+          "zh": "医科学硕士",
+          "en": "Master of Medical Science"
+        },
+        "master-dental": {
+          "zh": "齿科学硕士",
+          "en": "Master of Dental Science"
+        },
+        "master-science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "master-engineering": {
+          "zh": "工学硕士",
+          "en": "Master of Engineering"
+        },
+        "master-oral": {
+          "zh": "口腔保健学硕士",
+          "en": "Master of Oral Health Care Science"
+        },
+        "master-health": {
+          "zh": "保健学硕士",
+          "en": "Master of Medical Laboratory Science"
+        },
+        "master-global": {
+          "zh": "全球健康医学硕士",
+          "en": "Master of Public Health in Global Health"
+        },
+        "doctor-science": {
+          "zh": "理学博士",
+          "en": "Doctor of Philosophy in Science"
+        },
+        "doctor-engineering": {
+          "zh": "工学博士",
+          "en": "Doctor of Philosophy in Engineering"
+        }
+      }
+    },
+    "fiscal_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年度",
+        "en": "Fiscal year"
+      },
+      "description": "For a master’s thesis, enter the Japanese academic year as a number, e.g. 2026.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "For a master’s thesis, enter the registered student number.",
+      "setup": true
+    },
+    "issue_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Completion month"
+      },
+      "description": "For a doctoral thesis, enter the graduation month and year, e.g. March 2027."
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "所属分野",
+        "en": "Department"
+      },
+      "description": "For Medical Laboratory Science, enter the official department or research field after the name."
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "日文题目",
+        "en": "Japanese title"
+      },
+      "description": "For an English Medical Laboratory Science thesis, enter the Japanese translation of the title."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "For master’s theses other than Global Health, choose single spacing or a baseline distance in points.",
+      "default": "18",
+      "options": [
+        "single",
+        "14",
+        "16",
+        "18",
+        "20"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "14": {
+          "zh": "14 pt",
+          "en": "14 pt"
+        },
+        "16": {
+          "zh": "16 pt",
+          "en": "16 pt"
+        },
+        "18": {
+          "zh": "18 pt",
+          "en": "18 pt"
+        },
+        "20": {
+          "zh": "20 pt",
+          "en": "20 pt"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4"
+}

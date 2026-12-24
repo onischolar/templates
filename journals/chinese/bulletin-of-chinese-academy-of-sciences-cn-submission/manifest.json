@@ -1,0 +1,186 @@
+{
+  "id": "bulletin-of-chinese-academy-of-sciences-cn-submission",
+  "name": {
+    "zh": "《中国科学院院刊》投稿稿",
+    "en": "Bulletin of Chinese Academy of Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《中国科学院院刊》的战略与决策、科技政策、学科发展及科技与社会研究投稿稿，含双盲评审与英文长摘要。",
+    "en": "For strategy, policy, disciplinary development, and science-and-society manuscripts submitted to the Bulletin of Chinese Academy of Sciences; includes double-blind review and an English extended abstract."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "中国科学院院刊官方For Authors（2024稿件模板/2023参考文献模板说明），2026年第7期刊样",
+    "url": "https://bulletinofcas.researchcommons.org/journal/forauthors.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "params": {
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Manuscript stage"
+      },
+      "description": "评审稿隐藏作者及单位；软件匿名开关优先。",
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名评审",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "栏目",
+        "en": "Column"
+      },
+      "description": "选择实际投稿栏目。",
+      "default": "policy",
+      "setup": true,
+      "options": [
+        "strategy",
+        "policy",
+        "discipline",
+        "society",
+        "think",
+        "focus",
+        "special",
+        "other"
+      ],
+      "optionLabels": {
+        "strategy": {
+          "zh": "战略与决策研究",
+          "en": "Strategy & Policy Decision Research"
+        },
+        "policy": {
+          "zh": "政策与管理研究",
+          "en": "Policy & Management Research"
+        },
+        "discipline": {
+          "zh": "学科发展",
+          "en": "Disciplinary Development"
+        },
+        "society": {
+          "zh": "科技与社会",
+          "en": "S & T and Society"
+        },
+        "think": {
+          "zh": "智库研究",
+          "en": "Think Tank Research"
+        },
+        "focus": {
+          "zh": "科学观察",
+          "en": "Scientific Focus"
+        },
+        "special": {
+          "zh": "重大专题",
+          "en": "Major Topics"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名一致。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "真实基金全称及批准编号，不填项目具体题名。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名及真实电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "真实联系地址、邮编、电话、邮箱。"
+    },
+    "first_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "100字以内，单位、职务、职称、研究方向、邮箱。"
+    },
+    "first_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者英文简介",
+        "en": "First author biography (English)"
+      },
+      "description": "与中文简介相对应。"
+    },
+    "cor_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "100字以内，单位、职务、职称、研究方向、邮箱。"
+    },
+    "cor_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者英文简介",
+        "en": "Corresponding author biography (English)"
+      },
+      "description": "与中文简介相对应。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "corresponding",
+      "contact",
+      "first_bio",
+      "first_bio_en",
+      "cor_bio",
+      "cor_bio_en"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

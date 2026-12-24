@@ -1,0 +1,80 @@
+{
+  "id": "journal-of-instrumental-analysis-cn-submission",
+  "name": {
+    "zh": "《分析测试学报》投稿稿",
+    "en": "Journal of Instrumental Analysis Submission"
+  },
+  "description": {
+    "zh": "适用于《分析测试学报》中文研究论文投稿，含双语题名摘要、图表题和参考文献。",
+    "en": "Research manuscripts for Journal of Instrumental Analysis, with bilingual metadata, captions and references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8C%96%E5%AD%A6%E8%BF%9B%E5%B1%95/%E5%8C%96%E5%AD%A6%E8%BF%9B%E5%B1%95.csl",
+  "reference": {
+    "label": "官网现行完整投稿模板及2026引用示例的投稿须知",
+    "url": "https://www.fxcsxb.com/zh/info/9822/"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名含义一致。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目类别、名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、单位、职称及邮箱。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名、邮箱及联系方式。"
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics statement"
+      },
+      "description": "需要时填真实审批及知情同意信息。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献校订",
+        "en": "Reference corrections"
+      },
+      "description": "每行 引文键｜按本刊规范填写完整真实条目（不含序号），期刊不列题名。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,317 @@
+{
+  "id": "fefu-thesis",
+  "name": {
+    "zh": "远东联邦大学学位论文",
+    "en": "Far Eastern Federal University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "远东联邦大学经济学联合本科、哲学本硕及科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for FEFU joint economics bachelor, philosophy bachelor/master, and research dissertations."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Official joint FEFU economics undergraduate 2025–2026 handbook, appendix 2; FEFU central deposit regulation RG-DVFU-414/5-2022; philosophy 2014/2015 official guides; GOST R 7.0.11-2011 and 2026 research exemplar",
+    "url": "https://economics.hse.ru/mirror/pubs/share/1097929380.pdf"
+  },
+  "slotOrder": [
+    "assignment",
+    "abstract-cover-verso",
+    "introduction",
+    "abbreviations",
+    "body",
+    "conclusion",
+    "glossary",
+    "bibliography",
+    "appendix",
+    "publications",
+    "ai-disclosure",
+    "supervisor-review"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose degree and format. Joint economics: Harvard; philosophy: GOST author-date; research: GOST numeric in citation settings.",
+      "default": "bachelor-economics",
+      "setup": true,
+      "options": [
+        "bachelor-economics",
+        "bachelor-philosophy",
+        "master-philosophy",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor-economics": {
+          "zh": "经济学联合本科",
+          "en": "Joint economics bachelor"
+        },
+        "bachelor-philosophy": {
+          "zh": "哲学本科",
+          "en": "Philosophy bachelor"
+        },
+        "master-philosophy": {
+          "zh": "哲学硕士",
+          "en": "Philosophy master"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        }
+      }
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "The official school name on the title page. Leave empty to use the selected programme name.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Official department or chair name. Leave empty to use the selected programme name.",
+      "default": "",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Field"
+      },
+      "description": "Degree field code and name; e.g. 38.03.01 Экономика.",
+      "default": "",
+      "setup": true
+    },
+    "profile": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Programme"
+      },
+      "description": "Full educational programme name; leave blank if not applicable.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Full supervisor name as on the signed title page.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "教师职称",
+        "en": "Supervisor position"
+      },
+      "description": "Academic degree, title and position; e.g. доктор филологических наук.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of submission, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Group"
+      },
+      "description": "Student group code for the signature page and assignment.",
+      "default": "",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "科研专业",
+        "en": "Scientific specialty"
+      },
+      "description": "Scientific specialty code and name; e.g. 1.5.15 Экология.",
+      "default": ""
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "科学门类",
+        "en": "Science branch"
+      },
+      "description": "Genitive science branch in Russian, e.g. биологических.",
+      "default": ""
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合研究机构",
+        "en": "Research organisation"
+      },
+      "description": "Optional co-affiliated research organisation on a scientific dissertation cover.",
+      "default": ""
+    },
+    "controller": {
+      "type": "string",
+      "label": {
+        "zh": "出口审查人",
+        "en": "Export control officer"
+      },
+      "description": "Name of the authorised export control officer to sign the reverse title page.",
+      "default": ""
+    },
+    "reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Reviewer"
+      },
+      "description": "Full reviewer name, if appointed.",
+      "default": ""
+    },
+    "reviewer_rank": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人职称",
+        "en": "Reviewer position"
+      },
+      "description": "Academic degree or position of the appointed reviewer.",
+      "default": ""
+    },
+    "consultant": {
+      "type": "string",
+      "label": {
+        "zh": "顾问",
+        "en": "Consultant"
+      },
+      "description": "Full optional consultant name.",
+      "default": ""
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Name of the joint programme co-supervisor, if appointed.",
+      "default": ""
+    },
+    "cosupervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师职称",
+        "en": "Co-supervisor position"
+      },
+      "description": "Position and degree of the programme co-supervisor.",
+      "default": ""
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "院系负责人",
+        "en": "Department head"
+      },
+      "description": "Name and title of the person authorising the defence.",
+      "default": ""
+    },
+    "norm_control": {
+      "type": "string",
+      "label": {
+        "zh": "规范审核人",
+        "en": "Standards reviewer"
+      },
+      "description": "Name of the standards reviewer for the joint economics programme.",
+      "default": ""
+    },
+    "secretary": {
+      "type": "string",
+      "label": {
+        "zh": "答辩秘书",
+        "en": "Committee secretary"
+      },
+      "description": "Name of the state examination committee secretary.",
+      "default": ""
+    },
+    "mark": {
+      "type": "string",
+      "label": {
+        "zh": "答辩成绩",
+        "en": "Defence result"
+      },
+      "description": "Actual grade awarded by the examination committee; leave blank until awarded.",
+      "default": ""
+    },
+    "document_version": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Document version"
+      },
+      "description": "Academic only: electronic deposit includes the signed review as the last pages; print copy keeps the review separate.",
+      "default": "deposit",
+      "options": [
+        "deposit",
+        "print"
+      ],
+      "optionLabels": {
+        "deposit": {
+          "zh": "馆藏电子稿",
+          "en": "Electronic deposit"
+        },
+        "print": {
+          "zh": "纸质论文",
+          "en": "Printed thesis"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "文档类型",
+        "en": "Document type"
+      },
+      "description": "Research only: full dissertation or separate author abstract.",
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "referat"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Dissertation"
+        },
+        "referat": {
+          "zh": "独立作者摘要",
+          "en": "Author abstract"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "id": "ucv-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-PE",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "塞萨尔·巴列霍大学硕士研究报告及博士论文",
+    "en": "Universidad César Vallejo Master’s Research Work and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于塞萨尔·巴列霍大学硕士研究报告及博士学位论文的统一格式。OniScholar 制作的非官方模板。",
+    "en": "For master’s research works and doctoral theses following the general graduate format at Universidad César Vallejo. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "UCV Reglamento de Trabajos Conducentes a Grados y Títulos RCU 0158-2025; PP-G-02.03 v02 and PP-G-02.15 v01 dated 28 Aug 2026 (public transcriptions)",
+    "url": "https://webadminportal.ucv.edu.pe/uploads/files/transparencia_01-04-24/2025/marzo_2025/RCUN%C2%BA_0158-2025-UCV_actualizaci%C3%B3n_del_Reglamento_de_Trabajos_conducentes_a_Grados_y_T%C3%ADtulos.pdf"
+  },
+  "slotOrder": [
+    "university-logo",
+    "advisor-declaration",
+    "author-declaration",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusions",
+    "recommendations",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Master’s research work or doctoral thesis; select the official degree wording.",
+      "default": "Maestro",
+      "setup": true,
+      "options": [
+        "Maestro",
+        "Maestra",
+        "Doctor",
+        "Doctora"
+      ],
+      "optionLabels": {
+        "Maestro": {
+          "zh": "硕士（阳性）",
+          "en": "Master’s (masc.)"
+        },
+        "Maestra": {
+          "zh": "硕士（阴性）",
+          "en": "Master’s (fem.)"
+        },
+        "Doctor": {
+          "zh": "博士（阳性）",
+          "en": "Doctoral (masc.)"
+        },
+        "Doctora": {
+          "zh": "博士（阴性）",
+          "en": "Doctoral (fem.)"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Field after en, e.g. Gestión Pública.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Academic abbreviation and surnames, given names; e.g. Dr. García, José.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "协同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Full name of co-advisor, if applicable.",
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of submission, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "地点",
+        "en": "City"
+      },
+      "description": "Campus city only, e.g. Chiclayo.",
+      "default": "",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords separated by semicolons.",
+      "default": ""
+    },
+    "supervisor_orcid": {
+      "type": "string",
+      "label": {
+        "zh": "导师 ORCID",
+        "en": "Advisor ORCID"
+      },
+      "description": "ORCID digits or full URL for the advisor.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor_orcid": {
+      "type": "string",
+      "label": {
+        "zh": "协同导师 ORCID",
+        "en": "Co-advisor ORCID"
+      },
+      "description": "ORCID digits or full URL for the co-advisor.",
+      "default": "",
+      "setup": false
+    },
+    "research_line": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research line"
+      },
+      "description": "Official specific research line of your programme.",
+      "default": "",
+      "setup": true
+    },
+    "social_line": {
+      "type": "string",
+      "label": {
+        "zh": "社会责任方向",
+        "en": "Social responsibility line"
+      },
+      "description": "Official university social responsibility line.",
+      "default": "",
+      "setup": true
+    },
+    "author_orcids": {
+      "type": "string",
+      "label": {
+        "zh": "作者 ORCID",
+        "en": "Author ORCID"
+      },
+      "description": "ORCID for each author, in the author list order, separated by semicolons; leave empty if supplied with author metadata.",
+      "default": "",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_orcids",
+      "supervisor_orcid",
+      "cosupervisor",
+      "cosupervisor_orcid"
+    ],
+    "privateSlots": [
+      "advisor-declaration",
+      "author-declaration",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

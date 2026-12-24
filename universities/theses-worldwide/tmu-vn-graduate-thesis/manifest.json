@@ -1,0 +1,178 @@
+{
+  "id": "tmu-vn-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "vi-VN",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "越南商业大学学位论文",
+    "en": "Thuongmai University Thesis"
+  },
+  "description": {
+    "zh": "适用于越南商业大学越语硕士学位论文、毕业项目及博士论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Vietnamese master’s theses, graduation projects and doctoral theses at Thuongmai University."
+  },
+  "reference": {
+    "label": "8 May 2023 Master Thesis and Project Guide; QĐ1316/QĐ-ĐHTM 10 September 2021 Appendix 7",
+    "url": "https://saudaihoc.tmu.edu.vn/tin-tuc/chi-tiet/huong-dan-hinh-thuc-trinh-bay-ket-cau-luan-an-va-de-an-tot-nghiep-thac-si-22827"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master thesis, graduation project or doctoral thesis.",
+      "setup": true,
+      "options": [
+        "master",
+        "project",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        },
+        "doctor": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        },
+        "project": {
+          "zh": "硕士毕业项目",
+          "en": "Master graduation project"
+        }
+      },
+      "default": "master"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the degree major in Vietnamese.",
+      "setup": true
+    },
+    "major_code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码",
+        "en": "Major code"
+      },
+      "description": "Enter official major code.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter submission year.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and full name.",
+      "setup": true
+    },
+    "supervisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter declaration date, for example ngày 24 tháng 12 năm 2026.",
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Doctoral body: 13 or 14 pt. Master thesis and project use 13 pt.",
+      "setup": true,
+      "options": [
+        "13",
+        "14"
+      ],
+      "default": "13",
+      "optionLabels": {
+        "13": {
+          "zh": "13 磅",
+          "en": "13 pt"
+        },
+        "14": {
+          "zh": "14 磅",
+          "en": "14 pt"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Doctoral thesis: select 1.3 or 1.5 line spacing. Master thesis and project use 1.3.",
+      "setup": true,
+      "options": [
+        "1.3",
+        "1.5"
+      ],
+      "optionLabels": {
+        "1.3": {
+          "zh": "1.3 倍",
+          "en": "1.3 lines"
+        },
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "1.3"
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "charts",
+    "diagrams",
+    "abstract",
+    "abstract-en",
+    "body",
+    "publications",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateMeta": [
+      "supervisor",
+      "supervisor2",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

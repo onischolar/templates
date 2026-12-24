@@ -1,0 +1,196 @@
+{
+  "id": "fu-berlin-humanities-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "technische-universitat-dresden-medienwissenschaft-und-neuere-deutsche-literatur-note",
+  "name": {
+    "zh": "柏林自由大学哲学与人文学部学位论文",
+    "en": "Freie Universität Berlin Humanities Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于柏林自由大学哲学与人文学部德国文学本科、硕士论文及该学部博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for German literature bachelor’s and master’s theses and Philosophy and Humanities doctoral dissertations at Freie Universität Berlin."
+  },
+  "reference": {
+    "label": "German Philology NDL/ÄDL writing guide (current Mentoringbüro), faculty BA/MA declaration 2025; doctoral regulations 2016/2023 consolidated 19 February 2025 and title page",
+    "url": "https://www.geisteswissenschaften.fu-berlin.de/studium/downloadbereich/index.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose bachelor’s, master’s or doctoral thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "首位评阅人",
+        "en": "First examiner"
+      },
+      "description": "Enter the name and full academic title of the first examiner.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二评阅人",
+        "en": "Second examiner"
+      },
+      "description": "Enter the name and full academic title of the second examiner.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter your matriculation number, e.g. 1234567.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the submission date, e.g. 15 December 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter your degree programme and optional minor subject.",
+      "setup": true,
+      "default": "Deutsche Philologie"
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "学期",
+        "en": "Semester"
+      },
+      "description": "Enter your current semester, e.g. 6. Fachsemester, Kombi-Bachelor."
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email"
+      },
+      "description": "Enter your university email address."
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Enter the year of doctoral submission, e.g. 2026."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "For a published doctorate, enter the date of the defense, if known."
+    },
+    "doctor_degree": {
+      "type": "string",
+      "label": {
+        "zh": "博士称谓",
+        "en": "Doctoral degree"
+      },
+      "description": "Select the degree wording on the doctoral title page.",
+      "default": "dr-m",
+      "options": [
+        "dr-m",
+        "dr-f",
+        "phd"
+      ],
+      "optionLabels": {
+        "dr-m": {
+          "zh": "Dr. phil. 男称",
+          "en": "Dr. phil. (masculine)"
+        },
+        "dr-f": {
+          "zh": "Dr. phil. 女称",
+          "en": "Dr. phil. (feminine)"
+        },
+        "phd": {
+          "zh": "Ph.D.",
+          "en": "Ph.D."
+        }
+      }
+    },
+    "primary_sources": {
+      "type": "string",
+      "label": {
+        "zh": "原始文献键",
+        "en": "Primary source keys"
+      },
+      "description": "Comma-separated citation keys for primary sources, e.g. goethe1808, kafka1925. Other references are secondary sources."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "second_advisor",
+      "student_id",
+      "submission_date",
+      "semester",
+      "email",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "declaration",
+      "publications",
+      "contribution"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "appendix",
+    "ai-documentation",
+    "bibliography",
+    "publications",
+    "contribution",
+    "biography",
+    "declaration"
+  ]
+}

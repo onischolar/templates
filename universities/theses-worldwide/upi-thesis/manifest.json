@@ -1,0 +1,180 @@
+{
+  "id": "upi-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "印度尼西亚教育大学学位论文",
+    "en": "Universitas Pendidikan Indonesia Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于印度尼西亚教育大学本科、硕士和博士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Universitas Pendidikan Indonesia bachelor’s, master’s and doctoral theses."
+  },
+  "reference": {
+    "label": "Rector Regulation 68/2024, Pedoman Penulisan Karya Ilmiah UPI Tahun 2024, 17 December 2024",
+    "url": "https://agroindustri.upi.edu/wp-content/uploads/2025/03/Pedoman-Penulisan-Karya-Ilmiah-Tahun-2024.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Choose the official qualification level.",
+      "setup": true,
+      "default": "S1",
+      "options": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "optionLabels": {
+        "S1": {
+          "zh": "本科",
+          "en": "Bachelor’s"
+        },
+        "S2": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "S3": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the student identification number (NIM).",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official program name.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty or graduate school"
+      },
+      "description": "Enter the faculty or graduate school, including its official designation.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the completion year, e.g. 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter supervisor names and titles, one per line."
+    },
+    "advisor_id": {
+      "type": "string",
+      "label": {
+        "zh": "导师工号",
+        "en": "Supervisor IDs"
+      },
+      "description": "Enter supervisor NIP numbers, one per line."
+    },
+    "program_head": {
+      "type": "string",
+      "label": {
+        "zh": "专业负责人",
+        "en": "Program coordinator"
+      },
+      "description": "Enter program coordinator name."
+    },
+    "head_id": {
+      "type": "string",
+      "label": {
+        "zh": "负责人编号",
+        "en": "Coordinator ID"
+      },
+      "description": "Enter program coordinator NIP number."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "numbering_mode": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure/table numbering"
+      },
+      "description": "Select sequential or chapter-based numbering, as permitted by the university.",
+      "default": "chapter",
+      "setup": true,
+      "options": [
+        "chapter",
+        "sequential"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        },
+        "sequential": {
+          "zh": "连续",
+          "en": "Sequential"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "approval",
+    "originality",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abstract-other",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "ai-logbook"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_id",
+      "program_head",
+      "head_id",
+      "approval_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "originality",
+      "acknowledgements",
+      "ai-logbook"
+    ]
+  }
+}

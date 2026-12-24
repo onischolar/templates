@@ -1,0 +1,164 @@
+{
+  "id": "ajou-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "亚洲大学硕士／博士学位论文",
+    "en": "Ajou University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国亚洲大学一般大学院韩文硕博学位论文。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s and doctoral theses at Ajou University Graduate School. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "대학원 학위청구논문 작성 지침 (2026-09-22; 2027 February submission)",
+    "url": "https://www.ajou.ac.kr/mobility/board/notice_new.do?articleNo=376370&mode=view"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s or doctoral thesis format.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位领域",
+        "en": "Degree field"
+      },
+      "description": "Enter the exact Korean degree discipline, e.g. 공학 or 경영학.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official department and optional major as recorded by the university.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the supervisor’s name.",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "description": "Enter the degree conferral month and year in Korean.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English thesis title."
+    },
+    "heading_scheme": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Heading numbering"
+      },
+      "description": "Choose the Korean chapter/section or Roman and alphabetic heading system.",
+      "setup": true,
+      "options": [
+        "korean",
+        "roman"
+      ],
+      "optionLabels": {
+        "korean": {
+          "zh": "章、节",
+          "en": "Korean chapter and section"
+        },
+        "roman": {
+          "zh": "罗马字母",
+          "en": "Roman and alphabetic"
+        }
+      },
+      "default": "korean"
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter the chair and other examiners, one per line; the signed approval sheet is submitted separately."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select 200% Hangul or 1.5-line Word format as permitted by the guide.",
+      "setup": true,
+      "options": [
+        "2.0",
+        "1.5"
+      ],
+      "optionLabels": {
+        "2.0": {
+          "zh": "200%",
+          "en": "200%"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "2.0"
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

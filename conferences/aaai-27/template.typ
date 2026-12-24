@@ -34,11 +34,17 @@
   show link: it=>it.body
   set heading(outlined:false,numbering:if meta.at("aaai_number_sections",default:false) {"1.1."} else {none})
   show heading: set text(size:12pt,weight:"bold")
-  show heading: set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:1): set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:2): set par(first-line-indent:0pt,justify:false)
   show heading: set block(above:10pt,below:4pt,sticky:true)
   show heading.where(level:1): set align(center)
   show heading.where(level:2): set text(size:10pt)
-  show heading.where(level:3): set text(size:10pt)
+  let run-title(it)={
+    let t=if it.body.fields().at("text",default:"").ends-with("."){it.body}else{[#it.body.]}
+    [#text(size:10pt,weight:"bold",t)#h(1em)]
+  }
+  show heading.where(level:3):run-title
+  show heading.where(level:4):run-title
   show quote.where(block:true): q=>block(inset:(x:10pt),{q.body;if q.attribution!=none {align(right,[— #q.attribution])}})
   set math.equation(numbering:"(1)")
   show ref: it=>context {
@@ -46,7 +52,7 @@
     if e==none {it}
     else if e.func()==math.equation {numbering(e.numbering,..counter(math.equation).at(e.location()))}
     else if e.func()==figure and e.numbering!=none {[#e.supplement #numbering(e.numbering,..counter(figure.where(kind:e.kind)).at(e.location()))]}
-    else if e.func()==heading {if e.numbering==none {e.body} else {[Section #numbering(e.numbering,..counter(heading).at(e.location()))]}}
+    else if e.func()==heading {if e.numbering==none or e.level>=3 {link(e.location(),e.body)} else {[Section #numbering(e.numbering,..counter(heading).at(e.location()))]}}
     else {it}
   }
   set table(inset:(x:3.5pt,y:3pt),stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}))
@@ -161,10 +167,10 @@
   if "code-data-links" in slots {
     block({set par(first-line-indent:0pt,hanging-indent:10pt,spacing:2pt,justify:false);slots.at("code-data-links")})
   }
-  slots.body
+  oni-run-in-headings(slots.body,levels:(3,4))
   let sec(h,k,private:false)=if k in slots and (not private or not blind) {heading(numbering:none,h);slots.at(k)}
   if "appendix" in slots {
-    counter(heading).update(0);set heading(numbering:"A.1");slots.appendix
+    counter(heading).update(0);set heading(numbering:"A.1");oni-run-in-headings(slots.appendix,levels:(3,4))
   }
   place.flush()
   sec([Ethical Statement],"ethics-statement")

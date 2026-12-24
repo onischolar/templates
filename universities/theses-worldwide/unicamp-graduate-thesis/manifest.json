@@ -1,0 +1,310 @@
+{
+  "id": "unicamp-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "坎皮纳斯州立大学硕博士学位论文",
+    "en": "University of Campinas Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于坎皮纳斯州立大学葡萄牙语硕士和博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For Portuguese-language master’s dissertations and doctoral theses at the University of Campinas. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Instrução Normativa CCPG nº 06/2025, 11 Dec 2025; effective 2 Mar 2026, Annex I",
+    "url": "https://prpg.unicamp.br/wp-content/uploads/sites/10/2025/12/IN-CCPG-6_2025_Completa_assinada_dez_2025.pdf"
+  },
+  "slotOrder": [
+    "catalogue-card",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abstract-third",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "discussion",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "annex"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Select the degree wording and gender used by your programme.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ],
+      "optionLabels": {
+        "Mestre": {
+          "zh": "硕士（阳性）",
+          "en": "Master (masc.)"
+        },
+        "Mestra": {
+          "zh": "硕士（阴性）",
+          "en": "Master (fem.)"
+        },
+        "Doutor": {
+          "zh": "博士（阳性）",
+          "en": "Doctor (masc.)"
+        },
+        "Doutora": {
+          "zh": "博士（阴性）",
+          "en": "Doctor (fem.)"
+        }
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Academic unit"
+      },
+      "description": "Academic unit in full with acronym, e.g. Faculdade de Educação (FE).",
+      "default": "",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree field"
+      },
+      "description": "Official degree field, e.g. Educação.",
+      "default": "",
+      "setup": true
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Research concentration area, e.g. Engenharia de Construção Civil.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Academic title and full advisor name.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-advisor"
+      },
+      "description": "Academic title and full co-advisor name, if applicable.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "City of defence, e.g. Campinas.",
+      "default": "Campinas",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of deposit, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Choose Times-equivalent serif or Arial-equivalent sans as required by your programme.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Optional English translation of the Portuguese title.",
+      "default": "",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English descriptors separated by periods.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "Defence panel: name|institution per member, separated by semicolons. No signature is printed.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter only when known, e.g. 20/11/2026.",
+      "default": ""
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Programme"
+      },
+      "description": "Official graduate programme name, e.g. Educação.",
+      "default": "",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Text size"
+      },
+      "description": "Select a size permitted by your programme.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "chapter_size": {
+      "type": "string",
+      "label": {
+        "zh": "章标题字号",
+        "en": "Chapter title size"
+      },
+      "description": "Use body text size or 14 pt if approved.",
+      "default": "body",
+      "options": [
+        "body",
+        "14"
+      ],
+      "optionLabels": {
+        "body": {
+          "zh": "同正文",
+          "en": "Body size"
+        },
+        "14": {
+          "zh": "14磅",
+          "en": "14 pt"
+        }
+      }
+    },
+    "abstract_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "摘要行距",
+        "en": "Abstract spacing"
+      },
+      "description": "Select 1.5 or single spacing as permitted.",
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "1"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "1": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      }
+    },
+    "cotutelle": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养高校",
+        "en": "Cotutelle university"
+      },
+      "description": "Partner university and country, e.g. Université de Paris, France.",
+      "default": ""
+    },
+    "nature_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文培养信息",
+        "en": "English degree statement"
+      },
+      "description": "Optional English translation of the degree, unit and concentration wording.",
+      "default": ""
+    },
+    "third_abstract_title": {
+      "type": "string",
+      "label": {
+        "zh": "第三语摘要标题",
+        "en": "Third abstract title"
+      },
+      "description": "Title in the third language, e.g. RESUMEN.",
+      "default": "RESUMO EM UM TERCEIRO IDIOMA"
+    }
+  }
+}

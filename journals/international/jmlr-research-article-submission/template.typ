@@ -20,6 +20,7 @@
   show heading.where(level: 3): set text(style: "italic")
   show heading.where(level: 4): set text(weight: "regular", style: "italic")
   set figure.caption(position: bottom, separator: [: ])
+  show figure.where(kind:table): set figure.caption(position:bottom)
   show figure.caption: set par(first-line-indent: 0pt)
   set table(inset: (x: 2pt, y: 3pt))
   show table: set text(size: 9.5pt)

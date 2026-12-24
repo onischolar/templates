@@ -1,0 +1,238 @@
+{
+  "id": "unnes-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "三宝垄国立大学学位论文",
+    "en": "Universitas Negeri Semarang Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于三宝垄国立大学本科、硕士及博士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Universitas Negeri Semarang undergraduate theses, master’s theses and doctoral dissertations."
+  },
+  "reference": {
+    "label": "UNNES Rector Regulations 11/2025 (2024 undergraduate guide first revision) and 97/2024 (master’s and doctoral guide, 2026 official republication)",
+    "url": "https://jdih.unnes.ac.id/web/view/9f00f6de-e972-4506-a182-0683a5e13579"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Choose the final-project or graduate degree type.",
+      "setup": true,
+      "default": "Skripsi",
+      "options": [
+        "Skripsi",
+        "Tesis",
+        "Disertasi"
+      ],
+      "optionLabels": {
+        "Skripsi": {
+          "zh": "本科",
+          "en": "Undergraduate thesis"
+        },
+        "Tesis": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "Disertasi": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the student identification number (NIM).",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree designation, for example Sarjana Pendidikan.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official program name.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty or graduate school"
+      },
+      "description": "Enter the faculty or graduate school, including its official designation.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the completion year, e.g. 2026.",
+      "setup": true
+    },
+    "printing": {
+      "type": "string",
+      "label": {
+        "zh": "输出方式",
+        "en": "Output mode"
+      },
+      "description": "Electronic renders the title page; print includes the matching physical cover sheet.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子版",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "印刷版",
+          "en": "Print"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title for the English abstract."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter supervisor names and titles, one per line."
+    },
+    "advisor_id": {
+      "type": "string",
+      "label": {
+        "zh": "导师工号",
+        "en": "Supervisor IDs"
+      },
+      "description": "Enter supervisor NIP numbers, one per line."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Examining committee"
+      },
+      "description": "Enter committee names in the official order, one per line."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual defense date."
+    },
+    "defense_stage": {
+      "type": "string",
+      "label": {
+        "zh": "博士答辩阶段",
+        "en": "Doctoral defense stage"
+      },
+      "description": "Select the doctoral examination stage.",
+      "default": "Tertutup",
+      "options": [
+        "Seminar Hasil",
+        "Tertutup",
+        "Terbuka"
+      ],
+      "optionLabels": {
+        "Seminar Hasil": {
+          "zh": "成果研讨",
+          "en": "Results seminar"
+        },
+        "Tertutup": {
+          "zh": "闭门答辩",
+          "en": "Closed defense"
+        },
+        "Terbuka": {
+          "zh": "公开答辩",
+          "en": "Open defense"
+        }
+      }
+    },
+    "committee_ids": {
+      "type": "string",
+      "label": {
+        "zh": "委员工号",
+        "en": "Committee IDs"
+      },
+      "description": "Enter NIP numbers, one per committee member in the same order."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "advisor-approval",
+    "approval",
+    "originality",
+    "motto",
+    "dedication",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_id",
+      "committee",
+      "committee_ids",
+      "approval_date",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "originality",
+      "advisor-approval",
+      "approval",
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

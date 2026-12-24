@@ -1,0 +1,288 @@
+{
+  "id": "ataturk-social-sciences-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "阿塔图尔克大学社会科学研究生院学位论文",
+    "en": "Atatürk University Graduate School of Social Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于阿塔图尔克大学社会科学研究生院土耳其语硕士、博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses at Atatürk University Graduate School of Social Sciences."
+  },
+  "reference": {
+    "label": "SBE Tez Yazım Kılavuzu, Temmuz 2025 (29 July 2025 approval)",
+    "url": "https://birimler.atauni.edu.tr/sosyal-bilimler-enstitusu/wp-content/uploads/sites/798/2026/01/SBE-Tez-Yazim-Kilavuzu-Temmuz-2025.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official Anabilim Dalı.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Field of study"
+      },
+      "description": "Enter the official Bilim Dalı.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the academic title and complete name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title used in the English abstract.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of completion.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the optional second supervisor’s title and name."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual acceptance date."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Enter each member in the approved order as name | university | faculty, one person per line."
+    },
+    "table_size": {
+      "type": "string",
+      "label": {
+        "zh": "表文字号",
+        "en": "Table font size"
+      },
+      "description": "Use 12 pt normally; choose 10 or 9 for long or wide tables within the official rules.",
+      "default": "12",
+      "options": [
+        "12",
+        "10",
+        "9"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        },
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "9": {
+          "zh": "9磅",
+          "en": "9 pt"
+        }
+      }
+    },
+    "reference_mode": {
+      "type": "string",
+      "label": {
+        "zh": "引文排法",
+        "en": "Reference layout"
+      },
+      "description": "Choose the caption layout; also select APA 7 or İSNAD 2 in manuscript citation settings.",
+      "setup": true,
+      "default": "apa",
+      "options": [
+        "apa",
+        "isnad"
+      ],
+      "optionLabels": {
+        "apa": {
+          "zh": "APA 7",
+          "en": "APA 7"
+        },
+        "isnad": {
+          "zh": "İSNAD 2",
+          "en": "ISNAD 2"
+        }
+      }
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Print mode"
+      },
+      "description": "Select double-sided body only if the thesis exceeds 500 pages.",
+      "setup": true,
+      "default": "single",
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single-sided"
+        },
+        "double": {
+          "zh": "双面",
+          "en": "Double-sided"
+        }
+      }
+    },
+    "version": {
+      "type": "string",
+      "label": {
+        "zh": "提交方式",
+        "en": "Submission"
+      },
+      "description": "Electronic copy has no wet signatures; printed copy has signature spaces.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "paper"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子版",
+          "en": "Electronic"
+        },
+        "paper": {
+          "zh": "印刷版",
+          "en": "Printed"
+        }
+      }
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Director"
+      },
+      "description": "Enter the graduate school director’s current name and title."
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the date of your declaration."
+    },
+    "approval_vote": {
+      "type": "string",
+      "label": {
+        "zh": "表决结果",
+        "en": "Approval vote"
+      },
+      "description": "Enter the approved vote, e.g. oybirliği or oy çokluğu (3/2)."
+    },
+    "coadvisor_decision": {
+      "type": "string",
+      "label": {
+        "zh": "副导师决议",
+        "en": "Co-supervisor decision"
+      },
+      "description": "Enter the board appointment date and decision number."
+    },
+    "embargo": {
+      "type": "string",
+      "label": {
+        "zh": "延迟公开",
+        "en": "Embargo"
+      },
+      "description": "Enter the approved embargo terms only if applicable."
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "coadvisor",
+      "committee",
+      "defense_date",
+      "director",
+      "declaration_date",
+      "approval_vote",
+      "coadvisor_decision",
+      "embargo"
+    ],
+    "privateSlots": [
+      "approval",
+      "ethics",
+      "acknowledgements",
+      "funding",
+      "cv"
+    ]
+  },
+  "slotOrder": [
+    "approval",
+    "ethics",
+    "funding",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "cv"
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "granada-sciences-thesis",
+  "name": {
+    "zh": "格拉纳达大学学位论文（本硕理学院）",
+    "en": "University of Granada Thesis (Biology TFG / Applied Statistics TFM)"
+  },
+  "description": {
+    "zh": "适用于格拉纳达大学博士论文、生物学本科毕业论文和应用统计学硕士论文。OniScholar 制作的非官方模板。",
+    "en": "For Granada doctoral theses, Biology TFG, and Applied Statistics TFM. An unofficial template by OniScholar."
+  },
+  "lang": "es-ES",
+  "class": "thesis",
+  "category": "thesis",
+  "citationStyle": "plos",
+  "reference": {
+    "label": "UGR Biology TFG 2026–2027; Applied Statistics TFM regulations; doctoral deposit requirements",
+    "url": "https://grados.ugr.es/biologia/docencia/plan-estudios/trabajo-fin-grado-anual/guia-docente"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "copyright-declaration",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Select Biology TFG, Applied Statistics TFM, or doctoral thesis.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "生物学本科",
+          "en": "Biology undergraduate TFG"
+        },
+        "master": {
+          "zh": "应用统计学硕士",
+          "en": "Applied Statistics TFM"
+        },
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        }
+      }
+    },
+    "tfg_mode": {
+      "type": "string",
+      "label": {
+        "zh": "本科论文类别",
+        "en": "TFG modality"
+      },
+      "description": "Biology undergraduate project type.",
+      "default": "experimental",
+      "setup": true,
+      "options": [
+        "experimental",
+        "report",
+        "portfolio"
+      ],
+      "optionLabels": {
+        "experimental": {
+          "zh": "实验研究",
+          "en": "Experimental"
+        },
+        "report": {
+          "zh": "报告",
+          "en": "Report"
+        },
+        "portfolio": {
+          "zh": "能力档案",
+          "en": "Portfolio"
+        }
+      }
+    },
+    "code": {
+      "type": "string",
+      "label": {
+        "zh": "本科论文编号",
+        "en": "TFG code"
+      },
+      "description": "Biology TFG project code, for example 200-099.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Undergraduate academic year, for example 2026–2027.",
+      "default": "",
+      "setup": true
+    },
+    "portfolio_url": {
+      "type": "string",
+      "label": {
+        "zh": "档案证据链接",
+        "en": "Portfolio evidence URL"
+      },
+      "description": "Link to the submission containing portfolio evidence.",
+      "default": ""
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目",
+        "en": "Doctoral program"
+      },
+      "description": "Official doctoral program name.",
+      "default": "",
+      "setup": true
+    },
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Official doctoral school name, as applicable.",
+      "default": ""
+    },
+    "advisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Master’s or doctoral supervisors. Undergraduate supervisors are excluded in the submitted manuscript.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Master’s or doctoral submission date, for example Junio de 2027.",
+      "default": "",
+      "setup": true
+    }
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "id": "lmu-medizin-dissertation",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "elsevier-vancouver-no-et-al",
+  "name": {
+    "zh": "慕尼黑大学医学院博士学位论文",
+    "en": "LMU Munich Faculty of Medicine Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于慕尼黑大学医学院德语医学、牙医学、人类生物学和自然科学博士论文，含专著及论文合集型。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for German monographic and cumulative doctoral dissertations (Dr. med., Dr. med. dent., Dr. rer. biol. hum., Dr. rer. nat.) at LMU Munich’s Faculty of Medicine."
+  },
+  "reference": {
+    "label": "MMRS official dissertation structure and title pages; cumulative dissertation guidelines (28 October 2026)",
+    "url": "https://www.med.lmu.de/de/promotion/von-anmeldung-bis-zeugnis/wissenswertes-faqs/aufbau-einer-dissertation/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Doctoral degree"
+      },
+      "description": "Choose the German medical doctoral degree.",
+      "setup": true,
+      "default": "med",
+      "options": [
+        "med",
+        "dent",
+        "hum",
+        "nat"
+      ],
+      "optionLabels": {
+        "med": {
+          "zh": "医学博士",
+          "en": "Dr. med."
+        },
+        "dent": {
+          "zh": "牙医学博士",
+          "en": "Dr. med. dent."
+        },
+        "hum": {
+          "zh": "人类生物学博士",
+          "en": "Dr. rer. biol. hum."
+        },
+        "nat": {
+          "zh": "自然科学博士",
+          "en": "Dr. rer. nat."
+        }
+      }
+    },
+    "dissertation_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Dissertation type"
+      },
+      "description": "Monograph or cumulative dissertation according to the 2026 faculty regulation.",
+      "setup": true,
+      "default": "mono",
+      "options": [
+        "mono",
+        "cumulative"
+      ],
+      "optionLabels": {
+        "mono": {
+          "zh": "专著型",
+          "en": "Monograph"
+        },
+        "cumulative": {
+          "zh": "论文合集型",
+          "en": "Cumulative"
+        }
+      }
+    },
+    "data_collection": {
+      "type": "string",
+      "label": {
+        "zh": "数据采集地点",
+        "en": "Data collection"
+      },
+      "description": "Select internal LMU or external institute data collection.",
+      "setup": true,
+      "default": "internal",
+      "options": [
+        "internal",
+        "external"
+      ],
+      "optionLabels": {
+        "internal": {
+          "zh": "校内",
+          "en": "Internal"
+        },
+        "external": {
+          "zh": "校外",
+          "en": "External"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "科室",
+        "en": "Department"
+      },
+      "description": "Full German department name after “Aus dem” or “Aus der”.",
+      "setup": true
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "机构",
+        "en": "Institute"
+      },
+      "description": "Official institute or clinic name, required for external collection.",
+      "setup": true
+    },
+    "department_prefix": {
+      "type": "string",
+      "label": {
+        "zh": "冠词",
+        "en": "Department prefix"
+      },
+      "description": "Select the correct grammatical form of the German department name.",
+      "default": "dem",
+      "options": [
+        "dem",
+        "der"
+      ],
+      "optionLabels": {
+        "dem": {
+          "zh": "Aus dem",
+          "en": "Aus dem"
+        },
+        "der": {
+          "zh": "Aus der",
+          "en": "Aus der"
+        }
+      }
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Place of birth"
+      },
+      "description": "City and country as required by the official cover.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Four-digit publication year, for example 2026.",
+      "setup": true
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "机构负责人",
+        "en": "Institute director"
+      },
+      "description": "Title and name of the director for Dr. rer. nat. dissertations."
+    },
+    "first_reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "第一评阅人",
+        "en": "First reviewer"
+      },
+      "description": "Title and full name of the first reviewer or supervisor."
+    },
+    "second_reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "第二评阅人",
+        "en": "Second reviewer"
+      },
+      "description": "Title and full name of the second reviewer."
+    },
+    "third_reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "第三评阅人",
+        "en": "Third reviewer"
+      },
+      "description": "Title and full name of a third reviewer, if appointed."
+    },
+    "other_reviewers": {
+      "type": "string",
+      "label": {
+        "zh": "其他评阅人",
+        "en": "Other reviewers"
+      },
+      "description": "Additional reviewer names, one per line."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Title and full name of the dean at the date of approval."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Date of oral examination, e.g. 12. Dezember 2026."
+    },
+    "sign_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署地点日期",
+        "en": "Place and date"
+      },
+      "description": "Place and date for the affidavit signature."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "publications",
+    "contribution",
+    "body",
+    "main-publications",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "declaration",
+    "biography",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateFields": [
+      "birthplace",
+      "director",
+      "first_reviewer",
+      "second_reviewer",
+      "third_reviewer",
+      "other_reviewers",
+      "dean",
+      "defense_date",
+      "sign_date",
+      "department",
+      "institute"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "biography",
+      "publications",
+      "contribution",
+      "main-publications",
+      "ai-declaration"
+    ]
+  }
+}

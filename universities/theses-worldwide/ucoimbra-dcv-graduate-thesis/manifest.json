@@ -1,0 +1,157 @@
+{
+  "id": "ucoimbra-dcv-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-PT",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "科英布拉大学生命科学系硕博士学位论文",
+    "en": "Universidade de Coimbra Life Sciences Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于科英布拉大学科学与技术学院生命科学系硕士和博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For master’s dissertations and doctoral theses in the Department of Life Sciences, Faculty of Sciences and Technology, Universidade de Coimbra. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "DCV Teses de Doutoramento (March 2024), current 2025/2026 master’s rules, UC central academic cover models",
+    "url": "https://www.uc.pt/site/assets/files/1026060/elaboracao_da_tese_de_doutoramento_dcv.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s dissertation or doctoral thesis cover.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位项目",
+        "en": "Programme"
+      },
+      "description": "Full official name of the master’s or doctoral programme.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full name and academic title of the supervisor.",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name and title of the co-supervisor."
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Enter month and year in the manuscript language, e.g. Julho de 2026.",
+      "setup": true
+    },
+    "speciality": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Speciality"
+      },
+      "description": "Official branch or speciality of the degree programme."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter a subtitle if applicable."
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Enter the number if the thesis occupies multiple volumes."
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页脚短标题",
+        "en": "Running title"
+      },
+      "description": "Short title used in the footer of the thesis pages."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Enter five Portuguese keywords, each up to 30 characters."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter five English keywords, each up to 30 characters."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "title-logo",
+    "funding",
+    "dedication",
+    "acknowledgements",
+    "contributions",
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "annex"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "cosupervisor"
+    ],
+    "privateSlots": [
+      "funding",
+      "dedication",
+      "acknowledgements",
+      "contributions"
+    ]
+  }
+}

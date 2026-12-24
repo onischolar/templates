@@ -1,0 +1,217 @@
+{
+  "id": "chungnam-national-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "nature",
+  "name": {
+    "zh": "忠南大学硕士／博士学位论文",
+    "en": "Chungnam National University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国忠南大学韩文硕博学位论文。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s and doctoral theses at Chungnam National University. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "2026-09-21 석사·박사 학위논문 작성요령 and 국문 석·박사 서식",
+    "url": "https://geo.cnu.ac.kr/notice/?board_page=3&vid=1222"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s or doctoral thesis format.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位领域",
+        "en": "Degree field"
+      },
+      "description": "Enter the official Korean degree field (e.g. 교육학 or 공학).",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official department and optional major as recorded by the university.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the supervisor’s name.",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "description": "Enter the conferral month and year, e.g. 2027년 2월.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English thesis title.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter the chair and members, one name per line. Do not simulate signatures."
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the department’s official English name."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the submission month and year, e.g. 2026년 10월."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the approval month and year, e.g. 2026년 12월."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English advisor"
+      },
+      "description": "Enter the advisor’s name in English."
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位",
+        "en": "English degree"
+      },
+      "description": "Enter the official English degree name, e.g. Master of Education."
+    },
+    "conferral_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文授予年月",
+        "en": "English conferral date"
+      },
+      "description": "Enter the conferral month and year in English, e.g. February 2027."
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸型",
+        "en": "Paper size"
+      },
+      "description": "Select the guide B5, Word B5 or A4 paper format.",
+      "setup": true,
+      "default": "b5",
+      "options": [
+        "b5",
+        "word-b5",
+        "a4"
+      ],
+      "optionLabels": {
+        "b5": {
+          "zh": "B5（190×260）",
+          "en": "B5 (190 × 260 mm)"
+        },
+        "word-b5": {
+          "zh": "B5（182×257）",
+          "en": "B5 (182 × 257 mm)"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科类型",
+        "en": "Discipline"
+      },
+      "description": "Select the science or humanities presentation. Humanities may use Chicago notes as the citation style.",
+      "setup": true,
+      "default": "science",
+      "options": [
+        "science",
+        "humanities"
+      ],
+      "optionLabels": {
+        "science": {
+          "zh": "自然科学",
+          "en": "Natural science"
+        },
+        "humanities": {
+          "zh": "人文社科",
+          "en": "Humanities and social sciences"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract-en",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en",
+      "committee"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

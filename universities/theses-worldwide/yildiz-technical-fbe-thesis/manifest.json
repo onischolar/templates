@@ -1,0 +1,239 @@
+{
+  "id": "yildiz-technical-fbe-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "伊尔迪兹理工大学自然科学研究生院学位论文",
+    "en": "Yıldız Technical University Graduate School of Science and Engineering Thesis"
+  },
+  "description": {
+    "zh": "适用于伊尔迪兹理工大学自然科学研究生院硕士、博士土耳其语学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses at Yıldız Technical University, Graduate School of Science and Engineering."
+  },
+  "reference": {
+    "label": "Fen Bilimleri Enstitüsü Tez Yazım Kılavuzu, 12 January 2026; Word format updated 24 February 2026",
+    "url": "https://fbe.yildiz.edu.tr/sites/fbe.yildiz.edu.tr/media/files/YTU%20FBE%20Tez%20Yazim%20Kilavuzu-12_01_2026.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official department name.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s academic title and full name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the full title for the English abstract.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the full title/name of the optional co-supervisor."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual defense date."
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Program"
+      },
+      "description": "Enter the official Turkish program name.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学科",
+        "en": "Department in English"
+      },
+      "description": "Enter the official English department name.",
+      "setup": true
+    },
+    "date_month": {
+      "type": "string",
+      "label": {
+        "zh": "答辩月份",
+        "en": "Defense month"
+      },
+      "description": "Enter the Turkish month and year, e.g. Aralık 2026.",
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "Supervisor in English"
+      },
+      "description": "Enter the advisor’s academic title and name in English."
+    },
+    "coadvisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文第二导师",
+        "en": "Co-advisor in English"
+      },
+      "description": "Enter the co-advisor’s title and name in English."
+    },
+    "coadvisor_institution": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师单位",
+        "en": "Co-advisor institution"
+      },
+      "description": "Enter the co-advisor’s actual university or institution."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评委",
+        "en": "Committee"
+      },
+      "description": "Enter names and institutions on one line per member, separated by a vertical bar. Preserve the official committee order."
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI使用",
+        "en": "Generative AI use"
+      },
+      "description": "Choose the truthful declaration. For AI use, enter the tools and purposes in the corresponding fields.",
+      "setup": true,
+      "default": "undecided",
+      "options": [
+        "undecided",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "undecided": {
+          "en": "Not yet declared",
+          "zh": "未声明"
+        },
+        "no": {
+          "en": "No generative AI",
+          "zh": "未使用"
+        },
+        "yes": {
+          "en": "Generative AI used",
+          "zh": "已使用"
+        }
+      }
+    },
+    "ai_tools": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具及版本",
+        "en": "AI tools and versions"
+      },
+      "description": "List the actual generative AI tools and versions used."
+    },
+    "ai_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "AI用途",
+        "en": "AI purposes"
+      },
+      "description": "State the real uses, e.g. language editing or data visualization."
+    },
+    "verdict": {
+      "type": "string",
+      "label": {
+        "zh": "答辩决议",
+        "en": "Defense verdict"
+      },
+      "description": "Enter the actual committee decision, e.g. oybirliği or oy çokluğu."
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "advisor_en",
+      "coadvisor",
+      "coadvisor_en",
+      "coadvisor_institution",
+      "committee",
+      "defense_date",
+      "verdict",
+      "ai_use",
+      "ai_tools",
+      "ai_purpose"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "funding",
+      "dedication",
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "funding",
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "maps",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications"
+  ]
+}

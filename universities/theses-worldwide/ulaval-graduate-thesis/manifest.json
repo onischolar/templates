@@ -1,0 +1,213 @@
+{
+  "id": "ulaval-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-CA",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "拉瓦尔大学硕士及博士学位论文",
+    "en": "Université Laval Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于拉瓦尔大学研究型硕士、博士、双学位及联合培养论文。OniScholar 非官方模板。",
+    "en": "For research master’s, doctoral, dual-degree and cotutelle theses at Université Laval. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "FESP Guide September 2026; material rules summary 15 July 2026 and six official Word gabarits",
+    "url": "https://www.fesp.ulaval.ca/memoires-et-theses/regles-de-presentation"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose the standard, cotutelle or dual-degree type.",
+      "setup": true,
+      "default": "doctor",
+      "options": [
+        "doctor",
+        "master",
+        "cotutelle",
+        "dual-master"
+      ],
+      "optionLabels": {
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorat"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Maîtrise"
+        },
+        "cotutelle": {
+          "zh": "联合培养博士",
+          "en": "Cotutelle doctorate"
+        },
+        "dual-master": {
+          "zh": "双学位硕士",
+          "en": "Dual-degree master"
+        }
+      }
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张类型",
+        "en": "Paper size"
+      },
+      "description": "Choose Letter; A4 is permitted only for doctoral cotutelle.",
+      "setup": true,
+      "default": "letter",
+      "options": [
+        "letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "letter": {
+          "zh": "Letter",
+          "en": "Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Enter an optional subtitle."
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the programme name for cotutelle or dual degree.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Major"
+      },
+      "description": "Enter the major if applicable."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor name.",
+      "setup": true
+    },
+    "joint_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Partner supervisor"
+      },
+      "description": "Enter the cotutelle or dual-degree supervisor."
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the first co-supervisor, if applicable."
+    },
+    "coadvisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二共同导师",
+        "en": "Second co-supervisor"
+      },
+      "description": "Enter a second co-supervisor, if applicable."
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner university"
+      },
+      "description": "Enter the university of the dual-degree supervisor."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter keywords in English if provided."
+    },
+    "ai_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "生成式AI声明",
+        "en": "Generative AI declaration"
+      },
+      "description": "State your actual use of generative AI or non-use. This declaration in the foreword is mandatory since January 2026."
+    },
+    "bib_position": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献位置",
+        "en": "Bibliography position"
+      },
+      "description": "Choose bibliography before or after appendices as required by your discipline.",
+      "default": "before",
+      "options": [
+        "before",
+        "after"
+      ],
+      "optionLabels": {
+        "before": {
+          "zh": "附录前",
+          "en": "Before appendices"
+        },
+        "after": {
+          "zh": "附录后",
+          "en": "After appendices"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "dedication",
+    "epigraph",
+    "acknowledgements",
+    "foreword",
+    "data_statement",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "coadvisor2",
+      "joint_advisor",
+      "partner"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

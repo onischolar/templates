@@ -1,0 +1,198 @@
+{
+  "id": "binus-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "建国大学学位论文",
+    "en": "BINUS University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于建国大学管理学本科、研究生院及会计学院硕士、计算机科学博士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for BINUS Management undergraduate, BGP/SOA master’s and DCS doctoral theses."
+  },
+  "reference": {
+    "label": "BBS Management Skripsi (2020 v1 rev1); BGP/SOA Tesis 2024/2025; DCS Pedoman Disertasi (2022)",
+    "url": "https://mti.binus.ac.id/files/2025/06/Panduan-Penulisan-PreTesis-dan-Tesis-Semester-Ganjil-20242025.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "S1 Management (select APA 6); S2 BGP/SOA (APA); S3 DCS (select Elsevier Harvard in citation settings).",
+      "setup": true,
+      "default": "S2",
+      "options": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "optionLabels": {
+        "S1": {
+          "zh": "本科",
+          "en": "Bachelor’s"
+        },
+        "S2": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "S3": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter student IDs in author order, one per line for undergraduate groups.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official program name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the completion year, e.g. 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter supervisor names and titles, one per line."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree name, e.g. Sarjana Pendidikan.",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter the signing city, e.g. Jakarta."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English translation of the thesis title."
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "学期",
+        "en": "Semester"
+      },
+      "description": "Enter the undergraduate semester and academic year, e.g. Ganjil 2026/2027."
+    },
+    "advisor_id": {
+      "type": "string",
+      "label": {
+        "zh": "导师编号",
+        "en": "Supervisor codes"
+      },
+      "description": "Enter supervisor codes, one per line matching supervisor names."
+    },
+    "program_head": {
+      "type": "string",
+      "label": {
+        "zh": "专业负责人",
+        "en": "Program head"
+      },
+      "description": "Enter the official program head’s name."
+    },
+    "faculty_type": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学院",
+        "en": "Master’s school"
+      },
+      "description": "Select the graduate program or accounting school.",
+      "default": "BGP",
+      "options": [
+        "BGP",
+        "SOA"
+      ],
+      "optionLabels": {
+        "BGP": {
+          "zh": "研究生院",
+          "en": "BINUS Graduate Program"
+        },
+        "SOA": {
+          "zh": "会计学院",
+          "en": "School of Accounting"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "originality",
+    "approval",
+    "examination",
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "approval_date",
+      "advisor_id",
+      "program_head"
+    ],
+    "privateSlots": [
+      "approval",
+      "originality",
+      "dedication",
+      "acknowledgements",
+      "examination",
+      "copyright",
+      "biography"
+    ]
+  }
+}

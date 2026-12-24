@@ -1,0 +1,168 @@
+{
+  "id": "tohoku-information-sciences-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "东北大学信息科学硕博学位论文",
+    "en": "Tohoku University Information Sciences Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于东北大学大学院信息科学研究科硕士和博士学位论文，支持日英稿件及审查版／公开版。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Japanese and English master’s and doctoral theses, Graduate School of Information Sciences, Tohoku University."
+  },
+  "reference": {
+    "label": "GSIS November 2026 submission instructions for March 2027, official October 2025 back covers, and repository thesis specimens",
+    "url": "https://www.is.tohoku.ac.jp/jp/forstudents/completion/thesis.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "copy_version": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版本",
+        "en": "Copy version"
+      },
+      "description": "Choose review copy with personal information, or public copy without private details.",
+      "setup": true,
+      "default": "public",
+      "options": [
+        "public",
+        "review"
+      ],
+      "optionLabels": {
+        "public": {
+          "zh": "公开版",
+          "en": "Public"
+        },
+        "review": {
+          "zh": "审查版",
+          "en": "Review"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专攻",
+        "en": "Department"
+      },
+      "description": "Enter the department in Japanese, e.g. System Information Sciences.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter your official student number. Hidden in the public and blind copies.",
+      "setup": true
+    },
+    "degree_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Degree date"
+      },
+      "description": "Enter the degree date if no full academic history is supplied. Review copy only."
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the advising professor’s full name and academic title."
+    },
+    "thesis_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "论文指导教师",
+        "en": "Thesis advisor"
+      },
+      "description": "Enter an additional thesis advisor only if different from the supervisor."
+    },
+    "chief_examiner": {
+      "type": "string",
+      "label": {
+        "zh": "主査",
+        "en": "Chief examiner"
+      },
+      "description": "Enter the full name and academic title of the chief examiner."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "審查委员",
+        "en": "Committee"
+      },
+      "description": "Enter other examiners separated by semicolons, up to six."
+    },
+    "name_kana": {
+      "type": "string",
+      "label": {
+        "zh": "姓名假名",
+        "en": "Name reading"
+      },
+      "description": "Enter the kana reading of your name, if applicable. Review copy only."
+    },
+    "birth_date": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期",
+        "en": "Date of birth"
+      },
+      "description": "Enter the date of birth in the required calendar. Review copy only."
+    },
+    "domicile": {
+      "type": "string",
+      "label": {
+        "zh": "本籍",
+        "en": "Permanent domicile"
+      },
+      "description": "Enter the prefecture of permanent domicile, if applicable. Review copy only."
+    },
+    "nationality": {
+      "type": "string",
+      "label": {
+        "zh": "国籍",
+        "en": "Nationality"
+      },
+      "description": "Enter nationality if applicable. Review copy only."
+    },
+    "academic_history": {
+      "type": "string",
+      "label": {
+        "zh": "学历经历",
+        "en": "Academic history"
+      },
+      "description": "Enter entries as date | event, separated by semicolons, starting with undergraduate entrance. Review copy only."
+    }
+  },
+  "requires": "0.18.4"
+}

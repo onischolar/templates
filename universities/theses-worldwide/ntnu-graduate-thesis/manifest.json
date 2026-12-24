@@ -1,0 +1,290 @@
+{
+  "id": "ntnu-graduate-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "國立臺灣師範大學碩博士學位論文",
+    "en": "National Taiwan Normal University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於國立臺灣師範大學碩博論文及學位報告。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s theses, doctoral dissertations and degree reports at National Taiwan Normal University."
+  },
+  "reference": {
+    "label": "國立臺灣師範大學論文封面、裝訂及頁碼格式（教務處2022-08-15現行）",
+    "url": "https://www.aa.ntnu.edu.tw/zh_tw/Forms/graduate01/Grades01/%E8%AB%96%E6%96%87%E5%B0%81%E9%9D%A2-%E8%A3%9D%E8%A8%82%E5%8F%8A%E9%A0%81%E7%A2%BC%E6%A0%BC%E5%BC%8F-Thesis-Cover-Order-and-Numbering-89206349"
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "Choose the degree thesis or report category approved by your program.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor",
+        "technical",
+        "written",
+        "practice"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "technical": {
+          "zh": "技術報告",
+          "en": "Technical Report"
+        },
+        "written": {
+          "zh": "書面報告",
+          "en": "Written Report"
+        },
+        "practice": {
+          "zh": "專業實務報告",
+          "en": "Professional Practice Report"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the official department or degree program name in the manuscript language.",
+      "setup": true
+    },
+    "department-translation": {
+      "type": "string",
+      "label": {
+        "zh": "系所譯名",
+        "en": "Department translation"
+      },
+      "description": "Enter the department or program in the other language.",
+      "setup": true
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the manuscript language.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the other language.",
+      "setup": true
+    },
+    "heading-style": {
+      "type": "string",
+      "label": {
+        "zh": "節次編號",
+        "en": "Section numbering"
+      },
+      "description": "Choose decimal numbering or Traditional Chinese section labels.",
+      "default": "chinese",
+      "options": [
+        "decimal",
+        "chinese"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "數字",
+          "en": "Decimal"
+        },
+        "chinese": {
+          "zh": "中文節次",
+          "en": "Chinese section labels"
+        }
+      }
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "For English theses, enter Chinese keywords separated by Chinese list commas."
+    },
+    "output-mode": {
+      "type": "string",
+      "label": {
+        "zh": "輸出用途",
+        "en": "Output type"
+      },
+      "description": "Digital: title page only. Print: duplicate cover, binding blank pages and supplied signed forms.",
+      "setup": false,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子論文",
+          "en": "Electronic manuscript"
+        },
+        "print": {
+          "zh": "紙本裝訂",
+          "en": "Printed binding"
+        }
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "學院",
+        "en": "College"
+      },
+      "description": "Enter the official college name in the manuscript language.",
+      "setup": true
+    },
+    "college-translation": {
+      "type": "string",
+      "label": {
+        "zh": "學院譯名",
+        "en": "College translation"
+      },
+      "description": "Enter the official college name in the other language.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "學程班別",
+        "en": "Continuing education program"
+      },
+      "description": "For a continuing education degree only, enter the official program name.",
+      "setup": false
+    },
+    "program-translation": {
+      "type": "string",
+      "label": {
+        "zh": "班別譯名",
+        "en": "Program translation"
+      },
+      "description": "For a continuing education degree only, enter the other-language name.",
+      "setup": false
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Publication month"
+      },
+      "description": "Enter the publication month as YYYY-MM, e.g. 2026-06.",
+      "setup": true
+    },
+    "body-size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字級",
+        "en": "Body font size"
+      },
+      "description": "Choose your department’s body text size; the 2026 Industrial Education guide uses 13 pt.",
+      "setup": false,
+      "default": "13",
+      "options": [
+        "12",
+        "13",
+        "14"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        },
+        "13": {
+          "zh": "13 pt",
+          "en": "13 pt"
+        },
+        "14": {
+          "zh": "14 pt",
+          "en": "14 pt"
+        }
+      }
+    },
+    "figure-caption-position": {
+      "type": "string",
+      "label": {
+        "zh": "圖題位置",
+        "en": "Figure caption position"
+      },
+      "description": "Choose the position required by your department; the 2026 Industrial Education sample uses above.",
+      "default": "above",
+      "options": [
+        "above",
+        "below"
+      ],
+      "optionLabels": {
+        "above": {
+          "zh": "圖上",
+          "en": "Above figure"
+        },
+        "below": {
+          "zh": "圖下",
+          "en": "Below figure"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "authorization",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation"
+    ],
+    "privateSlots": [
+      "authorization",
+      "approval",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

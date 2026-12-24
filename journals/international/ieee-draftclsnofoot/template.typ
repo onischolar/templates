@@ -50,17 +50,7 @@
   }
   show heading.where(depth:4):it=>context{
     let n=counter(heading).at(it.location())
-    text(size:12*bp,weight:"regular",style:"italic",[#nums(..n) #it.body: ])
-  }
-  let nodes(c)=if c.has("children"){c.children}else{(c,)}
-  let run(c)={
-    let skip=false
-    for x in nodes(c){
-      let run-in=x.func()==heading and (x.depth==3 or x.depth==4)
-      if run-in{parbreak();v(8.9*bp);if x.depth==4{h(12*bp)};x;skip=true}
-      else if skip and (x.func()==parbreak or x.func()==linebreak){none}
-      else{x;skip=false}
-    }
+    [#h(12*bp)#text(size:12*bp,weight:"regular",style:"italic",[#nums(..n) #it.body: ])]
   }
   set math.equation(numbering:"(1)",number-align:end)
   set figure.caption(separator:[. ])
@@ -121,8 +111,8 @@
   })
   if abstracts.len()>0{frontpart([Abstract],abstracts.join(parbreak()),if authors.len()>0{73*bp}else{50*bp})}
   if terms.len()>0{frontpart([Index Terms],terms.join(", ")+".",26*bp)}
-  run(slots.body)
-  if "appendix" in slots{heading(numbering:none)[Appendix];run(slots.appendix)}
+  oni-run-in-headings(slots.body,levels:(3,4))
+  if "appendix" in slots{heading(numbering:none)[Appendix];oni-run-in-headings(slots.appendix,levels:(3,4))}
   if not blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgment];slots.acknowledgements}
   if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:9*bp,leading:6.7*bp,entry-spacing:0pt)}
 }

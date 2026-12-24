@@ -1,0 +1,321 @@
+{
+  "id": "bmstu-thesis",
+  "name": {
+    "zh": "莫斯科鲍曼国立技术大学学位论文",
+    "en": "Bauman Moscow State Technical University Thesis"
+  },
+  "description": {
+    "zh": "莫斯科鲍曼国立技术大学本科、专家、硕士及科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Bauman Moscow State Technical University bachelor’s, specialist, master’s and research-degree theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008-numeric-alphabetical",
+  "reference": {
+    "label": "Order 02.01-02/811, 26 Dec 2024, 01-01-ПЛ-016 01-2024; dissertation council requirements and GOST 7.0.11-2011",
+    "url": "https://mf.bmstu.ru/assets/info/uu/ot/norm_docs/docs/1557_Polozhenie%20o%20VKR.pdf"
+  },
+  "slotOrder": [
+    "assignment",
+    "schedule",
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "glossary",
+    "bibliography",
+    "illustrations",
+    "appendix",
+    "abstract-cover-verso",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the applicable degree.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "specialist",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "specialist": {
+          "zh": "专家学位",
+          "en": "Specialist"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        }
+      }
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Bachelor, Specialist and Master may choose serif or sans serif.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif (Times style)"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif (Arial style)"
+        }
+      }
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the faculty as supplied by your department.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the department as supplied by your department.",
+      "default": "",
+      "setup": true
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Group"
+      },
+      "description": "Enter the group as supplied by your department.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor as supplied by your department.",
+      "default": "",
+      "setup": true
+    },
+    "consultant": {
+      "type": "string",
+      "label": {
+        "zh": "顾问",
+        "en": "Consultant"
+      },
+      "description": "Enter the consultant as supplied by your department.",
+      "default": "",
+      "setup": false
+    },
+    "consultant_2": {
+      "type": "string",
+      "label": {
+        "zh": "第二顾问",
+        "en": "Second consultant"
+      },
+      "description": "Enter the second consultant as supplied by your department.",
+      "default": "",
+      "setup": false
+    },
+    "norm_controller": {
+      "type": "string",
+      "label": {
+        "zh": "格式审核员",
+        "en": "Format reviewer"
+      },
+      "description": "Enter the format reviewer as supplied by your department.",
+      "default": "",
+      "setup": false
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Specialty"
+      },
+      "description": "Enter the specialty as supplied by your department.",
+      "default": "",
+      "setup": false
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类",
+        "en": "Field of science"
+      },
+      "description": "Enter the Russian adjectival field, e.g. технических.",
+      "default": "технических",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year as supplied by your department.",
+      "default": "2027",
+      "setup": true
+    },
+    "abstract_label": {
+      "type": "string",
+      "label": {
+        "zh": "摘要标题",
+        "en": "Abstract title"
+      },
+      "description": "Select the undergraduate title specified by your department.",
+      "default": "abstract",
+      "setup": false,
+      "options": [
+        "abstract",
+        "referat"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "摘要",
+          "en": "Аннотация"
+        },
+        "referat": {
+          "zh": "研究摘要",
+          "en": "Реферат"
+        }
+      }
+    },
+    "title_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄语题名",
+        "en": "Russian title"
+      },
+      "description": "For approved foreign-language research theses, enter the required Russian cover title.",
+      "default": "",
+      "setup": false
+    },
+    "author_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄语姓名",
+        "en": "Russian author name"
+      },
+      "description": "Enter the russian author name as supplied by your department.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄语导师",
+        "en": "Russian supervisor"
+      },
+      "description": "Enter the russian supervisor as supplied by your department.",
+      "default": "",
+      "setup": false
+    },
+    "specialty_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄语专业",
+        "en": "Russian specialty"
+      },
+      "description": "Enter the russian specialty as supplied by your department.",
+      "default": "",
+      "setup": false
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "description": "Select English only when approved by the research dissertation council.",
+      "default": "ru",
+      "setup": false,
+      "options": [
+        "ru",
+        "en"
+      ],
+      "optionLabels": {
+        "ru": {
+          "zh": "俄语",
+          "en": "Russian"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出",
+        "en": "Output"
+      },
+      "description": "Research degree: select separate author abstract when preparing it.",
+      "default": "thesis",
+      "setup": false,
+      "options": [
+        "thesis",
+        "referat"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis"
+        },
+        "referat": {
+          "zh": "博士摘要",
+          "en": "Dissertation abstract"
+        }
+      }
+    },
+    "science_branch_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学科门类",
+        "en": "Field of science (English)"
+      },
+      "description": "Enter the English field, e.g. Technical Sciences.",
+      "default": "Technical Sciences",
+      "setup": false
+    }
+  }
+}

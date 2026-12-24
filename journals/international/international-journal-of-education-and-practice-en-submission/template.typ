@@ -65,7 +65,16 @@
    }
    if ok(s("body")) and (front or authors.len()>0){pagebreak(weak:true)}
    set heading(numbering:none)
-   show heading:it=>B(T(it.body,w:if it.level<=2{"bold"}else{"regular"},sty:if it.level>1{"italic"}else{"normal"}),above:15.6pt,below:8pt,sticky:true)
+   show heading:it=>{
+     if it.level in (4,5) {
+       let end=if it.body.fields().at("text",default:"").ends-with("."){it.body}else{[#it.body.]}
+       T(end,w:"bold",sty:if it.level==5{"italic"}else{"normal"})
+       text(weight:"regular")[ ]
+     }else{
+       B(T(it.body,w:if it.level<=2{"bold"}else{"regular"},sty:if it.level>1{"italic"}else{"normal"}),above:15.6pt,below:8pt,sticky:true)
+     }
+   }
+   show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none{link(r.target,r.element.body)}else{r}
    show figure.where(kind:image):set figure(supplement:[Figure])
    show figure.where(kind:table):set figure(supplement:[Table])
    show figure.where(kind:image):set figure.caption(position:bottom)
@@ -85,7 +94,7 @@
    show table:it=>block(width:auto,inset:0pt,stroke:(bottom:.5pt),it)
    set footnote(numbering:"1")
    show footnote.entry:set text(size:10pt,top-edge:10pt)
-   if ok(s("body")){{set par(first-line-indent:(amount:1em,all:true));s("body")}}
+   if ok(s("body")){{set par(first-line-indent:(amount:1em,all:true));oni-run-in-headings(s("body"))}}
    if named{
       if ok(s("acknowledgements")){back([Acknowledgements]);s("acknowledgements")}
       disclosures()
@@ -95,6 +104,6 @@
       back([References])
       {render-bib((slots.at("bib_manual", default: none)),hanging-indent:18pt,leading:15.6pt,entry-spacing:0pt);if bib.len()>0{oni-bib-default(mode:"grid",entries:bib,hanging-indent:18pt,leading:15.6pt,entry-spacing:0pt)}}
    }
-   if ok(s("appendix")){pagebreak(weak:true);back([Appendix]);s("appendix")}
+   if ok(s("appendix")){pagebreak(weak:true);back([Appendix]);set par(first-line-indent:(amount:1em,all:true));oni-run-in-headings(s("appendix"))}
  }
 }

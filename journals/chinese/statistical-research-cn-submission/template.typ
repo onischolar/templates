@@ -33,32 +33,15 @@
   show heading.where(level:1):set align(center)
   show heading.where(level:2):set text(font:head,size:12pt)
   show heading.where(level:3):set text(font:cn,size:10.5pt)
-  let run-counter=counter("statistical-research-run-in")
-  let run-in(b)={
-    let seq=b.at("children",default:(b,))
-    let after=false
-    for x in seq{
-      if x.func()==heading{
-        let depth=x.at("level",default:x.at("depth",default:1))
-        if depth==4{
-          run-counter.step()
-          box(width:0pt,height:0pt,hide(x))
-          context [#run-counter.display("（1）") #x.body　]
-          if x.at("label",default:none)!=none{[#metadata(none)#x.label]}
-          after=true
-        }else{
-          if depth < 4{run-counter.update(0)}
-          x
-          after=false
-        }
-      }else if not (after and x.func()==parbreak){
-        x
-        after=false
-      }
-    }
+  show heading.where(level:4):h=>context {
+    text(weight:"regular", [#counter(heading).display(h.numbering) #h.body　])
   }
-  show heading:set par(first-line-indent:(amount:2em,all:true),leading:7.5pt,spacing:7.5pt)
-  show heading:set block(above:7pt,below:5pt,sticky:true)
+  show heading.where(level:1):set par(first-line-indent:(amount:2em,all:true),leading:7.5pt,spacing:7.5pt)
+  show heading.where(level:2):set par(first-line-indent:(amount:2em,all:true),leading:7.5pt,spacing:7.5pt)
+  show heading.where(level:3):set par(first-line-indent:(amount:2em,all:true),leading:7.5pt,spacing:7.5pt)
+  show heading.where(level:1):set block(above:7pt,below:5pt,sticky:true)
+  show heading.where(level:2):set block(above:7pt,below:5pt,sticky:true)
+  show heading.where(level:3):set block(above:7pt,below:5pt,sticky:true)
   set math.equation(numbering:"(1)",number-align:right)
   set figure.caption(separator:h(.5em))
   set figure(gap:5pt)
@@ -119,8 +102,8 @@
     if meta.at("keywords_en_list",default:()).len()>0{v(4pt);inline-field([Key Words: ],meta.keywords_en_list.join("; "))}
   }
   if "graphical-abstract" in slots{slots.at("graphical-abstract")}
-  run-in(slots.at("body",default:[]))
-  if "appendix" in slots{heading(numbering:none)[附录];slots.appendix}
+  oni-run-in-headings(slots.at("body",default:[]), levels:(4,))
+  if "appendix" in slots{heading(numbering:none)[附录];oni-run-in-headings(slots.appendix, levels:(4,))}
   if not meta.is_blind and "acknowledgements" in slots{heading(numbering:none)[致谢];slots.acknowledgements}
   let bib=slots.at("bib_entries",default:())
   let manual=slots.at("bib_manual", default: none)

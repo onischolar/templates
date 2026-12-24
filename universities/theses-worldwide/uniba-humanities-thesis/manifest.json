@@ -1,0 +1,228 @@
+{
+  "id": "uniba-humanities-thesis",
+  "name": {
+    "zh": "巴里阿尔多·莫罗大学学位论文",
+    "en": "University of Bari Aldo Moro Thesis"
+  },
+  "description": {
+    "zh": "适用于巴里阿尔多·莫罗大学人文学科本科、硕士及博士学位论文，含语言类专业版式。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for University of Bari Aldo Moro humanities bachelor, master and doctoral theses, including language programs."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "quaderni-materialisti",
+  "reference": {
+    "label": "DAMS Guida alla stesura delle tesi di laurea (2025), L11 D.R.1984/2026, doctoral cycle XXXVII specimen (2025)",
+    "url": "https://www.uniba.it/it/corsi/cims/studiare/laurearsi/uniba-norme-redazionali-per-la-stesura-della-tesi-_-def-2.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "epigraph",
+    "acknowledgements",
+    "preface",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select bachelor, master or doctoral thesis.",
+      "setup": true,
+      "default": "magistrale",
+      "options": [
+        "laurea",
+        "magistrale",
+        "dottorato"
+      ],
+      "optionLabels": {
+        "laurea": {
+          "zh": "本科",
+          "en": "Laurea triennale"
+        },
+        "magistrale": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        },
+        "dottorato": {
+          "zh": "博士",
+          "en": "Dottorato di ricerca"
+        }
+      }
+    },
+    "body_format": {
+      "type": "string",
+      "label": {
+        "zh": "正文版式",
+        "en": "Body format"
+      },
+      "description": "Choose DAMS humanities or the language program rules.",
+      "setup": true,
+      "default": "dams",
+      "options": [
+        "dams",
+        "lingue"
+      ],
+      "optionLabels": {
+        "dams": {
+          "zh": "人文学科",
+          "en": "Humanities / DAMS"
+        },
+        "lingue": {
+          "zh": "语言专业",
+          "en": "Language programs"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree program"
+      },
+      "description": "Enter your degree or doctoral program, e.g. Scienze dello spettacolo.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the official department name.",
+      "setup": true,
+      "default": "Dipartimento di Ricerca e Innovazione Umanistica"
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "课程",
+        "en": "Subject"
+      },
+      "description": "Enter the subject of your thesis, e.g. Storia culturale del cinema italiano.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter name and title, e.g. Prof.ssa Maria Rossi.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter name and title if applicable."
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter your matricola, e.g. 123456.",
+      "setup": true
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter the academic year, e.g. 2025–2026.",
+      "setup": true
+    },
+    "cycle": {
+      "type": "string",
+      "label": {
+        "zh": "博士届次",
+        "en": "Doctoral cycle"
+      },
+      "description": "Enter the doctoral cycle, e.g. XXXIX."
+    },
+    "ssd": {
+      "type": "string",
+      "label": {
+        "zh": "学科代码",
+        "en": "Disciplinary sector"
+      },
+      "description": "Enter the official scientific-disciplinary sector, e.g. PHIL-01/A."
+    },
+    "coordinator": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目协调人",
+        "en": "Doctoral coordinator"
+      },
+      "description": "Enter name and title of the doctoral coordinator."
+    },
+    "exam_year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年份",
+        "en": "Final examination year"
+      },
+      "description": "Enter the year of the final doctoral exam, e.g. 2026."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter an optional subtitle."
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Document language"
+      },
+      "description": "Select the main text language for headings and labels.",
+      "default": "it",
+      "options": [
+        "it",
+        "en"
+      ],
+      "optionLabels": {
+        "it": {
+          "zh": "意大利语",
+          "en": "Italiano"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "co_supervisor",
+      "coordinator"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "dedication",
+      "epigraph",
+      "acknowledgements"
+    ]
+  }
+}

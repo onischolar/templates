@@ -1,0 +1,168 @@
+{
+  "id": "universitas-airlangga-fst-thesis",
+  "category": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "艾尔朗加大学科学技术学院学位论文",
+    "en": "Universitas Airlangga Science and Technology Thesis"
+  },
+  "description": {
+    "zh": "适用于艾尔朗加大学科学技术学院本科及硕士论文。OniScholar 非官方模板；本科参考文献请按学院实例复核。",
+    "en": "Unofficial template by OniScholar for undergraduate and master’s theses in the Faculty of Science and Technology. Check undergraduate references against faculty examples."
+  },
+  "reference": {
+    "label": "Panduan Penyusunan Naskah Skripsi FST (2022 revisi); Panduan Penyusunan Naskah Proposal Tesis dan Tesis S2 FST (4 Juli 2024)",
+    "url": "https://fst.unair.ac.id/wp-content/uploads/2024/12/PANDUAN-PENULISAN-NASKAH-S2.pdf#page=3"
+  },
+  "class": "thesis",
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Choose undergraduate or master thesis.",
+      "default": "Skripsi",
+      "options": [
+        "Skripsi",
+        "Tesis"
+      ],
+      "optionLabels": {
+        "Skripsi": {
+          "zh": "本科",
+          "en": "Undergraduate"
+        },
+        "Tesis": {
+          "zh": "硕士",
+          "en": "Master"
+        }
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter your NIM.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official study program name.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the department name if required.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of thesis submission.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the degree name, such as Sarjana Sains.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter the supervisors on separate lines.",
+      "setup": true
+    },
+    "advisor_id": {
+      "type": "string",
+      "label": {
+        "zh": "导师编号",
+        "en": "Supervisor IDs"
+      },
+      "description": "Enter NIP numbers on separate lines."
+    },
+    "program_head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Enter the chair’s name and degree."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Enter the dean’s name and degree."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the approval or defense date."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "approval",
+    "originality",
+    "usage",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_id",
+      "program_head",
+      "dean",
+      "approval_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "originality",
+      "acknowledgements"
+    ]
+  }
+}

@@ -66,13 +66,14 @@
       }
       if meta.at("keywords_list",default:()).len()>0{[ #emph([Keywords:]) #meta.keywords_list.join(", ") ] }
       set heading(numbering:none)
+      show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none{link(r.target,r.element.body)}else{r}
       show heading: hd=>{
         if hd.depth==1{row(strong(hd.body),a:center,sticky:true)}
         else if hd.depth==2{row(strong(hd.body),sticky:true)}
         else if hd.depth==3{row(strong(emph(hd.body)),sticky:true)}
         else {
           let c=if hd.depth==4{strong(hd.body)}else{strong(emph(hd.body))}
-          row([#h(0.5in)#c.],sticky:true)
+          [#c. #h(.35em)]
         }
       }
       show figure.where(kind:image):set figure(supplement:[Figure],numbering:"1")
@@ -90,22 +91,7 @@
       })
       set table(stroke:(x,y)=>if y==0{(top:.95pt,bottom:.45pt)}else{none},align:left+top,inset:5pt)
       show table.cell:set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
-      let runin(body)={
-        if "children" not in body.fields(){return body}
-        let parts=body.children
-        let buf=[]
-        let skip=false
-        for (i,part) in parts.enumerate(){
-          if skip and part.func()==parbreak{skip=false}
-          else if part.func()==heading and part.depth>=4 and parts.slice(i+1,calc.min(i+4,parts.len())).any(x=>x.func()==text){
-            let label=if part.depth==4{strong(part.body)}else{strong(emph(part.body))}
-            buf += label + [. ]
-            skip=true
-          } else{buf += part;skip=false}
-        }
-        buf
-      }
-      if ok(s("body")){runin(s("body"))}
+      if ok(s("body")){oni-run-in-headings(s("body"))}
       if ok(s("bibliography")){
         pagebreak(weak:true)
         heading(level:1)[References]
@@ -114,7 +100,7 @@
       if ok(s("appendix")){
         pagebreak(weak:true)
         heading(level:1)[Appendix]
-        s("appendix")
+        oni-run-in-headings(s("appendix"))
       }
     })
   }

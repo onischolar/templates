@@ -1,0 +1,200 @@
+{
+  "id": "vienna-university-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-AT",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "维也纳大学硕博学位论文",
+    "en": "University of Vienna Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于维也纳大学硕士、博士和文凭论文，OniScholar 非官方模板。正式提交须与 u:space 生成的封面合并。",
+    "en": "Unofficial template by OniScholar for University of Vienna master’s, doctoral and diploma theses. Merge the u:space title page for official submission."
+  },
+  "reference": {
+    "label": "Verordnung über die Formvorschriften bei der Einreichung wissenschaftlicher Arbeiten, Mitteilungsblatt Nr. 62, 28.02.2024 (Anhang I)",
+    "url": "https://studienpraeses.univie.ac.at/fileadmin/user_upload/studieren/Dokumente/Formulare/Verordnung_ueber_die_Formvorschriften_bei_der_Einreichung_wissenschaftlicher_Arbeiten.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the type of thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor",
+        "diploma"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        },
+        "diploma": {
+          "zh": "文凭",
+          "en": "Diploma"
+        }
+      }
+    },
+    "cover": {
+      "type": "string",
+      "label": {
+        "zh": "封面",
+        "en": "Cover"
+      },
+      "description": "Use the preview for editing. For official submission omit it and merge the mandatory u:space-generated title page.",
+      "setup": true,
+      "default": "preview",
+      "options": [
+        "preview",
+        "official"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "预览",
+          "en": "Preview"
+        },
+        "official": {
+          "zh": "省略封面",
+          "en": "Omit for submission"
+        }
+      }
+    },
+    "academic_degree": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位",
+        "en": "Academic degree"
+      },
+      "description": "Enter the exact degree sought, e.g. Master of Science (MSc).",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Previous degrees"
+      },
+      "description": "Enter any previous academic degrees to place after your name.",
+      "setup": false
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Enter the submission year, e.g. 2026.",
+      "setup": true
+    },
+    "program_code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码",
+        "en": "Programme code"
+      },
+      "description": "Enter the degree programme code as listed on your student record.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter your degree programme or dissertation field as it appears on the student record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s academic title and full name.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "合作导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter your co-supervisor, if applicable.",
+      "setup": false
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "AI use"
+      },
+      "description": "Choose the documented AI use; additional documentation may be entered in the AI documentation slot.",
+      "setup": true,
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "proofreading",
+        "other"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "待填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "None"
+        },
+        "proofreading": {
+          "zh": "仅校对",
+          "en": "Proofreading only"
+        },
+        "other": {
+          "zh": "其他用途",
+          "en": "Other purposes"
+        }
+      }
+    },
+    "folio": {
+      "type": "string",
+      "label": {
+        "zh": "页码模式",
+        "en": "Pagination"
+      },
+      "description": "Select front-matter Roman numerals or continuous Arabic pagination.",
+      "setup": false,
+      "default": "degree-default",
+      "options": [
+        "degree-default",
+        "roman",
+        "continuous"
+      ],
+      "optionLabels": {
+        "degree-default": {
+          "zh": "按学位",
+          "en": "Degree default"
+        },
+        "roman": {
+          "zh": "罗马前置页",
+          "en": "Roman front matter"
+        },
+        "continuous": {
+          "zh": "连续阿拉伯",
+          "en": "Continuous Arabic"
+        }
+      }
+    }
+  }
+}

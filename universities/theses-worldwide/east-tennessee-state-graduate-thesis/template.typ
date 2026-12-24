@@ -29,14 +29,17 @@
  set text(font:latin-serif,lang:"en",region:"US",size:12pt,top-edge:1em,bottom-edge:0pt,fill:black,hyphenate:false)
  set par(first-line-indent:(amount:36pt,all:true),leading:gap,spacing:gap,justify:false)
  set heading(numbering:none,bookmarked:true)
+      show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none{link(r.target,r.element.body)}else{r}
  show heading:set block(above:gap,below:gap,sticky:true)
- show heading:set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false)
+ show heading.where(level:1):set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false)
+ show heading.where(level:2):set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false)
+ show heading.where(level:3):set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false)
  show heading:set text(size:12pt,weight:"bold")
  show heading.where(level:1):set align(center)
  show heading.where(level:3):set text(style:"italic")
  let ending(c)=if c.fields().at("text",default:"").ends-with("."){c}else{[#c.]}
- show heading.where(level:4):h=>strong(ending(h.body))
- show heading.where(level:5):h=>strong(emph(ending(h.body)))
+ show heading.where(level:4):hd=>[#strong(ending(hd.body))#h(.35em)]
+ show heading.where(level:5):hd=>[#strong(emph(ending(hd.body)))#h(.35em)]
  let txt(c,leading:gap,spacing:none)={
    set par(first-line-indent:0pt,leading:leading,spacing:if spacing==none{leading}else{spacing},justify:false)
    c
@@ -169,25 +172,12 @@
    if h!=none or body.any(useful){all.push((h,body))}
    all
  }
- let run-in(a)={
-   let r=()
-   let pending=false
-   for x in a{
-     if x.func()==heading and x.fields().at("level",default:x.fields().at("depth",default:0)) in (4,5){
-       r.push(parbreak());r.push(box(x));r.push([ ]);pending=true
-     }else if pending and (x.func() in (parbreak,linebreak) or x in ([],[ ])){
-     }else if pending and x.func()==par{
-       r.push(x.body);r.push(parbreak());pending=false
-     }else{r.push(x);pending=false}
-   }
-   r.join()
- }
  for (i,(h,a)) in parts(s("body")).enumerate(){
    flip()
    let anchor=h!=none and a.len()>0 and a.first().func()==(context []).func()
    if anchor {a.first()}
    if h!=none{major([Chapter #str(i+1). #h])}
-   run-in(if anchor {a.slice(1)}else{a})
+   oni-run-in-headings((if anchor {a.slice(1)}else{a}).join())
  }
  if has("bibliography") or slots.at("bib_entries",default:()).len()>0{
    flip();major(upper(m("references-title",d:"References")))
@@ -204,7 +194,7 @@
        let anchor=h!=none and a.len()>0 and a.first().func()==(context []).func()
        if anchor {a.first()}
        if h!=none{heading([#label: #h],level:2)}
-       run-in(if anchor {a.slice(1)}else{a})
+       oni-run-in-headings((if anchor {a.slice(1)}else{a}).join())
      }
    }
  }

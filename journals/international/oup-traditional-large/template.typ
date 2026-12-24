@@ -16,7 +16,7 @@
   let bodyw=dims.w - dims.inside - dims.outside
   let rule(stroke:.45pt+gray)=line(length:100%,stroke:stroke)
   let cover-space=if contemporary {33pt} else if modern and small {37pt} else if modern {26pt} else if medium or small {30pt} else {47pt}
-  let place-of(a)=a.affiliation.split("; ").filter(t=>t!="")
+  let place-of(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="")
   let addresses=au.map(place-of).flatten().dedup()
   let mail=au.filter(a=>a.at("corresponding",default:false) and a.at("email",default:"")!="")
   let journal=meta.at("journal",default:""); let short=if named {meta.at("short_title",default:meta.title)} else {meta.title}
@@ -58,7 +58,8 @@
   let secnums=meta.at("number_sections",default:false); set heading(numbering:if secnums {"1.1"} else {none})
   show heading: set text(font:frontfont,size:if contemporary or (modern and small) {11pt} else if traditional and medium {9pt} else {10pt},weight:"bold"); show heading: set par(first-line-indent:0pt,justify:false)
   show heading: set block(above:16pt,below:if contemporary {5pt} else if traditional and not small {if medium {6.5pt} else {3pt}} else {4pt},sticky:true); show heading: set align(if traditional {center} else {left})
-  show heading.where(level:2): set text(size:if modern {9pt} else if traditional and not small and not medium {11pt} else {10pt},weight:if modern {"regular"} else {"bold"}); show heading.where(level:3): set text(size:if contemporary {9pt} else if traditional and small {10pt} else {sz},style:if contemporary {"italic"} else {"normal"},weight:if contemporary or (traditional and medium) {"regular"} else {"bold"})
+  show heading.where(level:2): set text(size:if modern {9pt} else if traditional and not small and not medium {11pt} else {10pt},weight:if modern {"regular"} else {"bold"});
+ show heading.where(level:3): set text(size:if contemporary {9pt} else if traditional and small {10pt} else {sz},style:if contemporary {"italic"} else {"normal"},weight:if contemporary or (traditional and medium) {"regular"} else {"bold"})
   show heading.where(level:2): set block(above:11pt,below:if traditional {3pt} else {2pt}); show heading.where(level:3): set block(above:11pt,below:3pt)
   show heading.where(level:4): set block(above:6pt,below:3pt); show heading.where(level:4): set text(size:sz,weight:"regular")
   set math.equation(numbering:"(1)")
@@ -75,19 +76,25 @@
     if it.kind == table { block(width:100%,sticky:true,align(left,caption)) } else { block(width:100%,align(left,caption)) }
   }
   let tab-rule=if contemporary {(dash:(.5pt,1.5pt),thickness:.5pt,paint:black)} else {.45pt}
-  set table(inset:(x:3pt,y:3pt),stroke:(_,y)=>(top:if y<=1 {tab-rule}))
-  show table: it=>context {
+  set table(inset:(x:3pt,y:3pt),stroke:(_,y)=>(top:if y==0 {tab-rule},bottom:if y==0 {tab-rule}))
+  let oup-table(it,floating:false)=context {
     let owner=here(); let ctr=counter("oup-table-notes")
+    let initial=counter(footnote).at(owner).first()
     block(width:100%,breakable:true,stroke:(bottom:tab-rule),{
+      set footnote(numbering:if floating {n=>str(calc.max(1,n - initial))}else{"1"})
       show footnote: f=>context {ctr.step();context {
         let n=str(ctr.get().first() - ctr.at(owner).first())
         [#super(n)#metadata((owner:owner,n:n,loc:f.location(),body:f.body)) <oup-tab-note>]
       }}
       align(center,it)
     })
-    for t in query(<oup-tab-note>).filter(t=>t.value.owner==owner) {
+    if not floating {for t in query(<oup-tab-note>).filter(t=>t.value.owner==owner) {
       block(above:2pt,align(left,text(size:7pt)[#super(t.value.n)#h(.3em)#t.value.body]))
-    }
+    }}
+  }
+  show figure.where(kind:table): f=>{
+    show table: t=>oup-table(t,floating:f.scope=="parent" and f.placement!=none)
+    f
   }
   show table: set text(size:if contemporary {8pt} else {8.5pt})
   show table: set par(first-line-indent:0pt,leading:3pt)

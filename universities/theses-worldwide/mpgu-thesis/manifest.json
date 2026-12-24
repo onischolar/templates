@@ -1,0 +1,232 @@
+{
+  "id": "mpgu-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008-numeric-alphabetical",
+  "name": {
+    "zh": "莫斯科国立师范大学学位论文",
+    "en": "Moscow Pedagogical State University Thesis"
+  },
+  "description": {
+    "zh": "适用于莫斯科国立师范大学本科、专家、硕士及科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for bachelor, specialist, master and research dissertations at MPGU."
+  },
+  "reference": {
+    "label": "Public VКР order 171 (22 February 2019), title order 69 (12 May 2020); GOST R 7.0.11-2011",
+    "url": "https://mpgu.su/sveden/document/lokalnye-normativnye-dokumenty-reglamentirujushhie-dejatelnost-strukturnyh-podrazdelenij/"
+  },
+  "slotOrder": [
+    "abbreviations",
+    "introduction",
+    "abstract",
+    "abstract-en",
+    "body",
+    "conclusion",
+    "glossary",
+    "publications",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your academic or research degree.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "specialist",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "specialist": {
+          "zh": "专家",
+          "en": "Specialist"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        }
+      }
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Institute"
+      },
+      "description": "Academic only: enter your educational division.",
+      "default": "Институт математики и информатики",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field"
+      },
+      "description": "Academic only: enter the code and official field or specialty.",
+      "default": "",
+      "setup": true
+    },
+    "profile": {
+      "type": "string",
+      "label": {
+        "zh": "方向",
+        "en": "Programme"
+      },
+      "description": "Academic only: enter the programme name or profile.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Academic only: official department name.",
+      "default": "",
+      "setup": true
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Head of department"
+      },
+      "description": "Academic only: head name, e.g. И. И. Иванов.",
+      "default": "",
+      "setup": false
+    },
+    "head_rank": {
+      "type": "string",
+      "label": {
+        "zh": "系主任职称",
+        "en": "Head rank"
+      },
+      "description": "Academic only: academic degree and title.",
+      "default": "",
+      "setup": false
+    },
+    "originality": {
+      "type": "string",
+      "label": {
+        "zh": "原创比例",
+        "en": "Originality percentage"
+      },
+      "description": "Academic only: enter the percentage of original text without % after the official check.",
+      "default": "",
+      "setup": false
+    },
+    "reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Reviewer"
+      },
+      "description": "Master or specialist reviewer name.",
+      "default": "",
+      "setup": false
+    },
+    "reviewer_rank": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人职称",
+        "en": "Reviewer rank"
+      },
+      "description": "Master or specialist reviewer title and academic degree.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor or consultant"
+      },
+      "description": "Enter the full name or initials and surname required by the title page.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor rank"
+      },
+      "description": "Enter academic degree, position and title.",
+      "default": "",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "科学专业",
+        "en": "Research specialty"
+      },
+      "description": "Research only: enter the exact official scientific specialty code and name.",
+      "default": "",
+      "setup": false
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "科学类别",
+        "en": "Science discipline"
+      },
+      "description": "Research only: Russian nominative plural, e.g. педагогические.",
+      "default": "педагогические",
+      "setup": false
+    },
+    "science_genitive": {
+      "type": "string",
+      "label": {
+        "zh": "科学门类",
+        "en": "Science branch"
+      },
+      "description": "Research only: Russian genitive plural, e.g. педагогических.",
+      "default": "педагогических",
+      "setup": false
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter city of defence.",
+      "default": "Москва",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter year of defence.",
+      "default": "2026",
+      "setup": true
+    }
+  }
+}

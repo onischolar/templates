@@ -1,0 +1,96 @@
+{
+  "id": "shinshu-science-technology-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "american-institute-of-physics",
+  "name": {
+    "zh": "信州大学伊那理工硕士及综合医理工博士论文",
+    "en": "Shinshu University Ina Science and Technology Master’s and Medicine, Science and Technology Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于信州大学综合理工学研究科伊那校区硕士，以及综合医理工学研究科理工与生命医工三年制博士。OniScholar 非官方模板。",
+    "en": "For Ina Campus master’s theses and three-year Science and Technology or Biomedical Engineering doctoral dissertations at Shinshu University. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "2026 Ina Campus Master’s Handbook p.32 and current doctoral dissertation regulations (2019-04-01 effective), §§II–III",
+    "url": "https://www.shinshu-u.ac.jp/faculty/agriculture/R8shushitebiki.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位/稿件",
+        "en": "Degree or manuscript"
+      },
+      "description": "Choose an Ina master thesis, project report, or doctoral review or final dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "project",
+        "doctoral-review",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "伊那硕士论文",
+          "en": "Ina master’s thesis"
+        },
+        "project": {
+          "zh": "伊那课题成果报告",
+          "en": "Ina master’s project report"
+        },
+        "doctoral-review": {
+          "zh": "博士送审稿",
+          "en": "Doctoral review manuscript"
+        },
+        "doctor": {
+          "zh": "博士终稿",
+          "en": "Doctoral final copy"
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年度/年月",
+        "en": "Date"
+      },
+      "description": "Master: enter academic year; doctoral final copy: enter degree conferment month and year.",
+      "setup": true
+    },
+    "division": {
+      "type": "string",
+      "label": {
+        "zh": "专攻/分野",
+        "en": "Division or field"
+      },
+      "description": "Enter official division, field or program in manuscript language.",
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Optional: enter translated dissertation title."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ja",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,171 @@
+{
+  "id": "ucad-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-SN",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "达喀尔谢赫·安塔·迪奥普大学博士学位论文",
+    "en": "Université Cheikh Anta Diop de Dakar Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于达喀尔谢赫·安塔·迪奥普大学研究型博士论文。采用大学统一封面及封底格式。OniScholar 非官方模板。",
+    "en": "For research doctoral theses at Université Cheikh Anta Diop de Dakar, with the university-wide front and back covers. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "University Arrêté 1345 of 24 July 2008, Annexes 1–2 (current university library deposit rules)",
+    "url": "https://www.bu.ucad.sn/fr/depotTheseMemoire"
+  },
+  "params": {
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士生院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter the official doctoral school, e.g. ETHOS.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official faculty or school name.",
+      "setup": true
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter the academic year, e.g. 2026–2027.",
+      "setup": true
+    },
+    "order_no": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Order number"
+      },
+      "description": "Enter the thesis order number, if assigned.",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialty"
+      },
+      "description": "Enter the doctoral specialty.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the defense date.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Chair"
+      },
+      "description": "Enter the jury chair name and affiliation."
+    },
+    "rapporteurs": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Reviewers"
+      },
+      "description": "Enter names and affiliations, one per line."
+    },
+    "examiners": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Examiners"
+      },
+      "description": "Enter names and affiliations, one per line."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor name and affiliation."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title for the back cover."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords for the back cover."
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose double or 1.5 spacing to match doctoral school requirements.",
+      "default": "double",
+      "setup": true,
+      "options": [
+        "double",
+        "onehalf"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "rapporteurs",
+      "examiners",
+      "advisor"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

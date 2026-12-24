@@ -1,0 +1,244 @@
+{
+  "id": "nantes-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "name": {
+    "zh": "南特大学博士学位论文",
+    "en": "Nantes Université Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于南特大学十个博士学院及联合培养博士论文。OniScholar 非官方模板。",
+    "en": "For doctoral and international cotutelle theses across the ten doctoral schools at Nantes Université. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Nantes Université doctoral forms updated 26 November 2026; 2023/2025 Word covers for all ten schools and 2023 mandatory cover guide",
+    "url": "https://www.univ-nantes.fr/recherche-et-innovation/doctorat/formulaires-lies-a-la-these-de-doctorat"
+  },
+  "params": {
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Select the official doctoral school listed on your registration.",
+      "setup": true,
+      "default": "3MG",
+      "options": [
+        "3MG",
+        "ALL",
+        "BS",
+        "DSP",
+        "ECLIS",
+        "EDGE",
+        "MaSTIC",
+        "SIS",
+        "STT",
+        "VAAME"
+      ],
+      "optionLabels": {
+        "3MG": {
+          "zh": "3MG",
+          "en": "3MG – Matière, Molécules, Matériaux et Géosciences"
+        },
+        "ALL": {
+          "zh": "ALL",
+          "en": "ALL – Arts, Lettres, Langues"
+        },
+        "BS": {
+          "zh": "BS",
+          "en": "BS – Biologie-Santé"
+        },
+        "DSP": {
+          "zh": "DSP",
+          "en": "DSP PL – Droit et Science politique"
+        },
+        "ECLIS": {
+          "zh": "ECLIS",
+          "en": "ECLIS – Éducation, Cognition, Langages, Interactions, Santé"
+        },
+        "EDGE": {
+          "zh": "EDGE",
+          "en": "EDGE PL – Sciences économiques et de gestion"
+        },
+        "MaSTIC": {
+          "zh": "MaSTIC",
+          "en": "MaSTIC – Mathématiques et STIC"
+        },
+        "SIS": {
+          "zh": "SIS",
+          "en": "SIS – Sciences de l’Ingénierie et des Systèmes"
+        },
+        "STT": {
+          "zh": "STT",
+          "en": "STT – Sociétés, Temps, Territoires"
+        },
+        "VAAME": {
+          "zh": "VAAME",
+          "en": "VAAME – Végétal, Animal, Aliment, Mer, Environnement"
+        }
+      }
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Laboratory"
+      },
+      "description": "Enter the laboratory name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Enter the official doctoral discipline.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner university"
+      },
+      "description": "Enter the official co-awarding institution only for a cotutelle."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the full defense date, e.g. 18 décembre 2026.",
+      "setup": true
+    },
+    "author_name": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Enter the first name and surname in capitals, if different from the metadata."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury"
+      },
+      "description": "Enter each member as name | title and institution | role, one per line, including the president."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the thesis title in English.",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter keywords in English, separated by dashes or commas."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the first name followed by surname in capitals."
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the first name followed by surname in capitals."
+    },
+    "laboratory_address": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位地址",
+        "en": "Laboratory address"
+      },
+      "description": "Enter the laboratory’s postal address."
+    },
+    "defense_place": {
+      "type": "string",
+      "label": {
+        "zh": "答辩地点",
+        "en": "Defense place"
+      },
+      "description": "Enter the city or location of the defense.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle, if applicable."
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷次",
+        "en": "Volume"
+      },
+      "description": "Enter the volume designation, if applicable."
+    },
+    "rapporteurs": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Reviewers"
+      },
+      "description": "Enter each reviewer as Name | title and institution, one per line."
+    },
+    "invited": {
+      "type": "string",
+      "label": {
+        "zh": "受邀委员",
+        "en": "Invited members"
+      },
+      "description": "Enter each invited member as Name | title and institution, one per line."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "resume-extended",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "abstract",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "jury",
+      "advisor",
+      "coadvisor",
+      "author_name",
+      "rapporteurs",
+      "invited"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

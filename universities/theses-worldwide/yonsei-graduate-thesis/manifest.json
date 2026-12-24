@@ -1,0 +1,181 @@
+{
+  "id": "yonsei-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "延世大学硕士／博士学位论文",
+    "en": "Yonsei University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于延世大学一般大学院韩文学位论文，硕士及博士。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s theses and doctoral dissertations at Yonsei University Graduate School. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "연세대학교 학위논문 작성법 (2026.03)",
+    "url": "https://graduate.yonsei.ac.kr/graduate/academic/paper06.do"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select master’s or doctoral thesis.",
+      "setup": true,
+      "default": "masters",
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official Korean department name.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter advisor names in Korean; separate co-advisors with a middle dot.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年",
+        "en": "Graduation year"
+      },
+      "description": "Enter the graduation year.",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月",
+        "en": "Graduation month"
+      },
+      "description": "Choose February or August.",
+      "setup": true,
+      "default": "2",
+      "options": [
+        "2",
+        "8"
+      ],
+      "optionLabels": {
+        "2": {
+          "zh": "2月",
+          "en": "February"
+        },
+        "8": {
+          "zh": "8月",
+          "en": "August"
+        }
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter the chair first, followed by 2 or 4 members, one name per line. Leave signatures out of the online thesis."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the official English title."
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "description": "Select the allowed 10- or 11-point text size.",
+      "default": "10",
+      "options": [
+        "10",
+        "11"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Select HWP-equivalent 160%, 180% or 200%.",
+      "default": "1.6",
+      "options": [
+        "1.6",
+        "1.8",
+        "2"
+      ],
+      "optionLabels": {
+        "1.6": {
+          "zh": "160%",
+          "en": "160%"
+        },
+        "1.8": {
+          "zh": "180%",
+          "en": "180%"
+        },
+        "2": {
+          "zh": "200%",
+          "en": "200%"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "symbols",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

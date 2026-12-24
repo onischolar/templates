@@ -1,0 +1,323 @@
+{
+  "id": "ufpb-education-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "帕拉伊巴联邦大学教育学硕博士学位论文",
+    "en": "Federal University of Paraíba Education Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于帕拉伊巴联邦大学教育中心教育学研究生项目（PPGE）的硕博士资格审查及答辩论文。OniScholar 制作的非官方模板。",
+    "en": "For UFPB Centre of Education PPGE master’s and doctoral qualification and final theses. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "PPGE Resolução 03/2022 and annex (1 July 2022), current programme statutes CONSEPE 04/2022",
+    "url": "https://www.ce.ufpb.br/ppge/contents/Documentos/resolucao-no-03-normas-para-dissertacao-e-tese.pdf/view"
+  },
+  "slotOrder": [
+    "programme-logo",
+    "cover-logo",
+    "catalogue-card",
+    "approval-document",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-foreign",
+    "abstract-en",
+    "abstract-other",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "annex"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Choose the degree wording and gender.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ],
+      "optionLabels": {
+        "Mestre": {
+          "zh": "硕士（阳性）",
+          "en": "Master (masc.)"
+        },
+        "Mestra": {
+          "zh": "硕士（阴性）",
+          "en": "Master (fem.)"
+        },
+        "Doutor": {
+          "zh": "博士（阳性）",
+          "en": "Doctor (masc.)"
+        },
+        "Doutora": {
+          "zh": "博士（阴性）",
+          "en": "Doctor (fem.)"
+        }
+      }
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "论文阶段",
+        "en": "Stage"
+      },
+      "description": "Select qualification or defense/final deposit.",
+      "default": "defense",
+      "setup": true,
+      "options": [
+        "qualification",
+        "defense"
+      ],
+      "optionLabels": {
+        "qualification": {
+          "zh": "资格审查",
+          "en": "Qualification"
+        },
+        "defense": {
+          "zh": "答辩或最终稿",
+          "en": "Defense / final"
+        }
+      }
+    },
+    "research_line": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research line"
+      },
+      "description": "Official programme research line, e.g. Políticas Educacionais.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Name and academic title of your supervisor.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of submission, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "foreign_language": {
+      "type": "string",
+      "label": {
+        "zh": "第一外语",
+        "en": "First foreign language"
+      },
+      "description": "Choose the foreign abstract language. Doctoral manuscripts need a second foreign abstract.",
+      "default": "en",
+      "setup": true,
+      "options": [
+        "en",
+        "es",
+        "fr",
+        "it",
+        "de"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "es": {
+          "zh": "西班牙语",
+          "en": "Spanish"
+        },
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "it": {
+          "zh": "意大利语",
+          "en": "Italian"
+        },
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        }
+      }
+    },
+    "second_language": {
+      "type": "string",
+      "label": {
+        "zh": "第二外语",
+        "en": "Second foreign language"
+      },
+      "description": "Doctorate only: choose the second distinct foreign abstract language.",
+      "default": "es",
+      "setup": false,
+      "options": [
+        "en",
+        "es",
+        "fr",
+        "it",
+        "de"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "es": {
+          "zh": "西班牙语",
+          "en": "Spanish"
+        },
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "it": {
+          "zh": "意大利语",
+          "en": "Italian"
+        },
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        }
+      }
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Illustration lists"
+      },
+      "description": "Use the combined illustration list for few items; separate lists when there are many.",
+      "default": "combined",
+      "setup": true,
+      "options": [
+        "combined",
+        "separate"
+      ],
+      "optionLabels": {
+        "combined": {
+          "zh": "合并",
+          "en": "Combined"
+        },
+        "separate": {
+          "zh": "分开",
+          "en": "Separate"
+        }
+      }
+    },
+    "foreign_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "第一外语关键词",
+        "en": "Foreign keywords"
+      },
+      "description": "Enter keywords separated by a period, without the final period.",
+      "default": "",
+      "setup": false
+    },
+    "second_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "第二外语关键词",
+        "en": "Second-language keywords"
+      },
+      "description": "Enter keywords in the second foreign language separated by a period.",
+      "default": "",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Subtitle, without a leading colon.",
+      "default": "",
+      "setup": false
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Academic title and full name, if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Examining committee"
+      },
+      "description": "Separate members by semicolons, supervisor first; separate name and institution with |.",
+      "default": "",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Official date, e.g. 17 de dezembro de 2026.",
+      "default": "",
+      "setup": false
+    },
+    "result": {
+      "type": "string",
+      "label": {
+        "zh": "答辩结果",
+        "en": "Result"
+      },
+      "description": "Result from the examining committee, e.g. Aprovada.",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "科研资助",
+        "en": "Funding"
+      },
+      "description": "Agency and grant acknowledgment, e.g. CAPES – Código de Financiamento 001.",
+      "default": "",
+      "setup": false
+    },
+    "funding_note": {
+      "type": "string",
+      "label": {
+        "zh": "资助脚注",
+        "en": "Funding footnote"
+      },
+      "description": "Exact acknowledgment text required by the funding agency.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "requires": "0.18.4"
+}

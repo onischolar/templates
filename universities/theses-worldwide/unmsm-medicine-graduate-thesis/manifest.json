@@ -1,0 +1,131 @@
+{
+  "id": "unmsm-medicine-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-PE",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "圣马科斯国立大学医学硕博士学位论文",
+    "en": "Universidad Nacional Mayor de San Marcos Medicine Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于圣马科斯国立大学医学学院卫生教育与研究硕士及医学博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For Health Teaching and Research master’s and Medicine doctoral theses at the Universidad Nacional Mayor de San Marcos. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "DGEP 2026 Reglamento and Directiva Operativa; Cybertesis official 2025 master’s and 2026 doctorate",
+    "url": "https://posgrado.unmsm.edu.pe/transparencia/"
+  },
+  "slotOrder": [
+    "university-logo",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusions",
+    "recommendations",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Master’s: APA. Doctoral: select NLM (citation-sequence, superscript) in manuscript citation settings.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Official degree field after Magíster en or Doctor en, e.g. Medicina.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full name of thesis advisor.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of submission, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "地点",
+        "en": "City"
+      },
+      "description": "Place of publication, e.g. Santiago, Chile.",
+      "default": "Lima, Perú",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords separated by semicolons.",
+      "default": ""
+    },
+    "advisor_label": {
+      "type": "string",
+      "label": {
+        "zh": "导师称谓",
+        "en": "Advisor title"
+      },
+      "description": "Choose the Spanish advisor heading shown on the cover.",
+      "default": "ASESOR",
+      "options": [
+        "ASESOR",
+        "ASESORA"
+      ],
+      "optionLabels": {
+        "ASESOR": {
+          "zh": "导师（阳性）",
+          "en": "Advisor (masc.)"
+        },
+        "ASESORA": {
+          "zh": "导师（阴性）",
+          "en": "Advisor (fem.)"
+        }
+      }
+    }
+  }
+}

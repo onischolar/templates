@@ -1,0 +1,142 @@
+{
+  "id": "china-environmental-science-cn-submission",
+  "name": {
+    "zh": "《中国环境科学》投稿稿",
+    "en": "China Environmental Science Submission"
+  },
+  "description": {
+    "zh": "适用于《中国环境科学》中文研究论文和综述投稿。",
+    "en": "For Chinese research and review manuscripts submitted to China Environmental Science."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《中国环境科学》编辑部2026-10-19投稿须知及2026年第11期官方版式（中国科协刊网）",
+    "url": "https://castjournals.cast.org.cn/joweb/zghjkx/CN/1333139151974675438"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%A0%B8%E8%81%9A%E5%8F%98%E4%B8%8E%E7%AD%89%E7%A6%BB%E5%AD%90%E4%BD%93%E7%89%A9%E7%90%86/%E6%A0%B8%E8%81%9A%E5%8F%98%E4%B8%8E%E7%AD%89%E7%A6%BB%E5%AD%90%E4%BD%93%E7%89%A9%E7%90%86.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "真实项目名称和唯一合同编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "姓名、出生年、性别、籍贯、职称、学位、研究方向、项目及发表论文数。"
+    },
+    "corresponding_details": {
+      "type": "string",
+      "label": {
+        "zh": "责任作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写责任作者职称及真实邮箱等信息。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的真实日期。"
+    },
+    "reference_translation": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献英文著录",
+        "en": "English reference text"
+      },
+      "description": "每行 引文键｜真实英文著录；中文文献须附原文的英文译录。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献著录校订",
+        "en": "Reference text corrections"
+      },
+      "description": "每行 引文键｜核对后完整著录（不含序号）；仅按真实文献校订。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Classification"
+      },
+      "description": "仅填编辑部已给定的中图分类号。"
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "简短题名",
+        "en": "Short title"
+      },
+      "description": "中文题名超过20字时填写20字以内的书眉题名。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按本刊投稿类别选择文献标识码。",
+      "default": "A",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "optionLabels": {
+        "A": {
+          "zh": "A 学术论文",
+          "en": "A Research article"
+        },
+        "B": {
+          "zh": "B 成果报告",
+          "en": "B Report"
+        },
+        "C": {
+          "zh": "C 指导管理",
+          "en": "C Management article"
+        }
+      },
+      "setup": true
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅填写编辑部已正式给定的文章编号。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_details",
+      "received_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

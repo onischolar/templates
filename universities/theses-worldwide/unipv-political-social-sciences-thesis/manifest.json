@@ -1,0 +1,192 @@
+{
+  "id": "unipv-political-social-sciences-thesis",
+  "name": {
+    "zh": "帕维亚大学政治与社会科学学位论文",
+    "en": "University of Pavia Political and Social Sciences Thesis"
+  },
+  "description": {
+    "zh": "帕维亚大学政治与社会科学系本科及硕士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for University of Pavia Political and Social Sciences bachelor and master’s theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Political and Social Sciences thesis guidelines and title pages (2022, current programme website 2026); economic discipline thesis guidance",
+    "url": "https://sp.cdl.unipv.it/sites/cdl39/files/2022-06/Norme-di-redazione-tesi-di-laurea.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography",
+    "sitografia"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select bachelor or master’s thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Laurea triennale"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree program"
+      },
+      "description": "Enter the official degree or research programme name.",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter name and title, e.g. Prof.ssa Maria Rossi.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter co-supervisor if assigned."
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter academic year or doctoral start–end years, e.g. 2023/2024 – 2025/2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter an optional subtitle."
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Document language"
+      },
+      "description": "Use English if authorised by your programme.",
+      "default": "it",
+      "options": [
+        "it",
+        "en"
+      ],
+      "optionLabels": {
+        "it": {
+          "zh": "意大利语",
+          "en": "Italiano"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the student registration number, e.g. 123456.",
+      "setup": true,
+      "default": ""
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Select continuous numbering or chapter-based numbering for a thesis with many figures and tables.",
+      "setup": true,
+      "default": "continuous",
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        }
+      }
+    },
+    "folio": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Select lower right or bottom center page numbering.",
+      "default": "right",
+      "options": [
+        "right",
+        "center"
+      ],
+      "optionLabels": {
+        "right": {
+          "zh": "右下",
+          "en": "Bottom right"
+        },
+        "center": {
+          "zh": "居中",
+          "en": "Bottom center"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "student_id"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "acknowledgements"
+    ]
+  }
+}

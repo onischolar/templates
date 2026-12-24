@@ -1,0 +1,204 @@
+{
+  "id": "ton-duc-thang-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "vi-VN",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "孙德胜大学学位论文",
+    "en": "Ton Duc Thang University Thesis"
+  },
+  "description": {
+    "zh": "适用于越南孙德胜大学硕士学位论文及英文学术博士论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Ton Duc Thang University master’s theses and English-language doctoral dissertations."
+  },
+  "reference": {
+    "label": "QĐ 2055/2020/QĐ-TĐT, 9 Nov 2020, official 36-page guide and Sep 2026 doctoral sample",
+    "url": "https://grad.tdtu.edu.vn/dao-tao/bieu-mau"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose master or doctoral. Doctoral manuscripts must use English (en-US) in manuscript language settings.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        },
+        "doctor": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        }
+      },
+      "default": "master"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the degree major in Vietnamese.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter submission year.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and full name.",
+      "setup": true
+    },
+    "supervisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter declaration date, for example ngày 24 tháng 12 năm 2026.",
+      "setup": false
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the full faculty name, such as Faculty of Engineering or Khoa Kỹ thuật.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title when the manuscript is Vietnamese.",
+      "setup": false
+    },
+    "title_vi": {
+      "type": "string",
+      "label": {
+        "zh": "越语题名",
+        "en": "Vietnamese title"
+      },
+      "description": "Enter the Vietnamese title when the manuscript is English.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date of the examination.",
+      "setup": false
+    },
+    "decision_no": {
+      "type": "string",
+      "label": {
+        "zh": "决定编号",
+        "en": "Decision number"
+      },
+      "description": "Enter the official dissertation examination decision number.",
+      "setup": false
+    },
+    "decision_date": {
+      "type": "string",
+      "label": {
+        "zh": "决定日期",
+        "en": "Decision date"
+      },
+      "description": "Enter the date of the examination decision.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee"
+      },
+      "description": "Enter one member per line as name | role, with role in the manuscript language.",
+      "setup": false
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Chairman"
+      },
+      "description": "Enter the committee chairman name for the confirmation signature.",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "Dean"
+      },
+      "description": "Enter the dean of the faculty name.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "logo",
+    "acknowledgements",
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "abstract-vi",
+    "abbreviations",
+    "symbols",
+    "body",
+    "publications",
+    "legal_references",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateMeta": [
+      "supervisor",
+      "supervisor2",
+      "declaration_date",
+      "defense_date",
+      "decision_no",
+      "decision_date",
+      "committee",
+      "chair",
+      "dean"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

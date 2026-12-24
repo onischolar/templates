@@ -1,0 +1,196 @@
+{
+  "id": "rwth-aachen-mechanical-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "亚琛工业大学机械工程学院学位论文",
+    "en": "RWTH Aachen University Mechanical Engineering Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于亚琛工业大学机械工程学院德文本科、硕士与博士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for German-language bachelor’s, master’s and doctoral theses in the Faculty of Mechanical Engineering at RWTH Aachen University."
+  },
+  "reference": {
+    "label": "RWTH current official thesis title page and ZPA 3 Nov 2026, Mechanical Engineering doctoral guide 21 Apr 2026 and regulations 20 Aug 2025, AI rules 29 Jul 2025",
+    "url": "https://www.maschinenbau.rwth-aachen.de/global/show_document.asp?id=aaaaaaaaaaakwrt"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select bachelor’s, master’s or doctoral thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第一评阅人",
+        "en": "First examiner"
+      },
+      "description": "Enter the first examiner’s name and academic title.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter the student number for the cover."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the date, e.g. 15 December 2026.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二评阅人",
+        "en": "Second examiner"
+      },
+      "description": "Enter the second examiner’s name and academic title.",
+      "setup": true
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "研究所",
+        "en": "Institute or Chair"
+      },
+      "description": "Enter the full official name, e.g. Institut für Maschinenelemente und Maschinengestaltung.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      },
+      "description": "Enter the approved English title. It is mandatory for doctoral dissertations.",
+      "setup": true
+    },
+    "doctoral_stage": {
+      "type": "string",
+      "label": {
+        "zh": "博士论文阶段",
+        "en": "Doctoral stage"
+      },
+      "description": "Select submission before the defense or approved publication after the defense.",
+      "setup": true,
+      "default": "submitted",
+      "options": [
+        "submitted",
+        "approved"
+      ],
+      "optionLabels": {
+        "submitted": {
+          "zh": "答辩前提交",
+          "en": "Before defense"
+        },
+        "approved": {
+          "zh": "答辩后发布",
+          "en": "Approved publication"
+        }
+      }
+    },
+    "doctoral_title": {
+      "type": "string",
+      "label": {
+        "zh": "博士学位",
+        "en": "Doctoral title"
+      },
+      "description": "Select the degree and the grammatical form used for the doctoral title page.",
+      "setup": true,
+      "default": "ing-m",
+      "options": [
+        "ing-m",
+        "ing-f",
+        "nat-m",
+        "nat-f"
+      ],
+      "optionLabels": {
+        "ing-m": {
+          "zh": "工学博士（男性）",
+          "en": "Dr.-Ing. (masculine)"
+        },
+        "ing-f": {
+          "zh": "工学博士（女性）",
+          "en": "Dr.-Ing. (feminine)"
+        },
+        "nat-m": {
+          "zh": "理学博士（男性）",
+          "en": "Dr. rer. nat. (masculine)"
+        },
+        "nat-f": {
+          "zh": "理学博士（女性）",
+          "en": "Dr. rer. nat. (feminine)"
+        }
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual date of the doctoral defense for the approved version."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "second_advisor",
+      "submission_date",
+      "defense_date",
+      "institute"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "ai-documentation",
+    "declaration"
+  ]
+}

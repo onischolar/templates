@@ -1,0 +1,213 @@
+{
+  "id": "fau-programming-systems-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "埃尔朗根-纽伦堡大学计算机学位论文",
+    "en": "FAU Programming Systems Thesis"
+  },
+  "description": {
+    "zh": "适用于埃尔朗根-纽伦堡大学计算机2系程序系统方向本科、硕士学位论文及工学院工学博士论文，OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for FAU Programming Systems bachelor’s and master’s theses, and Faculty of Engineering Dr.-Ing. dissertations."
+  },
+  "reference": {
+    "label": "Chair of Computer Science 2 official bachelor’s/master’s thesis specimen and current instructions; RPromO 27 Feb 2025 and FPromO Tech 27 Feb 2025",
+    "url": "https://www.ps.tf.fau.de/lehre/examensarbeiten/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the type of thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "工学博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Subject"
+      },
+      "description": "Enter the subject of your thesis.",
+      "setup": true,
+      "default": "Informatik"
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the name and academic title of your supervisor.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二评阅人",
+        "en": "Second reviewer"
+      },
+      "description": "Enter the second supervisor or reviewer, if applicable."
+    },
+    "start_date": {
+      "type": "string",
+      "label": {
+        "zh": "开始日期",
+        "en": "Start date"
+      },
+      "description": "Enter the date you started your work.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the actual date of submission.",
+      "setup": true
+    },
+    "birth_details": {
+      "type": "string",
+      "label": {
+        "zh": "出生信息",
+        "en": "Birth details"
+      },
+      "description": "Enter date and place of birth for student theses, or place of birth for dissertations."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "教授",
+        "en": "Chair professor"
+      },
+      "description": "Enter the name of the professor who leads the chair.",
+      "default": "Prof. Dr. M. Philippsen"
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the dissertation year, e.g. 2026."
+    },
+    "german_title": {
+      "type": "string",
+      "label": {
+        "zh": "德语题名",
+        "en": "German title"
+      },
+      "description": "Enter the German translation if the original dissertation title is not in German."
+    },
+    "published": {
+      "type": "string",
+      "label": {
+        "zh": "论文状态",
+        "en": "Dissertation stage"
+      },
+      "description": "Select whether the dissertation has been approved.",
+      "default": "submitted",
+      "options": [
+        "submitted",
+        "approved"
+      ],
+      "optionLabels": {
+        "submitted": {
+          "zh": "送审",
+          "en": "Submitted"
+        },
+        "approved": {
+          "zh": "获批",
+          "en": "Approved"
+        }
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date of the oral examination."
+    },
+    "rights": {
+      "type": "string",
+      "label": {
+        "zh": "使用权声明",
+        "en": "Rights declaration"
+      },
+      "description": "Include the optional nonexclusive FAU usage license only if agreed.",
+      "default": "not-granted",
+      "options": [
+        "not-granted",
+        "granted"
+      ],
+      "optionLabels": {
+        "not-granted": {
+          "zh": "不加入",
+          "en": "Do not include"
+        },
+        "granted": {
+          "zh": "加入",
+          "en": "Include"
+        }
+      }
+    },
+    "first_reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "第一评阅人",
+        "en": "First reviewer"
+      },
+      "description": "Enter the first reviewer’s name if different from the supervisor."
+    },
+    "third_reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "第三评阅人",
+        "en": "Third reviewer"
+      },
+      "description": "Enter the third reviewer’s name if appointed."
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "ai-documentation",
+    "assignment",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "body",
+    "symbols",
+    "bibliography",
+    "appendix",
+    "publications",
+    "contribution",
+    "biography"
+  ]
+}

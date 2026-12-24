@@ -1,0 +1,139 @@
+{
+  "id": "clean-coal-technology-cn-submission",
+  "name": {
+    "zh": "《洁净煤技术》投稿稿",
+    "en": "Clean Coal Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《洁净煤技术》的中文研究论文和综述投稿稿，含双语题名摘要、图表及参考文献。",
+    "en": "For Chinese research and review manuscripts submitted to Clean Coal Technology, with bilingual front matter, captions and references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《洁净煤技术》官方投稿写作要求及2026年第32卷第11期刊样",
+    "url": "https://jjms.cbpt.cnki.net/EditorDN/PromptPageInfo.aspx?c=3&t=v"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名一致。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": "填写实际分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "真实基金名称及项目编号。"
+    },
+    "bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "第一作者姓名、出生年、性别、民族、籍贯、职称、学位、研究方向及联系方式。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "通信作者真实姓名、出生年、性别、职称、学位、研究方向及联系方式。"
+    },
+    "front_mode": {
+      "type": "string",
+      "label": {
+        "zh": "摘要布局",
+        "en": "Abstract layout"
+      },
+      "description": "普通双语摘要用通栏；篇幅较长者可先单栏排摘要，正文另起双栏。",
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "通栏",
+          "en": "Full width"
+        },
+        "separate": {
+          "zh": "摘要另页",
+          "en": "Separate front matter"
+        }
+      },
+      "setup": true
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "仅已经确定的真实收稿日期。"
+    },
+    "corresponding_name": {
+      "type": "string",
+      "label": {
+        "zh": "通信姓名",
+        "en": "Corresponding name"
+      },
+      "description": "与作者列表完全一致的通信作者姓名，标注上角星。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "实际文献标志码（如A）。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "仅已经由编辑部分配的真实 DOI。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "bio",
+      "corresponding",
+      "corresponding_name",
+      "received",
+      "doi"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

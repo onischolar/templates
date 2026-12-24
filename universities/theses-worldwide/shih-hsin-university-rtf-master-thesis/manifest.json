@@ -1,0 +1,125 @@
+{
+  "id": "shih-hsin-university-rtf-master-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "世新大學廣播電視電影學系碩士論文",
+    "en": "Shih Hsin University Radio, Television and Film Master Thesis"
+  },
+  "description": {
+    "zh": "適用於世新大學廣播電視電影學系媒體應用組及碩士在職專班學位論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Shih Hsin University radio, television and film master’s theses (media application and in-service)."
+  },
+  "reference": {
+    "label": "Media application and in-service MA student handbooks, 26 June 2026, current cover/approval templates and thesis upload instructions",
+    "url": "https://rtf.wp.shu.edu.tw/?page_id=406"
+  },
+  "params": {
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "班別",
+        "en": "Program type"
+      },
+      "description": "Select the regular or in-service master’s program.",
+      "setup": true,
+      "default": "regular",
+      "options": [
+        "regular",
+        "parttime"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "碩士班",
+          "en": "Master program"
+        },
+        "parttime": {
+          "zh": "碩士專班",
+          "en": "In-service master program"
+        }
+      }
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "另一語言題目",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact title in the other language.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name in the manuscript language.",
+      "setup": true
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "畢業年月",
+        "en": "Publication date"
+      },
+      "description": "Enter the date using Gregorian year and month, e.g. 2027-06.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee"
+      },
+      "description": "Enter committee names, one per line, for the approval page.",
+      "setup": false
+    },
+    "defense-date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the oral examination date, e.g. 2026-06-17.",
+      "setup": false,
+      "default": ""
+    },
+    "embargo-years": {
+      "type": "string",
+      "label": {
+        "zh": "延後公開年數",
+        "en": "Embargo years"
+      },
+      "description": "Leave blank for immediate publication; enter approved embargo years, maximum five.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee",
+      "defense-date",
+      "embargo-years"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

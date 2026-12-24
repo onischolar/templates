@@ -1,0 +1,172 @@
+{
+  "id": "tku-taiwan-graduate-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "淡江大學碩博士學位論文",
+    "en": "Tamkang University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於淡江大學碩士及博士學位論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s theses and doctoral dissertations at Tamkang University."
+  },
+  "reference": {
+    "label": "淡江大學研究生碩博士論文撰寫格式要點（115.11.23公布）",
+    "url": "https://oa.tku.edu.tw/Law.nsf/8a19663a9342a6a748256e6b00446781/69a4b93d313e70ef4825795000302545?OpenDocument="
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the full official department, institute and program name in the manuscript language.",
+      "setup": true
+    },
+    "department-translation": {
+      "type": "string",
+      "label": {
+        "zh": "系所譯名",
+        "en": "Department translation"
+      },
+      "description": "Enter the department or program in the other language."
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name and degree or title.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the other language."
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "For English theses, enter Chinese keywords separated by Chinese list commas."
+    },
+    "output-mode": {
+      "type": "string",
+      "label": {
+        "zh": "輸出用途",
+        "en": "Output type"
+      },
+      "description": "Choose electronic manuscript or paper submission. Paper includes the outer cover and supplied signed authorization and approval.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子論文",
+          "en": "Electronic thesis"
+        },
+        "print": {
+          "zh": "紙本論文",
+          "en": "Printed thesis"
+        }
+      }
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Publication month"
+      },
+      "description": "Enter the publication month as YYYY-MM, e.g. 2026-06.",
+      "setup": true
+    },
+    "degree-conferred": {
+      "type": "string",
+      "label": {
+        "zh": "授予學位",
+        "en": "Degree conferred"
+      },
+      "description": "Enter the awarded degree, for example Master of Science or Doctor of Philosophy."
+    }
+  },
+  "slotOrder": [
+    "watermark",
+    "authorization",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation"
+    ],
+    "privateSlots": [
+      "authorization",
+      "approval",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

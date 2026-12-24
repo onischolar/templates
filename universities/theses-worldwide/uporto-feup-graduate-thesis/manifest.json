@@ -1,0 +1,229 @@
+{
+  "id": "uporto-feup-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-PT",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "波尔图大学工程学院硕博士学位论文",
+    "en": "Universidade do Porto FEUP Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于波尔图大学工程学院硕士学位论文及采用通用工程论文结构的博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For master’s dissertations and conventional doctoral engineering theses at the Faculty of Engineering, Universidade do Porto. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "FEUP Normas de Dissertação (17 May 2023), Padrão de Formatação (2023), 2026 FEUP final thesis samples",
+    "url": "https://moodle2223.up.pt/pluginfile.php/177764/mod_resource/content/2/DISS_guia_formatacao_2023.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s dissertation or doctoral thesis.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "version": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Version"
+      },
+      "description": "Select working or final version.",
+      "setup": true,
+      "options": [
+        "draft",
+        "final"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "草稿",
+          "en": "Working"
+        },
+        "final": {
+          "zh": "终稿",
+          "en": "Final"
+        }
+      },
+      "default": "final"
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "版面",
+        "en": "Layout"
+      },
+      "description": "Select digital submission or odd-page chapter starts for duplex printing.",
+      "setup": true,
+      "options": [
+        "digital",
+        "duplex"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子版",
+          "en": "Digital"
+        },
+        "duplex": {
+          "zh": "双面印刷",
+          "en": "Duplex"
+        }
+      },
+      "default": "digital"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位项目",
+        "en": "Programme"
+      },
+      "description": "Full official programme name as printed on the cover.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full name and academic title of the supervisor.",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name and academic title of the co-supervisor."
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter the date in the manuscript language, e.g. 31 July 2026.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year for the copyright page, e.g. 2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter a subtitle if needed."
+    },
+    "chairperson": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Chairperson"
+      },
+      "description": "Full name and title of the examination chairperson."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "List members separated by semicolons, with an optional institution after |."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      },
+      "description": "Enter the funding acknowledgement and grant numbers."
+    },
+    "funder_name": {
+      "type": "string",
+      "label": {
+        "zh": "资助单位",
+        "en": "Funding institution"
+      },
+      "description": "Name of the organisation shown in the optional funding-logo image."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Enter the keywords for the Portuguese abstract, separated by semicolons."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter the keywords for the English abstract, separated by semicolons."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "funding-logo",
+    "funding",
+    "declaration",
+    "dedication",
+    "abstract",
+    "abstract-en",
+    "abstract-pt",
+    "sdg",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "annex",
+    "glossary"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "cosupervisor",
+      "chairperson",
+      "committee",
+      "funding",
+      "funder_name"
+    ],
+    "privateSlots": [
+      "funding",
+      "funding-logo",
+      "declaration",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "id": "postech-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "vancouver",
+  "name": {
+    "zh": "浦项科技大学硕士／博士学位论文",
+    "en": "POSTECH Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于浦项科技大学英文硕博学位论文（附韩文摘要）。OniScholar 非官方模板。",
+    "en": "For English master’s and doctoral theses at POSTECH with a Korean summary. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate Thesis Format and Submission Guidelines, April 1, 2026 (official English and Korean editions)",
+    "url": "https://postech.ac.kr/app/board/regulations/pdf/reg_3160.do"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s or doctoral thesis format.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean title"
+      },
+      "description": "Enter the Korean thesis title.",
+      "setup": true
+    },
+    "author_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文姓名",
+        "en": "Korean name"
+      },
+      "description": "Enter the author’s official Korean name.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official English department name from Exhibit 13, including Department of if applicable.",
+      "setup": true
+    },
+    "degree_code": {
+      "type": "string",
+      "label": {
+        "zh": "学位代码",
+        "en": "Degree code"
+      },
+      "description": "Enter the official department degree abbreviation, for example MCH or DCH.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the candidate’s university ID.",
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the degree conferral year.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor’s full name in English.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交审批日期",
+        "en": "Submission approval date"
+      },
+      "description": "Enter the date the submission approval is signed.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the approval date of the final defense.",
+      "setup": true
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位",
+        "en": "Degree name"
+      },
+      "description": "Enter official degree name if it differs from Master of Science or Doctor of Philosophy."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter chair first, then members, one full name per line. Actual approvals and seals must be obtained separately."
+    },
+    "copyright_statement": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright statement"
+      },
+      "description": "Enter the university’s required transfer statement only after reviewing and consenting to it."
+    },
+    "print_binding": {
+      "type": "boolean",
+      "label": {
+        "zh": "纸本装帧",
+        "en": "Print binding leaves"
+      },
+      "description": "Include the terminal blank flyleaf and back cover for the full printed binding sequence.",
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "korean-summary",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "cv"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee",
+      "student_id",
+      "author_ko",
+      "copyright_statement"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "cv"
+    ]
+  },
+  "requires": "0.18.4"
+}

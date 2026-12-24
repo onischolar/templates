@@ -74,30 +74,8 @@
   }
   let body=slot("body")
   let bodytext(x)=if x.func()==text{show regex("[A-Za-z]+(?:[A-Za-z0-9-]*[A-Za-z0-9])?"): it=>text(size:10pt,it);x}else{x}
-  let runin(c)={
-    if c.func()!= [].func(){c}else{
-      let cs=c.children
-      let i=0
-      while i < cs.len(){
-        let x=cs.at(i)
-        if x.func()==heading and x.fields().at("depth",default:0)==4 and cs.at(i + 1,default:none)==parbreak(){
-          let tail=cs.slice(i + 2)
-          let j=tail.position(q=>q.func()==parbreak)
-          if j==none{j=tail.len()}
-          let next=tail.slice(0,j).find(q=>repr(q.func())!="context" and q!=[ ])
-          if next!=none and next.func() not in (heading,figure,list,enum,list.item,enum.item,table){
-            block(width:100%,above:5.1pt,below:5.1pt,{
-              set par(first-line-indent:0pt)
-              x
-              tail.slice(0,j).map(bodytext).join()
-            })
-            i+=2+j
-          }else{x;i+=1}
-        }else{bodytext(x);i+=1}
-      }
-    }
-  }
-  body=runin(body)
+  let runbody=oni-run-in-headings(body,levels:(4,))
+  body=if runbody.has("children"){runbody.children.map(bodytext).join()}else{bodytext(runbody)}
   set heading(numbering:"1.1.1.1")
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(sticky:true,above:5.1pt,below:5.1pt)
   show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(first-line-indent:0pt,justify:false)
@@ -106,6 +84,7 @@
   show heading.where(level:2):set text(font:zh-sans,size:12pt)
   show heading.where(level:1):set block(above:14pt,below:14pt)
   show heading.where(level:4):head=>context{
+    h(-2em)
     text(font:zh-kai,size:10.5pt,weight:"regular",[#if head.numbering!=none{numbering(head.numbering,..counter(heading).at(head.location()))}#h(1em)#head.body#h(1em)])
   }
   show heading.where(level:3):set text(font:zh-sans,size:10.5pt,weight:"bold")

@@ -1,0 +1,96 @@
+{
+  "id": "advances-in-marine-science-cn-submission",
+  "name": {
+    "zh": "海洋科学进展投稿稿",
+    "en": "Advances in Marine Science Submission"
+  },
+  "description": {
+    "zh": "适用于《海洋科学进展》2026版投稿，包括双语图表题、著者—出版年引文、文末英文摘要。",
+    "en": "Research submissions to Advances in Marine Science, with bilingual captions, author-date citations and the English abstract at the end."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B5%B7%E6%B4%8B%E4%B8%8E%E6%B9%96%E6%B2%BC/%E6%B5%B7%E6%B4%8B%E4%B8%8E%E6%B9%96%E6%B2%BC.csl",
+  "reference": {
+    "label": "《海洋科学进展》投稿格式模板（2026-12-03版）",
+    "url": "https://www.ams-journal.org.cn/website/news/164"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实项目全称和批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、籍贯、民族、职称或学位、专业及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写唯一通信作者姓名、出生年、性别、职称、学历、研究方向、邮箱。"
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献英译",
+        "en": "Reference translations"
+      },
+      "description": "每行引用键=真实英文题录，紧排中文原条后，不含序号。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference correction"
+      },
+      "description": "每行引用键=完整真实题录，不含编号。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写准确的中图分类号。"
+    },
+    "reference_order": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献排序",
+        "en": "Reference order"
+      },
+      "description": "需要精确排序时填写引用键，以空格分隔。中文条目仍排在英文前。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

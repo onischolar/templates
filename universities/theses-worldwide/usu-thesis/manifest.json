@@ -1,0 +1,235 @@
+{
+  "id": "usu-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "北苏门答腊大学学位论文",
+    "en": "Universitas Sumatera Utara Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于北苏门答腊大学经管学院管理学本科及研究生院硕士、博士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Universitas Sumatera Utara FEB Management bachelor’s and Graduate School master’s/doctoral theses."
+  },
+  "reference": {
+    "label": "Sekolah Pascasarjana Buku Pedoman Penulisan Tesis & Disertasi 2023 (official 2024 release / 2026 file); S1 Manajemen current official Panduan Format Skripsi",
+    "url": "https://sps.usu.ac.id/id/pengumuman/pedoman-penulisan-tesis-dan-disertasi"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Choose the official qualification level.",
+      "setup": true,
+      "default": "S1",
+      "options": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "optionLabels": {
+        "S1": {
+          "zh": "本科",
+          "en": "Bachelor’s"
+        },
+        "S2": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "S3": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the student identification number (NIM).",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official program name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the completion year, e.g. 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter supervisor names and titles, one per line."
+    },
+    "advisor_id": {
+      "type": "string",
+      "label": {
+        "zh": "导师工号",
+        "en": "Supervisor IDs"
+      },
+      "description": "Enter supervisor NIP numbers, one per line."
+    },
+    "program_head": {
+      "type": "string",
+      "label": {
+        "zh": "专业负责人",
+        "en": "Program coordinator"
+      },
+      "description": "Enter program coordinator name."
+    },
+    "head_id": {
+      "type": "string",
+      "label": {
+        "zh": "负责人编号",
+        "en": "Coordinator ID"
+      },
+      "description": "Enter program coordinator NIP number."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the approved English translation of the thesis title.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree name, e.g. Sarjana Pendidikan.",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长或主任",
+        "en": "Dean or director"
+      },
+      "description": "Enter the dean or Graduate School director."
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter the signing city, e.g. Jakarta."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee members"
+      },
+      "description": "Enter examiner names, one per line."
+    },
+    "program_short": {
+      "type": "string",
+      "label": {
+        "zh": "专业简称",
+        "en": "Program abbreviation"
+      },
+      "description": "Enter the approved abbreviation, e.g. MM or PSL."
+    },
+    "rector": {
+      "type": "string",
+      "label": {
+        "zh": "校长",
+        "en": "Rector"
+      },
+      "description": "Enter the rector name if required for the defence."
+    },
+    "examiner_head": {
+      "type": "string",
+      "label": {
+        "zh": "评审主席",
+        "en": "Examiner chair"
+      },
+      "description": "Enter the chair of the examination committee."
+    },
+    "closed_defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "预答辩日期",
+        "en": "Closed defence date"
+      },
+      "description": "Enter the date of the closed doctoral examination."
+    },
+    "advisor_2": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the second adviser, if applicable."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "approval",
+    "originality",
+    "examination",
+    "symbols",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "biography",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_id",
+      "program_head",
+      "head_id",
+      "approval_date",
+      "dean",
+      "committee",
+      "examiner_head",
+      "closed_defense_date",
+      "rector"
+    ],
+    "privateSlots": [
+      "approval",
+      "originality",
+      "examination",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

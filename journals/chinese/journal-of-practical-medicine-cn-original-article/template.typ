@@ -51,16 +51,13 @@
    let n=nn.pos()
    if n.len()<=3 {numbering("1.1.1",..n)}else{numbering("（1）",n.last())}
  })
- let run-in=state("syyx-run-in",false)
- show parbreak:p=>context {if run-in.get() {run-in.update(false);h(.5em)}else{p}}
-
  show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none {link(r.target,r.element.body)}else{r}
  show heading:it=>context {
    let d=it.at("depth",default:1)
    let intro=d==1 and repr(it.body)=="[引言]" and counter(heading).get().first()==1
    let label=tx(10.5pt,[#if it.numbering!=none {counter(heading).display(it.numbering);h(1em)}#it.body],weight:if d==1 {"bold"}else{"regular"})
    if intro {counter(heading).update(0)}
-   else if d>=4 {run-in.update(true);label}
+   else if d>=4 {[#label#h(.5em)]}
    else {block(sticky:true,above:4.5pt,below:4.5pt,{set par(first-line-indent:0pt);label})}
  }
  set footnote(numbering:"1")
@@ -107,7 +104,7 @@
    row([【Abstract】 ],summary-text(english:true),english:true)
    if meta.keywords_en_list.len()>0 {row([【Key words】 ],meta.keywords_en_list.join("; "),english:true)}
  }
- slots.body
+ oni-run-in-headings(slots.body,levels:(4,5,6))
  if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
  if named {
    row([〖Author contributions〗 ],val("contributions_en"),english:true)

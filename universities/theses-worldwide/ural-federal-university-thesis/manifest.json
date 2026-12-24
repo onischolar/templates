@@ -1,0 +1,307 @@
+{
+  "id": "ural-federal-university-thesis",
+  "name": {
+    "zh": "乌拉尔联邦大学学位论文",
+    "en": "Ural Federal University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "乌拉尔联邦大学本科、专家、硕士及科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Ural Federal University bachelor, specialist, master and research dissertations."
+  },
+  "category": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008-numeric",
+  "reference": {
+    "label": "University Order 944/03 of 13 Nov 2017; university standard guide 2022, unchanged 2026 edition; university dissertation council current forms",
+    "url": "https://nti.urfu.ru/data/pages/27/vkr.pdf"
+  },
+  "slotOrder": [
+    "assignment",
+    "abstract",
+    "graphic-materials",
+    "glossary",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "abstract-cover-verso",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the academic or research degree.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "specialist-work",
+        "specialist-project",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        },
+        "specialist-work": {
+          "zh": "专家学位论文",
+          "en": "Specialist diploma work"
+        },
+        "specialist-project": {
+          "zh": "专家学位设计",
+          "en": "Specialist diploma project"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出",
+        "en": "Output"
+      },
+      "description": "Research degrees may export a separate author’s abstract.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "referat"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "referat": {
+          "zh": "论文摘要",
+          "en": "Author’s abstract"
+        }
+      }
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "description": "Foreign-language research manuscripts require formal university permission.",
+      "default": "ru",
+      "setup": false,
+      "options": [
+        "ru",
+        "en"
+      ],
+      "optionLabels": {
+        "ru": {
+          "zh": "俄语",
+          "en": "Russian"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the department name.",
+      "default": "",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field"
+      },
+      "description": "Programme code or title, when specified by your institute.",
+      "default": "",
+      "setup": false
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Group"
+      },
+      "description": "Enter the student group number.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the full name of your supervisor.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor rank"
+      },
+      "description": "Enter the academic degree and academic rank.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the thesis submission year.",
+      "default": "",
+      "setup": true
+    },
+    "research_institute": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Institute"
+      },
+      "description": "Institute name as it appears on the university cover.",
+      "default": "",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "研究学科",
+        "en": "Scientific specialty"
+      },
+      "description": "Enter the approved scientific specialty code and name.",
+      "default": "",
+      "setup": false
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "科学门类",
+        "en": "Branch of science"
+      },
+      "description": "Enter the Russian genitive form, for example филологических.",
+      "default": "филологических",
+      "setup": false
+    },
+    "science_branch_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文门类",
+        "en": "English branch"
+      },
+      "description": "Enter the English science branch, for example Philological Sciences.",
+      "default": "Philological Sciences",
+      "setup": false
+    },
+    "title_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄文题名",
+        "en": "Russian title"
+      },
+      "description": "If preparing an English research manuscript, enter the approved Russian title.",
+      "default": "",
+      "setup": false
+    },
+    "author_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄文姓名",
+        "en": "Russian name"
+      },
+      "description": "Enter the full Russian form of the author’s name for the additional title page.",
+      "default": "",
+      "setup": false
+    },
+    "specialty_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄文学科",
+        "en": "Russian specialty"
+      },
+      "description": "Enter the approved Russian scientific specialty code and name.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄文导师名",
+        "en": "Russian supervisor"
+      },
+      "description": "Enter the supervisor’s Russian name and credentials.",
+      "default": "",
+      "setup": false
+    },
+    "norm_controller": {
+      "type": "string",
+      "label": {
+        "zh": "格式审核人",
+        "en": "Norm controller"
+      },
+      "description": "Name and initials of the norm controller.",
+      "default": "",
+      "setup": false
+    },
+    "abstract_counts": {
+      "type": "string",
+      "label": {
+        "zh": "摘要统计",
+        "en": "Abstract counts"
+      },
+      "description": "E.g. 80 pages, 12 figures, 4 tables, 35 sources, 2 appendices (in manuscript language).",
+      "default": "",
+      "setup": false
+    },
+    "approval": {
+      "type": "string",
+      "label": {
+        "zh": "批准",
+        "en": "Approval"
+      },
+      "description": "Optional approving officer and credentials as required by the programme.",
+      "default": "",
+      "setup": false
+    },
+    "agreement": {
+      "type": "string",
+      "label": {
+        "zh": "会签",
+        "en": "Agreement"
+      },
+      "description": "Optional agreeing officer and credentials as required by the programme.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "class": "thesis"
+}

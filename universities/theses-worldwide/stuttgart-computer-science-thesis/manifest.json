@@ -1,0 +1,241 @@
+{
+  "id": "stuttgart-computer-science-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "斯图加特大学计算机科学学位论文",
+    "en": "University of Stuttgart Computer Science Thesis"
+  },
+  "description": {
+    "zh": "适用于斯图加特大学计算机科学本科、硕士及第五学院博士学位论文，OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for University of Stuttgart Computer Science bachelor’s and master’s theses and Faculty 5 dissertations."
+  },
+  "reference": {
+    "label": "Fachbereich Informatik current form requirements and AI declaration (2026); Promotionsordnung 1 March 2019, appendix Merkblatt (2016), Anlage 1",
+    "url": "https://www.f05.uni-stuttgart.de/informatik/studierende/abschlussarbeiten/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the degree or doctoral title.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor-ing",
+        "doctor-nat",
+        "doctor-phil"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "学士",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor-ing": {
+          "zh": "工学博士",
+          "en": "Dr.-Ing."
+        },
+        "doctor-nat": {
+          "zh": "理学博士",
+          "en": "Dr. rer. nat."
+        },
+        "doctor-phil": {
+          "zh": "哲学博士",
+          "en": "Dr. phil."
+        }
+      }
+    },
+    "publication_stage": {
+      "type": "string",
+      "label": {
+        "zh": "博士版本",
+        "en": "Doctoral version"
+      },
+      "description": "Choose the submitted or approved electronic dissertation.",
+      "setup": true,
+      "default": "approved",
+      "options": [
+        "submitted",
+        "approved"
+      ],
+      "optionLabels": {
+        "submitted": {
+          "zh": "送审",
+          "en": "Submitted"
+        },
+        "approved": {
+          "zh": "已通过",
+          "en": "Approved"
+        }
+      }
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "研究所",
+        "en": "Institute"
+      },
+      "description": "Enter the institute and department, if applicable.",
+      "setup": true,
+      "default": "Institut für Informatik"
+    },
+    "institute_address": {
+      "type": "string",
+      "label": {
+        "zh": "研究所地址",
+        "en": "Institute address"
+      },
+      "description": "Enter street and postal address.",
+      "setup": true,
+      "default": "Universitätsstraße 32, 70569 Stuttgart"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study programme"
+      },
+      "description": "Enter your bachelor or master programme.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第一评审",
+        "en": "First examiner"
+      },
+      "description": "Enter the first examiner and academic title.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二评审",
+        "en": "Second examiner"
+      },
+      "description": "Enter the second examiner, if applicable."
+    },
+    "third_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "其他评审",
+        "en": "Additional examiner"
+      },
+      "description": "Enter additional doctoral reviewer, if applicable."
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter your thesis supervisor.",
+      "setup": true
+    },
+    "start_date": {
+      "type": "string",
+      "label": {
+        "zh": "开始日期",
+        "en": "Start date"
+      },
+      "description": "Enter the thesis start date.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the thesis completion date.",
+      "setup": true
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Place of birth"
+      },
+      "description": "Enter your birthplace for a doctoral dissertation."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the oral doctoral examination date."
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the doctoral publication year, e.g. 2026."
+    },
+    "doctor_gender": {
+      "type": "string",
+      "label": {
+        "zh": "博士称谓",
+        "en": "Doctoral title gender"
+      },
+      "description": "Select the grammatical form of the doctoral title.",
+      "default": "male",
+      "options": [
+        "male",
+        "female"
+      ],
+      "optionLabels": {
+        "male": {
+          "zh": "阳性称谓",
+          "en": "Masculine"
+        },
+        "female": {
+          "zh": "阴性称谓",
+          "en": "Feminine"
+        }
+      }
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用情况",
+        "en": "AI use"
+      },
+      "description": "Select no adopted AI output or add a usage statement in the AI documentation section.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "none",
+        "documented"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "暂未填写",
+          "en": "Not specified"
+        },
+        "none": {
+          "zh": "无实质AI输出",
+          "en": "No adopted AI outputs"
+        },
+        "documented": {
+          "zh": "按文档记录",
+          "en": "Documented use"
+        }
+      },
+      "setup": true
+    }
+  }
+}

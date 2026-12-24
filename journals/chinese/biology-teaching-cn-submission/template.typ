@@ -80,8 +80,8 @@
   }
   place(top,scope:"parent",float:true,clearance:15.5pt,front)
   set heading(numbering:"1.1")
-  show heading: set block(above:5pt,below:5pt,sticky:true)
-  show heading: set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:1): set block(above:5pt,below:5pt,sticky:true)
+  show heading.where(level:1): set par(first-line-indent:0pt,justify:false)
   show heading: set text(font:zh-strong,size:10.5pt,weight:"regular")
   show heading.where(level:2): set text(font:zh-kai)
   show heading.where(level:3): set text(font:zh-kai)
@@ -101,32 +101,17 @@
   show table: set text(size:9pt)
   show table: set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   set math.equation(numbering:"(1)",number-align:end)
-  let run-in(body) = {
-    let seq = body.fields().at("children",default:(body,))
-    let i = 0
-    while i < seq.len() {
-      let x = seq.at(i)
-      if x.func()==heading and x.at("depth",default:0)>=2 {
-        let j = i + 1
-        while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j+=1}
-        let z = seq.at(j,default:none)
-        if z==none or z.func() in (heading,figure,list,enum,block,math.equation){x;i+=1}
-        else {
-          let end = j
-          while end < seq.len() and not (seq.at(end).func() in (parbreak,heading,figure,list,enum,block,math.equation)){end+=1}
-          box(width:0pt,height:0pt,hide(x))
-          for anchor in seq.slice(i+1,j).filter(v=>v.func()==metadata){anchor}
-          context {
-            set par(first-line-indent:0pt)
-            [#text(font:zh-kai)[#numbering("1.1",..counter(heading).get())#h(1em)#x.body]#h(1em)#seq.slice(j,end).join()]
-          }
-          i=end
-        }
-      }else{x;i+=1}
-    }
-  }
-  run-in(slot("body"))
-  if present(slot("appendix")) {heading(numbering:none)[附录];run-in(slot("appendix"))}
+  let inline-title(it)=context [
+    #h(-2em)#text(font:zh-kai,size:10.5pt,weight:"regular")[#numbering("1.1",..counter(heading).at(it.location()))#h(1em)#it.body]#h(1em)
+  ]
+  show heading.where(level:2):inline-title
+  show heading.where(level:3):inline-title
+  show heading.where(level:4):inline-title
+  show heading.where(level:5):inline-title
+  show heading.where(level:6):inline-title
+
+  oni-run-in-headings(slot("body"),levels:(2,3,4,5,6))
+  if present(slot("appendix")) {heading(numbering:none)[附录];oni-run-in-headings(slot("appendix"),levels:(2,3,4,5,6))}
   if named and present(slot("acknowledgements")) {heading(numbering:none)[致谢];slot("acknowledgements")}
   if named and present(get("funding")) {
     [（基金项目：#get("funding")）]

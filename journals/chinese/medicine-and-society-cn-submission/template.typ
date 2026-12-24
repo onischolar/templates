@@ -73,32 +73,12 @@
   show heading:set text(font:zh-strong,size:12pt,weight:"bold")
   show heading.where(level:2):set text(font:zh-strong,size:10.5pt,weight:"bold")
   show heading.where(level:3):set text(font:zh-strong,size:10.5pt,weight:"regular")
-  show heading:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
-  show heading:set block(sticky:true,above:5pt,below:6pt)
+  show heading.where(level:1):set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show heading.where(level:2):set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
+  show heading.where(level:1):set block(sticky:true,above:5pt,below:6pt)
+  show heading.where(level:2):set block(sticky:true,above:5pt,below:6pt)
   show heading.where(level:3): hd=>context{
     [#if hd.numbering!=none{numbering(hd.numbering,..counter(heading).at(hd.location()))}#h(.5em)#hd.body。]
-  }
-  let run-in(content)={
-    let seq=content.fields().at("children",default:(content,))
-    let i=0
-    while i < seq.len(){
-      let x=seq.at(i)
-      if x.func()==heading and x.depth==3{
-        let j=i+1
-        while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j += 1}
-        let t=seq.at(j,default:none)
-        if t==none or t.func() in (heading,figure,list,enum,block,math.equation){
-          x
-          i += 1
-        }else{
-          let end=j
-          while end < seq.len() and not (seq.at(end).func() in (parbreak,heading,figure,list,enum,block,math.equation)){end += 1}
-          for anchor in seq.slice(i+1,j).filter(z=>z.func()==metadata){anchor}
-          par(first-line-indent:0pt,[#x#seq.slice(j,end).join()])
-          i=end
-        }
-      }else{x;i += 1}
-    }
   }
   set math.equation(numbering:"(1)",number-align:right)
   show footnote.entry:set text(font:zh-serif,size:8.5pt)
@@ -140,8 +120,8 @@
       if present and not short{notes()}
     }
 
-    run-in(body)
-    if ok(sl("appendix")){heading(numbering:none)[附录];run-in(sl("appendix"))}
+    oni-run-in-headings(body,levels:(3,))
+    if ok(sl("appendix")){heading(numbering:none)[附录];oni-run-in-headings(sl("appendix"),levels:(3,))}
     if named and ok(sl("acknowledgements")){row([#text(font:zh-strong)[致谢：]#sl("acknowledgements")],fs:9pt,pitch:14pt,font:zh-kai)}
     if ok(sl("bibliography")){
       block(sticky:true,row([参考文献：],fs:9pt,pitch:15pt,font:zh-strong,above:15.25pt))

@@ -1,0 +1,96 @@
+{
+  "id": "chinese-journal-of-applied-ecology-cn-submission",
+  "name": {
+    "zh": "《应用生态学报》投稿稿",
+    "en": "Chinese Journal of Applied Ecology Submission"
+  },
+  "description": {
+    "zh": "适用于《应用生态学报》中文论文投稿。",
+    "en": "For Chinese-language research manuscripts submitted to Chinese Journal of Applied Ecology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%9C%E5%8C%97%E6%9E%97%E4%B8%9A%E5%A4%A7%E5%AD%A6/%E4%B8%9C%E5%8C%97%E6%9E%97%E4%B8%9A%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "编辑部2023年12月修订投稿须知（转载）；2026投稿模板存档",
+    "url": "https://eshukan.com/sci/scidisplayj.aspx?jid=686&jtype=0"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "真实项目名称及编号；匿名稿隐藏。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、出生年、性别、职称、学位。匿名稿隐藏。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "通信作者姓名、电子邮箱。匿名稿隐藏。"
+    },
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "录用具名稿",
+          "en": "Named accepted manuscript"
+        }
+      },
+      "default": "review",
+      "setup": true,
+      "description": "初次投稿须匿名；录用后具名。软件匿名开关优先。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

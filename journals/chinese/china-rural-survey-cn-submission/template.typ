@@ -85,7 +85,8 @@
     if ns.len()==1{numbering("一、",n)}else if ns.len()==2{numbering("（一）",n)}
     else if ns.len()==3{numbering("1.",n)}else{numbering("（1）",n)}
   })
-  show heading:set block(above:0pt,below:0pt,sticky:true)
+  show heading.where(level:2):set block(above:0pt,below:0pt,sticky:true)
+  show heading.where(level:4):set block(above:0pt,below:0pt,sticky:true)
   show heading.where(level:1):set align(center)
   show heading.where(level:1):set text(font:hei,size:14pt,weight:"regular")
   show heading.where(level:1):set block(above:14pt,below:14pt,sticky:true)
@@ -93,28 +94,8 @@
   show heading.where(level:2):set text(font:hei,size:12pt,weight:"regular")
   show heading.where(level:2):set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt)
   show heading.where(level:4):set text(font:kai,size:12pt,weight:"regular")
-  let run=counter("rural-survey-run-in")
-  let run-in(b)={
-    let after=false
-    for x in b.at("children",default:(b,)){
-      if x.func()==heading{
-        let level=x.at("level",default:x.at("depth",default:1))
-        if level==3{
-          run.step()
-          box(width:0pt,height:0pt,hide(x))
-          context [#text(font:kai)[#run.display("1.")#x.body#if not repr(x.body).ends-with("。]"){[。]}]]
-          if x.at("label",default:none)!=none{[#metadata(none)#x.label]}
-          after=true
-        }else{
-          if level < 3{run.update(0)}
-          x
-          after=false
-        }
-      }else if not (after and x.func()==parbreak){
-        x
-        after=false
-      }
-    }
+  show heading.where(level:3): h => context {
+    text(font:kai,size:12pt,weight:"regular",[#counter(heading).display(h.numbering)#h.body。])
   }
   set math.equation(numbering:"（1）",number-align:right)
   set figure(gap:9pt)
@@ -137,8 +118,8 @@
     }else{t}
   }
   if "graphical-abstract" in slots{slots.at("graphical-abstract")}
-  run-in(slots.at("body",default:[]))
-  if "appendix" in slots{heading(numbering:none)[附录];run-in(slots.appendix)}
+  oni-run-in-headings(slots.at("body",default:[]), levels: (3,))
+  if "appendix" in slots{heading(numbering:none)[附录];oni-run-in-headings(slots.appendix, levels: (3,))}
   if not meta.is_blind and "acknowledgements" in slots{heading(numbering:none)[致谢];slots.acknowledgements}
   let entries=slots.at("bib_entries",default:())
   if entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){

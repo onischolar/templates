@@ -1,0 +1,132 @@
+{
+  "id": "chinese-journal-of-veterinary-science-cn-submission",
+  "name": {
+    "zh": "中国兽医学报投稿稿",
+    "en": "Chinese Journal of Veterinary Science Submission"
+  },
+  "description": {
+    "zh": "适用于《中国兽医学报》研究论文、综述投稿，含中英文摘要、三线表及顺序编码参考文献。",
+    "en": "Research and review submissions to the Chinese Journal of Veterinary Science, with bilingual abstracts, three-line tables and numbered references."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://www.zotero.org/styles/china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《中国兽医学报》编辑部现行投稿须知入口（2021文件）",
+    "url": "https://zsyx.cbpt.cnki.net/EditorB3N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实项目全称和批准号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、真实简介与邮箱。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference correction"
+      },
+      "description": "每行引用键=完整真实题录，不含编号。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写实际中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按编辑部要求填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "仅填已正式分配的 DOI。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "仅填编辑部确认的实际日期。"
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": "仅填编辑部确认的实际日期。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、职称及学位。"
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Phone"
+      },
+      "description": "填写投稿联系用真实电话。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "received",
+      "accepted",
+      "doi",
+      "author_bio",
+      "phone"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "requires": "0.18.4"
+}

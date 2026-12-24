@@ -1,0 +1,184 @@
+{
+  "id": "rub-philology-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "unified-style-sheet-for-linguistics",
+  "name": {
+    "zh": "波鸿鲁尔大学语言文学学院学位论文",
+    "en": "Ruhr-Universität Bochum Philology Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于波鸿鲁尔大学语言文学学院德语语言学、历史语言学本科硕士论文及学院博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for German and Historical Linguistics bachelor’s and master’s theses and Faculty of Philology dissertations at Ruhr-Universität Bochum."
+  },
+  "reference": {
+    "label": "Philology Examination Office current BA/MA title pages and BA instructions; German/Historical Linguistics guide December 2023; dissertation regulations 8 April 2025 (AB 1681)",
+    "url": "https://www.dekphil.ruhr-uni-bochum.de/dekphil/mam/merkblatt_%C3%BCber_die_formalen_anforderungen_an_die_bachelorarbeit.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose bachelor’s, master’s or doctoral thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "首位评阅人",
+        "en": "First examiner"
+      },
+      "description": "Enter the full name and title of the first examiner.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二评阅人",
+        "en": "Second examiner"
+      },
+      "description": "Enter the full name and title of the second examiner, if applicable.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the date of submission, e.g. 15 December 2026.",
+      "setup": true
+    },
+    "exam_regulation": {
+      "type": "string",
+      "label": {
+        "zh": "考试条例",
+        "en": "Examination regulations"
+      },
+      "description": "Enter the title of your applicable examination rules, as required on the official title page."
+    },
+    "signature_place": {
+      "type": "string",
+      "label": {
+        "zh": "签署地点",
+        "en": "Signature place"
+      },
+      "description": "Enter the signing place, e.g. Bochum."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "For a published doctoral copy, enter the oral examination date."
+    },
+    "publication_stage": {
+      "type": "string",
+      "label": {
+        "zh": "博士论文状态",
+        "en": "Dissertation stage"
+      },
+      "description": "Choose submitted dissertation or approved published copy.",
+      "default": "submitted",
+      "options": [
+        "submitted",
+        "approved"
+      ],
+      "optionLabels": {
+        "submitted": {
+          "zh": "送审稿",
+          "en": "Submitted"
+        },
+        "approved": {
+          "zh": "出版稿",
+          "en": "Published"
+        }
+      }
+    },
+    "print_copy": {
+      "type": "string",
+      "label": {
+        "zh": "纸本提交",
+        "en": "Print copy"
+      },
+      "description": "Choose yes to include the required matching digital/printed copy declaration.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "second_advisor",
+      "submission_date",
+      "signature_place",
+      "defense_date",
+      "print_copy"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "declaration",
+      "publications",
+      "contribution",
+      "ai-agreement",
+      "image-declaration",
+      "no-commercial"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "ai-documentation",
+    "ai-agreement",
+    "publications",
+    "contribution",
+    "declaration",
+    "image-declaration",
+    "no-commercial",
+    "biography"
+  ]
+}

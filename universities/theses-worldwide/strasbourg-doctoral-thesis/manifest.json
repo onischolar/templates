@@ -1,0 +1,176 @@
+{
+  "id": "strasbourg-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "name": {
+    "zh": "斯特拉斯堡大学博士学位论文",
+    "en": "Université de Strasbourg Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于斯特拉斯堡大学法文及联合培养博士学位论文。OniScholar 非官方模板。",
+    "en": "For French-language doctoral theses and international cotutelle at Université de Strasbourg. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Current doctoral college writing instructions and two official repository doctoral theses from December 2025; central Word source is restricted to Ernest intranet",
+    "url": "https://www.unistra.fr/fr/recherche/doctorat/rediger-deposer-et-soutenir-sa-these"
+  },
+  "params": {
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter the name of the doctoral school, e.g. École doctorale d’histoire.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Laboratory"
+      },
+      "description": "Enter the laboratory name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Enter the official doctoral discipline.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner university"
+      },
+      "description": "Enter the official co-awarding institution only for a cotutelle."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the full defense date, e.g. 18 décembre 2026.",
+      "setup": true
+    },
+    "author_name": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Enter the first name and surname in capitals, if different from the metadata."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the thesis title in English.",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter keywords in English, separated by dashes or commas."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the approved subtitle, if applicable."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose a single or expanded line spacing.",
+      "setup": true,
+      "options": [
+        "1.0",
+        "1.5",
+        "2.0"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.0": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2.0": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter one line per supervisor as Name | academic position and institution.",
+      "setup": true
+    },
+    "rapporteurs": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Reviewers"
+      },
+      "description": "Enter one line per reviewer as Name | academic position and institution."
+    },
+    "examiners": {
+      "type": "string",
+      "label": {
+        "zh": "其他委员",
+        "en": "Other jury members"
+      },
+      "description": "Enter one line per member as Name | academic position and institution."
+    }
+  },
+  "slotOrder": [
+    "warning",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "extended-abstract",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisors",
+      "rapporteurs",
+      "examiners",
+      "author_name"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

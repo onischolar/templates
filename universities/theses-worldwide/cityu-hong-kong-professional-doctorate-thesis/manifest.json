@@ -1,0 +1,145 @@
+{
+  "id": "cityu-hong-kong-professional-doctorate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-HK",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "香港城市大學專業博士學位論文",
+    "en": "City University of Hong Kong Professional Doctorate Thesis"
+  },
+  "description": {
+    "zh": "適用香港城市大學工商管理、工程及法學專業博士學位論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for City University of Hong Kong professional doctoral theses (DBA, EngD and JSD)."
+  },
+  "reference": {
+    "label": "Current SGS Professional Doctorate Regulations and Guidelines, official Sample Thesis Cover/Title Page (Appendix 8), public Regulations for the Form of Theses 2009–10 and current Library electronic guidelines",
+    "url": "https://www.cityu.edu.hk/sgs/student/pd/regulation"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "dba",
+      "description": "Select the professional doctorate awarded.",
+      "options": [
+        "dba",
+        "engd",
+        "jsd"
+      ],
+      "optionLabels": {
+        "dba": {
+          "zh": "工商管理學博士",
+          "en": "Doctor of Business Administration"
+        },
+        "engd": {
+          "zh": "工程學博士",
+          "en": "Engineering Doctorate"
+        },
+        "jsd": {
+          "zh": "法學博士",
+          "en": "Doctor of Juridical Science"
+        }
+      }
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "論文譯名",
+        "en": "Translated thesis title"
+      },
+      "setup": true,
+      "default": "",
+      "description": "Enter the thesis title in the other language exactly as approved by SGS."
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯名",
+        "en": "Translated candidate name"
+      },
+      "setup": true,
+      "default": "",
+      "description": "Enter the candidate name in the other language as shown on the student ID and SGS record."
+    },
+    "department-en": {
+      "type": "string",
+      "label": {
+        "zh": "院系英文名",
+        "en": "Department or college"
+      },
+      "setup": true,
+      "default": "",
+      "description": "Enter the official English department or college name, e.g. College of Business."
+    },
+    "department-zh": {
+      "type": "string",
+      "label": {
+        "zh": "院系中文名",
+        "en": "Chinese department name"
+      },
+      "setup": true,
+      "default": "",
+      "description": "Enter the official Chinese department or school name."
+    },
+    "approval-date": {
+      "type": "string",
+      "label": {
+        "zh": "核准年月",
+        "en": "Endorsement month and year"
+      },
+      "setup": true,
+      "default": "",
+      "description": "Enter the endorsed date as YYYY-MM, e.g. 2026-12."
+    },
+    "line-spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "setup": true,
+      "default": "double",
+      "description": "Choose double or one-and-a-half line spacing.",
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "雙倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "acceptance",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation"
+    ],
+    "privateSlots": [
+      "acceptance",
+      "acknowledgements"
+    ]
+  }
+}

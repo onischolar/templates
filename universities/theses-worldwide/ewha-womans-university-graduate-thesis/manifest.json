@@ -1,0 +1,235 @@
+{
+  "id": "ewha-womans-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa-6th-edition",
+  "name": {
+    "zh": "梨花女子大学硕士／博士学位论文",
+    "en": "Ewha Womans University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国梨花女子大学韩文硕士和博士学位论文；审批页需要实际签署。OniScholar 非官方模板。",
+    "en": "For Korean master’s and doctoral theses at Ewha Womans University. Obtain genuine approval signatures separately. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "학위청구논문 작성법 (2025 revision) and official Korean 2026-2 templates",
+    "url": "https://graduate.ewha.ac.kr/graduate/info/thesis04.do"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the thesis degree.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业学年",
+        "en": "Academic year"
+      },
+      "description": "Enter the academic year, e.g. 2026 for a February 2027 graduation.",
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年",
+        "en": "Graduation year"
+      },
+      "description": "Enter the calendar year in which the degree is awarded, e.g. 2027.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Enter the actual submission month and year in Korean.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the department or division as listed in the Eureka academic record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the supervisor’s name as shown in the academic record.",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose the allowed body size.",
+      "setup": true,
+      "options": [
+        "10",
+        "11"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        }
+      },
+      "default": "11"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the permitted line spacing.",
+      "setup": true,
+      "options": [
+        "1.6",
+        "1.8",
+        "2"
+      ],
+      "optionLabels": {
+        "1.6": {
+          "zh": "160%",
+          "en": "160%"
+        },
+        "1.8": {
+          "zh": "180%",
+          "en": "180%"
+        },
+        "2": {
+          "zh": "200%",
+          "en": "200%"
+        }
+      },
+      "default": "1.8"
+    },
+    "page_margin": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Page layout"
+      },
+      "description": "Select the official Word or HWP margin set.",
+      "setup": true,
+      "options": [
+        "word",
+        "hwp"
+      ],
+      "optionLabels": {
+        "word": {
+          "zh": "Word规范",
+          "en": "Word layout"
+        },
+        "hwp": {
+          "zh": "HWP规范",
+          "en": "HWP layout"
+        }
+      },
+      "default": "word"
+    },
+    "heading_number": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Heading numbering"
+      },
+      "description": "Select the official Roman or decimal numbering scheme.",
+      "setup": true,
+      "options": [
+        "roman",
+        "decimal"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "罗马",
+          "en": "Roman"
+        },
+        "decimal": {
+          "zh": "阿拉伯",
+          "en": "Decimal"
+        }
+      },
+      "default": "roman"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter an optional subtitle."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter each examiner’s name on a separate line, including the advisor if applicable."
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the official English department or division name."
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "acknowledgements",
+    "symbols",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

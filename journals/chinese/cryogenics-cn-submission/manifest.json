@@ -1,0 +1,73 @@
+{
+  "id": "cryogenics-cn-submission",
+  "name": {
+    "zh": "《低温工程》投稿稿",
+    "en": "Cryogenics Submission"
+  },
+  "description": {
+    "zh": "适用于《低温工程》单栏投稿论文，含双语摘要、双语图表题和文末附加信息。",
+    "en": "Single-column manuscript submissions to Cryogenics with bilingual abstracts, captions and author information at the end."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "2025年第2期刊末编辑部《投稿指南》",
+    "url": "https://aca.spacejournal.cn/cn/article/pdf/preview/0b746b22-2dea-4d80-9ed8-2f9f92d4be39.pdf#page=12"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名含义一致。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目类别、名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、单位、职称及邮箱。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名、邮箱及联系方式。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "通信地址、邮政编码、电话和邮箱。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

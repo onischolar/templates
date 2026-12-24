@@ -46,9 +46,14 @@
  set text(font:latin-serif,size:pt,fill:black,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
  set par(first-line-indent:(amount:36pt,all:true),justify:false,leading:lead,spacing:lead)
  set heading(numbering:none)
+ show ref: it => {
+   if it.element != none and it.element.func() == heading and it.element.numbering == none { link(it.target, it.element.body) }
+   else { it }
+ }
  show heading:set text(size:12pt,weight:"bold")
- show heading:set par(first-line-indent:0pt,leading:lead,justify:false)
- show heading:set block(above:lead,below:lead,sticky:true)
+ show heading.where(level:1).or(heading.where(level:2)):set par(first-line-indent:0pt,leading:lead,justify:false)
+ show heading.where(level:1).or(heading.where(level:2)):set block(above:lead,below:lead,sticky:true)
+ show heading.where(level:3).or(heading.where(level:4)).or(heading.where(level:5)):hd=>if apa{[#text(weight:"bold",style:if hd.depth==4{"italic"}else{"normal"},hd.body)#if not hd.body.fields().at("text",default:"").ends-with("."){strong[.]}#h(.25em)]}else{block(above:lead,below:lead,sticky:true,{set par(first-line-indent:0pt);hd})}
  let spread(items,limit)=context {
    let ink=items.map(x=>measure(x.last(),width:432pt).height).sum()
    let air=items.map(x=>x.first()).sum()
@@ -211,22 +216,6 @@
      body
    }
  }
- let run-ins(nodes)={
-   let skip=false
-   for e in nodes{
-     if apa and e.func()==heading and depth(e)>=3{
-       let it=depth(e)==4
-       box(baseline:0pt,{
-         show heading:set block(above:0pt,below:0pt)
-         show heading:set text(style:if it{"italic"}else{"normal"},weight:"bold")
-         e
-       })
-       if not e.body.fields().at("text",default:"").ends-with("."){strong([.])}
-       h(.25em)
-       skip=true
-     }else if skip and (e in ([],[ ]) or e.func()==parbreak){}else if skip and e.func()==par{e.body;parbreak();skip=false}else{e;skip=false}
-   }
- }
  for (i,(h,anchor,nodes)) in parts(s("body")).enumerate(){
    if i>0{flip()}
    anchor.join()
@@ -236,8 +225,8 @@
    if def{
      counter(heading).update((n,))
      set heading(numbering:"1.1")
-     objects(label,run-ins(nodes))
-   }else{objects(label,run-ins(nodes))}
+     objects(label,if apa{oni-run-in-headings(nodes.join(),levels:(3,4,5))}else{nodes.join()})
+   }else{objects(label,if apa{oni-run-in-headings(nodes.join(),levels:(3,4,5))}else{nodes.join()})}
  }
  if (slots.at("bibliography", default: none) not in (none, [], [ ])){
    flip();front([References])
@@ -252,8 +241,8 @@
      if def{
        counter(heading).update((1,))
        set heading(numbering:(..v)=>{let a=v.pos().slice(1);if a.len()==0{label}else{label+"."+a.map(str).join(".")}})
-       objects(label,run-ins(nodes))
-     }else{objects(label,run-ins(nodes))}
+       objects(label,if apa{oni-run-in-headings(nodes.join(),levels:(3,4,5))}else{nodes.join()})
+     }else{objects(label,if apa{oni-run-in-headings(nodes.join(),levels:(3,4,5))}else{nodes.join()})}
    }
  }
  if has("index"){flip();front([Index]);s("index")}

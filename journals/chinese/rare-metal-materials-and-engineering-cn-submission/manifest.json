@@ -1,0 +1,181 @@
+{
+  "id": "rare-metal-materials-and-engineering-cn-submission",
+  "name": {
+    "zh": "《稀有金属材料与工程》投稿稿",
+    "en": "Rare Metal Materials and Engineering Submission"
+  },
+  "description": {
+    "zh": "适用于《稀有金属材料与工程》中文投稿论文，含双栏正文、双语图表题与文后英文摘要。",
+    "en": "Chinese research submissions to Rare Metal Materials and Engineering, with double-column body, bilingual captions and English summary."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "官网中文论文模板（2025下载版）及2027参考文献案例（2026-12-15）",
+    "url": "https://rmme.ijournals.cn/rmme/site/menus/20250307153149001"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金项目和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者简介及通信地址、邮编、电话、邮箱；匿名稿隐藏。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者姓名、电子邮箱地址；匿名稿隐藏。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      }
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      }
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "正文栏数",
+        "en": "Body columns"
+      },
+      "options": [
+        "双栏",
+        "单栏"
+      ],
+      "optionLabels": {
+        "双栏": {
+          "zh": "双栏",
+          "en": "Two columns"
+        },
+        "单栏": {
+          "zh": "单栏",
+          "en": "Single column"
+        }
+      },
+      "default": "双栏",
+      "setup": true,
+      "description": "单栏投稿；双栏参照期刊正文。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "编辑部联系信息",
+        "en": "Editorial contact"
+      },
+      "description": "填写联系人的姓名、手机号、电子邮件；匿名稿隐藏。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      }
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      }
+    },
+    "innovation": {
+      "type": "string",
+      "label": {
+        "zh": "创新点",
+        "en": "Innovation"
+      },
+      "description": "150字以内，概述稿件的创新点。"
+    },
+    "author_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者简介",
+        "en": "English author biography"
+      },
+      "description": "作者职称、联系信息等英文翻译。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference override"
+      },
+      "description": "每行引用键=完整题录，不含编号；按2027案例填写实际英文题录。"
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件状态",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "初稿",
+        "修改稿"
+      ],
+      "optionLabels": {
+        "初稿": {
+          "zh": "初稿",
+          "en": "Initial submission"
+        },
+        "修改稿": {
+          "zh": "修改稿",
+          "en": "Revised manuscript"
+        }
+      },
+      "default": "初稿",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "author_bio_en",
+      "correspondence",
+      "contact",
+      "received_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -81,32 +81,15 @@
     }
   }
   set heading(numbering:"1.1")
-  show heading:set block(sticky:true,above:5.1pt,below:5.1pt)
-  show heading:set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:1):set block(sticky:true,above:5.1pt,below:5.1pt)
+  show heading.where(level:1):set par(first-line-indent:0pt,justify:false)
   show heading:set text(font:zh-sans,size:10.5pt,weight:"regular")
   show heading.where(level:1):set text(font:zh-serif,size:12pt)
   show heading.where(level:1):set block(above:15.6pt,below:15.6pt)
-  show heading.where(level:3):set text(font:zh-kai,size:10.5pt,weight:"regular")
-  let run-in(body)={
-    let seq=body.fields().at("children",default:(body,))
-    let i=0
-    while i < seq.len(){
-      let x=seq.at(i)
-      if x.func()==heading and x.at("depth",default:0) in (2,3){
-        let j=i + 1
-        while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j+=1}
-        let z=seq.at(j,default:none)
-        if z==none or z.func() in (heading,figure,list,enum,block,math.equation){x;i+=1}
-        else{
-          let end=j
-          while end < seq.len() and not (seq.at(end).func() in (parbreak,heading,figure,list,enum,block,math.equation)){end+=1}
-          box(width:0pt,height:0pt,hide(x))
-          for anchor in seq.slice(i + 1,j).filter(v=>v.func()==metadata){anchor}
-          context par(first-line-indent:0pt,[#text(font:if x.depth==2{zh-sans}else{zh-kai})[#numbering("1.1",..counter(heading).get())#h(.65em)#x.body]#h(1em)#seq.slice(j,end).join()])
-          i=end
-        }
-      }else{x;i+=1}
-    }
+  show heading.where(level:2).or(heading.where(level:3)):hd=>context{
+    h(-2em)
+    text(font:if hd.depth==2{zh-sans}else{zh-kai})[#numbering(hd.numbering,..counter(heading).at(hd.location()))#h(.65em)#hd.body]
+    h(1em)
   }
   show figure.where(kind:image):set figure(supplement:[图],numbering:"1")
   show figure.where(kind:table):set figure(supplement:[表],numbering:"1")
@@ -157,8 +140,8 @@
   show table:set text(size:7.5pt)
   show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set math.equation(numbering:"(1)",number-align:end)
-  run-in(slot("body"))
-  if p(slot("appendix")){heading(numbering:none)[附录];run-in(slot("appendix"))}
+  oni-run-in-headings(slot("body"),levels:(2,3))
+  if p(slot("appendix")){heading(numbering:none)[附录];oni-run-in-headings(slot("appendix"),levels:(2,3))}
   if named and p(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}
   let manual=slots.at("bib_manual",default:none)
   if p(manual) or slots.bib_entries.len()>0{

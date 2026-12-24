@@ -1,0 +1,148 @@
+{
+  "id": "ueh-vn-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "vi-VN",
+  "citationStyle": "harvard-anglia-ruskin-university",
+  "name": {
+    "zh": "越南胡志明市经济大学学位论文",
+    "en": "University of Economics Ho Chi Minh City Thesis"
+  },
+  "description": {
+    "zh": "适用于胡志明市经济大学越语硕士论文、毕业项目及经济学博士论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for UEH Vietnamese master’s theses, graduation projects and economics doctoral dissertations."
+  },
+  "reference": {
+    "label": "ĐTĐH.HDLV edition 2 Nov 2023, revised 8 Oct 2026; current master thesis and project format guides; economic doctoral submitted samples 2025",
+    "url": "https://daotao.ueh.edu.vn/?secure_download=43979"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree type.",
+      "setup": true,
+      "options": [
+        "master",
+        "project",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        },
+        "doctor": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        },
+        "project": {
+          "zh": "硕士毕业项目",
+          "en": "Master graduation project"
+        }
+      },
+      "default": "master"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the degree major in Vietnamese.",
+      "setup": true
+    },
+    "major_code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码",
+        "en": "Major code"
+      },
+      "description": "Enter official major code.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter submission year.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and full name.",
+      "setup": true
+    },
+    "supervisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter declaration date, for example ngày 24 tháng 12 năm 2026.",
+      "setup": false
+    },
+    "training_track": {
+      "type": "string",
+      "label": {
+        "zh": "培养方向",
+        "en": "Training track"
+      },
+      "description": "Enter research or application track as required for the master degree.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title for the English abstract.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "symbols",
+    "charts",
+    "diagrams",
+    "abstract",
+    "abstract-en",
+    "body",
+    "publications",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateMeta": [
+      "supervisor",
+      "supervisor2",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications"
+    ]
+  }
+}

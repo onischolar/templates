@@ -1,0 +1,167 @@
+{
+  "id": "fju-graduate-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "輔仁大學碩博士學位論文",
+    "en": "Fu Jen Catholic University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於天主教輔仁大學碩士及博士學位論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s theses and doctoral dissertations at Fu Jen Catholic University."
+  },
+  "reference": {
+    "label": "輔仁大學學位論文印製格式統一規定（91.05.02修訂，115學年仍適用）",
+    "url": "https://ms.fib.fju.edu.tw/upload/download/attach/20170222031143.pdf"
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the official name of your department or graduate institute.",
+      "setup": true
+    },
+    "department-translation": {
+      "type": "string",
+      "label": {
+        "zh": "系所譯名",
+        "en": "Department translation"
+      },
+      "description": "Enter the department or program in the other language."
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name and degree or title.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the other language."
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "For English theses, enter Chinese keywords separated by Chinese list commas."
+    },
+    "output-mode": {
+      "type": "string",
+      "label": {
+        "zh": "輸出用途",
+        "en": "Output type"
+      },
+      "description": "Use electronic manuscript for upload; print adds the physical cover. The library issues the watermark itself.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子論文",
+          "en": "Electronic thesis"
+        },
+        "print": {
+          "zh": "紙本論文",
+          "en": "Printed thesis"
+        }
+      }
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Publication month"
+      },
+      "description": "Enter the publication month as YYYY-MM, e.g. 2026-06.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "authorization",
+    "signer-instructions",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation"
+    ],
+    "privateSlots": [
+      "approval",
+      "authorization",
+      "signer-instructions",
+      "acknowledgements",
+      "vita"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

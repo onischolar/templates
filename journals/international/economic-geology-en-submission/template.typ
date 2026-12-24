@@ -13,10 +13,14 @@
   set text(font: latin-serif, size: 12pt, top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: 0pt, leading: 15.6pt, spacing: 15.6pt, justify: false)
   set heading(numbering: none)
-  show heading: set block(sticky: true, above: 15.6pt, below: 15.6pt)
+  show ref:it=>{
+    let el=it.element
+    if it.form=="normal" and el!=none and el.func()==heading and (el.numbering==none){link(it.target,el.body)}else{it}
+  }
+  show heading.where(level:1).or(heading.where(level:2)): set block(sticky: true, above: 15.6pt, below: 15.6pt)
   show heading.where(level: 1): it => align(center, text(size: 12pt, weight: "bold", it))
   show heading.where(level: 2): it => align(left, text(size: 12pt, style: "italic", weight: "regular", it))
-  show heading.where(level: 3): it => text(size: 12pt, style: "italic", weight: "regular", it.body)
+  show heading.where(level: 3): it => text(size: 12pt, style: "italic", weight: "regular", it.body) + if it.body.func() == text and it.body.text.ends-with(".") {[ ]} else {[. ]}
   show figure.where(kind: table): set figure(numbering: "1")
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: table): it => {
@@ -43,25 +47,7 @@
   pagebreak(weak: true)
   if has("abstract") { heading(level: 1)[Abstract]; slot("abstract") }
   if meta.keywords_list.len() > 0 { parbreak(); [*Keywords:* #meta.keywords_list.join("; ")]; parbreak() }
-  let parts(c) = if c.has("children") { c.children.map(parts).flatten() } else { (c,) }
-  let is-third(c) = {
-    let f = c.fields()
-    c.func() == heading and (f.at("level", default: auto) == 3 or (f.at("level", default: auto) == auto and f.at("depth", default: 1) == 3))
-  }
-  let run-in = false
-  for x in parts(slot("body")) {
-    if is-third(x) {
-      parbreak()
-      x
-      if x.body.func() != text or not x.body.text.ends-with(".") { [.] }
-      h(0.35em)
-      run-in = true
-    } else if run-in and (x.func() == parbreak or x.func() == linebreak or x.func() == [ ].func()) {
-    } else {
-      x
-      if x.func() != metadata { run-in = false }
-    }
-  }
+  oni-run-in-headings(slot("body"),levels:(3,))
   if not blind and has("acknowledgements") { heading(level: 1)[Acknowledgments]; slot("acknowledgements") }
   if has("bibliography") { heading(level: 1)[References]; render-bib(slot("bibliography"), hanging-indent: 1em) }
   if has("figure_captions") { pagebreak(weak: true); heading(level: 1)[Figure Captions]; slot("figure_captions") }

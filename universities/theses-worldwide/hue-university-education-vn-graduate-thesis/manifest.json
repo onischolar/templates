@@ -1,0 +1,162 @@
+{
+  "id": "hue-university-education-vn-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "vi-VN",
+  "citationStyle": "vietnam-ministry-of-education-and-training-vi",
+  "name": {
+    "zh": "顺化大学师范大学学位论文",
+    "en": "Hue University – University of Education Thesis"
+  },
+  "description": {
+    "zh": "适用于顺化大学师范大学越语硕士论文、毕业项目及博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Vietnamese master’s theses, graduate projects and doctoral theses at Hue University – University of Education."
+  },
+  "reference": {
+    "label": "QĐ1418/QĐ-ĐHSP 25 July 2023 (master/project); QĐ1528/QĐ-ĐHH 8 Oct 2021 Appendix V (doctoral)",
+    "url": "https://www.dhsphue.edu.vn/media/db_html_cmp_0208/quy_dinh__lam_luan_van-de_an_1418.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master thesis, graduate project, or doctoral dissertation. For doctoral APA/IEEE, select the style in citation settings.",
+      "setup": true,
+      "options": [
+        "master",
+        "project",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        },
+        "doctor": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        },
+        "project": {
+          "zh": "硕士项目",
+          "en": "Master project"
+        }
+      },
+      "default": "master"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the degree major in Vietnamese.",
+      "setup": true
+    },
+    "major_code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码",
+        "en": "Major code"
+      },
+      "description": "Enter official major code.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter submission year.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and full name.",
+      "setup": true
+    },
+    "supervisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter declaration date, for example ngày 24 tháng 12 năm 2026.",
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Doctoral body: choose 13 or 14 pt. Master and project use 13 pt.",
+      "setup": true,
+      "options": [
+        "13",
+        "14"
+      ],
+      "default": "13",
+      "optionLabels": {
+        "13": {
+          "zh": "13 磅",
+          "en": "13 pt"
+        },
+        "14": {
+          "zh": "14 磅",
+          "en": "14 pt"
+        }
+      }
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Degree field"
+      },
+      "description": "Enter degree field, for example Khoa học giáo dục.",
+      "setup": true,
+      "default": "Khoa học giáo dục"
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "body",
+    "publications",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateMeta": [
+      "supervisor",
+      "supervisor2",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

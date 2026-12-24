@@ -1,0 +1,227 @@
+{
+  "id": "padjadjaran-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "harvard-cite-them-right",
+  "name": {
+    "zh": "帕查查兰大学学位论文",
+    "en": "Universitas Padjadjaran Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于帕查查兰大学本科、硕士及博士论文（含文章合集型）。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Universitas Padjadjaran undergraduate and master’s theses and doctoral dissertations, including article compilations."
+  },
+  "reference": {
+    "label": "Pedoman Skripsi (2011); Panduan Umum Tesis dan Disertasi (2025); Panduan Disertasi Tipe Kumpulan Artikel (2026)",
+    "url": "https://fpik.unpad.ac.id/wp-content/uploads/2026/03/Pedoman-Tesis-Disertasi_Artikel-Ilmiah-dan-Dalil.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Choose the degree level.",
+      "default": "Skripsi",
+      "options": [
+        "Skripsi",
+        "Tesis",
+        "Disertasi",
+        "Disertasi Kumpulan Artikel"
+      ],
+      "optionLabels": {
+        "Skripsi": {
+          "zh": "本科",
+          "en": "Undergraduate thesis"
+        },
+        "Tesis": {
+          "zh": "硕士",
+          "en": "Master thesis"
+        },
+        "Disertasi": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "Disertasi Kumpulan Artikel": {
+          "zh": "博士（文章合集）",
+          "en": "Doctoral article compilation"
+        }
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter your NPM.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the full faculty name.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official program name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of your thesis.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the full academic degree.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English translation of the title."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle, if used."
+    },
+    "specialization": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Enter the study concentration, if applicable."
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter Bandung or Jatinangor."
+    },
+    "rector": {
+      "type": "string",
+      "label": {
+        "zh": "校长",
+        "en": "Rector"
+      },
+      "description": "Enter the rector name for the doctoral title page."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter the chair first, then each member on a separate line."
+    },
+    "advisor_id": {
+      "type": "string",
+      "label": {
+        "zh": "教师编号",
+        "en": "Supervisor IDs"
+      },
+      "description": "Enter each supervisor NIP on a separate line."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the date or month and year as required."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the doctoral defense date."
+    },
+    "dissertation_code": {
+      "type": "string",
+      "label": {
+        "zh": "论文代码",
+        "en": "Dissertation code"
+      },
+      "description": "Enter the doctoral dissertation code, such as J.06."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Examiners"
+      },
+      "description": "Enter the chair followed by each examiner on a new line."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "approval",
+    "originality",
+    "gen-ai",
+    "similarity",
+    "preface",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "terms",
+    "body",
+    "bibliography",
+    "dalil",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_id",
+      "committee",
+      "approval_date",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "originality",
+      "gen-ai",
+      "similarity",
+      "preface",
+      "acknowledgements",
+      "biography",
+      "dalil"
+    ]
+  }
+}

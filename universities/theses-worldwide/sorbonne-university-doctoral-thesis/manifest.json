@@ -1,0 +1,151 @@
+{
+  "id": "sorbonne-university-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "name": {
+    "zh": "索邦大学博士学位论文",
+    "en": "Sorbonne University Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于索邦大学法文博士及国际联合培养博士学位论文。OniScholar 非官方模板。",
+    "en": "For French-language doctoral theses and international cotutelle at Sorbonne University. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Sorbonne Université doctoral thesis official ordinary/cotutelle Word templates (2024/2020), 2026 defense and printing instructions",
+    "url": "https://www.sorbonne-universite.fr/recherche-1/le-doctorat/demarches-administratives/soutenance"
+  },
+  "params": {
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter the school name as officially registered.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Laboratory"
+      },
+      "description": "Enter the laboratory or research team name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Enter the doctoral discipline, e.g. Histoire.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the principal supervisor first, with surname in capitals; separate cotutelle supervisors by /. ",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the defense date, e.g. 18 décembre 2026.",
+      "setup": true
+    },
+    "joint_university": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner university"
+      },
+      "description": "Enter official partner university only for a cotutelle."
+    },
+    "author_name": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Enter the author name with surname in capitals if different from manuscript metadata."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter an approved subtitle, if applicable."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury"
+      },
+      "description": "Enter each member’s full name, position and role on a separate line."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title.",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter keywords separated by commas."
+    },
+    "laboratory_address": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位地址",
+        "en": "Laboratory address"
+      },
+      "description": "Enter the laboratory postal address."
+    },
+    "defense_year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年度",
+        "en": "Defense year"
+      },
+      "description": "Enter the defense year for the back cover, e.g. 2026."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "jury",
+      "author_name"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

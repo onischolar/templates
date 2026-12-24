@@ -1,0 +1,200 @@
+{
+  "id": "cukurova-fbe-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "yozgat-bozok-universitesi-fen-bilimleri-enstitusu",
+  "name": {
+    "zh": "丘库罗瓦大学理学研究生院学位论文",
+    "en": "Çukurova University Institute of Natural and Applied Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于丘库罗瓦大学理学研究生院硕士、博士土耳其语学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses in Çukurova University’s Institute of Natural and Applied Sciences."
+  },
+  "reference": {
+    "label": "Tez Yönergesi V1, 2023-onward official format",
+    "url": "https://fbe.cu.edu.tr/storage/Tez%20Yaz%C4%B1m%20Kurallar%C4%B1%20(YEN%C4%B0)/TEZ%20YO%CC%88NERGE%20V1.docx"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official Anabilim Dalı.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the academic title and complete name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title used in the English abstract.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of completion.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual acceptance date."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Enter one member per line, chair/supervisor first, e.g. Prof. Dr. Ayşe Kaya."
+    },
+    "version": {
+      "type": "string",
+      "label": {
+        "zh": "提交方式",
+        "en": "Submission"
+      },
+      "description": "Electronic copy has no wet signatures; printed copy has signature spaces.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "paper"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子版",
+          "en": "Electronic"
+        },
+        "paper": {
+          "zh": "印刷版",
+          "en": "Printed"
+        }
+      }
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Director"
+      },
+      "description": "Enter the graduate school director’s current name and title."
+    },
+    "approval_vote": {
+      "type": "string",
+      "label": {
+        "zh": "表决结果",
+        "en": "Approval vote"
+      },
+      "description": "Enter the approved vote, e.g. oybirliği or oy çokluğu (3/2)."
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Enter the month in Turkish, e.g. Haziran.",
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文名",
+        "en": "Supervisor in English"
+      },
+      "description": "Enter the academic title and name in English."
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "院系英文名",
+        "en": "Department in English"
+      },
+      "description": "Enter the official English department name."
+    },
+    "thesis_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Thesis number"
+      },
+      "description": "Enter the thesis number assigned by the institute."
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "advisor_en",
+      "committee",
+      "defense_date",
+      "director",
+      "approval_vote",
+      "thesis_number"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements",
+      "funding",
+      "cv"
+    ]
+  },
+  "slotOrder": [
+    "approval",
+    "funding",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "cv",
+    "appendix"
+  ]
+}

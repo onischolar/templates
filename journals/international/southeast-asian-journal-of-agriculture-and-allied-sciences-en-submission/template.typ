@@ -20,6 +20,7 @@
  set document(title:meta.title,author:authors.map(a=>a.name))
  set text(font:latin-sans,size:11pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
  set heading(numbering:none)
+ show ref:it=>{let el=it.element;if it.form=="normal" and el!=none and el.func()==heading{link(it.target,el.body)}else{it}}
  set page(paper:"us-letter",margin:1in,background:context{
   if here().page()==1 {image("cover-art.jpeg",width:8.5in,height:11in,alt:j)}
  })
@@ -64,7 +65,7 @@
   show heading.where(level:1):it=>row(strong(it.body),a:center,above:8pt,below:6pt,sticky:true)
   show heading.where(level:2):it=>row(strong(it.body),above:7pt,below:5pt,sticky:true)
   show heading.where(level:3):it=>row(strong(emph(it.body)),above:7pt,below:5pt,sticky:true)
-  show heading.where(level:4):it=>[#emph(it.body).#h(.25em)]
+  show heading.where(level:4):it=>emph(it.body) + [. ]
   show figure.where(kind:image):set figure.caption(position:top)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):f=>context{
@@ -88,11 +89,11 @@
   show table.cell:set align(left+top)
   show table.cell.where(y:0):set align(center+top)
   show table.cell:set par(first-line-indent:0pt,leading:2pt,justify:false)
-  if ok(s("body")){s("body")}
+  if ok(s("body")){oni-run-in-headings(s("body"),levels:(4,))}
   if ok(s("bibliography")){
    heading(level:1)[References]
    render-bib(s("bibliography"),size:11pt,leading:3.4pt,hanging-indent:.5in)
   }
-  if ok(s("appendix")){s("appendix")}
+  if ok(s("appendix")){oni-run-in-headings(s("appendix"),levels:(4,))}
  }
 }

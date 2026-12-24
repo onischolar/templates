@@ -99,32 +99,9 @@
   show heading:t=>context{
     let n=if t.numbering==none{[]}else{numbering(t.numbering,..counter(heading).at(t.location()))}
     if not (intro and t.depth==1 and n==[] and t.body==first-head.body){
-      block(sticky:true,above:if t.depth==1{7pt}else{4pt},below:3pt,if t.depth < 3 {
+      if t.depth==3{[#n#h(.6em)#t.body#h(2em)]}else{block(sticky:true,above:if t.depth==1{7pt}else{4pt},below:3pt,if t.depth < 3 {
         row([#if n!=[]{[#n#h(.6em)]}#t.body],n:if t.depth==1{12pt}else{10.5pt},step:15.6pt,font:hei)
-      }else{row([#n#h(.6em)#t.body])})
-    }
-  }
-  let run-in(body)={
-    let seq=body.at("children",default:(body,))
-    let i=0
-    while i < seq.len(){
-      let x=seq.at(i)
-      if x.func()==heading and x.depth==3{
-        let j=i+1
-        while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j+=1}
-        let t=seq.at(j,default:none)
-        if t==none or t.func() in (heading,figure,list,enum,block,math.equation){x;i+=1}
-        else {
-          let end=j
-          while end < seq.len() and not (seq.at(end).func() in (parbreak,heading,figure,list,enum,block,math.equation)){end+=1}
-          box(width:0pt,height:0pt,hide(x))
-          for anchor in seq.slice(i+1,j).filter(z=>z.func()==metadata){anchor}
-          context par(first-line-indent:0pt,[
-            #numbering(sec-number,..counter(heading).get())#h(.6em)#x.body#h(2em)#seq.slice(j,end).join()
-          ])
-          i=end
-        }
-      }else{x;i+=1}
+      }else{row([#n#h(.6em)#t.body])})}
     }
   }
   let records(k)=get(k).split("\n").map(x=>x.split("｜")).filter(x=>x.len()==2 and x.last()!="")
@@ -183,7 +160,7 @@
   show table:set par(first-line-indent:0pt,leading:2.5pt,spacing:2.5pt)
   show math.equation.where(block:true):set math.equation(numbering:"(1)",number-align:right)
   show regex("[!-~]{48,}"):it=>it.text.clusters().chunks(12).map(x=>x.join("")).join(sym.zws)
-  run-in(slots.body)
+  oni-run-in-headings(slots.body,levels:(3,))
   if not b and s("acknowledgements")!=[]{v(5pt);row([致谢],bold:true,font:hei);s("acknowledgements")}
   if s("appendix")!=[]{v(6pt);row([附录],bold:true,font:hei);s("appendix")}
   let bib=slots.at("bib_entries",default:())

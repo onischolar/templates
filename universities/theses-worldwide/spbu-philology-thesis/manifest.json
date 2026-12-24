@@ -1,0 +1,251 @@
+{
+  "id": "spbu-philology-thesis",
+  "name": {
+    "zh": "圣彼得堡国立大学语文学院学位论文",
+    "en": "Saint Petersburg State University Philology Thesis"
+  },
+  "description": {
+    "zh": "圣彼得堡国立大学语文学院本科、硕士及科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Saint Petersburg State University Philology bachelor’s, master’s and research-degree theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008",
+  "reference": {
+    "label": "2026 Philology faculty title specimens; 14605/1 (12 Nov 2025), 14923/1 (17 Nov 2025); current doctoral memo, GOST 7.0.11-2011",
+    "url": "https://phil.spbu.ru/ucheba"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "abbreviations",
+    "glossary",
+    "bibliography",
+    "research-sources",
+    "reference-sources",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the applicable Philology programme or research degree.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Бакалавриат"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Магистратура"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Кандидат наук"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Доктор наук"
+        }
+      }
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Document language"
+      },
+      "description": "Research dissertations are submitted as separate Russian and English PDFs.",
+      "default": "ru",
+      "setup": true,
+      "options": [
+        "ru",
+        "en"
+      ],
+      "optionLabels": {
+        "ru": {
+          "zh": "俄语",
+          "en": "Русский"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Field"
+      },
+      "description": "Enter field code and title, e.g. 45.04.01 «Филология».",
+      "default": "",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter official programme code and title, e.g. ВМ.5942. «Русская литература».",
+      "default": "",
+      "setup": true
+    },
+    "profile": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Profile"
+      },
+      "description": "Enter profile if part of the study programme.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic degree, title, name; BA/MA also include department and position.",
+      "default": "",
+      "setup": true
+    },
+    "reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Reviewer"
+      },
+      "description": "Enter title, department or external organization, and full name.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter graduation year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "学科代码及名称",
+        "en": "Scientific specialty"
+      },
+      "description": "For research degree, enter code and name, e.g. 5.9.5. Русский язык.",
+      "default": "",
+      "setup": false
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类",
+        "en": "Science branch"
+      },
+      "description": "For research degree, enter branch in document language, e.g. филологических or Philological.",
+      "default": "",
+      "setup": false
+    },
+    "translation": {
+      "type": "string",
+      "label": {
+        "zh": "译本",
+        "en": "Translation status"
+      },
+      "description": "Automatic labels English research volume as translation from Russian.",
+      "default": "auto",
+      "setup": false,
+      "options": [
+        "auto",
+        "original",
+        "translation"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Automatic"
+        },
+        "original": {
+          "zh": "原文",
+          "en": "Original"
+        },
+        "translation": {
+          "zh": "译本",
+          "en": "Translation"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export content"
+      },
+      "description": "Full thesis excludes abstract metadata entered separately in Blackboard. Summary is a copyable reference for those fields.",
+      "default": "thesis",
+      "setup": false,
+      "options": [
+        "thesis",
+        "summary"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "完整论文",
+          "en": "Full thesis"
+        },
+        "summary": {
+          "zh": "摘要信息",
+          "en": "Abstract metadata"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation of the thesis title for the separate Blackboard abstract."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter the English keywords for separate Blackboard metadata, e.g. linguistics; syntax."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "reviewer"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

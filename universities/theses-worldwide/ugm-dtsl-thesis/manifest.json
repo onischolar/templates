@@ -1,0 +1,183 @@
+{
+  "id": "ugm-dtsl-thesis",
+  "name": {
+    "zh": "加查马达大学工学院土木与环境工程学位论文",
+    "en": "Universitas Gadjah Mada Civil and Environmental Engineering Thesis"
+  },
+  "description": {
+    "zh": "适用于加查马达大学工学院土木与环境工程系本科、硕士及博士学位论文。OniScholar 非官方模板；封面校徽由用户提供获准文件。",
+    "en": "Unofficial template by OniScholar for UGM Civil and Environmental Engineering undergraduate, master’s, and doctoral theses. Supply an authorized cover logo."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "taylor-and-francis-harvard-x",
+  "reference": {
+    "label": "Pedoman Penulisan Skripsi, Tesis, dan Disertasi DTSL FT UGM, Versi 1 Februari 2023",
+    "url": "https://simpan.ugm.ac.id/s/KEqMRQnJ9wMCyHy"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Select the degree type.",
+      "setup": true,
+      "default": "Skripsi",
+      "options": [
+        "Skripsi",
+        "Tesis",
+        "Disertasi"
+      ],
+      "optionLabels": {
+        "Skripsi": {
+          "zh": "本科",
+          "en": "Bachelor’s thesis"
+        },
+        "Tesis": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "Disertasi": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "paper_mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版本",
+        "en": "Manuscript version"
+      },
+      "description": "Digital margins, print margins, or duplex printing with odd-page chapters.",
+      "setup": true,
+      "default": "digital",
+      "options": [
+        "digital",
+        "print",
+        "print-duplex"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子稿",
+          "en": "Digital"
+        },
+        "print": {
+          "zh": "单面印刷",
+          "en": "Print, single-sided"
+        },
+        "print-duplex": {
+          "zh": "双面印刷",
+          "en": "Print, duplex"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Official degree, e.g. Sarjana Teknik or Master of Engineering.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official program, e.g. Teknik Sipil.",
+      "setup": true,
+      "default": "Teknik Sipil"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student registration number"
+      },
+      "description": "Enter the complete university number / student number.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年度",
+        "en": "Year"
+      },
+      "description": "Year of the final approved thesis, e.g. 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor(s)"
+      },
+      "description": "Full academic titles and names, one per line.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Examiners"
+      },
+      "description": "Enter the full titles and names of examiners, one per line."
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department head"
+      },
+      "description": "Enter the official title and name when required."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the actual defence or approval date."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "consent",
+    "approval",
+    "originality",
+    "dedication",
+    "acknowledgements",
+    "appendix-list",
+    "symbols",
+    "abbreviations",
+    "glossary",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "year",
+      "advisor",
+      "committee",
+      "head",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "consent",
+      "approval",
+      "originality",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

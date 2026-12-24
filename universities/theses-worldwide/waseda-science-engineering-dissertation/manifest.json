@@ -1,0 +1,143 @@
+{
+  "id": "waseda-science-engineering-dissertation",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "早稻田大学理工学术院博士论文",
+    "en": "Waseda University Science and Engineering Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于早稻田大学基干、创造、先进理工学研究科及环境能源研究科博士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for doctoral dissertations in the science and engineering or environment and energy graduate schools of Waseda University."
+  },
+  "reference": {
+    "label": "Doctoral Degree Guide & Entry Manual, updated December 22, 2026, section 8.5.1",
+    "url": "https://www.waseda.jp/fsci/assets/uploads/2026/12/066dd32e2479ab8b34d3dcfe0d30a39b.pdf"
+  },
+  "params": {
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "研究科",
+        "en": "Graduate school"
+      },
+      "description": "Select the actual graduate school receiving the dissertation.",
+      "setup": true,
+      "default": "advanced",
+      "options": [
+        "fundamental",
+        "creative",
+        "advanced",
+        "environment"
+      ],
+      "optionLabels": {
+        "fundamental": {
+          "zh": "基幹理工学研究科",
+          "en": "Graduate School of Fundamental Science and Engineering"
+        },
+        "creative": {
+          "zh": "創造理工学研究科",
+          "en": "Graduate School of Creative Science and Engineering"
+        },
+        "advanced": {
+          "zh": "先進理工学研究科",
+          "en": "Graduate School of Advanced Science and Engineering"
+        },
+        "environment": {
+          "zh": "環境・エネルギー研究科",
+          "en": "Graduate School of Environment and Energy Engineering"
+        }
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "For Japanese manuscripts, enter the English title; for English manuscripts, the Japanese title is optional.",
+      "setup": true
+    },
+    "other_name": {
+      "type": "string",
+      "label": {
+        "zh": "译名",
+        "en": "Name in other language"
+      },
+      "description": "Japanese manuscripts need the Roman name; Japanese name on English manuscripts is optional.",
+      "setup": true
+    },
+    "degree_date": {
+      "type": "string",
+      "label": {
+        "zh": "审议年月",
+        "en": "Final decision date"
+      },
+      "description": "Enter the year and month of the final faculty committee meeting, e.g. March 2027.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专攻",
+        "en": "Department"
+      },
+      "description": "Enter the full department name in the manuscript language.",
+      "setup": true
+    },
+    "research_guidance": {
+      "type": "string",
+      "label": {
+        "zh": "研究指导",
+        "en": "Research guidance"
+      },
+      "description": "Enter your registered research guidance name in the manuscript language.",
+      "setup": true
+    },
+    "joint_school": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养院校",
+        "en": "Joint graduate school"
+      },
+      "description": "If applicable, enter the partner university and graduate school as officially specified.",
+      "setup": false
+    },
+    "list_figures": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure and table lists"
+      },
+      "description": "Choose whether to include separate lists of figures and tables.",
+      "setup": false,
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Omit"
+        }
+      }
+    },
+    "research_outputs": {
+      "type": "string",
+      "label": {
+        "zh": "研究业绩",
+        "en": "Research achievements"
+      },
+      "description": "List accepted publications and related research achievements; separate entries with |.",
+      "setup": false
+    }
+  },
+  "requires": "0.18.4"
+}

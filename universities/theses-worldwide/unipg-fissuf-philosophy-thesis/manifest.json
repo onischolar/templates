@@ -1,0 +1,133 @@
+{
+  "id": "unipg-fissuf-philosophy-thesis",
+  "name": {
+    "zh": "佩鲁贾大学哲学及心理科学学位论文",
+    "en": "University of Perugia FiSSUF Philosophy Thesis"
+  },
+  "description": {
+    "zh": "佩鲁贾大学哲学与心理科学本科及哲学与关系伦理硕士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Perugia FiStep bachelor and Philosophy and Ethics of Relations master’s theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "FiStep Student Manual 2023/24 chapter 7 (linked current 2026 programme), Philosophy and Ethics of Relations 2026/27 regulations p13",
+    "url": "https://fissuf.unipg.it/files/docs/sezioni/sezione-cdl-fistep/istruzioni-operative-fistep.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select bachelor or master’s thesis.",
+      "setup": true,
+      "default": "bachelor",
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Laurea triennale"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree program"
+      },
+      "description": "Enter the specific official programme name if it differs from your selected degree.",
+      "setup": false,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter name and title, e.g. Prof.ssa Maria Rossi.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter co-supervisor if assigned."
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter academic year or doctoral start–end years, e.g. 2023/2024 – 2025/2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter an optional subtitle."
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Document language"
+      },
+      "description": "Use English if authorised by your programme.",
+      "default": "it",
+      "options": [
+        "it",
+        "en"
+      ],
+      "optionLabels": {
+        "it": {
+          "zh": "意大利语",
+          "en": "Italiano"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "acknowledgements"
+    ]
+  }
+}

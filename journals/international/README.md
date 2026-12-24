@@ -1,6 +1,6 @@
 # International journals · 国际期刊
 
-287 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
+288 templates · [全部分类](../../README.zh-CN.md#模板分类) · [All categories](../../README.md#template-categories)
 
 | Template | 模板 | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -192,6 +192,7 @@
 | [Jurnal Kejuruteraan — Submission](jurnal-kejuruteraan-ukm-en-submission) | Jurnal Kejuruteraan 投稿稿 | `chicago-author-date` | [Jurnal Kejuruteraan 2026 manuscript templates](https://www.ukm.my/jkukm/manuscript-templates-and-important-forms/) |
 | [Jurnal Riset Ekonomi dan Bisnis English Submission](jurnal-riset-ekonomi-dan-bisnis-en-submission) | Jurnal Riset Ekonomi dan Bisnis 英文投稿稿件 | `apa` | [Current English submission guidelines and manuscript template (2025–2026)](https://journals.usm.ac.id/index.php/jreb/Author_Guidelines) |
 | [JUSTC Research Article — Initial Submission](justc-research-article-en-submission) | JUSTC 研究论文首次投稿稿 | `elsevier-vancouver` | [JUSTC for Authors — Word template for Research Articles](https://just.ustc.edu.cn/forauthors) |
+| [Karger Journals Submission Manuscript](karger-journals-submission) | Karger 系列期刊投稿稿 | `karger-journals` | [Karger Publications 2026-12-23 current author guidelines; shared Research Article Word template](https://static.primary.prod.gcms.the-infra.com/static/site/journals/document/Research_Article?node=512ed763b3a68eea2001) |
 | [Kinesiology Submission](kinesiology-zagreb-en-submission) | Kinesiology 投稿稿 | `apa-6th-edition` | [Kinesiology: Author Guidelines](https://ojs.srce.hr/kinesiology/about/submissions) |
 | [Kybernetika](kybernetika-czech-academy-en-submission) | Kybernetika | `elsevier-with-titles-alphabetical` | [Kybernetika official instructions and manuscript preview template](https://www.kybernetika.cz/for_authors.html) |
 | [Language and Linguistics — English Submission](language-and-linguistics-sinica-en-submission) | 《語言暨語言學》英文投稿稿 | `generic-style-rules-for-linguistics` | [Language and Linguistics English Papers Submission](https://www.ling.sinica.edu.tw/main/en?code=list&ids=58) |

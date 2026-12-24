@@ -1,0 +1,108 @@
+{
+  "id": "kanazawa-nst-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "金泽大学自然科学研究科博士学位论文",
+    "en": "Kanazawa University Natural Science and Technology Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于金泽大学自然科学研究科课程博士和论文博士。OniScholar 非官方模板。",
+    "en": "For course and dissertation-route doctoral degrees at the Graduate School of Natural Science and Technology, Kanazawa University. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Guidelines for the Submission of Dissertations (KOU/OTSU), October 2026 revision, §6(5), pp.4–5",
+    "url": "https://www.nst.kanazawa-u.ac.jp/wp-content/uploads/2026/10/202610_jp.pdf"
+  },
+  "params": {
+    "route": {
+      "type": "string",
+      "label": {
+        "zh": "博士类型",
+        "en": "Doctoral route"
+      },
+      "description": "Choose course-based doctorate (Kou) or dissertation-route doctorate (Otsu).",
+      "setup": true,
+      "default": "kou",
+      "options": [
+        "kou",
+        "otsu"
+      ],
+      "optionLabels": {
+        "kou": {
+          "zh": "课程博士（甲）",
+          "en": "Course doctorate (Kou)"
+        },
+        "otsu": {
+          "zh": "论文博士（乙）",
+          "en": "Dissertation doctorate (Otsu)"
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Date"
+      },
+      "description": "Enter submission year and month or the full submission date.",
+      "setup": true
+    },
+    "division": {
+      "type": "string",
+      "label": {
+        "zh": "专攻",
+        "en": "Division"
+      },
+      "description": "Kou only: enter your division name, for example Mechanical Science and Engineering.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Kou only: enter ten-digit university student ID.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "主任导师",
+        "en": "Chief advisor"
+      },
+      "description": "Kou only: enter your chief advisor’s name.",
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Optional: enter translated dissertation title."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ja",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

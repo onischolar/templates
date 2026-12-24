@@ -96,6 +96,9 @@
       })
     }
   }
+  show ref: it=>{
+    if it.element!=none and it.element.func()==heading and it.element.level>=3{link(it.target,it.element.body)}else{it}
+  }
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure(supplement:[Fig.],numbering:"1")
   show figure.where(kind:table):set figure(supplement:[Table],numbering:"1")
@@ -106,14 +109,7 @@
   show table:set text(size:9pt)
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   set math.equation(numbering:"(1)")
-  let run(c)={
-    let pending=false
-    for x in c.at("children",default:(c,)){
-      if x.func()==heading and x.depth in (3,4){parbreak();x;pending=true}
-      else if not pending or x.func() not in (parbreak,linebreak){x;pending=false}
-    }
-  }
-  if not supplement{run(slots.body)}
+  if not supplement{oni-run-in-headings(slots.body,levels:(3,4))}
   let section(t,x)={heading(t,numbering:none);x}
   if not supplement and not b and "acknowledgements" in slots{section([Acknowledgments],slots.acknowledgements)}
   if not supplement and (slots.at("bibliography",default:none) not in (none,[],[ ])){section([References],render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}

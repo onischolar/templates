@@ -1,0 +1,120 @@
+{
+  "id": "nknu-ite-graduate-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "國立高雄師範大學工業科技教育學系學位論文",
+    "en": "National Kaohsiung Normal University Industrial Technology Education Thesis"
+  },
+  "description": {
+    "zh": "適用於國立高雄師範大學工業科技教育學系研究生學位論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for graduate theses in Industrial Technology Education at National Kaohsiung Normal University."
+  },
+  "reference": {
+    "label": "工業科技教育學系論文格式 Ver2-1（114學年度第2學期適用）",
+    "url": "https://ite.nknu.edu.tw/?id=4&p=download&type=theses"
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name and degree or title.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the other language."
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "For English theses, enter Chinese keywords separated by Chinese list commas."
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Publication month"
+      },
+      "description": "Enter the publication month as YYYY-MM, e.g. 2026-06.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

@@ -50,16 +50,12 @@
     else if n.len()==3 {numbering("1．",n.last())}
     else {numbering("（1）",n.last())}
   })
-  let run-in=state("rem-level-four",false)
-  show parbreak:it=>context {
-    if run-in.get() {run-in.update(false);h(.5em)}else{it}
-  }
   show heading:it=>context {
     let level=it.level
     let item=text(font:if level==2 {zh-sans}else{zh-serif},size:if level==1 {12pt}else{10.5pt},
       weight:if level<=2 {"bold"}else{"regular"},
       [#if it.numbering!=none {counter(heading).display(it.numbering);h(.33em)}#it.body])
-    if level==4 {run-in.update(true);item}
+    if level==4 {[#item#h(.5em)]}
     else {block(sticky:true,above:if level==1 {8pt}else{4pt},below:4pt,inset:(left:21pt),{
       if level==1 {set text(top-edge:12pt,bottom-edge:0pt);set par(leading:6pt,spacing:6pt);item}else{item}
     })}
@@ -98,7 +94,7 @@
     if codes.len()>0 {block(above:4pt,codes.join(h(1em)))}
   }
   v(15.6pt)
-  slots.body
+  oni-run-in-headings(slots.body,levels:(4,))
   if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     section([参考文献：])
     show:flow(sz:7.5pt,pitch:12pt,indent:15pt,just:false)

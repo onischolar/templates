@@ -1,0 +1,384 @@
+{
+  "id": "spbstu-thesis",
+  "name": {
+    "zh": "圣彼得堡彼得大帝理工大学学位论文",
+    "en": "Peter the Great St. Petersburg Polytechnic University Thesis"
+  },
+  "description": {
+    "zh": "圣彼得堡彼得大帝理工大学工业管理经济贸易学院本科、专家、硕士及校级科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for SPbPU IMET bachelor’s, specialist and master’s theses, and university research dissertations."
+  },
+  "category": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008-numeric",
+  "reference": {
+    "label": "IMET requirements, approved 29 June 2023 protocol №6 (2026 current student page); SPbPU 2026 GIA and October 2026 dissertation council regulation",
+    "url": "https://imet.spbstu.ru/userfiles/files/pdf/uchebno-metodicheskie-dokumenti/v5_trebovaniya-k-oformleniyu-vkr%2C-kp_kr%2C-otchetam.pdf"
+  },
+  "slotOrder": [
+    "assignment",
+    "assignment-back",
+    "abstract",
+    "abstract-en",
+    "glossary",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "illustrations",
+    "appendix",
+    "publications",
+    "abstract-cover-verso"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree, including the relevant scientific degree.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "specialist",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "specialist": {
+          "zh": "专家学位",
+          "en": "Specialist"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        }
+      }
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "description": "Select the language of the main text. The qualifying thesis front pages are bilingual.",
+      "default": "ru",
+      "setup": true,
+      "options": [
+        "ru",
+        "en"
+      ],
+      "optionLabels": {
+        "ru": {
+          "zh": "俄语",
+          "en": "Russian"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出",
+        "en": "Output"
+      },
+      "description": "Research degrees: choose the dissertation or the separate author’s abstract.",
+      "default": "thesis",
+      "setup": false,
+      "options": [
+        "thesis",
+        "referat"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis"
+        },
+        "referat": {
+          "zh": "博士摘要",
+          "en": "Author’s abstract"
+        }
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "高等学院",
+        "en": "Graduate school"
+      },
+      "description": "Enter your graduate school in the language of the manuscript.",
+      "default": "",
+      "setup": true
+    },
+    "school_other": {
+      "type": "string",
+      "label": {
+        "zh": "高等学院译名",
+        "en": "Translated school"
+      },
+      "description": "Enter the official graduate school name in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Group"
+      },
+      "description": "Enter your student group.",
+      "default": "",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field of study"
+      },
+      "description": "Enter the official code and field name.",
+      "default": "",
+      "setup": true
+    },
+    "field_other": {
+      "type": "string",
+      "label": {
+        "zh": "专业译名",
+        "en": "Translated field"
+      },
+      "description": "Enter the field of study in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "培养方向",
+        "en": "Educational programme"
+      },
+      "description": "Enter the code and programme name.",
+      "default": "",
+      "setup": true
+    },
+    "programme_other": {
+      "type": "string",
+      "label": {
+        "zh": "培养方向译名",
+        "en": "Translated programme"
+      },
+      "description": "Enter the programme name in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor name.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_other": {
+      "type": "string",
+      "label": {
+        "zh": "导师译名",
+        "en": "Translated supervisor"
+      },
+      "description": "Enter the supervisor name in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor rank"
+      },
+      "description": "Enter position, academic degree and rank.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor_rank_other": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称译名",
+        "en": "Translated rank"
+      },
+      "description": "Enter the supervisor credentials in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "学院负责人",
+        "en": "Head of school"
+      },
+      "description": "Enter the head’s name for the approval block.",
+      "default": "",
+      "setup": false
+    },
+    "director_other": {
+      "type": "string",
+      "label": {
+        "zh": "负责人译名",
+        "en": "Translated head"
+      },
+      "description": "Enter the head’s name in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date; leave blank for an unsigned draft.",
+      "default": "",
+      "setup": false
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "题名译文",
+        "en": "Translated title"
+      },
+      "description": "Enter the thesis title in the second language.",
+      "default": "",
+      "setup": true
+    },
+    "author_other": {
+      "type": "string",
+      "label": {
+        "zh": "姓名译文",
+        "en": "Translated name"
+      },
+      "description": "Enter the student name in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "consultant": {
+      "type": "string",
+      "label": {
+        "zh": "顾问",
+        "en": "Consultant"
+      },
+      "description": "Enter the optional consultant name and title.",
+      "default": "",
+      "setup": false
+    },
+    "consultant_other": {
+      "type": "string",
+      "label": {
+        "zh": "顾问译名",
+        "en": "Translated consultant"
+      },
+      "description": "Enter the optional consultant in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "norm_controller": {
+      "type": "string",
+      "label": {
+        "zh": "规范审核人",
+        "en": "Standards consultant"
+      },
+      "description": "Enter the standards compliance consultant.",
+      "default": "",
+      "setup": false
+    },
+    "norm_controller_other": {
+      "type": "string",
+      "label": {
+        "zh": "审核人译名",
+        "en": "Translated consultant"
+      },
+      "description": "Enter the standards consultant in the second language.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission.",
+      "default": "",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "学科代码",
+        "en": "Research specialty"
+      },
+      "description": "Enter the scientific specialty code and name for a research degree.",
+      "default": "",
+      "setup": false
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类",
+        "en": "Branch of science"
+      },
+      "description": "Research degree: enter the Russian genitive branch, such as экономических.",
+      "default": "экономических",
+      "setup": false
+    },
+    "science_branch_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文门类",
+        "en": "English science branch"
+      },
+      "description": "Enter the English science branch, for example Economic Sciences.",
+      "default": "Economic Sciences",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter the second-language keywords, separated by commas.",
+      "default": "",
+      "setup": false
+    },
+    "specialty_other": {
+      "type": "string",
+      "label": {
+        "zh": "学科译名",
+        "en": "Translated specialty"
+      },
+      "description": "Enter the research specialty in Russian for the additional Russian cover.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "class": "thesis"
+}

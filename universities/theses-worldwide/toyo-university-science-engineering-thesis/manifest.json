@@ -1,0 +1,125 @@
+{
+  "id": "toyo-university-science-engineering-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "东洋大学理工学研究科硕博论文",
+    "en": "Toyo University Science and Engineering Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于东洋大学理工学研究科硕士及博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s theses and doctoral dissertations at Toyo University Graduate School of Science and Engineering."
+  },
+  "reference": {
+    "label": "AY2026 Kawagoe graduate submission requirements and current thesis/abstract format note; 2023–2024 official dissertation examples",
+    "url": "https://sites.google.com/toyo.jp/kawagoe/%E8%AB%96%E6%96%87/masters-thesis"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the degree or approved special research paper.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "master-project",
+        "doctor-course",
+        "doctor-thesis"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        },
+        "master-project": {
+          "zh": "硕士特定课题",
+          "en": "Master special research paper"
+        },
+        "doctor-course": {
+          "zh": "课程博士",
+          "en": "Course doctorate"
+        },
+        "doctor-thesis": {
+          "zh": "论文博士",
+          "en": "Thesis-only doctorate"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出类型",
+        "en": "Document type"
+      },
+      "description": "Select the thesis or the separate abstract. Science and engineering master abstracts are 2 pages, architecture 4.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "abstract"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Full thesis"
+        },
+        "abstract": {
+          "zh": "独立要旨",
+          "en": "Separate abstract"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专攻",
+        "en": "Program"
+      },
+      "description": "Enter the official major in Japanese.",
+      "setup": true
+    },
+    "fiscal_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年度",
+        "en": "Academic year"
+      },
+      "description": "Enter the Japanese academic year, e.g. 2026.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学籍编号",
+        "en": "Student ID"
+      },
+      "description": "Enter the candidate’s student ID, e.g. 46G0260001.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the exact subtitle also used in the application forms, if any.",
+      "setup": false
+    },
+    "course_semester": {
+      "type": "string",
+      "label": {
+        "zh": "年次学期",
+        "en": "Year and semester"
+      },
+      "description": "Enter the doctoral year and semester for the separate abstract, if required.",
+      "setup": false
+    }
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,233 @@
+{
+  "id": "padova-engineering-thesis",
+  "name": {
+    "zh": "帕多瓦大学工程学位论文",
+    "en": "University of Padua Engineering Thesis"
+  },
+  "description": {
+    "zh": "适用于帕多瓦大学工程硕士论文、工业工程本科最终报告及校级博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for Padua engineering master’s theses, industrial engineering undergraduate final reports and university doctoral theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "DEI final exam (5 February 2026); DII final report (11 February 2026); central doctoral cover (June 2026)",
+    "url": "https://stem.elearning.unipd.it/mod/book/view.php?chapterid=46&id=234&lang=en"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "dedication",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree format.",
+      "setup": true,
+      "default": "magistrale",
+      "options": [
+        "laurea",
+        "magistrale",
+        "dottorato"
+      ],
+      "optionLabels": {
+        "laurea": {
+          "zh": "本科最终报告",
+          "en": "Undergraduate final report"
+        },
+        "magistrale": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        },
+        "dottorato": {
+          "zh": "博士",
+          "en": "Dottorato di ricerca"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the official full course or doctoral programme name.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the official supervisor name and title.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter a co-supervisor if applicable."
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter your official matricola.",
+      "setup": true
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic years"
+      },
+      "description": "Enter your academic year (e.g. 2025–2026).",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the department of your degree; leave blank for the applicable engineering default.",
+      "setup": true
+    },
+    "cycle": {
+      "type": "string",
+      "label": {
+        "zh": "博士届次",
+        "en": "PhD cycle"
+      },
+      "description": "Enter your doctoral cycle, e.g. XXXIX."
+    },
+    "coordinator": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目负责人",
+        "en": "PhD coordinator"
+      },
+      "description": "Enter your doctoral programme coordinator."
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Default 1.5 lines per engineering guidelines; choose double if your supervisor requests it.",
+      "setup": true,
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "figure_list": {
+      "type": "string",
+      "label": {
+        "zh": "图表清单",
+        "en": "Figure and table lists"
+      },
+      "description": "Show separate lists for extensive illustrations.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Hide"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        }
+      }
+    },
+    "external_tutor": {
+      "type": "string",
+      "label": {
+        "zh": "企业导师",
+        "en": "Industry tutor"
+      },
+      "description": "Enter the industry tutor for undergraduate placements if applicable."
+    },
+    "advisor_department": {
+      "type": "string",
+      "label": {
+        "zh": "导师院系",
+        "en": "Tutor department"
+      },
+      "description": "Enter an additional department only if the tutor is affiliated elsewhere."
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Enter your graduation date for the master’s cover."
+    },
+    "curriculum": {
+      "type": "string",
+      "label": {
+        "zh": "博士方向",
+        "en": "Doctoral curriculum"
+      },
+      "description": "Enter the doctoral curriculum when applicable."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助机构",
+        "en": "Funding institution"
+      },
+      "description": "Enter the funder with the Italian preposition, e.g. della Fondazione Cariparo."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "student_id",
+      "coordinator",
+      "external_tutor",
+      "funding",
+      "advisor_department"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

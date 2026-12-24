@@ -1,0 +1,225 @@
+{
+  "id": "muenster-economics-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "apa-6th-edition",
+  "name": {
+    "zh": "明斯特大学经济科学学院学位论文",
+    "en": "Universität Münster Economics Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于明斯特大学经济政策分析教席本科、硕士论文及经济科学学院博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for Economic Policy Analysis bachelor’s and master’s theses and Economics Faculty dissertations at Universität Münster."
+  },
+  "reference": {
+    "label": "Economic Policy Analysis official writing guide, 31 October 2023; Economics Faculty doctoral rules, 23 July 2018, amended 24 May 2022",
+    "url": "https://www.wiwi.uni-muenster.de/loep/sites/loep/files/downloads/Leitfaden/leitfaden_wiss_arbeiten_loep_stand31.10.2023.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose bachelor’s, master’s or doctoral thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Subject"
+      },
+      "description": "Enter your subject or doctoral field, e.g. Erziehungswissenschaften.",
+      "setup": true,
+      "default": "Volkswirtschaftslehre"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter your matriculation number, e.g. 1234567.",
+      "setup": true
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email"
+      },
+      "description": "Enter your university email address.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "选题教师",
+        "en": "Topic examiner"
+      },
+      "description": "Enter the full name and title of the first examiner.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the full name and title of the second examiner, if applicable.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the date of submission, e.g. 15 December 2026.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date of scientific discussion, e.g. 12. Dezember 2026."
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "学期",
+        "en": "Semester"
+      },
+      "description": "Enter your academic semester, e.g. Wintersemester 2026/27."
+    },
+    "study_semester": {
+      "type": "string",
+      "label": {
+        "zh": "在读学期数",
+        "en": "Semester count"
+      },
+      "description": "Enter your current semester number, e.g. 6."
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Address"
+      },
+      "description": "Enter your postal address, including street, postcode and city."
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Enter your telephone number with area code."
+    },
+    "issue_date": {
+      "type": "string",
+      "label": {
+        "zh": "选题日期",
+        "en": "Issue date"
+      },
+      "description": "Enter the issue date indicated on the examination office form."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "description": "Bachelor only: enter body and footnote word count, excluding tables, captions and back matter."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Enter the faculty dean’s academic title and name for the doctoral publication cover."
+    },
+    "birth_details": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期及地点",
+        "en": "Birth details"
+      },
+      "description": "Enter doctoral candidate birth date and city for the end CV."
+    },
+    "nationality": {
+      "type": "string",
+      "label": {
+        "zh": "国籍",
+        "en": "Nationality"
+      },
+      "description": "Enter your nationality for the doctoral publication CV."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "email",
+      "advisor",
+      "second_advisor",
+      "submission_date",
+      "defense_date",
+      "semester",
+      "study_semester",
+      "address",
+      "phone",
+      "issue_date",
+      "word_count",
+      "dean",
+      "birth_details",
+      "nationality"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "declaration",
+      "publications",
+      "contribution"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "ai-documentation",
+    "publications",
+    "contribution",
+    "declaration",
+    "biography"
+  ]
+}

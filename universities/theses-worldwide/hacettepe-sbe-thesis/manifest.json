@@ -1,0 +1,264 @@
+{
+  "id": "hacettepe-sbe-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "哈塞特佩大学社会科学研究生院学位论文",
+    "en": "Hacettepe University Graduate School of Social Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于哈塞特佩大学社会科学研究生院土耳其语硕士、博士学位论文。正式外封须自行提供获准校徽。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses at Hacettepe University’s Graduate School of Social Sciences. Supply an authorized emblem for the outer cover."
+  },
+  "reference": {
+    "label": "Tez Yazım Yönergesi (Senate, 23 January 2019; current thesis submission page)",
+    "url": "https://sosyalbilimler.hacettepe.edu.tr/tr/menu/tez_teslim_sureci-252"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official department name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "方向",
+        "en": "Discipline"
+      },
+      "description": "Enter the official discipline name if applicable.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s academic title and full name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the full title for the English abstract.",
+      "setup": true
+    },
+    "author_citation": {
+      "type": "string",
+      "label": {
+        "zh": "摘要作者",
+        "en": "Author for abstracts"
+      },
+      "description": "Enter surname followed by given name exactly as required, e.g. ÖZTÜRK, Ayşe."
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Select the body typeface and size.",
+      "setup": true,
+      "default": "serif12",
+      "options": [
+        "serif12",
+        "serif11",
+        "sans12",
+        "sans11"
+      ],
+      "optionLabels": {
+        "serif12": {
+          "zh": "衬线12磅",
+          "en": "Serif 12 pt"
+        },
+        "serif11": {
+          "zh": "衬线11磅",
+          "en": "Serif 11 pt"
+        },
+        "sans12": {
+          "zh": "无衬线12磅",
+          "en": "Sans 12 pt"
+        },
+        "sans11": {
+          "zh": "无衬线11磅",
+          "en": "Sans 11 pt"
+        }
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the academic title and full committee chair name."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Enter the full names and titles of three members, one per line."
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the full title/name of the optional co-supervisor."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Institute director"
+      },
+      "description": "Enter the actual institute director’s title and name."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual defense date."
+    },
+    "embargo": {
+      "type": "string",
+      "label": {
+        "zh": "公开限制",
+        "en": "Access restriction"
+      },
+      "description": "Select an officially approved access restriction only. Leave unchecked unless formally approved.",
+      "default": "none",
+      "options": [
+        "none",
+        "patent",
+        "reason",
+        "confidential"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "patent": {
+          "zh": "专利两年",
+          "en": "Patent, two years"
+        },
+        "reason": {
+          "zh": "批准延期",
+          "en": "Approved delay"
+        },
+        "confidential": {
+          "zh": "保密",
+          "en": "Confidential"
+        }
+      }
+    },
+    "embargo_months": {
+      "type": "string",
+      "label": {
+        "zh": "延期月数",
+        "en": "Delay months"
+      },
+      "description": "Enter the number of months formally approved, if applicable."
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the actual date of the declaration."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "author_citation",
+      "chair",
+      "committee",
+      "coadvisor",
+      "director",
+      "defense_date",
+      "embargo",
+      "embargo_months",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "copyright",
+      "declaration",
+      "dedication",
+      "acknowledgements",
+      "biography",
+      "cover-logo",
+      "originality-report",
+      "ethics-approval"
+    ]
+  },
+  "slotOrder": [
+    "cover-logo",
+    "approval",
+    "copyright",
+    "declaration",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "preface",
+    "body",
+    "bibliography",
+    "originality-report",
+    "ethics-approval",
+    "appendix",
+    "biography"
+  ]
+}

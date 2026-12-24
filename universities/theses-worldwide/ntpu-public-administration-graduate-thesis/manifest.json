@@ -1,0 +1,189 @@
+{
+  "id": "ntpu-public-administration-graduate-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "國立臺北大學公共行政暨政策學系碩博士學位論文",
+    "en": "National Taipei University Public Administration and Policy Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於國立臺北大學公共行政暨政策學系碩士、在職碩士及博士論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s, executive master’s and doctoral theses in Public Administration and Policy at National Taipei University."
+  },
+  "reference": {
+    "label": "公共行政暨政策學系論文寫作暨格式指引（113.5.29修訂）",
+    "url": "https://pa.ntpu.edu.tw/storage/app/media/uploaded-files/1130812.pdf"
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "executive",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "executive": {
+          "zh": "在職碩士",
+          "en": "Executive master’s"
+        }
+      }
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the manuscript language.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the other language.",
+      "setup": true
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "For English theses, enter Chinese keywords separated by Chinese list commas."
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "組別",
+        "en": "Major"
+      },
+      "description": "Choose the master’s specialization; doctoral graduates use the departmental major.",
+      "setup": true,
+      "default": "0",
+      "options": [
+        "0",
+        "1",
+        "2"
+      ],
+      "optionLabels": {
+        "0": {
+          "zh": "公共行政",
+          "en": "Public Administration"
+        },
+        "1": {
+          "zh": "公共政策",
+          "en": "Public Policy"
+        },
+        "2": {
+          "zh": "政治經濟與政府",
+          "en": "Political Economy and Government"
+        }
+      }
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "畢業年月",
+        "en": "Graduation month"
+      },
+      "description": "Enter expected departure month as YYYY-MM, e.g. 2026-06.",
+      "setup": true
+    },
+    "student-id": {
+      "type": "string",
+      "label": {
+        "zh": "學號",
+        "en": "Student ID"
+      },
+      "description": "Enter your student ID for the Chinese abstract form."
+    },
+    "draft": {
+      "type": "string",
+      "label": {
+        "zh": "稿件類型",
+        "en": "Manuscript type"
+      },
+      "description": "Choose the oral defense copy or final thesis.",
+      "setup": true,
+      "default": "final",
+      "options": [
+        "final",
+        "defense"
+      ],
+      "optionLabels": {
+        "final": {
+          "zh": "正式稿",
+          "en": "Final"
+        },
+        "defense": {
+          "zh": "口試本",
+          "en": "Defense copy"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "watermark",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor-translation",
+      "student-id",
+      "author-translation"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

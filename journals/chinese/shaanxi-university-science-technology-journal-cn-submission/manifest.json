@@ -1,0 +1,106 @@
+{
+  "id": "shaanxi-university-science-technology-journal-cn-submission",
+  "name": {
+    "zh": "陕西科技大学学报投稿稿",
+    "en": "Journal of Shaanxi University of Science & Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《陕西科技大学学报》论文投稿，含双语题名、摘要、双栏正文及首页作者和基金信息。",
+    "en": "Manuscripts for Journal of Shaanxi University of Science & Technology, with bilingual front matter, two-column body and first-page author and funding details."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://www.zotero.org/styles/china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《陕西科技大学学报》2026年第5期征稿简则",
+    "url": "https://coaa.istic.ac.cn/openjournal/periodicalArticle/0120261100833658"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "仅填有正式编号的项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者出生年、性别、民族、籍贯、职称、学位及研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写真实通讯作者及联系方式。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference correction"
+      },
+      "description": "每行引用键=完整真实题录，不含编号。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "按编辑部实际收稿日期填写。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写实际中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "按文章类型填写。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Author contact"
+      },
+      "description": "填写通讯地址、邮编、电话及邮箱，供编辑部联系。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

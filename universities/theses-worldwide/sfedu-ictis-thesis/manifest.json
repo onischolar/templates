@@ -1,0 +1,381 @@
+{
+  "id": "sfedu-ictis-thesis",
+  "name": {
+    "zh": "南方联邦大学学位论文",
+    "en": "Southern Federal University ICTIS Thesis and Research Dissertation"
+  },
+  "description": {
+    "zh": "南方联邦大学计算机技术与信息安全学院本硕、专家和科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for SFedU ICTIS undergraduate, specialist, master's and research dissertations."
+  },
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008-numeric-alphabetical",
+  "reference": {
+    "label": "ICTIS official title samples, December 2026; SFedU Order P291-OD (2024); ICTIS VКР §4; GOST R 7.0.11-2011, 2026 research theses",
+    "url": "https://ictis.sfedu.ru/vkr/"
+  },
+  "slotOrder": [
+    "assignment",
+    "abstract-cover-verso",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "glossary",
+    "bibliography",
+    "appendix",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the academic or research degree.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "specialist",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor / basic higher education"
+        },
+        "specialist": {
+          "zh": "专家",
+          "en": "Specialist"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master / specialised higher education"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "文档类型",
+        "en": "Document type"
+      },
+      "description": "Research only: choose the dissertation or independent author abstract.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "referat"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis"
+        },
+        "referat": {
+          "zh": "作者摘要",
+          "en": "Author abstract"
+        }
+      }
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "description": "Choose Russian or English manuscript labels.",
+      "default": "ru",
+      "setup": true,
+      "options": [
+        "ru",
+        "en"
+      ],
+      "optionLabels": {
+        "ru": {
+          "zh": "俄语",
+          "en": "Russian"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the department name, e.g. Mathematical Software.",
+      "default": "",
+      "setup": true
+    },
+    "profile": {
+      "type": "string",
+      "label": {
+        "zh": "教育项目",
+        "en": "Programme"
+      },
+      "description": "Enter the educational programme name printed on the cover.",
+      "default": "",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码及名称",
+        "en": "Field of study"
+      },
+      "description": "Enter the programme code and field, e.g. 09.04.03 Applied Informatics.",
+      "default": "",
+      "setup": true
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Group"
+      },
+      "description": "Enter the training group code, e.g. KTmo2-7.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor's name. For research degrees, enter the scientific supervisor or consultant.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor rank"
+      },
+      "description": "Enter the academic title and position, e.g. Associate Professor.",
+      "default": ""
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department head"
+      },
+      "description": "Enter the department head's initials and surname.",
+      "default": ""
+    },
+    "head_department": {
+      "type": "string",
+      "label": {
+        "zh": "系简称",
+        "en": "Department short name"
+      },
+      "description": "Enter department abbreviation, e.g. МОП ЭВМ.",
+      "default": ""
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date.",
+      "default": ""
+    },
+    "reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "规范审核人",
+        "en": "Standards reviewer"
+      },
+      "description": "Enter the standards reviewer name.",
+      "default": ""
+    },
+    "reviewer_rank": {
+      "type": "string",
+      "label": {
+        "zh": "审核人职称",
+        "en": "Reviewer rank"
+      },
+      "description": "Enter reviewer position and academic degree.",
+      "default": ""
+    },
+    "safety_consultant": {
+      "type": "string",
+      "label": {
+        "zh": "安全顾问",
+        "en": "Safety consultant"
+      },
+      "description": "Enter the specialist's safety consultant name and title when applicable.",
+      "default": ""
+    },
+    "economic_consultant": {
+      "type": "string",
+      "label": {
+        "zh": "经济顾问",
+        "en": "Economic consultant"
+      },
+      "description": "Enter the specialist's economic feasibility consultant name and title when applicable.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter Taganrog or Rostov-on-Don.",
+      "default": ""
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "科研专业",
+        "en": "Research specialty"
+      },
+      "description": "Enter scientific specialty code and name.",
+      "default": ""
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Science branch"
+      },
+      "description": "Enter the Russian genitive adjective, e.g. технических.",
+      "default": "технических"
+    },
+    "science_branch_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学科",
+        "en": "Science branch in English"
+      },
+      "description": "Enter the English field, e.g. Technical Sciences.",
+      "default": "Technical Sciences"
+    },
+    "research_heading": {
+      "type": "string",
+      "label": {
+        "zh": "科研标题",
+        "en": "Research headings"
+      },
+      "description": "Choose the chapter heading convention for your discipline.",
+      "default": "chapter",
+      "options": [
+        "chapter",
+        "numeric"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "章标题",
+          "en": "Chapter"
+        },
+        "numeric": {
+          "zh": "数字",
+          "en": "Numeric"
+        }
+      }
+    },
+    "numbering_scope": {
+      "type": "string",
+      "label": {
+        "zh": "图表公式编号",
+        "en": "Figure, table and equation numbering"
+      },
+      "description": "Choose continuous numbering or numbering restarted in each chapter; both are allowed by GOST.",
+      "default": "continuous",
+      "setup": false,
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "分章",
+          "en": "By chapter"
+        }
+      }
+    },
+    "programme_head": {
+      "type": "string",
+      "label": {
+        "zh": "项目负责人",
+        "en": "Programme director"
+      },
+      "description": "Enter the educational programme director's name for the technical assignment.",
+      "default": "",
+      "setup": false
+    },
+    "programme_head_rank": {
+      "type": "string",
+      "label": {
+        "zh": "负责人职称",
+        "en": "Programme director rank"
+      },
+      "description": "Enter the programme director's position and rank.",
+      "default": "",
+      "setup": false
+    },
+    "research_bib_title": {
+      "type": "string",
+      "label": {
+        "zh": "科研文献标题",
+        "en": "Research bibliography title"
+      },
+      "description": "Select the heading used by your research discipline.",
+      "default": "sources",
+      "setup": false,
+      "options": [
+        "sources",
+        "literature"
+      ],
+      "optionLabels": {
+        "sources": {
+          "zh": "参考来源",
+          "en": "List of sources"
+        },
+        "literature": {
+          "zh": "参考文献",
+          "en": "References"
+        }
+      }
+    }
+  },
+  "class": "thesis",
+  "category": "thesis"
+}

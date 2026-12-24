@@ -1,0 +1,151 @@
+{
+  "id": "chinese-journal-of-lung-cancer-cn-submission",
+  "name": {
+    "zh": "《中国肺癌杂志》投稿稿",
+    "en": "Chinese Journal of Lung Cancer Submission"
+  },
+  "description": {
+    "zh": "适用于《中国肺癌杂志》的中文临床研究、基础研究、病例及综述投稿稿，含中英文摘要和双栏正文。",
+    "en": "For Chinese original research, case reports, and reviews for the Chinese Journal of Lung Cancer, with bilingual abstracts and a two-column body."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A.csl",
+  "reference": {
+    "label": "《中国肺癌杂志》2024年第2期稿约及2026年第5期正式刊样",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13494958/pdf/zgfazz-29-5-348.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "选择实际栏目。",
+      "options": [
+        "clinical",
+        "basic",
+        "review",
+        "case",
+        "short",
+        "other"
+      ],
+      "optionLabels": {
+        "clinical": {
+          "zh": "临床研究",
+          "en": "Clinical research"
+        },
+        "basic": {
+          "zh": "基础研究",
+          "en": "Basic research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例报道",
+          "en": "Case report"
+        },
+        "short": {
+          "zh": "短篇报道",
+          "en": "Brief report"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      },
+      "default": "clinical",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名一致。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "真实资助项目名称及编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "Funding in English"
+      },
+      "description": "与中文资助说明一致。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "真实姓名和电子邮箱。"
+    },
+    "corresponding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文通信作者",
+        "en": "Corresponding author (English)"
+      },
+      "description": "真实英文姓名及邮箱。"
+    },
+    "bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "按编辑部要求填写第一作者简介、ORCID和联系方式。"
+    },
+    "conflicts": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "填写实际利益冲突声明。"
+    },
+    "contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "填写真实作者贡献声明。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "corresponding",
+      "corresponding_en",
+      "bio",
+      "contribution"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

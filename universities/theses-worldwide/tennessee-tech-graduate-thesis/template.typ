@@ -34,7 +34,11 @@
  set par(leading:leading,spacing:leading,first-line-indent:(amount:36pt,all:true),justify:false)
  set page(paper:"us-letter",margin:trim,header:none,footer:none)
  set heading(numbering:none)
- show heading:set par(first-line-indent:0pt)
+ show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none{link(r.target,r.element.body)}else{r}
+ show heading.where(level:1):set par(first-line-indent:0pt)
+ show heading.where(level:2):set par(first-line-indent:0pt)
+ show heading.where(level:3):set par(first-line-indent:0pt)
+ show heading.where(level:4):set par(first-line-indent:0pt)
  show heading:set text(size:12pt,weight:"bold")
  show heading:set block(above:leading,below:leading,sticky:true)
  show heading.where(level:1):set align(center)
@@ -210,16 +214,9 @@
  show footnote.entry:set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
  let depth(e)=e.fields().at("depth",default:e.fields().at("level",default:1))
  let top(e)=e.func()==heading and depth(e)==1
- show heading.where(level:5): e=>[ #strong(e.body). #h(0.4em) ]
- show heading.where(level:6): e=>[ #strong(emph(e.body)). #h(0.4em) ]
- let prose(nodes)={
-   let joined=false
-   for n in nodes {
-     if n.func()==heading and depth(n) in (5,6){n;joined=true}
-     else if joined and (n.func()==parbreak or n in ([],[ ])) {none}
-     else {n;joined=false}
-   }
- }
+ let ending(c)=if c.fields().at("text",default:"").ends-with("."){c}else{[#c.]}
+ show heading.where(level:5): e=>[#strong(ending(e.body))#h(.4em)]
+ show heading.where(level:6): e=>[#strong(emph(ending(e.body)))#h(.4em)]
  let groups(c)={
    let nodes=if c.has("children"){c.children}else{(c,)}
    let ret=()
@@ -252,7 +249,7 @@
       app-prefix.update([])
       v(leading)
     }
-    prose(nodes)
+    oni-run-in-headings(nodes.join(),levels:(5,6))
  }
  if (slots.at("bibliography", default: none) not in (none, [], [ ])) {
    flip();head([REFERENCES])
@@ -272,7 +269,7 @@
        show heading.where(level:1): e=>block(width:100%,above:15.6pt,below:15.6pt,sticky:true,mid(strong([#tag: #upper(e.body)])))
        h
      }
-     nodes.join()
+     oni-run-in-headings(nodes.join(),levels:(5,6))
      app-prefix.update([])
    }
  }

@@ -41,28 +41,6 @@
   show heading.where(level:4):hd=>context{
     [#if hd.numbering!=none{numbering(hd.numbering,..counter(heading).at(hd.location()))}#h(.5em)#hd.body。]
   }
-  let run-in(content)={
-    let seq=content.fields().at("children",default:(content,))
-    let i=0
-    while i < seq.len(){
-      let x=seq.at(i)
-      if x.func()==heading and x.depth>=3{
-        let j=i+1
-        while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j += 1}
-        let next=seq.at(j,default:none)
-        if next==none or next.func() in (heading,figure,list,enum,list.item,enum.item,terms,terms.item,block,math.equation,v,raw,pagebreak,grid,table,align,columns){
-          x
-          i += 1
-        }else{
-          let end=j
-          while end < seq.len() and not (seq.at(end).func() in (parbreak,heading,figure,list,enum,list.item,enum.item,terms,terms.item,block,math.equation,v,raw,pagebreak,grid,table,align,columns)){end += 1}
-          for anchor in seq.slice(i+1,j).filter(z=>z.func()==metadata){anchor}
-          par(first-line-indent:0pt,[#x#seq.slice(j,end).join()])
-          i=end
-        }
-      }else{x;i += 1}
-    }
-  }
   let foot=counter(footnote)
   let star(_)= text("*")
   let mark(n,p)=context{
@@ -115,7 +93,7 @@
   v(6pt)
   {
     show link:l=>if l.dest in native{l.body}else{l}
-    notes(run-in(slots.body))
+    notes(oni-run-in-headings(slots.body,levels:(3,4)))
     if named and "acknowledgements" in slots{heading(numbering:none)[致谢];notes(slots.acknowledgements)}
     if "appendix" in slots{heading(numbering:none)[附录];notes(slots.appendix)}
   }

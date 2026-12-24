@@ -1,0 +1,348 @@
+{
+  "id": "pamukkale-social-sciences-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "isnad-dipnotlu",
+  "name": {
+    "zh": "帕慕克卡莱大学社会科学研究生院学位论文（İSNAD）",
+    "en": "Pamukkale University Institute of Social Sciences Thesis (İSNAD)"
+  },
+  "description": {
+    "zh": "适用于帕慕克卡莱大学社会科学研究生院允许采用İSNAD2脚注引文格式的院系土耳其语硕士、博士论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses in departments permitting the İSNAD footnote citation system."
+  },
+  "reference": {
+    "label": "PAÜ Sosyal Bilimler Enstitüsü Tez ve Dönem Projesi Yazım Kuralları, Aralık 2026",
+    "url": "https://www.pau.edu.tr/sosyalbilimler/tr/sayfa/tez-yazim-kilavuzu"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the department name without Anabilim Dalı.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and legal name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Jury chair"
+      },
+      "description": "Enter academic title and full name."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Jury members"
+      },
+      "description": "Enter one full jury member name on each line, excluding the chair and supervisor."
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Enter the submission month in Turkish, e.g. NİSAN.",
+      "setup": true
+    },
+    "month_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文月份",
+        "en": "English month"
+      },
+      "description": "Enter the month for the English abstract, e.g. December.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date DD / MM / YYYY.",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Director"
+      },
+      "description": "Enter academic title and legal name.",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English program"
+      },
+      "description": "Enter the graduate program name in English.",
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English supervisor"
+      },
+      "description": "Enter supervisor name and title in English.",
+      "setup": false
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Enter the program only if the department has a separate program.",
+      "setup": true
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English program"
+      },
+      "description": "Enter the English program name if applicable.",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Enter the funding institution and grant number, if applicable.",
+      "setup": false
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科方向",
+        "en": "Discipline"
+      },
+      "description": "Enter the discipline (Bilim Dalı), if applicable.",
+      "setup": false
+    },
+    "decision_date": {
+      "type": "string",
+      "label": {
+        "zh": "院务会日期",
+        "en": "Board date"
+      },
+      "description": "Enter the board approval date.",
+      "setup": false
+    },
+    "decision_number": {
+      "type": "string",
+      "label": {
+        "zh": "决议编号",
+        "en": "Decision number"
+      },
+      "description": "Enter the board decision number.",
+      "setup": false
+    },
+    "ai_status": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "AI usage"
+      },
+      "description": "Select the truthful generative AI usage status.",
+      "setup": false,
+      "options": [
+        "unselected",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "unselected": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "no": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      },
+      "default": "unselected"
+    },
+    "ai_purposes": {
+      "type": "string",
+      "label": {
+        "zh": "AI用途",
+        "en": "AI purposes"
+      },
+      "description": "Enter applicable codes separated by comma and space: translation, grammar, terms, editing, citations, data, tables, images.",
+      "setup": false
+    },
+    "ai_other": {
+      "type": "string",
+      "label": {
+        "zh": "其他用途",
+        "en": "Other AI purposes"
+      },
+      "description": "Describe other generative AI use, if any.",
+      "setup": false
+    },
+    "ai_tools": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具",
+        "en": "AI tools"
+      },
+      "description": "Enter tool names and versions used.",
+      "setup": false
+    },
+    "main_pages": {
+      "type": "string",
+      "label": {
+        "zh": "正文页数",
+        "en": "Main pages"
+      },
+      "description": "Enter the number of pages from introduction to the last numbered page.",
+      "setup": false
+    },
+    "front_pages": {
+      "type": "string",
+      "label": {
+        "zh": "前置页数",
+        "en": "Preliminary pages"
+      },
+      "description": "Enter the last preliminary Roman numeral, e.g. VII.",
+      "setup": false
+    },
+    "submission": {
+      "type": "string",
+      "label": {
+        "zh": "提交形式",
+        "en": "Submission format"
+      },
+      "description": "Choose print for required binding blanks before the inner cover and after the thesis.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "纸本",
+          "en": "Print"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "advisor_en",
+      "chair",
+      "committee",
+      "director",
+      "funding",
+      "defense_date",
+      "decision_date",
+      "decision_number",
+      "ai_status",
+      "ai_purposes",
+      "ai_other",
+      "ai_tools"
+    ],
+    "privateSlots": [
+      "approval",
+      "ethics",
+      "ai-declaration",
+      "acknowledgements",
+      "cv",
+      "vita",
+      "logo",
+      "institute-logo"
+    ]
+  },
+  "slotOrder": [
+    "logo",
+    "institute-logo",
+    "approval",
+    "ethics",
+    "ai-declaration",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "index",
+    "cv",
+    "vita"
+  ]
+}

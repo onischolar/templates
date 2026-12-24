@@ -80,21 +80,9 @@
     set table(align:left+top,inset:(x:5pt,y:3pt),stroke:(_,y)=>(top:if y==0{.8pt}else{none},bottom:if y==0{.5pt}else{none}))
     show table:set par(first-line-indent:0pt,justify:false,leading:1.8pt,spacing:1.8pt)
     show table:it=>align(center,block(breakable:true,stroke:(bottom:.8pt),it))
-    let body=slots.body
-    let seq=body.fields().at("children",default:(body,))
-    let i=0
-    while i < seq.len() {
-      let x=seq.at(i)
-      if x.func()==heading and x.depth>=4 and seq.at(i+1,default:[]).func()==parbreak {
-        let j=i+2
-        while j < seq.len() and seq.at(j).func()!=parbreak and seq.at(j).func()!=heading {j+=1}
-        let tail=seq.slice(i+2,j).join()
-        block(width:100%,above:lead,below:lead,{h(.5in);x;tail})
-        i=j
-      }else{x;i+=1}
-    }
+    oni-run-in-headings(slots.body,levels:(4,5))
     if s("genai-disclosure")!=[]{centered([Statement on Artificial Intelligence]);s("genai-disclosure")}
     if (slots.at("bibliography", default: none) not in (none, [], [ ])){next();centered([References]);render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead,hanging-indent:.5in)}
-    if s("appendix")!=[]{next();centered([Appendix]);s("appendix")}
+    if s("appendix")!=[]{next();centered([Appendix]);oni-run-in-headings(s("appendix"),levels:(4,5))}
   }
 }

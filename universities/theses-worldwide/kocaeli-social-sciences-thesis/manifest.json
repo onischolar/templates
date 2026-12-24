@@ -1,0 +1,138 @@
+{
+  "id": "kocaeli-social-sciences-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "isnad-dipnotlu",
+  "name": {
+    "zh": "科贾埃利大学社会科学研究生院学位论文（İSNAD）",
+    "en": "Kocaeli University Institute of Social Sciences Thesis (İSNAD)"
+  },
+  "description": {
+    "zh": "适用于科贾埃利大学社会科学研究生院采用校规允许的İSNAD引文规范的土耳其语硕士及博士学位论文，需导师批准。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses using the institute-permitted İSNAD reference style, subject to supervisor approval."
+  },
+  "reference": {
+    "label": "SBE Akademik Yazım Kılavuzu, 2018, official PDF updated 27 December 2023",
+    "url": "https://api.kocaeli.edu.tr/api/FileOperation?filePath=1025%2FDocument%2FFiles%2F2023%2F12%2F20231228_721a7_tez-yazim-kilavuzu-27122023-84e.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the department name without Anabilim Dalı.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Enter the program name without Bilim Dalı.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and legal name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title.",
+      "setup": true
+    },
+    "submission": {
+      "type": "string",
+      "label": {
+        "zh": "提交形式",
+        "en": "Submission format"
+      },
+      "description": "Select electronic copy or bound print; electronic copy omits jury names.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子提交",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "纸本",
+          "en": "Printed"
+        }
+      }
+    },
+    "decision": {
+      "type": "string",
+      "label": {
+        "zh": "审批编号",
+        "en": "Approval decision"
+      },
+      "description": "Enter the actual institute board decision and number."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Jury chair"
+      },
+      "description": "Enter the title and full name of the chair."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Jury members"
+      },
+      "description": "Enter other member names, one per line."
+    }
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "id": "udem-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-CA",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "蒙特利尔大学硕士及博士学位论文",
+    "en": "Université de Montréal Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于蒙特利尔大学硕士学位论文、博士学位论文及博士联合培养论文。OniScholar 非官方模板。",
+    "en": "For master’s theses, doctoral dissertations and doctoral cotutelle theses at Université de Montréal. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Guide des mémoires et des thèses, April 2022, revised March 2025; library Word guide v2.5, 6 March 2026",
+    "url": "https://esp.umontreal.ca/fileadmin/esp/documents/Cheminement/CHE_GuideMemoiresTheses.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose a master’s or doctorate.",
+      "setup": true,
+      "default": "doctor",
+      "options": [
+        "doctor",
+        "master"
+      ],
+      "optionLabels": {
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorat"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Maîtrise"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double spacing as permitted by your faculty.",
+      "setup": true,
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "2倍",
+          "en": "Double"
+        }
+      }
+    },
+    "caption_style": {
+      "type": "string",
+      "label": {
+        "zh": "图表题格式",
+        "en": "Caption style"
+      },
+      "description": "Choose the standard UdeM or APA caption placement.",
+      "default": "standard",
+      "options": [
+        "standard",
+        "apa"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "标准",
+          "en": "Standard"
+        },
+        "apa": {
+          "zh": "APA",
+          "en": "APA"
+        }
+      }
+    },
+    "caption_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Caption numbering"
+      },
+      "description": "Choose continuous or chapter numbering; chapter numbering requires numbered headings.",
+      "default": "continuous",
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "全文连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        }
+      }
+    },
+    "chapter_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "章编号",
+        "en": "Chapter numbers"
+      },
+      "description": "Choose whether chapter numbers are printed.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Hide"
+        }
+      }
+    },
+    "jury_page": {
+      "type": "string",
+      "label": {
+        "zh": "硕士评审页",
+        "en": "Master’s jury page"
+      },
+      "description": "Only omit when the master’s jury requests removal for final deposit.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "保留",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "不保留",
+          "en": "Omit"
+        }
+      }
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official faculty or school.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学系",
+        "en": "Department"
+      },
+      "description": "Enter the official department, institute or school.",
+      "setup": true
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Enter the official degree abbreviation, e.g. M. Sc. or Ph. D.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the official programme name.",
+      "setup": true
+    },
+    "option": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Option"
+      },
+      "description": "Enter the programme option, if applicable."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Enter a subtitle if applicable."
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Cotutelle university"
+      },
+      "description": "Enter the partner university only for a doctoral cotutelle."
+    },
+    "deposit_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Deposit date"
+      },
+      "description": "Enter month and year of final Papyrus deposit, e.g. décembre 2026.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the deposit year.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor name."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury"
+      },
+      "description": "Enter each name | affiliation | role, chair first, then other members."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter up to 10 keywords in English."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-other",
+    "public-summary",
+    "abbreviations",
+    "dedication",
+    "acknowledgements",
+    "foreword",
+    "introduction",
+    "body",
+    "conclusion",
+    "index",
+    "bibliography",
+    "appendix",
+    "special-documents"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "jury",
+      "department",
+      "faculty",
+      "partner"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "foreword"
+    ]
+  }
+}

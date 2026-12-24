@@ -1,0 +1,252 @@
+{
+  "id": "kyung-hee-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "庆熙大学硕士／博士学位论文",
+    "en": "Kyung Hee University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于庆熙大学一般大学院韩文硕士及博士学位论文。提交时须另按校方流程提供实际签署的审批件。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s theses and doctoral dissertations at Kyung Hee University. Follow the university’s separate signed approval process. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Official Korean thesis layout and templates, updated December 2026",
+    "url": "https://libguides.khu.ac.kr/ThesisSubmission/template"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the thesis degree.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位领域",
+        "en": "Degree field"
+      },
+      "description": "Enter the Korean academic degree field, e.g. 이학.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official Korean department name, including 학과 if applicable.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the supervisor’s full name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the full English title, also used as a title-page subtitle when present.",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "description": "Enter the degree conferral month and year, e.g. 2027년 2월.",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose the permitted body font size.",
+      "setup": true,
+      "options": [
+        "10.5",
+        "11"
+      ],
+      "optionLabels": {
+        "10.5": {
+          "zh": "10.5磅",
+          "en": "10.5 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        }
+      },
+      "default": "11"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the body spacing from the permitted range.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "1.6",
+        "1.8"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "150%",
+          "en": "150%"
+        },
+        "1.6": {
+          "zh": "160%",
+          "en": "160%"
+        },
+        "1.8": {
+          "zh": "180%",
+          "en": "180%"
+        }
+      },
+      "default": "1.5"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter a subtitle if needed; it appears beneath the Korean title."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter the chair first and each remaining member on a separate line."
+    },
+    "committee_count": {
+      "type": "string",
+      "label": {
+        "zh": "委员人数",
+        "en": "Committee size"
+      },
+      "description": "Select the actual number of examiners; automatic is three for master’s, five for doctorate.",
+      "options": [
+        "auto",
+        "3",
+        "5",
+        "6"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Automatic"
+        },
+        "3": {
+          "zh": "3人",
+          "en": "3"
+        },
+        "5": {
+          "zh": "5人",
+          "en": "5"
+        },
+        "6": {
+          "zh": "6人",
+          "en": "6"
+        }
+      },
+      "default": "auto"
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English advisor"
+      },
+      "description": "Enter the supervisor’s English name for the abstract."
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位",
+        "en": "English degree"
+      },
+      "description": "Enter the exact English name of the degree."
+    },
+    "approval_method": {
+      "type": "string",
+      "label": {
+        "zh": "审批方式",
+        "en": "Approval method"
+      },
+      "description": "Choose the preliminary approval appearance. Obtain the actual signed or electronic approval separately.",
+      "options": [
+        "electronic",
+        "hand"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子审批",
+          "en": "Electronic"
+        },
+        "hand": {
+          "zh": "手签审批",
+          "en": "Hand-signed"
+        }
+      },
+      "default": "electronic"
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "index",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en",
+      "committee"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

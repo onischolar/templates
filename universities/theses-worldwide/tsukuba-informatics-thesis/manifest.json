@@ -1,0 +1,119 @@
+{
+  "id": "tsukuba-informatics-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "筑波大学信息学硕博学位论文",
+    "en": "University of Tsukuba Informatics Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于筑波大学人间综合科学学术院信息学学位程序的硕士和博士学位论文，支持日英稿件。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Japanese and English master’s theses and doctoral dissertations in the Informatics Program, University of Tsukuba."
+  },
+  "reference": {
+    "label": "Degree Application Handbooks, Master’s and Doctoral Programs in Informatics (April 2026)",
+    "url": "https://informatics.tsukuba.ac.jp/programs-courses/human-resource-master/degree-application-master/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the master’s or doctoral thesis format.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "degree_date": {
+      "type": "string",
+      "label": {
+        "zh": "修业年月",
+        "en": "Completion month"
+      },
+      "description": "Enter the expected graduation month and year in the manuscript language, e.g. March 2027.",
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题目",
+        "en": "Translated title"
+      },
+      "description": "For Japanese theses, enter the English translation of the title.",
+      "setup": true
+    },
+    "roman_name": {
+      "type": "string",
+      "label": {
+        "zh": "姓名罗马字",
+        "en": "Romanized name"
+      },
+      "description": "Enter the name exactly as registered in TWINS, in Latin letters."
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "主指导教师",
+        "en": "Main advisor"
+      },
+      "description": "Enter the main academic advisor’s name for the master’s abstract."
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副指导教师",
+        "en": "Secondary advisor"
+      },
+      "description": "Enter the secondary academic advisor’s name for the master’s abstract."
+    },
+    "list_figures": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure and table lists"
+      },
+      "description": "Include optional lists of figures and tables.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Omit"
+        }
+      }
+    },
+    "research_outputs": {
+      "type": "string",
+      "label": {
+        "zh": "研究业绩",
+        "en": "Research publications"
+      },
+      "description": "For doctoral theses, list all research publications, separating entries with a vertical bar (|)."
+    }
+  },
+  "requires": "0.18.4"
+}

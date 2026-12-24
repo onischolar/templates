@@ -1,0 +1,71 @@
+{
+  "id": "kobe-engineering-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "nature",
+  "name": {
+    "zh": "神户大学工学研究科博士学位论文",
+    "en": "Kobe University Graduate School of Engineering Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于神户大学工学研究科博士论文（日文或英文），含官方奥付。OniScholar 非官方模板。",
+    "en": "For Japanese and English doctoral dissertations at Kobe University Graduate School of Engineering, including the required colophon. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate School of Engineering June 2026 doctoral guidelines and November 2022 current cover/colophon instructions",
+    "url": "https://www.eng.kobe-u.ac.jp/wp-content/uploads/2026/06/tdr_sakusei_202606.pdf"
+  },
+  "params": {
+    "submission_month": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month"
+      },
+      "description": "Enter the month when the dissertation is submitted for review, e.g. January 2027.",
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "日文题名",
+        "en": "Japanese title"
+      },
+      "description": "Enter the required Japanese translation of an English thesis title."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the full date for the required colophon, e.g. 10 January 2027.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the year for the copyright notice, e.g. 2027."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix",
+    "related_papers"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "related_papers"
+    ]
+  },
+  "requires": "0.18.4"
+}

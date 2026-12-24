@@ -20,10 +20,10 @@
   let sep=[#h(.28em)|#h(.28em)]
   let field(lbl,v)={ if v!=none and v!=[] and v!="" {block([*#lbl:* #v])} }
   let fields(lbl,k,who: true)={ if who and k in slots {field(lbl,slots.at(k))} }
-  let author-name(a)=if a.at("name_en",default:"") not in ("",none){a.name_en}else{a.name}
-  let tidy(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"") not in ("",none){u.name_en}else{u.name}).filter(x=>x not in ("",none))
-  let affs=authors.map(tidy).flatten().dedup(); let gray=rgb("#e6e6e6"); let rule=rgb("#a6a6a6")
-  set document(title:meta.title,author:authors.map(author-name))
+  let tidy(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="")
+  let affs=authors.map(tidy).flatten().dedup()
+  let gray=rgb("#e6e6e6"); let rule=rgb("#a6a6a6")
+  set document(title:meta.title,author:authors.map(a=>a.name))
   set text(font:latin-serif,size:size,lang:meta.lang_code,hyphenate:true,top-edge:.8em,bottom-edge:0pt)
   set par(leading:pitch - 0.8 * size,spacing:pitch - 0.8 * size,justify:true,first-line-indent:1em)
   show regex("\\S{34,}"): token=>token.text.clusters().chunks(7).map(cs=>cs.join("")).join(sym.zws)
@@ -54,9 +54,13 @@
   let sectionmark=[#h(5pt)#box(width:.5pt,height:8.5pt,baseline:1.8pt,fill:black)#h(5pt)]
   set heading(numbering:(..n)=>[ #numbering("1.1",..n.pos())#sectionmark])
   show link: set text(fill:rgb("#0000ff"))
-  show heading: set par(first-line-indent:0pt,justify:false)
+  show heading.where(level: 1): set par(first-line-indent:0pt,justify:false)
+  show heading.where(level: 2): set par(first-line-indent:0pt,justify:false)
+  show heading.where(level: 3): set par(first-line-indent:0pt,justify:false)
   show heading: set text(weight:"bold",size:if dbl {10pt} else {11pt})
-  show heading: set block(above:27pt,below:8pt,sticky:true)
+  show heading.where(level: 1): set block(above:27pt,below:8pt,sticky:true)
+  show heading.where(level: 2): set block(above:27pt,below:8pt,sticky:true)
+  show heading.where(level: 3): set block(above:27pt,below:8pt,sticky:true)
   show heading.where(level:2): set block(above:23pt,below:8pt)
   show heading.where(level:3): set block(above:20pt,below:8pt)
   show heading.where(level:3): set text(size:size)
@@ -123,7 +127,7 @@
       block(text(size:size,authors.map(a=>{
         let ids=tidy(a).map(t=>str(affs.position(q=>q==t)+1)).join(",")
         let orcid=a.at("orcid",default:"")
-        [#author-name(a)#if ids!="" {super(ids)}#if orcid!="" {
+        [#a.name#if ids!="" {super(ids)}#if orcid!="" {
           h(2pt)
           link("https://orcid.org/"+orcid,text(fill:rgb("#598518"),weight:"bold",size:7pt,[iD]))
         }]
@@ -135,7 +139,7 @@
       let corr=authors.filter(a=>a.at("corresponding",default:false))
       if corr.len()>0 {field("Correspondence",corr.map(a=>{
         let e=a.at("email",default:"")
-        [#author-name(a)#if e!="" {[(#link("mailto:"+e,e))]}]
+        [#a.name#if e!="" {[(#link("mailto:"+e,e))]}]
       }).join(sep))}
       fields("Present address","present-address"); fields("Equal contribution","equal-contribution")
       fields("Author note","author-note")
@@ -170,19 +174,8 @@
       }
     }
   }
-  set par.line(numbering:"1") if meta.at("line_numbers",default:false)
   let parts(d)=if d.func() == [].func() {d.children} else {(d,)}
-  let inline(h)=h.func()==heading and h.at("depth",default:1) in (4,5)
-  let body=parts(slots.body); let i=0
-  while i < body.len() {
-    let p=body.at(i)
-    if inline(p) and i + 1 < body.len() and body.at(i + 1).func() == parbreak {
-      let j=i + 2
-      while j < body.len() and body.at(j).func() not in (parbreak,heading,figure,table,list,enum,math.equation) { j += 1 }
-      block(above:12pt,par([#p #body.slice(i + 2,j).join()]))
-      i=j
-    } else {p; i += 1}
-  }
+  oni-run-in-headings(slots.body)
   for (lbl,k,allowed) in (
     ([Author Contributions],"credit",named),
     ([Acknowledgments],"acknowledgements",named),
@@ -200,10 +193,10 @@
   if "supporting-information" in slots {heading(numbering:none)[Supporting Information]; slots.at("supporting-information")}
   if "appendix" in slots {
     heading(numbering:none)[APPENDIX]
-    let d=slots.appendix; let a=0; counter(heading).update(0); counter(figure.where(kind:image)).update(0)
+    let d=oni-run-in-headings(slots.appendix); let a=0; counter(heading).update(0); counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0); counter(math.equation).update(0)
     set heading(numbering:(..n)=>[ #numbering("A.1",..n.pos()) #h(.4em)])
-    let pending=false; for p in parts(d) {
+    for p in parts(d) {
       if p.func()==heading and p.depth==1 {
         a += 1
         p
@@ -211,9 +204,8 @@
         let n=calc.max(a,1)
         set figure(numbering:i=>numbering("A1",n,i))
         set math.equation(numbering:i=>[(#numbering("A1",n,i))])
-        if pending and p.func()==parbreak { [ ] } else {p}
+        p
       }
-      pending=inline(p)
     }
   }
 }

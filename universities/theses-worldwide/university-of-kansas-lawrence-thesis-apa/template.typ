@@ -31,9 +31,13 @@
  set text(font:latin-serif,lang:"en",region:"US",size:12pt,fill:black,top-edge:1em,bottom-edge:0pt)
  set par(first-line-indent:(amount:36pt,all:true),leading:b,spacing:b,justify:false)
  show link:set text(fill:black)
+ show ref: it => {
+   if it.element != none and it.element.func() == heading and it.element.numbering == none { link(it.target, it.element.body) }
+   else { it }
+ }
  show heading:set text(size:12pt,weight:"regular")
- show heading:set par(first-line-indent:0pt)
- show heading:set block(above:b,below:b,sticky:true)
+ show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(first-line-indent:0pt)
+ show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(above:b,below:b,sticky:true)
  v(26.5pt);compact-title()
  if who!=""{v(3pt);row([By])}
  if m("year")!=""{v(2.8pt);row([#if not blind and m("copyright",d:false){[© ]}#m("year")])}
@@ -121,7 +125,6 @@
   }
   let n=0
   let i=0
-  let pargap(c)=c.func() in (parbreak, [ ].func())
   if appendix and not nodes.any(top){flip();start-appendix(1);ph(strong([Appendix]));}
   while i < nodes.len() {
    let x=nodes.at(i)
@@ -131,19 +134,12 @@
     let p=if appendix{if nodes.filter(top).len()==1{[Appendix:]}else{[Appendix #numbering("A",n):]}}else{[Chapter #n:]}
     ph(strong([#p #x.body]))
     i+=1
-   }else if x.func()==heading and heading-level(x)>=4{
-    let start=i + 1
-    while start < nodes.len() and pargap(nodes.at(start)) {start+=1}
-    let end=start
-    while end < nodes.len() and nodes.at(end).func() not in (parbreak,heading,figure) {end+=1}
-    if end>start{
-     block(width:100%,above:b,below:b,sticky:true,{
-      set par(first-line-indent:0pt,leading:b)
-      h(36pt)+box(x)+nodes.slice(start,end).join()
-     })
-     i=end
-    }else{x;i+=1}
-   }else{x;i+=1}
+   }else{
+    let end=i+1
+    while end < nodes.len() and not top(nodes.at(end)) {end+=1}
+    oni-run-in-headings(nodes.slice(i,end).join())
+    i=end
+   }
   }
  }
  group(s("body"))

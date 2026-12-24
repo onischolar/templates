@@ -28,6 +28,10 @@
  set text(font:latin-serif,lang:"en",region:"US",size:12pt,fill:black,hyphenate:false,top-edge:1em,bottom-edge:0pt)
  set par(first-line-indent:(amount:36pt,all:true),leading:g,spacing:g,justify:false)
  set heading(numbering:none,bookmarked:true)
+  show ref:it=>{
+    let el=it.element
+    if it.form=="normal" and el!=none and el.func()==heading and (el.numbering==none){link(it.target,el.body)}else{it}
+  }
  show heading:set text(size:12pt)
  show heading.where(level:1):set align(center)
  show heading.where(level:2):set align(left)
@@ -42,8 +46,8 @@
  show heading.where(level:2):set block(above:g,below:g,sticky:true)
  show heading.where(level:3):set block(above:g,below:g,sticky:true)
  let full-stop(c)=if c.fields().at("text",default:"").ends-with("."){c}else{[#c.]}
- show heading.where(level:4):h=>strong(full-stop(h.body))
- show heading.where(level:5):h=>strong(emph(full-stop(h.body)))
+ show heading.where(level:4):h=>strong(full-stop(h.body)) + [ ]
+ show heading.where(level:5):h=>strong(emph(full-stop(h.body))) + [ ]
  let head(c,listed:true)=heading(c,level:1,outlined:listed,numbering:none)
  let single(c)={set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt,justify:false);c}
  let lines(arr,a:center)=block(width:100%,above:0pt,below:0pt,breakable:false,align(a,single(arr.join(linebreak()))))
@@ -169,26 +173,12 @@
    if h!=none or body.any(useful){all.push((h,body))}
    all
  }
- let run-in(a)={
-   let res=()
-   let pending=false
-   for x in a{
-     if x.func()==heading and depth(x) in (4,5){
-       res.push(parbreak())
-       res.push(x);res.push([ ]);pending=true
-     }else if pending and (x.func() in (parbreak,linebreak) or x in ([],[ ])){
-     }else if pending and x.func()==par{
-       res.push(x.body);res.push(parbreak());pending=false
-     }else{res.push(x);pending=false}
-   }
-   res.join()
- }
  for (i,(h,c)) in split(s("body")).enumerate(){
    if i>0{flip()}
    let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
    if anchor {c.first()}
    if h!=none{head(h.body)}
-   run-in(if anchor {c.slice(1)}else{c})
+   oni-run-in-headings((if anchor {c.slice(1)}else{c}).join())
  }
  if m("endnotes")!=""{flip();head([Endnotes]);single(m("endnotes"))}
  if slots.at("bib_entries",default:()).len()>0 or has("bibliography"){
@@ -210,7 +200,7 @@
      let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
      if anchor {c.first()}
      head(if h==none{tag}else{[#tag: #h.body]})
-     run-in(if anchor {c.slice(1)}else{c})
+     oni-run-in-headings((if anchor {c.slice(1)}else{c}).join())
    }
  }
  if has("copyright-permissions"){flip();head([Copyright Permissions]);s("copyright-permissions")}

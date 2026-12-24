@@ -37,24 +37,21 @@
  set page(columns:2,width:493pt,height:726pt,margin:(left:10.2pt,right:10.2pt,top:55pt,bottom:23pt),header:none,footer:none,numbering:none)
  set text(font:(..latin-serif,..zh-serif),size:sz,top-edge:sz,bottom-edge:0pt,lang:"zh")
  set par(first-line-indent:(amount:2em,all:true),leading:gap,spacing:gap,justify:true)
- let run=state("iae-run",false)
  let labels=("一、","（一）","1","（1）")
- let counters=(counter("iae-h1"),counter("iae-h2"),counter("iae-h3"),counter("iae-h4"))
+ set heading(numbering: (..n) => numbering(labels.at(calc.min(n.pos().len(),4)-1),n.pos().last()), supplement: [节])
  show heading:x=>{
   let j=calc.min(x.level,4)-1
-  counters.at(j).step()
-  for c in counters.slice(j+1){c.update(0)}
   context {
-   let n=counters.at(j).display(labels.at(j))
+   let n=if x.numbering==none {[]} else {numbering(x.numbering,..counter(heading).at(x.location()))}
    if j < 2{
     let h=face([#n#x.body],if j==0{12pt}else{10.5pt},if j==0{zh-kai}else{zh-sans},weight:if j==0{"regular"}else{"bold"})
-    if j==0 and counters.at(0).get().first()==1{
+    if j==0 and counter(heading).at(x.location()).first()==1{
      place(top+center,scope:"parent",float:true,clearance:5.5pt,block(width:100%,align(center,h)))
     }else{block(width:100%,sticky:true,above:6.5pt,below:5.5pt,{
      set par(first-line-indent:0pt,justify:false)
      if j==0{align(center,h)}else{pad(left:21pt,h)}
     })}
-   }else{run.update(true);[#n#h(.65em)#x.body]}
+   }else{[#n#h(.65em)#x.body#h(.65em)]}
   }
  }
  set math.equation(numbering:"（1）")
@@ -134,9 +131,6 @@
   }))}
  {
   {
-   show parbreak:q=>context {
-    if run.get(){run.update(false);h(.65em)}else{q}
-   }
    show footnote:q=>{
     nt.step()
     context {
@@ -148,8 +142,8 @@
      }
     }
    }
-   s("body")
-   if p(s("appendix")){block(sticky:true,above:8pt,black[附录]);s("appendix")}
+   oni-run-in-headings(s("body"), levels: (3, 4, 5, 6))
+   if p(s("appendix")){block(sticky:true,above:8pt,black[附录]);oni-run-in-headings(s("appendix"), levels: (3, 4, 5, 6))}
   }
   if not meta.is_blind and p(s("acknowledgements")){block(sticky:true,above:8pt,black[致谢]);s("acknowledgements")}
   if slots.bibliography not in (none,[]){

@@ -1,0 +1,316 @@
+{
+  "id": "ufrj-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "里约热内卢联邦大学硕博士学位论文",
+    "en": "Federal University of Rio de Janeiro Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于里约热内卢联邦大学葡萄牙语硕士及博士学位论文电子稿。OniScholar 制作的非官方模板。",
+    "en": "For Portuguese-language digital master’s and doctoral theses at the Federal University of Rio de Janeiro. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "UFRJ SiBI Manual para Elaboração e Normalização de Trabalhos Acadêmicos, 9th revised edition 2026; mandatory CAPES additional sheet Aug 2026",
+    "url": "https://mpb.posgraduacao.biof.ufrj.br/images/Manual_para_elaborao_e_normalizao_de_trabalhos_acadmicos_2026.pdf"
+  },
+  "slotOrder": [
+    "catalogue-card",
+    "errata",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "recommendations",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Select the degree wording and gender used by your programme.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ],
+      "optionLabels": {
+        "Mestre": {
+          "zh": "硕士（阳性）",
+          "en": "Master (masc.)"
+        },
+        "Mestra": {
+          "zh": "硕士（阴性）",
+          "en": "Master (fem.)"
+        },
+        "Doutor": {
+          "zh": "博士（阳性）",
+          "en": "Doctor (masc.)"
+        },
+        "Doutora": {
+          "zh": "博士（阴性）",
+          "en": "Doctor (fem.)"
+        }
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Academic unit"
+      },
+      "description": "Academic unit, e.g. Museu Nacional.",
+      "default": "",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree field"
+      },
+      "description": "Official degree field, e.g. Educação.",
+      "default": "",
+      "setup": true
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Research concentration area, e.g. Engenharia de Construção Civil.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Academic title and full advisor name.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-advisor"
+      },
+      "description": "Academic title and full co-advisor name, if applicable.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Campus city, e.g. Rio de Janeiro.",
+      "default": "Rio de Janeiro",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of deposit, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Choose Times-equivalent serif or Arial-equivalent sans as required by your programme.",
+      "default": "sans",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English descriptors separated by periods.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "Examiner name|title and institution per member, separated by semicolons. Advisor is shown first.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter only when known, e.g. 20/11/2026.",
+      "default": ""
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Volume designation if there are multiple volumes, e.g. v. 1.",
+      "default": ""
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Programme"
+      },
+      "description": "Official graduate programme, e.g. Ciências Biológicas (Botânica).",
+      "default": "",
+      "setup": true
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Advisor institution"
+      },
+      "description": "Title and affiliation of the advisor, e.g. Prof. Dr., Museu Nacional.",
+      "default": ""
+    },
+    "production_type": {
+      "type": "string",
+      "label": {
+        "zh": "成果类型",
+        "en": "Production type"
+      },
+      "description": "Select the CAPES category approved by the graduate programme.",
+      "default": "unset",
+      "options": [
+        "unset",
+        "Bibliográfica",
+        "Artística",
+        "Tecnológica",
+        "Técnica"
+      ],
+      "optionLabels": {
+        "Bibliográfica": {
+          "zh": "文献类",
+          "en": "Bibliographic"
+        },
+        "Artística": {
+          "zh": "艺术类",
+          "en": "Artistic"
+        },
+        "Tecnológica": {
+          "zh": "技术类",
+          "en": "Technological"
+        },
+        "Técnica": {
+          "zh": "实践类",
+          "en": "Technical"
+        },
+        "unset": {
+          "zh": "未选",
+          "en": "Not selected"
+        }
+      }
+    },
+    "project_link": {
+      "type": "string",
+      "label": {
+        "zh": "关联课题",
+        "en": "Research project"
+      },
+      "description": "Does the intellectual production belong to a research project?",
+      "default": "unset",
+      "options": [
+        "unset",
+        "Sim",
+        "Não"
+      ],
+      "optionLabels": {
+        "Sim": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "Não": {
+          "zh": "否",
+          "en": "No"
+        },
+        "unset": {
+          "zh": "未选",
+          "en": "Not selected"
+        }
+      }
+    },
+    "project_name": {
+      "type": "string",
+      "label": {
+        "zh": "课题名称",
+        "en": "Project name"
+      },
+      "description": "Official CAPES-linked project name.",
+      "default": ""
+    },
+    "funding_agency": {
+      "type": "string",
+      "label": {
+        "zh": "资助机构",
+        "en": "Funding agency"
+      },
+      "description": "Full agency name and acronym for the CAPES record.",
+      "default": ""
+    },
+    "self_reference": {
+      "type": "string",
+      "label": {
+        "zh": "论文自引",
+        "en": "Thesis self-reference"
+      },
+      "description": "Optional full ABNT reference to this thesis, including the author surname, title, degree, institution, city and year.",
+      "default": ""
+    }
+  }
+}

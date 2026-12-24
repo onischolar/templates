@@ -1,0 +1,358 @@
+{
+  "id": "omu-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "翁多库兹马伊斯大学硕士及博士学位论文",
+    "en": "Ondokuz Mayıs University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于土耳其翁多库兹马伊斯大学研究生院采用校规允许的十进制标题与APA引文格式的土耳其语硕士和博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses using the approved decimal heading and APA reference formats."
+  },
+  "reference": {
+    "label": "LÜEE Tez Yazım Kılavuzu, 19.12.2022; OMÜ Word sample, 15.01.2026",
+    "url": "https://lisansustu.omu.edu.tr/tr/ogrenci/yl-dr-sy-tez-savunma-sinavi/L%C3%9CEE%20Tez%20Yaz%C4%B1m%20K%C4%B1lavuzu%2019.12.2022.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the department name without Anabilim Dalı.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and legal name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Jury chair"
+      },
+      "description": "Enter the jury chair as Name | University | Department | Kabul or Ret."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Jury members"
+      },
+      "description": "Enter each jury member on a line as Name | University | Department | Kabul or Ret."
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Enter the submission month in Turkish, e.g. NİSAN.",
+      "setup": true
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Enter your ORCID.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date DD / MM / YYYY.",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Director"
+      },
+      "description": "Enter academic title and legal name.",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English program"
+      },
+      "description": "Enter the graduate program name in English.",
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English supervisor"
+      },
+      "description": "Enter supervisor name and title in English.",
+      "setup": false
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Enter the program only if the department has a separate program.",
+      "setup": true
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English program"
+      },
+      "description": "Enter the English program name if applicable.",
+      "setup": false
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the academic title and name, if any.",
+      "setup": false
+    },
+    "coadvisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文第二导师",
+        "en": "English co-supervisor"
+      },
+      "description": "Enter the English title and name, if any.",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Enter the funding institution and grant number, if applicable.",
+      "setup": false
+    },
+    "jury_vote": {
+      "type": "string",
+      "label": {
+        "zh": "决议",
+        "en": "Jury decision"
+      },
+      "description": "Select the actual jury outcome.",
+      "setup": false,
+      "options": [
+        "unanimous",
+        "majority"
+      ],
+      "optionLabels": {
+        "unanimous": {
+          "zh": "一致通过",
+          "en": "Unanimous approval"
+        },
+        "majority": {
+          "zh": "多数通过",
+          "en": "Majority approval"
+        }
+      }
+    },
+    "ethics_required": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "description": "Indicate whether ethics approval is required.",
+      "setup": false,
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "需要",
+          "en": "Required"
+        },
+        "no": {
+          "zh": "不需要",
+          "en": "Not required"
+        }
+      }
+    },
+    "ethics_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the date DD/MM/YYYY.",
+      "setup": false
+    },
+    "report_date": {
+      "type": "string",
+      "label": {
+        "zh": "查重日期",
+        "en": "Similarity report date"
+      },
+      "description": "Enter the actual report date DD/MM/YYYY.",
+      "setup": false
+    },
+    "similarity": {
+      "type": "string",
+      "label": {
+        "zh": "总重复率",
+        "en": "Overall similarity"
+      },
+      "description": "Enter the measured percentage, e.g. 12.",
+      "setup": false
+    },
+    "single_source": {
+      "type": "string",
+      "label": {
+        "zh": "单一来源重复率",
+        "en": "Single source similarity"
+      },
+      "description": "Enter the measured percentage, e.g. 2.",
+      "setup": false
+    },
+    "submission": {
+      "type": "string",
+      "label": {
+        "zh": "提交形式",
+        "en": "Submission format"
+      },
+      "description": "Select printed binding or electronic thesis.",
+      "setup": true,
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "纸本",
+          "en": "Print"
+        }
+      },
+      "default": "electronic"
+    },
+    "month_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文月份",
+        "en": "English month"
+      },
+      "description": "Enter the month for the English abstract, e.g. December.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "advisor_en",
+      "coadvisor",
+      "coadvisor_en",
+      "chair",
+      "committee",
+      "jury_vote",
+      "ethics_required",
+      "ethics_date",
+      "report_date",
+      "similarity",
+      "single_source",
+      "director",
+      "orcid",
+      "defense_date",
+      "funding"
+    ],
+    "privateSlots": [
+      "approval",
+      "ethics",
+      "ethics-approval",
+      "acknowledgements",
+      "cv",
+      "vita",
+      "logo",
+      "institute-logo"
+    ]
+  },
+  "slotOrder": [
+    "logo",
+    "institute-logo",
+    "approval",
+    "ethics",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "ethics-approval",
+    "cv",
+    "vita"
+  ]
+}

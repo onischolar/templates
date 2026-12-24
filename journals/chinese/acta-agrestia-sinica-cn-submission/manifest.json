@@ -1,0 +1,123 @@
+{
+  "id": "acta-agrestia-sinica-cn-submission",
+  "name": {
+    "zh": "《草地学报》投稿稿",
+    "en": "Acta Agrestia Sinica Submission"
+  },
+  "description": {
+    "zh": "适用于《草地学报》的中文研究论文投稿稿，含双语题名摘要及可选审稿行号。",
+    "en": "For Chinese research manuscripts submitted to Acta Agrestia Sinica with bilingual front matter and review line numbering."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《草地学报》官网投稿须知与2026年第34卷第8期原刊",
+    "url": "https://manu40.magtech.com.cn/Jweb_cdxb/CN/column/column9.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名一致。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": "填写实际分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "真实基金名称及项目编号。"
+    },
+    "bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "第一作者姓名、性别、民族、出生年、职称、学位、研究方向和联系方式。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "真实姓名、性别、学位、职称、邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "真实联系地址、邮编及电话。"
+    },
+    "front_mode": {
+      "type": "string",
+      "label": {
+        "zh": "摘要布局",
+        "en": "Abstract layout"
+      },
+      "description": "普通双语摘要用通栏；篇幅较长者可先单栏排摘要，正文另起双栏。",
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "通栏",
+          "en": "Full width"
+        },
+        "separate": {
+          "zh": "摘要另页",
+          "en": "Separate front matter"
+        }
+      },
+      "setup": true
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "正文行号",
+        "en": "Line numbers"
+      },
+      "description": "投稿开启正文行号，出版样式可关闭。",
+      "default": true,
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "bio",
+      "corresponding",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

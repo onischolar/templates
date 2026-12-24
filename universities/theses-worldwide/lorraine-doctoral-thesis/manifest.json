@@ -1,0 +1,154 @@
+{
+  "id": "lorraine-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "name": {
+    "zh": "洛林大学博士学位论文",
+    "en": "Université de Lorraine Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于洛林大学博士及联合培养学位论文。OniScholar 非官方模板。",
+    "en": "For doctoral and cotutelle theses at Université de Lorraine. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "University doctoral defence instructions 2026; official Word title page model and 2025 accepted French doctoral manuscript",
+    "url": "https://doctorat.univ-lorraine.fr/fr/etre-doctorant/soutenance-dematerialisee"
+  },
+  "params": {
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter the name of the doctoral school, e.g. École doctorale d’histoire.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Laboratory"
+      },
+      "description": "Enter the laboratory name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Enter the official doctoral discipline.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner university"
+      },
+      "description": "Enter the official co-awarding institution only for a cotutelle."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the full defense date, e.g. 18 décembre 2026.",
+      "setup": true
+    },
+    "author_name": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Enter the first name and surname in capitals, if different from the metadata."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury"
+      },
+      "description": "Enter each member as name | affiliation | role, one per line."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the thesis title in English."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter keywords in English, separated by dashes or commas."
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter each jury member on a separate line: name | affiliation | role."
+    },
+    "rapporteurs": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Reviewers"
+      },
+      "description": "Enter each reviewer as Name | academic title and affiliation."
+    },
+    "invited": {
+      "type": "string",
+      "label": {
+        "zh": "受邀委员",
+        "en": "Invited members"
+      },
+      "description": "Enter each invited member as Name | academic title and affiliation."
+    },
+    "laboratory_address": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位地址",
+        "en": "Laboratory address"
+      },
+      "description": "Enter the laboratory location and address."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "abstract",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisors",
+      "rapporteurs",
+      "invited",
+      "jury",
+      "author_name"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

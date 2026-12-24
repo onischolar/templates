@@ -15,7 +15,9 @@
   set text(font:latin-sans,size:11pt,top-edge:0.8em,bottom-edge:0pt,lang:"en")
   set par(first-line-indent:0pt,justify:false,leading:5.2pt,spacing:5.2pt)
   set heading(numbering:none)
-  show heading: set block(above:14pt,below:5.2pt,sticky:true)
+  show heading.where(level:1): set block(above:14pt,below:5.2pt,sticky:true)
+  show heading.where(level:2): set block(above:14pt,below:5.2pt,sticky:true)
+  show heading.where(level:3): set block(above:14pt,below:5.2pt,sticky:true)
   show heading.where(level:1): set text(size:13pt,weight:"bold")
   show heading.where(level:2): set text(size:11pt,weight:"bold")
   show heading.where(level:3): set text(size:11pt,weight:"regular",style:"italic")
@@ -84,18 +86,8 @@
   if has("abstract"){heading[Abstract];slots.abstract;parbreak()}
   if get("categories")!=""{[*Categories:* #get("categories")];parbreak()}
   if get("keywords")!=""{[*Keywords:* #get("keywords")];parbreak()}
-  let body=slots.at("body",default:[])
-  if body.func()==[].func() {
-    let runin=false
-    for node in body.children {
-      if runin and node.func()==parbreak { [ ];runin=false }
-      else {
-        node
-        runin=node.func()==heading and node.fields().at("depth",default:1)==4
-      }
-    }
-  } else {body}
-  if has("appendix"){heading[Appendices];slots.appendix}
+  oni-run-in-headings(slots.at("body", default: []), levels: (4,))
+  if has("appendix"){heading[Appendices];oni-run-in-headings(slots.appendix, levels: (4,))}
   if not meta.is_blind and has("author-contributions"){heading[Author contributions];slots.at("author-contributions")}
   if has("ethics"){heading[Ethics statement];slots.ethics}
   if has("consent"){heading[Consent];slots.consent}

@@ -6,6 +6,7 @@
   let blind=meta.is_blind
   let order=g("title_order",d:"en-ja")
   let ja=order!="en-ja"
+  let local(x)=if ja{oni-passage("ja",x)}else{x}
   let js=latin-serif.slice(0,5)
   let frame=(paper:"a4",margin:25.4mm,numbering:none,header:none)
   let raw-names=if blind {()}else{meta.authors.map(a=>a.name).filter(x=>x!=none and x!="")}
@@ -15,7 +16,8 @@
   let a=g("abridged",d:false)
   let cn(x,lang:"en",sz:12pt,w:"regular")=align(center,block(width:100%,{
     set par(first-line-indent:0pt,justify:false,leading:8pt,spacing:8pt)
-    text(font:if lang=="ja"{js}else{latin-serif},lang:lang,size:sz,weight:w,x)
+    if lang=="ja" {oni-passage("ja",text(size:sz,weight:w,x))}
+    else {text(font:latin-serif,lang:lang,size:sz,weight:w,x)}
   }))
   set document(title:meta.title,author:author)
   set text(font:if ja{js}else{latin-serif},lang:if ja{"ja"}else{"en"},size:12pt,top-edge:1em,bottom-edge:0pt)
@@ -23,7 +25,7 @@
   if g("spine",d:false) and not blind {
     page(..frame,footer:none,{
       let t=meta.title
-      if ja {align(center,stack(dir:ttb,spacing:0pt,..t.clusters().map(x=>text(x))))}
+      if ja {align(center,stack(dir:ttb,spacing:0pt,..t.clusters().map(x=>oni-passage("ja",x))))}
       else{align(center+horizon,rotate(-90deg,t))}
       if author.len()>0 {v(1fr);cn(author.join("　"),lang:if japanese-name!=""{"ja"}else{"en"})}
     })
@@ -56,38 +58,38 @@
     block(width:100%,above:if hd.level==1{16pt}else{12pt},below:if hd.level==1{12pt}else{8pt},sticky:true,{
       set par(justify:false,first-line-indent:0pt,leading:8pt,spacing:8pt)
       if hd.level==1 {cn([#prefix#hd.body],sz:12pt,w:"bold",lang:if ja{"ja"}else{"en"})}
-      else{text(weight:"bold")[#prefix#hd.body]}
+      else{local(text(weight:"bold")[#prefix#hd.body])}
     })
   }
   if "abstract" in slots{
-    section(if ja{[概要]}else{[Abstract]});slots.abstract;pagebreak(weak:true)
+    section(if ja{[概要]}else{[Abstract]});local(slots.abstract);pagebreak(weak:true)
   }
   if "abstract-en" in slots{
     section([Abstract]);slots.at("abstract-en");pagebreak(weak:true)
   }
   if not blind and "acknowledgements" in slots{
-    section(if ja{[謝辞]}else{[Acknowledgements]});slots.acknowledgements;pagebreak(weak:true)
+    section(if ja{[謝辞]}else{[Acknowledgements]});local(slots.acknowledgements);pagebreak(weak:true)
   }
   section(if ja{[目次]}else{[Table of Contents]},listed:false)
   context for hd in query(heading).filter(x=>x.outlined and x.level<=3){
     let pre=if hd.numbering==none{[]}else{[#numbering(hd.numbering,..counter(heading).at(hd.location()))#h(1em)]}
     block(link(hd.location(),pad(left:(hd.level - 1)*1em,{
       set par(first-line-indent:0pt,leading:8pt,spacing:8pt)
-      [#pre#hd.body#box(width:1fr,repeat[.])#folio(hd.location())]
+      [#pre#local(hd.body)#box(width:1fr,repeat[.])#folio(hd.location())]
     })))
   }
   pagebreak(weak:true)
   counter(page).update(1)
   [#metadata(none)<graspp-main>]
   counter(heading).update(0)
-  if "introduction" in slots{heading(if ja{[序論]}else{[Introduction]});slots.introduction}
-  {show heading.where(level:1):hd=>{if hd.numbering!=none{pagebreak(weak:true)};hd};slots.body}
-  if "conclusion" in slots{pagebreak(weak:true);heading(if ja{[結論]}else{[Conclusion]});slots.conclusion}
+  if "introduction" in slots{heading(if ja{[序論]}else{[Introduction]});local(slots.introduction)}
+  {show heading.where(level:1):hd=>{if hd.numbering!=none{pagebreak(weak:true)};hd};local(slots.body)}
+  if "conclusion" in slots{pagebreak(weak:true);heading(if ja{[結論]}else{[Conclusion]});local(slots.conclusion)}
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   if slots.bibliography not in (none,[]){
     pagebreak(weak:true);section(if ja{[参考文献]}else{[References]})
-    render-bib(slots.bibliography,size:12pt,leading:8pt,entry-spacing:8pt,hanging-indent:0.5in)
+    local(render-bib(slots.bibliography,size:12pt,leading:8pt,entry-spacing:8pt,hanging-indent:0.5in))
   }
   if "appendix" in slots{
     let d=slots.appendix
@@ -106,6 +108,6 @@
     }
     let i=0
     if not run.any(root){i+=1;app(i,[])}
-    for x in run {if root(x){i+=1;app(i,x.body)}else{x}}
+    for x in run {if root(x){i+=1;app(i,x.body)}else{local(x)}}
   }
 }

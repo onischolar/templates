@@ -29,16 +29,7 @@
       [#text(text-block,weight:"bold",style:if x.level>=4{"italic"}else{"normal"}). ]
     }
   }
-  let nodes(c)=if c.has("children"){c.children}else{(c,)}
-  let run(c)={
-    let skip=false
-    for x in nodes(c){
-      let run-in=x.func()==heading and (x.depth==3 or x.depth==4)
-      if run-in{parbreak();x;skip=true}
-      else if skip and (x.func()==parbreak or x.func()==linebreak){none}
-      else{x;skip=false}
-    }
-  }
+
   set math.equation(numbering:"(1)",number-align:end)
   set figure.caption(separator:h(.45em))
   show figure.where(kind:image):set figure(supplement:[Fig.])
@@ -106,13 +97,13 @@
   let terms=(meta.keywords_list+meta.keywords_en_list).dedup()
   if terms.len()>0{block({set text(size:9pt,weight:"bold");set par(first-line-indent:0pt)
     [#emph[Index Terms]—#terms.join(", ")]})}
-  run(slots.body)
+  oni-run-in-headings(slots.body,levels:(3,4))
   if "ethics-considerations" in slots{heading(numbering:none)[Ethics Considerations];slots.at("ethics-considerations")}
   if not blind and "competing-interests" in slots{heading(numbering:none)[Competing Interests];slots.at("competing-interests")}
   if not blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgment];slots.acknowledgements}
   if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:1.2pt)}
   if "appendix" in slots and slots.appendix!=[]{
-    let appendix={heading(numbering:none)[Appendix];run(slots.appendix)}
+    let appendix={heading(numbering:none)[Appendix];oni-run-in-headings(slots.appendix,levels:(3,4))}
     context if measure(appendix,width:(width - gutter)/2).height < height/3{block(breakable:false,appendix)}else{appendix}
   }
 }

@@ -19,19 +19,16 @@
   set text(font:latin-serif,size:10pt,lang:"en",top-edge:.8em,bottom-edge:-.2em,hyphenate:true)
   set par(justify:true,leading:1pt,spacing:6pt,first-line-indent:0pt)
   set heading(numbering:"1.1")
-  show heading:set text(font:latin-sans,size:10pt,weight:"bold")
-  show heading:set par(justify:false)
-  show heading:set block(above:10pt,below:5pt,sticky:true)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set text(font:latin-sans,size:10pt,weight:"bold")
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(justify:false)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(above:10pt,below:5pt,sticky:true)
   show heading.where(level:1):set text(size:12pt)
   show heading.where(level:3):set block(above:8pt,below:3pt,sticky:true)
-  show heading.where(level:4):h=>strong([#h.body ])
-  let run(c)={
-    let skip=false
-    for x in if c.has("children"){c.children}else{(c,)}{
-      if x.func()==heading and x.depth==4{parbreak();x;skip=true}
-      else if skip and (x.func()==parbreak or x.func()==linebreak){none}
-      else{x;skip=false}
-    }
+  show heading.where(level:4):it=>strong(it.body)+h(1em)
+  show heading.where(level:5):it=>strong(it.body)+h(1em)
+  show ref:it=>{
+    let el=it.element
+    if it.form=="normal" and el!=none and el.func()==heading and el.depth>=4{link(it.target,el.body)}else{it}
   }
   set math.equation(numbering:"(1)")
   set figure(gap:11pt)
@@ -69,7 +66,7 @@
       slots.abstract
     })
   }
-  run(slots.body)
+  oni-run-in-headings(slots.body,levels:(4,5))
   let impact=meta.at("broader_impact",default:"")
   if has(impact){heading(level:3,numbering:none)[Broader Impact Statement];impact}
   let credit=meta.at("author_contributions",default:"")
@@ -87,6 +84,6 @@
     counter(heading).update(0)
     set heading(numbering:"A.1")
     if not entries.any(x=>x.func()==heading and x.depth==1){heading(level:1)[Appendix]}
-    run(body)
+    oni-run-in-headings(body,levels:(4,5))
   }
 }

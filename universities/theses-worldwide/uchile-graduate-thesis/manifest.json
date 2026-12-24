@@ -1,0 +1,183 @@
+{
+  "id": "uchile-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-CL",
+  "citationStyle": "iso690-author-date-es",
+  "name": {
+    "zh": "智利大学硕博士学位论文",
+    "en": "Universidad de Chile Master's and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于智利大学按SISIB校级规范提交的硕博士学位论文，含2026年人工智能使用声明。OniScholar 制作的非官方模板。",
+    "en": "For master's and doctoral theses following the university-wide SISIB format at Universidad de Chile, including the 2026 AI-use declaration. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "SISIB Pauta de presentación de tesis (cover 2010, official 2015 filename); Instructivo 17/2026 AI declaration",
+    "url": "https://repositorio.uchile.cl/pdf/Pauta_de_presentacion_de_tesis_2015.pdf"
+  },
+  "slotOrder": [
+    "university-logo",
+    "ai-declaration",
+    "grades",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusions",
+    "glossary",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Choose master's or doctoral thesis.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Official degree title without Magíster/Doctor, e.g. en Ciencias Sociales.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official faculty or institute name.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Academic unit"
+      },
+      "description": "Official department, school or programme name.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full name and academic title of supervisor.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "协同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name and academic title of co-supervisor.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Names of committee members, separated with semicolons.",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle matching the approved thesis title.",
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      },
+      "description": "Funding support or grant attribution, when applicable.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "地点",
+        "en": "City"
+      },
+      "description": "Place of publication, e.g. Santiago de Chile.",
+      "default": "Santiago de Chile",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of publication, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "许可协议",
+        "en": "License"
+      },
+      "description": "Author-selected Creative Commons license, if applicable.",
+      "default": ""
+    },
+    "ai_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用声明",
+        "en": "AI-use declaration"
+      },
+      "description": "Required: identify tools, stages and purpose; state no AI use only if true. Add prompts and verification when substantive.",
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords separated by semicolons.",
+      "default": ""
+    }
+  }
+}

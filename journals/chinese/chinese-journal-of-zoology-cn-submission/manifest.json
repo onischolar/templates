@@ -1,0 +1,130 @@
+{
+  "id": "chinese-journal-of-zoology-cn-submission",
+  "name": {
+    "zh": "《动物学杂志》投稿稿",
+    "en": "Chinese Journal of Zoology Submission"
+  },
+  "description": {
+    "zh": "适用于《动物学杂志》中文研究论文投稿，含双语摘要及图表题、行号和双语著者年参考文献。",
+    "en": "Submission manuscript for Chinese Journal of Zoology, with bilingual abstracts and captions, line numbering and author–date references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "编辑部2025-11修订版投稿稿件模板与现行征稿简则",
+    "url": "https://dwxzz.alljournals.cn/dwxb/site/menus/20130127045914001"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%9E%97%E4%B8%9A%E7%A7%91%E5%AD%A6/%E6%9E%97%E4%B8%9A%E7%A7%91%E5%AD%A6.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名含义一致。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写对应分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "填写项目全称及编号；匿名稿隐藏。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、研究方向和邮箱；匿名稿隐藏。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名、研究方向和邮箱；匿名稿隐藏。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "default": true,
+      "setup": true,
+      "label": {
+        "zh": "行号",
+        "en": "Line numbering"
+      },
+      "description": "投稿稿默认显示连续行号。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献校订",
+        "en": "Reference corrections"
+      },
+      "description": "每行 引文键｜完整真实原条及必要英译，不填保留自动著录。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

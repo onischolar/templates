@@ -1,0 +1,198 @@
+{
+  "id": "hufs-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "chicago-notes-bibliography-16th-edition",
+  "name": {
+    "zh": "韩国外国语大学硕士／博士学位论文",
+    "en": "Hankuk University of Foreign Studies Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国外国语大学一般大学院韩文硕博学位论文。英文摘要置于文末，正式审批需真实签章。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s theses and doctorates at HUFS Graduate School, with the English summary at the end. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "논문작성법-국문 (current graduate school rules, official Word sample)",
+    "url": "https://gsemajor.hufs.ac.kr/gra/6530/subview.do"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s or doctoral thesis format.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位领域",
+        "en": "Degree field"
+      },
+      "description": "Enter the official Korean academic degree field, e.g. 문학.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official department in Korean.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the supervisor’s name.",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "description": "Enter the degree conferral month and year in Korean.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English thesis title.",
+      "setup": true
+    },
+    "heading_scheme": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Heading numbering"
+      },
+      "description": "Select either the Roman or Korean system permitted by the graduate school.",
+      "setup": true,
+      "options": [
+        "roman",
+        "korean"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "罗马",
+          "en": "Roman"
+        },
+        "korean": {
+          "zh": "韩文",
+          "en": "Korean"
+        }
+      },
+      "default": "roman"
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the official English department name.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the optional subtitle."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Enter the actual submission date."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批年月",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter examiners, with chair first and one name per line."
+    },
+    "print_cover": {
+      "type": "string",
+      "label": {
+        "zh": "印刷外封",
+        "en": "Printed cover"
+      },
+      "description": "Include a separate external cover if needed for printed binding.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "电子",
+          "en": "Electronic"
+        },
+        "yes": {
+          "zh": "印刷",
+          "en": "Printed"
+        }
+      },
+      "default": "no"
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "index",
+    "abstract",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

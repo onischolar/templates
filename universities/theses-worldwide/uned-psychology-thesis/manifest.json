@@ -1,0 +1,195 @@
+{
+  "id": "uned-psychology-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-ES",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "西班牙国立远程教育大学学位论文（本硕心理学）",
+    "en": "UNED Thesis (Psychology TFG/TFM)"
+  },
+  "description": {
+    "zh": "适用于西班牙国立远程教育大学博士论文及心理学院本硕论文。OniScholar 制作的非官方模板。",
+    "en": "For UNED doctoral theses and Psychology undergraduate and General Health Psychology master’s theses. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "EIDUNED doctoral procedure (15 July 2026); Psychology TFG/TFM public guides 2026/27",
+    "url": "https://www.uned.es/universidad/dam/facultades/escueladoctorado/ESTUDIANTES/Procedimientos-y-plazos/PROCEDIMIENTO-PARA-LA-TRAMITACION-DE-LA-TESIS/PROCEDIMIENTO-Y-TRAMITACION-DE-TESIS_3.pdf"
+  },
+  "slotOrder": [
+    "university-logo",
+    "faculty-logo",
+    "doctoral-school-logo",
+    "cover-emblem",
+    "declaration",
+    "dedication",
+    "acknowledgements",
+    "funding",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "reflection"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Select doctoral thesis, Psychology TFG or General Health Psychology TFM.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "master",
+        "bachelor"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        },
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master’s TFM"
+        },
+        "bachelor": {
+          "zh": "本科论文",
+          "en": "Undergraduate TFG"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree or program"
+      },
+      "description": "Program name. For doctorate, enter only the subject, e.g. Psicología.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期/学年",
+        "en": "Deposit date / academic year"
+      },
+      "description": "Academic year for doctoral or master’s thesis; full date for the undergraduate title page.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Full name of thesis supervisor or supervisors.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name of the co-supervisor, if applicable.",
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Semicolon-separated English keywords.",
+      "default": ""
+    },
+    "page_format": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Doctoral paper size"
+      },
+      "description": "Select one of the two doctoral sizes authorized by EIDUNED.",
+      "default": "a4",
+      "options": [
+        "a4",
+        "compact"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "compact": {
+          "zh": "17×24厘米",
+          "en": "17 × 24 cm"
+        }
+      },
+      "setup": true
+    },
+    "show_toc": {
+      "type": "string",
+      "label": {
+        "zh": "本科目录",
+        "en": "Undergraduate contents"
+      },
+      "description": "Optional table of contents for the undergraduate report.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Yes"
+        }
+      },
+      "setup": false
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱",
+        "en": "Email"
+      },
+      "description": "Student institutional email, e.g. student@alumno.uned.es.",
+      "default": "",
+      "setup": true
+    },
+    "tutor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Doctoral tutor"
+      },
+      "description": "Optional doctoral tutor name and academic affiliation.",
+      "default": "",
+      "setup": false
+    },
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Partner institution"
+      },
+      "description": "Optional affiliated institution for the doctoral title page.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "requires": "0.18.4"
+}

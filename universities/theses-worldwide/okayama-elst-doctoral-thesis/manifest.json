@@ -1,0 +1,82 @@
+{
+  "id": "okayama-elst-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "冈山大学环境生命自然科学研究科博士学位论文",
+    "en": "Okayama University Environmental, Life, Natural Science and Technology Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于冈山大学环境生命自然科学研究科课程博士和论文博士。OniScholar 非官方模板。",
+    "en": "For course and dissertation-route doctoral degrees at the Graduate School of Environmental, Life, Natural Science and Technology, Okayama University. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "FY 2026 Guidelines for Degree Application (Kou and Otsu), §8, pp.9–10",
+    "url": "https://www.elst.okayama-u.ac.jp/wp-content/uploads/2026/06/gakui-youkou_kou_elst_r8.pdf"
+  },
+  "params": {
+    "route": {
+      "type": "string",
+      "label": {
+        "zh": "博士类型",
+        "en": "Doctoral route"
+      },
+      "description": "Choose course-based doctorate (Kou) or dissertation-route doctorate (Otsu).",
+      "setup": true,
+      "default": "kou",
+      "options": [
+        "kou",
+        "otsu"
+      ],
+      "optionLabels": {
+        "kou": {
+          "zh": "课程博士（甲）",
+          "en": "Course doctorate (Kou)"
+        },
+        "otsu": {
+          "zh": "论文博士（乙）",
+          "en": "Dissertation doctorate (Otsu)"
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Date"
+      },
+      "description": "Enter the degree decision month and year, March or September, or year only.",
+      "setup": true
+    },
+    "show_otsu_school": {
+      "type": "boolean",
+      "label": {
+        "zh": "乙类研究科",
+        "en": "Otsu school name"
+      },
+      "description": "Show optional graduate school identification on the Otsu cover.",
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ja",
+    "preface",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications"
+  ],
+  "review": {
+    "privateSlots": [
+      "preface",
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "requires": "0.18.4"
+}

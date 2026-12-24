@@ -1,0 +1,184 @@
+{
+  "id": "gazi-fbe-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "加济大学自然科学研究生院学位论文",
+    "en": "Gazi University Graduate School of Natural and Applied Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于加济大学自然科学研究生院硕士及博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for master’s and doctoral theses at Gazi University’s Graduate School of Natural and Applied Sciences."
+  },
+  "reference": {
+    "label": "Tez Yazım Kuralları and official Turkish Word template (15 December 2026)",
+    "url": "https://fbe.gazi.edu.tr/view/page/157656"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the thesis degree.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "master"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official department name, without ANA BİLİM DALI.",
+      "setup": true
+    },
+    "date_month": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Defense month and year"
+      },
+      "description": "Enter the Turkish month and year, e.g. Aralık 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the academic title and full supervisor name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the full English title for the abstract.",
+      "setup": true
+    },
+    "science_code": {
+      "type": "string",
+      "label": {
+        "zh": "学科代码",
+        "en": "Science code"
+      },
+      "description": "Enter the official science code.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the optional second supervisor’s full academic title and name."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English supervisor"
+      },
+      "description": "Enter the supervisor’s English title and name if different."
+    },
+    "coadvisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师英文名",
+        "en": "English co-supervisor"
+      },
+      "description": "Enter the English title and name of the optional co-supervisor."
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文年月",
+        "en": "English date"
+      },
+      "description": "Enter month and year in English, e.g. December 2026."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date of the actual defense."
+    },
+    "paper_approval": {
+      "type": "string",
+      "label": {
+        "zh": "提交版本",
+        "en": "Submission version"
+      },
+      "description": "Select the submission version. Printed copies include supplied approval and biography; digital copies omit both.",
+      "options": [
+        "false",
+        "true"
+      ],
+      "optionLabels": {
+        "false": {
+          "zh": "电子",
+          "en": "Digital"
+        },
+        "true": {
+          "zh": "纸本",
+          "en": "Printed"
+        }
+      },
+      "default": "false",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "advisor_en",
+      "coadvisor_en",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "photos",
+    "maps",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography",
+    "index"
+  ]
+}

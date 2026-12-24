@@ -1,0 +1,80 @@
+{
+  "id": "chinese-journal-of-solid-mechanics-cn-submission",
+  "name": {
+    "zh": "《固体力学学报》投稿稿",
+    "en": "Chinese Journal of Solid Mechanics Submission"
+  },
+  "description": {
+    "zh": "适用于《固体力学学报》中文研究论文投稿，含双语摘要、图表题和参考文献。",
+    "en": "Chinese research manuscript submissions to Chinese Journal of Solid Mechanics, with bilingual metadata, captions and references."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "2021年4月13日官网投稿格式Word及编辑部投稿须知",
+    "url": "https://amss.hust.edu.cn/"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名含义一致。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目类别、名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、单位、职称及邮箱。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名、邮箱及联系方式。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "按《中国图书馆分类法》填写。"
+    },
+    "reference_translation": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献英译",
+        "en": "Reference translations"
+      },
+      "description": "每行 引文键｜英文完整著录，按实际文献填写，不含序号。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

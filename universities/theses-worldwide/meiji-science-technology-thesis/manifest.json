@@ -1,0 +1,153 @@
+{
+  "id": "meiji-science-technology-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "明治大学理工学研究科硕博论文",
+    "en": "Meiji University School of Science and Technology Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于明治大学理工学研究科修士论文、博士论文及博士论文要旨。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s theses, doctoral dissertations and dissertation summaries at Meiji University School of Science and Technology."
+  },
+  "reference": {
+    "label": "AY2026 master’s submission requirements (November 2026); doctoral submission guide (July 2026)",
+    "url": "https://www.meiji.ac.jp/sst/grad/master/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select the applicable degree and submission format.",
+      "setup": true,
+      "default": "master-general",
+      "options": [
+        "master-general",
+        "master-iaud",
+        "doctor-course",
+        "doctor-thesis",
+        "doctor-summary-course",
+        "doctor-summary-thesis"
+      ],
+      "optionLabels": {
+        "master-general": {
+          "zh": "修士论文（一般）",
+          "en": "Master thesis (general)"
+        },
+        "master-iaud": {
+          "zh": "修士论文（I-AUD）",
+          "en": "Master thesis (I-AUD)"
+        },
+        "doctor-course": {
+          "zh": "博士论文（课程）",
+          "en": "Course doctorate"
+        },
+        "doctor-thesis": {
+          "zh": "博士论文（论文）",
+          "en": "Thesis-only doctorate"
+        },
+        "doctor-summary-course": {
+          "zh": "博士论文要旨（课程）",
+          "en": "Course doctorate summary"
+        },
+        "doctor-summary-thesis": {
+          "zh": "博士论文要旨（论文）",
+          "en": "Thesis-only doctorate summary"
+        }
+      }
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "年度",
+        "en": "Academic year"
+      },
+      "description": "Enter the Western calendar academic year, e.g. 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专攻",
+        "en": "Major"
+      },
+      "description": "Enter the official major name, including its suffix if applicable.",
+      "setup": true
+    },
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "课程",
+        "en": "Program"
+      },
+      "description": "Enter the program name if your major specifies one.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter your supervisor name without academic rank.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle without surrounding dashes.",
+      "setup": false
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": "Enter the title in the other language for the doctoral cover.",
+      "setup": false
+    },
+    "translated_subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "译副题",
+        "en": "Translated subtitle"
+      },
+      "description": "Enter the translated subtitle, if any.",
+      "setup": false
+    },
+    "figure_lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure and table lists"
+      },
+      "description": "Choose whether to include figure and table lists.",
+      "setup": false,
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4"
+}

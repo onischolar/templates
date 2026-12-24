@@ -1,0 +1,113 @@
+{
+  "id": "hokkaido-e3-engineering-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "北海道大学 e3 工学硕博士论文",
+    "en": "Hokkaido University e3 Engineering Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于北海道大学工学院英语工程教育项目（e3）硕士和博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s theses and doctoral dissertations in the English Engineering Education Program (e3), Hokkaido University."
+  },
+  "reference": {
+    "label": "e3 Guideline for Preparing Thesis/Dissertation, revised March 2026",
+    "url": "https://eprogram.eng.hokudai.ac.jp/e3/community/student-information/guideline-thesis"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree for the thesis or dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master of Engineering"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor of Engineering"
+        }
+      }
+    },
+    "division": {
+      "type": "string",
+      "label": {
+        "zh": "专攻",
+        "en": "Division"
+      },
+      "description": "Enter the official division name, without the words 'Division of'.",
+      "setup": true
+    },
+    "issue_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Degree date"
+      },
+      "description": "Enter the degree month and year, e.g. March 2027.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s name for the examination committee.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Examination committee"
+      },
+      "description": "Enter other examiners separated by semicolons, in the official order.",
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "日文题目",
+        "en": "Japanese title"
+      },
+      "description": "Enter the optional Japanese translation of the title."
+    },
+    "justify": {
+      "type": "string",
+      "label": {
+        "zh": "正文对齐",
+        "en": "Text alignment"
+      },
+      "description": "Choose justified or left-aligned body text as permitted by the guidelines.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "两端对齐",
+          "en": "Justified"
+        },
+        "no": {
+          "zh": "左对齐",
+          "en": "Left aligned"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4"
+}

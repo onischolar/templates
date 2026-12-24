@@ -1,0 +1,233 @@
+{
+  "id": "itmo-university-thesis",
+  "name": {
+    "zh": "俄罗斯国立研究型信息技术机械与光学大学学位论文",
+    "en": "ITMO University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "ITMO大学本科、硕士及科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for ITMO University bachelor’s, master’s and research-degree theses."
+  },
+  "category": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008-numeric",
+  "reference": {
+    "label": "ЛНА ОБУЧ-СМК-03-05-2026, 30 Nov 2026, version 4; official dissertation council formats and methodology",
+    "url": "https://edu.itmo.ru/files/945"
+  },
+  "slotOrder": [
+    "assignment",
+    "abstract",
+    "synopsis_en",
+    "abbreviations",
+    "glossary",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "illustrations",
+    "acknowledgements",
+    "appendix",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the degree level.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "master-patent",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        },
+        "master-patent": {
+          "zh": "硕士（专利工程）",
+          "en": "Master / Patent engineer"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出范围",
+        "en": "Output"
+      },
+      "description": "For submission, select text only; obtain the official signed front pages through ISU ITMO.",
+      "default": "preview",
+      "setup": true,
+      "options": [
+        "preview",
+        "body-only"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "未签名预览",
+          "en": "Unsigned preview"
+        },
+        "body-only": {
+          "zh": "正文提交稿",
+          "en": "Submission text only"
+        }
+      }
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "description": "Choose the language of the main text; research synopses are required in both languages.",
+      "default": "ru",
+      "setup": true,
+      "options": [
+        "ru",
+        "en"
+      ],
+      "optionLabels": {
+        "ru": {
+          "zh": "俄语",
+          "en": "Russian"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter your faculty, institute or cluster.",
+      "default": "",
+      "setup": true
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Group"
+      },
+      "description": "Enter the student group, for example M34391.",
+      "default": "",
+      "setup": true
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Subject area"
+      },
+      "description": "Enter the code and name of the subject area.",
+      "default": "",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Educational programme"
+      },
+      "description": "Enter the official educational programme.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the name, degree and affiliation of your supervisor.",
+      "default": "",
+      "setup": true
+    },
+    "title_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄文题名",
+        "en": "Russian title"
+      },
+      "description": "Required Russian title when the main manuscript is English; for example, use the exact approved title.",
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the approved English title when preparing the bilingual cover.",
+      "default": "",
+      "setup": false
+    },
+    "author_ru": {
+      "type": "string",
+      "label": {
+        "zh": "俄文姓名",
+        "en": "Russian name"
+      },
+      "description": "Enter the author’s full name in Russian.",
+      "default": "",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English name"
+      },
+      "description": "Enter the author’s full name in English.",
+      "default": "",
+      "setup": false
+    },
+    "status": {
+      "type": "string",
+      "label": {
+        "zh": "项目状态",
+        "en": "Programme status"
+      },
+      "description": "Enter the status as shown in ISU.",
+      "default": "",
+      "setup": false
+    },
+    "consultant": {
+      "type": "string",
+      "label": {
+        "zh": "顾问",
+        "en": "Consultant"
+      },
+      "description": "Enter the consultant name and affiliation, if applicable.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "class": "thesis"
+}

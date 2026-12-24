@@ -1,0 +1,203 @@
+{
+  "id": "unitn-law-thesis",
+  "name": {
+    "zh": "特伦托大学法学学位论文",
+    "en": "University of Trento Law Thesis"
+  },
+  "description": {
+    "zh": "特伦托大学法学院 CEILS 本科、法学一体化硕士、Global Law Making 硕士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for University of Trento Law: CEILS bachelor, integrated Law and Global Law Making master’s theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Law final assessment DR 6/2020 (current 2026/27); CEILS editorial guide and DR 1453/2024; GLM editorial guide March 2026",
+    "url": "https://corsi.unitn.it/sites/cds/files/2026-03/editorial-guidelines-final-exam-paper-ms-global-law-making_0.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose your law degree programme.",
+      "default": "ceils",
+      "setup": true,
+      "options": [
+        "ceils",
+        "giurisprudenza",
+        "glm"
+      ],
+      "optionLabels": {
+        "ceils": {
+          "zh": "CEILS 本科",
+          "en": "CEILS bachelor"
+        },
+        "giurisprudenza": {
+          "zh": "法学一体化硕士",
+          "en": "Integrated master’s in Law"
+        },
+        "glm": {
+          "zh": "GLM 硕士",
+          "en": "Global Law Making master’s"
+        }
+      }
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Document language"
+      },
+      "description": "Automatic follows programme language; select another only if authorised.",
+      "default": "auto",
+      "setup": true,
+      "options": [
+        "auto",
+        "it",
+        "en"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Automatic"
+        },
+        "it": {
+          "zh": "意大利语",
+          "en": "Italiano"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter name and academic title, e.g. Prof. Maria Rossi.",
+      "default": "",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter co-supervisor name and title if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter academic year, e.g. 2026/2027.",
+      "default": "",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter subtitle if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "curriculum": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Curriculum"
+      },
+      "description": "Optional Global Law Making curriculum agreed with the supervisor.",
+      "default": "none",
+      "setup": false,
+      "options": [
+        "none",
+        "Legislative and Legal Drafting",
+        "Law and Policy for Energy and Ecological Transitions",
+        "Regulation of Digital Technologies",
+        "International and Regional Governance"
+      ],
+      "optionLabels": {
+        "Legislative and Legal Drafting": {
+          "zh": "法律起草",
+          "en": "Legislative and Legal Drafting"
+        },
+        "Law and Policy for Energy and Ecological Transitions": {
+          "zh": "能源与生态转型",
+          "en": "Law and Policy for Energy and Ecological Transitions"
+        },
+        "Regulation of Digital Technologies": {
+          "zh": "数字技术监管",
+          "en": "Regulation of Digital Technologies"
+        },
+        "International and Regional Governance": {
+          "zh": "国际与区域治理",
+          "en": "International and Regional Governance"
+        },
+        "none": {
+          "zh": "无",
+          "en": "None"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export content"
+      },
+      "description": "Integrated Law submits its abstract separately. Choose abstract for that PDF.",
+      "default": "thesis",
+      "setup": false,
+      "options": [
+        "thesis",
+        "abstract"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "完整论文",
+          "en": "Full thesis"
+        },
+        "abstract": {
+          "zh": "单独摘要",
+          "en": "Separate abstract"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

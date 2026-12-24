@@ -1,0 +1,72 @@
+{
+  "id": "science-of-surveying-and-mapping-cn-submission",
+  "name": {
+    "zh": "测绘科学投稿稿",
+    "en": "Science of Surveying and Mapping Submission"
+  },
+  "description": {
+    "zh": "适用于《测绘科学》学术论文投稿，包含中英文摘要和图表题、顺序编码参考文献及文后作者简介。",
+    "en": "Research submissions to Science of Surveying and Mapping, with bilingual abstracts and captions, numeric references and author biography at the end."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://www.zotero.org/styles/china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《测绘科学》官网投稿须知（编辑部现行PDF）",
+    "url": "https://chkd.cbpt.cnki.net/EditorE2N/DownloadWebFiles.aspx?fid=e6ab9e50-cf7b-4efe-9b3c-d926498c0114"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实项目全称和批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "第一作者姓名、出生年、性别、民族、籍贯、职称、学历和研究方向。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference correction"
+      },
+      "description": "每行引用键=完整真实题录，不含编号。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写电话、电子信箱、邮政编码及通信地址。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

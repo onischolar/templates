@@ -1,0 +1,171 @@
+{
+  "id": "ntut-graduate-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "國立臺北科技大學碩博士學位論文",
+    "en": "National Taipei University of Technology Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於國立臺北科技大學碩士及博士學位論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s theses and doctoral dissertations at National Taipei University of Technology."
+  },
+  "reference": {
+    "label": "國立臺北科技大學研究生論文撰寫規範書（114.02.01）",
+    "url": "https://oaa.ntut.edu.tw/var/file/8/1008/img/2966/J1.pdf"
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the official name of your department or graduate institute.",
+      "setup": true
+    },
+    "department-translation": {
+      "type": "string",
+      "label": {
+        "zh": "系所譯名",
+        "en": "Department translation"
+      },
+      "description": "Enter the department or program in the other language."
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name and degree or title.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the other language."
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "For English theses, enter Chinese keywords separated by Chinese list commas."
+    },
+    "output-mode": {
+      "type": "string",
+      "label": {
+        "zh": "輸出用途",
+        "en": "Output type"
+      },
+      "description": "Electronic: title only; Paperback: include cover, blank sheet and back cover; Duplex adds a blank after title.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print",
+        "duplex"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子論文",
+          "en": "Electronic manuscript"
+        },
+        "print": {
+          "zh": "單面紙本",
+          "en": "Single-sided paperback"
+        },
+        "duplex": {
+          "zh": "雙面紙本",
+          "en": "Duplex paperback"
+        }
+      }
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Publication month"
+      },
+      "description": "Enter the publication month as YYYY-MM, e.g. 2026-06.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "watermark",
+    "approval",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "symbols",
+    "formulas",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements",
+      "vita"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

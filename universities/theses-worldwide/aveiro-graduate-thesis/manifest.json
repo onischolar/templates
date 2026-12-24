@@ -1,0 +1,344 @@
+{
+  "id": "aveiro-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-PT",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "阿威罗大学硕博士学位论文",
+    "en": "Universidade de Aveiro Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于阿威罗大学的硕士学位论文及博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For master’s dissertations and doctoral theses at the Universidade de Aveiro. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "UA Normas para apresentação de dissertações e teses, updated May 2025, official Word models and Pantone table",
+    "url": "https://api-portal.ua.pt/api/v1/file/67992"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s dissertation or doctoral thesis.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "pantone": {
+      "type": "string",
+      "label": {
+        "zh": "学科色",
+        "en": "Programme colour"
+      },
+      "description": "Choose the official colour for your programme according to SGA’s Pantone table.",
+      "setup": true,
+      "options": [
+        "264",
+        "3105",
+        "1505",
+        "301-1787",
+        "1787",
+        "484",
+        "301",
+        "115"
+      ],
+      "optionLabels": {
+        "264": {
+          "zh": "艺术传播",
+          "en": "Arts and communication"
+        },
+        "3105": {
+          "zh": "科学",
+          "en": "Sciences"
+        },
+        "1505": {
+          "zh": "教育心理",
+          "en": "Education and psychology"
+        },
+        "301-1787": {
+          "zh": "会计",
+          "en": "Accounting"
+        },
+        "1787": {
+          "zh": "经济管理",
+          "en": "Economics and management"
+        },
+        "484": {
+          "zh": "工程",
+          "en": "Engineering"
+        },
+        "301": {
+          "zh": "语言社科",
+          "en": "Languages and social sciences"
+        },
+        "115": {
+          "zh": "健康",
+          "en": "Health"
+        }
+      },
+      "default": "484"
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年份",
+        "en": "Defence year"
+      },
+      "description": "Enter the calendar year of the defence, e.g. 2026.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the official programme name in Portuguese.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the department or school name in Portuguese.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter full name and academic rank in Portuguese.",
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "葡文题名",
+        "en": "Portuguese title"
+      },
+      "description": "Required if the manuscript is not in Portuguese. Maximum 130 characters including spaces."
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter full name, rank and affiliation in Portuguese."
+    },
+    "partner_institution": {
+      "type": "string",
+      "label": {
+        "zh": "合作院校",
+        "en": "Partner institution"
+      },
+      "description": "Enter the collaborating university name, if applicable."
+    },
+    "chairperson": {
+      "type": "string",
+      "label": {
+        "zh": "评委主席",
+        "en": "Jury chair"
+      },
+      "description": "Enter full name | academic rank and institution, in Portuguese."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评委",
+        "en": "Jury members"
+      },
+      "description": "Enter full name | academic rank and institution, separating members by semicolons in the notified order."
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Body font"
+      },
+      "description": "Choose serif or sans-serif.",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif"
+        }
+      },
+      "default": "sans"
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Body size"
+      },
+      "description": "Choose the allowed 10, 11 or 12 pt body size.",
+      "setup": true,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 点",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 点",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 点",
+          "en": "12 pt"
+        }
+      },
+      "default": "11"
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose single or one-and-a-half spacing.",
+      "setup": true,
+      "options": [
+        "1",
+        "1.5"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "1.5"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      },
+      "description": "Enter grant wording in Portuguese, including FCT/FSE acknowledgement if applicable."
+    },
+    "ai_used": {
+      "type": "string",
+      "label": {
+        "zh": "使用AI",
+        "en": "Generative AI"
+      },
+      "description": "State whether generative AI and other support software were used.",
+      "options": [
+        "unset",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "待填写",
+          "en": "Unanswered"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Used"
+        },
+        "no": {
+          "zh": "否",
+          "en": "Not used"
+        }
+      },
+      "default": "unset"
+    },
+    "ai_details": {
+      "type": "string",
+      "label": {
+        "zh": "AI说明",
+        "en": "AI disclosure"
+      },
+      "description": "List systems, links, specific uses and other software."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Enter Portuguese key terms."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English key terms."
+    }
+  },
+  "slotOrder": [
+    "logo",
+    "partner-logo",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "other-abstract",
+    "ai-disclosure",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "annex"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "cosupervisor",
+      "chairperson",
+      "committee",
+      "funding",
+      "ai_details"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "ai-disclosure"
+    ]
+  }
+}

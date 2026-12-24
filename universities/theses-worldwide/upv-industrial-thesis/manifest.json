@@ -1,0 +1,154 @@
+{
+  "id": "upv-industrial-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-ES",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "瓦伦西亚理工大学学位论文（本硕工业工程学院）",
+    "en": "Universitat Politècnica de València Thesis (ETSII TFG/TFM)"
+  },
+  "description": {
+    "zh": "适用于瓦伦西亚理工大学博士学位论文及工业工程学院本硕毕业论文。OniScholar 制作的非官方模板。",
+    "en": "For doctoral theses at UPV and ETSII undergraduate/master’s projects. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "UPV doctoral thesis requirements (current 2026); ETSII TFG directives (7 Nov 2023), TFG/TFM official Word model",
+    "url": "https://www.upv.es/entidades/edoctorado/redaccion-de-la-tesis-doctoral/"
+  },
+  "slotOrder": [
+    "university-logo",
+    "school-logo",
+    "dedication",
+    "acknowledgements",
+    "funding",
+    "abstract",
+    "abstract-ca",
+    "abstract-en",
+    "executive-summary",
+    "symbols",
+    "body",
+    "conclusions",
+    "bibliography",
+    "budget",
+    "drawings",
+    "specification",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Select doctoral thesis or an ETSII degree project.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "master",
+        "bachelor"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        },
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master’s TFM"
+        },
+        "bachelor": {
+          "zh": "本科论文",
+          "en": "Undergraduate TFG"
+        }
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Doctoral program in Spanish, e.g. Doctorado en Ingeniería Industrial.",
+      "default": "Doctorado en Ingeniería Industrial",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree or program"
+      },
+      "description": "Official degree name or doctoral program, without abbreviation.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期/学年",
+        "en": "Deposit date / academic year"
+      },
+      "description": "Doctoral deposit month/year or TFG/TFM academic year. For submission, replace the TFG/TFM draft cover with the official Ebrón cover.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Full name of thesis supervisor or supervisors.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name of doctoral co-supervisor, if applicable.",
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短标题",
+        "en": "Running title"
+      },
+      "description": "Optional shorter title for the TFM running header when the thesis title is very long.",
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Optional English translation of doctoral thesis title.",
+      "default": ""
+    },
+    "keywords_ca": {
+      "type": "string",
+      "label": {
+        "zh": "瓦伦西亚语关键词",
+        "en": "Valencian keywords"
+      },
+      "description": "Semicolon-separated keywords in Valencian.",
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Semicolon-separated English keywords.",
+      "default": ""
+    }
+  }
+}

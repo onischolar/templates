@@ -1,0 +1,182 @@
+{
+  "id": "bordeaux-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "name": {
+    "zh": "波尔多大学博士学位论文",
+    "en": "Université de Bordeaux Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于波尔多大学法文及联合培养博士学位论文。OniScholar 非官方模板。",
+    "en": "For French-language doctoral theses and international cotutelle at Université de Bordeaux. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate research school guidance updated 2026-05-06; official Word style revision 2025-12-17, cotutelle sample and 2017 recommendations",
+    "url": "https://doctorat.u-bordeaux.fr/pendant-le-doctorat/rediger-sa-these"
+  },
+  "params": {
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter the name of the doctoral school, e.g. École doctorale d’histoire.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Laboratory"
+      },
+      "description": "Enter the laboratory name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialty"
+      },
+      "description": "Enter the official doctoral specialty as recorded in ADUM.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s first name and surname in capitals.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the co-supervisor name and title, if applicable."
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner university"
+      },
+      "description": "Enter the official co-awarding institution only for a cotutelle."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the full defense date, e.g. 18 décembre 2026.",
+      "setup": true
+    },
+    "author_name": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Enter the first name and surname in capitals, if different from the metadata."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury"
+      },
+      "description": "Enter each jury member as Name | title and affiliation | role. President first, then rapporteurs, examiners."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the thesis title in English.",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter keywords in English, separated by dashes or commas."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the approved subtitle, if applicable."
+    },
+    "laboratory_address": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位地址",
+        "en": "Laboratory address"
+      },
+      "description": "Enter the laboratory postal address for the back cover."
+    },
+    "partner_school": {
+      "type": "string",
+      "label": {
+        "zh": "联合博士学院",
+        "en": "Partner doctoral school"
+      },
+      "description": "Enter the partner institution’s doctoral school for cotutelle."
+    },
+    "invited": {
+      "type": "string",
+      "label": {
+        "zh": "受邀委员",
+        "en": "Invited members"
+      },
+      "description": "Enter one invited member per line as Name | affiliation | role."
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "使用许可",
+        "en": "License"
+      },
+      "description": "Enter the selected Creative Commons license, if applicable, e.g. CC BY 4.0."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "publications"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "jury",
+      "author_name",
+      "invited"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

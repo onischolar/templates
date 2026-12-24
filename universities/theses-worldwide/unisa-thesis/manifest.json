@@ -1,0 +1,250 @@
+{
+  "id": "unisa-thesis",
+  "name": {
+    "zh": "萨莱诺大学学位论文",
+    "en": "University of Salerno Thesis"
+  },
+  "description": {
+    "zh": "萨莱诺大学本科、硕士及博士学位论文与独立摘要。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for University of Salerno bachelor, master and doctoral theses and their separate abstracts."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "D.R. 843 of 5 May 2023 Annex A; DISUFF current graduation vademecum; 2026/27 doctoral cover",
+    "url": "https://corsi.unisa.it/uploads/rescue/499/10376/regolamento-tesi-2023.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "sitografia",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select bachelor, master or doctoral thesis.",
+      "setup": true,
+      "default": "magistrale",
+      "options": [
+        "laurea",
+        "magistrale",
+        "ciclo_unico",
+        "dottorato"
+      ],
+      "optionLabels": {
+        "laurea": {
+          "zh": "本科",
+          "en": "Laurea triennale"
+        },
+        "magistrale": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        },
+        "dottorato": {
+          "zh": "博士",
+          "en": "Dottorato di ricerca"
+        },
+        "ciclo_unico": {
+          "zh": "本硕连读",
+          "en": "Laurea magistrale a ciclo unico"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree program"
+      },
+      "description": "Enter the official degree programme, e.g. Scienze Pedagogiche.",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter name and title, e.g. Prof.ssa Maria Rossi.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter name and title if applicable."
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter the academic year, e.g. 2025–2026.",
+      "setup": true
+    },
+    "cycle": {
+      "type": "string",
+      "label": {
+        "zh": "博士届次",
+        "en": "Doctoral cycle"
+      },
+      "description": "Enter the doctoral cycle, e.g. XXXIX."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter an optional subtitle."
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Document language"
+      },
+      "description": "Use English if authorised by your programme.",
+      "default": "it",
+      "options": [
+        "it",
+        "en"
+      ],
+      "optionLabels": {
+        "it": {
+          "zh": "意大利语",
+          "en": "Italiano"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "课程",
+        "en": "Subject"
+      },
+      "description": "Enter the discipline of your thesis.",
+      "setup": false
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文件类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or separate bilingual abstract for export.",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "abstract"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Tesi"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Abstract separato"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter your official department. Default follows DISUFF or the doctoral cover example.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter your matricola.",
+      "setup": true
+    },
+    "degree_class": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree class"
+      },
+      "description": "Enter the degree class, e.g. LM-85.",
+      "setup": false
+    },
+    "coordinator": {
+      "type": "string",
+      "label": {
+        "zh": "博士协调人",
+        "en": "Coordinator"
+      },
+      "description": "Enter the doctoral programme coordinator.",
+      "setup": false
+    },
+    "curriculum": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Curriculum"
+      },
+      "description": "Enter the doctoral curriculum if applicable.",
+      "setup": false
+    },
+    "volume_total": {
+      "type": "string",
+      "label": {
+        "zh": "总卷数",
+        "en": "Total volumes"
+      },
+      "description": "Enter the total number of volumes if more than one.",
+      "setup": false
+    },
+    "volume_number": {
+      "type": "string",
+      "label": {
+        "zh": "当前卷",
+        "en": "Volume number"
+      },
+      "description": "Enter the current volume number.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "student_id",
+      "coordinator"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "acknowledgements"
+    ]
+  }
+}

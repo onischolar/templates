@@ -1,0 +1,153 @@
+{
+  "id": "istanbul-universitesi-sbe-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "istanbul-universitesi-sosyal-bilimler-enstitusu",
+  "name": {
+    "zh": "伊斯坦布尔大学社会科学研究生院学位论文",
+    "en": "Istanbul University Graduate School of Social Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于伊斯坦布尔大学社会科学研究生院硕士与博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for master’s and doctoral theses at Istanbul University’s Graduate School of Social Sciences."
+  },
+  "reference": {
+    "label": "Tez Hazırlama Yönergesi; current Örnek Tez Şablonu (Word, 19 September 2025)",
+    "url": "https://cdn.istanbul.edu.tr/FileHandler2.ashx?f=tez.hazirlama.yonergesi.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the master’s or doctoral thesis cover.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose the permitted serif 12 pt or sans serif 11 pt family.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif 12 pt"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif 11 pt"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the Turkish department name without ANABİLİM DALI.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Discipline"
+      },
+      "description": "Enter the Turkish discipline name without BİLİM DALI, if applicable."
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter the student registration number.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the full academic title and name, with the surname as written on the approved cover.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of the thesis, e.g. 2026.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the approved English title for the extended abstract.",
+      "setup": true
+    },
+    "project_no": {
+      "type": "string",
+      "label": {
+        "zh": "项目号",
+        "en": "Project number"
+      },
+      "description": "Enter the university research fund project number if applicable."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "project_no"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ]
+}

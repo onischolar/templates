@@ -1,0 +1,56 @@
+{
+  "id": "tus-architecture-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "东京理科大学创域理工学研究科建筑学博士论文",
+    "en": "Tokyo University of Science Graduate School of Science and Technology Architecture Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于东京理科大学创域理工学研究科建筑学博士论文，支持日文和英文。OniScholar 非官方模板。",
+    "en": "For architecture doctoral dissertations in the Graduate School of Science and Technology at Tokyo University of Science, in Japanese or English. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "2026 architecture doctoral degree criteria and 2025 university repository dissertations (1837A, 1838A)",
+    "url": "https://www.tus.ac.jp/about/data/announcement/pdf/disclosure/grad_requirement/dissertation/pdf/doctor_dissertation_arc_2026.pdf"
+  },
+  "params": {
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Date"
+      },
+      "description": "Enter the thesis month and year, e.g. March 2026.",
+      "setup": true
+    },
+    "roman_name": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "Romanized name"
+      },
+      "description": "Enter an English rendering of your name if needed."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "publications",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "roman_name"
+    ],
+    "privateSlots": [
+      "publications",
+      "acknowledgements"
+    ]
+  }
+}

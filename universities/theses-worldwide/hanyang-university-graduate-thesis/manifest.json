@@ -1,0 +1,216 @@
+{
+  "id": "hanyang-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "汉阳大学硕士／博士学位论文",
+    "en": "Hanyang University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于汉阳大学一般大学院韩文硕士及博士学位论文。提交前须使用 HY-in 原始伦理声明并完成签署。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s theses and doctoral dissertations at Hanyang University Graduate School. The signed HY-in ethics forms are required for submission. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "대학원 학칙 일반대학원 시행세칙 제32조 (revised 2025.05.23); 2026 updated graduate thesis guide",
+    "url": "https://policy.hanyang.ac.kr/front/communication/notice/view?id=2188&page=16"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      },
+      "description": "Select the master’s or doctoral thesis.",
+      "setup": true,
+      "default": "masters",
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位领域",
+        "en": "Degree field"
+      },
+      "description": "Enter the exact Korean degree field, as listed by the university.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official Korean department name.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the supervisor’s name in Korean.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the mandatory English title.",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "description": "Enter month and year of degree conferral.",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Select the university’s permitted 10 or 11 pt size.",
+      "setup": true,
+      "default": "11",
+      "options": [
+        "10",
+        "11"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the body line spacing from the permitted range.",
+      "setup": true,
+      "default": "1.8",
+      "options": [
+        "1.6",
+        "1.8",
+        "2"
+      ],
+      "optionLabels": {
+        "1.6": {
+          "zh": "160%",
+          "en": "160%"
+        },
+        "1.8": {
+          "zh": "180%",
+          "en": "180%"
+        },
+        "2": {
+          "zh": "200%",
+          "en": "200%"
+        }
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter the chair first, then members, one name per line. Add genuine signatures to the final submitted copy."
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the official English department name."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English advisor"
+      },
+      "description": "Enter the supervisor’s English name."
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位",
+        "en": "English degree"
+      },
+      "description": "Enter the full official English degree name."
+    },
+    "ethics_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Ethics date"
+      },
+      "description": "Enter the actual date of the ethics declaration; obtain the signed official HY-in forms before submission."
+    },
+    "ethics_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文声明日期",
+        "en": "Ethics date in English"
+      },
+      "description": "Enter the declaration date in English."
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "index",
+    "abstract-en",
+    "acknowledgements",
+    "declaration-originality",
+    "declaration-ethics-en"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en",
+      "committee"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements",
+      "declaration-originality",
+      "declaration-ethics-en"
+    ]
+  }
+}

@@ -59,14 +59,12 @@
  show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show footnote.entry:set par(leading:4pt,spacing:4pt,first-line-indent:0pt)
  set heading(numbering:"1.1")
- let inline-title=state("cau-run-in",false)
- show parbreak:it=>context if inline-title.get(){inline-title.update(false);h(1em)}else{it}
  show heading:it=>context {
   let n=numbering(it.numbering,..counter(heading).at(it.location()))
   let face=if it.level==3{zh-kai}else{zh-sans}
   let sz=if it.level==1{12pt}else{10.5pt}
   let heading-line=text(font:face,size:sz,top-edge:sz,bottom-edge:0pt,weight:if it.level==3{"regular"}else{"bold"},[#n#h(1em)#it.body])
-  if it.level==3{inline-title.update(true);heading-line}else{block(sticky:true,above:8pt,below:5pt,{set par(first-line-indent:0pt);heading-line})}
+  if it.level==3{heading-line + h(1em)}else{block(sticky:true,above:8pt,below:5pt,{set par(first-line-indent:0pt);heading-line})}
  }
  set math.equation(numbering:"(1)")
  show figure.where(kind:table):set figure(supplement:[表])
@@ -127,8 +125,8 @@
   if named and filled.len()>0{footnote(numbering:_=>[],filled.map(((v,k))=>[#k#v]).join(linebreak()))}
  }
  v(8pt)
- slots.body
- if present(slot("appendix")){H[附录];slot("appendix")}
+ oni-run-in-headings(slots.body,levels:(3,))
+ if present(slot("appendix")){H[附录];oni-run-in-headings(slot("appendix"),levels:(3,))}
  if named and present(slot("acknowledgements")){field("致谢: ",slot("acknowledgements"))}
  if slots.at("bibliography",default:none) not in (none,[]){
   H[参考文献:]

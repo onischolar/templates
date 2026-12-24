@@ -1,0 +1,81 @@
+{
+  "id": "eduhk-research-degree-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "香港教育大學研究型碩博士與教育博士論文",
+    "en": "Education University of Hong Kong Research and Education Doctoral Thesis"
+  },
+  "description": {
+    "zh": "適用香港教育大學英文哲學碩士、哲學博士及教育博士學位論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for English MPhil, PhD and EdD theses at The Education University of Hong Kong."
+  },
+  "reference": {
+    "label": "2026/27 General Academic Regulations for Research Component, 2026 Student Handbook citation and AI declaration, 2025/2026 university repository thesis examples",
+    "url": "https://www.eduhk.hk/re/eduhk_calendar/Regulations/General-Academic-Regulations.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "default": "phd",
+      "description": "Select the degree awarded for the thesis.",
+      "options": [
+        "mphil",
+        "phd",
+        "edd"
+      ],
+      "optionLabels": {
+        "mphil": {
+          "zh": "哲學碩士",
+          "en": "Master of Philosophy"
+        },
+        "phd": {
+          "zh": "哲學博士",
+          "en": "Doctor of Philosophy"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        }
+      }
+    },
+    "submission-date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "setup": true,
+      "default": "",
+      "description": "Enter the month and year, for example October 2026."
+    }
+  },
+  "slotOrder": [
+    "originality",
+    "ai-declaration",
+    "abstract",
+    "abstract-zh",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "originality",
+      "acknowledgements",
+      "ai-declaration"
+    ]
+  },
+  "requires": "0.18.4"
+}

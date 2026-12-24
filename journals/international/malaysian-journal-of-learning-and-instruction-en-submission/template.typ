@@ -23,36 +23,24 @@
     text(size:11pt,top-edge:body-edge,weight:"bold",style:if level>=3 {"italic"} else {"normal"},if level==1 {upper(c)} else {c})
   }))
   let structurals=(heading,figure,table,grid,block,list,enum,quote,pagebreak,colbreak)
-  let stitch(c)={
-    let pending=false
+  let indent-main(c)={
     let before-first=true
     let after-heading=false
     for el in c.fields().at("children",default:(c,)) {
-      let ff=el.fields()
-      let depth=ff.at("level",default:ff.at("depth",default:1))
-      if pending and (el.func()==parbreak or el==[ ]) {} else {
-        if pending {
-          if el.func() in structurals {parbreak()} else {[ ]}
-          pending=false
-          before-first=false
-        } else if after-heading and not before-first and el.func()!=parbreak and el!=[ ] and el.func() not in structurals {h(.5in)}
-        if el.func()==heading {
-          pending=depth==5
-          after-heading=depth==1
-        } else if el.func()!=parbreak and el!=[ ] {
-          before-first=false
-          after-heading=false
-        }
-        el
+      if after-heading and not before-first and el.func()!=parbreak and el!=[ ] and el.func() not in structurals {h(.5in)}
+      if el.func()==heading {
+        after-heading=el.depth==1
+      } else if el.func()!=parbreak and el!=[ ] {
+        before-first=false
+        after-heading=false
       }
+      el
     }
   }
   show heading: item=>{
     if item.level==5 {
-      v(lead)
-      h(.5in)
       let s=item.body.fields().at("text",default:"")
-      text(size:11pt,top-edge:body-edge,weight:"bold",style:"italic",item.body + (if s.ends-with(".") {[]} else {[.]}))
+      text(size:11pt,top-edge:body-edge,weight:"bold",style:"italic",item.body + (if s.ends-with(".") {[]} else {[.]})) + [ ]
     } else if item.level>5 {block(emph(item.body))}
     else {hb(item.body,level:item.level)}
   }
@@ -133,7 +121,7 @@
       [#strong[Keywords:] #meta.keywords_list.join(", ")]
     })
   }
-  if "body" in slots {stitch(slots.body)}
+  if "body" in slots {oni-run-in-headings(indent-main(slots.body),levels:(5,))}
   if named and "acknowledgements" in slots {
     hb([Acknowledgment])
     slots.acknowledgements
@@ -147,5 +135,5 @@
     hb([References])
     slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:lead,entry-spacing:lead,hanging-indent:.5in)
   }
-  if "appendix" in slots {stitch(slots.appendix)}
+  if "appendix" in slots {oni-run-in-headings(indent-main(slots.appendix),levels:(5,))}
 }

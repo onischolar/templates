@@ -1,0 +1,152 @@
+{
+  "id": "ufg-health-sciences-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "戈亚斯联邦大学健康科学硕博士学位论文",
+    "en": "Federal University of Goiás Health Sciences Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于戈亚斯联邦大学医学学院健康科学研究生项目（PPGCS）传统及文章汇编式硕博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For UFG Faculty of Medicine PPGCS master’s and doctoral theses in classical and article formats. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "UFG PPGCS current Normas page 19 Nov 2026, official classical and article Word models and 2026 manual",
+    "url": "https://cienciassaude.medicina.ufg.br/p/54916-normas"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "authorization",
+    "catalogue-card",
+    "approval-document",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "annex-list",
+    "abbreviations",
+    "symbols",
+    "nomenclature",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "publications",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "annex"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Select the degree wording for the title page.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ],
+      "optionLabels": {
+        "Mestre": {
+          "zh": "硕士（阳性）",
+          "en": "Master (masc.)"
+        },
+        "Mestra": {
+          "zh": "硕士（阴性）",
+          "en": "Master (fem.)"
+        },
+        "Doutor": {
+          "zh": "博士（阳性）",
+          "en": "Doctor (masc.)"
+        },
+        "Doutora": {
+          "zh": "博士（阴性）",
+          "en": "Doctor (fem.)"
+        }
+      }
+    },
+    "format": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Thesis format"
+      },
+      "description": "Choose the PPGCS classical or scientific-article model. For articles, use Publicações in the manuscript.",
+      "default": "classical",
+      "setup": true,
+      "options": [
+        "classical",
+        "articles"
+      ],
+      "optionLabels": {
+        "classical": {
+          "zh": "传统式",
+          "en": "Classical"
+        },
+        "articles": {
+          "zh": "论文汇编式",
+          "en": "Scientific articles"
+        }
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Publication year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Full supervisor name with academic title.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full co-supervisor name, if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Examining committee"
+      },
+      "description": "Separate members by semicolons; optional affiliation after |. Example: Ana Silva|UFG; Pedro Costa|USP.",
+      "default": "",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Date of the defense, e.g. 18 de novembro de 2026.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "journal-of-nuclear-and-radiochemistry-cn-submission",
+  "name": {
+    "zh": "《核化学与放射化学》投稿稿",
+    "en": "Journal of Nuclear and Radiochemistry Submission"
+  },
+  "description": {
+    "zh": "适用于《核化学与放射化学》中文论文投稿，按作者指南A4单栏五号1.5倍行距及双语题名摘要。",
+    "en": "Manuscript submissions to Journal of Nuclear and Radiochemistry, with the prescribed single-column A4 layout and bilingual metadata."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "2024-01-02官网作者投稿指南、2025年第47卷第4期投稿须知",
+    "url": "https://jnrc.xml-journal.net/news/397"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名含义一致。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目类别、名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、单位、职称及邮箱。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名、邮箱及联系方式。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "按《中国图书馆分类法》填写。"
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用声明",
+        "en": "AI disclosure"
+      },
+      "description": "仅在实际有使用时填写，说明用途和范围。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding",
+      "ai_statement"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

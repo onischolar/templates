@@ -1,0 +1,249 @@
+{
+  "id": "ege-fbe-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "chicago-author-date-17th-edition",
+  "name": {
+    "zh": "爱琴海大学自然科学研究生院学位论文",
+    "en": "Ege University Graduate School of Natural and Applied Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于爱琴海大学自然科学研究生院土耳其语硕士、博士学位论文。外封校徽须自行提供。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses at Ege University’s Graduate School of Natural and Applied Sciences. Supply authorized emblems for the outer cover."
+  },
+  "reference": {
+    "label": "Tez Yazım Kılavuzu, 5 August 2025; current official thesis formatting resources",
+    "url": "https://fenbilimleri.ege.edu.tr/tr-1874/.html"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official department name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s academic title and full name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the full title for the English abstract.",
+      "setup": true
+    },
+    "author_citation": {
+      "type": "string",
+      "label": {
+        "zh": "摘要作者",
+        "en": "Author for abstracts"
+      },
+      "description": "Enter surname followed by given name exactly as required, e.g. ÖZTÜRK, Ayşe."
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the full title/name of the optional co-supervisor."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Enter the rapporteur and remaining actual jury member names, one per line."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the academic title and full committee chair name."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual defense date."
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the actual date of the declaration."
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Program"
+      },
+      "description": "Enter the official program name, including the degree where appropriate.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学科",
+        "en": "Department in English"
+      },
+      "description": "Enter the official English department name."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "Supervisor in English"
+      },
+      "description": "Enter the supervisor’s title and full name in English."
+    },
+    "coadvisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文第二导师",
+        "en": "Co-supervisor in English"
+      },
+      "description": "Enter the co-supervisor’s title/name in English."
+    },
+    "date_month": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter Turkish month and year, e.g. Aralık 2026."
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文日期",
+        "en": "Date in English"
+      },
+      "description": "Enter the month and year in English, e.g. December 2026."
+    },
+    "preface_date": {
+      "type": "string",
+      "label": {
+        "zh": "序言日期",
+        "en": "Preface date"
+      },
+      "description": "Enter the date of the preface."
+    },
+    "output_mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件形式",
+        "en": "Submission mode"
+      },
+      "description": "Select electronic submission or the printed copy with approval and blank verso pages.",
+      "setup": true,
+      "default": "digital",
+      "options": [
+        "digital",
+        "print"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子版",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "纸本",
+          "en": "Printed"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "advisor_en",
+      "author_citation",
+      "coadvisor",
+      "coadvisor_en",
+      "committee",
+      "chair",
+      "defense_date",
+      "declaration_date",
+      "preface_date"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "institute-logo",
+      "approval",
+      "declaration",
+      "preface",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "cover-logo",
+    "institute-logo",
+    "approval",
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "preface",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "biography",
+    "attachments"
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "id": "ncku-graduate-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "elsevier-with-titles-alphabetical",
+  "name": {
+    "zh": "國立成功大學博碩士學位論文",
+    "en": "National Cheng Kung University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於國立成功大學碩士及博士學位論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s and doctoral theses at National Cheng Kung University."
+  },
+  "reference": {
+    "label": "國立成功大學博碩士學位論文格式規範（110.1.6修正）及圖書館電子全文檔提交指南",
+    "url": "https://thesis.lib.ncku.edu.tw/help/aboutedit/"
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the official department or degree program name in the manuscript language.",
+      "setup": true
+    },
+    "department-translation": {
+      "type": "string",
+      "label": {
+        "zh": "系所譯名",
+        "en": "Department translation"
+      },
+      "description": "Enter the department or program in the other language.",
+      "setup": true
+    },
+    "college-en": {
+      "type": "string",
+      "label": {
+        "zh": "學院英文名",
+        "en": "College in English"
+      },
+      "description": "Enter the official college name for the English extended abstract.",
+      "setup": true
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter official advisor name(s) in the manuscript language, one per line.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter official advisor name(s) in the other language, one per line.",
+      "setup": true
+    },
+    "exam-date": {
+      "type": "string",
+      "label": {
+        "zh": "口試年月",
+        "en": "Exam month and year"
+      },
+      "description": "Enter ROC year and month in Chinese or Gregorian month and year in English. Match the certificate.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Exam committee"
+      },
+      "description": "Enter official committee names, one per line; signatures must be obtained separately."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "系所主管",
+        "en": "Department chair"
+      },
+      "description": "Enter the name only if your department requires a signature."
+    },
+    "heading-style": {
+      "type": "string",
+      "label": {
+        "zh": "節次編號",
+        "en": "Section numbering"
+      },
+      "description": "Choose decimal numbering or Traditional Chinese section labels.",
+      "default": "decimal",
+      "options": [
+        "decimal",
+        "chinese"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "數字",
+          "en": "Decimal"
+        },
+        "chinese": {
+          "zh": "中文節次",
+          "en": "Chinese section labels"
+        }
+      }
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "Enter Chinese keywords separated by Chinese list commas for English manuscripts."
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "extended-abstract",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation",
+      "exam-date",
+      "committee",
+      "chair"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

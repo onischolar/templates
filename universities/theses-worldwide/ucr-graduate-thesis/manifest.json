@@ -1,0 +1,261 @@
+{
+  "id": "ucr-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-CR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "哥斯达黎加大学硕博士学位论文",
+    "en": "Universidad de Costa Rica Graduate Thesis and Applied Research Work"
+  },
+  "description": {
+    "zh": "适用于哥斯达黎加大学学术硕士、专业硕士研究报告和博士学位论文的SEP统一格式。OniScholar 制作的非官方模板。",
+    "en": "For academic master’s, doctoral theses and professional master’s applied research works using the UCR SEP common format. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "SEP Guía para revisión de formato de Tesis y TFIA, current 2026 graduation page; Reglamento de tesis SEP art.15–18; current official Word models",
+    "url": "https://www.sep.ucr.ac.cr/sep-graduacion/sep-graduacion-disposiciones/revision-formato-tesis"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "list-cuadros",
+    "list-illustrations",
+    "abbreviations",
+    "preface",
+    "introduction",
+    "body",
+    "conclusions",
+    "recommendations",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Choose academic master’s, professional master’s TFIA or academic doctorate.",
+      "default": "Maestría Académica",
+      "setup": true,
+      "options": [
+        "Maestría Académica",
+        "Maestría Profesional",
+        "Doctorado Académico"
+      ],
+      "optionLabels": {
+        "Maestría Académica": {
+          "zh": "学术硕士",
+          "en": "Academic master’s"
+        },
+        "Maestría Profesional": {
+          "zh": "专业硕士",
+          "en": "Professional master’s"
+        },
+        "Doctorado Académico": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Exact programme name after en, e.g. Biología.",
+      "default": "",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree field"
+      },
+      "description": "Official specialization after en, e.g. Biología.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of graduation, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the programme-approved 1.5 or double spacing.",
+      "default": "1.5",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Choose the programme-approved serif or sans serif group.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "binding_margin": {
+      "type": "string",
+      "label": {
+        "zh": "装订边距",
+        "en": "Binding margin"
+      },
+      "description": "Select 3.5 cm or 4 cm as required by manuscript length.",
+      "default": "3.5",
+      "setup": true,
+      "options": [
+        "3.5",
+        "4"
+      ],
+      "optionLabels": {
+        "3.5": {
+          "zh": "3.5厘米",
+          "en": "3.5 cm"
+        },
+        "4": {
+          "zh": "4厘米",
+          "en": "4 cm"
+        }
+      }
+    },
+    "approval_members": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "Enter degree and name|exact role separated by semicolons, following the oral examination act. Candidate is added automatically.",
+      "default": "",
+      "setup": true
+    },
+    "candidate_role": {
+      "type": "string",
+      "label": {
+        "zh": "作者称谓",
+        "en": "Candidate label"
+      },
+      "description": "Choose the Spanish label for an academic thesis candidate.",
+      "default": "Candidato/a",
+      "options": [
+        "Candidato/a",
+        "Candidato",
+        "Candidata"
+      ],
+      "optionLabels": {
+        "Candidato/a": {
+          "zh": "候选人",
+          "en": "Candidate"
+        },
+        "Candidato": {
+          "zh": "候选人（阳性）",
+          "en": "Candidate (masc.)"
+        },
+        "Candidata": {
+          "zh": "候选人（阴性）",
+          "en": "Candidate (fem.)"
+        }
+      }
+    },
+    "abstract_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "摘要行距",
+        "en": "Abstract spacing"
+      },
+      "description": "Use single spacing only if necessary to fit the one-page abstract.",
+      "default": "same",
+      "options": [
+        "same",
+        "single"
+      ],
+      "optionLabels": {
+        "same": {
+          "zh": "同正文",
+          "en": "Same as body"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Only if the programme requires keywords; separate by semicolons.",
+      "default": ""
+    },
+    "show_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "关键词",
+        "en": "Keywords"
+      },
+      "description": "Include separate keywords only if your programme requires them; the central SEP model has none.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      }
+    }
+  }
+}

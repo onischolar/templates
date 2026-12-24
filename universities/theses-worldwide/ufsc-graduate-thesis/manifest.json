@@ -1,0 +1,250 @@
+{
+  "id": "ufsc-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "圣卡塔琳娜联邦大学硕博士学位论文",
+    "en": "Federal University of Santa Catarina Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于圣卡塔琳娜联邦大学葡萄牙语硕、博士学位论文，含联合培养。OniScholar 制作的非官方模板。",
+    "en": "For Portuguese-language UFSC master’s dissertations and doctoral theses, including cotutelle. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Biblioteca Universitária UFSC, Procedimentos para apresentação e normalização de trabalhos acadêmicos, November 2026 (NBR 14724:2024)",
+    "url": "https://repositorio.ufsc.br/bitstream/handle/123456789/180829/Trabalhos%20Academicos_A4_25-11-2026.pdf?isAllowed=y&sequence=3"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "catalogue-card",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Select the degree wording and gender used by your programme.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ],
+      "optionLabels": {
+        "Mestre": {
+          "zh": "硕士（阳性）",
+          "en": "Master (masc.)"
+        },
+        "Mestra": {
+          "zh": "硕士（阴性）",
+          "en": "Master (fem.)"
+        },
+        "Doutor": {
+          "zh": "博士（阳性）",
+          "en": "Doctor (masc.)"
+        },
+        "Doutora": {
+          "zh": "博士（阴性）",
+          "en": "Doctor (fem.)"
+        }
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Academic unit"
+      },
+      "description": "Official campus or academic centre, e.g. Centro Tecnológico.",
+      "default": "",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree field"
+      },
+      "description": "Official degree field, e.g. Educação.",
+      "default": "",
+      "setup": true
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Research concentration area, e.g. Engenharia de Construção Civil.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Academic title and full advisor name.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-advisor"
+      },
+      "description": "Academic title and full co-advisor name, if applicable.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Defence city, e.g. Florianópolis.",
+      "default": "Florianópolis",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of deposit, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Choose Times-equivalent serif or Arial-equivalent sans as required by your programme.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English descriptors separated by semicolons.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "Each examiner as name and academic title|institution, separated by semicolons. Members do not sign the certification.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Full date in Portuguese, e.g. 24 de novembro de 2026.",
+      "default": ""
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Programme"
+      },
+      "description": "Official graduate programme, e.g. Engenharia Elétrica.",
+      "default": "",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle, in sentence case.",
+      "default": ""
+    },
+    "coordinator": {
+      "type": "string",
+      "label": {
+        "zh": "项目主任",
+        "en": "Programme coordinator"
+      },
+      "description": "Full coordinator name and academic title. Apply the authentic digital signature after export.",
+      "default": ""
+    },
+    "partner_institution": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养高校",
+        "en": "Partner institution"
+      },
+      "description": "Cotutelle partner institution, if applicable.",
+      "default": ""
+    },
+    "partner_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "合作方导师",
+        "en": "Partner advisor"
+      },
+      "description": "Cotutelle partner advisor and academic title.",
+      "default": ""
+    },
+    "partner_city": {
+      "type": "string",
+      "label": {
+        "zh": "合作方城市",
+        "en": "Partner city"
+      },
+      "description": "Cotutelle partner city for the title page.",
+      "default": ""
+    }
+  },
+  "requires": "0.18.4"
+}

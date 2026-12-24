@@ -1,0 +1,246 @@
+{
+  "id": "ufpa-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "帕拉联邦大学硕博士学位论文",
+    "en": "Federal University of Pará Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于帕拉联邦大学硕博士学位论文（电子及印刷版）。OniScholar 制作的非官方模板。",
+    "en": "For Federal University of Pará master’s and doctoral theses in electronic and printed formats. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "UFPA Central Library Guia de Elaboração de Trabalhos Acadêmicos, 4th revised edition 2025 (ABNT NBR 14724:2024, 10520:2023, 6023:2018; IBGE 1993)",
+    "url": "https://www.ppgedam.propesp.ufpa.br/ARQUIVOS/regimento_e_normas/Guia-de-Trabalhos-Academicos-2025.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "catalogue-card",
+    "errata",
+    "approval-document",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "acronyms",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Select the degree and grammatical gender.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ],
+      "optionLabels": {
+        "Mestre": {
+          "zh": "硕士（阳性）",
+          "en": "Master (masc.)"
+        },
+        "Mestra": {
+          "zh": "硕士（阴性）",
+          "en": "Master (fem.)"
+        },
+        "Doutor": {
+          "zh": "博士（阳性）",
+          "en": "Doctor (masc.)"
+        },
+        "Doutora": {
+          "zh": "博士（阴性）",
+          "en": "Doctor (fem.)"
+        }
+      }
+    },
+    "medium": {
+      "type": "string",
+      "label": {
+        "zh": "交付形式",
+        "en": "Medium"
+      },
+      "description": "Digital sections start a new page; printed sections start on an odd recto page.",
+      "default": "digital",
+      "setup": true,
+      "options": [
+        "digital",
+        "print"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子版",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "印刷版",
+          "en": "Printed"
+        }
+      }
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose the permitted serif or sans-serif family.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Academic unit"
+      },
+      "description": "Full name of your institute, faculty or centre.",
+      "default": "",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "研究生项目",
+        "en": "Programme"
+      },
+      "description": "Name of your postgraduate programme, without the leading Programa de Pós-Graduação.",
+      "default": "",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位专业",
+        "en": "Degree field"
+      },
+      "description": "Official degree field, e.g. Gestão Pública.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Full supervisor name and title.",
+      "default": "",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "City and state, e.g. Belém-PA.",
+      "default": "Belém-PA",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Deposit year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Official concentration or field of research.",
+      "default": "",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Subtitle in sentence case, without a leading colon.",
+      "default": "",
+      "setup": false
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Academic title and name, if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee"
+      },
+      "description": "Separate members by semicolons; name and institution with |, e.g. Ana Silva|UFPA; Pedro Costa|UFRJ.",
+      "default": "",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Approval date"
+      },
+      "description": "Date of approval, e.g. 17 de dezembro de 2026.",
+      "default": "",
+      "setup": false
+    },
+    "approval_grade": {
+      "type": "string",
+      "label": {
+        "zh": "答辩结果",
+        "en": "Approval grade"
+      },
+      "description": "Official approval concept, e.g. Aprovado.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "requires": "0.18.4"
+}

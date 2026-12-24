@@ -58,8 +58,8 @@
   v(8pt)
   let body=slot("body")
   set heading(numbering:"1.1.1")
-  show heading:set block(sticky:true,above:5.25pt,below:5.25pt)
-  show heading:set par(first-line-indent:0pt,justify:false)
+  show heading.where(level:1):set block(sticky:true,above:5.25pt,below:5.25pt)
+  show heading.where(level:1):set par(first-line-indent:0pt,justify:false)
   show heading:set text(font:zh-sans,size:10.5pt)
   show heading.where(level:1):set text(font:zh-sans,size:10.5pt,weight:"regular")
   show heading.where(level:2):set text(font:zh-serif,size:10.5pt,weight:"regular")
@@ -120,30 +120,15 @@
     }else{t}
   }
   set math.equation(numbering:"(1)",number-align:end)
-  let run-in(body)={
-    let seq=body.fields().at("children",default:(body,))
-    let i=0
-    while i < seq.len(){
-      let x=seq.at(i)
-      if x.func()==heading and x.depth in (2,3){
-        let j=i + 1
-        while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j += 1}
-        let t=seq.at(j,default:none)
-        if t==none or t.func() in (heading,figure,list,enum,block,math.equation){x;i += 1}
-        else {
-          let end=j
-          while end < seq.len() and not (seq.at(end).func() in (parbreak,heading,figure,list,enum,block,math.equation)){end += 1}
-          box(width:0pt,height:0pt,hide(x))
-          for anchor in seq.slice(i + 1,j).filter(z=>z.func()==metadata){anchor}
-          context par(first-line-indent:0pt,[#numbering("1.1.1",..counter(heading).get())#h(.6em)#x.body#h(2em)#seq.slice(j,end).join()])
-          i=end
-        }
-      }else{x;i += 1}
-    }
-  }
+  let inline-title(it)=context [
+    #h(-2em)#text(font:zh-serif,size:10.5pt,weight:"regular")[#numbering("1.1.1",..counter(heading).at(it.location()))#h(.6em)#it.body]#h(2em)
+  ]
+  show heading.where(level:2):inline-title
+  show heading.where(level:3):inline-title
+
   let main={
-  run-in(body)
-  if p(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
+  oni-run-in-headings(body,levels:(2,3))
+  if p(slot("appendix")){heading(numbering:none)[附录];oni-run-in-headings(slot("appendix"),levels:(2,3))}
   if named and p(slot("acknowledgements")){row([#text(font:zh-sans)[致 谢：]#slot("acknowledgements")],fs:9pt,pitch:13.5pt,above:8pt)}
   }
   let back={

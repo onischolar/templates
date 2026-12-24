@@ -73,6 +73,7 @@
   show table: set text(size:9pt)
   show table: set par(first-line-indent:0pt,leading:3pt)
   set figure.caption(position:bottom)
+  show figure.where(kind:table): set figure.caption(position:top)
   show figure: set par.line(numbering:none)
   show figure.caption: set text(size:if rebuttal {8pt} else {9pt})
   show figure.caption: set par(first-line-indent:0pt,leading:3pt,justify:false)

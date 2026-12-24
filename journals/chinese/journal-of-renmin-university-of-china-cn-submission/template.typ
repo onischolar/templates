@@ -26,7 +26,7 @@
   show heading:hd=>context{
     let n=if hd.numbering==none{[]}else{sec(..counter(heading).at(hd.location()))}
     if hd.level>=4{
-      [#n#hd.body。]
+      text(font:zh-serif,weight:"regular",[#n#hd.body。])
       h(0pt)
     }else{
       let fs=if hd.level==1{12pt}else{size}
@@ -34,7 +34,7 @@
         below:if hd.level==1{pitch/2}else{lead},{
         set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
         align(if hd.level==1{center}else{left},pad(left:if hd.level==1{0pt}else{2em},
-          text(font:if hd.level<=2{zh-sans}else{zh-serif},size:fs,[#n#hd.body])))
+          text(font:if hd.level<=2{zh-sans}else{zh-serif},size:fs,weight:"regular",[#n#hd.body])))
       })
     }
   }
@@ -103,19 +103,8 @@
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   show math.equation.where(block:true):set align(left)
   show math.equation.where(block:true):set block(inset:(left:4*size))
-  let runin(c)={
-    if c.func()==[].func(){
-      let xs=c.children
-      for (i,x) in xs.enumerate(){
-        if (x.func()==parbreak and i>0 and xs.at(i - 1).func()==heading and xs.at(i - 1).depth>=4
-          and xs.at(i+2,default:[]).func() in (text,strong,emph,link,ref,footnote,raw)){
-          h(.2em)
-        }else{x}
-      }
-    }else{c}
-  }
-  runin(s("body"))
-  if has("appendix"){heading(numbering:none)[附录];runin(s("appendix"))}
+  oni-run-in-headings(s("body"), levels:(4,5,6))
+  if has("appendix"){heading(numbering:none)[附录];oni-run-in-headings(s("appendix"), levels:(4,5,6))}
   for e in slots.bib_entries{if e.at("target",default:none)!=none{[#metadata(none)#label(e.target)]}}
   if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
     if g("title_en")!=""{full(g("title_en"),font:latin-serif,fs:12pt,weight:"bold",where:center,gap:pitch,stick:true)}

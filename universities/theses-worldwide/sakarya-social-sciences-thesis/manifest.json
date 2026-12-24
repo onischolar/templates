@@ -1,0 +1,271 @@
+{
+  "id": "sakarya-social-sciences-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "萨卡里亚大学社会科学研究生院学位论文",
+    "en": "Sakarya University Institute of Social Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于萨卡里亚大学社会科学研究生院土耳其语硕士及博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses at Sakarya University’s Institute of Social Sciences."
+  },
+  "reference": {
+    "label": "SBE Tez Yazım Kılavuzu, current 1 August 2024 update",
+    "url": "https://sbe.sakarya.edu.tr/sites/sbe.sakarya.edu.tr/file/Tez_Yazim_Kilavuzu_SON_HALI_16.02_.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official Anabilim Dalı.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Field"
+      },
+      "description": "Enter the official Bilim Dalı.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter title and full name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year.",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Enter the Turkish month, e.g. Aralık.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the title for the English abstract.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual acceptance date, e.g. 15/06/2026."
+    },
+    "defense_mode": {
+      "type": "string",
+      "label": {
+        "zh": "答辩方式",
+        "en": "Defense mode"
+      },
+      "description": "Choose the actual defense mode.",
+      "default": "face",
+      "options": [
+        "face",
+        "online",
+        "hybrid"
+      ],
+      "optionLabels": {
+        "face": {
+          "zh": "现场",
+          "en": "Face to face"
+        },
+        "online": {
+          "zh": "线上",
+          "en": "Online"
+        },
+        "hybrid": {
+          "zh": "混合",
+          "en": "Hybrid"
+        }
+      }
+    },
+    "approval_vote": {
+      "type": "string",
+      "label": {
+        "zh": "表决方式",
+        "en": "Vote"
+      },
+      "description": "Choose the actual decision mode.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "unanimous",
+        "majority"
+      ],
+      "optionLabels": {
+        "unanimous": {
+          "zh": "全票",
+          "en": "Unanimous"
+        },
+        "majority": {
+          "zh": "多数",
+          "en": "Majority"
+        },
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        }
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Enter names by academic rank, one per line; use Name | Başarılı or Başarısız."
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审查",
+        "en": "Ethics approval"
+      },
+      "description": "Indicate whether approval is required.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "需要",
+          "en": "Required"
+        },
+        "no": {
+          "zh": "不需要",
+          "en": "Not required"
+        }
+      }
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "页数",
+        "en": "Pages"
+      },
+      "description": "Enter preliminary, main and appendix page counts, e.g. ix + 195 + 8."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter 3–5 keywords separated with commas."
+    },
+    "undergrad_university": {
+      "type": "string",
+      "label": {
+        "zh": "本科院校",
+        "en": "Undergraduate university"
+      },
+      "description": "Enter the institution name."
+    },
+    "undergrad_faculty": {
+      "type": "string",
+      "label": {
+        "zh": "本科院系",
+        "en": "Undergraduate faculty"
+      },
+      "description": "Enter the faculty name."
+    },
+    "undergrad_department": {
+      "type": "string",
+      "label": {
+        "zh": "本科专业",
+        "en": "Undergraduate department"
+      },
+      "description": "Enter the department."
+    },
+    "masters_university": {
+      "type": "string",
+      "label": {
+        "zh": "硕士院校",
+        "en": "Master’s university"
+      },
+      "description": "Enter the institution name if applicable."
+    },
+    "masters_institute": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学院",
+        "en": "Master’s institute"
+      },
+      "description": "Enter the institute name if applicable."
+    },
+    "masters_department": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学科",
+        "en": "Master’s department"
+      },
+      "description": "Enter the department if applicable."
+    },
+    "masters_program": {
+      "type": "string",
+      "label": {
+        "zh": "硕士项目",
+        "en": "Master’s program"
+      },
+      "description": "Enter the program if applicable."
+    }
+  }
+}

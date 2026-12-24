@@ -1,0 +1,125 @@
+{
+  "id": "ouj-cultural-studies-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "放送大学文化科学研究科博士论文",
+    "en": "The Open University of Japan Graduate School of Arts and Sciences Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于放送大学文化科学研究科博士论文（六博士项目）。OniScholar 非官方模板。",
+    "en": "For doctoral dissertations in the six programs of the Graduate School of Arts and Sciences, The Open University of Japan. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "2026 graduate student handbook, pp.20–21; 2026 deposited doctoral dissertation (Human Sciences, Information Science) and 2024 English natural-sciences dissertation",
+    "url": "https://www.ouj.ac.jp/for-students/handbook/2026daigakuin.pdf"
+  },
+  "params": {
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目",
+        "en": "Doctoral program"
+      },
+      "description": "Choose the program printed in Japanese on the thesis cover.",
+      "setup": true,
+      "default": "human",
+      "options": [
+        "human",
+        "life",
+        "social",
+        "humanities",
+        "information",
+        "natural"
+      ],
+      "optionLabels": {
+        "human": {
+          "zh": "人間科学",
+          "en": "Human Sciences"
+        },
+        "life": {
+          "zh": "生活健康科学",
+          "en": "Life and Health Sciences"
+        },
+        "social": {
+          "zh": "社会経営科学",
+          "en": "Social and Management Sciences"
+        },
+        "humanities": {
+          "zh": "人文学",
+          "en": "Humanities"
+        },
+        "information": {
+          "zh": "情報学",
+          "en": "Informatics"
+        },
+        "natural": {
+          "zh": "自然科学",
+          "en": "Natural Sciences"
+        }
+      }
+    },
+    "entry_year": {
+      "type": "string",
+      "label": {
+        "zh": "入学年度",
+        "en": "Entry year"
+      },
+      "description": "Enter the Japanese academic entry year, e.g. 2022.",
+      "setup": true
+    },
+    "award_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Award date"
+      },
+      "description": "Enter the conferment year and month in Japanese.",
+      "setup": true
+    },
+    "japanese_name": {
+      "type": "string",
+      "label": {
+        "zh": "日文姓名",
+        "en": "Japanese name"
+      },
+      "description": "Optional author name in Japanese, as required for the title page."
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Optional: enter the title translation, normally Japanese for an English dissertation."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle of the thesis."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-ja",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "japanese_name"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,120 @@
+{
+  "id": "kansai-university-science-engineering-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "关西大学理工学研究科硕博论文",
+    "en": "Kansai University Science and Engineering Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于关西大学理工学研究科硕士及博士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s theses and doctoral dissertations at Kansai University Graduate School of Science and Engineering."
+  },
+  "reference": {
+    "label": "2027 March master thesis submission requirements (official July 16, 2026 update); current doctoral procedure and official 2023–2024 dissertation examples",
+    "url": "https://www.kansai-u.ac.jp/kancan/exam/theses.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select master thesis, course doctorate or thesis-only doctorate.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor-course",
+        "doctor-thesis"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        },
+        "doctor-course": {
+          "zh": "课程博士",
+          "en": "Course doctorate"
+        },
+        "doctor-thesis": {
+          "zh": "论文博士",
+          "en": "Thesis-only doctorate"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学籍编号",
+        "en": "Student ID"
+      },
+      "description": "Enter the official student ID, e.g. 25M6001.",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "研究领域",
+        "en": "Research field"
+      },
+      "description": "Enter the official field or research area in Japanese.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor name; obtain the physical signature or seal for the master original.",
+      "setup": true
+    },
+    "award_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Award date"
+      },
+      "description": "Enter the Japanese degree award month and year, e.g. March 2027.",
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": "Enter the other-language title for a bilingual doctoral cover, if applicable.",
+      "setup": false
+    },
+    "figure_lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure and table lists"
+      },
+      "description": "Choose whether to include separate figure and table lists.",
+      "setup": false,
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4"
+}

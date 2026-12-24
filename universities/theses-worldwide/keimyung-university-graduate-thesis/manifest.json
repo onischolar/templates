@@ -1,0 +1,198 @@
+{
+  "id": "keimyung-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "启明大学硕士／博士学位论文",
+    "en": "Keimyung University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国启明大学韩文硕博学位论文，默认采用要求 APA 引文的专业格式。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s and doctoral theses at Keimyung University, with APA citation defaults for designated departments. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Keimyung University thesis writing guidelines, effective 1 September 2025 (forms 1–12; department-specific) and official layout page",
+    "url": "https://biz.kmu.ac.kr/sites/gs/files/rules/%EB%85%BC%EB%AC%B8%EC%9E%91%EC%84%B1%EC%A7%80%EC%B9%A8%28%EC%8B%9C%ED%96%892025.9.1.%29%20%286%29.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s or doctoral degree.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official graduate department name.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter your academic advisor’s full name.",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral month"
+      },
+      "description": "Enter the approved degree month and year, e.g. 2027년 2월.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批年月",
+        "en": "Approval month"
+      },
+      "description": "Enter the approval month and year, if different from conferral."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English thesis title.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the official English department name."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English advisor"
+      },
+      "description": "Enter the academic advisor’s English name."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Committee"
+      },
+      "description": "Enter chair first, advisor second and other members on separate lines. For doctorate put external examiner last."
+    },
+    "acknowledgement_date": {
+      "type": "string",
+      "label": {
+        "zh": "致谢年月",
+        "en": "Acknowledgement date"
+      },
+      "description": "Enter the acknowledgement month and year."
+    },
+    "heading_scheme": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading scheme"
+      },
+      "description": "Use decimal numbering for the general format or Roman numerals for departments such as Nursing.",
+      "setup": true,
+      "options": [
+        "decimal",
+        "roman"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "阿拉伯数字",
+          "en": "Decimal"
+        },
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman"
+        }
+      },
+      "default": "decimal"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the approved subtitle, if applicable."
+    },
+    "ack_language": {
+      "type": "string",
+      "label": {
+        "zh": "致谢语言",
+        "en": "Acknowledgement language"
+      },
+      "description": "Choose the language used in acknowledgements.",
+      "options": [
+        "ko",
+        "en"
+      ],
+      "optionLabels": {
+        "ko": {
+          "zh": "韩文",
+          "en": "Korean"
+        },
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "ko"
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract-en",
+    "abstract",
+    "cv"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "cv"
+    ]
+  }
+}

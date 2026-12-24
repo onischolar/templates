@@ -1,0 +1,160 @@
+{
+  "id": "nihon-university-arts-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "日本大学艺术学研究科硕博论文",
+    "en": "Nihon University Graduate School of Art Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于日本大学艺术学研究科硕士、博士学位论文及博士论文内容要旨。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s theses, doctoral dissertations and doctoral dissertation synopses at Nihon University Graduate School of Art."
+  },
+  "reference": {
+    "label": "AY2026 Graduate School of Art Handbook, pp. 20–21 and 35–36",
+    "url": "https://www.art.nihon-u.ac.jp/about/relations/pdf/3-3-1gsa-directory-2026.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select a thesis, MFA research paper, doctoral dissertation or separate doctoral synopsis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "master-work",
+        "master-production",
+        "doctor",
+        "doctor-summary"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "修士论文",
+          "en": "Master of Arts thesis"
+        },
+        "master-work": {
+          "zh": "硕士作品副论文",
+          "en": "MFA research paper (work)"
+        },
+        "doctor": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        },
+        "doctor-summary": {
+          "zh": "博士论文内容要旨",
+          "en": "Doctoral dissertation synopsis"
+        },
+        "master-production": {
+          "zh": "硕士创作副论文",
+          "en": "MFA research paper (production)"
+        }
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专攻",
+        "en": "Major"
+      },
+      "description": "Select your master’s major. Doctorates use the Arts doctoral program.",
+      "setup": true,
+      "default": "literary",
+      "options": [
+        "literary",
+        "image",
+        "fine",
+        "music",
+        "performing"
+      ],
+      "optionLabels": {
+        "literary": {
+          "zh": "文艺学",
+          "en": "Literary Arts"
+        },
+        "image": {
+          "zh": "影像艺术",
+          "en": "Image Arts"
+        },
+        "fine": {
+          "zh": "造型艺术",
+          "en": "Fine Arts and Design"
+        },
+        "music": {
+          "zh": "音乐艺术",
+          "en": "Musical Arts"
+        },
+        "performing": {
+          "zh": "舞台艺术",
+          "en": "Performing Arts"
+        }
+      }
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "年度",
+        "en": "Academic year"
+      },
+      "description": "Enter the Japanese era year in Japanese characters, e.g. Reiwa 8.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学生编号",
+        "en": "Student number"
+      },
+      "description": "Enter the student number for a master’s cover.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle, if any, without surrounding dashes.",
+      "setup": false
+    },
+    "japanese_title": {
+      "type": "string",
+      "label": {
+        "zh": "日文题名",
+        "en": "Japanese title"
+      },
+      "description": "For a synopsis of a foreign-language dissertation, enter its Japanese title.",
+      "setup": false
+    },
+    "figure_lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure and table lists"
+      },
+      "description": "Choose whether to include the separate figure/table lists.",
+      "setup": false,
+      "default": "no",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Omit"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4"
+}

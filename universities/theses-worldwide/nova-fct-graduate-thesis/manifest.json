@@ -1,0 +1,303 @@
+{
+  "id": "nova-fct-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-PT",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "里斯本新大学科学技术学院硕博士学位论文",
+    "en": "Universidade NOVA de Lisboa FCT Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于里斯本新大学科学技术学院硕士、博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For master’s dissertations and doctoral theses at NOVA School of Science and Technology, Universidade NOVA de Lisboa. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "FCT-NOVA Normas v2.0 (February 2011), Despacho 22/2021 covers and Despacho 29/2025 AI disclosure",
+    "url": "https://www.fct.unl.pt/estudante/informacao-academica/teses-e-dissertacoes"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s or doctoral thesis cover.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "version": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Version"
+      },
+      "description": "Select provisional or final version.",
+      "setup": true,
+      "options": [
+        "draft",
+        "final"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "草稿",
+          "en": "Provisional"
+        },
+        "final": {
+          "zh": "终稿",
+          "en": "Final"
+        }
+      },
+      "default": "final"
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Select permitted 11 pt serif or 10 pt sans-serif.",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif"
+        }
+      },
+      "default": "serif"
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select single or one-and-a-half line spacing.",
+      "setup": true,
+      "options": [
+        "1",
+        "1.5"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "1.5"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name without the Department of prefix.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学位项目",
+        "en": "Programme"
+      },
+      "description": "Full official degree programme name.",
+      "setup": true
+    },
+    "previous_degree": {
+      "type": "string",
+      "label": {
+        "zh": "前置学位",
+        "en": "Prior degree"
+      },
+      "description": "Prior degree as printed under the author name, e.g. Bachelor in Biology.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the name, then optional title and affiliation after |. Separate people with semicolons.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Month and year of submission, e.g. Julho de 2026.",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisors"
+      },
+      "description": "Names separated by semicolons; optional title and affiliation after |."
+    },
+    "chairperson": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Chairperson"
+      },
+      "description": "Name and optional title and affiliation after |."
+    },
+    "examiners": {
+      "type": "string",
+      "label": {
+        "zh": "评审人",
+        "en": "Examiners"
+      },
+      "description": "Names separated by semicolons; optional title and affiliation after |."
+    },
+    "jury_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "委员会导师",
+        "en": "Jury supervisor"
+      },
+      "description": "Name and optional title and affiliation after |."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Members"
+      },
+      "description": "Names separated by semicolons; optional title and affiliation after |."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter subtitle if applicable."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      },
+      "description": "Enter funding organisation and grants."
+    },
+    "ai_used": {
+      "type": "string",
+      "label": {
+        "zh": "使用AI",
+        "en": "Generative AI"
+      },
+      "description": "Select whether generative AI was used in the manuscript.",
+      "options": [
+        "unset",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未选择",
+          "en": "Unanswered"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      },
+      "default": "unset"
+    },
+    "ai_details": {
+      "type": "string",
+      "label": {
+        "zh": "AI用途",
+        "en": "AI details"
+      },
+      "description": "List tools, versions and specific tasks for the declaration."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Enter four to six Portuguese key terms."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter four to six English key terms."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "title-logo",
+    "dedication",
+    "acknowledgements",
+    "ai-disclosure",
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "annex"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "cosupervisor",
+      "chairperson",
+      "examiners",
+      "jury_supervisor",
+      "committee",
+      "funding",
+      "ai_details"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "ai-disclosure"
+    ]
+  }
+}

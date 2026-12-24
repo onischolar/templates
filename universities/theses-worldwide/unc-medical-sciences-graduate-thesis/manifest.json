@@ -1,0 +1,133 @@
+{
+  "id": "unc-medical-sciences-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-AR",
+  "citationStyle": "vancouver",
+  "name": {
+    "zh": "科尔多瓦国立大学医学硕博论文",
+    "en": "Universidad Nacional de Córdoba Medical Sciences Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于科尔多瓦国立大学医学院医学博士、公共卫生硕士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For doctoral theses in Medicine and master's theses in Public Health at the Faculty of Medical Sciences, UNC. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Reglamento del Doctorado en Medicina (2025, published 2026), arts. 29–30; Reglamento General de Maestrías (2026), art. 36",
+    "url": "https://sgcs.fcm.unc.edu.ar/wp-content/uploads/sites/29/2026/09/REGLAMENTO-DOCTORADO-EN-MEDICINA.pdf#page=11"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "commission",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Choose Medicine doctorate or Public Health master’s.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "master"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "医学博士",
+          "en": "Medicine doctorate"
+        },
+        "master": {
+          "zh": "公共卫生硕士",
+          "en": "Public Health master’s"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Director"
+      },
+      "description": "Name and academic title of the thesis director.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "协同导师",
+        "en": "Co-director"
+      },
+      "description": "Name and academic title of a co-director, if appointed.",
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of submission, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱",
+        "en": "Email"
+      },
+      "description": "Author’s institutional or correspondence email.",
+      "default": ""
+    },
+    "initials": {
+      "type": "string",
+      "label": {
+        "zh": "姓名缩写",
+        "en": "Initials"
+      },
+      "description": "Author’s initials where required by the doctoral rules. Sign the first page separately.",
+      "default": ""
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "许可协议",
+        "en": "License"
+      },
+      "description": "Optional Creative Commons license text selected by the author; leave blank if undecided.",
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords separated by semicolons.",
+      "default": ""
+    },
+    "declaration": {
+      "type": "string",
+      "label": {
+        "zh": "声明",
+        "en": "Declaration"
+      },
+      "description": "Optional institutional disclaimer required by your programme, copied from its current instructions.",
+      "default": ""
+    }
+  }
+}

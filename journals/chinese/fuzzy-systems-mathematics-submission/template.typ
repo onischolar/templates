@@ -43,15 +43,16 @@
   set heading(numbering:hnum);set math.equation(numbering:"(1)",number-align:end,supplement:[式])
   set footnote(numbering:note-number);show footnote.entry:set text(font:zh-serif,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt)
-  show heading:set text(font:zh-sans,size:11pt,weight:"bold");show heading:set par(first-line-indent:0pt)
-  show heading:set block(sticky:true,above:7pt,below:6pt)
+  show heading:set text(font:zh-sans,size:11pt,weight:"bold")
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set par(first-line-indent:0pt)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)):set block(sticky:true,above:7pt,below:6pt)
   show heading.where(level:1):set text(size:13pt)
   show heading.where(level:2): h=>pad(left:2em,[#h])
   show heading.where(level:3): h=>pad(left:2em,[#h])
   let inline-head(h)=h.fields().at("level",default:h.fields().at("depth",default:1))==5 or (h.fields().at("level",default:h.fields().at("depth",default:1))==4 and (h.body==[] or h.body in meta.at("inline_headings",default:()).map(x=>text(x))))
   show heading.where(level:4).or(heading.where(level:5)): h=>if inline-head(h){
     context [#strong[#hnum(..counter(heading).at(h.location()))#if h.body!=[]{[ #h.body]}]]
-  }else{pad(left:2em,h)}
+  }else{block(sticky:true,above:7pt,below:6pt,{set par(first-line-indent:0pt);pad(left:2em,h)})}
   show figure.where(kind:image):set figure(supplement:[图])
   let parts(x)=x.at("children",default:(x,))
   show figure.where(kind:image):f=>{
@@ -170,12 +171,12 @@
     if "abstract-en" in slots {tag([Abstract: ],slots.at("abstract-en"))}
     if meta.keywords_en_list.len()>0 {tag([Keywords: ],meta.keywords_en_list.join("; "))}
   }
-  let content=slots.body
+  let run-conditional(content) = {
   let line-head(h)=h.func()==heading and h.fields().at("level",default:h.fields().at("depth",default:1)) in (4,5) and inline-head(h)
   if content.has("children") {
     let head=none
     let tail=()
-    let emit(head,tail)=block({set par(first-line-indent:0pt);h(2em);box(head);if tail.len()>0 {h(1em);tail.join()}})
+    let emit(head,tail)=block({set par(first-line-indent:0pt);h(2em);if tail.len()>0 {oni-run-in-headings(head + parbreak() + [#h(1em)#tail.join()], levels: (4, 5))} else {head}})
     for x in content.children {
       if head==none {
         if line-head(x){head=x}
@@ -191,6 +192,8 @@
     }
     if head!=none {emit(head,tail)}
   }else{content}
+  }
+  run-conditional(slots.body)
   if "appendix" in slots {
     let body=slots.appendix;let nodes=parts(body)
     let is-title(x)=x.func()==heading and x.fields().at("level",default:x.fields().at("depth",default:1))==1
@@ -198,7 +201,7 @@
     {
       set heading(numbering:(n,..rest)=>if rest.pos().len()==0 {[附录 #numbering("A",n)]}else{numbering("A.1",n,..rest.pos())})
       counter(heading).update(0)
-      body
+      run-conditional(body)
     }
   }
   if named and "acknowledgements" in slots {heading(numbering:none)[致谢];slots.acknowledgements}

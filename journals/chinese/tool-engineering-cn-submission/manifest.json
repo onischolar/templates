@@ -1,0 +1,73 @@
+{
+  "id": "tool-engineering-cn-submission",
+  "name": {
+    "zh": "《工具技术》投稿稿",
+    "en": "Tool Engineering Submission"
+  },
+  "description": {
+    "zh": "适用于《工具技术》12磅宋体单栏论文投稿，含基金首页注和文末作者信息。",
+    "en": "Single-column manuscript submissions to Tool Engineering, with 12-point body, first-page funding and author biographies."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《工具技术》现挂官方论文模板说明及2026正式征稿",
+    "url": "https://gjjs.cbpt.cnki.net/EditorB2N/PromptPageInfo.aspx?c=3&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名含义一致。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目类别、名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、单位、职称及邮箱。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名、邮箱及联系方式。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "通信地址、邮政编码、电话和邮箱。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

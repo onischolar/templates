@@ -1,0 +1,240 @@
+{
+  "id": "metu-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "中东技术大学学位论文（英语）",
+    "en": "Middle East Technical University Thesis / Dissertation"
+  },
+  "description": {
+    "zh": "适用于中东技术大学英语硕士与博士学位论文（理工研究生院）。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for master’s and doctoral theses in English at Middle East Technical University, Graduate School of Natural and Applied Sciences."
+  },
+  "reference": {
+    "label": "Thesis Writing Rules, v2 (revised PDF 5 September 2024), official Thesis Template PDF v2; METU Graduate Studies Regulations",
+    "url": "https://fbe.metu.edu.tr/sites/fbe.metu.edu.tr/files/Belgeler/thesis_manual_v2.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official department name.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s academic title and full name.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the full title/name of the optional co-supervisor."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual defense date."
+    },
+    "coadvisor_institution": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师单位",
+        "en": "Co-advisor institution"
+      },
+      "description": "Enter the co-advisor’s actual university or institution."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评委",
+        "en": "Committee"
+      },
+      "description": "Enter names and institutions on one line per member, separated by a vertical bar. Preserve the official committee order."
+    },
+    "date_month": {
+      "type": "string",
+      "label": {
+        "zh": "答辩月份",
+        "en": "Defense month"
+      },
+      "description": "Enter the month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "title_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语题名",
+        "en": "Turkish title"
+      },
+      "description": "Enter the Turkish translation of the thesis title.",
+      "setup": true
+    },
+    "department_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语学科",
+        "en": "Department in Turkish"
+      },
+      "description": "Enter the official Turkish name of your graduate program.",
+      "setup": true
+    },
+    "date_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语月份",
+        "en": "Turkish month"
+      },
+      "description": "Enter the month and year in Turkish, e.g. Aralık 2026.",
+      "setup": true
+    },
+    "author_reverse": {
+      "type": "string",
+      "label": {
+        "zh": "姓名倒序",
+        "en": "Surname, given name"
+      },
+      "description": "Enter the name as Surname, Given name for both abstracts."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Enter the dean’s academic title and name."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Enter the head of department’s academic title and full name."
+    },
+    "advisor_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语导师",
+        "en": "Supervisor in Turkish"
+      },
+      "description": "Enter the supervisor’s academic title and full name in Turkish."
+    },
+    "coadvisor_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语第二导师",
+        "en": "Co-supervisor in Turkish"
+      },
+      "description": "Enter the co-supervisor’s academic title and full name in Turkish."
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 lines by default; use single spacing only with departmental authorization.",
+      "setup": true,
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "single"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      }
+    },
+    "keywords_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语关键词",
+        "en": "Turkish keywords"
+      },
+      "description": "Enter at most five Turkish keywords, separated by commas."
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "coadvisor",
+      "advisor_tr",
+      "coadvisor_tr",
+      "coadvisor_institution",
+      "committee",
+      "defense_date",
+      "dean",
+      "chair",
+      "author_reverse"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration",
+      "dedication",
+      "acknowledgements",
+      "preface",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "abstract",
+    "abstract-tr",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ]
+}

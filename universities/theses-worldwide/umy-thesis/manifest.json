@@ -1,0 +1,177 @@
+{
+  "id": "umy-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "elsevier-harvard",
+  "name": {
+    "zh": "日惹穆罕默迪亚大学学位论文",
+    "en": "Universitas Muhammadiyah Yogyakarta Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于日惹穆罕默迪亚大学经济与商学院本科、管理学硕士和博士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for UMY Economics and Business bachelor’s and Management master’s and doctoral theses."
+  },
+  "reference": {
+    "label": "FEB Pedoman Penulisan 6th ed., 2018 (current departmental link); UMY 2026 Tugas Akhir; 2025–2026 repository examples",
+    "url": "https://accounting-feb.umy.ac.id/dokumen/"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "S1 FEB (Harvard); S2 Master of Management and S3 Doctor of Management (select APA in citation settings).",
+      "setup": true,
+      "default": "S2",
+      "options": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "optionLabels": {
+        "S1": {
+          "zh": "本科",
+          "en": "Bachelor’s"
+        },
+        "S2": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "S3": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the student identification number (NIM).",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official program name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the completion year, e.g. 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter supervisor names and titles, one per line."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree name, e.g. Sarjana Pendidikan.",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter the signing city, e.g. Jakarta."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title for the undergraduate or master’s thesis."
+    },
+    "advisor_id": {
+      "type": "string",
+      "label": {
+        "zh": "导师编号",
+        "en": "Supervisor IDs"
+      },
+      "description": "Enter supervisor NIDN, one per line in supervisor order."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Examiners"
+      },
+      "description": "Enter the committee chair first, then other examiners, one per line."
+    },
+    "program_head": {
+      "type": "string",
+      "label": {
+        "zh": "专业负责人",
+        "en": "Program head"
+      },
+      "description": "Enter the official study program head’s name and title."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "approval",
+    "examination",
+    "originality",
+    "biography",
+    "motto",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "approval_date",
+      "advisor_id",
+      "committee",
+      "program_head"
+    ],
+    "privateSlots": [
+      "approval",
+      "originality",
+      "dedication",
+      "acknowledgements",
+      "examination",
+      "biography",
+      "motto"
+    ]
+  }
+}

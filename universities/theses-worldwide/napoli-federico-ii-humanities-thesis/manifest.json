@@ -1,0 +1,181 @@
+{
+  "id": "napoli-federico-ii-humanities-thesis",
+  "name": {
+    "zh": "那不勒斯腓特烈二世大学人文学院哲学学位论文",
+    "en": "University of Naples Federico II Humanities Philosophy Thesis"
+  },
+  "description": {
+    "zh": "适用于那不勒斯腓特烈二世大学人文学院哲学本科、硕士和博士学位论文。OniScholar 非官方模板。",
+    "en": "Philosophy bachelor’s, master’s and doctoral theses for the Department of Humanities, University of Naples Federico II. Unofficial template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "universita-pontificia-salesiana-it",
+  "reference": {
+    "label": "Per la stesura della tesi di laurea, DSU Filosofia; FedOA doctoral thesis 2026",
+    "url": "https://www.docenti.unina.it/webdocenti-be/allegati/materiale-didattico/579606"
+  },
+  "slotOrder": [
+    "dedication",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the philosophy bachelor, master or doctoral format.",
+      "setup": true,
+      "default": "magistrale",
+      "options": [
+        "laurea",
+        "magistrale",
+        "dottorato"
+      ],
+      "optionLabels": {
+        "laurea": {
+          "zh": "本科",
+          "en": "Laurea triennale"
+        },
+        "magistrale": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        },
+        "dottorato": {
+          "zh": "博士",
+          "en": "Dottorato di ricerca"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Official Italian programme name, e.g. Filosofia or Scienze filosofiche.",
+      "setup": true,
+      "default": "Filosofia"
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Subject"
+      },
+      "description": "Discipline of the bachelor or master thesis, e.g. Storia della filosofia.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle on the bachelor or master title page."
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Academic title and full name of tutor or supervisor.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副指导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name of co-supervisor; one or more may be entered."
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Official registration number for bachelor or master theses.",
+      "setup": true
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Academic year, for example 2025-2026.",
+      "setup": true
+    },
+    "cycle": {
+      "type": "string",
+      "label": {
+        "zh": "博士届次",
+        "en": "Doctoral cycle"
+      },
+      "description": "Doctoral cycle in Roman numerals, e.g. XXXIX.",
+      "setup": true
+    },
+    "coordinator": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目负责人",
+        "en": "Doctoral coordinator"
+      },
+      "description": "Academic title and name of doctoral coordinator.",
+      "setup": true
+    },
+    "curriculum": {
+      "type": "string",
+      "label": {
+        "zh": "培养方向",
+        "en": "Curriculum"
+      },
+      "description": "Doctoral curriculum, e.g. Filosofia."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the permitted 1.5 or double line spacing.",
+      "setup": true,
+      "default": "onehalf",
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "signature_line": {
+      "type": "boolean",
+      "label": {
+        "zh": "签名线",
+        "en": "Signature line"
+      },
+      "description": "Show an empty supervisor signature line for the signed paper title page.",
+      "default": false
+    }
+  }
+}

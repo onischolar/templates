@@ -1,0 +1,128 @@
+{
+  "id": "chinese-journal-of-rice-science-cn-submission",
+  "name": {
+    "zh": "《中国水稻科学》投稿稿",
+    "en": "Chinese Journal of Rice Science Submission"
+  },
+  "description": {
+    "zh": "适用于《中国水稻科学》研究论文投稿，英文摘要在中文摘要之前，含双语图表题、双语中文文献。",
+    "en": "Research submissions to Chinese Journal of Rice Science, with English abstract before Chinese abstract, bilingual captions and citations."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "中国水稻科学2025年第1期投稿须知及2026年第5期官刊",
+    "url": "https://castjournals.cast.org.cn/joweb/zgsdkx/CN/journal"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5.csl",
+  "slotOrder": [
+    "abstract-en",
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金项目和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者简介及通信地址、邮编、电话、邮箱；匿名稿隐藏。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者姓名、电子邮箱地址；匿名稿隐藏。"
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "正文栏数",
+        "en": "Body columns"
+      },
+      "options": [
+        "双栏",
+        "单栏"
+      ],
+      "optionLabels": {
+        "双栏": {
+          "zh": "双栏",
+          "en": "Two columns"
+        },
+        "单栏": {
+          "zh": "单栏",
+          "en": "Single column"
+        }
+      },
+      "default": "双栏",
+      "setup": true,
+      "description": "双栏参照原刊；单栏供投稿审阅。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "编辑部联系信息",
+        "en": "Editorial contact"
+      },
+      "description": "填写联系人的姓名、手机号、电子邮件；匿名稿隐藏。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      }
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      }
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用说明",
+        "en": "AI use disclosure"
+      },
+      "description": "如使用AI，填工具、过程、作用；未使用可留空。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact",
+      "received_date",
+      "revised_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

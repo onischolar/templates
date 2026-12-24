@@ -1,0 +1,125 @@
+{
+  "id": "educational-science-research-cn-submission",
+  "name": {
+    "zh": "《教育科学研究》投稿稿",
+    "en": "Educational Science Research Submission"
+  },
+  "description": {
+    "zh": "适用于《教育科学研究》论文投稿，含独立作者信息页、匿名正文与文后英文摘要。",
+    "en": "Submissions to Educational Science Research, including a separate author information page, anonymous manuscript and English summary."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "编辑部2026年1月5日投稿须知（原文转载）及2026年第4期作者公开原刊",
+    "url": "https://m.wanweixueshu.com/Html/topic/202604/130976.html"
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金项目和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author details"
+      },
+      "description": "各作者真实姓名、单位、职称、地址、邮编、电话及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者姓名、电子邮箱地址；匿名稿隐藏。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      }
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      }
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "正文栏数",
+        "en": "Body columns"
+      },
+      "options": [
+        "双栏",
+        "单栏"
+      ],
+      "optionLabels": {
+        "双栏": {
+          "zh": "双栏",
+          "en": "Two columns"
+        },
+        "单栏": {
+          "zh": "单栏",
+          "en": "Single column"
+        }
+      },
+      "default": "双栏",
+      "setup": true,
+      "description": "双栏参照原刊；单栏便于审阅。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "编辑部联系信息",
+        "en": "Editorial contact"
+      },
+      "description": "填写联系人的姓名、手机号、电子邮件；匿名稿隐藏。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,143 @@
+{
+  "id": "chinese-culture-university-law-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89.csl",
+  "name": {
+    "zh": "中國文化大學法律學系碩博士論文",
+    "en": "Chinese Culture University Law Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "適用中國文化大學法律學系碩博士論文。電子提交按圖書館規定另加官方浮水印；引註請依華岡法粹校對。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Chinese Culture University law theses and dissertations. Verify citations against Hwa Kang Law Review."
+  },
+  "reference": {
+    "label": "2026 Law Department master/doctoral thesis instructions and September 2026 forms; Hwa Kang Law Review citation rules (22 June 2021), 114-2 library submission guide",
+    "url": "https://law.pccu.edu.tw/grad-students/related-law"
+  },
+  "params": {
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "另一語言題目",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "另一語言姓名",
+        "en": "Translated name"
+      },
+      "description": "Enter the candidate’s name in the other language as registered.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name in the manuscript language.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Translated advisor"
+      },
+      "description": "Enter the advisor name in the other language.",
+      "setup": true
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "畢業年月",
+        "en": "Publication date"
+      },
+      "description": "Enter the date using Gregorian year and month, e.g. 2027-06.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee"
+      },
+      "description": "Enter committee names, one per line, for the approval page.",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "研究所所長",
+        "en": "Institute director"
+      },
+      "description": "Enter the institute director name on the approval page.",
+      "setup": false
+    },
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        }
+      }
+    },
+    "defense-date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the oral examination date as YYYY-MM-DD, e.g. 2026-06-17.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation",
+      "committee",
+      "director"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

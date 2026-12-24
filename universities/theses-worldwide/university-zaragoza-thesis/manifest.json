@@ -1,0 +1,200 @@
+{
+  "id": "university-zaragoza-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-ES",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "萨拉戈萨大学学位论文（本硕工程学院）",
+    "en": "University of Zaragoza Thesis (EINA TFG/TFM)"
+  },
+  "description": {
+    "zh": "适用于萨拉戈萨大学博士论文及工程与建筑学院本硕论文。OniScholar 制作的非官方模板。",
+    "en": "For University of Zaragoza doctoral theses and EINA undergraduate and master’s theses. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "EINA 13 November 2026 integrated rules and current Annex IV; Doctoral School deposit procedure 25 June 2024",
+    "url": "https://eina.unizar.es/sites/eina/files/archivos/General/normativa/20261113_normativa_tfg_tfm.pdf"
+  },
+  "slotOrder": [
+    "university-logo",
+    "declaration",
+    "dedication",
+    "acknowledgements",
+    "publications",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "conclusions",
+    "bibliography",
+    "appendix",
+    "specifications",
+    "measurements",
+    "budget",
+    "drawings"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Select doctorate, undergraduate TFG or master’s TFM.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "master",
+        "bachelor"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s TFM"
+        },
+        "bachelor": {
+          "zh": "本科",
+          "en": "Undergraduate TFG"
+        }
+      }
+    },
+    "work_type": {
+      "type": "string",
+      "label": {
+        "zh": "项目类型",
+        "en": "Project type"
+      },
+      "description": "For TFG/TFM: type A technical project, type B research or study.",
+      "default": "b",
+      "setup": true,
+      "options": [
+        "a",
+        "b"
+      ],
+      "optionLabels": {
+        "a": {
+          "zh": "A类工程项目",
+          "en": "Type A technical project"
+        },
+        "b": {
+          "zh": "B类研究项目",
+          "en": "Type B study"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree program"
+      },
+      "description": "Degree name; for doctorate enter only the subject, e.g. Ingeniería Mecánica.",
+      "default": "",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation of the thesis title, required for TFG/TFM.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Academic year or deposit year, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Full name of supervisor or supervisors.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同指导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name of co-supervisor, if applicable.",
+      "default": ""
+    },
+    "tutor": {
+      "type": "string",
+      "label": {
+        "zh": "导师或联系人",
+        "en": "Tutor or sponsor"
+      },
+      "description": "For TFG/TFM enter Ponente if required; doctorate enter tutor.",
+      "default": ""
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Faculty name for TFG/TFM.",
+      "default": "Escuela de Ingeniería y Arquitectura"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系名",
+        "en": "Department"
+      },
+      "description": "Department name if required for the title page.",
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Separate English keywords with semicolons.",
+      "default": ""
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Lists of figures and tables"
+      },
+      "description": "Show optional lists in TFG/TFM; doctorate includes them when populated.",
+      "default": "no",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Hide"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "id": "uni-koeln-philosophische-fakultaet-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "mercator-institut-fur-sprachforderung-und-deutsch-als-zweitsprache",
+  "name": {
+    "zh": "科隆大学哲学学院学位论文",
+    "en": "University of Cologne Faculty of Arts and Humanities Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于科隆大学哲学学院非师范专业本科、硕士和博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for bachelor’s and master’s theses outside teacher training and doctoral dissertations in the Faculty of Arts and Humanities at the University of Cologne."
+  },
+  "reference": {
+    "label": "Philosophische Fakultät Abschlussarbeit guidelines; Promotionsordnung 13 April 2026, Anlage 4",
+    "url": "https://phil-fak.uni-koeln.de/studium/master/masterarbeit"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "description": "Select bachelor’s, master’s or doctoral format.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Subject"
+      },
+      "description": "Exact official subject or degree programme name.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Place and submission date, e.g. Köln, 12. Dezember 2026.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Student number for the bachelor’s or master’s title page."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Title and full name of the supervisor or first examiner.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Second supervisor"
+      },
+      "description": "Optional title and full name of the second supervisor."
+    },
+    "birthdate": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期",
+        "en": "Date of birth"
+      },
+      "description": "Date of birth for doctoral title page."
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Place of birth"
+      },
+      "description": "City/country of birth for doctoral title page."
+    },
+    "prior_attempt": {
+      "type": "string",
+      "label": {
+        "zh": "既往博士申请",
+        "en": "Prior doctoral attempts"
+      },
+      "description": "Choose the true prior doctoral examination status; leave unspecified until known.",
+      "options": [
+        "none",
+        "success",
+        "failed",
+        "ongoing"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "success": {
+          "zh": "已成功",
+          "en": "Successful"
+        },
+        "failed": {
+          "zh": "未成功",
+          "en": "Unsuccessful"
+        },
+        "ongoing": {
+          "zh": "尚未结束",
+          "en": "Ongoing"
+        }
+      }
+    },
+    "ai_used": {
+      "type": "string",
+      "label": {
+        "zh": "使用人工智能",
+        "en": "AI use"
+      },
+      "description": "Indicate whether AI applications were used in the dissertation.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "ai_agreed": {
+      "type": "string",
+      "label": {
+        "zh": "导师同意",
+        "en": "Supervisor agreement"
+      },
+      "description": "Indicate whether AI use was agreed with the supervisors.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "second_advisor",
+      "birthdate",
+      "birthplace",
+      "submission_date",
+      "prior_attempt",
+      "ai_used",
+      "ai_agreed"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "ai-documentation",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "declaration",
+    "ai-documentation",
+    "biography"
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "id": "claude-bernard-lyon-1-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "name": {
+    "zh": "里昂第一大学博士学位论文",
+    "en": "Claude Bernard Lyon 1 University Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于克洛德·贝尔纳里昂第一大学法文及联合培养博士学位论文。OniScholar 非官方模板。",
+    "en": "For French-language doctoral theses and international cotutelle at Claude Bernard Lyon 1 University. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "2026-08-26 BU mandatory ordinary and cotutelle title-page Word models; current thesis preparation page and University of Lyon doctoral guide",
+    "url": "https://portaildoc.univ-lyon1.fr/les-services/deposer-sa-these-ou-son-memoire/page-de-titre-de-these-lyon-1"
+  },
+  "params": {
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter the name of the doctoral school, e.g. École doctorale d’histoire.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Laboratory"
+      },
+      "description": "Enter the laboratory name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Enter the official doctoral discipline.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner university"
+      },
+      "description": "Enter the official co-awarding institution only for a cotutelle."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the full defense date, e.g. 18 décembre 2026.",
+      "setup": true
+    },
+    "author_name": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Enter the first name and surname in capitals, if different from the metadata."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury"
+      },
+      "description": "Enter each jury member as Name | academic title and affiliation | role, in official order including supervisors.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the thesis title in English.",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter keywords in English, separated by dashes or commas."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the approved subtitle, if applicable."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose a single or expanded line spacing.",
+      "setup": true,
+      "options": [
+        "1.0",
+        "1.5",
+        "2.0"
+      ],
+      "default": "1.5",
+      "optionLabels": {
+        "1.0": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2.0": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "accreditation": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院编号",
+        "en": "Doctoral school number"
+      },
+      "description": "Enter the official accreditation number, e.g. ED 512.",
+      "setup": true
+    },
+    "defense_mode": {
+      "type": "string",
+      "label": {
+        "zh": "答辩方式",
+        "en": "Defense mode"
+      },
+      "description": "Choose public or closed-door defense.",
+      "options": [
+        "public",
+        "closed"
+      ],
+      "default": "public",
+      "optionLabels": {
+        "public": {
+          "zh": "公开",
+          "en": "Public"
+        },
+        "closed": {
+          "zh": "非公开",
+          "en": "Closed-door"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "jury",
+      "author_name"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

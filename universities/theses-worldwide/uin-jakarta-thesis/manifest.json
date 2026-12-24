@@ -1,0 +1,188 @@
+{
+  "id": "uin-jakarta-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "chicago-notes-bibliography",
+  "name": {
+    "zh": "雅加达国立伊斯兰大学学位论文",
+    "en": "UIN Syarif Hidayatullah Jakarta Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于雅加达国立伊斯兰大学教育学院本科学位论文和研究生院硕博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for FITK undergraduate theses and SPs master’s or doctoral theses at UIN Syarif Hidayatullah Jakarta."
+  },
+  "reference": {
+    "label": "FITK Pedoman Skripsi 2019 and Pedoman Tugas Akhir rev. 2024; SPs Pedoman Penulisan Makalah, Tesis dan Disertasi 2024",
+    "url": "https://asset.uinjkt.ac.id/uploads/UTPtOVYX/2024/12/pedoman-penulisan-2024-spsuinjkt-ok.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Choose FITK undergraduate or SPs master’s or doctoral degree.",
+      "setup": true,
+      "default": "S2",
+      "options": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "optionLabels": {
+        "S1": {
+          "zh": "本科",
+          "en": "Bachelor’s"
+        },
+        "S2": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "S3": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the student identification number (NIM).",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official program name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the completion year, e.g. 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter supervisor names and titles, one per line.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree, e.g. Sarjana Pendidikan.",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter the signing city, e.g. Jakarta."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English translation of the research title for Summary."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Examiners"
+      },
+      "description": "Enter the committee chair first, then other examiners, one per line."
+    },
+    "year_hijri": {
+      "type": "string",
+      "label": {
+        "zh": "伊历年份",
+        "en": "Hijri year"
+      },
+      "description": "Enter the Hijri year alongside Gregorian year, e.g. 1448 H.",
+      "setup": true
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿拉伯文题名",
+        "en": "Arabic title"
+      },
+      "description": "Enter the Arabic title for the graduate Arabic abstract."
+    },
+    "keywords_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿拉伯文关键词",
+        "en": "Arabic keywords"
+      },
+      "description": "Enter four or five Arabic keywords, separated by commas."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "cover-art",
+    "acknowledgements",
+    "originality",
+    "plagiarism",
+    "approval",
+    "examination",
+    "abstract",
+    "abstract-ar",
+    "abstract-en",
+    "transliteration",
+    "symbols",
+    "body",
+    "bibliography",
+    "glossary",
+    "index",
+    "vita",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "approval_date",
+      "committee"
+    ],
+    "privateSlots": [
+      "approval",
+      "originality",
+      "acknowledgements",
+      "examination",
+      "plagiarism",
+      "vita"
+    ]
+  }
+}

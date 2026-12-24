@@ -1,0 +1,295 @@
+{
+  "id": "unive-dfbc-thesis",
+  "name": {
+    "zh": "威尼斯卡福斯卡里大学哲学与文化遗产学位论文",
+    "en": "Ca' Foscari University of Venice Philosophy and Cultural Heritage Thesis"
+  },
+  "description": {
+    "zh": "威尼斯卡福斯卡里大学哲学与文化遗产系本硕学位论文及校级博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Ca' Foscari University of Venice DFBC bachelor and master theses and university doctoral theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "DFBC bachelor and master formatting guides (linked 2026 programme regulations); 2026 official thesis cover and PhD Graphic Design",
+    "url": "https://www.unive.it/web/fileadmin/user_upload/cdl/ft4/doc/FT4-Linee-guida-formattazione-bibliografia-elaborato-finale.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "pnrr-brand",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography",
+    "sitografia"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select bachelor, master or doctoral thesis.",
+      "setup": true,
+      "default": "magistrale",
+      "options": [
+        "laurea",
+        "magistrale",
+        "dottorato"
+      ],
+      "optionLabels": {
+        "laurea": {
+          "zh": "本科",
+          "en": "Laurea triennale"
+        },
+        "magistrale": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        },
+        "dottorato": {
+          "zh": "博士",
+          "en": "Dottorato di ricerca"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree program"
+      },
+      "description": "Enter the official degree or research programme name.",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter name and title, e.g. Prof.ssa Maria Rossi.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter co-supervisor if assigned."
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter academic year or doctoral start–end years, e.g. 2023/2024 – 2025/2026.",
+      "setup": true
+    },
+    "cycle": {
+      "type": "string",
+      "label": {
+        "zh": "博士届次",
+        "en": "Doctoral cycle"
+      },
+      "description": "Enter the doctoral cycle, e.g. XXXIX."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter an optional subtitle."
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Document language"
+      },
+      "description": "Use English if authorised by your programme.",
+      "default": "it",
+      "options": [
+        "it",
+        "en"
+      ],
+      "optionLabels": {
+        "it": {
+          "zh": "意大利语",
+          "en": "Italiano"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "coordinator": {
+      "type": "string",
+      "label": {
+        "zh": "博士协调人",
+        "en": "Coordinator"
+      },
+      "description": "Enter the PhD programme coordinator.",
+      "setup": false
+    },
+    "cotutelle": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养高校",
+        "en": "Joint university"
+      },
+      "description": "Enter the foreign co-tutelle university name if applicable.",
+      "setup": false
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the student registration number, e.g. 123456.",
+      "setup": true,
+      "default": ""
+    },
+    "joint_degree": {
+      "type": "string",
+      "label": {
+        "zh": "联合学位",
+        "en": "Joint degree"
+      },
+      "description": "Select double or joint degree when required.",
+      "setup": true,
+      "default": "none",
+      "options": [
+        "none",
+        "double",
+        "joint"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "double": {
+          "zh": "双学位",
+          "en": "Double degree"
+        },
+        "joint": {
+          "zh": "联合学位",
+          "en": "Joint degree"
+        }
+      }
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "合作高校",
+        "en": "Partner university"
+      },
+      "description": "Enter official partner university and programme name.",
+      "setup": false,
+      "default": ""
+    },
+    "foreign_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "外方导师",
+        "en": "Partner supervisor"
+      },
+      "description": "Enter partner university supervisor and institution.",
+      "setup": false,
+      "default": ""
+    },
+    "mobility_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "交流导师",
+        "en": "Mobility supervisor"
+      },
+      "description": "Enter supervisor for work carried out abroad.",
+      "setup": false,
+      "default": ""
+    },
+    "ssd": {
+      "type": "string",
+      "label": {
+        "zh": "学科代码",
+        "en": "Discipline code"
+      },
+      "description": "Enter research disciplinary code, e.g. SPS/07.",
+      "setup": false,
+      "default": ""
+    },
+    "pnrr": {
+      "type": "string",
+      "label": {
+        "zh": "资助类型",
+        "en": "PNRR funding"
+      },
+      "description": "Select the specific PNRR investment for a funded PhD; none for other degrees.",
+      "setup": false,
+      "default": "none",
+      "options": [
+        "none",
+        "3.4",
+        "4.1",
+        "3.3"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "3.4": {
+          "zh": "M4C1 投资3.4",
+          "en": "M4C1 Investment 3.4"
+        },
+        "4.1": {
+          "zh": "M4C1 投资4.1",
+          "en": "M4C1 Investment 4.1"
+        },
+        "3.3": {
+          "zh": "M4C2 投资3.3",
+          "en": "M4C2 Investment 3.3"
+        }
+      }
+    },
+    "cup": {
+      "type": "string",
+      "label": {
+        "zh": "项目代码",
+        "en": "CUP code"
+      },
+      "description": "Enter the official project CUP code.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "student_id",
+      "coordinator",
+      "foreign_supervisor",
+      "mobility_supervisor",
+      "cup"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "pnrr-brand",
+      "acknowledgements"
+    ]
+  }
+}

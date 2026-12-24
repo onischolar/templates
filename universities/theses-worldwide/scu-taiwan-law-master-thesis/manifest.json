@@ -1,0 +1,181 @@
+{
+  "id": "scu-taiwan-law-master-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "chicago-notes-bibliography",
+  "name": {
+    "zh": "東吳大學法律專業及在職碩士論文",
+    "en": "Soochow University Professional and In-service Law Master’s Thesis"
+  },
+  "description": {
+    "zh": "適用於東吳大學法學院法律專業碩士班及碩士在職專班論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for professional and in-service law master’s theses at Soochow University (Taiwan)."
+  },
+  "reference": {
+    "label": "東吳大學法律學系115學年度碩士在職專班畢業流程手冊（2026.06.10）",
+    "url": "https://rapi.owncoding.com/api/file/3fc38g9b/tw1kdgi7a6.pdf?download=1"
+  },
+  "params": {
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name and degree or title.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the other language."
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "For English theses, enter Chinese keywords separated by Chinese list commas."
+    },
+    "output-mode": {
+      "type": "string",
+      "label": {
+        "zh": "輸出用途",
+        "en": "Output type"
+      },
+      "description": "Choose electronic thesis or printed submission. Paper includes the supplied signed copyright authorization.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子論文",
+          "en": "Electronic thesis"
+        },
+        "print": {
+          "zh": "紙本論文",
+          "en": "Printed thesis"
+        }
+      }
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Publication month"
+      },
+      "description": "Enter the publication month as YYYY-MM, e.g. 2026-06.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "學制",
+        "en": "Program"
+      },
+      "description": "Choose professional law or in-service master’s program.",
+      "setup": true,
+      "default": "inservice",
+      "options": [
+        "inservice",
+        "professional"
+      ],
+      "optionLabels": {
+        "inservice": {
+          "zh": "碩士在職專班",
+          "en": "In-service master’s"
+        },
+        "professional": {
+          "zh": "法律專業碩士班",
+          "en": "Professional law master’s"
+        }
+      }
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "組別",
+        "en": "Group"
+      },
+      "description": "Enter the official in-service law group, including the final group designation."
+    },
+    "submission-stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件階段",
+        "en": "Submission stage"
+      },
+      "description": "Choose final thesis or oral defense copy.",
+      "setup": true,
+      "default": "final",
+      "options": [
+        "final",
+        "oral"
+      ],
+      "optionLabels": {
+        "final": {
+          "zh": "正式論文",
+          "en": "Final thesis"
+        },
+        "oral": {
+          "zh": "口試本",
+          "en": "Oral defense copy"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "watermark",
+    "authorization",
+    "approval",
+    "copyright",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation"
+    ],
+    "privateSlots": [
+      "authorization",
+      "approval",
+      "acknowledgements",
+      "copyright"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

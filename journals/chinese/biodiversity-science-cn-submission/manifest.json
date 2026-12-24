@@ -1,0 +1,146 @@
+{
+  "id": "biodiversity-science-cn-submission",
+  "name": {
+    "zh": "《生物多样性》投稿稿",
+    "en": "Biodiversity Science Submission"
+  },
+  "description": {
+    "zh": "适用于《生物多样性》中文研究报告、综述及数据论文投稿。",
+    "en": "For Chinese research, review and data manuscripts submitted to Biodiversity Science."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《生物多样性》官网撰稿要求及2026-12-04投稿排版格式指南",
+    "url": "https://www.biodiversity-science.net/CN/column/column49.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%94%9F%E7%89%A9%E5%A4%9A%E6%A0%B7%E6%80%A7/%E7%94%9F%E7%89%A9%E5%A4%9A%E6%A0%B7%E6%80%A7.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix"
+  ],
+  "params": {
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "投稿正文须匿名；简要信息独立提交。匿名开关优先。",
+      "default": "review",
+      "options": [
+        "review",
+        "final",
+        "info"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "final": {
+          "zh": "具名留存",
+          "en": "Named retained copy"
+        },
+        "info": {
+          "zh": "简要信息",
+          "en": "Separate author information"
+        }
+      },
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金类型名称及真实编号，不填具体项目题名。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "Funding in English"
+      },
+      "description": "填写Supported by后的真实基金英文名称及编号，按官规首项加the。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "真实通讯作者姓名及联系方式。"
+    },
+    "correspondence_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文通讯作者",
+        "en": "Corresponding author in English"
+      },
+      "description": "填写真实英文姓名与邮箱。"
+    },
+    "cover_letter": {
+      "type": "string",
+      "label": {
+        "zh": "投稿信",
+        "en": "Cover letter"
+      },
+      "description": "填写创新性说明、真实声明、建议审稿人和通讯方式；仅信息页显示。"
+    },
+    "data_statement": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性声明",
+        "en": "Data availability statement"
+      },
+      "description": "填写真实公开数据和访问链接，及相应说明。"
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用声明",
+        "en": "AI use statement"
+      },
+      "description": "如使用AI辅助工具，按官网要求填写真实说明。"
+    },
+    "author_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者分工",
+        "en": "Author contributions"
+      },
+      "description": "按真实署名与分工填写，匿名稿不显示。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献著录校订",
+        "en": "Reference text corrections"
+      },
+      "description": "每行 引文键｜完整真实著录。中文需英文前、中文原文方括号后；按原文校核。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "correspondence",
+      "correspondence_en",
+      "cover_letter",
+      "author_contribution"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

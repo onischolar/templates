@@ -1,0 +1,211 @@
+{
+  "id": "msu-journalism-thesis",
+  "name": {
+    "zh": "莫斯科国立大学新闻学位论文",
+    "en": "Lomonosov Moscow State University Journalism Thesis"
+  },
+  "description": {
+    "zh": "莫斯科国立大学新闻学院本科、硕士及科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Lomonosov Moscow State University journalism bachelor’s, master’s and research degree dissertations."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008-numeric-alphabetical",
+  "reference": {
+    "label": "Faculty of Journalism 2020 BA and 2019 MA manuals, official 2026 BA/MA title pages; council Appendix 8 (2025-06-10), GOST R 7.0.11-2011",
+    "url": "https://www.journ.msu.ru/study/handouts/final-year/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "abbreviations",
+    "glossary",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select bachelor, master, Candidate of Sciences or Doctor of Sciences.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Бакалавриат"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Магистратура"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Кандидат наук (PhD-equivalent)"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Доктор наук"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Select the undergraduate or master’s programme.",
+      "default": "Журналистика",
+      "setup": true,
+      "options": [
+        "Журналистика",
+        "Медиакоммуникации"
+      ],
+      "optionLabels": {
+        "Журналистика": {
+          "zh": "新闻学",
+          "en": "Журналистика"
+        },
+        "Медиакоммуникации": {
+          "zh": "媒体传播",
+          "en": "Медиакоммуникации"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "教研室",
+        "en": "Department"
+      },
+      "description": "Enter department supervising your bachelor’s or master’s work.",
+      "default": "",
+      "setup": true
+    },
+    "course": {
+      "type": "string",
+      "label": {
+        "zh": "年级",
+        "en": "Year of study"
+      },
+      "description": "Enter course year, e.g. 4.",
+      "default": "",
+      "setup": true
+    },
+    "study_mode": {
+      "type": "string",
+      "label": {
+        "zh": "学习形式",
+        "en": "Study mode"
+      },
+      "description": "Select enrolment mode for the undergraduate or master’s title page.",
+      "default": "очного",
+      "setup": false,
+      "options": [
+        "очного",
+        "очно-заочного"
+      ],
+      "optionLabels": {
+        "очного": {
+          "zh": "全日制",
+          "en": "Очное"
+        },
+        "очно-заочного": {
+          "zh": "非全日制",
+          "en": "Очно-заочное"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter full name, degree, academic title, and position.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter year of submission, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "For research degree, enter the faculty on the title page.",
+      "default": "Факультет журналистики",
+      "setup": false
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "学科代码及名称",
+        "en": "Specialty"
+      },
+      "description": "For research degree enter speciality code and name, e.g. 5.9.9 Медиакоммуникации и журналистика.",
+      "default": "",
+      "setup": false
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "学科门类",
+        "en": "Science branch"
+      },
+      "description": "For research degree enter the branch in genitive case, e.g. филологических.",
+      "default": "филологических",
+      "setup": false
+    },
+    "signatures": {
+      "type": "boolean",
+      "label": {
+        "zh": "签名栏",
+        "en": "Signatures"
+      },
+      "default": true,
+      "description": "Show approval and integrity declaration signature lines for BA/MA; sign only after review."
+    },
+    "research_abstract": {
+      "type": "boolean",
+      "label": {
+        "zh": "科研学位摘要",
+        "en": "Research degree abstract"
+      },
+      "description": "Show optional abstract pages in the research-degree manuscript only if permitted by the supervisor.",
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

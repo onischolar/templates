@@ -1,0 +1,108 @@
+{
+  "id": "progress-in-geography-cn-submission",
+  "name": {
+    "zh": "地理科学进展 投稿论文",
+    "en": "Progress in Geography Submission"
+  },
+  "description": {
+    "zh": "适用于《地理科学进展》中文研究论文及综述投稿，支持匿名审稿和具名稿。",
+    "en": "For Chinese research articles and reviews submitted to Progress in Geography, with anonymous and named modes."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《地理科学进展》2021年12月31日现行投稿指南、图表格式要求及2026年第6、8期原刊",
+    "url": "https://www.progressingeography.com/CN/column/item110.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%BA%BA%E6%96%87%E5%9C%B0%E7%90%86/%E4%BA%BA%E6%96%87%E5%9C%B0%E7%90%86.csl",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en",
+    "other"
+  ],
+  "params": {
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "仅填写编辑部分配的真实DOI。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "省部级及以上项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、出生年、性别、籍贯、学位、职称、研究方向、邮箱。"
+    },
+    "corresponding_details": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Correspondence"
+      },
+      "description": "通信作者简介及邮箱。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部确认的真实收稿日期。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revised date"
+      },
+      "description": "编辑部确认的修订日期。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名对应。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "Funding in English"
+      },
+      "description": "填写基金项目真实英文名称与编号。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_details",
+      "received_date",
+      "revised_date",
+      "funding_en"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

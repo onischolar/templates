@@ -38,20 +38,16 @@
     number-align: left, number-clearance: 19pt)
   set heading(numbering: "1.1", supplement: [Section])
   show heading: set text(font: latin-sans, size: 10pt, weight: "bold")
-  show heading: set par(first-line-indent: 0pt, justify: false)
-  show heading: set block(above: 9pt, below: 3pt, sticky: true)
+  show heading.where(level: 1): set par(first-line-indent: 0pt, justify: false)
+  show heading.where(level: 2): set par(first-line-indent: 0pt, justify: false)
+  show heading.where(level: 1): set block(above: 9pt, below: 3pt, sticky: true)
+  show heading.where(level: 2): set block(above: 9pt, below: 3pt, sticky: true)
   show heading.where(depth: 3): it => context {
     let n = if it.numbering != none { [#numbering(it.numbering, ..counter(heading).at(it.location())) ] } else { [] }
     text(font: latin-sans, size: 10pt, style: "italic")[#n#it.body. ]
   }
   show heading.where(depth: 4): it => [#h(10pt)#emph[#it.body.] ]
-  let run(c) = {
-    let carry = false
-    for n in c.at("children", default: (c,)) {
-      if n.func() == heading and n.depth in (3, 4) { parbreak(); n; carry = true }
-      else if not carry or n.func() not in (parbreak, linebreak) { n; carry = false }
-    }
-  }
+
   set enum(numbering: "(1)")
   set math.equation(numbering: "(1)")
   show figure: set par.line(numbering: none)
@@ -112,7 +108,7 @@
       }).join([; ]).]
     }))
   }
-  run(slots.body)
+  oni-run-in-headings(slots.body, levels: (3, 4))
   let data = slots.at(if blind { "data-availability-blind" } else { "data-availability" }, default: [])
   if data != [] { heading(numbering: none, [Data Availability]); data }
   if not blind and slots.at("acknowledgements", default: []) != [] { heading(numbering: none, [Acknowledgments]); slots.acknowledgements }
@@ -123,6 +119,6 @@
   if slots.at("appendix", default: []) != [] {
     set heading(numbering: "A.1")
     counter(heading).update(0)
-    run(slots.appendix)
+    oni-run-in-headings(slots.appendix, levels: (3, 4))
   }
 }

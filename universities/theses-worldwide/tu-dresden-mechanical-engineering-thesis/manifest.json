@@ -1,0 +1,229 @@
+{
+  "id": "tu-dresden-mechanical-engineering-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "德累斯顿工业大学机械工程学位论文",
+    "en": "TU Dresden Mechanical Science and Engineering Thesis"
+  },
+  "description": {
+    "zh": "适用于德累斯顿工业大学机械工程学院劳动科学方向本科、硕士、Diplom 论文及学院博士论文，OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for TU Dresden Mechanical Science and Engineering dissertations and Chair of Ergonomics bachelor’s, master’s and Diplom theses."
+  },
+  "reference": {
+    "label": "Chair of Ergonomics official 8 January 2026 formatting requirements and Word specimen; Faculty doctoral rules of 22 March 2018",
+    "url": "https://tu-dresden.de/ing/maschinenwesen/itla/aiw/studium/ausschreibungen/materialien"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the type of thesis.",
+      "setup": true,
+      "default": "diplom",
+      "options": [
+        "bachelor",
+        "master",
+        "diplom",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "diplom": {
+          "zh": "Diplom",
+          "en": "Diplom"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter your matriculation number.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the university supervisor's name and title.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Second supervisor"
+      },
+      "description": "Enter the other reviewer or supervisor if applicable."
+    },
+    "company": {
+      "type": "string",
+      "label": {
+        "zh": "合作单位",
+        "en": "Partner company"
+      },
+      "description": "Enter the partner company, if applicable."
+    },
+    "company_department": {
+      "type": "string",
+      "label": {
+        "zh": "企业部门",
+        "en": "Company department"
+      },
+      "description": "Enter the partner company's department."
+    },
+    "company_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "企业导师",
+        "en": "Company supervisor"
+      },
+      "description": "Enter the company supervisor if applicable."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the actual date of submission.",
+      "setup": true
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission, e.g. 2026.",
+      "setup": true
+    },
+    "work_period": {
+      "type": "string",
+      "label": {
+        "zh": "研究期间",
+        "en": "Work period"
+      },
+      "description": "Enter the start and end dates of the thesis.",
+      "setup": true
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Subject"
+      },
+      "description": "Enter the subject for a Diplom thesis, e.g. Arbeitsgestaltung.",
+      "setup": true,
+      "default": "Arbeitsgestaltung"
+    },
+    "doctor_degree": {
+      "type": "string",
+      "label": {
+        "zh": "博士学位",
+        "en": "Doctoral degree"
+      },
+      "description": "Select the officially awarded degree.",
+      "default": "ing",
+      "options": [
+        "ing",
+        "phd"
+      ],
+      "optionLabels": {
+        "ing": {
+          "zh": "工学博士",
+          "en": "Dr.-Ing."
+        },
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Ph.D."
+        }
+      }
+    },
+    "publication_stage": {
+      "type": "string",
+      "label": {
+        "zh": "论文状态",
+        "en": "Publication stage"
+      },
+      "description": "Choose submitted or accepted dissertation.",
+      "default": "submitted",
+      "options": [
+        "submitted",
+        "approved"
+      ],
+      "optionLabels": {
+        "submitted": {
+          "zh": "送审",
+          "en": "Submitted"
+        },
+        "approved": {
+          "zh": "获批出版",
+          "en": "Approved for publication"
+        }
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date of the successful defense; used only for the approved version."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Chair"
+      },
+      "description": "Enter the chair of the doctoral examination committee if applicable."
+    },
+    "third_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第三评阅人",
+        "en": "Third reviewer"
+      },
+      "description": "Enter the third reviewer if one was appointed."
+    }
+  },
+  "slotOrder": [
+    "assignment",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "symbols",
+    "formula-symbols",
+    "glossary",
+    "appendix",
+    "ai-documentation",
+    "declaration",
+    "publications",
+    "biography",
+    "contribution"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "marmara-sbe-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa-tr",
+  "name": {
+    "zh": "马尔马拉大学社会科学研究生院学位论文",
+    "en": "Marmara University Graduate School of Social Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于马尔马拉大学社会科学研究生院土耳其语硕士、博士学位论文。外封校徽须自行提供。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses at Marmara University’s Graduate School of Social Sciences. Supply an authorized outer-cover emblem."
+  },
+  "reference": {
+    "label": "Lisansüstü Tez ve Proje Yazım Kılavuzu (2020, revision 2023; current regulations page updated 1 December 2026)",
+    "url": "https://sbe.marmara.edu.tr/dosya/sbe/mevzuat/SBE-yeni_tez_yaz%C4%B1m_k%C4%B1lavuzu.2023.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official department name.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s academic title and full name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the full title for the English abstract.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Enter the actual committee members after the advisor: two for a master’s thesis, four for a doctorate, one per line."
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Program"
+      },
+      "description": "Enter the official program name.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "acknowledgements",
+      "preface"
+    ]
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "preface",
+    "acknowledgements",
+    "abbreviations",
+    "graphs-list",
+    "maps-list",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

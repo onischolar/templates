@@ -1,0 +1,156 @@
+{
+  "id": "yeungnam-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "岭南大学硕士／博士学位论文",
+    "en": "Yeungnam University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国岭南大学韩文硕博学位论文。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s and doctoral theses at Yeungnam University. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Yeungnam University 2026-2 thesis submission notice, Korean and English Instructions for Thesis Author and Aug. 11, 2026 degree guidelines",
+    "url": "https://edu.yu.ac.kr/graduate/community/notice.do?articleNo=231907514&mode=view"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree level.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official graduate department name.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the registered major, if applicable.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter your academic advisor’s name.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month"
+      },
+      "description": "Enter the approved submission month and year, e.g. 2027년 2월.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批年月",
+        "en": "Approval month"
+      },
+      "description": "Enter the approved thesis approval month and year.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title for the final foreign-language abstract.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the official English department name."
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English major"
+      },
+      "description": "Enter the official English major, if different."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English advisor"
+      },
+      "description": "Enter the academic advisor’s English name."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Committee"
+      },
+      "description": "Enter chair and members, one per line; add actual signatures separately."
+    },
+    "acknowledgement_date": {
+      "type": "string",
+      "label": {
+        "zh": "致谢年月",
+        "en": "Acknowledgement date"
+      },
+      "description": "Enter the month and year associated with the acknowledgements, if needed."
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

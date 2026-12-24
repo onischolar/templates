@@ -1,0 +1,241 @@
+{
+  "id": "mirea-graduate-thesis",
+  "name": {
+    "zh": "俄罗斯科技大学（МИРЭА）学位论文",
+    "en": "MIREA Russian Technological University Thesis and Research Dissertation"
+  },
+  "description": {
+    "zh": "俄罗斯科技大学本科、专家学位与科学学位研究论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for MIREA Bachelor and Specialist qualifying works and Candidate/Doctor of Sciences dissertations."
+  },
+  "lang": "ru-RU",
+  "category": "thesis",
+  "citationStyle": "gost-r-7-0-5-2008-numeric",
+  "reference": {
+    "label": "МИРЭА СМКО 7.5.1/03.П.67-19 и 7.5.1/03.П.25-19 (ред. 12.02.2025, опубликованы к выпуску 2026); ГОСТ Р 7.0.11-2011; официальные диссертации МИРЭА 2025",
+    "url": "https://stavropol.mirea.ru/%D0%B2%D1%8B%D0%BF%D1%83%D1%81%D0%BA%D0%BD%D0%B8%D0%BA%D0%B0%D0%BC"
+  },
+  "slotOrder": [
+    "assignment",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "glossary",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select Bachelor, Specialist or the research degree.",
+      "default": "candidate",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "specialist",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "specialist": {
+          "zh": "专家学位",
+          "en": "Specialist"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        }
+      }
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Institute"
+      },
+      "description": "Enter the official institute name for a qualifying work.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the official department name for a qualifying work.",
+      "default": "",
+      "setup": true
+    },
+    "program-code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码",
+        "en": "Programme code"
+      },
+      "description": "Enter the programme or research speciality code.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the full programme or research speciality name.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s name and academic title.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission, e.g. 2026.",
+      "default": "2026",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter the city of submission.",
+      "default": "Москва",
+      "setup": true
+    },
+    "science-branch": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Science branch"
+      },
+      "description": "Enter the Russian genitive branch of science, e.g. технических.",
+      "default": "технических",
+      "setup": true
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Head of department"
+      },
+      "description": "Enter the head of department’s initials and surname.",
+      "default": "",
+      "setup": false
+    },
+    "approval-date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the defence approval date.",
+      "default": "",
+      "setup": false
+    },
+    "student-code": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student code"
+      },
+      "description": "Enter the student’s registration code.",
+      "default": "",
+      "setup": false
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Group"
+      },
+      "description": "Enter the academic group code.",
+      "default": "",
+      "setup": false
+    },
+    "consultant": {
+      "type": "string",
+      "label": {
+        "zh": "顾问",
+        "en": "Consultant"
+      },
+      "description": "Enter the consultant’s name, title and position, if relevant.",
+      "default": "",
+      "setup": false
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "合作单位",
+        "en": "Partner institution"
+      },
+      "description": "Enter the official partner institution if the research is joint.",
+      "default": "",
+      "setup": false
+    },
+    "numbering-scope": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Numbering scope"
+      },
+      "description": "Choose whole-document or chapter numbering.",
+      "default": "chapter",
+      "setup": false,
+      "options": [
+        "chapter",
+        "continuous"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "分章",
+          "en": "Chapter"
+        },
+        "continuous": {
+          "zh": "连续",
+          "en": "Continuous"
+        }
+      }
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "Institute director"
+      },
+      "description": "Enter the institute director’s name for assignment approval.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "class": "thesis"
+}

@@ -1,0 +1,204 @@
+{
+  "id": "hnue-vn-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "vi-VN",
+  "citationStyle": "harvard-cite-them-right-no-et-al",
+  "name": {
+    "zh": "河内师范大学学位论文",
+    "en": "Hanoi National University of Education Thesis"
+  },
+  "description": {
+    "zh": "适用于河内师范大学越语硕士论文及教育学等博士论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Vietnamese master’s and education doctoral theses at Hanoi National University of Education."
+  },
+  "reference": {
+    "label": "K32 (2022–2024) graduate handbook Appendix IV; Decision 530/2022; 2026 defense notice 243; Decision 3468/2021 and 2025 doctoral examples",
+    "url": "https://sdh.hnue.edu.vn/Portals/Legals/638034689592396344-Mot%20so%20dieu%20can%20biet%20danh%20cho%20hoc%20vien%20K32.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select degree. Doctoral numeric references: choose Vietnam Ministry of Education and Training (Tiếng Việt) in citation settings.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        },
+        "doctor": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        }
+      },
+      "default": "master"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the degree major in Vietnamese.",
+      "setup": true
+    },
+    "major_code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码",
+        "en": "Major code"
+      },
+      "description": "Enter official major code.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter submission year.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and full name.",
+      "setup": true
+    },
+    "supervisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter declaration date, for example ngày 24 tháng 12 năm 2026.",
+      "setup": false
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Degree field"
+      },
+      "description": "Enter the degree field, e.g. Khoa học giáo dục.",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Select 13 or 14 point (master regulations allow both).",
+      "setup": true,
+      "options": [
+        "13",
+        "14"
+      ],
+      "default": "13",
+      "optionLabels": {
+        "13": {
+          "zh": "13 磅",
+          "en": "13 pt"
+        },
+        "14": {
+          "zh": "14 磅",
+          "en": "14 pt"
+        }
+      }
+    },
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "提交阶段",
+        "en": "Submission stage"
+      },
+      "description": "Final copy includes signed correction confirmation when required. Draft omits it.",
+      "setup": true,
+      "options": [
+        "draft",
+        "final"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "答辩前",
+          "en": "Before defense"
+        },
+        "final": {
+          "zh": "答辩后",
+          "en": "Final deposit"
+        }
+      },
+      "default": "draft"
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter chair name for the final correction confirmation.",
+      "setup": false
+    },
+    "secretary": {
+      "type": "string",
+      "label": {
+        "zh": "答辩秘书",
+        "en": "Committee secretary"
+      },
+      "description": "Enter committee secretary name for the doctoral confirmation.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "charts",
+    "diagrams",
+    "abstract",
+    "abstract-en",
+    "body",
+    "publications",
+    "bibliography",
+    "appendix",
+    "revision"
+  ],
+  "review": {
+    "privateMeta": [
+      "supervisor",
+      "supervisor2",
+      "declaration_date",
+      "chair",
+      "secretary"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications",
+      "revision"
+    ]
+  }
+}

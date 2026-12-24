@@ -1,0 +1,232 @@
+{
+  "id": "uniroma2-medicine-thesis",
+  "name": {
+    "zh": "罗马第二大学医学学位论文",
+    "en": "Tor Vergata University of Rome Medical Thesis"
+  },
+  "description": {
+    "zh": "罗马第二大学医学与外科学院本科、硕士、一体制及博士学位论文（含生化分子博士专规）。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Tor Vergata Medicine and Surgery theses, including the Biochemistry and Molecular Biology PhD format."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University title-page guide 2023; Medicine L-24 guide 14 Jul 2025; PhD 2026–27 and BMB formatting instructions",
+    "url": "https://psicologia.uniroma2.it/laurea-psicologia/corso-laurea-triennale/laurea-triennale/"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "introduction",
+    "research-aim",
+    "body",
+    "conclusion",
+    "bibliography",
+    "sitografia",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select bachelor, master, single-cycle master or doctoral thesis.",
+      "setup": true,
+      "default": "magistrale",
+      "options": [
+        "laurea",
+        "magistrale",
+        "ciclo_unico",
+        "dottorato"
+      ],
+      "optionLabels": {
+        "laurea": {
+          "zh": "本科",
+          "en": "Laurea triennale"
+        },
+        "magistrale": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        },
+        "dottorato": {
+          "zh": "博士",
+          "en": "Dottorato di ricerca"
+        },
+        "ciclo_unico": {
+          "zh": "一体制硕士",
+          "en": "Laurea magistrale a ciclo unico"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree program"
+      },
+      "description": "Enter your official programme. For Medical Biotechnology, choose Journal of Biological Chemistry in citation settings.",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter name and title, e.g. Prof.ssa Maria Rossi.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter name and title if applicable."
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter the academic year, e.g. 2025–2026.",
+      "setup": true
+    },
+    "cycle": {
+      "type": "string",
+      "label": {
+        "zh": "博士届次",
+        "en": "Doctoral cycle"
+      },
+      "description": "Enter the doctoral cycle, e.g. XXXIX."
+    },
+    "coordinator": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目协调人",
+        "en": "Doctoral coordinator"
+      },
+      "description": "Enter name and title of the doctoral coordinator."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter an optional subtitle."
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Document language"
+      },
+      "description": "Use English if authorised by your programme.",
+      "default": "it",
+      "options": [
+        "it",
+        "en"
+      ],
+      "optionLabels": {
+        "it": {
+          "zh": "意大利语",
+          "en": "Italiano"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter your university registration number.",
+      "default": "",
+      "setup": true
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "论文科目",
+        "en": "Thesis subject"
+      },
+      "description": "Enter the subject if required by your degree programme.",
+      "setup": false
+    },
+    "doctoral_layout": {
+      "type": "string",
+      "label": {
+        "zh": "博士版式",
+        "en": "Doctoral layout"
+      },
+      "description": "Choose BMB for Biochemistry and Molecular Biology; for author-year references and all authors, select eLife in citation settings.",
+      "default": "bmb",
+      "options": [
+        "bmb",
+        "general"
+      ],
+      "optionLabels": {
+        "bmb": {
+          "zh": "生化与分子生物",
+          "en": "BMB PhD"
+        },
+        "general": {
+          "zh": "普通博士",
+          "en": "General PhD"
+        }
+      },
+      "setup": false
+    },
+    "doctoral_paper": {
+      "type": "string",
+      "label": {
+        "zh": "博士纸张",
+        "en": "Doctoral paper"
+      },
+      "description": "BMB permits 17 × 24 cm or A4 with corresponding larger margins.",
+      "default": "b5",
+      "options": [
+        "b5",
+        "a4"
+      ],
+      "optionLabels": {
+        "b5": {
+          "zh": "17×24厘米",
+          "en": "17 × 24 cm"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "coordinator"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "acknowledgements",
+      "vita"
+    ]
+  },
+  "requires": "0.18.4"
+}

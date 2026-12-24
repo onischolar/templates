@@ -33,32 +33,17 @@
   show regex("\S{34,}"): token=>token.text.clusters().chunks(7).map(a=>a.join("")).join(sym.zws)
   set heading(numbering:"1.1.")
   show heading: set text(size:11pt,weight:"bold")
-  show heading: set par(justify:false,first-line-indent:0pt)
-  show heading: set block(above:22pt,below:12pt,sticky:true)
+  show heading.where(level:1): set par(justify:false,first-line-indent:0pt)
+  show heading.where(level:2): set par(justify:false,first-line-indent:0pt)
+  show heading.where(level:3): set par(justify:false,first-line-indent:0pt)
+  show heading.where(level:1): set block(above:22pt,below:12pt,sticky:true)
   show heading.where(level:2): set text(style:"italic")
   show heading.where(level:2): set block(above:20pt,below:7pt)
   show heading.where(level:3): set text(style:"italic",weight:"regular")
   show heading.where(level:3): set block(above:12pt,below:6pt)
-  let run-in(it)=context [
-    #if it.numbering!=none {numbering(it.numbering,..counter(heading).at(it.location()))}
-    #it.body#h(0.45em)
-  ]
-  show heading.where(level:4): run-in
-  show heading.where(level:5): run-in
-  let parts(d)=if d.func() == [].func() {d.children} else {(d,)}
-  let inline(p)=p.func()==heading and p.at("depth",default:1) in (4,5)
-  let run(body)={
-    let i=0; let seq=parts(body)
-    while i < seq.len() {
-      let p=seq.at(i)
-      if inline(p) and i + 1 < seq.len() and seq.at(i + 1).func()==parbreak {
-        let j=i + 2
-        while j < seq.len() and seq.at(j).func() not in (parbreak,heading,figure,table,list,enum,math.equation) {j += 1}
-        block(above:9pt,par([#p #seq.slice(i + 2,j).join()]))
-        i=j
-      } else {p; i += 1}
-    }
-  }
+  show heading.where(level:4): it=>context strong([#if it.numbering!=none{numbering(it.numbering,..counter(heading).at(it.location()));h(.3em)}#it.body#h(.45em)])
+  show heading.where(level:5): it=>context text(weight:"regular",style:"normal",[#if it.numbering!=none{numbering(it.numbering,..counter(heading).at(it.location()));h(.3em)}#it.body#h(.45em)])
+  let parts(d)=if d.func()==[].func(){d.children}else{(d,)}
   set math.equation(numbering:"(1)")
   show ref: it=>context {
     let e=it.element
@@ -146,7 +131,7 @@
     ])
     counter(footnote).update(0)
   }
-  run(slots.body)
+  oni-run-in-headings(slots.body)
   for (lbl,k,ok) in (
     ([Acknowledgements],"acknowledgements",named),
     ([Disclosure statement],"competing-interests",true),

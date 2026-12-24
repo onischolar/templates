@@ -1,0 +1,95 @@
+{
+  "id": "china-cancer-cn-submission",
+  "name": {
+    "zh": "《中国肿瘤》投稿稿",
+    "en": "China Cancer Submission"
+  },
+  "description": {
+    "zh": "适用于《中国肿瘤》论著、研究进展与综述投稿。",
+    "en": "For original research and review manuscripts submitted to China Cancer."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《中国肿瘤》稿约·2026（官网HTTP原件）及2026年第12期新版著录通知",
+    "url": "https://www.cqvip.com/doc/journal/7205044016"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名相符，中文题名宜不超过20字。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目全称及编号，显示在首页脚注。"
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "真实通信作者姓名及邮箱。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      }
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethical approval"
+      },
+      "description": "真实伦理审批信息及编号。"
+    },
+    "reference_translation": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献英译",
+        "en": "Reference translation"
+      },
+      "description": "每行 引文键｜真实完整英文著录，共用原编号。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献校订",
+        "en": "Reference text corrections"
+      },
+      "description": "每行 引文键｜真实完整原文著录，保留自动引用。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "corresponding_author",
+      "ethics"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

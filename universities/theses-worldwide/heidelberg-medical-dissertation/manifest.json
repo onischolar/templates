@@ -1,0 +1,178 @@
+{
+  "id": "heidelberg-medical-dissertation",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "heidelberg-university-faculty-of-medicine",
+  "name": {
+    "zh": "海德堡大学医学部博士学位论文",
+    "en": "Heidelberg University Faculty of Medicine Dissertation"
+  },
+  "description": {
+    "zh": "适用于海德堡大学医学部医学、牙医学和人类科学博士学位论文，OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Heidelberg University Faculty of Medicine Dr. med., Dr. med. dent. and Dr. sc. hum. dissertations."
+  },
+  "reference": {
+    "label": "Richtlinien für die Abfassung der Dissertationsschrift, Version 2.5, gültig ab 01.11.2026",
+    "url": "https://www.medizinische-fakultaet-hd.uni-heidelberg.de/fileadmin/medizinische_fakultaet/Dekanat/Promotion/Dr_sc_hum/2026_10_02_Abfassungsrichtlinien_Version_2_5.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "博士学位",
+        "en": "Degree"
+      },
+      "description": "Choose your doctoral degree.",
+      "setup": true,
+      "default": "med",
+      "options": [
+        "med",
+        "dent",
+        "hum"
+      ],
+      "optionLabels": {
+        "med": {
+          "zh": "医学博士",
+          "en": "Dr. med."
+        },
+        "dent": {
+          "zh": "牙医学博士",
+          "en": "Dr. med. dent."
+        },
+        "hum": {
+          "zh": "人类科学博士",
+          "en": "Dr. sc. hum."
+        }
+      }
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "所属机构",
+        "en": "Institution"
+      },
+      "description": "Enter the official institute or clinic name, e.g. Institut für Medizinische Informatik.",
+      "setup": true
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "机构主任",
+        "en": "Director"
+      },
+      "description": "Enter the director’s full academic title and name.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "科室",
+        "en": "Department"
+      },
+      "description": "Enter the official department or clinic, if applicable.",
+      "setup": false
+    },
+    "department_director": {
+      "type": "string",
+      "label": {
+        "zh": "科室主任",
+        "en": "Department director"
+      },
+      "description": "Enter the director’s full academic title and name, if applicable.",
+      "setup": false
+    },
+    "cooperation": {
+      "type": "string",
+      "label": {
+        "zh": "合作机构",
+        "en": "Cooperating institution"
+      },
+      "description": "Enter any cooperating institution and its director.",
+      "setup": false
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Place of birth"
+      },
+      "description": "Enter your place of birth; for places outside Germany include the country.",
+      "setup": true
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Enter the year of submission to the faculty, e.g. 2026.",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Enter the Dean’s full academic title and name.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the doctoral supervisor’s full academic title and name.",
+      "setup": true
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具使用",
+        "en": "AI tools used"
+      },
+      "description": "Select whether you used AI tools, then fill the corresponding declaration and documentation.",
+      "setup": true,
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      }
+    },
+    "figure_lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure and table lists"
+      },
+      "description": "Choose whether to include the optional lists before the main text.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不包含",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "包含",
+          "en": "Include"
+        }
+      }
+    }
+  }
+}

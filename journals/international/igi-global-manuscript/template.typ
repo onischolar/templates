@@ -36,13 +36,6 @@
  show heading.where(level:5):it=>[#strong[#emph[#it.body.]]#h(.35em)]
  let major(b)=heading(level:1,numbering:none,b)
  show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none {link(r.target,r.element.body)}else{r}
- let body-runin(body)={
-  let pending=false
-  for p in (if body.func()==[].func(){body.children}else{(body,)}){
-   if pending and p.func()==parbreak{[ ]}else{p}
-   pending=p.func()==heading and p.at("depth",default:1) in (4,5)
-  }
- }
  set figure(numbering:"1",gap:12pt)
  set figure.caption(position:top)
  show figure.caption:c=>block(width:100%,sticky:true,align(left,{
@@ -110,7 +103,7 @@
  }
  if hasmain{
   pagebreak(weak:true)
-  if has("body"){major(title);body-runin(slots.body)}
+  if has("body"){major(title);oni-run-in-headings(slots.body)}
   for (label,k) in (([Ethics],"ethics"),([Consent],"consent"),([Data Availability],"data-availability"),([Code Availability],"code-availability")){
    if has(k){major(label);slots.at(k)}
   }
@@ -129,6 +122,6 @@
    if has("additional-reading"){major[Additional Reading];slots.at("additional-reading")}
    if has("key-terms"){major[Key Terms and Definitions];slots.at("key-terms")}
   }
-  if has("appendix"){pagebreak(weak:true);major[Appendix];body-runin(slots.appendix)}
+  if has("appendix"){pagebreak(weak:true);major[Appendix];oni-run-in-headings(slots.appendix)}
  }
 }

@@ -1,0 +1,167 @@
+{
+  "id": "itb-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "institut-teknologi-bandung-sekolah-pascasarjana",
+  "name": {
+    "zh": "万隆理工学院学位论文（地质工程本科及研究生）",
+    "en": "Institut Teknologi Bandung Thesis and Dissertation (Graduate and Geology Undergraduate)"
+  },
+  "description": {
+    "zh": "适用于万隆理工学院研究生及沿用研究生院格式的地质工程本科毕业论文。OniScholar 非官方模板；校徽自行提供获准文件。",
+    "en": "Unofficial template by OniScholar for ITB graduate theses and geology bachelor theses using the graduate-school format. Supply an authorized logo."
+  },
+  "reference": {
+    "label": "Pedoman Penulisan Tesis Magister dan Disertasi Doktor, April 2016; Petunjuk Teknis Mei 2019",
+    "url": "https://multisite.itb.ac.id/sps/pedoman-tesis-dan-disertasi/"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree type"
+      },
+      "description": "Select the graduate degree or geology undergraduate final thesis.",
+      "setup": true,
+      "options": [
+        "Tugas Akhir A",
+        "Tugas Akhir B",
+        "Tesis",
+        "Disertasi"
+      ],
+      "optionLabels": {
+        "Tesis": {
+          "zh": "硕士",
+          "en": "Master thesis"
+        },
+        "Disertasi": {
+          "zh": "博士",
+          "en": "Dissertation"
+        },
+        "Tugas Akhir A": {
+          "zh": "本科 A",
+          "en": "Bachelor final thesis A"
+        },
+        "Tugas Akhir B": {
+          "zh": "本科 B",
+          "en": "Bachelor final thesis B"
+        }
+      },
+      "default": "Tesis"
+    },
+    "printing": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Printing"
+      },
+      "description": "Double-sided by default; single-sided if the bound thesis is sufficiently thin.",
+      "setup": true,
+      "options": [
+        "duplex",
+        "single"
+      ],
+      "optionLabels": {
+        "duplex": {
+          "zh": "双面",
+          "en": "Duplex"
+        },
+        "single": {
+          "zh": "单面",
+          "en": "Single sided"
+        }
+      },
+      "default": "duplex"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Enter the formal program name without the degree prefix.",
+      "setup": true,
+      "default": "Teknik Geologi"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter your university NIM.",
+      "setup": true
+    },
+    "date_month": {
+      "type": "string",
+      "label": {
+        "zh": "完成年月",
+        "en": "Month and year"
+      },
+      "description": "Enter month and year in Indonesian, e.g. Oktober 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor(s)"
+      },
+      "description": "Enter academic titles and names, one per line.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the full English title for the English abstract."
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English program"
+      },
+      "description": "Enter the official English program name."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the genuine approval date."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "approval",
+    "usage",
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "approval_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "usage",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

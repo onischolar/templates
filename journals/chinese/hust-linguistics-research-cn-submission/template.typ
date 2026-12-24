@@ -66,10 +66,6 @@
     else if n.len()==4 {numbering("（1）",n.last())}
     else {numbering("1)",n.last())}
   })
-  let still=state("lr-run-in",false)
-  show parbreak: it=>context {
-    if still.get() {still.update(false);h(.5em)}else{it}
-  }
   show heading: it=>context {
     let top=it.level==1
     let emph=it.level==3
@@ -77,7 +73,7 @@
     let rendered=[#if emph {strong(tag)}else{tag}#h(if top {1em}else{.33em})#it.body]
     let title=text(font:zh-serif,size:if top {14pt}else{10.5pt},rendered)
     if top {align(center,block(above:15.15pt,below:4.55pt,sticky:true,title))}
-    else if emph {still.update(true);title}
+    else if emph {[#title#h(.5em)]}
     else {block(inset:(left:21pt),above:4.55pt,below:4.55pt,sticky:true,title)}
   }
   show quote.where(block:true):q=>block(inset:(left:21pt),above:4.55pt,below:4.55pt,{
@@ -121,7 +117,7 @@
     if codes.len()>0 {pad(x:21pt,block(above:8.8pt,codes.join(h(1em))))}
   }
   v(15.15pt)
-  slots.body
+  oni-run-in-headings(slots.body,levels:(3,))
   if named and "acknowledgements" in slots {section([【附记】]);slots.acknowledgements}
   if "appendix" in slots {section([附录]);slots.appendix}
   if (slots.at("bibliography",default:none) not in (none,[],[ ])) {

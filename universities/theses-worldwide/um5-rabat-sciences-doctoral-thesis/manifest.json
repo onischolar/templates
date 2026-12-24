@@ -1,0 +1,193 @@
+{
+  "id": "um5-rabat-sciences-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-MA",
+  "citationStyle": "elsevier-with-titles",
+  "name": {
+    "zh": "穆罕默德五世大学拉巴特理学院博士学位论文",
+    "en": "Mohammed V University in Rabat Faculty of Sciences Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于穆罕默德五世大学拉巴特理学院科技博士学位论文。OniScholar 非官方模板。",
+    "en": "For doctoral theses in sciences and technologies at the Faculty of Sciences of Mohammed V University in Rabat. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "FSR CeDoc official current cover and abstracts listing (2026); national repository doctoral theses defended 2024 and 2025",
+    "url": "https://fsr.um5.ac.ma/etudiants/cedoc"
+  },
+  "params": {
+    "order_no": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Order number"
+      },
+      "description": "Enter the university’s thesis order number.",
+      "setup": true
+    },
+    "research_center": {
+      "type": "string",
+      "label": {
+        "zh": "研究中心",
+        "en": "Research centre"
+      },
+      "description": "Enter the research centre, if applicable."
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Research structure"
+      },
+      "description": "Enter the official research group or laboratory name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Enter the doctoral discipline, e.g. Informatique.",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialty"
+      },
+      "description": "Enter the doctoral specialty.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the defense date, e.g. 30/06/2026.",
+      "setup": true
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter the academic year, e.g. 2026–2027.",
+      "setup": true
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Jury"
+      },
+      "description": "Enter one member per line as Name | Rank | Institution | Role."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter the English keywords."
+    },
+    "numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Choose continuous or chapter-based numbering as approved by your department.",
+      "default": "chapter",
+      "setup": true,
+      "options": [
+        "chapter",
+        "continuous"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        },
+        "continuous": {
+          "zh": "全文连续",
+          "en": "Continuous"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose standard or compact layout used in published FSR theses.",
+      "default": "standard",
+      "setup": true,
+      "options": [
+        "standard",
+        "compact"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "标准",
+          "en": "Standard"
+        },
+        "compact": {
+          "zh": "紧凑",
+          "en": "Compact"
+        }
+      }
+    },
+    "back_cover": {
+      "type": "string",
+      "label": {
+        "zh": "摘要封底",
+        "en": "Abstract back cover"
+      },
+      "description": "Include the French and English abstracts on an additional back cover.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Omit"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "publications",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "jury"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

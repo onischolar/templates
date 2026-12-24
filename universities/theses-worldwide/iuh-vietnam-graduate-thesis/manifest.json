@@ -1,0 +1,249 @@
+{
+  "id": "iuh-vietnam-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "vi-VN",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "胡志明市工业大学学位论文",
+    "en": "Industrial University of Ho Chi Minh City Thesis"
+  },
+  "description": {
+    "zh": "适用于越南胡志明市工业大学越语硕士论文、应用型硕士项目及博士论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Vietnamese master’s theses, applied master’s projects and doctoral dissertations at IUH."
+  },
+  "reference": {
+    "label": "QĐ 1533/QĐ-ĐHCN, 6 June 2025 Appendix VIII; QĐ 1357/QĐ-ĐHCN, 20 May 2025 Appendix V",
+    "url": "https://ipe.iuh.edu.vn/vi/van-ban-tien-ich/qui-che-quy-dinh/"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose master thesis, applied project, or doctoral dissertation. Use IEEE for technology and APA for economics in citation settings.",
+      "setup": true,
+      "options": [
+        "master",
+        "project",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        },
+        "doctor": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        },
+        "project": {
+          "zh": "硕士项目",
+          "en": "Master project"
+        }
+      },
+      "default": "master"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the degree major in Vietnamese.",
+      "setup": true
+    },
+    "major_code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码",
+        "en": "Major code"
+      },
+      "description": "Enter official major code.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter submission year.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and full name.",
+      "setup": true
+    },
+    "supervisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter declaration date, for example ngày 24 tháng 12 năm 2026.",
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose 13 pt for master or project; doctoral dissertations allow 13 or 14 pt.",
+      "setup": true,
+      "options": [
+        "13",
+        "14"
+      ],
+      "default": "13",
+      "optionLabels": {
+        "13": {
+          "zh": "13 磅",
+          "en": "13 pt"
+        },
+        "14": {
+          "zh": "14 磅",
+          "en": "14 pt"
+        }
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee"
+      },
+      "description": "Enter one name per line, prefixed by role if required.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date of the thesis defense.",
+      "setup": false
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Chair"
+      },
+      "description": "Enter the examination chair name.",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "Dean"
+      },
+      "description": "Enter the dean name or title.",
+      "setup": false
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter student identification number.",
+      "setup": false
+    },
+    "birth_date": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期",
+        "en": "Birth date"
+      },
+      "description": "Enter birth date if required for the assignment page.",
+      "setup": false
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Birthplace"
+      },
+      "description": "Enter place of birth if required for the assignment page.",
+      "setup": false
+    },
+    "assignment_date": {
+      "type": "string",
+      "label": {
+        "zh": "任务日期",
+        "en": "Assignment date"
+      },
+      "description": "Enter the date assigned in the decision.",
+      "setup": false
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      },
+      "description": "Enter the completion date in the decision.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "logo",
+    "assignment",
+    "acknowledgements",
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "highlights",
+    "highlights-en",
+    "abbreviations",
+    "symbols",
+    "body",
+    "publications",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateMeta": [
+      "supervisor",
+      "supervisor2",
+      "declaration_date",
+      "committee",
+      "defense_date",
+      "chair",
+      "dean",
+      "birth_date",
+      "birthplace",
+      "student_id",
+      "assignment_date",
+      "completion_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications",
+      "assignment",
+      "vita"
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "id": "graz-biology-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-AT",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "格拉茨大学生物学学位论文",
+    "en": "University of Graz Biology Thesis"
+  },
+  "description": {
+    "zh": "适用于格拉茨大学生物学本科、硕士及博士学位论文，OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for University of Graz Biology bachelor’s and master’s theses and doctoral dissertations."
+  },
+  "reference": {
+    "label": "Abschlussarbeiten-Vorlage und Begleitschreiben Februar 2024, Institut für Biologie; Richtlinien der Doktoratsschule Biologie 01.01.2025",
+    "url": "https://biologie.uni-graz.at/de/ueber-das-institut/mitarbeiterinnen/studienservice/abschlussarbeiten/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the academic degree type.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "学士",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        }
+      }
+    },
+    "academic_degree": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位",
+        "en": "Academic degree"
+      },
+      "description": "Enter the degree sought, e.g. Master of Science (MSc). Defaults follow the selected degree.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the optional subtitle.",
+      "setup": false
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter your supervisor’s full academic title and name.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "合作导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter your second supervisor, if applicable.",
+      "setup": false
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Enter the submission year, e.g. 2026.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the month and year for a dissertation, e.g. Dezember 2026.",
+      "setup": false
+    },
+    "paragraph_mode": {
+      "type": "string",
+      "label": {
+        "zh": "段落间距",
+        "en": "Paragraph spacing"
+      },
+      "description": "Select the source template’s with-spacing or without-spacing paragraph mode.",
+      "setup": false,
+      "default": "spaced",
+      "options": [
+        "spaced",
+        "continuous"
+      ],
+      "optionLabels": {
+        "spaced": {
+          "zh": "段后间距",
+          "en": "Spacing after"
+        },
+        "continuous": {
+          "zh": "无额外间距",
+          "en": "No extra spacing"
+        }
+      }
+    }
+  }
+}

@@ -69,6 +69,7 @@
   show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.where(kind:table):set figure(supplement:[Table])
   set figure.caption(position:bottom)
+  show figure.where(kind:table): set figure.caption(position:bottom)
   show figure.caption:it=>block(width:100%,{
     set par.line(numbering:none)
     set par(first-line-indent:0pt,justify:false,leading:1.3pt,spacing:1.3pt)

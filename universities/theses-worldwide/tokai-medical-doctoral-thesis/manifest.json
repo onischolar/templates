@@ -1,0 +1,91 @@
+{
+  "id": "tokai-medical-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "elsevier-vancouver-no-et-al",
+  "name": {
+    "zh": "东海大学医学研究科博士论文",
+    "en": "Tokai University Graduate School of Medicine Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于东海大学医学研究科课程博士和论文博士学位论文（日文或英文）。OniScholar 非官方模板。",
+    "en": "For course-based and thesis-based doctorates in medicine at Tokai University, in Japanese or English. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate School of Medicine current doctoral application manuals, June 2026 course doctorate and February 2026 thesis doctorate",
+    "url": "https://www.med.u-tokai.ac.jp/wordpress/wp-content/uploads/2026/06/20260608-6a26065496ec4.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "博士类别",
+        "en": "Doctorate route"
+      },
+      "description": "Choose course-based or thesis-based doctorate.",
+      "setup": true,
+      "default": "course",
+      "options": [
+        "course",
+        "thesis"
+      ],
+      "optionLabels": {
+        "course": {
+          "zh": "课程博士",
+          "en": "Course doctorate"
+        },
+        "thesis": {
+          "zh": "论文博士",
+          "en": "Thesis doctorate"
+        }
+      }
+    },
+    "fiscal_year": {
+      "type": "string",
+      "label": {
+        "zh": "年度",
+        "en": "Fiscal year"
+      },
+      "description": "Enter the Japanese era and year without the year suffix, e.g. Reiwa 8.",
+      "setup": true,
+      "default": "令和8"
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "日文题名",
+        "en": "Japanese title"
+      },
+      "description": "Enter the required Japanese translation of an English thesis title."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Course doctorate: enter the supervisor’s name and academic title in Japanese.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "illustrations",
+    "figure_legends",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

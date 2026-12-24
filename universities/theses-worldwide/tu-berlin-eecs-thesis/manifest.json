@@ -1,0 +1,246 @@
+{
+  "id": "tu-berlin-eecs-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "柏林工业大学电子工程与计算机科学学位论文",
+    "en": "Technische Universität Berlin Electrical Engineering and Computer Science Thesis"
+  },
+  "description": {
+    "zh": "适用于柏林工业大学电子工程与计算机科学学院可扩展软件系统方向本科、硕士论文及学院博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for Scalable Software Systems bachelor’s and master’s theses and Faculty IV doctoral dissertations at Technische Universität Berlin."
+  },
+  "reference": {
+    "label": "TU Berlin Examination Office thesis instructions, April 2024; Faculty IV Scalable Software Systems guidance, September 25, 2026; doctoral regulations consolidated October 2023; library sample, November 2026",
+    "url": "https://www.static.tu.berlin/fileadmin/www/10002026/Vorlagen/Abschlussarbeit_Hinweise_04_2024_final.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose bachelor’s, master’s or doctoral thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Subject"
+      },
+      "description": "Enter your subject or doctoral field, e.g. Erziehungswissenschaften.",
+      "setup": true,
+      "default": "Informatik"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter your matriculation number, e.g. 1234567.",
+      "setup": true
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email"
+      },
+      "description": "Enter your university email address.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "首位评阅人",
+        "en": "First examiner"
+      },
+      "description": "Enter the full name and title of the first examiner.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二评阅人",
+        "en": "Second examiner"
+      },
+      "description": "Enter the full name and title of the second examiner, if applicable.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the date of submission, e.g. 15 December 2026.",
+      "setup": true
+    },
+    "third_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第三评阅人",
+        "en": "Third examiner"
+      },
+      "description": "For doctoral studies, enter the full name and title of the third reviewer."
+    },
+    "doctor_degree": {
+      "type": "string",
+      "label": {
+        "zh": "博士学位",
+        "en": "Doctoral degree"
+      },
+      "description": "Choose the official doctoral degree for your title page.",
+      "default": "ing",
+      "options": [
+        "ing",
+        "nat"
+      ],
+      "optionLabels": {
+        "ing": {
+          "zh": "Dr.-Ing.",
+          "en": "Dr.-Ing."
+        },
+        "nat": {
+          "zh": "Dr. rer. nat.",
+          "en": "Dr. rer. nat."
+        }
+      }
+    },
+    "research_group": {
+      "type": "string",
+      "label": {
+        "zh": "教席",
+        "en": "Research group"
+      },
+      "description": "Enter your research group, e.g. Skalierbare Softwaresysteme.",
+      "default": "Skalierbare Softwaresysteme"
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Committee chair"
+      },
+      "description": "For doctoral publication, enter the full committee chair name and academic title."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date of scientific discussion, e.g. 12. Dezember 2026."
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年份",
+        "en": "Publication year"
+      },
+      "description": "Enter the four-digit publication year, e.g. 2027."
+    },
+    "previous_degree": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Prior degree"
+      },
+      "description": "Enter your previous academic degree abbreviation, e.g. M. Sc."
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Enter your optional ORCID, e.g. 0000-0001-2345-6789."
+    },
+    "publication_stage": {
+      "type": "string",
+      "label": {
+        "zh": "论文状态",
+        "en": "Dissertation stage"
+      },
+      "description": "Choose submitted dissertation or approved publication edition.",
+      "default": "submitted",
+      "options": [
+        "submitted",
+        "approved"
+      ],
+      "optionLabels": {
+        "submitted": {
+          "zh": "送审稿",
+          "en": "Submitted"
+        },
+        "approved": {
+          "zh": "批准出版稿",
+          "en": "Approved"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "email",
+      "advisor",
+      "second_advisor",
+      "third_advisor",
+      "submission_date",
+      "chair",
+      "defense_date",
+      "previous_degree",
+      "orcid",
+      "submission_year"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "declaration",
+      "publications",
+      "contribution",
+      "prior-attempt"
+    ]
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "ai-documentation",
+    "publications",
+    "contribution",
+    "biography",
+    "prior-attempt"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "marine-fisheries-cn-submission",
+  "name": {
+    "zh": "海洋渔业投稿稿",
+    "en": "Marine Fisheries Submission"
+  },
+  "description": {
+    "zh": "适用于《海洋渔业》学术论文投稿，包括中英文图表题、参考文献、文末英文长摘要。",
+    "en": "Research submissions to Marine Fisheries, with bilingual captions, references and an extended English abstract at the end."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "《海洋渔业》征稿简则（2026-11-02）",
+    "url": "https://www.marinefisheries.cn/CN/column/column6.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "必要时填写副标题。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实项目全称和批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、籍贯、民族、职称或学位、专业及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、性别、职称、电子邮箱和电话。"
+    },
+    "conflicts": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "填写实际利益冲突声明。"
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献英译",
+        "en": "Reference translations"
+      },
+      "description": "每行引用键=对应真实英文题录，不含序号；姓全大写，名缩写。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference correction"
+      },
+      "description": "每行引用键=完整真实题录，不含编号。"
+    },
+    "abstract_en_translation": {
+      "type": "string",
+      "label": {
+        "zh": "长摘要中译",
+        "en": "Chinese translation of extended abstract"
+      },
+      "description": "填写英文长摘要对应中译文。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

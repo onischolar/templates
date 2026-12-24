@@ -1,0 +1,155 @@
+{
+  "id": "chinese-journal-of-animal-nutrition-cn-submission",
+  "name": {
+    "zh": "《动物营养学报》投稿稿",
+    "en": "Chinese Journal of Animal Nutrition Submission"
+  },
+  "description": {
+    "zh": "适用于《动物营养学报》研究论文及综述投稿。",
+    "en": "For research and review manuscripts submitted to the Chinese Journal of Animal Nutrition."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《动物营养学报》2026-06-24写作指南及2020-11-12官方论文模板",
+    "url": "https://www.chinajan.com/CN/column/column16.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%9E%97%E4%BA%A7%E5%8C%96%E5%AD%A6%E4%B8%8E%E5%B7%A5%E4%B8%9A/%E6%9E%97%E4%BA%A7%E5%8C%96%E5%AD%A6%E4%B8%8E%E5%B7%A5%E4%B8%9A.csl",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en",
+    "appendix"
+  ],
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "真实项目全称与编号，按国家、省部、地市级排序。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "第一作者真实姓名、出生年、性别、籍贯、职称、学位、研究方向及手机邮箱。"
+    },
+    "corresponding_details": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者简介",
+        "en": "Corresponding author"
+      },
+      "description": "填写通讯作者姓名、职称、导师资格、邮箱及手机号。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的真实日期。"
+    },
+    "reference_translation": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献英文著录",
+        "en": "English reference text"
+      },
+      "description": "每行 引文键｜真实英文著录；中文文献须附原文的英文译录。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献著录校订",
+        "en": "Reference text corrections"
+      },
+      "description": "每行 引文键｜核对后完整著录（不含序号）；仅按真实文献校订。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Classification"
+      },
+      "description": "仅填编辑部已给定的中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按编辑部确认的文献标识码填写，尚未确认留空。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅填写编辑部已正式给定的文章编号。"
+    },
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "description": "研究稿结构摘要；综述不超过4位作者、无同等贡献、至多1位通讯作者。",
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述论文",
+          "en": "Review article"
+        }
+      },
+      "setup": true
+    },
+    "research_experience": {
+      "type": "string",
+      "label": {
+        "zh": "研究经历",
+        "en": "Research experience"
+      },
+      "description": "仅综述填写500字以内真实研究经历、相关课题及论文。"
+    },
+    "corresponding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文通讯作者",
+        "en": "Corresponding author in English"
+      },
+      "description": "英文姓名、职称和真实邮箱；无通讯作者填第一作者。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_details",
+      "received_date",
+      "research_experience",
+      "corresponding_en"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

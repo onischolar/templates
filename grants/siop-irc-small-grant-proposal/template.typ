@@ -25,27 +25,18 @@
   set text(font: font, lang: "en", size: 12pt, fill: black, top-edge: 1em, bottom-edge: 0pt)
   set par(justify: false, leading: 12pt, spacing: 12pt, first-line-indent: (amount: 0.5in, all: true))
   set heading(numbering: none)
-  show heading: set text(size: 12pt, weight: "bold")
-  show heading: set par(first-line-indent: 0pt)
-  show heading: set block(sticky: true, above: 12pt, below: 12pt)
+  show ref: it => {
+   if it.element != none and it.element.func() == heading and it.element.numbering == none { link(it.target, it.element.body) }
+   else { it }
+ }
+ show heading: set text(size: 12pt, weight: "bold")
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)): set par(first-line-indent: 0pt)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)): set block(sticky: true, above: 12pt, below: 12pt)
   show heading.where(level: 1): set align(center)
   show heading.where(level: 2): set align(left)
   show heading.where(level: 3): set text(style: "italic")
-  let run-ins(c) = {
-    let pending = false
-    for p in (if c.func() == [].func() { c.children } else { (c,) }) {
-      if p.func() == heading and p.depth in (4, 5) {
-        if p.depth == 4 { strong[#p.body.] } else { strong(emph[#p.body.]) }
-        h(.3em)
-        pending = true
-      } else if pending and p.func() in (parbreak, [ ].func()) {
-        none
-      } else {
-        p
-        pending = false
-      }
-    }
-  }
+  show heading.where(level:4):hd=>[#strong[#hd.body.]#h(.3em)]
+  show heading.where(level:5):hd=>[#strong(emph[#hd.body.])#h(.3em)]
   show table: set par(first-line-indent: 0pt)
   set table(align: left + top)
   show figure.where(kind: image): set figure.caption(position: top)
@@ -99,8 +90,8 @@
     pagebreak(weak: true)
   }
   heading(title)
-  if has("background") { run-ins(content("background")) }
-  let section(t, k) = if has(k) { heading(t); run-ins(content(k)) }
+  if has("background") { oni-run-in-headings(content("background")) }
+  let section(t, k) = if has(k) { heading(t); oni-run-in-headings(content(k)) }
   section([Method], "body")
   section([Implications for Research and Practice], "implications")
   section([Project Plan], "project-plan")
@@ -129,7 +120,7 @@
     set math.equation(numbering:n=>[(#number(n))])
     if count == 0 {
       heading[Appendix]
-      run-ins(a)
+      oni-run-in-headings(a)
     } else {
       show heading.where(level:1): h => {
         context if ac.get().first()>0 {pagebreak(weak:true);restart()}

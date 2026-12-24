@@ -16,7 +16,7 @@
   let bodyw=dims.w - dims.inside - dims.outside
   let rule(stroke:.45pt+gray)=line(length:100%,stroke:stroke)
   let cover-space=if contemporary {33pt} else if modern and small {37pt} else if modern {26pt} else if medium or small {30pt} else {47pt}
-  let place-of(a)=a.affiliation.split("; ").filter(t=>t!="")
+  let place-of(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(v=>v!="").dedup()
   let addresses=au.map(place-of).flatten().dedup()
   let mail=au.filter(a=>a.at("corresponding",default:false) and a.at("email",default:"")!="")
   let journal=meta.at("journal",default:""); let short=if named {meta.at("short_title",default:meta.title)} else {meta.title}
@@ -75,7 +75,7 @@
     if it.kind == table { block(width:100%,sticky:true,align(left,caption)) } else { block(width:100%,align(left,caption)) }
   }
   let tab-rule=if contemporary {(dash:(.5pt,1.5pt),thickness:.5pt,paint:black)} else {.45pt}
-  set table(inset:(x:3pt,y:3pt),stroke:(_,y)=>(top:if y<=1 {tab-rule}))
+  set table(inset:(x:3pt,y:3pt),stroke:(_,y)=>(top:if y==0 {tab-rule},bottom:if y==0 {tab-rule}))
   show table: it=>context {
     let owner=here(); let ctr=counter("oup-table-notes")
     block(width:100%,breakable:true,stroke:(bottom:tab-rule),{

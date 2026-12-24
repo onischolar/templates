@@ -1,0 +1,163 @@
+{
+  "id": "cote-azur-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "蔚蓝海岸大学博士学位论文",
+    "en": "Université Côte d’Azur Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于法国蔚蓝海岸大学博士及联合培养论文。OniScholar 非官方模板。",
+    "en": "For doctoral and international cotutelle theses at Université Côte d’Azur. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "University doctoral cover guidelines (March 2023, currently linked); 2025 accepted SHAL doctoral thesis",
+    "url": "https://univ-cotedazur.fr/medias/fichier/consignes-presentation-couverture-these-uca_1679654829233-pdf?MEDIA_ID=69519&height=0&width=0"
+  },
+  "params": {
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter the name of the doctoral school, e.g. École doctorale d’histoire.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Laboratory"
+      },
+      "description": "Enter the laboratory name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Enter the official doctoral discipline.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner university"
+      },
+      "description": "Enter the official co-awarding institution only for a cotutelle."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the full defense date, e.g. 18 décembre 2026.",
+      "setup": true
+    },
+    "author_name": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Enter the first name and surname in capitals, if different from the metadata."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury"
+      },
+      "description": "Enter name (surname in capitals) | title and institution | jury role, one member per line."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the thesis title in English.",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter keywords in English, separated by dashes or commas."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the first name followed by surname in capitals.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the first name followed by surname in capitals."
+    },
+    "coencadrant": {
+      "type": "string",
+      "label": {
+        "zh": "共同指导者",
+        "en": "Co-mentor"
+      },
+      "description": "Enter the co-mentor who does not hold an HDR, if applicable."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Enter the French subtitle if the thesis has one."
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题名",
+        "en": "English subtitle"
+      },
+      "description": "Enter an English subtitle if the thesis has one."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "jury",
+      "advisor",
+      "coadvisor",
+      "coencadrant",
+      "author_name"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

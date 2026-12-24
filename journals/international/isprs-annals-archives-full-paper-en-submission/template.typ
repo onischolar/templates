@@ -1,4 +1,4 @@
-#import "/__oni__/prelude.typ": latin-serif
+#import "/__oni__/prelude.typ": latin-serif, oni-run-in-headings
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta: (:),slots: (:))={
@@ -35,7 +35,7 @@
     let label=if it.numbering==none {[]} else {
       [#numbering(it.numbering,..ns)#if ns.len()==1 [.]#h(5pt)]
     }
-    if it.level == 3 { strong(at(label + it.body)) } else { head(label+it.body,level:it.level) }
+    if it.level == 3 { [#strong(at(label + it.body))#h(.35em)] } else { head(label+it.body,level:it.level) }
   }
   set math.equation(numbering:"(1)",number-align:right)
   show math.equation.where(block:true):set block(above:12.12pt,below:12.12pt)
@@ -80,27 +80,8 @@
       slots.abstract
     }
   })
-  let run-in(source) = {
-    let tree = source.fields().at("children",default:())
-    if tree.len() == 0 { source } else {
-      let pending = false
-      for (i,x) in tree.enumerate() {
-        let next = if pending and x.func() == parbreak {
-          tree.slice(i+1).find(y=>repr(y.func()) not in ("context","space"))
-        } else { none }
-        if next != none and repr(next.func()) in ("text","strong","emph","ref","link","styled","sequence") {
-          h(.35em)
-          pending = false
-        }
-        else {
-          x
-          pending = x.func() == heading and x.fields().at("depth",default:1) == 3
-        }
-      }
-    }
-  }
   let body={
-    run-in(slots.body)
+    oni-run-in-headings(slots.body,levels:(3,))
     if not blind and "acknowledgements" in slots {head([Acknowledgements]);slots.acknowledgements}
     if slots.bib_entries.len()>0 {
       head([References])

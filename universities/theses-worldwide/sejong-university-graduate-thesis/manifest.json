@@ -1,0 +1,179 @@
+{
+  "id": "sejong-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "世宗大学硕士／博士学位论文",
+    "en": "Sejong University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国世宗大学韩文硕博学位论文，附英文摘要。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s and doctoral theses at Sejong University, with an English abstract. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Sejong Graduate School official master’s and doctoral thesis manuals, revised 1 September 2017, current 2026-2 notice",
+    "url": "https://graduate.sejong.ac.kr/graduate/academics/GSEI06_04.do"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s or doctoral degree.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official graduate department name.",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "授予学科",
+        "en": "Degree field"
+      },
+      "description": "Enter the Korean degree field, e.g. 교육학 or 공학.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the academic advisor’s name.",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral month"
+      },
+      "description": "Enter the degree conferral month, e.g. 2027년 2월.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批年月",
+        "en": "Approval month"
+      },
+      "description": "Enter the approval month and year, if different from the degree month."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English thesis title.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the approved Korean subtitle, if applicable."
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题",
+        "en": "English subtitle"
+      },
+      "description": "Enter the English subtitle, if applicable."
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the official English department name."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Committee"
+      },
+      "description": "Enter one committee member per line with chair first and advisor last."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter no more than six English keywords, separated by commas."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 170% (minimum) or double line spacing.",
+      "setup": true,
+      "options": [
+        "1.7",
+        "2.0"
+      ],
+      "optionLabels": {
+        "1.7": {
+          "zh": "1.7 倍",
+          "en": "1.7 lines"
+        },
+        "2.0": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "1.7"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract-en",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

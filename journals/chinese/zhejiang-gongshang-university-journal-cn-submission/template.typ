@@ -48,16 +48,12 @@
    else if l.len()==3 {numbering("1.",l.last())}
    else {numbering("(1)",l.last())}
  })
- let inline=state("zjgsu-subheading-inline",false)
- show parbreak:p=>context {
-   if inline.get() {inline.update(false);h(.5em)}else{p}
- }
  show heading:it=>context {
    let d=it.at("depth",default:1)
    let b=[#counter(heading).display(it.numbering)#it.body]
    if d>=3 {
-     inline.update(true)
      if d==3 {text(font:zh-sans,weight:"bold",b)}else{b}
+     h(.5em)
    }
    else {
      set par(first-line-indent:0pt)
@@ -123,12 +119,12 @@
    row([Abstract: ],slots.at("abstract-en",default:none),english:true,size:9pt,indent:15.5pt,head:latin-serif)
    if meta.keywords_en_list.len()>0 {row([Key words: ],meta.keywords_en_list.join("; "),english:true,size:9pt,indent:15.5pt,head:latin-serif)}
  }
- slots.body
+ oni-run-in-headings(slots.body, levels: (3, 4, 5, 6))
  if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
  if (slots.bibliography not in (none,[])) {
    block(sticky:true,above:9pt,below:4.5pt,tx(10.5pt,[参考文献：],font:zh-sans,weight:"bold"))
    set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
    render-bib(slots.at("bib_manual", default: none), leading: 6pt, entry-spacing: 6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt)}
  }
- if "appendix" in slots {section[附录];slots.appendix}
+ if "appendix" in slots {section[附录];oni-run-in-headings(slots.appendix, levels: (3, 4, 5, 6))}
 }

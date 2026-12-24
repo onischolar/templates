@@ -1,4 +1,4 @@
-#import "/__oni__/prelude.typ": latin-serif
+#import "/__oni__/prelude.typ": latin-serif, oni-run-in-headings
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta: (:), slots: (:)) = {
@@ -44,24 +44,11 @@
   set heading(numbering:none)
   show heading:it=>{
     if it.level < 4 {hd(it.body,s:(12pt,10pt,8pt).at(it.level - 1))}
-    else {strong([#it.body.])}
+    else {[#strong([#it.body.])#h(.33em)]}
   }
   show ref:it=>{
     let e=it.element
     if it.form=="normal" and e!=none and e.func()==heading {link(e.location(),e.body)} else {it}
-  }
-  let run-ins(c)={
-    if not c.has("children") {return c}
-    let a=c.children
-    let prev=none
-    let cx=(context []).func()
-    for (i,x) in a.enumerate() {
-      if x.func()==parbreak and prev!=none and prev.func()==heading and prev.depth>=4 {
-        let n=a.slice(i + 1).find(k=>k.func()!=cx and k!=[] and k!=[ ])
-        if n!=none and n.func() in (text,strong,emph,ref,cite,link) {h(.33em)} else {x}
-      } else {x}
-      if x.func()!=cx and x!=[] and x!=[ ] {prev=x}
-    }
   }
   show quote.where(block:true):it=>block(inset:(x:15pt),above:7pt,below:7pt,
     line-text(it.body,s:9pt,p:10.4pt,j:true))
@@ -116,7 +103,7 @@
     if has(get("malay_keywords")) {v(13pt);line-text(emph([#strong[Kata kunci:] #get("malay_keywords")]))}
   }
   v(13.8pt)
-  run-ins(slots.body)
+  oni-run-in-headings(slots.body)
   if not blind and has(get("author_contributions")) {hd([Author contributions]);par(get("author_contributions"))}
   if not blind and ("acknowledgements" in slots or has(get("funding_statement"))) {
     hd([Acknowledgements])
@@ -135,6 +122,6 @@
       pagebreak(weak:true)
       hd([Appendix #counter(heading).display("A") #if it.body!=[] {[ — #it.body]}],s:12pt)
     }
-    slots.appendix
+    oni-run-in-headings(slots.appendix)
   }
 }

@@ -1,0 +1,125 @@
+{
+  "id": "hiroshima-advanced-science-engineering-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "广岛大学先进理工系科学研究科博士及信息科学硕士论文",
+    "en": "Hiroshima University Advanced Science and Engineering Doctoral and Informatics Master's Thesis"
+  },
+  "description": {
+    "zh": "适用于广岛大学先进理工系科学研究科博士及信息科学项目硕士论文，日英双语封面。OniScholar 非官方模板。",
+    "en": "For doctoral dissertations in Advanced Science and Engineering and Informatics and Data Science master’s theses at Hiroshima University. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Graduate School of Advanced Science and Engineering Student Handbook AY2026, pp. 68–69, 123–128, and university repository thesis examples",
+    "url": "https://www.hiroshima-u.ac.jp/system/files/286428/2026%E5%BA%83%E5%A4%A7%E5%85%88%E9%80%B2%E7%90%86%E5%B7%A5%E7%B3%BB%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B6%E7%A7%91%E5%AD%A6%E7%94%9F%E4%BE%BF%E8%A6%A7%EF%BC%88%E6%97%A5%E6%9C%AC%E8%AA%9E%EF%BC%89.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose Informatics master’s or Advanced Science and Engineering doctorate.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "信息科学硕士",
+          "en": "Informatics master’s"
+        },
+        "doctor": {
+          "zh": "先进理工系博士",
+          "en": "Advanced Science and Engineering doctorate"
+        }
+      }
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Enter Japanese title for an English thesis, or English title for a Japanese thesis.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Doctorate: enter degree acquisition month/year. Master: enter submission date, if required.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Master’s only: enter university student number."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Master’s only: enter the supervisor’s name in Japanese."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师名",
+        "en": "Supervisor in English"
+      },
+      "description": "Master’s only: enter the supervisor’s English name."
+    },
+    "roman_name": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "Romanized name"
+      },
+      "description": "Master’s Japanese manuscript: enter your English name for the English cover."
+    },
+    "japanese_name": {
+      "type": "string",
+      "label": {
+        "zh": "日文姓名",
+        "en": "Japanese name"
+      },
+      "description": "Master’s English manuscript: enter your Japanese name, if applicable."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ja",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_en",
+      "roman_name",
+      "japanese_name"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,140 @@
+{
+  "id": "unige-md-dmd-thesis",
+  "category": "thesis",
+  "lang": "fr-CH",
+  "citationStyle": "vancouver",
+  "name": {
+    "zh": "日内瓦大学医学及口腔医学博士论文",
+    "en": "University of Geneva MD and DMD Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于日内瓦大学医学院医学、口腔医学博士学位论文。OniScholar 非官方模板。",
+    "en": "For MD and DMD doctoral theses at the Faculty of Medicine, University of Geneva. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "MD/DMD study regulation August 2013, Art. 8; current 2025–2026 repository theses and university deposit instructions",
+    "url": "https://www.unige.ch/medecine/application/files/6917/0567/3565/DoctoratMedecineAout2013.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "博士类型",
+        "en": "Degree"
+      },
+      "description": "Choose medicine or dental medicine.",
+      "setup": true,
+      "default": "md",
+      "options": [
+        "md",
+        "dmd"
+      ],
+      "optionLabels": {
+        "md": {
+          "zh": "医学博士",
+          "en": "MD – Medicine"
+        },
+        "dmd": {
+          "zh": "口腔医学博士",
+          "en": "DMD – Dental medicine"
+        }
+      }
+    },
+    "section": {
+      "type": "string",
+      "label": {
+        "zh": "学科部",
+        "en": "Section"
+      },
+      "description": "Enter the official faculty section.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学系",
+        "en": "Department"
+      },
+      "description": "Enter the official department.",
+      "setup": true
+    },
+    "service": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Service"
+      },
+      "description": "Enter the clinical service or research unit."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter supervisor names and formal titles.",
+      "setup": true
+    },
+    "origin": {
+      "type": "string",
+      "label": {
+        "zh": "籍贯",
+        "en": "Origin"
+      },
+      "description": "Enter municipality and canton or country of origin.",
+      "setup": true
+    },
+    "thesis_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Thesis number"
+      },
+      "description": "Enter the number assigned on the issued imprimatur, not a provisional number."
+    },
+    "defense_year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of the thesis.",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter the keywords in English."
+    }
+  },
+  "slotOrder": [
+    "imprimatur",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "origin",
+      "thesis_number",
+      "section",
+      "department",
+      "service"
+    ],
+    "privateSlots": [
+      "imprimatur",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

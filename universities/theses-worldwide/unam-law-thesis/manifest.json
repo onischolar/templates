@@ -1,0 +1,256 @@
+{
+  "id": "unam-law-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-MX",
+  "citationStyle": "universidad-nacional-autonoma-de-mexico-instituto-de-investigaciones-juridicas",
+  "name": {
+    "zh": "墨西哥国立自治大学法学学位论文",
+    "en": "National Autonomous University of Mexico Law Thesis"
+  },
+  "description": {
+    "zh": "适用于墨西哥国立自治大学阿卡特兰校区法学本科及法学硕博论文。OniScholar 制作的非官方模板。",
+    "en": "For UNAM FES Acatlán undergraduate law and Law postgraduate theses. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Estándares para la integración de los trabajos de investigación: Ética académica y aparato crítico en el posgrado en Derecho, mayo 2023, ISBN 9786073076302, pp. 28–51; SIICANA instructions and Law cover",
+    "url": "https://posgrado.derecho.unam.mx/manual/EstandaresParaLaIntegracionDeLosTrabajosDeInvestigacion.EticaAcademicaYaparatoCriticoEnElPosgradoEnDerecho2023_07_06.pdf"
+  },
+  "slotOrder": [
+    "university-logo",
+    "faculty-logo",
+    "partner-logo",
+    "declaration",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "bibliography-additional",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree level"
+      },
+      "description": "Choose TFG, TFM or doctoral thesis.",
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Undergraduate TFG"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s TFM"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Official name of the principal tutor, beginning with given names.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同指导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "Additional supervisor or co-supervisor, if applicable.",
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date of submission"
+      },
+      "description": "Location, month and year of exam (undergraduate: location and year).",
+      "default": "",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Separate keywords with semicolons.",
+      "default": ""
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "授予学位",
+        "en": "Degree title"
+      },
+      "description": "Enter the full registered title, e.g. Maestra en Derecho; leave blank to use the selected degree default.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "院校",
+        "en": "Academic entity"
+      },
+      "description": "Faculty or participating entity where studies were undertaken.",
+      "default": "Facultad de Estudios Superiores Acatlán",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "项目名称",
+        "en": "Programme name"
+      },
+      "description": "Official postgraduate programme, if different from default.",
+      "default": "Programa de Posgrado en Derecho",
+      "setup": false
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Knowledge field"
+      },
+      "description": "Optional field of knowledge registered with the programme.",
+      "default": "",
+      "setup": false
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Tutor affiliation"
+      },
+      "description": "Institution where the principal tutor works.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师单位",
+        "en": "Co-tutor affiliation"
+      },
+      "description": "Institution where the second tutor works.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "导师委员会",
+        "en": "Tutor committee"
+      },
+      "description": "One member per line: full name followed by their institutional affiliation.",
+      "default": "",
+      "setup": false
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养校",
+        "en": "Joint programme institution"
+      },
+      "description": "Name of partner university for officially joint postgraduate degree.",
+      "default": "",
+      "setup": false
+    },
+    "work_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Written work type"
+      },
+      "description": "Choose the approved graduation modality.",
+      "default": "tesis",
+      "options": [
+        "tesis",
+        "tesina"
+      ],
+      "optionLabels": {
+        "tesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "tesina": {
+          "zh": "短论文",
+          "en": "Tesina"
+        }
+      },
+      "setup": true
+    },
+    "chapter_style": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Chapter numbering"
+      },
+      "description": "Use decimal or alphanumeric consistently throughout the work.",
+      "default": "decimal",
+      "options": [
+        "decimal",
+        "alphanumeric"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "十进制",
+          "en": "Decimal"
+        },
+        "alphanumeric": {
+          "zh": "字母数字",
+          "en": "Alphanumeric"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text font"
+      },
+      "description": "Use a consistent serif or sans-serif face for the whole manuscript.",
+      "default": "sans",
+      "options": [
+        "sans",
+        "serif"
+      ],
+      "optionLabels": {
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif"
+        },
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        }
+      }
+    }
+  }
+}

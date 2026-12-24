@@ -1,0 +1,237 @@
+{
+  "id": "dankook-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa-6th-edition",
+  "name": {
+    "zh": "檀国大学硕士／博士学位论文",
+    "en": "Dankook University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国檀国大学一般大学院韩文硕博学位论文，含人文社科与理工标题形式。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s and doctoral theses at Dankook University Graduate School. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "대학원 학위논문의 작성지침 (2027년 2월 졸업 안내) / 학위논문작성틀 (2023 Word)",
+    "url": "https://grad.dankook.ac.kr/-99"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s or doctoral thesis format.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official department in Korean.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the supervisor’s name.",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "审查合格年",
+        "en": "Approval year"
+      },
+      "description": "Enter the year the thesis examination was passed, e.g. 2026.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English thesis title.",
+      "setup": true
+    },
+    "heading_scheme": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Heading numbering"
+      },
+      "description": "Select the humanities/sports section system or the science/engineering chapter-based decimals.",
+      "setup": true,
+      "options": [
+        "humanities",
+        "science"
+      ],
+      "optionLabels": {
+        "humanities": {
+          "zh": "人文社科",
+          "en": "Humanities / arts"
+        },
+        "science": {
+          "zh": "理工医",
+          "en": "Science / engineering"
+        }
+      },
+      "default": "humanities"
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the official English department name.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the optional subtitle."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Enter the actual submission date."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审查日期",
+        "en": "Examination date"
+      },
+      "description": "Enter the examination date, e.g. 2026. 12. 15."
+    },
+    "print_cover": {
+      "type": "string",
+      "label": {
+        "zh": "印刷空白衬页",
+        "en": "Printed endpapers"
+      },
+      "description": "Add the official blank endpapers for print binding only.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "电子",
+          "en": "Electronic"
+        },
+        "yes": {
+          "zh": "印刷",
+          "en": "Printed"
+        }
+      },
+      "default": "no"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 160% master format or the department-approved 200% option.",
+      "setup": true,
+      "options": [
+        "1.6",
+        "2.0"
+      ],
+      "optionLabels": {
+        "1.6": {
+          "zh": "160%",
+          "en": "160%"
+        },
+        "2.0": {
+          "zh": "200%",
+          "en": "200%"
+        }
+      },
+      "default": "1.6"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Major"
+      },
+      "description": "Enter the official Korean major name.",
+      "setup": true
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文方向",
+        "en": "Major (EN)"
+      },
+      "description": "Enter the major name in English."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "Advisor (EN)"
+      },
+      "description": "Enter your supervisor’s English name."
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题",
+        "en": "Subtitle (EN)"
+      },
+      "description": "Enter the optional English subtitle."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "index",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

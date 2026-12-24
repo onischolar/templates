@@ -15,22 +15,18 @@
   set page(paper: "us-letter", margin: 1in, numbering: none, header-ascent: 0.5in, footer: none, header: context align(right, counter(page).display("1")))
   set par(justify: false, leading: 15.6pt, spacing: 15.6pt, first-line-indent: (amount: 0.5in, all: true))
   set heading(numbering: none)
-  show heading: set text(size: 12pt, weight: "bold")
-  show heading: set par(first-line-indent: 0pt)
-  show heading: set block(sticky: true, above: 15.6pt, below: 15.6pt)
+  show ref: it => {
+   if it.element != none and it.element.func() == heading and it.element.numbering == none { link(it.target, it.element.body) }
+   else { it }
+ }
+ show heading: set text(size: 12pt, weight: "bold")
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)): set par(first-line-indent: 0pt)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:3)): set block(sticky: true, above: 15.6pt, below: 15.6pt)
   show heading.where(level: 1): set align(center)
   show heading.where(level: 2): set align(left)
   show heading.where(level: 3): set block(inset: (left: 0.5in))
-  let run-ins(c) = {
-    let pending = false
-    for p in (if c.func() == [].func() {c.children} else {(c,)}) {
-      if p.func() == heading and p.depth in (4,5) {
-        if p.depth == 4 { strong[#p.body.] } else { strong(emph[#p.body.]) }
-        h(0.3em); pending = true
-      } else if pending and p.func() in (parbreak,[ ].func()) { none }
-      else {p; pending = false}
-    }
-  }
+  show heading.where(level:4):hd=>[#strong[#hd.body.]#h(.3em)]
+  show heading.where(level:5):hd=>[#strong(emph[#hd.body.])#h(.3em)]
   set table(align: left + top)
   show table.cell: set par(first-line-indent: 0pt)
   show figure.where(kind: table): set figure.caption(position: top)
@@ -68,7 +64,7 @@
     {set par(first-line-indent:0pt); heading(text(weight:"regular",[Abstract])); cover-line(strong(title)); s("abstract"); topic}
     pagebreak(weak:true)
   }
-  let sec(h,k) = if has(k) {heading(h); run-ins(s(k))}
+  let sec(h,k) = if has(k) {heading(h); oni-run-in-headings(s(k))}
   sec([Rationale],"rationale"); sec([Literature Review],"literature"); sec([Research Questions],"questions"); sec([Methodology],"body"); sec([Implications],"implications"); sec([Limitations],"limitations")
   if has("bibliography") and (slots.at("bibliography", default: none) not in (none, [], [ ])) {pagebreak(weak:true); heading[References]; render-bib(s("bibliography"),size:12pt,leading:15.6pt,entry-spacing:15.6pt,hanging-indent:0.5in)}
   let budget-data = m("budget_rows").split("\n").map(str.trim).filter(x=>x!="").map(x=>x.split("|").map(str.trim))
@@ -92,7 +88,7 @@
     if has("budget-explanation") {
       if has("budget") or budget-data.len()>0 {pagebreak(weak:true)}
       heading(level:2)[Explanation of Budget Line Items]
-      run-ins(s("budget-explanation"))
+      oni-run-in-headings(s("budget-explanation"))
     }
   }
   if has("schedule") {

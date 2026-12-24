@@ -1,0 +1,170 @@
+{
+  "id": "paris-saclay-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "name": {
+    "zh": "巴黎萨克雷大学博士学位论文",
+    "en": "Université Paris-Saclay Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于巴黎萨克雷大学法文普通博士及国际联合培养论文。OniScholar 非官方模板。",
+    "en": "For French-language doctoral theses and international cotutelle at Université Paris-Saclay. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Université Paris-Saclay PhD defense guide (December 2026), official cover and summary instructions 2022-10-31, official sample 2023",
+    "url": "https://www.universite-paris-saclay.fr/recherche/doctorat-et-hdr/le-guide-de-la-soutenance-de-doctorat"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English translation of the thesis title.",
+      "setup": true
+    },
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter the school accreditation number, names and acronym.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Specialty"
+      },
+      "description": "Enter the registered doctoral specialty.",
+      "setup": true
+    },
+    "graduate_school": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院",
+        "en": "Graduate School"
+      },
+      "description": "Enter the relevant Graduate School and referring institution.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Research unit"
+      },
+      "description": "Enter the officially registered research unit name.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s name and academic title.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the co-supervisor name and title, if applicable."
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner university"
+      },
+      "description": "Enter the co-awarding institution with French article if applicable, e.g. l’Université de Montréal."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual defense date, e.g. 18 décembre 2026.",
+      "setup": true
+    },
+    "author_name": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Enter the first name and surname in capitals, if different from metadata."
+    },
+    "nnt": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "NNT"
+      },
+      "description": "Enter assigned national thesis number, e.g. 2026UPASA001."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury"
+      },
+      "description": "Enter one voting member per line: name | title and affiliation | role. Chair first."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter 3–6 English keywords separated by commas."
+    },
+    "referrer": {
+      "type": "string",
+      "label": {
+        "zh": "推荐机构",
+        "en": "Referrer"
+      },
+      "description": "Enter the graduate school referring institution, if applicable."
+    },
+    "supervision_notes": {
+      "type": "string",
+      "label": {
+        "zh": "联合指导说明",
+        "en": "Co-supervision details"
+      },
+      "description": "Enter co-supervisor, co-mentor or industrial tutor details, if applicable."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "institutional",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "jury",
+      "author_name",
+      "nnt"
+    ],
+    "privateSlots": [
+      "institutional",
+      "acknowledgements"
+    ]
+  }
+}

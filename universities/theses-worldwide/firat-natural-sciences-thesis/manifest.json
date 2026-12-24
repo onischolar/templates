@@ -1,0 +1,338 @@
+{
+  "id": "firat-natural-sciences-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "菲拉特大学自然科学研究生院学位论文",
+    "en": "Fırat University Graduate School of Natural and Applied Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于菲拉特大学自然科学研究生院采用院方允许IEEE引文规范的土耳其语硕士、博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses using the institute-approved IEEE reference style."
+  },
+  "reference": {
+    "label": "FBE Lisansüstü Tez Yazım Kuralları, 27.09.2019; citation update 09.10.2023",
+    "url": "https://fbe.firat.edu.tr/documentFiles/166926925728.yaz%C4%B1m%20kurallar%C4%B1.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the department name without Anabilim Dalı.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and legal name.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the academic title and name, if any.",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Jury chair"
+      },
+      "description": "Enter Name | University, faculty | Decision, using the official approval wording."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Jury members"
+      },
+      "description": "Enter one member per line as Name | University, faculty | Decision."
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Enter the submission month in Turkish, e.g. NİSAN.",
+      "setup": true
+    },
+    "month_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文月份",
+        "en": "English month"
+      },
+      "description": "Enter the month for the English abstract, e.g. December.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date DD / MM / YYYY.",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Director"
+      },
+      "description": "Enter academic title and legal name.",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English program"
+      },
+      "description": "Enter the graduate program name in English.",
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English supervisor"
+      },
+      "description": "Enter supervisor name and title in English.",
+      "setup": false
+    },
+    "jury_vote": {
+      "type": "string",
+      "label": {
+        "zh": "决议",
+        "en": "Jury decision"
+      },
+      "description": "Select the actual jury outcome.",
+      "setup": false,
+      "options": [
+        "unanimous",
+        "majority"
+      ],
+      "optionLabels": {
+        "unanimous": {
+          "zh": "一致通过",
+          "en": "Unanimous approval"
+        },
+        "majority": {
+          "zh": "多数通过",
+          "en": "Majority approval"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Enter the program only if the department has a separate program.",
+      "setup": true
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English program"
+      },
+      "description": "Enter the English program name if applicable.",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "Enter the funding institution and grant number, if applicable.",
+      "setup": false
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Enter your ORCID.",
+      "setup": false
+    },
+    "submission": {
+      "type": "string",
+      "label": {
+        "zh": "提交阶段",
+        "en": "Submission stage"
+      },
+      "description": "Choose initial submission or final defended thesis.",
+      "setup": true,
+      "options": [
+        "initial",
+        "final"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初次提交",
+          "en": "Initial submission"
+        },
+        "final": {
+          "zh": "答辩后",
+          "en": "Final thesis"
+        }
+      },
+      "default": "final"
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "初次提交日期",
+        "en": "Initial submission date"
+      },
+      "description": "Enter DD.MM.YYYY.",
+      "setup": false
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor affiliation"
+      },
+      "description": "Enter university and faculty.",
+      "setup": false
+    },
+    "coadvisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师单位",
+        "en": "Co-supervisor affiliation"
+      },
+      "description": "Enter university and faculty.",
+      "setup": false
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "院务会日期",
+        "en": "Board approval date"
+      },
+      "description": "Enter the board approval date DD.MM.YYYY.",
+      "setup": false
+    },
+    "main_pages": {
+      "type": "string",
+      "label": {
+        "zh": "正文页数",
+        "en": "Main pages"
+      },
+      "description": "Enter the final page number of the references.",
+      "setup": false
+    },
+    "front_pages": {
+      "type": "string",
+      "label": {
+        "zh": "前置页数",
+        "en": "Front matter pages"
+      },
+      "description": "Enter the last Roman numeral of the preliminary pages.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "advisor_en",
+      "coadvisor",
+      "chair",
+      "committee",
+      "jury_vote",
+      "director",
+      "orcid",
+      "defense_date",
+      "funding",
+      "approval_date",
+      "advisor_affiliation",
+      "coadvisor_affiliation"
+    ],
+    "privateSlots": [
+      "approval",
+      "ethics",
+      "dedication",
+      "acknowledgements",
+      "cv",
+      "vita",
+      "funding"
+    ]
+  },
+  "slotOrder": [
+    "approval",
+    "ethics",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "cv",
+    "vita"
+  ]
+}

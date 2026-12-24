@@ -54,7 +54,7 @@
         if hd.depth==1{row(strong(hd.body),a:center,sticky:true)}
         else if hd.depth==2{row(strong(hd.body),sticky:true)}
         else if hd.depth==3{row(emph(hd.body),sticky:true)}
-        else{row([#h(.5in)#strong(hd.body).],sticky:true)}
+        else{text(weight:"bold",[#hd.body.]); text(weight:"regular")[ ]}
       }
       set footnote.entry(separator:line(length:24%,stroke:.5pt))
       show footnote.entry:set text(size:10pt)
@@ -75,7 +75,7 @@
       })
       set table(stroke:(x,y)=>if y==0{(top:.75pt,bottom:.5pt)}else{none},align:left+top,inset:5pt)
       show table.cell:set par(first-line-indent:0pt,leading:single,spacing:single,justify:false)
-      let runin(body)={
+      let format-notes(body)={
         if "children" not in body.fields(){return body}
         let parts=body.children
         let buf=[]
@@ -93,15 +93,12 @@
             })
             skip=false
           }
-          else if skip and part.func()==parbreak{skip=false}
-          else if part.func()==heading and part.depth>=4 and parts.slice(i+1,calc.min(i+4,parts.len())).any(x=>x.func()==text){
-            buf += strong(part.body + [.]) + [ ]
-            skip=true
-          } else{buf+=part;skip=false}
+          else{buf+=part;skip=false}
         }
         buf
       }
-      if ok(s("body")){runin(s("body"))}
+      show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none {link(r.target,r.element.body)} else {r}
+      if ok(s("body")){oni-run-in-headings(format-notes(s("body")), levels:(4,5))}
       if ok(s("bibliography")){
         pagebreak(weak:true)
         heading(level:1)[References]
@@ -110,7 +107,7 @@
       if ok(s("appendix")){
         pagebreak(weak:true)
         heading(level:1)[Appendix]
-        s("appendix")
+        oni-run-in-headings(s("appendix"), levels:(4,5))
       }
     })
   }

@@ -60,19 +60,16 @@
   set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   face([#face(if p==none{"*"}else{mark-no(p)},6.5pt)#h(.6em)#if p==none{e.note.body}else{clean-note(e.note.body)}],7.5pt)
  }
- let run=state("jae-inline-heading",false)
- let ns=(counter("jae-one"),counter("jae-two"),counter("jae-three"),counter("jae-four"))
  let hfmt=("一、","（一）","1","（1）")
+ set heading(numbering: (..n) => numbering(hfmt.at(calc.min(n.pos().len(),4)-1),n.pos().last()), supplement: [节])
  show heading:item=>{
   let j=calc.min(item.level,4)-1
-  ns.at(j).step()
-  for child in ns.slice(j+1){child.update(0)}
   context {
-   let label=ns.at(j).display(hfmt.at(j))
+   let label=if item.numbering==none {[]} else {numbering(item.numbering,..counter(heading).at(item.location()))}
    let word=[#label#h(.52em)#item.body]
    if j==0{mid(face(word,16pt,font:zh-sans,bold:true),above:13pt,below:7pt)}
    else if j==1{block(width:100%,above:8pt,below:5.5pt,sticky:true,pad(left:21pt,face(word,10.5pt,font:zh-sans,bold:true)))}
-   else{run.update(true);word}
+   else{word;h(.65em)}
   }
  }
  show figure.where(kind:image):set figure(supplement:[图])
@@ -121,7 +118,6 @@
  }
  v(6pt)
  {
-  show parbreak:x=>context {if run.get(){run.update(false);h(.65em)}else{x}}
   show footnote:x=>{
    seq.step()
    context {[#metadata((x.location(),str(seq.get().first()) in cat)) <jae-page-marks>]}
@@ -130,8 +126,8 @@
     if mark!=none{[#text("\u{2060}")#super(mark-no(mark))]}
    }
   }
-  s("body")
-  if ok(s("appendix")){mid(black[附录],above:8pt,below:5pt);s("appendix")}
+  oni-run-in-headings(s("body"), levels: (3, 4, 5, 6))
+  if ok(s("appendix")){mid(black[附录],above:8pt,below:5pt);oni-run-in-headings(s("appendix"), levels: (3, 4, 5, 6))}
  }
  if not meta.is_blind and ok(s("acknowledgements")){par([#black[致谢：]#s("acknowledgements")])}
  if (slots.at("bibliography",default:none) not in (none,[],[ ])){

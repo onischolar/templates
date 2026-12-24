@@ -1,0 +1,91 @@
+{
+  "id": "niigata-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "新潟大学自然科学博士及综合学术硕士论文",
+    "en": "Niigata University Science and Technology Doctorate and Integrated Arts and Sciences Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于新潟大学自然科学研究科博士、原自然科学硕士及2026综合学术研究科硕士论文。OniScholar 非官方模板。",
+    "en": "For Science and Technology doctorates, continuing master’s cohorts, and Integrated Arts and Sciences master’s theses at Niigata University. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "FY2026 Student Handbook (Science and Technology doctorate, pp.71,74), FY2026 Integrated Arts and Sciences master’s p.73 and FY2025 continuing cohort handbook",
+    "url": "https://www.gs.niigata-u.ac.jp/~gsweb/students/pdf/2026handbook.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "description": "Choose the 2026 Integrated Arts master, continuing Science master, or Science doctorate.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "legacy-master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "综合学术硕士",
+          "en": "Integrated Arts and Sciences master"
+        },
+        "legacy-master": {
+          "zh": "自然科学硕士（原学籍）",
+          "en": "Science master (continuing cohort)"
+        },
+        "doctor": {
+          "zh": "自然科学博士",
+          "en": "Science and Technology doctorate"
+        }
+      }
+    },
+    "division": {
+      "type": "string",
+      "label": {
+        "zh": "专攻",
+        "en": "Division"
+      },
+      "description": "Enter the official division name in your manuscript language.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Program"
+      },
+      "description": "2026 Integrated Arts master: enter your program name.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if there is one."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ja",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

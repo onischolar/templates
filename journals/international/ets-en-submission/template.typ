@@ -109,35 +109,16 @@
       set heading(numbering:"1.1.1.")
       show heading:k=>context{
         let n=numbering(k.numbering,..counter(heading).at(k.location()))
-        if k.depth < 3{head([#n #k.body],k.depth)}else{text(weight:"bold",style:"italic")[#n #k.body]}
+        if k.depth < 3{head([#n #k.body],k.depth)}else{text(size:10pt,weight:"bold",style:"italic")[#n #k.body.] + h(.35em)}
       }
-      let parts(c)=if c.has("children"){c.children.map(parts).flatten()}else{(c,)}
-      let run-in(c)={
-        let merge=false
-        for x in parts(c){
-          let f=x.fields()
-          let depth=f.at("level",default:auto)
-          if depth==auto{depth=f.at("depth",default:0)}
-          if x.func()==heading and depth >= 3{
-            parbreak()
-            x
-            if x.body.func()!=text or not x.body.text.ends-with("."){text(weight:"bold",style:"italic")[.]}
-            h(.35em)
-            merge=true
-          }else if merge and (x.func()==parbreak or x.func()==linebreak or x.func()==[ ].func()){}else{
-            x
-            if x.func()!=metadata{merge=false}
-          }
-        }
-      }
-      if present(s("body")){objects(run-in(s("body")))}
+      if present(s("body")){objects(oni-run-in-headings(s("body"),levels:range(3,11)))}
       if final and present(s("acknowledgements")){head([Acknowledgments],1);s("acknowledgements")}
       if present(g("ai_disclosure")){head([Declaration on Generative Artificial Intelligence],1);g("ai_disclosure");parbreak()}
       if slots.at("bib_entries",default:()).len()>0 or present(s("bibliography")){
         head([References],1)
         render-bib(s("bibliography"),size:9pt,leading:3.3pt,hanging-indent:0pt,entry-spacing:9.3pt)
       }
-      if present(s("appendix")){head([Appendix],1);objects(run-in(s("appendix")))}
+      if present(s("appendix")){head([Appendix],1);objects(oni-run-in-headings(s("appendix"),levels:range(3,11)))}
     })
   }
 }

@@ -1,0 +1,212 @@
+{
+  "id": "puc-minas-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "米纳斯天主教大学ABNT硕博士学位论文",
+    "en": "PUC Minas ABNT Master’s Dissertation and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于米纳斯天主教大学采用ABNT规范的硕士和博士学位论文电子稿。OniScholar 制作的非官方模板。",
+    "en": "For electronic master’s dissertations and doctoral theses using the PUC Minas ABNT guidelines. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Sistema Integrado de Bibliotecas PUC Minas, 6th edition (2025), Part 2 NBR 14724:2024, Parts 5–6 NBR 10520:2023, 6023:2025, 6027:2012 and 6024:2012",
+    "url": "https://www.pucminas.br/biblioteca/DocumentoBiblioteca/ABNT-GUIA-COMPLETO-Elaborar-formatar-trabalho-cientifico.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose a master’s dissertation or doctoral thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose the university-permitted serif or sans-serif body and heading font.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线体",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线体",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Graduate program"
+      },
+      "description": "Enter your official graduate program name, e.g. Educação.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Enter the degree title in Portuguese, e.g. Mestre em Educação.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Enter the year of thesis submission, e.g. 2026.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name and academic title.",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "提交城市",
+        "en": "Campus city"
+      },
+      "description": "Enter the campus city where the thesis is submitted.",
+      "setup": true,
+      "default": "Belo Horizonte"
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Enter the area of concentration, if applicable."
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Enter the co-advisor name and title, if applicable."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee"
+      },
+      "description": "Enter each examiner as name | institution; separate entries with semicolons."
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the full defence date, e.g. 24 December 2026."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if any."
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Enter the volume designation if the thesis has several volumes."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords separated by semicolons."
+    },
+    "keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Enter Portuguese keywords separated by semicolons."
+    }
+  },
+  "slotOrder": [
+    "catalogue-card",
+    "errata",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abstract-pt",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "cosupervisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "catalogue-card",
+      "dedication",
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

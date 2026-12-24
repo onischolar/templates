@@ -1,0 +1,419 @@
+{
+  "id": "unesa-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "泗水国立大学学位论文",
+    "en": "Universitas Negeri Surabaya Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于泗水国立大学本科、应用本科、硕士及博士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Universitas Negeri Surabaya academic and applied undergraduate, master’s and doctoral final reports."
+  },
+  "reference": {
+    "label": "Rector Regulation 38/2025, 24 December 2025, Pedoman Tugas Akhir Edisi III (official 2026 publication)",
+    "url": "https://simas.unesa.ac.id/dokumen/lampiran_bukti_kegiatan/3c9bc5257ce93c50a897bf6918a6fb3c.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Choose the official qualification level.",
+      "setup": true,
+      "default": "S1",
+      "options": [
+        "D4",
+        "S1",
+        "S2",
+        "S2 Terapan",
+        "S3",
+        "S3 Terapan"
+      ],
+      "optionLabels": {
+        "D4": {
+          "zh": "应用本科",
+          "en": "Applied bachelor’s"
+        },
+        "S1": {
+          "zh": "本科",
+          "en": "Bachelor’s"
+        },
+        "S2": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "S2 Terapan": {
+          "zh": "应用硕士",
+          "en": "Applied master’s"
+        },
+        "S3": {
+          "zh": "博士",
+          "en": "Doctorate"
+        },
+        "S3 Terapan": {
+          "zh": "应用博士",
+          "en": "Applied doctorate"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the student identification number (NIM).",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official program name.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty or graduate school"
+      },
+      "description": "Enter the faculty or graduate school, including its official designation.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the completion year, e.g. 2026.",
+      "setup": true
+    },
+    "printing": {
+      "type": "string",
+      "label": {
+        "zh": "输出方式",
+        "en": "Output mode"
+      },
+      "description": "Print includes the outer cover and blank separator; electronic starts with the inner cover.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子版",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "印刷版",
+          "en": "Print"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title for the English abstract."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter supervisor names and titles, one per line."
+    },
+    "advisor_id": {
+      "type": "string",
+      "label": {
+        "zh": "导师工号",
+        "en": "Supervisor IDs"
+      },
+      "description": "Enter supervisor NIP numbers, one per line."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Examining committee"
+      },
+      "description": "Enter committee names in the official order, one per line."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual defense date."
+    },
+    "committee_ids": {
+      "type": "string",
+      "label": {
+        "zh": "委员工号",
+        "en": "Committee IDs"
+      },
+      "description": "Enter NIP numbers, one per committee member in the same order."
+    },
+    "work_type": {
+      "type": "string",
+      "label": {
+        "zh": "毕业成果类型",
+        "en": "Final report type"
+      },
+      "description": "Enter the approved final-report form, such as Skripsi, Tesis or Disertasi.",
+      "setup": true
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用情况",
+        "en": "Use of AI"
+      },
+      "description": "Select your actual use of AI. Leave unconfirmed until you can truthfully attest.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "used",
+        "not-used"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未确认",
+          "en": "Not specified"
+        },
+        "used": {
+          "zh": "使用过",
+          "en": "Used AI"
+        },
+        "not-used": {
+          "zh": "未使用",
+          "en": "Did not use AI"
+        }
+      }
+    },
+    "ai_purposes": {
+      "type": "string",
+      "label": {
+        "zh": "其他AI用途",
+        "en": "Other AI use"
+      },
+      "description": "Enter any other actual uses not listed above."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean or director"
+      },
+      "description": "Enter the relevant dean or director name."
+    },
+    "dean_id": {
+      "type": "string",
+      "label": {
+        "zh": "院长编号",
+        "en": "Dean or director ID"
+      },
+      "description": "Enter the NIP number."
+    },
+    "program_head": {
+      "type": "string",
+      "label": {
+        "zh": "专业负责人",
+        "en": "Program coordinator"
+      },
+      "description": "Enter program coordinator name."
+    },
+    "head_id": {
+      "type": "string",
+      "label": {
+        "zh": "负责人编号",
+        "en": "Coordinator ID"
+      },
+      "description": "Enter program coordinator NIP number."
+    },
+    "ai_ideas": {
+      "type": "string",
+      "label": {
+        "zh": "AI辅助构思",
+        "en": "AI for idea exploration"
+      },
+      "description": "Select Yes only if you actually used AI for this purpose.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
+    },
+    "ai_outline": {
+      "type": "string",
+      "label": {
+        "zh": "AI辅助提纲",
+        "en": "AI for outlining"
+      },
+      "description": "Select Yes only if you actually used AI for this purpose.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
+    },
+    "ai_language": {
+      "type": "string",
+      "label": {
+        "zh": "AI辅助语言校对",
+        "en": "AI for language editing"
+      },
+      "description": "Select Yes only if you actually used AI for this purpose.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
+    },
+    "ai_analysis": {
+      "type": "string",
+      "label": {
+        "zh": "AI辅助分析",
+        "en": "AI for analysis/simulation"
+      },
+      "description": "Select Yes only if you actually used AI for this purpose.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
+    },
+    "ai_illustration": {
+      "type": "string",
+      "label": {
+        "zh": "AI辅助制图",
+        "en": "AI for illustration"
+      },
+      "description": "Select Yes only if you actually used AI for this purpose.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-en",
+    "originality",
+    "ai-declaration",
+    "advisor-approval",
+    "approval",
+    "dedication",
+    "motto",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_id",
+      "committee",
+      "committee_ids",
+      "approval_date",
+      "defense_date",
+      "dean",
+      "dean_id",
+      "program_head",
+      "head_id",
+      "ai_use",
+      "ai_purposes",
+      "ai_ideas",
+      "ai_outline",
+      "ai_language",
+      "ai_analysis",
+      "ai_illustration"
+    ],
+    "privateSlots": [
+      "originality",
+      "ai-declaration",
+      "advisor-approval",
+      "approval",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

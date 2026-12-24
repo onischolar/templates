@@ -1,0 +1,238 @@
+{
+  "id": "paris-cite-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "name": {
+    "zh": "巴黎西岱大学博士学位论文",
+    "en": "Université Paris Cité Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于巴黎西岱大学普通、国际联合培养及IPGP博士学位论文。OniScholar 非官方模板。",
+    "en": "For standard, international cotutelle and IPGP doctoral theses at Université Paris Cité. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Université Paris Cité libraries doctoral guide, 2026 update; Doctoral Schools College validated 2025 Word templates",
+    "url": "https://u-paris.libguides.com/thesedoct/rediger"
+  },
+  "params": {
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "培养类型",
+        "en": "Doctoral track"
+      },
+      "description": "Select the university cover variant.",
+      "setup": true,
+      "options": [
+        "standard",
+        "cotutelle",
+        "ipgp"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "普通",
+          "en": "Standard"
+        },
+        "cotutelle": {
+          "zh": "联合培养",
+          "en": "Cotutelle"
+        },
+        "ipgp": {
+          "zh": "地球物理研究所",
+          "en": "IPGP"
+        }
+      },
+      "default": "standard"
+    },
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter the doctoral school number and name.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Laboratory"
+      },
+      "description": "Enter the laboratory number and official name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Specialty"
+      },
+      "description": "Enter the specialty registered for your thesis.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s first name and surname in capitals.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the co-supervisor, if applicable."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the defense date, e.g. 18 décembre 2026.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner institution"
+      },
+      "description": "Enter the co-awarding institution if in a cotutelle."
+    },
+    "author_name": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Enter the author’s first name and surname in capitals, if different from the metadata."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury"
+      },
+      "description": "Enter one member per line: name | position and affiliation | role. Follow the official jury order."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the thesis title in English.",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter the keywords in English, separated by commas."
+    },
+    "defense_visibility": {
+      "type": "string",
+      "label": {
+        "zh": "答辩形式",
+        "en": "Defense visibility"
+      },
+      "description": "Select whether the defense is public or closed.",
+      "setup": true,
+      "options": [
+        "public",
+        "closed"
+      ],
+      "optionLabels": {
+        "public": {
+          "zh": "公开",
+          "en": "Public"
+        },
+        "closed": {
+          "zh": "非公开",
+          "en": "Closed"
+        }
+      },
+      "default": "public"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the permitted single or 1.5 line spacing.",
+      "setup": true,
+      "options": [
+        "1.0",
+        "1.5"
+      ],
+      "optionLabels": {
+        "1.0": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "1.5"
+    },
+    "body_face": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose the recommended sans-serif or the serif face of the official Word sample.",
+      "setup": true,
+      "options": [
+        "sans",
+        "serif"
+      ],
+      "optionLabels": {
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif"
+        },
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        }
+      },
+      "default": "sans"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "warning",
+    "abbreviations",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "jury",
+      "author_name"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "warning"
+    ]
+  }
+}

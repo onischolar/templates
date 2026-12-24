@@ -1,0 +1,162 @@
+{
+  "id": "usherbrooke-education-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-CA",
+  "citationStyle": "universite-de-montreal-apa",
+  "name": {
+    "zh": "舍布鲁克大学教育学院硕士及博士学位论文",
+    "en": "Université de Sherbrooke Faculty of Education Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于舍布鲁克大学教育学院研究型硕士及博士学位论文。OniScholar 非官方模板。",
+    "en": "For research master’s and doctoral theses in the Faculty of Education at Université de Sherbrooke. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Faculty of Education guide, 4th ed. 2009, with June 2021 APA 7 update",
+    "url": "https://www.usherbrooke.ca/fasap/fileadmin/sites/fasap/Etudiants/Documents/Guides_et_normes/GuidePresentation_complet.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose a master’s thesis or doctorate.",
+      "setup": true,
+      "default": "doctor",
+      "options": [
+        "doctor",
+        "master"
+      ],
+      "optionLabels": {
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorat"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Maîtrise"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the official degree programme name.",
+      "setup": true
+    },
+    "deposit_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Deposit date"
+      },
+      "description": "Enter the month and year of final deposit, e.g. décembre 2026.",
+      "setup": true
+    },
+    "french_title": {
+      "type": "string",
+      "label": {
+        "zh": "法语题名",
+        "en": "French title"
+      },
+      "description": "Enter the French title when the manuscript is written in another authorized language."
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter official degree name, e.g. Philosophiae Doctor (Ph. D.).",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter copyright year, e.g. 2026."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Jury members"
+      },
+      "description": "Enter one member per line as Name | Role; final deposit only."
+    },
+    "acceptance_date": {
+      "type": "string",
+      "label": {
+        "zh": "通过日期",
+        "en": "Acceptance date"
+      },
+      "description": "Enter the date confirmed by the faculty; leave blank until approved."
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Enter Volume I or Volume II if required."
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订",
+        "en": "Binding"
+      },
+      "description": "Choose electronic or bound manuscript.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "bound"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子稿",
+          "en": "Electronic"
+        },
+        "bound": {
+          "zh": "装订稿",
+          "en": "Bound"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "resume",
+    "abbreviations",
+    "dedication",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "jury",
+      "acceptance_date"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,226 @@
+{
+  "id": "humboldt-berlin-education-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "柏林洪堡大学文化、社会与教育科学学院学位论文",
+    "en": "Humboldt-Universität zu Berlin Education Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于柏林洪堡大学高校教育研究方向本科、硕士论文及文化、社会与教育科学学院博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for German-language higher education research bachelor’s and master’s theses and Faculty of Humanities and Social Sciences dissertations at Humboldt-Universität zu Berlin."
+  },
+  "reference": {
+    "label": "Higher Education Research academic writing guide (2025), Faculty doctoral regulations AMB 51/2016, 17/2018, 80/2019; consolidated 11 February 2020, Annex 2",
+    "url": "https://www.erziehungswissenschaften.hu-berlin.de/de/hochschulforschung/abschlussarbeiten/leitfaden-fuer-wissenschaftliche-haus-und-abschlussarbeiten.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose bachelor’s, master’s or doctoral thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Subject"
+      },
+      "description": "Enter your subject or doctoral field, e.g. Erziehungswissenschaften.",
+      "setup": true,
+      "default": "Erziehungswissenschaften"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter your matriculation number, e.g. 1234567.",
+      "setup": true
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email"
+      },
+      "description": "Enter your university email address.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "首位评阅人",
+        "en": "First examiner"
+      },
+      "description": "Enter the full name and title of the first examiner.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二评阅人",
+        "en": "Second examiner"
+      },
+      "description": "Enter the full name and title of the second examiner, if applicable.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the date of submission, e.g. 15 December 2026.",
+      "setup": true
+    },
+    "third_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第三评阅人",
+        "en": "Third examiner"
+      },
+      "description": "For doctoral studies, enter the full name and title of the third reviewer."
+    },
+    "doctor_degree": {
+      "type": "string",
+      "label": {
+        "zh": "博士学位",
+        "en": "Doctoral degree"
+      },
+      "description": "Choose the official doctoral degree for your title page.",
+      "default": "dr",
+      "options": [
+        "dr",
+        "phd",
+        "eu"
+      ],
+      "optionLabels": {
+        "dr": {
+          "zh": "Dr. phil.",
+          "en": "Dr. phil."
+        },
+        "phd": {
+          "zh": "Ph.D.",
+          "en": "Ph.D."
+        },
+        "eu": {
+          "zh": "Doctor Europaeus",
+          "en": "Doctor Europaeus"
+        }
+      }
+    },
+    "birth_details": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期及地点",
+        "en": "Birth details"
+      },
+      "description": "For doctoral cover, enter date and birthplace, e.g. 15.05.1997 in Berlin."
+    },
+    "president": {
+      "type": "string",
+      "label": {
+        "zh": "校长",
+        "en": "President"
+      },
+      "description": "For doctoral cover, enter the current president’s full name and title."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "For doctoral cover, enter the faculty dean’s full name and title."
+    },
+    "publication_consent": {
+      "type": "string",
+      "label": {
+        "zh": "公开许可",
+        "en": "Publication consent"
+      },
+      "description": "Choose whether you consent to library publication following the supervisor’s recommendation.",
+      "default": "unset",
+      "options": [
+        "unset",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "同意",
+          "en": "Consent"
+        },
+        "no": {
+          "zh": "不同意",
+          "en": "Decline"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "email",
+      "advisor",
+      "second_advisor",
+      "third_advisor",
+      "submission_date",
+      "birth_details",
+      "publication_consent"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "declaration",
+      "publications",
+      "contribution"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "ai-documentation",
+    "publications",
+    "contribution",
+    "biography",
+    "declaration"
+  ]
+}

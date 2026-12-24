@@ -1,0 +1,137 @@
+{
+  "id": "journal-of-aerospace-power-cn-submission",
+  "name": {
+    "zh": "《航空动力学报》投稿稿",
+    "en": "Journal of Aerospace Power Submission"
+  },
+  "description": {
+    "zh": "适用于《航空动力学报》的中文学术论文投稿稿，含双语题名摘要与双栏正文。",
+    "en": "For manuscripts submitted to the Journal of Aerospace Power, with bilingual front matter and two-column text."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《航空动力学报》编辑部2022-05-16投稿须知、2026现刊题录及2025年第9期民航论文版式",
+    "url": "https://www.jasp.com.cn/hkdlxb/news/zuozhezhongxin/8df3176b-a238-45e1-bd1c-cad6d1641ef7.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名一致。中文题名一般不超过25字。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": "填写实际分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "真实基金名称及项目编号。"
+    },
+    "bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "真实作者简介。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "真实姓名、性别、学位、职称、邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "真实联系地址、邮编及电话。"
+    },
+    "front_mode": {
+      "type": "string",
+      "label": {
+        "zh": "摘要布局",
+        "en": "Abstract layout"
+      },
+      "description": "普通双语摘要用通栏；篇幅较长者可先单栏排摘要，正文另起双栏。",
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "通栏",
+          "en": "Full width"
+        },
+        "separate": {
+          "zh": "摘要另页",
+          "en": "Separate front matter"
+        }
+      },
+      "setup": true
+    },
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "投稿模式",
+        "en": "Submission mode"
+      },
+      "description": "匿名初稿不印作者、单位和基金；具名独立稿保留。",
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名稿",
+          "en": "Anonymous"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "bio",
+      "corresponding",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

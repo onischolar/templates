@@ -1,0 +1,225 @@
+{
+  "id": "unj-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "雅加达国立大学学位论文",
+    "en": "Universitas Negeri Jakarta Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于雅加达国立大学经济与商学院本科及校级硕士、博士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Universitas Negeri Jakarta FEB undergraduate and university-wide graduate theses."
+  },
+  "reference": {
+    "label": "UNJ Graduate Thesis and Dissertation Writing Guide 2024; FEB Dean Undergraduate Guide 2021 and 2026 lodged theses",
+    "url": "https://fis.unj.ac.id/wp-content/uploads/2025/10/Panduan-Penulisan-Tesis-Disertasi-Tahun-2024-ok.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Choose the official qualification level.",
+      "setup": true,
+      "default": "S1",
+      "options": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "optionLabels": {
+        "S1": {
+          "zh": "本科",
+          "en": "Bachelor’s"
+        },
+        "S2": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "S3": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the student identification number (NIM).",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official program name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the completion year, e.g. 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter supervisor names and titles, one per line."
+    },
+    "advisor_id": {
+      "type": "string",
+      "label": {
+        "zh": "导师工号",
+        "en": "Supervisor IDs"
+      },
+      "description": "Enter supervisor NIP numbers, one per line."
+    },
+    "program_head": {
+      "type": "string",
+      "label": {
+        "zh": "专业负责人",
+        "en": "Program coordinator"
+      },
+      "description": "Enter program coordinator name."
+    },
+    "head_id": {
+      "type": "string",
+      "label": {
+        "zh": "负责人编号",
+        "en": "Coordinator ID"
+      },
+      "description": "Enter program coordinator NIP number."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the approved English translation of the thesis title.",
+      "setup": true
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English program"
+      },
+      "description": "Enter the official English name of your study program.",
+      "setup": true
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "入学届",
+        "en": "Cohort"
+      },
+      "description": "Enter your entry cohort, e.g. 2023."
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree name, e.g. Sarjana Pendidikan.",
+      "setup": true
+    },
+    "date_of_birth": {
+      "type": "string",
+      "label": {
+        "zh": "出生信息",
+        "en": "Birth details"
+      },
+      "description": "Enter place and date of birth, if required by the originality form."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Enter the dean or graduate school director."
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter the signing city, e.g. Jakarta."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee members"
+      },
+      "description": "Enter examiner names, one per line."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "advisors-approval",
+    "approval",
+    "originality",
+    "publication-consent",
+    "publications",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "dedication",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "advisor_id",
+      "program_head",
+      "head_id",
+      "approval_date",
+      "date_of_birth",
+      "dean",
+      "committee",
+      "cohort"
+    ],
+    "privateSlots": [
+      "advisors-approval",
+      "approval",
+      "originality",
+      "publication-consent",
+      "publications",
+      "acknowledgements",
+      "dedication",
+      "biography"
+    ]
+  }
+}

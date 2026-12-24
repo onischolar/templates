@@ -1,0 +1,228 @@
+{
+  "id": "novosibirsk-state-university-thesis",
+  "name": {
+    "zh": "新西伯利亚国立大学经济学院及科学学位论文",
+    "en": "Novosibirsk State University Economics Thesis and Research Dissertation"
+  },
+  "description": {
+    "zh": "新西伯利亚国立大学经济学院本科、硕士，以及俄罗斯科学学位论文和独立摘要。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for NSU Faculty of Economics bachelor’s and master’s work and research dissertations with separate abstracts."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008",
+  "reference": {
+    "label": "Faculty of Economics approved 17 October 2018, Annexes A, V; 2026 research dissertation and author abstract, GOST R 7.0.11-2011",
+    "url": "https://e-lib.nsu.ru/dsweb/Get/Resource-4758/page000.pdf/view"
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "research-sources",
+    "glossary",
+    "bibliography",
+    "illustrations",
+    "abbreviations",
+    "appendix",
+    "abstract-cover-verso",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the academic or research degree.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Бакалавр"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Магистр"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Кандидат наук"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Доктор наук"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "文档类型",
+        "en": "Document"
+      },
+      "description": "Select the bound thesis, separate annotation, or research author abstract.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "annotation",
+        "referat"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Диссертация / ВКР"
+        },
+        "annotation": {
+          "zh": "独立摘要",
+          "en": "Аннотация"
+        },
+        "referat": {
+          "zh": "作者摘要",
+          "en": "Автореферат"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the department, e.g. кафедра менеджмента.",
+      "default": "",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field"
+      },
+      "description": "Enter the programme code and name, e.g. 38.04.02 Менеджмент.",
+      "default": "",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "硕士方向",
+        "en": "Master’s programme"
+      },
+      "description": "Enter the master’s programme name.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s name.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称",
+        "en": "Supervisor title"
+      },
+      "description": "Enter academic degree, position and institution.",
+      "default": "",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Head of department"
+      },
+      "description": "Enter the head’s name for academic admission.",
+      "default": "",
+      "setup": false
+    },
+    "director_rank": {
+      "type": "string",
+      "label": {
+        "zh": "系主任职称",
+        "en": "Head title"
+      },
+      "description": "Enter the head’s academic degree and title.",
+      "default": "",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date, e.g. 15.06.2027.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "科学学科",
+        "en": "Science branch"
+      },
+      "description": "Enter the Russian genitive adjective, e.g. филологических.",
+      "default": "экономических",
+      "setup": false
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "科学专业",
+        "en": "Research specialty"
+      },
+      "description": "Enter scientific specialty code and full title, e.g. 5.2.3 Региональная экономика.",
+      "default": "",
+      "setup": false
+    },
+    "consultant": {
+      "type": "string",
+      "label": {
+        "zh": "科学顾问",
+        "en": "Consultant"
+      },
+      "description": "Enter consultant name and academic title if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "signature": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Enter the approval date for thesis and adviser.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

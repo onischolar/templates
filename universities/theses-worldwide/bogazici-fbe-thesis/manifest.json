@@ -1,0 +1,141 @@
+{
+  "id": "bogazici-fbe-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "博阿齐奇大学自然科学与工程研究生院学位论文（英语）",
+    "en": "Boğaziçi University Science and Engineering Thesis / Dissertation"
+  },
+  "description": {
+    "zh": "适用于博阿齐奇大学自然科学与工程研究生院英语硕士、博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for English master’s and doctoral theses at Boğaziçi University, Institute for Graduate Studies in Science and Engineering."
+  },
+  "reference": {
+    "label": "FBE Thesis Format 2022; FBE Thesis Formatting Checklist v2023/05; current FBE official formatting instructions",
+    "url": "https://mediastore.cc.bogazici.edu.tr/web/userfiles/files/fbe_format_2022_1.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official department name.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s academic title and full name.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the full title/name of the optional co-supervisor."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual defense date."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评委",
+        "en": "Committee"
+      },
+      "description": "List other examiners by surname, internal before external, one academic title and name per line. Do not repeat the supervisors."
+    },
+    "title_tr": {
+      "type": "string",
+      "label": {
+        "zh": "土语题名",
+        "en": "Turkish title"
+      },
+      "description": "Enter the Turkish translation of the thesis title.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Approval year"
+      },
+      "description": "Enter the thesis approval year, e.g. 2026.",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既有学位",
+        "en": "Previous degrees"
+      },
+      "description": "List degrees already earned, one per line, in chronological order: degree, program, university, year.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "coadvisor",
+      "committee",
+      "defense_date",
+      "prior_degrees"
+    ],
+    "privateSlots": [
+      "approval",
+      "dedication",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-tr",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

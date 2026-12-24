@@ -1,0 +1,154 @@
+{
+  "id": "keio-science-technology-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "庆应义塾大学理工学研究科硕博论文",
+    "en": "Keio University Science and Technology Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于庆应义塾大学理工学研究科硕士及理学、工学、学术博士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s and doctoral theses, Graduate School of Science and Technology, Keio University."
+  },
+  "reference": {
+    "label": "AY2026 master’s submission format and March 2026 doctoral application guidelines",
+    "url": "https://www.students.keio.ac.jp/yg/gsst/procedure/thesis/master.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the actual degree category.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor-science",
+        "doctor-engineering",
+        "doctor-academic"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "doctor-science": {
+          "zh": "理学博士",
+          "en": "Ph.D. in Science"
+        },
+        "doctor-engineering": {
+          "zh": "工学博士",
+          "en": "Ph.D. in Engineering"
+        },
+        "doctor-academic": {
+          "zh": "学术博士",
+          "en": "Ph.D."
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "专攻",
+        "en": "Department"
+      },
+      "description": "Select your master’s major. It is not printed on the doctoral cover.",
+      "setup": true,
+      "default": "fundamental",
+      "options": [
+        "fundamental",
+        "design",
+        "open"
+      ],
+      "optionLabels": {
+        "fundamental": {
+          "zh": "基礎理工学専攻",
+          "en": "Fundamental Science and Technology"
+        },
+        "design": {
+          "zh": "総合デザイン工学専攻",
+          "en": "Integrated Design Engineering"
+        },
+        "open": {
+          "zh": "開放環境科学専攻",
+          "en": "Science for Open and Environmental Systems"
+        }
+      }
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年度",
+        "en": "Academic year"
+      },
+      "description": "Enter the academic year, e.g. 2026. The field is for the master’s cover.",
+      "setup": true
+    },
+    "degree_date": {
+      "type": "string",
+      "label": {
+        "zh": "学位年月",
+        "en": "Degree date"
+      },
+      "description": "Enter the year and month or, for Japanese doctorates, the academic year.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter your student number for the master’s inner cover.",
+      "setup": true
+    },
+    "advisor_name": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor’s name and position, e.g. Professor Taro Keio.",
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Enter the English title for a Japanese master’s thesis; it appears on the English abstract.",
+      "setup": true
+    },
+    "figure_lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure and table lists"
+      },
+      "description": "Choose whether to include lists of figures and tables.",
+      "setup": false,
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Omit"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,151 @@
+{
+  "id": "journal-of-railway-engineering-society-cn-submission",
+  "name": {
+    "zh": "《铁道工程学报》投稿稿",
+    "en": "Journal of Railway Engineering Society Submission"
+  },
+  "description": {
+    "zh": "适用于《铁道工程学报》的中文研究论文投稿稿，含中英文结构式摘要、双栏正文与双语文献。",
+    "en": "Research manuscripts for the Journal of Railway Engineering Society, with bilingual structured abstracts, two-column text and references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《铁道工程学报》2026年10月投稿须知与官网论文模板",
+    "url": "https://tdgcxb.crec.cn/CN/column/column3.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名一致。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": "填写实际分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "真实基金名称及项目编号。"
+    },
+    "bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "第一作者性别、出生年、民族、职称及职务。两位作者时均填写。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "通信作者真实姓名、详细地址、邮编、联系电话、邮箱。"
+    },
+    "article_no": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅已由编辑部指定时填写。"
+    },
+    "conclusion_zh": {
+      "type": "string",
+      "label": {
+        "zh": "摘要结果",
+        "en": "Abstract results"
+      },
+      "description": "填写研究结果或结论。摘要正文栏填写研究目的。"
+    },
+    "conclusion_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文摘要结果",
+        "en": "English abstract results"
+      },
+      "description": "Results or conclusions corresponding to the Chinese abstract."
+    },
+    "result_type": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类型",
+        "en": "Abstract conclusion type"
+      },
+      "default": "conclusion",
+      "options": [
+        "conclusion",
+        "result"
+      ],
+      "optionLabels": {
+        "conclusion": {
+          "zh": "研究结论",
+          "en": "Research conclusions"
+        },
+        "result": {
+          "zh": "研究结果",
+          "en": "Research results"
+        }
+      }
+    },
+    "front_mode": {
+      "type": "string",
+      "label": {
+        "zh": "摘要布局",
+        "en": "Abstract layout"
+      },
+      "description": "普通摘要通栏；长摘要可先单栏后转正文双栏。",
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "通栏",
+          "en": "Full width"
+        },
+        "separate": {
+          "zh": "摘要另页",
+          "en": "Separate front matter"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "bio",
+      "corresponding",
+      "article_no"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

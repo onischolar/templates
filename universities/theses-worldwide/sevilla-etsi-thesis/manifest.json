@@ -1,0 +1,176 @@
+{
+  "id": "sevilla-etsi-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "es-ES",
+  "citationStyle": "iso690-numeric-en",
+  "name": {
+    "zh": "塞维利亚大学高等工程学院学位论文",
+    "en": "University of Seville ETSI Thesis"
+  },
+  "description": {
+    "zh": "适用于塞维利亚大学高等工程学院本科、硕士及博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for undergraduate, master’s and doctoral theses at the University of Seville ETSI."
+  },
+  "reference": {
+    "label": "ETSI Formatos de publicación (TFG/TFM v7.1, 2024 examples; doctoral example linked by the school)",
+    "url": "https://etsi.us.es/etsi/publicaciones/formatos-de-publicacion"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "school-logo",
+    "cover-art",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography",
+    "index",
+    "glossary"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree format.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Undergraduate"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Enter the official engineering degree or doctoral program.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the actual supervisor name(s), separated by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_role": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor title"
+      },
+      "description": "Enter the academic title(s) as shown in the official record.",
+      "default": ""
+    },
+    "academic_tutor": {
+      "type": "string",
+      "label": {
+        "zh": "学院导师",
+        "en": "Academic tutor"
+      },
+      "description": "Enter the ETSI tutor appointed for an external supervisor.",
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the official ETSI department name.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of thesis submission.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Chair"
+      },
+      "description": "Enter the approved chair of the examination panel.",
+      "default": ""
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Members"
+      },
+      "description": "Enter actual examination panel members.",
+      "default": ""
+    },
+    "secretary": {
+      "type": "string",
+      "label": {
+        "zh": "秘书",
+        "en": "Secretary"
+      },
+      "description": "Enter the approved examination secretary.",
+      "default": ""
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "成绩",
+        "en": "Grade"
+      },
+      "description": "Enter only the grade already assigned by the examination panel.",
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_role",
+      "academic_tutor",
+      "chair",
+      "members",
+      "secretary",
+      "grade"
+    ],
+    "privateSlots": [
+      "approval",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

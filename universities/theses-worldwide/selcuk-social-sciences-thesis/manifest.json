@@ -1,0 +1,265 @@
+{
+  "id": "selcuk-social-sciences-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa-6th-edition",
+  "name": {
+    "zh": "塞尔丘克大学社会科学研究生院学位论文",
+    "en": "Selçuk University Institute of Social Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于塞尔丘克大学社会科学研究生院一般硕士、博士土耳其语学位论文，不含另有专门规范的法学、阿拉伯语言文学及神学院。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses in Selçuk University’s Institute of Social Sciences (general regulations)."
+  },
+  "reference": {
+    "label": "Sosyal Bilimler Enstitüsü Tez Hazırlama ve Yazma Kılavuzu, 2025 revision",
+    "url": "https://selcuk.edu.tr/contents/sosyal_bilimler_ens/icerik/41770/Sel%C3%A7uk%20%C3%9Cniversitesi%20Sosyal%20Bilimler%20Enstit%C3%BCs%C3%BC%20Tez%20Haz%C4%B1rlama%20ve%20Yazma%20K%C4%B1lavuzu_638773730798589721.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official Anabilim Dalı.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Field of study"
+      },
+      "description": "Enter the official Bilim Dalı.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the academic title and complete name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title used in the English abstract.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter the student number.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of completion.",
+      "setup": true
+    },
+    "version": {
+      "type": "string",
+      "label": {
+        "zh": "版本",
+        "en": "Submission version"
+      },
+      "description": "Select the defense draft (without YÖK approval) or final accepted thesis.",
+      "setup": true,
+      "default": "defense",
+      "options": [
+        "defense",
+        "final"
+      ],
+      "optionLabels": {
+        "defense": {
+          "zh": "答辩稿",
+          "en": "Defense draft"
+        },
+        "final": {
+          "zh": "终稿",
+          "en": "Final thesis"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Programme"
+      },
+      "description": "Enter the official programme, e.g. Tezli Yüksek Lisans (İ.Ö.)."
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the optional second supervisor’s title and name."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual acceptance date."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Enter each member in the approved order as name | university | faculty, one person per line."
+    },
+    "ack_kind": {
+      "type": "string",
+      "label": {
+        "zh": "致谢标题",
+        "en": "Acknowledgment heading"
+      },
+      "description": "Choose the heading of the preface/acknowledgments.",
+      "default": "ÖNSÖZ",
+      "options": [
+        "ÖNSÖZ",
+        "TEŞEKKÜR"
+      ],
+      "optionLabels": {
+        "ÖNSÖZ": {
+          "zh": "前言",
+          "en": "Preface"
+        },
+        "TEŞEKKÜR": {
+          "zh": "致谢",
+          "en": "Acknowledgments"
+        }
+      }
+    },
+    "graphic_type": {
+      "type": "string",
+      "label": {
+        "zh": "图类别",
+        "en": "Image label"
+      },
+      "description": "Select a single category when your images are diagrams, graphs, photographs, or maps.",
+      "default": "Şekil",
+      "options": [
+        "Şekil",
+        "Grafik",
+        "Fotoğraf",
+        "Harita"
+      ],
+      "optionLabels": {
+        "Şekil": {
+          "zh": "图",
+          "en": "Figure"
+        },
+        "Grafik": {
+          "zh": "图形",
+          "en": "Graph"
+        },
+        "Fotoğraf": {
+          "zh": "照片",
+          "en": "Photograph"
+        },
+        "Harita": {
+          "zh": "地图",
+          "en": "Map"
+        }
+      }
+    },
+    "table_size": {
+      "type": "string",
+      "label": {
+        "zh": "表文字号",
+        "en": "Table font size"
+      },
+      "description": "Use 12 pt normally; choose 10 or 9 for long or wide tables within the official rules.",
+      "default": "12",
+      "options": [
+        "12",
+        "10",
+        "9"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        },
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "9": {
+          "zh": "9磅",
+          "en": "9 pt"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "coadvisor",
+      "student_id",
+      "committee",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements",
+      "funding"
+    ]
+  },
+  "slotOrder": [
+    "funding",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

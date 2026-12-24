@@ -1,0 +1,173 @@
+{
+  "id": "sungkyunkwan-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "成均馆大学硕士／博士学位论文",
+    "en": "Sungkyunkwan University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于成均馆大学一般大学院韩文硕士及博士学位论文。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s theses and doctoral dissertations at Sungkyunkwan University Graduate School. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "성균관대학교 대학원 석·박사 학위논문 작성방법 (2027 Winter current requirements)",
+    "url": "https://www.skku.edu/skku/edu/bachelor/de_thesis.do"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      },
+      "description": "Select master’s or doctoral thesis.",
+      "setup": true,
+      "default": "masters",
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位领域",
+        "en": "Degree field"
+      },
+      "description": "Enter the official degree field in Hanja.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official department name in Hanja.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialization"
+      },
+      "description": "Doctoral students: enter the official specialization in Hanja.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter each advisor’s Hanja name; separate co-advisors with a middle dot.",
+      "setup": true
+    },
+    "author_hanja": {
+      "type": "string",
+      "label": {
+        "zh": "汉字姓名",
+        "en": "Author name in Hanja"
+      },
+      "description": "Enter the author name in Hanja for the cover and approval declaration.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the official English title for the inner title and submission page.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Enter the year and month of the examination request, without a day.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准年月",
+        "en": "Approval date"
+      },
+      "description": "Enter the year and month of examination completion, without a day.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter official English department name for the abstract."
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English specialization"
+      },
+      "description": "Enter English specialization for the doctoral abstract, if applicable."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle, printed below the Korean title."
+    },
+    "printed_approval": {
+      "type": "boolean",
+      "label": {
+        "zh": "印刷审查委员",
+        "en": "Print committee names"
+      },
+      "description": "Enable only for the signed printed copy; electronic submissions must leave names blank.",
+      "default": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter Hanja names, chair first, one per line; never enter signatures."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "author_hanja",
+      "committee"
+    ],
+    "privateSlots": []
+  }
+}

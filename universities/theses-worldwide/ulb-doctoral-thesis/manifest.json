@@ -1,0 +1,187 @@
+{
+  "id": "ulb-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-BE",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "布鲁塞尔自由大学（法语）博士学位论文",
+    "en": "Université libre de Bruxelles Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于布鲁塞尔自由大学（法语）普通博士及联合培养论文。OniScholar 非官方模板。",
+    "en": "For standard and cotutelle doctoral theses at Université libre de Bruxelles. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "ULB doctoral regulations amended 3 March 2025, Art. 17 §4 and Annex 3 pp. IV–V (current university link)",
+    "url": "https://www.ulb.be/medias/fichier/reglement-du-doctorat-ulb-fr-2025-03_1741773240497-pdf?ID_FICHE=9143&INLINE=FALSE"
+  },
+  "params": {
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Laboratory"
+      },
+      "description": "Enter the laboratory name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Enter the official doctoral discipline.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner university"
+      },
+      "description": "Enter the official co-awarding institution only for a cotutelle."
+    },
+    "author_name": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author name"
+      },
+      "description": "Enter the first name and surname in capitals, if different from the metadata."
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury"
+      },
+      "description": "Enter name | university | role, one member per line. Include president and secretary if known."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the thesis title in English.",
+      "setup": true
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter keywords in English, separated by dashes or commas."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the complete formal name and role, e.g. Professeure Anne DUPONT, promotrice.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the complete name and role of the co-promoter or partner supervisor."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if applicable."
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the full ULB faculty name.",
+      "setup": true
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter the academic year, e.g. 2026-2027.",
+      "setup": true
+    },
+    "partner_degree": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学位",
+        "en": "Partner degree"
+      },
+      "description": "Enter the official partner degree name, e.g. Études cinématographiques (UdeM)."
+    },
+    "partner_unit": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养研究单位",
+        "en": "Partner unit"
+      },
+      "description": "Enter the partner research unit, if applicable."
+    },
+    "manuscript_format": {
+      "type": "string",
+      "label": {
+        "zh": "纸张与正文",
+        "en": "Paper and body"
+      },
+      "description": "Choose A4 serif or Letter sans if the partner institution requires the latter.",
+      "default": "a4",
+      "options": [
+        "a4",
+        "letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4 衬线",
+          "en": "A4 serif"
+        },
+        "letter": {
+          "zh": "Letter 无衬线",
+          "en": "Letter sans serif"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "jury",
+      "advisor",
+      "coadvisor",
+      "author_name"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

@@ -57,16 +57,6 @@
    })
   }
  }
- let run-in(body)={
-  let pieces=body.at("children",default:(body,))
-  pieces.enumerate().filter(((i,c))=>{
-   let prev=pieces.at(i - 1,default:none)
-   let next=pieces.at(i + 1,default:none)
-   not (i>0 and c.func()==parbreak and prev!=none and prev.func()==heading
-   and prev.at("depth",default:1)==3 and next!=none and next.func()!=heading
-   and next.func()!=figure and next.func()!=table and next.func()!=list and next.func()!=enum)
-  }).map(it=>it.last()).join()
- }
  set footnote(numbering:"1")
  show footnote.entry:set text(font:zh-serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
@@ -114,13 +104,13 @@
   if meta.keywords_en_list.len()>0 {item([Keywords: ],meta.keywords_en_list.join("; "),eng:true,after:14pt)}
  }
  {
-  run-in(slots.body)
+  oni-run-in-headings(slots.body, levels:(3,))
   if named and has(slots.at("acknowledgements",default:none)) {slots.acknowledgements}
   if (slots.bibliography not in (none,[])) {
    block(sticky:true,above:8pt,below:5.1pt,tx(10.5pt,[参考文献：],font:zh-sans))
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
    render-bib(slots.at("bib_manual", default: none), leading: 6.6pt, entry-spacing: 6.6pt, hanging-indent: 18pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6.6pt,entry-spacing:6.6pt,hanging-indent:18pt)}
   }
-  if "appendix" in slots {slots.appendix}
+  if "appendix" in slots {oni-run-in-headings(slots.appendix, levels:(3,))}
  }
 }

@@ -1,0 +1,154 @@
+{
+  "id": "unil-fbm-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-CH",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "洛桑大学生物医学学院博士学位论文",
+    "en": "University of Lausanne Faculty of Biology and Medicine Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于洛桑大学生物医学学院生命科学及神经科学博士学位论文。OniScholar 非官方模板。",
+    "en": "For Life Sciences and Neuroscience PhD theses in the Faculty of Biology and Medicine at the University of Lausanne. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "LNDS UNIL doctoral procedures 1 December 2025 and FBM title page October 2026; university deposit Directive 3.10",
+    "url": "https://wp.unil.ch/lemanicneuroscience/files/2025/12/unil_thesis_procedures2025.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "博士类型",
+        "en": "Degree"
+      },
+      "description": "Choose Life Sciences or Neuroscience.",
+      "setup": true,
+      "default": "life",
+      "options": [
+        "life",
+        "neuro"
+      ],
+      "optionLabels": {
+        "life": {
+          "zh": "生命科学博士",
+          "en": "PhD – Life Sciences"
+        },
+        "neuro": {
+          "zh": "神经科学博士",
+          "en": "PhD – Neuroscience"
+        }
+      }
+    },
+    "body_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Body language"
+      },
+      "description": "Choose the language for the thesis section labels.",
+      "setup": true,
+      "default": "fr",
+      "options": [
+        "fr",
+        "en"
+      ],
+      "optionLabels": {
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学系",
+        "en": "Department"
+      },
+      "description": "Enter the department, section or institute.",
+      "setup": true
+    },
+    "previous_degree": {
+      "type": "string",
+      "label": {
+        "zh": "前置学位",
+        "en": "Previous degree"
+      },
+      "description": "Enter the previous qualification and institution for Life Sciences.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor name and title.",
+      "setup": true
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Jury"
+      },
+      "description": "Enter chair first, supervisor(s), then experts; one per line: name | affiliation | role."
+    },
+    "defense_year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the thesis year.",
+      "setup": true
+    },
+    "thesis_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Thesis number"
+      },
+      "description": "Enter the LNDS number assigned by the office."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter keywords in English."
+    }
+  },
+  "slotOrder": [
+    "imprimatur",
+    "acknowledgements",
+    "abstract-en",
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "jury",
+      "previous_degree",
+      "thesis_number",
+      "department"
+    ],
+    "privateSlots": [
+      "imprimatur",
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "id": "food-science-cn-submission",
+  "name": {
+    "zh": "食品科学投稿",
+    "en": "Food Science Submission"
+  },
+  "description": {
+    "zh": "适用于《食品科学》学术研究和综述论文投稿，支持中英文稿。",
+    "en": "For Chinese- and English-language research and review manuscripts submitted to Food Science."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E9%A3%9F%E5%93%81%E7%A7%91%E5%AD%A6/%E9%A3%9F%E5%93%81%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "《食品科学》官网现行投稿须知、投稿写作模板2020、参考文献规范",
+    "url": "https://www.spkx.net.cn/CN/column/column26.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名对应。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写实际标识码。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "收到编辑部确认后填写。"
+    },
+    "first_author": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author"
+      },
+      "description": "姓名、出生年、ORCID、性别、职称、学位、研究方向与邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名、出生年、ORCID、性别、职称、学位、研究方向与邮箱。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称和项目编号。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部确定后填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部确定后填写。"
+    },
+    "manuscript_lang": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语种",
+        "en": "Manuscript language"
+      },
+      "options": [
+        "zh",
+        "en"
+      ],
+      "optionLabels": {
+        "zh": {
+          "zh": "中文稿",
+          "en": "Chinese manuscript"
+        },
+        "en": {
+          "zh": "英文稿",
+          "en": "English manuscript"
+        }
+      },
+      "default": "zh",
+      "setup": true,
+      "description": "中文稿先中文，英文稿先英文，再附对应中文题名和摘要。"
+    }
+  },
+  "requires": "0.18.4"
+}

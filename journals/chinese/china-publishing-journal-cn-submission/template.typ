@@ -62,14 +62,15 @@
   }
   set heading(numbering:hnum)
   show heading:set text(font:zh-serif,size:12pt,weight:"bold")
-  show heading:set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
-  show heading:set block(sticky:true,above:8.7pt,below:8.7pt)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:4)):set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt,justify:false)
+  show heading.where(level:1).or(heading.where(level:2)).or(heading.where(level:4)):set block(sticky:true,above:8.7pt,below:8.7pt)
   show heading.where(level:1):set align(center)
   show heading.where(level:2):head=>block(width:100%,sticky:true,inset:(left:24pt),head)
   show heading.where(level:3):head=>context{
     set text(font:zh-kai,size:12pt,weight:"regular")
-    if head.numbering!=none{hnum(..counter(heading).get());h(.5em)}
+    if head.numbering!=none{hnum(..counter(heading).at(head.location()));h(.5em)}
     head.body
+    h(.5em)
   }
   show quote.where(block:true):set text(font:zh-kai,size:12pt)
   set math.equation(numbering:"(1)",number-align:right)
@@ -98,29 +99,9 @@
       bits.slice(1).join()
     }
   }
-  let run-in(body)={
-    let seq=body.fields().at("children",default:(body,))
-    let i=0
-    while i < seq.len(){
-      let x=seq.at(i)
-      if x.func()==heading and x.depth==3{
-        let j=i + 1
-        while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j += 1}
-        let t=seq.at(j,default:none)
-        if t==none or t.func() in (heading,figure,list,enum,block,math.equation){x;i += 1}
-        else{
-          let end=j
-          while end < seq.len() and not (seq.at(end).func() in (parbreak,heading,figure,list,enum,block,math.equation)){end += 1}
-          for anchor in seq.slice(i + 1,j).filter(z=>z.func()==metadata){anchor}
-          par(first-line-indent:(amount:24pt,all:true),[#x#h(.5em)#seq.slice(j,end).join()])
-          i=end
-        }
-      }else{x;i += 1}
-    }
-  }
   if ok(funding()){place(bottom,float:true,clearance:10pt,funding())}
   front()
-  run-in(body)
+  oni-run-in-headings(body,levels:(3,))
   if ok(sl("appendix")){heading(numbering:none)[附录];sl("appendix")}
   if not blind and ok(sl("acknowledgements")){row([#strong[致谢：]#sl("acknowledgements")],fs:12pt,pitch:20.7pt)}
   if slots.bib_entries.len()>0 or ok(sl("bibliography")){

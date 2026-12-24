@@ -14,7 +14,7 @@
   let s(k) = slots.at(k, default: [])
   let degree-label = if g("degree_field") == "" { [#degree] }
     else if ko { [#(g("degree_field") + degree)] } else { [#degree of #g("degree_field")] }
-  let ko-text(c) = text(lang: "ko", c)
+  let ko-text(c) = oni-passage("ko", c)
   let next() = pagebreak(weak: true)
   let line(c, sz: 14pt) = block(text(size: sz, c))
   let title() = {
@@ -54,6 +54,7 @@
   set footnote.entry(gap: 8pt)
   show figure.caption: set text(size: 10pt)
   show figure.where(kind: table): set figure.caption(position: top)
+  let contents = {
   if "signed-approval-only" in slots and named and "signed-approval-image" in slots {
     set page(margin: 0pt)
     show figure: f => f.body
@@ -162,7 +163,7 @@
         else if "abstract-ja" in slots { ("abstract-ja", "ja", "要旨", "キーワード") }
         else { ("foreign-abstract", "en", "Abstract", "Keywords") }
       if alt in slots {
-        body-head(label, {
+        let alternate = {
           set text(lang: alt-lang)
           align(center, {
             if g("translation_title") != "" { line(g("translation_title"), sz: 22pt) }
@@ -174,11 +175,14 @@
           })
           s(alt)
           words(keyword, meta.keywords_en_list, identifier: false)
-        })
+        }
+        body-head(label, if alt-lang in ("ko", "ja") {oni-passage(alt-lang, alternate)} else {alternate})
       }
       if named and "acknowledgements" in slots {
         body-head(t("Acknowledgements", "감사의 글"), slots.acknowledgements)
       }
     }
   }
+  }
+  if ko { oni-passage("ko", contents) } else { contents }
 }

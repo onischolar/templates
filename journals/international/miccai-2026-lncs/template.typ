@@ -81,6 +81,10 @@
     })
   }
   set heading(numbering:(..n)=>if n.pos().len()<=2{numbering("1.1",..n.pos())}else{[]})
+  show ref:it=>{
+    let el=it.element
+    if it.form=="normal" and el!=none and el.func()==heading and (el.level>=3 or el.numbering==none){link(it.target,el.body)}else{it}
+  }
   show heading:x=>context{
     let l=x.level
     let n=if l==1{12pt}else{10pt}
@@ -106,19 +110,12 @@
   show table:set text(size:9pt)
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   set math.equation(numbering:"(1)")
-  let run(c)={
-    let pending=false
-    for x in c.at("children",default:(c,)){
-      if x.func()==heading and x.depth in (3,4){parbreak();x;pending=true}
-      else if not pending or x.func() not in (parbreak,linebreak){x;pending=false}
-    }
-  }
-  if not supplement{run(slots.body)}
+  if not supplement{oni-run-in-headings(slots.body,levels:(3,4,5,6))}
   let section(t,x)={heading(t,numbering:none);x}
   if not supplement and not b and "acknowledgements" in slots{section([Acknowledgments],slots.acknowledgements)}
   if not supplement and (slots.at("bibliography",default:none) not in (none,[],[ ])){section([References],render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
   if "appendix" in slots and g("output_part")!="main"{
     if r and not supplement{pagebreak(weak:true)}
-    section(if r{[Supplementary Material]}else{[Appendix]},slots.appendix)
+    section(if r{[Supplementary Material]}else{[Appendix]},oni-run-in-headings(slots.appendix,levels:(3,4,5,6)))
   }
 }

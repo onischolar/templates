@@ -1,0 +1,164 @@
+{
+  "id": "cycu-graduate-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "中原大學碩博士學位論文",
+    "en": "Chung Yuan Christian University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於中原大學碩博士學位論文與規定的替代報告。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s and doctoral theses and approved alternative reports at Chung Yuan Christian University."
+  },
+  "reference": {
+    "label": "中原大學碩博士論文撰寫格式規範（115學年度第1學期，2026.01.21通過）",
+    "url": "https://acadm.cycu.edu.tw/wp-content/uploads/115-1%E4%B8%AD%E5%8E%9F%E5%A4%A7%E5%AD%B8%E7%A2%A9%E5%8D%9A%E5%A3%AB%E8%AB%96%E6%96%87%E6%92%B0%E5%AF%AB%E6%A0%BC%E5%BC%8F%E8%A6%8F%E7%AF%84_20261020.pdf"
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "Choose the approved degree and thesis or report type.",
+      "setup": true,
+      "default": "master-thesis",
+      "options": [
+        "master-thesis",
+        "master-technical",
+        "master-written",
+        "master-practice",
+        "doctor-thesis",
+        "doctor-technical",
+        "doctor-written"
+      ],
+      "optionLabels": {
+        "master-thesis": {
+          "zh": "碩士學位論文",
+          "en": "Master’s thesis"
+        },
+        "master-technical": {
+          "zh": "碩士技術報告",
+          "en": "Master’s technical report"
+        },
+        "master-written": {
+          "zh": "碩士書面報告",
+          "en": "Master’s written report"
+        },
+        "master-practice": {
+          "zh": "碩士專業實務報告",
+          "en": "Master’s professional practice report"
+        },
+        "doctor-thesis": {
+          "zh": "博士學位論文",
+          "en": "Doctoral dissertation"
+        },
+        "doctor-technical": {
+          "zh": "博士技術報告",
+          "en": "Doctoral technical report"
+        },
+        "doctor-written": {
+          "zh": "博士書面報告",
+          "en": "Doctoral written report"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the full official department, institute and program name in the manuscript language.",
+      "setup": true
+    },
+    "department-translation": {
+      "type": "string",
+      "label": {
+        "zh": "系所譯名",
+        "en": "Department translation"
+      },
+      "description": "Enter the department or program in the other language."
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name and degree or title.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the other language."
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "For English theses, enter Chinese keywords separated by Chinese list commas."
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Publication month"
+      },
+      "description": "Enter the degree examination month as YYYY-MM, e.g. 2026-06.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "authorization",
+    "approval",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation"
+    ],
+    "privateSlots": [
+      "authorization",
+      "approval",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

@@ -1,0 +1,179 @@
+{
+  "id": "journal-of-practical-obstetrics-and-gynecology-cn-submission",
+  "name": {
+    "zh": "实用妇产科杂志投稿稿",
+    "en": "Journal of Practical Obstetrics and Gynecology Submission"
+  },
+  "description": {
+    "zh": "适用于《实用妇产科杂志》论著与综述投稿，含结构式双语摘要、三线表及顺序编码文献。",
+    "en": "Research and review submissions to the Journal of Practical Obstetrics and Gynecology, with structured bilingual abstracts, three-line tables and numbered references."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://www.zotero.org/styles/china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《实用妇产科杂志》编辑部2023现行稿约",
+    "url": "https://jpog.ijournals.cn/uploadfile/syfckzz/20231012/%E3%80%8A%E5%AE%9E%E7%94%A8%E5%A6%87%E4%BA%A7%E7%A7%91%E6%9D%82%E5%BF%97%E3%80%8B%E7%A8%BF%E7%BA%A6.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实项目全称和批准号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、单位、电话及邮箱。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference correction"
+      },
+      "description": "每行引用键=完整真实题录，不含编号。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写准确的中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "按编辑部要求填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "仅填写已正式分配的 DOI。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突声明",
+        "en": "Conflicts of interest"
+      },
+      "description": "填写实际利益冲突声明。"
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献声明",
+        "en": "Author contributions"
+      },
+      "description": "填写真实作者贡献。"
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "description": "按实际研究填写批准号及知情同意。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "论著使用中英文结构摘要；综述和临床交流仅要求中文关键词。",
+      "options": [
+        "research",
+        "review",
+        "clinical"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述与讲座",
+          "en": "Review"
+        },
+        "clinical": {
+          "zh": "临床交流",
+          "en": "Clinical communication"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "article_no": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅填写编辑部正式分配的编号。"
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Phone"
+      },
+      "description": "填投稿联系人真实手机号。"
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal address"
+      },
+      "description": "填写联系人真实详细地址及邮编。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "仅填写已确认的实际日期。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "doi",
+      "contributions",
+      "conflict",
+      "ethics",
+      "phone",
+      "contact_address",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

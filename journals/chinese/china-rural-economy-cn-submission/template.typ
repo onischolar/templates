@@ -41,9 +41,10 @@
   set heading(numbering:(..args)=>{
     let p=args.pos();let n=p.at(-1,default:0)
     if p.len()==1{numbering("一、",n)}else if p.len()==2{numbering("（一）",n)}
-    else if p.len()==3{numbering("1．",n)}else{numbering("（1）",n)}
+    else if p.len()==3{numbering("1.",n)}else{numbering("（1）",n)}
   })
-  show heading:set par(first-line-indent:(amount:2em,all:true),leading:pitch - size,spacing:pitch - size)
+  show heading.where(level:2):set par(first-line-indent:(amount:2em,all:true),leading:pitch - size,spacing:pitch - size)
+  show heading.where(level:4):set par(first-line-indent:(amount:2em,all:true),leading:pitch - size,spacing:pitch - size)
   show heading:set block(above:7pt,below:5pt,sticky:true)
   show heading.where(level:1):set text(font:head,size:14pt)
   show heading.where(level:1):set align(center)
@@ -52,29 +53,9 @@
   show heading.where(level:2):set text(font:head,size:12pt)
   show heading.where(level:2):it=>pad(left:24pt,it)
   show heading.where(level:3):set text(font:zh-kai+latin-serif,size:12pt)
-  let run-counter=counter("rural-journals-third-heading")
-  let run-in(b)={
-    let seq=b.at("children",default:(b,))
-    let after=false
-    for x in seq{
-      if x.func()==heading{
-        let depth=x.at("level",default:x.at("depth",default:1))
-        if depth==3{
-          run-counter.step()
-          box(width:0pt,height:0pt,hide(x))
-          context [#text(font:zh-kai+latin-serif)[#run-counter.display("1.")#x.body。]　]
-          if x.at("label",default:none)!=none{[#metadata(none)#x.label]}
-          after=true
-        }else{
-          if depth < 3{run-counter.update(0)}
-          x
-          after=false
-        }
-      }else if not (after and x.func()==parbreak){
-        x
-        after=false
-      }
-    }
+  show heading.where(level:3):it=>context {
+    let n=if it.numbering==none{[]}else{numbering(it.numbering,..counter(heading).at(it.location()))}
+    [#text(font:zh-kai+latin-serif,size:12pt)[#n#it.body。]#h(.5em)]
   }
   set math.equation(numbering:"（1）",number-align:right)
   set figure.caption(separator:h(.5em))
@@ -131,7 +112,7 @@
     else{inline-field([文献标识码：],[A])}
   }
   if "graphical-abstract" in slots{slots.at("graphical-abstract")}
-  run-in(slots.at("body",default:[]))
+  oni-run-in-headings(slots.at("body",default:[]),levels:(3,))
   if "appendix" in slots{heading(numbering:none)[附录];slots.appendix}
   if not meta.is_blind and "acknowledgements" in slots{heading(numbering:none)[致谢];slots.acknowledgements}
   let bib=slots.at("bib_entries",default:())

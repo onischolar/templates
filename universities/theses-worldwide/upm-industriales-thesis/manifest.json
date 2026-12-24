@@ -1,0 +1,195 @@
+{
+  "id": "upm-industriales-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-ES",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "马德里理工大学学位论文（本硕工业工程学院）",
+    "en": "Technical University of Madrid Thesis (ETSII TFG/TFM)"
+  },
+  "description": {
+    "zh": "适用于马德里理工大学博士学位论文和工业工程学院本硕毕业论文。OniScholar 制作的非官方模板。",
+    "en": "For UPM doctoral theses and ETSII undergraduate and master’s degree projects. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "UPM doctoral thesis requirements and official Word model; ETSII TFG/TFM guide (January 2026)",
+    "url": "https://www.upm.es/Estudiantes/Estudios_Titulaciones/Estudios_Doctorado/Tesis/NormasRedaccionTesis"
+  },
+  "slotOrder": [
+    "university-logo",
+    "school-logo",
+    "cover-art",
+    "dedication",
+    "acknowledgements",
+    "funding",
+    "abstract-en",
+    "abstract",
+    "body",
+    "future",
+    "budget",
+    "bibliography",
+    "symbols",
+    "glossary",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "description": "Select doctoral thesis or an ETSII degree project.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "master",
+        "bachelor"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        },
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master’s TFM"
+        },
+        "bachelor": {
+          "zh": "本科论文",
+          "en": "Undergraduate TFG"
+        }
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Official doctoral school or faculty name in Spanish, unabbreviated.",
+      "default": "Escuela Técnica Superior de Ingenieros Industriales",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree or program"
+      },
+      "description": "Official degree name or doctoral program, without abbreviation.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year for TFG/TFM; year for a doctoral thesis.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Full name of thesis supervisor or supervisors.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name of doctoral co-supervisor, if applicable.",
+      "default": ""
+    },
+    "advisor_details": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位职务",
+        "en": "Supervisor position and institution"
+      },
+      "description": "Doctoral credit page: position and institution.",
+      "default": ""
+    },
+    "coadvisor_details": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师单位职务",
+        "en": "Co-supervisor details"
+      },
+      "description": "Doctoral credit page: position and institution.",
+      "default": ""
+    },
+    "prior_degree": {
+      "type": "string",
+      "label": {
+        "zh": "前置学位",
+        "en": "Previous degree"
+      },
+      "description": "Doctoral candidate’s previous academic qualification.",
+      "default": "",
+      "setup": true
+    },
+    "unesco": {
+      "type": "string",
+      "label": {
+        "zh": "UNESCO 学科编号",
+        "en": "UNESCO code"
+      },
+      "description": "UNESCO subject codes listed at the end of the degree project abstract.",
+      "default": ""
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短标题",
+        "en": "Running title"
+      },
+      "description": "Optional short title fitting on one line, for TFG/TFM.",
+      "default": ""
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文用字",
+        "en": "Body font"
+      },
+      "description": "TFG/TFM Arial-style 11 pt or Times-style 12 pt.",
+      "default": "sans",
+      "setup": true,
+      "options": [
+        "sans",
+        "serif"
+      ],
+      "optionLabels": {
+        "sans": {
+          "zh": "无衬线体",
+          "en": "Sans serif"
+        },
+        "serif": {
+          "zh": "衬线体",
+          "en": "Serif"
+        }
+      }
+    },
+    "project_code": {
+      "type": "string",
+      "label": {
+        "zh": "项目编号",
+        "en": "Project number"
+      },
+      "description": "ETSII TFG/TFM number assigned by Indusnet, printed on the book spine.",
+      "default": ""
+    }
+  }
+}

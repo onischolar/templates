@@ -1,0 +1,187 @@
+{
+  "id": "uni-hamburg-min-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "harvard-institut-fur-praxisforschung-de",
+  "name": {
+    "zh": "汉堡大学自然科学与信息学学院学位论文",
+    "en": "Universität Hamburg MIN Faculty Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于汉堡大学MIN学院信息学德文本科、硕士和博士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for German-language bachelor’s and master’s theses in Informatics and MIN Faculty doctoral dissertations."
+  },
+  "reference": {
+    "label": "Informatik BA and MA guides 5 Nov 2026; MIN doctoral regulations 2018 amended 2020/2021; MIN format guidance 2019; WISTS format 2015",
+    "url": "https://www.inf.uni-hamburg.de/studies/orga/stud-infos.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select bachelor’s, master’s or doctoral thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the exact degree programme.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第一评阅人",
+        "en": "First examiner"
+      },
+      "description": "Enter the first examiner’s name and academic title.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter the student number for the cover.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the date, e.g. 15 December 2026.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二评阅人",
+        "en": "Second examiner"
+      },
+      "description": "Enter the second examiner’s name and academic title.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the doctoral department, e.g. Informatik.",
+      "setup": true,
+      "default": "Informatik"
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Enter the year of submission, e.g. 2026.",
+      "setup": true
+    },
+    "publication_consent": {
+      "type": "string",
+      "label": {
+        "zh": "图书馆发布同意",
+        "en": "Library publication consent"
+      },
+      "description": "Select yes only if you consent to library publication; the declaration must be signed.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
+    },
+    "printed_copy": {
+      "type": "string",
+      "label": {
+        "zh": "博士印刷本",
+        "en": "Doctoral printed copy"
+      },
+      "description": "Choose yes for the printed doctoral copy requiring a signed declaration of identity with the submitted copies.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "second_advisor",
+      "submission_date",
+      "submission_year",
+      "publication_consent"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "acknowledgements",
+    "ai-documentation",
+    "declaration"
+  ]
+}

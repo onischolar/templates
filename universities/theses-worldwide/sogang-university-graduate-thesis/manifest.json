@@ -1,0 +1,210 @@
+{
+  "id": "sogang-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "西江大学硕士／博士学位论文",
+    "en": "Sogang University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国西江大学韩文硕博学位论文。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s and doctoral theses at Sogang University. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Sogang University Graduate School thesis writing guidelines (2024 official revision), 2026-2 defense schedule",
+    "url": "https://gradsch.sogang.ac.kr/gradsch/file/%EB%8C%80%ED%95%99%EC%9B%90%ED%95%99%EC%9C%84%EB%85%BC%EB%AC%B8%EC%9E%91%EC%84%B1%EC%A7%80%EC%B9%A8.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s or doctoral degree.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official graduate department name.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter your major; required for doctoral theses, optional for History master’s candidates.",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "授予学科",
+        "en": "Degree field"
+      },
+      "description": "Enter the Korean degree field, e.g. 교육학 or 공학.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the academic advisor’s full name.",
+      "setup": true
+    },
+    "submission_month": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month"
+      },
+      "description": "Enter the thesis submission month, e.g. 2026년 12월.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the full thesis submission date."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the full approval date."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title for the final abstract.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the approved subtitle, if applicable."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员名单",
+        "en": "Committee"
+      },
+      "description": "Enter chair first, then the other members on separate lines."
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter up to eight English keywords, separated by commas."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the permitted 160%, 180% or 200% line spacing.",
+      "setup": true,
+      "options": [
+        "1.6",
+        "1.8",
+        "2.0"
+      ],
+      "optionLabels": {
+        "1.6": {
+          "zh": "1.6 倍",
+          "en": "1.6 lines"
+        },
+        "1.8": {
+          "zh": "1.8 倍",
+          "en": "1.8 lines"
+        },
+        "2.0": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "1.8"
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body text size"
+      },
+      "description": "Choose the permitted 10 or 11 point body text.",
+      "setup": true,
+      "options": [
+        "10",
+        "11"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        }
+      },
+      "default": "11"
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "symbols",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

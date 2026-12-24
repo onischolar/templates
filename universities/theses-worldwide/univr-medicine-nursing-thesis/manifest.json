@@ -1,0 +1,180 @@
+{
+  "id": "univr-medicine-nursing-thesis",
+  "name": {
+    "zh": "维罗纳大学医学与护理学位论文",
+    "en": "University of Verona Medicine and Nursing Thesis"
+  },
+  "description": {
+    "zh": "维罗纳大学护理本科、护理硕士及医学本硕连读学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for University of Verona nursing bachelor and master and integrated medicine theses."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "Nursing guidelines 21 Jan 2026; Nursing MSc 6 Dec 2024; Medicine formatting rules 21 Feb 2025",
+    "url": "https://cdn.docs.univr.it/documenti/VoceMenuCS/documento/documento532577.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select nursing bachelor or master (APA 6), or medicine (NLM all-author numeric citations in manuscript settings).",
+      "setup": true,
+      "default": "magistrale",
+      "options": [
+        "laurea",
+        "magistrale",
+        "ciclo_unico"
+      ],
+      "optionLabels": {
+        "laurea": {
+          "zh": "本科",
+          "en": "Laurea triennale"
+        },
+        "magistrale": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        },
+        "ciclo_unico": {
+          "zh": "医学本硕连读",
+          "en": "Laurea magistrale a ciclo unico"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree program"
+      },
+      "description": "Enter programme name, e.g. Scienze Infermieristiche e Ostetriche.",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter name and title, e.g. Prof.ssa Maria Rossi.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter co-supervisor name if applicable."
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter academic year or doctoral start–end years, e.g. 2023/2024 – 2025/2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter an optional subtitle."
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Document language"
+      },
+      "description": "Use English if authorised by your programme.",
+      "default": "it",
+      "options": [
+        "it",
+        "en"
+      ],
+      "optionLabels": {
+        "it": {
+          "zh": "意大利语",
+          "en": "Italiano"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校区",
+        "en": "Campus"
+      },
+      "description": "Enter nursing campus, e.g. Trento.",
+      "setup": false
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "description": "Choose serif or sans-serif as permitted by the nursing guide.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the student registration number, e.g. VR123456.",
+      "setup": true,
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "student_id"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

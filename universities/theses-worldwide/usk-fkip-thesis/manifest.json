@@ -1,0 +1,177 @@
+{
+  "id": "usk-fkip-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "id-ID",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "西亚库拉大学教育学院学位论文",
+    "en": "Universitas Syiah Kuala FKIP Thesis"
+  },
+  "description": {
+    "zh": "适用于西亚库拉大学教育学院本科和硕士学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for undergraduate and master’s theses of the Faculty of Teacher Training and Education, Universitas Syiah Kuala."
+  },
+  "reference": {
+    "label": "Panduan Penulisan Skripsi dan Tesis FKIP, Rector Decree 256/UN11.1.6/KPT/2024 (6 May 2024)",
+    "url": "https://drive.google.com/file/d/1UntlD4fqMvPgsLsTjitMviQ2sdErOQI4/view?usp=sharing"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the student identification number (NIM).",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the completion year, e.g. 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter each supervisor on one line; include NIP after the name, separated by a semicolon.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter the signing city, e.g. Banda Aceh.",
+      "default": "Banda Aceh"
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Examiners"
+      },
+      "description": "Enter each examiner on one line; place NIP after the name, separated by a semicolon."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Enter the dean’s name and NIP on separate lines."
+    },
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose undergraduate Skripsi or master’s Tesis.",
+      "setup": true,
+      "default": "S1",
+      "options": [
+        "S1",
+        "S2"
+      ],
+      "optionLabels": {
+        "S1": {
+          "zh": "本科",
+          "en": "Undergraduate"
+        },
+        "S2": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study program"
+      },
+      "description": "Enter the official program, e.g. Pendidikan Matematika.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the official department; leave Study program blank if they are identical.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the title for the English abstract."
+    },
+    "program_head": {
+      "type": "string",
+      "label": {
+        "zh": "专业负责人",
+        "en": "Program coordinator"
+      },
+      "description": "Enter the coordinator’s name and staff identification number on separate lines."
+    },
+    "department_head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      },
+      "description": "Enter the chair’s name and staff identification number on separate lines."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "approval",
+    "examination",
+    "originality",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "approval_date",
+      "committee",
+      "director",
+      "program_head",
+      "department_head"
+    ],
+    "privateSlots": [
+      "approval",
+      "examination",
+      "originality",
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

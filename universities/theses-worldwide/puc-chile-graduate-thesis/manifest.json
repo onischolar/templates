@@ -1,0 +1,221 @@
+{
+  "id": "puc-chile-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-CL",
+  "citationStyle": "chicago-notes-bibliography",
+  "name": {
+    "zh": "智利天主教大学硕博士学位论文",
+    "en": "Pontificia Universidad Católica de Chile Master's and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于智利天主教大学依Bibliotecas UC统一规范提交的硕博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For master's and doctoral theses following the Bibliotecas UC general format at Pontificia Universidad Católica de Chile. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Bibliotecas UC Normalización de las tesis, updated 25 April 2025; SIBUC guide April 2005",
+    "url": "https://guiastematicas.bibliotecas.uc.cl/normalizaciontesis/consideraciones"
+  },
+  "slotOrder": [
+    "university-logo",
+    "grades",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusions",
+    "glossary",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Choose master’s or doctoral thesis.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Degree field after Magíster or Doctor, e.g. en Historia.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official faculty name, including Facultad de.",
+      "default": "",
+      "setup": true
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "学术单位",
+        "en": "Academic unit"
+      },
+      "description": "Official unit receiving the thesis, e.g. Escuela de Ingeniería.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full name of thesis advisor.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "协同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Full name of co-advisor, if applicable.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Committee members separated by semicolons.",
+      "default": ""
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle in the approved original wording.",
+      "default": ""
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Month of submission in Spanish, e.g. Diciembre.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of submission, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "地点",
+        "en": "City"
+      },
+      "description": "Place of publication, e.g. Santiago, Chile.",
+      "default": "Santiago, Chile",
+      "setup": true
+    },
+    "authorization_date": {
+      "type": "string",
+      "label": {
+        "zh": "授权日期",
+        "en": "Authorization date"
+      },
+      "description": "Date written on the copyright authorization, if supplied.",
+      "default": ""
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "地址",
+        "en": "Address"
+      },
+      "description": "Contact address for the copyright authorization, if supplied.",
+      "default": ""
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "Email and/or telephone for the copyright authorization, if supplied.",
+      "default": ""
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English keywords separated by semicolons.",
+      "default": ""
+    },
+    "copyright_policy": {
+      "type": "string",
+      "label": {
+        "zh": "复制授权",
+        "en": "Reproduction authorization"
+      },
+      "description": "Select the authorization you wish to grant; leave undecided until you choose.",
+      "default": "undecided",
+      "setup": true,
+      "options": [
+        "undecided",
+        "restricted",
+        "academic"
+      ],
+      "optionLabels": {
+        "undecided": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "restricted": {
+          "zh": "需书面许可",
+          "en": "Written permission required"
+        },
+        "academic": {
+          "zh": "学术使用许可",
+          "en": "Academic use permitted"
+        }
+      }
+    }
+  }
+}

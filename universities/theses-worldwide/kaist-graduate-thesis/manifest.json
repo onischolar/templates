@@ -1,0 +1,215 @@
+{
+  "id": "kaist-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "韩国科学技术院硕士／博士学位论文",
+    "en": "KAIST Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国科学技术院韩文硕博学位论文。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s and doctoral theses at KAIST. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "KAIST current 2026–2027 graduation notice; official 2022 dissertation writing and submission guide and example pages",
+    "url": "https://gssa.kaist.ac.kr/notice/view/id/84"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s or doctoral thesis format.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English thesis title.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official department and optional major as recorded by the university.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the official English department name.",
+      "setup": true
+    },
+    "degree_code": {
+      "type": "string",
+      "label": {
+        "zh": "学位代码",
+        "en": "Degree code"
+      },
+      "description": "Enter the official department-specific degree code, for example MEE or DEE.",
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the degree conferral year, e.g. 2027.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the supervisor’s name.",
+      "setup": true
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English advisor"
+      },
+      "description": "Enter the advisor’s official English name.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the committee defense passage date in Korean.",
+      "setup": true
+    },
+    "approval_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文日期",
+        "en": "English date"
+      },
+      "description": "Enter the date in English (e.g. December 12, 2026).",
+      "setup": true
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位",
+        "en": "English degree"
+      },
+      "description": "Enter the official Master of Science, Master of Business Administration, or Doctor of Philosophy designation."
+    },
+    "field_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English field"
+      },
+      "description": "Enter the academic field in English after “in”."
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Enter a co-advisor name in Korean only when applicable."
+    },
+    "coadvisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文共同导师",
+        "en": "English co-advisor"
+      },
+      "description": "Enter the English co-advisor name when applicable."
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Advisor title"
+      },
+      "description": "Enter the advisor’s official position in English."
+    },
+    "author_hanja": {
+      "type": "string",
+      "label": {
+        "zh": "汉字姓名",
+        "en": "Hanja name"
+      },
+      "description": "Enter the author’s Hanja or native-script name when applicable."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter the chair first, then the remaining committee names alphabetically, one per line. Obtain real signatures."
+    },
+    "ethics_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics declaration"
+      },
+      "description": "Enter the official English research-ethics statement from the current university form. Review and sign it yourself."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "cv"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en",
+      "coadvisor",
+      "coadvisor_en",
+      "committee",
+      "author_hanja",
+      "ethics_declaration",
+      "advisor_title"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "cv"
+    ]
+  }
+}

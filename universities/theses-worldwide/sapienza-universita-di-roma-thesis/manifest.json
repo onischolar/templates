@@ -1,0 +1,175 @@
+{
+  "id": "sapienza-universita-di-roma-thesis",
+  "name": {
+    "zh": "罗马第一大学学位论文（意大利语）",
+    "en": "Sapienza University of Rome Thesis (Italian)"
+  },
+  "description": {
+    "zh": "适用于罗马第一大学意大利语本科、硕士和博士学位论文；OniScholar 非官方模板。",
+    "en": "Italian-language bachelor, master and doctoral theses at Sapienza University of Rome; unofficial template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Sapienza – Impaginazione della tesi e logo; linee guida IRIS v3.0",
+    "url": "https://www.uniroma1.it/it/pagina/impaginazione-della-tesi-e-logo"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose the degree to display the corresponding title-page fields.",
+      "setup": true,
+      "options": [
+        "laurea",
+        "magistrale",
+        "dottorato"
+      ],
+      "optionLabels": {
+        "laurea": {
+          "zh": "本科",
+          "en": "Laurea"
+        },
+        "magistrale": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        },
+        "dottorato": {
+          "zh": "博士",
+          "en": "Dottorato di ricerca"
+        }
+      },
+      "default": "magistrale"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the recommended single or 1.5 line spacing.",
+      "setup": true,
+      "options": [
+        "single",
+        "onehalf"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "onehalf"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official Italian faculty name.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Official Italian department name.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Official degree or doctoral programme name.",
+      "setup": true
+    },
+    "matricola": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Actual student registration number; for laurea programmes.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full name(s) of the supervisor(s) or doctoral tutor(s).",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name(s) of any co-supervisor(s)."
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Official academic year, e.g. 2025–2026.",
+      "setup": true
+    },
+    "cycle": {
+      "type": "string",
+      "label": {
+        "zh": "博士届次",
+        "en": "Doctoral cycle"
+      },
+      "description": "Official doctoral cycle, e.g. XLI.",
+      "setup": true
+    },
+    "outer_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "附外封面",
+        "en": "Include outer cover"
+      },
+      "default": false,
+      "setup": true,
+      "description": "Include an optional outer cover for bound copies; the electronic thesis uses the title page."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "matricola",
+      "supervisor",
+      "co_supervisor"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

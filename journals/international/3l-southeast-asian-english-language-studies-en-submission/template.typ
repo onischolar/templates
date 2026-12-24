@@ -1,4 +1,4 @@
-#import "/__oni__/prelude.typ": latin-serif
+#import "/__oni__/prelude.typ": latin-serif, oni-run-in-headings
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta: (:), slots: (:)) = {
@@ -41,24 +41,11 @@
   set heading(numbering:none)
   show heading:it=>{
     if it.level < 4 {hd(it.body,s:(12pt,10pt,8pt).at(it.level - 1))}
-    else {strong([#it.body.])}
+    else {text(weight:"regular",style:"italic",[#it.body.]); text(weight:"regular")[ ]}
   }
   show ref:it=>{
     let e=it.element
     if it.form=="normal" and e!=none and e.func()==heading {link(e.location(),e.body)} else {it}
-  }
-  let run-ins(c)={
-    if not c.has("children") {return c}
-    let a=c.children
-    let prev=none
-    let cx=(context []).func()
-    for (i,x) in a.enumerate() {
-      if x.func()==parbreak and prev!=none and prev.func()==heading and prev.depth>=4 {
-        let n=a.slice(i + 1).find(k=>k.func()!=cx and k!=[] and k!=[ ])
-        if n!=none and n.func() in (text,strong,emph,ref,cite,link) {h(.33em)} else {x}
-      } else {x}
-      if x.func()!=cx and x!=[] and x!=[ ] {prev=x}
-    }
   }
   show quote.where(block:true):it=>block(inset:(x:15pt),above:7pt,below:7pt,
     line-text(it.body,s:9pt,p:10.4pt,j:true))
@@ -91,7 +78,7 @@
   }
   if has(get("keywords_list")) {v(13pt);line-text(emph([Keywords: #get("keywords_list").join("; ")]))}
   v(13.8pt)
-  run-ins(slots.body)
+  oni-run-in-headings(slots.body, levels: (4, 5, 6))
   if not blind and ("acknowledgements" in slots or has(get("funding_statement"))) {
     hd([Acknowledgements])
     if "acknowledgements" in slots {slots.acknowledgements}
@@ -101,5 +88,5 @@
     hd([References])
     {(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:15pt,leading:1.8pt,entry-spacing:1.8pt)}}
   }
-  if "appendix" in slots {slots.appendix}
+  if "appendix" in slots {oni-run-in-headings(slots.appendix, levels: (4, 5, 6))}
 }

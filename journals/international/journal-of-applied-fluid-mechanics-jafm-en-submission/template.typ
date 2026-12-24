@@ -1,5 +1,5 @@
 
-#import "/__oni__/prelude.typ": latin-serif
+#import "/__oni__/prelude.typ": latin-serif, oni-run-in-headings
 #import "/__oni__/bib.typ": oni-bib-default
 
 #let oni-template(meta: (:), slots: (:)) = {
@@ -41,24 +41,8 @@
       link(el.location(),el.body)
     } else {it}
   }
-  let join-runins(c)={
-    if not c.has("children") {return c}
-    let ch=c.children
-    let ctx=(context []).func()
-    let before=none
-    for (i,el) in ch.enumerate() {
-      if i>0 and el.func()==parbreak {
-        if before!=none and before.func()==heading and before.depth>=4 {
-          let after=ch.slice(i + 1).find(z=>z.func()!=ctx and z!=[] and z!=[ ])
-          if after!=none and (after.func() in (text,strong,emph,ref,cite,link) or
-            after.func()==math.equation and not after.block) {h(.33em)} else {el}
-        } else {el}
-      } else {el}
-      if el.func()!=ctx and el!=[] and el!=[ ] {before=el}
-    }
-  }
   show heading:it=>context {
-    if it.level>=4 {strong(it.body)}
+    if it.level>=4 {strong(it.body) + h(.33em)}
     else {
       let label=if it.numbering!=none {counter(heading).display(it.numbering)} else {[]}
       let c=if it.level==1 {
@@ -125,7 +109,7 @@
     }
     v(17.4pt)
   }))
-  join-runins(slots.body)
+  oni-run-in-headings(slots.body,levels:(4,5,6))
   if not blind and ("acknowledgements" in slots or has(g("funding_statement"))) {
     hd([Acknowledgment])
     if "acknowledgements" in slots {slots.acknowledgements}
@@ -140,7 +124,7 @@
   }
   if "appendix" in slots {
     set heading(numbering:none)
-    slots.appendix
+    oni-run-in-headings(slots.appendix,levels:(4,5,6))
   }
   if "symbols" in slots {hd([Nomenclature]);slots.symbols}
 }

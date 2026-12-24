@@ -31,9 +31,16 @@
  set text(font:latin-serif,lang:"en",region:"US",size:12pt,fill:black,hyphenate:false,top-edge:1em,bottom-edge:0pt)
  set par(justify:false,leading:15.6pt,spacing:15.6pt,first-line-indent:(amount:36pt,all:true))
  set heading(numbering:none,bookmarked:true)
+ show ref: it=>{
+   if it.element!=none and it.element.func()==heading and it.element.numbering==none{link(it.target,it.element.body)}else{it}
+ }
  show heading:set text(size:12pt,weight:"bold")
- show heading:set par(first-line-indent:0pt,justify:false,leading:15.6pt)
- show heading:set block(above:15.6pt,below:15.6pt,sticky:true)
+ show heading.where(level:1):set par(first-line-indent:0pt,justify:false,leading:15.6pt)
+ show heading.where(level:2):set par(first-line-indent:0pt,justify:false,leading:15.6pt)
+ show heading.where(level:3):set par(first-line-indent:0pt,justify:false,leading:15.6pt)
+ show heading.where(level:1):set block(above:15.6pt,below:15.6pt,sticky:true)
+ show heading.where(level:2):set block(above:15.6pt,below:15.6pt,sticky:true)
+ show heading.where(level:3):set block(above:15.6pt,below:15.6pt,sticky:true)
  show heading.where(level:1):set align(center)
  show heading.where(level:3):set text(style:"italic")
  let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
@@ -165,18 +172,6 @@
     if h!=none or a.len()>0{groups.push((h,a,anchor))}
     groups
   }
- let run-in(nodes)={
-   let skip=false
-   for e in nodes{
-     let depth=if e.func()==heading{e.fields().at("depth",default:e.fields().at("level",default:1))}else{0}
-     if phd and depth in (4,5){
-       box(baseline:0pt,{show heading:set block(above:0pt,below:0pt);if depth==5{emph(e)}else{e}})
-       if not e.body.fields().at("text",default:"").ends-with("."){strong([.])}
-       h(.25em)
-       skip=true
-     }else if skip and e in ([ ],parbreak()){}else if skip and e.func()==par{e.body;parbreak();skip=false}else{e;skip=false}
-   }
- }
  for (i,(h,c,a)) in parts(s("body")).enumerate(){
    if i>0{flip()}
    a
@@ -184,7 +179,15 @@
      show heading:set block(below:if phd {22.7pt}else{29.6pt},sticky:true)
      head(h.body)
    }
-   run-in(c)
+   if phd{
+     show heading.where(level:4):it=>strong([#it.body. ])
+     show heading.where(level:5):it=>strong(emph([#it.body. ]))
+     oni-run-in-headings(c.join())
+   }else{
+     show heading:set par(first-line-indent:0pt,justify:false,leading:15.6pt)
+     show heading:set block(above:15.6pt,below:15.6pt,sticky:true)
+     c.join()
+   }
  }
  if slots.at("bib_entries",default:()).len()>0 or has("bibliography"){
    flip();head([References])

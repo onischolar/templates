@@ -1,0 +1,171 @@
+{
+  "id": "utc-vietnam-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "vi-VN",
+  "citationStyle": "vietnam-ministry-of-education-and-training-vi",
+  "name": {
+    "zh": "越南交通运输大学学位论文",
+    "en": "University of Transport and Communications Thesis"
+  },
+  "description": {
+    "zh": "适用于越南交通运输大学越语硕士、应用项目和博士论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Vietnamese master’s theses, applied projects and doctoral dissertations at the University of Transport and Communications."
+  },
+  "reference": {
+    "label": "2022 master regulation appendix II; QĐ1966 31 August 2023 and 2026 final doctoral dissertations",
+    "url": "https://www.utc.edu.vn/quy-dinh-ve-hinh-thuc-luan-van-de-an-thac-si-cac-bieu-mau-va-quy-dinh"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose master thesis, applied graduation project or doctoral dissertation.",
+      "setup": true,
+      "options": [
+        "master",
+        "project",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master thesis"
+        },
+        "project": {
+          "zh": "应用项目",
+          "en": "Applied project"
+        },
+        "doctor": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        }
+      },
+      "default": "master"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the degree major in Vietnamese.",
+      "setup": true
+    },
+    "major_code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码",
+        "en": "Major code"
+      },
+      "description": "Enter official major code.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter submission year.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter academic title and full name.",
+      "setup": true
+    },
+    "supervisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter full academic title and name if applicable.",
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter declaration date, for example ngày 24 tháng 12 năm 2026.",
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose body font size of 13 or 14 pt.",
+      "setup": true,
+      "options": [
+        "13",
+        "14"
+      ],
+      "default": "13",
+      "optionLabels": {
+        "13": {
+          "zh": "13 磅",
+          "en": "13 pt"
+        },
+        "14": {
+          "zh": "14 磅",
+          "en": "14 pt"
+        }
+      }
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Degree field"
+      },
+      "description": "Enter degree field for master or project, e.g. Kinh tế or Kỹ thuật.",
+      "setup": true,
+      "default": "Kỹ thuật"
+    },
+    "specialization": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialization"
+      },
+      "description": "Enter the specialization for the master degree, if applicable.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "abstract",
+    "abstract-en",
+    "body",
+    "publications",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateMeta": [
+      "supervisor",
+      "supervisor2",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "id": "kyungpook-national-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "庆北大学硕士／博士学位论文",
+    "en": "Kyungpook National University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国庆北大学一般大学院韩文学位论文电子提交稿。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s and doctoral electronic theses at Kyungpook National University. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "학위청구논문(완성논문) 작성 방법 and 2026.2 규격예시 (2026-11-25 update)",
+    "url": "https://kudos.knu.ac.kr/eng/sub.htm?mode=view&mv_data=aWR4PTM5MTI4JnN0YXJ0UGFnZT0xMCZsaXN0Tm89MTAyMiZ0YWJsZT1jc19iYnNfZGF0YSZuYXZfY29kZT1rdWQxNjQxMzQ3MTY1JmNvZGU9bm90aWNlJnNlYXJjaF9pdGVtPSZzZWFyY2hfb3JkZXI9Jm9yZGVyX2xpc3Q9Jmxpc3Rfc2NhbGU9JnZpZXdfbGV2ZWw9JnZpZXdfY2F0ZT0mdmlld19jYXRlMj0%3D%7C%7C"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s or doctoral thesis format.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位领域",
+        "en": "Degree field"
+      },
+      "description": "Enter the official Korean degree field (e.g. 교육학 or 공학).",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official department and optional major as recorded by the university.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the supervisor’s name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English thesis title."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose body line spacing according to your supervisor’s disciplinary requirements.",
+      "setup": true,
+      "options": [
+        "2.0",
+        "1.5"
+      ],
+      "optionLabels": {
+        "2.0": {
+          "zh": "200%",
+          "en": "200%"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "2.0"
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the department’s official English name."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month"
+      },
+      "description": "Enter the official June/December thesis submission date, e.g. 2026년 12월.",
+      "setup": true
+    },
+    "submission_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文提交年月",
+        "en": "Submission month in English"
+      },
+      "description": "Enter the same submission month in English, e.g. December 2026."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "Advisor in English"
+      },
+      "description": "Enter the advisor’s official English name."
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文硕士学位",
+        "en": "Master’s degree in English"
+      },
+      "description": "Enter the official master’s degree, e.g. Master of Education; Ph.D. uses the fixed term."
+    }
+  },
+  "slotOrder": [
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

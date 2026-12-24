@@ -1,0 +1,273 @@
+{
+  "id": "nrnu-mephi-thesis",
+  "name": {
+    "zh": "俄罗斯国立核能研究大学（MEPhI）智能信息学院及科学学位论文",
+    "en": "MEPhI Cybernetic Systems Thesis and Research Dissertation"
+  },
+  "description": {
+    "zh": "俄罗斯国立核能研究大学智能信息系统学院第22系本硕、专家及科学学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for MEPhI Cybernetic Systems Department 22 bachelor, specialist, master and research dissertations."
+  },
+  "category": "thesis",
+  "lang": "ru-RU",
+  "citationStyle": "gost-r-7-0-5-2008-numeric",
+  "reference": {
+    "label": "SMK-PL-8.2-03 v4.2 revised 17 March 2026, Department 22 GOST guidance and sample, postgraduate Order 289/3 of 15 October 2024",
+    "url": "https://biti.mephi.ru/files/ecp/document/pl_8.2-03_ver_4.2_1.pdf"
+  },
+  "slotOrder": [
+    "signature-sheet",
+    "assignment",
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "glossary",
+    "bibliography",
+    "illustrations",
+    "appendix",
+    "abstract-cover-verso",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the academic or research degree.",
+      "default": "master",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "specialist",
+        "master",
+        "candidate",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "candidate": {
+          "zh": "副博士",
+          "en": "Candidate of Sciences"
+        },
+        "doctor": {
+          "zh": "科学博士",
+          "en": "Doctor of Sciences"
+        },
+        "specialist": {
+          "zh": "专家学位",
+          "en": "Specialist"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出",
+        "en": "Output"
+      },
+      "description": "Research degrees may export a separate author’s abstract.",
+      "default": "thesis",
+      "setup": true,
+      "options": [
+        "thesis",
+        "referat"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "referat": {
+          "zh": "论文摘要",
+          "en": "Author’s abstract"
+        }
+      }
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field"
+      },
+      "description": "Programme code or title, when specified by your institute.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the full name of your supervisor.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor rank"
+      },
+      "description": "Enter the academic degree and academic rank.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the thesis submission year.",
+      "default": "",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "研究学科",
+        "en": "Scientific specialty"
+      },
+      "description": "Enter the approved scientific specialty code and name.",
+      "default": "",
+      "setup": false
+    },
+    "science_branch": {
+      "type": "string",
+      "label": {
+        "zh": "科学门类",
+        "en": "Branch of science"
+      },
+      "description": "Enter the Russian genitive form, for example филологических.",
+      "default": "технических",
+      "setup": false
+    },
+    "science_branch_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文门类",
+        "en": "English branch"
+      },
+      "description": "Enter the English science branch, for example Philological Sciences.",
+      "default": "Technical Sciences",
+      "setup": false
+    },
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Language"
+      },
+      "description": "Choose research language. Foreign-language work requires a separate full Russian translation; author abstracts are Russian.",
+      "default": "ru",
+      "setup": true,
+      "options": [
+        "ru",
+        "en"
+      ],
+      "optionLabels": {
+        "ru": {
+          "zh": "俄语",
+          "en": "Russian"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      }
+    },
+    "consultant": {
+      "type": "string",
+      "label": {
+        "zh": "顾问",
+        "en": "Consultant"
+      },
+      "description": "Name of additional consultant, if assigned.",
+      "default": "",
+      "setup": false
+    },
+    "consultant_rank": {
+      "type": "string",
+      "label": {
+        "zh": "顾问职称",
+        "en": "Consultant rank"
+      },
+      "description": "Position, degree and title.",
+      "default": "",
+      "setup": false
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Location where the dissertation was written, e.g. Томск.",
+      "default": "Москва",
+      "setup": false
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Group"
+      },
+      "description": "Enter the academic group code, e.g. М25-501.",
+      "default": "",
+      "setup": true
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC分类号",
+        "en": "UDC"
+      },
+      "description": "Enter the topic’s Universal Decimal Classification code.",
+      "default": "",
+      "setup": true
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department head"
+      },
+      "description": "Enter the department head name for the signature sheet.",
+      "default": "",
+      "setup": false
+    },
+    "grade_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师评分",
+        "en": "Supervisor grade"
+      },
+      "description": "Enter the supervisor grade only after assessment.",
+      "default": "",
+      "setup": false
+    },
+    "grade_committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩评分",
+        "en": "Committee grade"
+      },
+      "description": "Enter the committee grade only after assessment.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "class": "thesis"
+}

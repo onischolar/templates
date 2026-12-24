@@ -1,0 +1,193 @@
+{
+  "id": "dongguk-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "chicago-notes-bibliography-16th-edition",
+  "name": {
+    "zh": "东国大学硕士／博士学位论文",
+    "en": "Dongguk University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国东国大学一般大学院韩文学位论文。封面和审批页请与nDRIMS文字核对。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s and doctoral theses at Dongguk University Graduate School. Verify the cover and approval wording against nDRIMS. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "논문체제 및 제본 규격 (2025-03-07) / 논문작성양식 (2026-04-16)",
+    "url": "https://gs.dongguk.edu/page/281"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s or doctoral thesis format.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位领域",
+        "en": "Degree field"
+      },
+      "description": "Enter the exact Korean degree field displayed in nDRIMS, e.g. 교육학.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official department in Korean.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the supervisor’s name.",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "description": "Enter the four-digit year displayed in nDRIMS, e.g. 2027.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English thesis title.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the official English department name.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the optional subtitle."
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Enter the actual submission date."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批年月",
+        "en": "Approval date"
+      },
+      "description": "Enter the actual approval date."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the permitted body line spacing, 180%, 200% or 220%.",
+      "setup": true,
+      "options": [
+        "1.8",
+        "2.0",
+        "2.2"
+      ],
+      "optionLabels": {
+        "1.8": {
+          "zh": "180%",
+          "en": "180%"
+        },
+        "2.0": {
+          "zh": "200%",
+          "en": "200%"
+        },
+        "2.2": {
+          "zh": "220%",
+          "en": "220%"
+        }
+      },
+      "default": "2.0"
+    },
+    "heading_scheme": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Select the Roman system in the rules or the Korean chapter/section system shown in the official sample.",
+      "setup": true,
+      "options": [
+        "roman",
+        "korean"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "罗马",
+          "en": "Roman"
+        },
+        "korean": {
+          "zh": "韩文",
+          "en": "Korean"
+        }
+      },
+      "default": "roman"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "index",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

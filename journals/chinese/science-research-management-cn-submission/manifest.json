@@ -1,0 +1,88 @@
+{
+  "id": "science-research-management-cn-submission",
+  "name": {
+    "zh": "科研管理 投稿论文",
+    "en": "Science Research Management Submission"
+  },
+  "description": {
+    "zh": "适用于《科研管理》双向匿名评审的中文学术论文投稿。",
+    "en": "For Chinese-language research manuscripts submitted to Science Research Management under double-anonymous review."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%A7%91%E5%AD%A6%E5%AD%A6%E7%A0%94%E7%A9%B6/%E7%A7%91%E5%AD%A6%E5%AD%A6%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "《科研管理》2026年现行投稿指南及当年第三、四期刊文",
+    "url": "https://www.kygl.net.cn/CN/column/column4.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "基金名称、项目编号及起止时间；具名稿首页脚注。"
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "通信作者姓名及工作邮箱；仅具名稿。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "各作者姓名、出生年、籍贯、任职单位、职称、研究方向等；仅具名稿。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写文献标志码。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_author"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "class": "article",
+  "requires": "0.18.4"
+}

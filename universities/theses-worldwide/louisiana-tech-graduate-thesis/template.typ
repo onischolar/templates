@@ -24,31 +24,24 @@
  set text(font:latin-serif,size:12pt,lang:"en",region:"US",fill:black,top-edge:1em,bottom-edge:0pt,hyphenate:false)
  set par(first-line-indent:(amount:36pt,all:true),leading:gap,spacing:gap,justify:false)
  set heading(numbering:none,bookmarked:true)
- show heading:set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false)
+ show heading.where(level:1):set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false)
+ show heading.where(level:2):set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false)
+ show heading.where(level:3):set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false)
+
  show heading:set text(size:12pt,weight:"regular")
- show heading:set block(above:gap,below:gap,sticky:true)
+ show heading.where(level:1):set block(above:gap,below:gap,sticky:true)
+ show heading.where(level:2):set block(above:gap,below:gap,sticky:true)
+ show heading.where(level:3):set block(above:gap,below:gap,sticky:true)
  show heading.where(level:1):set align(center)
  show heading.where(level:1):set text(weight:"bold")
  show heading.where(level:2):set align(if apa{left}else{center})
  show heading.where(level:2):set text(weight:"bold")
  show heading.where(level:2):set block(above:27.6pt)
  show heading.where(level:3):set text(weight:if apa{"bold"}else{"regular"},style:if apa{"italic"}else{"normal"})
+ show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none {link(r.target,r.element.body)} else {r}
  let ending(c)=if c.fields().at("text",default:"").ends-with("."){c}else{[#c.]}
- show heading.where(level:4):h=>if apa{strong(ending(h.body))}else{h}
- show heading.where(level:5):h=>if apa{strong(emph(ending(h.body)))}else{h}
- let run-in(a)={
-   let r=()
-   let wait=false
-   for x in a {
-     if x.func()==heading and x.fields().at("level",default:x.fields().at("depth",default:0)) in (4,5){
-       r.push(parbreak());r.push(box(x));r.push([ ]);wait=true
-     }else if wait and (x.func() in (parbreak,linebreak) or x in ([],[ ])){
-     }else if wait and x.func()==par{
-       r.push(x.body);r.push(parbreak());wait=false
-     }else{r.push(x);wait=false}
-   }
-   r.join()
- }
+ show heading.where(level:4):h=>if apa{strong(ending(h.body));text(weight:"regular")[ ]}else{block(above:gap,below:gap,sticky:true,{set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false);h})}
+ show heading.where(level:5):h=>if apa{strong(emph(ending(h.body)));text(weight:"regular")[ ]}else{block(above:gap,below:gap,sticky:true,{set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false);h})}
  let flatten(c)=if c.has("children"){c.children.map(x=>if x.func()==linebreak{[ ]}else{x}).join()}else{c}
  let txt(c,leading:1.8pt)={set par(first-line-indent:0pt,leading:leading,spacing:leading,justify:false);c}
  let centered(c,leading:1.8pt)=block(width:100%,above:0pt,below:0pt,breakable:false,align(center,txt(c,leading:leading)))
@@ -217,7 +210,7 @@
    set figure(numbering:n)
    set math.equation(numbering:eq,supplement:[Equation])
    set heading(numbering:if apa{none}else{hn})
-   if apa{run-in(a)}else{a.join()}
+   if apa{oni-run-in-headings(a.join())}else{a.join()}
  }
  for (i,(h,a)) in parts(s("body")).enumerate(){
    if i>0{flip()}

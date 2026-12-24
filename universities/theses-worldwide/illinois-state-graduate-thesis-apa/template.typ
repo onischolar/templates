@@ -57,8 +57,14 @@
   set par(leading: db + .8pt, spacing: db + .8pt, first-line-indent: (amount: .5in, all: true), justify: false)
   set page(paper: "us-letter", margin: 1in, header: none, footer: none)
   show heading: set text(size: 12pt, weight: "regular")
-  show heading: set par(first-line-indent: 0pt)
-  show heading: set block(above: db + .8pt, below: db + .8pt, sticky: true)
+  show heading.where(level: 1): set par(first-line-indent: 0pt)
+  show heading.where(level: 2): set par(first-line-indent: 0pt)
+  show heading.where(level: 3): set par(first-line-indent: 0pt)
+  show heading.where(level: 4): set par(first-line-indent: 0pt)
+  show heading.where(level: 1): set block(above: db + .8pt, below: db + .8pt, sticky: true)
+  show heading.where(level: 2): set block(above: db + .8pt, below: db + .8pt, sticky: true)
+  show heading.where(level: 3): set block(above: db + .8pt, below: db + .8pt, sticky: true)
+  show heading.where(level: 4): set block(above: db + .8pt, below: db + .8pt, sticky: true)
   show link: set text(fill: black)
   two(); v(db + .8pt)
   row(context {
@@ -143,8 +149,10 @@
   show heading.where(level: 2): set text(weight: "bold")
   show heading.where(level: 3): set text(weight: "bold")
   show heading.where(level: 4): set text(weight: "bold", style: "italic")
-  show heading.where(level: 5): set text(weight: "bold")
-  show heading.where(level: 6): set text(weight: "bold", style: "italic")
+  let ending(c) = if c.fields().at("text", default: "").ends-with(".") {c} else {[#c.]}
+  show heading.where(level: 5): h => {strong(ending(h.body)); text(weight: "regular")[ ]}
+  show heading.where(level: 6): h => {strong(emph(ending(h.body))); text(weight: "regular")[ ]}
+  show ref: r => if r.element!=none and r.element.func()==heading and r.element.numbering==none {link(r.target,r.element.body)} else {r}
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: image): set figure.caption(position: top)
   show figure.where(kind: table): set block(breakable: true)
@@ -159,7 +167,7 @@
   set table(align: left + top, inset: (x: .7em, y: .35em), stroke: none)
   show table.cell: set par(first-line-indent: 0pt, leading: sg + .8pt, spacing: sg + .8pt)
   let format-blocks(raw, appendix: false) = {
-    let original = nodes(raw)
+    let original = nodes(oni-run-in-headings(raw, levels: (5,6)))
     let first=if appendix{original.position(x=>level(x)==1)}else{none}
     let xs=if first==none{original}else{
       let prefix=original.slice(0,first);let anchor=prefix.last(default:none)
@@ -183,27 +191,6 @@
         if appendix {
           counter(figure.where(kind: image)).update(0); counter(figure.where(kind: table)).update(0); counter(math.equation).update(0)
         }
-      } else if l in (5, 6) {
-        while cursor < xs.len() and xs.at(cursor).func() == parbreak { cursor += 1 }
-        let stop = cursor
-        while stop < xs.len() and xs.at(stop).func() not in (heading, parbreak, figure, table, list, enum, math.equation) { stop += 1 }
-        let content = xs.slice(cursor, stop).join()
-        let htext = x.body
-        context {
-          let st = if l == 6 { "italic" } else { "normal" }
-          let title-style(d) = text(weight: "bold", style: st, d)
-          let raw-title = htext.fields().at("text", default: "")
-          let shown = if raw-title.ends-with(".") { htext } else { [#htext.] }
-          let w = measure(box(title-style(shown))).width
-          if content != [] and w < 375pt {
-            block(width: 100%, above: db + .8pt, below: db + .8pt, sticky: true, {
-              show heading: y => block(above: 0pt, below: 0pt, title-style(shown))
-              place(top + left, dx: 36pt, x)
-              h(w); h(.28em); content
-            })
-          } else { x; content }
-        }
-        cursor = stop
       } else {
         let k = calc.max(1, beginning)
         set figure(numbering: if appendix { j => numbering("A-1", k, j) } else { "1" })

@@ -1,0 +1,274 @@
+{
+  "id": "ufmg-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "米纳斯吉拉斯联邦大学硕博士学位论文",
+    "en": "Federal University of Minas Gerais Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于米纳斯吉拉斯联邦大学葡萄牙语硕、博士学位论文电子稿。OniScholar 制作的非官方模板。",
+    "en": "For Portuguese-language digital master’s dissertations and doctoral theses at UFMG. Unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Biblioteca Universitária UFMG, Diretrizes para Normalização de Trabalhos Acadêmicos, 3rd edition 2025",
+    "url": "https://repositorio.ufmg.br/assets/public_html/diretrizes-para-normalizacao-de-trabalhos-academicos-da-UFMG.pdf"
+  },
+  "slotOrder": [
+    "catalogue-card",
+    "defence-record",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusions",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Select the degree wording and gender used by your programme.",
+      "default": "Mestre",
+      "setup": true,
+      "options": [
+        "Mestre",
+        "Mestra",
+        "Doutor",
+        "Doutora"
+      ],
+      "optionLabels": {
+        "Mestre": {
+          "zh": "硕士（阳性）",
+          "en": "Master (masc.)"
+        },
+        "Mestra": {
+          "zh": "硕士（阴性）",
+          "en": "Master (fem.)"
+        },
+        "Doutor": {
+          "zh": "博士（阳性）",
+          "en": "Doctor (masc.)"
+        },
+        "Doutora": {
+          "zh": "博士（阴性）",
+          "en": "Doctor (fem.)"
+        }
+      }
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Academic unit"
+      },
+      "description": "Official UFMG academic unit, e.g. Escola de Engenharia.",
+      "default": "",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree field"
+      },
+      "description": "Official degree field, e.g. Educação.",
+      "default": "",
+      "setup": true
+    },
+    "area": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Research concentration area, e.g. Engenharia de Construção Civil.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Academic title and full advisor name.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-advisor"
+      },
+      "description": "Academic title and full co-advisor name, if applicable.",
+      "default": ""
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Campus city, e.g. Belo Horizonte.",
+      "default": "Belo Horizonte",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of deposit, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Choose Times-equivalent serif or Arial-equivalent sans as required by your programme.",
+      "default": "sans",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "English descriptors separated by periods.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "Examiner name|title and institution per member, separated by semicolons. Provide signed approval or defence record separately.",
+      "default": ""
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter only when known, e.g. 20/11/2026.",
+      "default": ""
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Programme"
+      },
+      "description": "Graduate programme name, e.g. Engenharia Mecânica.",
+      "default": "",
+      "setup": true
+    },
+    "approval_mode": {
+      "type": "string",
+      "label": {
+        "zh": "审批文件",
+        "en": "Approval form"
+      },
+      "description": "Choose an approval page, the programme-provided defence record, or both.",
+      "default": "approval",
+      "options": [
+        "approval",
+        "record",
+        "both"
+      ],
+      "optionLabels": {
+        "approval": {
+          "zh": "审批页",
+          "en": "Approval sheet"
+        },
+        "record": {
+          "zh": "答辩记录",
+          "en": "Defence record"
+        },
+        "both": {
+          "zh": "两者",
+          "en": "Both"
+        }
+      }
+    },
+    "advisor_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Advisor institution"
+      },
+      "description": "Advisor title and institutional affiliation, e.g. Prof. Dr., UFMG.",
+      "default": ""
+    },
+    "paragraph_mode": {
+      "type": "string",
+      "label": {
+        "zh": "段落格式",
+        "en": "Paragraph style"
+      },
+      "description": "Select 1.25 cm first-line indent or 1.5 cm between paragraphs.",
+      "default": "indent",
+      "options": [
+        "indent",
+        "spacing"
+      ],
+      "optionLabels": {
+        "indent": {
+          "zh": "首行缩进",
+          "en": "First-line indent"
+        },
+        "spacing": {
+          "zh": "段间距",
+          "en": "Paragraph spacing"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle, in sentence case.",
+      "default": ""
+    }
+  },
+  "requires": "0.18.4"
+}

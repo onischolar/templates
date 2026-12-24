@@ -1,0 +1,155 @@
+{
+  "id": "chonnam-national-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "全南大学硕士／博士学位论文",
+    "en": "Chonnam National University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于韩国全南大学一般大学院韩文硕博学位论文。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s and doctoral theses at Chonnam National University. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "대학원 학위논문심사에 관한 운영 지침 (2021-04-08 revision, reaffirmed 2027 February notice), 제10조",
+    "url": "https://cloudweb.jnu.ac.kr/bbs/mech/2036/1051686/artclView.do"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the master’s or doctoral thesis format.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "masters"
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位领域",
+        "en": "Degree field"
+      },
+      "description": "Enter the official Korean degree field (e.g. 교육학 or 공학).",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official department and optional major as recorded by the university.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the supervisor’s name.",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "description": "Enter the degree conferral month and year in Korean.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English thesis title."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter the chair and other examiners, one per line; the signed approval sheet is submitted separately."
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the department’s official English name."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "Advisor in English"
+      },
+      "description": "Enter the advisor’s official English name."
+    },
+    "document_stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件状态",
+        "en": "Thesis stage"
+      },
+      "description": "Select examination submission or the approved final thesis.",
+      "setup": true,
+      "options": [
+        "final",
+        "examination"
+      ],
+      "optionLabels": {
+        "final": {
+          "zh": "终稿",
+          "en": "Final thesis"
+        },
+        "examination": {
+          "zh": "审查稿",
+          "en": "Examination manuscript"
+        }
+      },
+      "default": "final"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "abstract-en",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en",
+      "committee"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  }
+}

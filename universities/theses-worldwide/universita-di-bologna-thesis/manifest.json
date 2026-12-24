@@ -1,0 +1,260 @@
+{
+  "id": "universita-di-bologna-thesis",
+  "name": {
+    "zh": "博洛尼亚大学意大利语学位论文",
+    "en": "University of Bologna Thesis and Dissertation (Italian)"
+  },
+  "description": {
+    "zh": "适用于博洛尼亚大学意大利语本科、硕士及博士学位论文；按官方通用扉页制作。OniScholar 非官方模板。",
+    "en": "Italian bachelor’s, master’s and doctoral theses at the University of Bologna; official general title-page layout. Unofficial template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "it-IT",
+  "citationStyle": "universita-di-bologna-lettere",
+  "reference": {
+    "label": "Unibo – Utilizzo del marchio in tesi ed elaborati; frontespizi dottorato 2026/27",
+    "url": "https://www.unibo.it/it/ateneo/statuto-norme-strategie-bilanci/immagine-identita-e-marchio/utilizzo-del-marchio-di-ateneo-nelle-tesi-elaborati"
+  },
+  "slotOrder": [
+    "dedication",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the official first-cycle, second-cycle or doctoral title page.",
+      "setup": true,
+      "default": "magistrale",
+      "options": [
+        "laurea",
+        "magistrale",
+        "dottorato"
+      ],
+      "optionLabels": {
+        "laurea": {
+          "zh": "本科",
+          "en": "Laurea"
+        },
+        "magistrale": {
+          "zh": "硕士",
+          "en": "Laurea magistrale"
+        },
+        "dottorato": {
+          "zh": "博士",
+          "en": "Dottorato di ricerca"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Programme"
+      },
+      "description": "Official degree or doctoral programme name in Italian.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Department name, optional for first- and second-cycle degrees."
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Full name with academic title, for example Prof. Mario Rossi.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副指导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "Optional academic title and full name."
+    },
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月份",
+        "en": "Session"
+      },
+      "description": "Degree session month and year, e.g. luglio 2026.",
+      "setup": true
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Academic year, e.g. 2025/2026.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Subject"
+      },
+      "description": "Optional subject after Tesi di laurea in."
+    },
+    "cycle": {
+      "type": "string",
+      "label": {
+        "zh": "博士届次",
+        "en": "Doctoral cycle"
+      },
+      "description": "Official doctoral cycle, e.g. XXXIX.",
+      "setup": true
+    },
+    "sector": {
+      "type": "string",
+      "label": {
+        "zh": "竞赛学科领域",
+        "en": "Competition sector"
+      },
+      "description": "Official settore concorsuale code from the doctoral board."
+    },
+    "ssd": {
+      "type": "string",
+      "label": {
+        "zh": "科学学科领域",
+        "en": "Disciplinary sector"
+      },
+      "description": "Official settore scientifico disciplinare code."
+    },
+    "coordinator": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目负责人",
+        "en": "Doctoral coordinator"
+      },
+      "description": "Full name of doctoral coordinator."
+    },
+    "exam_year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年份",
+        "en": "Examination year"
+      },
+      "description": "Year of doctoral final examination, e.g. 2027.",
+      "setup": true
+    },
+    "cotutela": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养大学",
+        "en": "Cotutelle university"
+      },
+      "description": "Full partner university name, only for jointly supervised doctorates."
+    },
+    "outer_cover": {
+      "type": "boolean",
+      "label": {
+        "zh": "外封面",
+        "en": "Outer cover"
+      },
+      "description": "Include the optional outer cover for first- and second-cycle degrees.",
+      "default": false
+    },
+    "review_copy": {
+      "type": "boolean",
+      "label": {
+        "zh": "博士审查稿",
+        "en": "Doctoral review copy"
+      },
+      "description": "Include the activities report for review only, not the archived dissertation.",
+      "default": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Select the body type size allowed by the relevant programme.",
+      "setup": true,
+      "default": "12",
+      "options": [
+        "12",
+        "13"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        },
+        "13": {
+          "zh": "13磅",
+          "en": "13 pt"
+        }
+      }
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose serif or sans-serif according to programme instructions.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif"
+        }
+      }
+    },
+    "body_margin": {
+      "type": "string",
+      "label": {
+        "zh": "页边距",
+        "en": "Page margin"
+      },
+      "description": "Select the 25 mm or 30 mm margins permitted by programme guidelines.",
+      "setup": true,
+      "default": "25",
+      "options": [
+        "25",
+        "30"
+      ],
+      "optionLabels": {
+        "25": {
+          "zh": "25毫米",
+          "en": "25 mm"
+        },
+        "30": {
+          "zh": "30毫米",
+          "en": "30 mm"
+        }
+      }
+    }
+  },
+  "class": "thesis"
+}

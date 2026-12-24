@@ -1,0 +1,243 @@
+{
+  "id": "udes-engineering-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "杜伊斯堡-埃森大学工程科学学位论文",
+    "en": "Universität Duisburg-Essen Engineering Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于杜伊斯堡-埃森大学工程科学学院医学技术系统方向本科硕士论文及学院博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for Medical Technology Systems bachelor’s/master’s theses and Engineering Faculty dissertations at Universität Duisburg-Essen."
+  },
+  "reference": {
+    "label": "Medical Technology Systems official thesis guide November 16, 2026; Engineering doctoral regulations August 6, 2015, amended September 8, 2025",
+    "url": "https://www.uni-due.de/imperia/md/images/smt/20261116_leitfaden_abschlussarbeiten_smt.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose bachelor’s, master’s or doctoral thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter your matriculation number, e.g. 1234567.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "首位评阅人",
+        "en": "First examiner"
+      },
+      "description": "Enter the full name and title of the first examiner.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二评阅人",
+        "en": "Second examiner"
+      },
+      "description": "Enter the full name and title of the second examiner, if applicable.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the date of submission, e.g. 15 December 2026.",
+      "setup": true
+    },
+    "doctor_degree": {
+      "type": "string",
+      "label": {
+        "zh": "博士学位",
+        "en": "Doctoral degree"
+      },
+      "description": "Choose the official doctoral degree for your title page.",
+      "default": "ing",
+      "options": [
+        "ing",
+        "nat",
+        "pol",
+        "phil",
+        "paed"
+      ],
+      "optionLabels": {
+        "ing": {
+          "zh": "Dr.-Ing.",
+          "en": "Dr.-Ing."
+        },
+        "nat": {
+          "zh": "Dr. rer. nat.",
+          "en": "Dr. rer. nat."
+        },
+        "pol": {
+          "zh": "Dr. rer. pol.",
+          "en": "Dr. rer. pol."
+        },
+        "phil": {
+          "zh": "Dr. phil.",
+          "en": "Dr. phil."
+        },
+        "paed": {
+          "zh": "Dr. paed.",
+          "en": "Dr. paed."
+        }
+      }
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date of scientific discussion, e.g. 12. Dezember 2026."
+    },
+    "publication_stage": {
+      "type": "string",
+      "label": {
+        "zh": "论文状态",
+        "en": "Dissertation stage"
+      },
+      "description": "Choose submitted dissertation or approved publication edition.",
+      "default": "submitted",
+      "options": [
+        "submitted",
+        "approved"
+      ],
+      "optionLabels": {
+        "submitted": {
+          "zh": "送审稿",
+          "en": "Submitted"
+        },
+        "approved": {
+          "zh": "批准出版稿",
+          "en": "Approved"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor if different from the first or second examiner."
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学部",
+        "en": "Department"
+      },
+      "description": "Enter your engineering department, e.g. Elektrotechnik und Informationstechnik.",
+      "default": "Elektrotechnik und Informationstechnik"
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Birthplace"
+      },
+      "description": "For doctoral cover, enter your place of birth, e.g. Essen."
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "AI use"
+      },
+      "description": "Confirm no AI was used, or enter details in the AI documentation section.",
+      "default": "unset",
+      "options": [
+        "unset",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "used": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "second_advisor",
+      "submission_date",
+      "defense_date",
+      "supervisor",
+      "birthplace"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "declaration",
+      "publications",
+      "contribution",
+      "assignment"
+    ]
+  },
+  "slotOrder": [
+    "assignment",
+    "abstract",
+    "abstract-en",
+    "declaration",
+    "acknowledgements",
+    "symbols",
+    "formula-symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "ai-documentation",
+    "publications",
+    "contribution",
+    "biography"
+  ]
+}

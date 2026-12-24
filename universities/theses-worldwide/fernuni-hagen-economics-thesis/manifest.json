@@ -1,0 +1,217 @@
+{
+  "id": "fernuni-hagen-economics-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "harvard-cite-them-right",
+  "name": {
+    "zh": "哈根远程大学经济学院学位论文",
+    "en": "FernUniversität in Hagen Economics Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于哈根远程大学经济学院微观经济学教席德文本科、硕士及经济学院博士论文。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for German-language bachelor’s and master’s theses at the Chair of Microeconomics, and Faculty of Economics doctoral dissertations at FernUniversität in Hagen."
+  },
+  "reference": {
+    "label": "Chair of Microeconomics guidelines from WS 2026/27 (01 Sep 2026), official title-page sample; Faculty doctoral regulations 12 Jun 2024",
+    "url": "https://www.fernuni-hagen.de/mikrooekonomie/studium/abschlussarbeiten.shtml"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select bachelor’s, master’s or doctoral thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the full name and academic title of your supervisor; for doctorate the first reviewer.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter the student number for the cover.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the date, e.g. 15 December 2026.",
+      "setup": true
+    },
+    "second_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二评阅人",
+        "en": "Second examiner"
+      },
+      "description": "Enter the second examiner’s name and academic title.",
+      "setup": true
+    },
+    "submitted_to": {
+      "type": "string",
+      "label": {
+        "zh": "提交对象",
+        "en": "Submitted to"
+      },
+      "description": "Enter the chair or professor’s official academic title and name.",
+      "setup": true
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "Enter the complete postal address as shown on the title page.",
+      "setup": true
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Enter the telephone number for the title page.",
+      "setup": true
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email"
+      },
+      "description": "Enter the email address for the title page.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date of the doctoral defense when completed."
+    },
+    "gender": {
+      "type": "string",
+      "label": {
+        "zh": "学位称谓",
+        "en": "Degree wording"
+      },
+      "description": "Select the grammatical form of the degree title.",
+      "default": "male",
+      "options": [
+        "male",
+        "female"
+      ],
+      "optionLabels": {
+        "male": {
+          "zh": "男性",
+          "en": "Masculine"
+        },
+        "female": {
+          "zh": "女性",
+          "en": "Feminine"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "全文词数",
+        "en": "Total word count"
+      },
+      "description": "For bachelor/master enter the total PDF word count, including cover, references and appendix."
+    },
+    "ai_no_use": {
+      "type": "string",
+      "label": {
+        "zh": "未使用AI声明",
+        "en": "No-AI declaration"
+      },
+      "description": "Choose yes only if you did not use AI for writing or research and want the voluntary signed declaration.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不添加",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "添加",
+          "en": "Include"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "second_advisor",
+      "submission_date",
+      "submitted_to",
+      "address",
+      "phone",
+      "email",
+      "defense_date",
+      "ai_no_use"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "declaration",
+      "biography"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "ai-documentation",
+    "appendix",
+    "publications",
+    "biography",
+    "declaration"
+  ]
+}

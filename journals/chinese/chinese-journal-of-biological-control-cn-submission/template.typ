@@ -73,8 +73,8 @@
   let intro=first!=none and first.depth==1 and first.body in ([引言],[前言],[绪论],[Introduction]) and (heads.len()==1 or heads.at(1).depth==1)
   set heading(numbering:if intro{(..ns)=>ns.pos().enumerate().map(((i,n))=>str(if i==0{n - 1}else{n})).join(".")}else{"1.1"})
   show heading:set text(font:hei,size:10.5pt,weight:"regular",top-edge:1em,bottom-edge:0pt)
-  show heading:set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt,justify:false)
-  show heading:set block(sticky:true,above:5.1pt,below:5.1pt)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:4)):set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt,justify:false)
+  show heading.where(level:1).or(heading.where(level:2),heading.where(level:4)):set block(sticky:true,above:5.1pt,below:5.1pt)
   show heading.where(level:1):set text(font:hei,size:14pt,weight:"bold")
   show heading.where(level:1):set block(above:6pt,below:6pt)
   show heading.where(level:3):set text(font:zh-fangsong,size:10.5pt)
@@ -153,32 +153,10 @@
       }))
     }
   }
-  let run-in(body) = {
-    let seq=body.fields().at("children",default:(body,))
-    let i=0
-    while i < seq.len(){
-      let x=seq.at(i)
-      if x.func()==heading and x.depth==3{
-        let j=i + 1
-        while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j += 1}
-        let t=seq.at(j,default:none)
-        if t==none or t.func() in (heading,figure,list,enum,block,math.equation){x;i += 1}
-        else {
-          let end=j
-          while end < seq.len() and not (seq.at(end).func() in (parbreak,heading,figure,list,enum,block,math.equation)){end += 1}
-          box(width:0pt,height:0pt,hide(x))
-          for anchor in seq.slice(i + 1,j).filter(z=>z.func()==metadata){anchor}
-          context par(first-line-indent:0pt,[
-            #text(font:zh-fangsong)[#numbering(if intro{(..ns)=>ns.pos().enumerate().map(((i,n))=>str(if i==0{n - 1}else{n})).join(".")}else{"1.1"},..counter(heading).get())#h(.6em)#x.body]#h(2em)#seq.slice(j,end).join()
-          ])
-          i=end
-        }
-      }else{x;i += 1}
-    }
-  }
-  run-in(body)
+  show heading.where(level:3):it=>context h(-21pt) + text(font:zh-fangsong,[#numbering(it.numbering,..counter(heading).at(it.location()))#h(.6em)#it.body]) + h(2em)
+  oni-run-in-headings(body,levels:(3,))
   if ok(g("ethics")){row([#strong[伦理说明：]#g("ethics")],at:left)}
-  if ok(sl("appendix")){heading(numbering:none)[附录];sl("appendix")}
+  if ok(sl("appendix")){heading(numbering:none)[附录];oni-run-in-headings(sl("appendix"),levels:(3,))}
   if not blind and ok(sl("acknowledgements")){row([#strong[致谢：]#sl("acknowledgements")],at:left,above:8pt)}
   if slots.bib_entries.len()>0 or sl("bibliography") not in (none,[],[ ]){
     block(width:100%,sticky:true,above:15.6pt,below:5.1pt,align(center,text(font:hei,size:10.5pt)[参 考 文 献]))

@@ -95,34 +95,11 @@
     let n=if t.numbering==none{[]}else{numbering(t.numbering,..counter(heading).at(t.location()))}
     let fmt=if t.depth<=2{hei}else if t.depth==3{kai}else{cn}
     if not (intro and t.depth==1 and t.body==first.body){
-      block(sticky:true,above:if t.depth==1{7pt}else{4pt},below:3pt,
-        plain([#if n!=[]{[#text(n,font:hei,weight:"bold")#h(1em)]}#text(t.body,font:fmt,weight:if t.depth<=2{"bold"}else{"regular"})]))
-    }
-  }
-  let run-in(body)={
-    let seq=body.at("children",default:(body,))
-    let i=0
-    while i < seq.len(){
-      let x=seq.at(i)
-      if x.func()==heading and x.depth==2 and {
-        let y=seq.slice(i+1).find(z=>z.func()==heading)
-        y==none or y.depth<=2
-      }{
-        let j=i+1
-        while j < seq.len() and seq.at(j).func() in (parbreak,[ ].func(),metadata){j+=1}
-        let t=seq.at(j,default:none)
-        if t==none or t.func() in (heading,figure,list,enum,block,math.equation){x;i+=1}
-        else {
-          let end=j
-          while end < seq.len() and not (seq.at(end).func() in (parbreak,heading,figure,list,enum,block,math.equation)){end+=1}
-          box(width:0pt,height:0pt,hide(x))
-          for anchor in seq.slice(i+1,j).filter(z=>z.func()==metadata){anchor}
-          context par(first-line-indent:0pt,[
-            #text([#numbering(sec-number,..counter(heading).get())#h(1em)#x.body],font:hei,weight:"bold")#h(1em)#seq.slice(j,end).join()
-          ])
-          i=end
-        }
-      }else{x;i+=1}
+      let next=query(selector(heading).after(t.location())).first(default:none)
+      if t.depth==2 and (next==none or next.depth<=2){
+        [#text([#n#h(1em)#t.body],font:hei,weight:"bold")#h(1em)]
+      }else{block(sticky:true,above:if t.depth==1{7pt}else{4pt},below:3pt,
+        plain([#if n!=[]{[#text(n,font:hei,weight:"bold")#h(1em)]}#text(t.body,font:fmt,weight:if t.depth<=2{"bold"}else{"regular"})]))}
     }
   }
   show math.equation.where(block:true):set math.equation(numbering:"(1)",number-align:right)
@@ -192,7 +169,7 @@
     f
     context{for r in records("table_notes",num(f)){plain(r.last(),edge:center)}}
   }
-  run-in(body)
+  oni-run-in-headings(body,levels:(2,))
   if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
   if not blind and s("acknowledgements")!=[]{plain([#strong[致谢：]#s("acknowledgements")],font:kai)}
   if (slots.at("bibliography",default:none) not in (none,[],[ ])){

@@ -1,0 +1,377 @@
+{
+  "id": "bursa-uludag-social-sciences-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "布尔萨乌鲁达大学社会科学研究生院学位论文",
+    "en": "Bursa Uludağ University Institute of Social Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于布尔萨乌鲁达大学社会科学研究生院硕士、博士土耳其语学位论文（不含考古学专门规范）。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses at Bursa Uludağ University’s Institute of Social Sciences."
+  },
+  "reference": {
+    "label": "SBE Tez Yazım Kılavuzu, March 2024 current revision, effective 1 October 2021",
+    "url": "https://uludag.edu.tr/dosyalar/sosyalbilimler/TEZ%20YAZIM%20KILAVUZU/tez_yazim_kilavuzu_18032024%20%281%29%20%281%29.docx"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official Anabilim Dalı.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Field of study"
+      },
+      "description": "Enter the official Bilim Dalı.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the academic title and complete name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title used in the English abstract.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of completion.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual acceptance date."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Enter each member in the approved order as name | university | faculty, one person per line."
+    },
+    "version": {
+      "type": "string",
+      "label": {
+        "zh": "提交方式",
+        "en": "Submission"
+      },
+      "description": "Electronic copy has no wet signatures; printed copy has signature spaces.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "paper"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子版",
+          "en": "Electronic"
+        },
+        "paper": {
+          "zh": "印刷版",
+          "en": "Printed"
+        }
+      }
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the date of your declaration."
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose serif (Times New Roman compatible) or sans (Arial/Helvetica compatible).",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Choose the decimal or Roman-letter system permitted by the school.",
+      "setup": true,
+      "default": "decimal",
+      "options": [
+        "decimal",
+        "mixed"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "数字分级",
+          "en": "Decimal"
+        },
+        "mixed": {
+          "zh": "罗马字母",
+          "en": "Roman and letter"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter the student number for the signed declaration."
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Program"
+      },
+      "description": "Enter the degree programme name."
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Enter your ORCID identifier."
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Enter the actual degree award date."
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "学科英文名",
+        "en": "Field in English"
+      },
+      "description": "Enter the official English department name."
+    },
+    "discipline_en": {
+      "type": "string",
+      "label": {
+        "zh": "方向英文名",
+        "en": "Subfield in English"
+      },
+      "description": "Enter the official English field of study."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文名",
+        "en": "Supervisor in English"
+      },
+      "description": "Enter the academic title and name in English."
+    },
+    "defense_time": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时段",
+        "en": "Defense time"
+      },
+      "description": "Enter the actual beginning and ending time."
+    },
+    "approval_result": {
+      "type": "string",
+      "label": {
+        "zh": "答辩结果",
+        "en": "Defense result"
+      },
+      "description": "Enter the official approved result."
+    },
+    "approval_vote": {
+      "type": "string",
+      "label": {
+        "zh": "表决结果",
+        "en": "Approval vote"
+      },
+      "description": "Enter the actual decision, e.g. oybirliği."
+    },
+    "report_date": {
+      "type": "string",
+      "label": {
+        "zh": "报告日期",
+        "en": "Report date"
+      },
+      "description": "Enter the date of the actual Turnitin report."
+    },
+    "report_pages": {
+      "type": "string",
+      "label": {
+        "zh": "报告页数",
+        "en": "Report pages"
+      },
+      "description": "Enter the number of pages analysed."
+    },
+    "similarity": {
+      "type": "string",
+      "label": {
+        "zh": "相似度",
+        "en": "Similarity"
+      },
+      "description": "Enter the actual percentage."
+    },
+    "cv_education": {
+      "type": "string",
+      "label": {
+        "zh": "教育经历",
+        "en": "Education"
+      },
+      "description": "Enter degrees, institutions, and years."
+    },
+    "cv_experience": {
+      "type": "string",
+      "label": {
+        "zh": "工作经历",
+        "en": "Employment"
+      },
+      "description": "Enter organisations, roles and years."
+    },
+    "cv_languages": {
+      "type": "string",
+      "label": {
+        "zh": "外语",
+        "en": "Languages"
+      },
+      "description": "Enter foreign languages."
+    },
+    "cv_memberships": {
+      "type": "string",
+      "label": {
+        "zh": "学术组织",
+        "en": "Memberships"
+      },
+      "description": "Enter academic and professional memberships."
+    },
+    "cv_projects": {
+      "type": "string",
+      "label": {
+        "zh": "项目及会议",
+        "en": "Projects and meetings"
+      },
+      "description": "Enter your project and conference activity."
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "advisor_en",
+      "committee",
+      "defense_date",
+      "declaration_date",
+      "graduation_date",
+      "student_id",
+      "orcid",
+      "defense_time",
+      "approval_result",
+      "approval_vote",
+      "report_date",
+      "report_pages",
+      "similarity",
+      "cv_education",
+      "cv_experience",
+      "cv_languages",
+      "cv_memberships",
+      "cv_projects"
+    ],
+    "privateSlots": [
+      "approval",
+      "ethics",
+      "similarity",
+      "acknowledgements",
+      "funding",
+      "cv"
+    ]
+  },
+  "slotOrder": [
+    "logo",
+    "approval",
+    "similarity",
+    "ethics",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "funding",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "cv"
+  ]
+}

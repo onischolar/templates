@@ -58,10 +58,14 @@
   flip()
   set heading(numbering:none)
   show link:set text(fill:black)
+  show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none{link(r.target,r.element.body)}else{r}
   show heading: v=>{
     let l=v.level
     let w="bold"
-    if l>=5{text12(v.body,w:w,italic:l>=6)}
+    if l>=5{
+      let t=if v.body.fields().at("text",default:"").ends-with("."){v.body}else{[#v.body.]}
+      [#text(font:f,size:12pt,weight:w,style:if l>=6{"italic"}else{"normal"},t)#h(.35em)]
+    }
     else{
       block(width:100%,above:0pt,below:gap,sticky:true,
         align(if l <= 2{center}else{left},text12(v.body,w:w,italic:l==4)))
@@ -154,57 +158,31 @@
   let parts(it)=if it.has("children"){it.children}else{(it,)}
   let lev(x)=if x.func()==heading{let l=x.fields().at("level",default:auto);if l==auto{x.fields().at("depth",default:1)}else{l}}else{0}
   let flow(raw,appendix:false,letter:"")={
-    let nodes=parts(raw)
-    let i=0
     let c=0
     let counts=(0,0,0,0,0)
-    while i < nodes.len(){
-      let x=nodes.at(i)
-      i+=1
+    let out=()
+    let preserve(x,h)=if x.has("label"){[#h#x.label]}else{h}
+    for x in parts(raw){
       let l=lev(x)
-      if l==1 and not appendix {
+      if l==1 and not appendix{
         c+=1
         counts=(0,0,0,0,0)
-        if c>1{flip()}
-        sec([CHAPTER #c: #upper(x.body)])
+        if c>1{out.push(flip())}
+        out.push(preserve(x,sec([CHAPTER #c: #upper(x.body)])))
       }else if l==1{
-        heading(level:2,numbering:none,x.body)
+        out.push(preserve(x,heading(level:2,numbering:none,x.body)))
       }else if l>1{
         let z=calc.min(l - 2,4)
         for j in range(z+1,5){counts.at(j)=0}
         counts.at(z)+=1
         let tail=counts.slice(0,z+1).filter(j=>j>0)
-        let pref=if m("number-headings",d:false) { if appendix{[#letter.#numbering("1.1",..tail) ]}else{[#numbering("1.1",calc.max(1,c),..tail) ]} }else{[]}
-        if l>=5{
-          while i < nodes.len() and nodes.at(i).func()==parbreak{i+=1}
-          let j=i
-          while j < nodes.len() and nodes.at(j).func() not in (parbreak,heading,figure,table,enum,list,math.equation){j+=1}
-          let content=nodes.slice(i,j).join()
-          let textpart=x.body
-          let t=if textpart.fields().at("text",default:"").ends-with("."){pref+textpart}else{pref+textpart+[.]}
-          if has(content){
-            context {
-              let ital=l>=6
-              let w=measure(box(text12(t,w:"bold",italic:ital))).width
-              if w < 394pt {
-                block(width:100%,above:gap,below:gap,sticky:true,{
-                  set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false)
-                  place(top+left,dx:36pt,heading(level:l,numbering:none,t))
-                  h(36pt+w+.33em)
-                  content
-                })
-              }else{
-                block(width:100%,sticky:true,inset:(left:36pt),heading(level:l,numbering:none,t))
-                content
-              }
-            }
-          }else{block(width:100%,sticky:true,inset:(left:36pt),heading(level:l,numbering:none,t))}
-          i=j
-        }else{
-          heading(level:l,numbering:none,pref+x.body)
-        }
-      }else{x}
+        if m("number-headings",d:false){
+          let pref=if appendix{[#letter.#numbering("1.1",..tail) ]}else{[#numbering("1.1",calc.max(1,c),..tail) ]}
+          out.push(preserve(x,heading(level:l,numbering:none,pref+x.body)))
+        }else{out.push(x)}
+      }else{out.push(x)}
     }
+    oni-run-in-headings(out.join(),levels:(5,6))
   }
   flow(s("body"))
   if has(s("bibliography")){

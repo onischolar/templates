@@ -1,0 +1,169 @@
+{
+  "id": "ming-chuan-university-education-master-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "銘傳大學教育研究所碩士論文",
+    "en": "Ming Chuan University Graduate Institute of Education Master Thesis"
+  },
+  "description": {
+    "zh": "適用於銘傳大學教育研究所碩士論文及計畫書。正式電子提交前請填入校方浮水印。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Ming Chuan University education master theses and proposals. Add the official watermark before electronic submission."
+  },
+  "reference": {
+    "label": "Current Graduate Institute of Education thesis/proposal format examples (cover 113/115 academic year), APA 7 English abstract supplement and library upload requirements",
+    "url": "https://gse.mcu.edu.tw/masters-program-area/"
+  },
+  "params": {
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "班別",
+        "en": "Program type"
+      },
+      "description": "Select the regular or in-service master’s program.",
+      "setup": true,
+      "default": "regular",
+      "options": [
+        "regular",
+        "parttime"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "碩士班",
+          "en": "Master program"
+        },
+        "parttime": {
+          "zh": "碩士專班",
+          "en": "In-service master program"
+        }
+      }
+    },
+    "draft": {
+      "type": "string",
+      "label": {
+        "zh": "稿件類型",
+        "en": "Document type"
+      },
+      "description": "Select the final thesis or thesis proposal.",
+      "setup": true,
+      "default": "final",
+      "options": [
+        "final",
+        "proposal"
+      ],
+      "optionLabels": {
+        "final": {
+          "zh": "碩士論文",
+          "en": "Final thesis"
+        },
+        "proposal": {
+          "zh": "碩士論文計畫",
+          "en": "Thesis proposal"
+        }
+      }
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "另一語言題目",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "另一語言姓名",
+        "en": "Translated name"
+      },
+      "description": "Enter the candidate’s name in the other language as registered.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name in the manuscript language.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Translated advisor"
+      },
+      "description": "Enter the advisor name in the other language.",
+      "setup": true
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "畢業年月",
+        "en": "Publication date"
+      },
+      "description": "Enter the date using Gregorian year and month, e.g. 2027-06.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee"
+      },
+      "description": "Enter committee names, one per line, for the approval page.",
+      "setup": false
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "召集人",
+        "en": "Committee chair"
+      },
+      "description": "Enter the committee chair name as printed on the approval sheet.",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "研究所所長",
+        "en": "Institute director"
+      },
+      "description": "Enter the institute director name on the approval page.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "school-name",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "watermark",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation",
+      "committee",
+      "chair",
+      "director"
+    ],
+    "privateSlots": [
+      "approval",
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

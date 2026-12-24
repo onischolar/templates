@@ -31,15 +31,20 @@
  set par(justify:false,leading:15.6pt,spacing:15.6pt,first-line-indent:(amount:36pt,all:true))
  set heading(numbering:none)
  show heading:set text(size:12pt,weight:"bold")
- show heading:set par(first-line-indent:0pt,justify:false,leading:1.8pt)
- show heading:set block(above:15.6pt,below:15.6pt,sticky:true)
+ show heading.where(level:1):set par(first-line-indent:0pt,justify:false,leading:1.8pt)
+ show heading.where(level:2):set par(first-line-indent:0pt,justify:false,leading:1.8pt)
+ show heading.where(level:3):set par(first-line-indent:0pt,justify:false,leading:1.8pt)
+ show heading.where(level:1):set block(above:15.6pt,below:15.6pt,sticky:true)
+ show heading.where(level:2):set block(above:15.6pt,below:15.6pt,sticky:true)
+ show heading.where(level:3):set block(above:15.6pt,below:15.6pt,sticky:true)
  show heading.where(level:1):set align(center)
  show heading.where(level:2):set align(left)
  show heading.where(level:3):set align(left)
  show heading.where(level:3):set text(style:"italic")
- show heading.where(level:4):set align(left)
- show heading.where(level:5):set align(left)
- show heading.where(level:5):set text(style:"italic")
+ let ending(c) = if c.fields().at("text",default:"").ends-with("."){c}else{[#c.]}
+ show heading.where(level:4):h=>{strong(ending(h.body));text(weight:"regular")[ ]}
+ show heading.where(level:5):h=>{strong(emph(ending(h.body)));text(weight:"regular")[ ]}
+ show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none{link(r.target,r.element.body)}else{r}
  let single(c)={set par(justify:false,leading:1.8pt,spacing:1.8pt,first-line-indent:0pt);c}
  let ctl(c)=block(width:100%,above:0pt,below:0pt,align(center,single(if c=="" {box(height:12pt)}else{c})))
  let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
@@ -180,19 +185,6 @@
    if h!=none or payload.len()>0{groups.push((h,lead,payload))}
    groups
  }
- let inline-heading(nodes)={
-   let skip=false
-   for e in nodes{
-     let run=e.func()==heading and depth(e) in (4,5)
-     if run {
-       box(baseline:0pt, {show heading:set block(above:0pt,below:0pt);e})
-       let bare=e.body.fields().at("text",default:"")
-       if bare!="" and not bare.ends-with("."){strong([.])}
-       h(.25em)
-       skip=true
-     }else if skip and (e in ([],[ ]) or e.func()==parbreak) {}else if skip and e.func()==par {e.body;parbreak();skip=false}else{e;skip=false}
-   }
- }
  for (i,(entry,lead,payload)) in parts(s("body")).enumerate(){
    if i>0{flip()}
    lead.join()
@@ -202,7 +194,7 @@
      let actual=title.fields().at("text",default:"")
      head(if actual.starts-with(label) {title}else{[#label: #title]})
    }
-   inline-heading(payload)
+   oni-run-in-headings(payload.join())
  }
  if (slots.at("bibliography", default: none) not in (none, [], [ ])){
    flip()
@@ -216,7 +208,7 @@
      lead.join()
      let prefix=if all-parts.len()>1 {[Appendix #numbering("A",i+1)]}else{[Appendix]}
      {show heading:set block(below:29.4pt,sticky:true);head(if entry==none {prefix}else{[#prefix: #entry.body]})}
-     inline-heading(body)
+     oni-run-in-headings(body.join())
    }
  }
  if not blind and has("biography"){

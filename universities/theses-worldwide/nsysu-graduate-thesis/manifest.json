@@ -1,0 +1,256 @@
+{
+  "id": "nsysu-graduate-thesis",
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "國立中山大學碩博士學位論文",
+    "en": "National Sun Yat-sen University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於國立中山大學碩士及博士學位論文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for master’s theses and doctoral dissertations at National Sun Yat-sen University."
+  },
+  "reference": {
+    "label": "國立中山大學研究生學位論文格式規範（111.03.15修訂，2026-03現行）",
+    "url": "https://regs.nsysu.edu.tw/rule/file/202603061443460074.pdf"
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the official department or degree program name in the manuscript language.",
+      "setup": true
+    },
+    "department-translation": {
+      "type": "string",
+      "label": {
+        "zh": "系所譯名",
+        "en": "Department translation"
+      },
+      "description": "Enter the department or program in the other language.",
+      "setup": true
+    },
+    "title-translation": {
+      "type": "string",
+      "label": {
+        "zh": "題名譯文",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact official title in the other language.",
+      "setup": true
+    },
+    "author-translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名譯文",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language, matching the official record.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the manuscript language.",
+      "setup": true
+    },
+    "advisor-translation": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授譯名",
+        "en": "Advisor translation"
+      },
+      "description": "Enter the official advisor name(s) and academic title in the other language.",
+      "setup": true
+    },
+    "heading-style": {
+      "type": "string",
+      "label": {
+        "zh": "節次編號",
+        "en": "Section numbering"
+      },
+      "description": "Choose decimal numbering or Traditional Chinese section labels.",
+      "default": "decimal",
+      "options": [
+        "decimal",
+        "chinese"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "數字",
+          "en": "Decimal"
+        },
+        "chinese": {
+          "zh": "中文節次",
+          "en": "Chinese section labels"
+        }
+      }
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "For English theses, enter Chinese keywords separated by Chinese list commas."
+    },
+    "output-mode": {
+      "type": "string",
+      "label": {
+        "zh": "輸出用途",
+        "en": "Output type"
+      },
+      "description": "Electronic: include title page and signed validation. Print: duplicate cover, signed authorization and back cover.",
+      "setup": true,
+      "default": "electronic",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "電子論文",
+          "en": "Electronic manuscript"
+        },
+        "print": {
+          "zh": "紙本裝訂",
+          "en": "Printed binding"
+        }
+      }
+    },
+    "publication-date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Publication month"
+      },
+      "description": "Enter the publication month as YYYY-MM, e.g. 2026-06.",
+      "setup": true
+    },
+    "line-spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Automatic: Chinese 1.5 and English double; choose a department-approved alternative if needed.",
+      "default": "auto",
+      "options": [
+        "auto",
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "隨語言",
+          "en": "Automatic"
+        },
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 spacing"
+        },
+        "2": {
+          "zh": "雙倍",
+          "en": "Double spacing"
+        }
+      }
+    },
+    "student-id": {
+      "type": "string",
+      "label": {
+        "zh": "學號",
+        "en": "Student ID"
+      },
+      "description": "Enter your student ID for the draft validation letter."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee members"
+      },
+      "description": "Enter committee names one per line for the editable draft, if you do not supply the signed letter."
+    },
+    "convener": {
+      "type": "string",
+      "label": {
+        "zh": "召集人",
+        "en": "Convener"
+      },
+      "description": "Enter the oral examination committee convener."
+    },
+    "defense-date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the actual defense date as shown in the school record."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "approval",
+    "authorization",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "author-translation",
+      "advisor",
+      "advisor-translation",
+      "student-id",
+      "committee",
+      "convener",
+      "defense-date"
+    ],
+    "privateSlots": [
+      "authorization",
+      "approval",
+      "acknowledgements",
+      "vita"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

@@ -1,0 +1,153 @@
+{
+  "id": "goethe-frankfurt-economics-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "harvard-institut-fur-praxisforschung-de",
+  "name": {
+    "zh": "法兰克福大学经济学院学位论文",
+    "en": "Goethe University Frankfurt Faculty of Economics and Business Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于法兰克福大学经济学院德文本科、硕士及博士论文。本硕依据经济理论教席要求，博士依据学院学位规章。OniScholar 非官方模板。",
+    "en": "Unofficial OniScholar template for German-language economics theses at Goethe University Frankfurt: economic theory bachelor’s and master’s, and faculty doctoral dissertations."
+  },
+  "reference": {
+    "label": "Formvorschriften für Abschlussarbeiten (current 2026); Promotionsordnung of 15 July 2004; Prüfungsamt declaration dated 30 June 2025",
+    "url": "https://www.old.wiwi.uni-frankfurt.de/de/abteilungen/eq/professoren/schefold/lehre/abschlussarbeiten.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select bachelor’s, master’s or doctoral thesis.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the exact degree programme.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the title and name of the supervisor.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Enter the student number for the cover.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the date, e.g. 15 December 2026.",
+      "setup": true
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "学期",
+        "en": "Semester"
+      },
+      "description": "Enter the current semester, e.g. 6. Fachsemester."
+    },
+    "birthdate": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期",
+        "en": "Date of birth"
+      },
+      "description": "Enter the date of birth if requested."
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "Enter the full postal address if required."
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Enter the telephone number if required."
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email"
+      },
+      "description": "Enter the institutional or personal email if required."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "student_id",
+      "submission_date",
+      "semester",
+      "birthdate",
+      "address",
+      "phone",
+      "email"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography",
+    "ai-documentation",
+    "acknowledgements",
+    "declaration"
+  ]
+}

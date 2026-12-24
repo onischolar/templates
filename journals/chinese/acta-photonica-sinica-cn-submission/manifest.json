@@ -1,0 +1,167 @@
+{
+  "id": "acta-photonica-sinica-cn-submission",
+  "name": {
+    "zh": "光子学报投稿稿",
+    "en": "Acta Photonica Sinica Submission"
+  },
+  "description": {
+    "zh": "适用于《光子学报》研究论文投稿，含中文正文、双语图表题和参考文献、文末英文摘要及OCIS码。",
+    "en": "Research submissions to Acta Photonica Sinica, with bilingual captions and references, an English abstract at the end and OCIS codes."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "《光子学报》征稿简则（2025-06-01）及2026正式原刊",
+    "url": "https://www.photon.ac.cn/info/2453?lang=zh"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实项目全称和批准号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、真实简介与邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、真实简介与邮箱。"
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献英译",
+        "en": "Reference translations"
+      },
+      "description": "每行引用键=真实英文题录，不含序号；英译在原中文之前。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference correction"
+      },
+      "description": "每行引用键=完整真实题录，不含编号。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写实际中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按编辑部要求填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "仅填已正式分配的 DOI。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅填已正式分配的文章编号。"
+    },
+    "cstr": {
+      "type": "string",
+      "label": {
+        "zh": "CSTR",
+        "en": "CSTR"
+      },
+      "description": "仅填已正式分配的 CSTR 编码。"
+    },
+    "ocis": {
+      "type": "string",
+      "label": {
+        "zh": "OCIS码",
+        "en": "OCIS codes"
+      },
+      "description": "填写实际 OCIS 分类码。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目英译",
+        "en": "English funding"
+      },
+      "description": "填写与中文基金项目对应的真实英文内容。"
+    },
+    "advisor_bio": {
+      "type": "string",
+      "label": {
+        "zh": "导师简介",
+        "en": "Advisor biography"
+      },
+      "description": "按投稿要求填写导师出生年、职称、学位、研究方向及邮箱。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "仅填编辑部确认的实际日期。"
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": "仅填编辑部确认的实际日期。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "advisor_bio",
+      "funding_en",
+      "received",
+      "accepted",
+      "doi",
+      "article_number",
+      "cstr"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

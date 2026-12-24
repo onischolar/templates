@@ -19,14 +19,38 @@
   "params": {
     "article_type": {
       "type": "string",
-      "label": {"zh": "文章类型", "en": "Article type"},
-      "options": ["original", "review", "case", "technical", "editorial"],
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "review",
+        "case",
+        "technical",
+        "editorial"
+      ],
       "optionLabels": {
-        "original": {"zh": "原始研究", "en": "Original Article"},
-        "review": {"zh": "综述", "en": "Review Article"},
-        "case": {"zh": "病例报告", "en": "Case Report"},
-        "technical": {"zh": "技术报告", "en": "Technical Report"},
-        "editorial": {"zh": "社论", "en": "Editorial"}
+        "original": {
+          "zh": "原始研究",
+          "en": "Original Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case Report"
+        },
+        "technical": {
+          "zh": "技术报告",
+          "en": "Technical Report"
+        },
+        "editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        }
       },
       "default": "original",
       "description": "Choose the article type for the offline draft; the submission portal supplies the corresponding main section names.",
@@ -34,18 +58,43 @@
     },
     "categories": {
       "type": "string",
-      "label": {"zh": "学科类别", "en": "Categories"},
+      "label": {
+        "zh": "学科类别",
+        "en": "Categories"
+      },
       "description": "Enter the applicable journal specialties as selected in the submission system."
     },
     "corresponding_index": {
       "type": "number",
-      "label": {"zh": "通讯作者", "en": "Corresponding author"},
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
       "description": "Enter the author's position in the author list, starting at 1."
     }
   },
-  "slotOrder": ["abstract","body","appendix","author-contributions","ethics","consent","competing-interests","funding","acknowledgements","bibliography"],
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "author-contributions",
+    "ethics",
+    "consent",
+    "competing-interests",
+    "funding",
+    "acknowledgements",
+    "bibliography"
+  ],
   "review": {
-    "privateFields": ["corresponding_index"],
-    "privateSlots": ["author-contributions","funding","acknowledgements","competing-interests"]
-  }
+    "privateFields": [
+      "corresponding_index"
+    ],
+    "privateSlots": [
+      "author-contributions",
+      "funding",
+      "acknowledgements",
+      "competing-interests"
+    ]
+  },
+  "requires": "0.18.4"
 }

@@ -1,0 +1,142 @@
+{
+  "id": "ritsumeikan-science-engineering-doctoral",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ja-JP",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "立命馆大学理工学研究科博士论文",
+    "en": "Ritsumeikan University Science and Engineering Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于立命馆大学理工学研究科课博及论博学位论文。OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for course and thesis-only doctoral dissertations at Ritsumeikan University Graduate School of Science and Engineering."
+  },
+  "reference": {
+    "label": "Graduate School of Science and Engineering doctoral submission guide (23 February 2017); verified against official 2025 repository theses and AY2026 completion requirements",
+    "url": "https://www.ritsumei.ac.jp/file.jsp?id=327427"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "博士类型",
+        "en": "Doctorate type"
+      },
+      "description": "Select course doctorate or thesis-only doctorate.",
+      "setup": true,
+      "default": "course",
+      "options": [
+        "course",
+        "thesis"
+      ],
+      "optionLabels": {
+        "course": {
+          "zh": "课程博士",
+          "en": "Course doctorate"
+        },
+        "thesis": {
+          "zh": "论文博士",
+          "en": "Thesis-only doctorate"
+        }
+      }
+    },
+    "major_ja": {
+      "type": "string",
+      "label": {
+        "zh": "日文专攻",
+        "en": "Japanese major"
+      },
+      "description": "Enter the official Japanese major name with its suffix.",
+      "setup": true
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专攻",
+        "en": "English major"
+      },
+      "description": "Enter the English major name, e.g. Advanced Mechanical Engineering and Robotics.",
+      "setup": true
+    },
+    "date_ja": {
+      "type": "string",
+      "label": {
+        "zh": "日文授予年月",
+        "en": "Japanese award date"
+      },
+      "description": "Enter the degree award date in Japanese, e.g. 2027 March.",
+      "setup": true
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文授予年月",
+        "en": "English award date"
+      },
+      "description": "Enter the degree award month and year, e.g. March 2027.",
+      "setup": true
+    },
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译题",
+        "en": "Translated title"
+      },
+      "description": "Enter the title in the other language for the inner cover.",
+      "setup": true
+    },
+    "alternate_name": {
+      "type": "string",
+      "label": {
+        "zh": "姓名译写",
+        "en": "Alternate name"
+      },
+      "description": "Enter your name in the other language, surname first for Latin spelling.",
+      "setup": true
+    },
+    "supervisor_ja": {
+      "type": "string",
+      "label": {
+        "zh": "日文指导教师",
+        "en": "Japanese supervisor"
+      },
+      "description": "Enter the Japanese supervisor name and title, if applicable.",
+      "setup": true
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文指导教师",
+        "en": "English supervisor"
+      },
+      "description": "Enter your supervisor name with academic title, e.g. Professor Smith.",
+      "setup": true
+    },
+    "figure_lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure and table lists"
+      },
+      "description": "Choose whether to include separate figure and table lists.",
+      "setup": false,
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4"
+}

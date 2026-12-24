@@ -1,0 +1,219 @@
+{
+  "id": "korea-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "高丽大学硕士／博士学位论文",
+    "en": "Korea University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于高丽大学一般大学院韩文硕士及博士学位论文。OniScholar 非官方模板。",
+    "en": "For Korean-language master’s theses and doctoral dissertations at Korea University Graduate School. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "고려대학교 일반대학원 학위논문 작성방법 (2022.12.22, in force from August 2023)",
+    "url": "https://graduate.korea.ac.kr/academic/dissertation.html"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select master’s or doctoral thesis.",
+      "setup": true,
+      "default": "masters",
+      "options": [
+        "masters",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "description": "Enter the official Korean department name.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter advisor names in Korean; separate co-advisors with a middle dot.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter chair first and all other committee members one per line. Do not enter signatures."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the official English title."
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "description": "Select 10, 11, or 12 points for body text.",
+      "default": "11",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      },
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose body line spacing; the official example uses 150%.",
+      "default": "1.5",
+      "options": [
+        "1.5",
+        "2",
+        "2.5"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "150%",
+          "en": "150%"
+        },
+        "2": {
+          "zh": "200%",
+          "en": "200%"
+        },
+        "2.5": {
+          "zh": "250%",
+          "en": "250%"
+        }
+      },
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter exact degree name in Korean, e.g. 문학 석사.",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "description": "Enter year and month, e.g. 2026년 8월.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Enter year and month of examination copy submission."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准年月",
+        "en": "Approval date"
+      },
+      "description": "Enter year and month of examination completion."
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系别",
+        "en": "English department"
+      },
+      "description": "Enter the official English department name."
+    },
+    "advisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "English advisor"
+      },
+      "description": "Enter advisor’s name for the English abstract."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle in Korean."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "preface",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor_en",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "preface",
+      "acknowledgements"
+    ]
+  }
+}

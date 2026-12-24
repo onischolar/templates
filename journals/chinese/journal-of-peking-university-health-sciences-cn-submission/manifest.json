@@ -1,0 +1,140 @@
+{
+  "id": "journal-of-peking-university-health-sciences-cn-submission",
+  "name": {
+    "zh": "《北京大学学报（医学版）》投稿稿",
+    "en": "Journal of Peking University (Health Sciences) Submission"
+  },
+  "description": {
+    "zh": "适用于《北京大学学报（医学版）》中文论著及医学论文投稿，A4隔行打印稿。",
+    "en": "For original research and medical manuscripts submitted to the Journal of Peking University (Health Sciences), in A4 double-spaced manuscript format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《北京大学学报（医学版）》2026年第1期稿约（刊内原文转载）",
+    "url": "https://eshukan.com/sci/scidisplayj.aspx?jid=451&jtype=0"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名一致。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "按实际学科填写；未确定可留空。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "真实资助项目及编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "Funding in English"
+      },
+      "description": "填写项目英文名称及编号。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Correspondence"
+      },
+      "description": "填写姓名、地址、电话、邮箱；可含中英文。"
+    },
+    "conflicts": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "description": "如实填写有无利益冲突，不自动作无冲突声明。"
+    },
+    "contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "按每位作者实际贡献填写。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件栏目",
+        "en": "Article category"
+      },
+      "description": "选择实际稿件栏目。",
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "case",
+        "method",
+        "short",
+        "other"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        },
+        "method": {
+          "zh": "技术方法",
+          "en": "Methods"
+        },
+        "short": {
+          "zh": "短篇论著",
+          "en": "Brief report"
+        },
+        "other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "corresponding",
+      "contribution"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,167 @@
+{
+  "id": "dokuz-eylul-sbe-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "tr-TR",
+  "citationStyle": "apa-tr",
+  "name": {
+    "zh": "多库兹九月大学社会科学研究生院学位论文",
+    "en": "Dokuz Eylül University Graduate School of Social Sciences Thesis"
+  },
+  "description": {
+    "zh": "适用于多库兹九月大学社会科学研究生院土耳其语硕士、博士学位论文。OniScholar 非官方模板。",
+    "en": "An unofficial template by OniScholar for Turkish master’s and doctoral theses at Dokuz Eylül University’s Graduate School of Social Sciences."
+  },
+  "reference": {
+    "label": "Tez Yazımında Uyulması Gereken Kurallar (2011, currently posted October 2026); DEÜ-SBE Thesis Template V1.0 (27 May 2025)",
+    "url": "https://sbe.deu.edu.tr/wp-content/uploads/2026/10/tezKlavuz.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree.",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Department"
+      },
+      "description": "Enter the official department name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s academic title and full name.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the full title for the English abstract.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the full title/name of the optional co-supervisor."
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the actual date of the declaration."
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Program"
+      },
+      "description": "Enter the official program name.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学科",
+        "en": "Department in English"
+      },
+      "description": "Enter the official English department name."
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文项目",
+        "en": "Program in English"
+      },
+      "description": "Enter the official English program name."
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Select Times-compatible 12 pt serif or Arial-compatible 11 pt sans.",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线12磅",
+          "en": "Serif 12 pt"
+        },
+        "sans": {
+          "zh": "无衬线11磅",
+          "en": "Sans 11 pt"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateMeta": [
+      "advisor",
+      "coadvisor",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "approval",
+      "declaration"
+    ]
+  },
+  "slotOrder": [
+    "approval",
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

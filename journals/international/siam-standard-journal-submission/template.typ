@@ -52,8 +52,7 @@
   set footnote.entry(separator: line(length: 1in, stroke: .4pt), clearance: 7pt, gap: 2pt)
   set heading(numbering: "1.1.")
   show heading: it => {
-    v(5pt)
-    let marker = if it.numbering == none { [] } else { context counter(heading).display(it.numbering) + h(.5em) }
+    let marker = if it.numbering == none { [] } else { context numbering(it.numbering,..counter(heading).at(it.location())) + h(.5em) }
     let caption = if it.body == [] { marker } else { marker + it.body + [.] }
     if it.level <= 3 { strong(caption) } else { emph(caption) }
     h(.5em)
@@ -72,13 +71,18 @@
     show figure.where(kind: "proposition"): set figure(numbering: num)
     show figure.where(kind: "definition"): set figure(numbering: num)
     show figure.where(kind: "algorithm"): set figure(numbering: num)
-    run.join()
+    let spaced = {
+      for item in run {
+        if item.func()==heading {v(5pt)}
+        item
+      }
+    }
+    oni-run-in-headings(spaced,levels:range(1,11))
   }
   let elements(content) = content.fields().at("children", default: (content,))
   let top-heading(it) = it.func() == heading and it.at("depth", default: 1) == 1
   let run-in(content, appendix: false) = context {
     let ch = counter(heading).get().first()
-    let after-heading = false
     let run = ()
     for item in elements(content) {
       let kind = item.func()
@@ -88,8 +92,7 @@
         ch += 1
         reset-section()
       }
-      if not (after-heading and kind in ([ ].func(), parbreak)) { run.push(item) }
-      if kind not in ([ ].func(), parbreak) { after-heading = kind == heading }
+      run.push(item)
     }
     section-content(run, ch, appendix)
   }
@@ -166,6 +169,7 @@
     run-in(appendix, appendix: true)
   }
   if named and "acknowledgements" in slots {
+    v(5pt)
     heading(numbering: none)[Acknowledgments]
     slots.acknowledgements
   }
