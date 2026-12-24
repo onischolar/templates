@@ -1,0 +1,262 @@
+{
+  "id": "ufsj-academic-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "pt-BR",
+  "requires": "0.18.4",
+  "citationStyle": "associacao-brasileira-de-normas-tecnicas",
+  "name": {
+    "zh": "圣若昂-德尔雷联邦大学学位论文",
+    "en": "UFSJ Academic Thesis"
+  },
+  "description": {
+    "zh": "适用于圣若昂-德尔雷联邦大学本科结业、硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For undergraduate final papers, master’s dissertations and doctoral theses at Universidade Federal de São João del-Rei. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "DIBIB Manual de Normalização 2025, rev. and expanded; Template A4 TCC/Dissertação/Tese 19 Oct 2026; PROPE IN 001/2026",
+    "url": "https://dibib.ufsj.edu.br/guia-de-normalizacao-2/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the academic work type.",
+      "setup": true,
+      "options": [
+        "tcc",
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "tcc": {
+          "zh": "本科结业",
+          "en": "Undergraduate TCC"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "tcc"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the official course or programme; supply the authorized university emblem in the logo slot.",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City and state"
+      },
+      "description": "Enter the campus city and state, e.g. São João del-Rei - MG.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Deposit year"
+      },
+      "description": "Enter the year of deposit, e.g. 2026.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Adviser"
+      },
+      "description": "Enter the adviser’s official title and full name.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-adviser"
+      },
+      "description": "Enter the co-adviser’s official title and full name."
+    },
+    "qualification": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Academic title"
+      },
+      "description": "Enter the complete academic title, e.g. Mestre em Educação."
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter a subtitle only when applicable."
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷次",
+        "en": "Volume"
+      },
+      "description": "Enter the volume designation if applicable."
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the approval date, e.g. 20 de junho de 2026."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Examining board"
+      },
+      "description": "Enter names and institutions, one per semicolon, e.g. Prof. Ana Silva - UFSJ."
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "AI use"
+      },
+      "description": "Select only the truthful option; leave unselected until ready to sign.",
+      "options": [
+        "unselected",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "unselected": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "no": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      },
+      "default": "unselected"
+    },
+    "ai_tools": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具",
+        "en": "AI tools"
+      },
+      "description": "Enter the actual tools, version and provider if relevant."
+    },
+    "ai_purposes": {
+      "type": "string",
+      "label": {
+        "zh": "AI用途",
+        "en": "AI purposes"
+      },
+      "description": "Enter applicable numbers 1–9, separated by commas, matching the declaration."
+    },
+    "ai_other": {
+      "type": "string",
+      "label": {
+        "zh": "其他用途",
+        "en": "Other purpose"
+      },
+      "description": "Enter the other actual purpose, if relevant."
+    },
+    "other_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords separated by semicolons and ending with a period."
+    },
+    "other_keywords_pt": {
+      "type": "string",
+      "label": {
+        "zh": "葡文关键词",
+        "en": "Portuguese keywords"
+      },
+      "description": "Enter Portuguese keywords separated by semicolons and ending with a period."
+    },
+    "foreign_heading": {
+      "type": "string",
+      "label": {
+        "zh": "外文摘要标题",
+        "en": "Foreign abstract heading"
+      },
+      "description": "Enter the approved foreign-language heading, e.g. ABSTRACT.",
+      "default": "ABSTRACT"
+    },
+    "foreign_keywords_label": {
+      "type": "string",
+      "label": {
+        "zh": "外文关键词标题",
+        "en": "Foreign keyword label"
+      },
+      "description": "Enter the translated keyword label, e.g. Keywords:",
+      "default": "Keywords:"
+    }
+  },
+  "slotOrder": [
+    "logo",
+    "metadata",
+    "catalog",
+    "approval",
+    "ai_description",
+    "dedication",
+    "acknowledgements",
+    "epigraph",
+    "abstract",
+    "abstract-pt",
+    "abstract-en",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "annex",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co_supervisor",
+      "committee",
+      "approval_date",
+      "ai_tools",
+      "ai_purposes",
+      "ai_other"
+    ],
+    "privateSlots": [
+      "metadata",
+      "catalog",
+      "approval",
+      "ai_description",
+      "dedication",
+      "acknowledgements",
+      "epigraph"
+    ]
+  }
+}

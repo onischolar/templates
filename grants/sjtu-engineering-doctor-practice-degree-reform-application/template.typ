@@ -61,7 +61,7 @@
   v(40.5pt)
   header([一、基本信息])
   v(2.4pt)
-  {set text(size:10.5pt);wide(table(columns:(112.5pt,66.9pt,82.4pt,65.8pt,74.4pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:4pt,y:3pt),
+  {set text(size:10.5pt);wide(table(columns:(112.5pt,66.9pt,82.4pt,65.8pt,74.4pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:4pt,top:3pt,bottom:6.7pt),
     minimum(57.2pt,text(size:10.5pt)[负责人姓名]),safe(n(lead),55pt),text(size:10.5pt)[工　号],safe(get(fields,0),55pt),text(size:10.5pt)[来　校#linebreak()工作时间],safe(get(fields,1),51pt),
     minimum(25pt,[职　称]),safe(get(fields,2),52pt),[职　务],safe(get(fields,3),55pt),[研究专长],safe(get(fields,4),111pt),
     minimum(25pt,[出生年月]),safe(get(fields,5),52pt),[最后学位],safe(get(fields,6),55pt),[工作部门],safe(get(fields,7),111pt),
@@ -82,7 +82,7 @@
   }else{
     (table.header([项目组成员],..teamspec),)+members.enumerate().map(((i,a))=>([],)+td(i)).flatten()
   }
-  {set text(size:10.5pt);wide(table(columns:fieldspec,stroke:.55pt,align:center+horizon,inset:(x:4pt,y:2pt),..tr))}
+  {set text(size:10.5pt);wide(table(columns:fieldspec,stroke:.55pt,align:center+horizon,inset:(x:4pt,top:2pt,bottom:6.7pt),..tr))}
   header([二、项目设计论证])
   let sections=(([1. [项目背景] 梳理国内外工程教育研究动态，结合学校工作实际，阐述项目必要性和价值。],"body"),
     ([2. [项目内容] 研究对象、总体框架、重点难点、主要目标等。],"content"),
@@ -120,7 +120,7 @@
   header([四、经费预算])
   block(sticky:true,below:5pt,text(font:zh-fangsong)[（人员劳务费科目不超过总经费预算的60%,请务必按照实际操作认真填写）])
   let bills=([图书资料费],[印刷费],[会议费],[市内交通费],[国内差旅费],[人员费],[劳务费],[其他])
-  {set text(size:10.5pt);table(columns:(40.2pt,77.2pt,88.5pt,36.9pt,103.3pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:4pt,y:3pt),
+  {set text(size:10.5pt);table(columns:(40.2pt,77.2pt,88.5pt,36.9pt,103.3pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:4pt,top:3pt,bottom:6.7pt),
     table.header([序号],[经费开支科目],[金额（万元）],[序号],[经费开支科目],[金额（万元）]),
     ..range(4).map(i=>(minimum(25.9pt,str(i+1)),bills.at(i),safe(get(fund,i),73pt),str(i+5),bills.at(i+4),safe(get(fund,i+4),75pt))).flatten(),
     span(5,[合计]),safe(get(fund,8),66pt))}

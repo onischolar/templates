@@ -55,7 +55,7 @@
  let labels=(69.1pt,)*6
  let v0(x)=grid(columns:(1fr,0pt),align:left+horizon,x,box(width:0pt,height:31.7pt))
  let edge=.5pt
- ink(table(columns:labels,align:left+horizon,stroke:edge,inset:(x:5.5pt,y:0pt),
+ ink(table(columns:labels,align:left+horizon,stroke:edge,inset:(x:5.5pt,top:0pt,bottom:7pt),
   span(6,v0(c(txt([申请人基本情况],b:true)))),
   v0(txt([学生姓名])),txt(authors.join("、")),txt([性　别]),txt(val("gender",private:true)),txt([出生年月]),txt(val("birth_month",private:true)),
   v0(txt([学　号])),txt(val("student_id",private:true)),txt([班　级]),txt(val("class_name",private:true)),txt([指导老师]),txt(val("advisor",private:true)),
@@ -96,9 +96,9 @@
   }
   if "appendix" in slots {slots.appendix}
  }
- ink(table(columns:(1fr,),stroke:edge,inset:(x:5.5pt,y:3pt),table.cell(breakable:true,align:left+top,block(breakable:true,narrative))))
+ ink(table(columns:(1fr,),stroke:edge,inset:(x:5.5pt,top:3pt,bottom:7pt),table.cell(breakable:true,align:left+top,block(breakable:true,narrative))))
  pagebreak(weak:true)
- let approval(label,content,signature,min:71pt,seal:false)=ink(table(columns:(1fr,),stroke:edge,inset:(x:5.5pt,y:3pt),
+ let approval(label,content,signature,min:71pt,seal:false)=ink(table(columns:(1fr,),stroke:edge,inset:(x:5.5pt,top:3pt,bottom:7pt),
   table.cell(section(label)),
   table.cell(breakable:true,align:left+top,block(breakable:true)[#content#v(min)#signed(signature,seal:seal)]),
  ))

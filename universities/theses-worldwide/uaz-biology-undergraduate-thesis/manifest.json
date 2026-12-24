@@ -1,0 +1,153 @@
+{
+  "id": "uaz-biology-undergraduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es-MX",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "萨卡特卡斯自治大学生物学本科论文",
+    "en": "UAZ Biology Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于萨卡特卡斯自治大学生物科学学术单位生物学本科毕业论文。OniScholar 社区模板。",
+    "en": "For the Biology Licenciatura thesis of the Unidad Académica de Ciencias Biológicas at Universidad Autónoma de Zacatecas. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UACB, Formato para la Escritura y Presentación de Tesis de la Licenciatura en Biología, 2ª revisión, approved 29 May 2026",
+    "url": "https://cienciasbiologicas.uaz.edu.mx/wp-content/uploads/2026/08/FORMATO-DE-TESIS_BIOLOGIA_MAYO_2026_FINAL_V2.pdf"
+  },
+  "params": {
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Thesis director"
+      },
+      "description": "Enter the director’s academic title and full name.",
+      "setup": true
+    },
+    "codirector": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-director"
+      },
+      "description": "Enter the co-director’s academic title and full name, if applicable."
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter city, month and year, e.g. Zacatecas, Zac., Mayo 2026.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the binding year, e.g. 2026."
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出类型",
+        "en": "Output"
+      },
+      "description": "Select manuscript, binding cover or spine; supply authorized UAZ and unit crests using the logo slots.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "cover",
+        "spine"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "完整论文",
+          "en": "Manuscript"
+        },
+        "cover": {
+          "zh": "装订外封",
+          "en": "Binding cover"
+        },
+        "spine": {
+          "zh": "书脊",
+          "en": "Spine"
+        }
+      },
+      "default": "manuscript"
+    },
+    "spine_width": {
+      "type": "string",
+      "label": {
+        "zh": "书脊宽度",
+        "en": "Spine width"
+      },
+      "description": "Enter the actual spine width in millimetres, as advised by the binder.",
+      "default": "25"
+    },
+    "other_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter up to six English keywords, separated by commas."
+    },
+    "bibliography_heading": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "Bibliography heading"
+      },
+      "description": "Choose one of the two official heading alternatives.",
+      "options": [
+        "literatura",
+        "bibliografia"
+      ],
+      "optionLabels": {
+        "literatura": {
+          "zh": "引用文献",
+          "en": "Literatura citada"
+        },
+        "bibliografia": {
+          "zh": "参考文献",
+          "en": "Bibliografía"
+        }
+      },
+      "default": "literatura"
+    }
+  },
+  "slotOrder": [
+    "logo-university",
+    "logo-unit",
+    "degree-letter",
+    "defense-approval",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "abstract",
+    "abstract-en",
+    "body",
+    "glossary",
+    "bibliography",
+    "appendix",
+    "annex"
+  ],
+  "review": {
+    "privateFields": [
+      "director",
+      "codirector"
+    ],
+    "privateSlots": [
+      "degree-letter",
+      "defense-approval",
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

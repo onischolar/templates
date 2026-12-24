@@ -68,7 +68,7 @@
   {
     set text(size:12pt)
     set par(leading:3pt,spacing:3pt)
-    table(columns:(46.0pt,38.0pt,11.5pt,0.5pt,45.0pt,11.0pt,11.0pt,22.5pt,0.5pt,22.5pt,22.5pt,11.5pt,33.5pt,0.5pt,1.5pt,20.5pt,29.5pt,4.5pt,0.5pt,11.0pt,11.0pt,11.5pt,22.0pt,22.5pt,9.5pt,13.0pt,23.0pt),stroke:.55pt,inset:2pt,align:center+horizon,
+    table(columns:(46.0pt,38.0pt,11.5pt,0.5pt,45.0pt,11.0pt,11.0pt,22.5pt,0.5pt,22.5pt,22.5pt,11.5pt,33.5pt,0.5pt,1.5pt,20.5pt,29.5pt,4.5pt,0.5pt,11.0pt,11.0pt,11.5pt,22.0pt,22.5pt,9.5pt,13.0pt,23.0pt),stroke:.55pt,inset:(x:2pt,top:2pt,bottom:6pt),align:center+horizon,
 table.cell(x:0,y:0,colspan:3,rowspan:1,minrow(28.0pt,text("批 准 号"))),
 table.cell(x:3,y:0,colspan:2,rowspan:1,w(pv("code"),50pt)),
 table.cell(x:5,y:0,colspan:6,rowspan:1,text("项 目 名 称")),
@@ -159,7 +159,7 @@ table.cell(x:17,y:18,colspan:10,rowspan:1,w(value("students",2),37pt)))
     set text(size:12pt)
     let data=list("results")
     let rows=if data.len()==0 {range(7).map(i=>(if i==6 {"…"} else {str(i+1)},(),))} else {data.enumerate().map(((i,r))=>(str(i+1),r))}
-    table(columns:(24pt,171pt,26pt,77pt,149pt,149pt,104pt),stroke:.55pt,inset:3pt,align:center+horizon,
+    table(columns:(24pt,171pt,26pt,77pt,149pt,149pt,104pt),stroke:.55pt,inset:(x:3pt,top:3pt,bottom:6pt),align:center+horizon,
       table.header([序#linebreak()号],[成 果 名 称],[成#linebreak()果#linebreak()形#linebreak()式],[主要完成者],[刊物年期、出版社和出版日期、使用单位],[授奖单位、奖励名称、等级及日期],[获准专利国别#linebreak()类别及专利号]),
       ..rows.map(((i,r))=>(grid(columns:(0pt,1fr),box(height:21pt),i),..range(6).map(k=>w(nth(r,k),(165,19,70,142,142,96).at(k)*1pt)))).flatten())
     v(16pt)
@@ -181,7 +181,7 @@ table.cell(x:17,y:18,colspan:10,rowspan:1,w(value("students",2),37pt)))
         table.cell(x:0,y:7+data.len(),colspan:2,minrow(23.75pt,[结 余])),table.cell(x:2,y:7+data.len(),colspan:10,w(value("totals",2),274pt)),
       )
     }
-    table(columns:(81.5pt,27.5pt,19.0pt,67.5pt,15.5pt,23.5pt,39.5pt,7.5pt,0.5pt,39.5pt,36.0pt,41.5pt),stroke:.55pt,inset:2pt,align:center+horizon, table.cell(x:0,y:0,colspan:3,rowspan:1,minrow(24.0pt,text("项目名称"))), table.cell(x:3,y:0,colspan:9,rowspan:1,w(title,265pt)), table.cell(x:0,y:1,colspan:3,rowspan:1,minrow(24.0pt,text("项目负责人"))),
+    table(columns:(81.5pt,27.5pt,19.0pt,67.5pt,15.5pt,23.5pt,39.5pt,7.5pt,0.5pt,39.5pt,36.0pt,41.5pt),stroke:.55pt,inset:(x:2pt,top:2pt,bottom:6pt),align:center+horizon, table.cell(x:0,y:0,colspan:3,rowspan:1,minrow(24.0pt,text("项目名称"))), table.cell(x:3,y:0,colspan:9,rowspan:1,w(title,265pt)), table.cell(x:0,y:1,colspan:3,rowspan:1,minrow(24.0pt,text("项目负责人"))),
 table.cell(x:3,y:1,colspan:2,rowspan:1,w(leader,72pt)),
 table.cell(x:5,y:1,colspan:2,rowspan:1,text("项目编号")),
 table.cell(x:7,y:1,colspan:5,rowspan:1,w(pv("code"),85pt)),

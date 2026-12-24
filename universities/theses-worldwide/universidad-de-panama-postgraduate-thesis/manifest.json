@@ -1,0 +1,166 @@
+{
+  "id": "universidad-de-panama-postgraduate-thesis",
+  "requires": "0.18.4",
+  "category": "thesis",
+  "lang": "es-PA",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "巴拿马大学硕博士学位论文",
+    "en": "Universidad de Panamá Postgraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于巴拿马大学硕士、博士学位论文及干预项目。OniScholar 社区模板。",
+    "en": "For master’s and doctoral theses and intervention projects at Universidad de Panamá. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Reglamento especial de trabajos de graduación de programas de postgrado, 17 July 2026, Artículos 13–14",
+    "url": "https://vicinvestigacion.up.ac.pa/sites/vicinvestigacion/files/2026-08/REGLAMENTO%20ESPECIAL%20FINAL%203.1.pdf"
+  },
+  "class": "thesis",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the master’s thesis, doctoral thesis, or intervention project.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor",
+        "project"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "doctor": {
+          "zh": "博士论文",
+          "en": "Doctoral thesis"
+        },
+        "project": {
+          "zh": "干预项目",
+          "en": "Intervention project"
+        }
+      },
+      "default": "master"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter your faculty name. Supply an authorized university seal in the cover logo slot with meaningful alt text.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "培养项目",
+        "en": "Programme"
+      },
+      "description": "Enter the official postgraduate programme name.",
+      "setup": true
+    },
+    "award": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the exact academic degree awarded, in Spanish.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor’s full name and title.",
+      "setup": true
+    },
+    "candidate_id": {
+      "type": "string",
+      "label": {
+        "zh": "身份证号",
+        "en": "Candidate ID"
+      },
+      "description": "Enter the candidate’s official identification number.",
+      "setup": true
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter the place of submission.",
+      "default": "Panamá"
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of submission.",
+      "setup": true
+    },
+    "page_start": {
+      "type": "string",
+      "label": {
+        "zh": "正文页码起点",
+        "en": "Arabic folio start"
+      },
+      "description": "Select the faculty-approved numbering convention. The regulation expressly starts Arabic folios at the summary.",
+      "options": [
+        "summary",
+        "intro"
+      ],
+      "optionLabels": {
+        "summary": {
+          "zh": "摘要",
+          "en": "Summary"
+        },
+        "intro": {
+          "zh": "引言",
+          "en": "Introduction"
+        }
+      },
+      "default": "summary"
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "recommendations",
+    "glossary",
+    "bibliography",
+    "bib_manual",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "candidate_id",
+      "advisor"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "approval",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

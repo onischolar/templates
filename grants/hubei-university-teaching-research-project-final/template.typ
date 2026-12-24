@@ -71,12 +71,12 @@
   context {
   let title-h=measure(block(width:346pt,text(meta.title))).height
   let n=if team.len()==0 {calc.max(1,10 - calc.ceil(calc.max(0pt,title-h - 27pt)/26pt))} else {team.len()}
-  block(above:0pt,below:0pt,table(columns:(102.4pt,141.8pt,63.8pt,144.9pt),inset:3.5pt,stroke:.55pt,align:center+horizon,
+  block(above:0pt,below:0pt,table(columns:(102.4pt,141.8pt,63.8pt,144.9pt),inset:(x:3.5pt,top:3.5pt,bottom:5.5pt),stroke:.55pt,align:center+horizon,
     lc(35pt,[项目名称]),table.cell(colspan:3,w(meta.title,341pt)),
     lc(35pt,[成果形式]),w(get("form"),130pt),[立项时间],if get("start")=="" {[年　　月　　日]} else {w(get("start"),134pt)},
     lc(35pt,[项目完成时间]),if get("finish")=="" {[年　月　日]} else {w(get("finish"),130pt)},[结题时间],if get("final_date")=="" {[年　　月　　日]} else {w(get("final_date"),134pt)},
     lc(37.4pt,[是否同#linebreak()意结题]),table.cell(colspan:3,[])))
-  table(columns:widths.map(x=>x*1pt),inset:3.5pt,stroke:.55pt,align:center+horizon,
+  table(columns:widths.map(x=>x*1pt),inset:(x:3.5pt,top:3.5pt,bottom:5.5pt),stroke:.55pt,align:center+horizon,
     table.cell(rowspan:n+1,align:center+horizon,{set text(size:10.5pt);[项目负责人及主要研究人员（限填10人，其中序号1为项目负责人）]}),
     ..([序号],[姓名],[年龄],[职称],[职务],[工作部门],[在项目研究中从事的具体工作],[签 名]).map(v=>lc(37pt,v)),
     ..range(n).map(row).flatten())
@@ -112,15 +112,15 @@
       }
       table(columns:(431pt,),stroke:.55pt,inset:0pt,
         table.cell(stroke:none,review-head([五、学校审核意见])),
-        rowbox(pad(left:6pt,right:6pt,top:4pt,review-body([内容提示：项目主持人所在学校对结题的意见，包括对项目研究工作和研究成果的评价等。],102pt,[学校负责人签章　　　#linebreak()年　　　月　　　日])),198pt),
+        rowbox(pad(left:6pt,right:6pt,top:4pt,bottom:2pt,review-body([内容提示：项目主持人所在学校对结题的意见，包括对项目研究工作和研究成果的评价等。],102pt,[学校负责人签章　　　#linebreak()年　　　月　　　日])),198pt),
         table.cell(stroke:none,review-head([六、专家结题审核意见])),
-        rowbox(pad(left:6pt,right:6pt,top:4pt,review-body([内容提示：专家组对项目研究的任务、目标、方法和研究成果等进行评价，是否同意结题。],157pt,[专家组组长签名：　　　　　　　　#linebreak()年　　　月　　　日])),258pt),
+        rowbox(pad(left:6pt,right:6pt,top:4pt,bottom:2pt,review-body([内容提示：专家组对项目研究的任务、目标、方法和研究成果等进行评价，是否同意结题。],157pt,[专家组组长签名：　　　　　　　　#linebreak()年　　　月　　　日])),258pt),
          )
       block(breakable:false,above:0pt,below:0pt,table(columns:(431pt,),stroke:.55pt,inset:0pt,
         table.cell(stroke:none,review-head([七、省教育厅对结题的备案意见])),
         table.cell(breakable:false,{
           for i in range(9) {block(width:100%,height:13pt,above:0pt,below:0pt,breakable:false)}
-          pad(right:18pt,bottom:3pt,block(width:100%,breakable:false,align(right)[湖北省教育厅（盖章）#linebreak()年　　　月　　　日]))
+          pad(right:18pt,bottom:5pt,block(width:100%,breakable:false,align(right)[湖北省教育厅（盖章）#linebreak()年　　　月　　　日]))
         })))
 
     })
@@ -142,6 +142,6 @@
       lc(35pt,[姓　名]),[],[所在单位],[],lc(35pt,[职称/职务]),[],[手　机],[],
       lc(35pt,[从事学科]),[],[主要研究领域或方向],[],
       lc(112pt,[个人简介]),table.cell(colspan:3,[]),
-      lc(325pt,[评审意见]),table.cell(colspan:3,align:right+bottom,[签名：　　　　　　#linebreak()年　　　月　　　日]))
+      lc(325pt,[评审意见]),table.cell(colspan:3,align:right+bottom,inset:(x:4pt,top:4pt,bottom:6pt),[签名：　　　　　　#linebreak()年　　　月　　　日]))
   })
 }

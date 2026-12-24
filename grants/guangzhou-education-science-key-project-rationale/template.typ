@@ -29,12 +29,12 @@
   }
   let display-rows = range(1,5).map(row).flatten()
   let tb = table(
-    columns:(46.5pt,156.2pt,76.8pt,72pt,1fr), rows:(auto,20.35pt,20.4pt),
+    columns:(46.5pt,156.2pt,76.8pt,72pt,1fr), rows:(auto,24.35pt,20.4pt),
     inset:(x:4pt,y:4pt), stroke:.5pt, align:center+horizon,
-    table.cell(colspan:5, align:left+horizon, inset:(x:5.5pt,top:2.55pt,bottom:2.85pt),text(font:zh-sans,size:15pt,top-edge:15pt)[课题名称：#meta.title]),
-    table.cell(colspan:5,text(font:zh-sans,size:15pt,top-edge:15pt)[预期研究成果]),
+    table.cell(colspan:5, align:left+horizon, inset:(x:5.5pt,top:1.2pt,bottom:5.5pt),text(font:zh-sans,size:15pt,top-edge:15pt)[课题名称：#meta.title]),
+    table.cell(colspan:5,inset:(x:4pt,top:2pt,bottom:6pt),text(font:zh-sans,size:15pt,top-edge:15pt)[预期研究成果]),
     [序号],[成果名称],[成果形式],[成果等级],[完成时间],
-    ..display-rows.map(x => table.cell(inset:(x:4pt,y:4.9pt),x)),
+    ..display-rows.map(x => table.cell(inset:(x:4pt,top:3.4pt,bottom:6.4pt),x)),
   )
   block(width:100%,above:0pt,below:0pt,breakable:false,sticky:true,[
     #set text(size:10.5pt,top-edge:10.5pt)

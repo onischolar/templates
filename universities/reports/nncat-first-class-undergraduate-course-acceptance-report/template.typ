@@ -88,7 +88,7 @@
   let types=((mark("course_group","通识课"),[通识课]),(mark("course_group","公共基础课"),[公共基础课]),(mark("course_group","专业课"),[专业课]))
   {
    set text(size:12pt)
-   table(columns:(123pt,292pt),stroke:.55pt,align:center+horizon,inset:(x:4pt,y:2pt),
+   table(columns:(123pt,292pt),stroke:.55pt,align:center+horizon,inset:(x:4pt,top:0pt,bottom:5.8pt),
     mb(25pt,[课程名称]),safe(meta.title,281pt),
     mb(39pt,[课程分类]),align(left,{
       for (m,t) in types {m;t;h(10pt)}
@@ -121,7 +121,7 @@
   let outer=team.filter(x=>x.last()=="企业")
   let form(w,label,data,count,base)={
    set text(size:11pt)
-   table(columns:w,stroke:.55pt,align:center+horizon,inset:3pt,
+   table(columns:w,stroke:.55pt,align:center+horizon,inset:(x:3pt,top:0pt,bottom:6.1pt),
     table.header(repeat:true,td(7,mb(22pt,label)),mb(24pt,[序号]),[姓名],[出生年月],[职务],[职称],[手机号码],[教学任务]),
     ..(data+range(calc.max(0,count - data.len())).map(i=>())).enumerate().map(((i,x))=>range(7).map(j=>{
       let q=if j==0 and x.len()==0 {if base==5 and i>0 {""}else{str(base+i)}}else{at(x,j)}
@@ -152,7 +152,7 @@
   h1([四、课程建设成果])
   let aw=(41pt,51pt,66pt,91pt,59pt,55pt,52pt)
   let results=list(p("results"))
-  table(columns:aw,stroke:.55pt,align:center+horizon,inset:3pt,
+  table(columns:aw,stroke:.55pt,align:center+horizon,inset:(x:3pt,top:0pt,bottom:6.1pt),
    table.header(repeat:true,mb(34pt,[时间]),[类别],[名称],[颁发部门],[等级/出版社],[完成人],[完成人在成果中的排序]),
    ..(results+range(calc.max(0,3 - results.len())).map(i=>())).map(x=>range(7).map(i=>if i==0 {mb(34pt,safe(at(x,i),aw.at(i)-6pt))}else{safe(at(x,i),aw.at(i)-6pt)})).flatten(),
   )
@@ -164,7 +164,7 @@
   h1([六、课程建设经费使用情况])
   let bills=list(p("bills"))
   let billrows=bills+range(calc.max(0,7 - bills.len())).map(i=>())
-  table(columns:(111pt,85pt,112pt,107pt),stroke:.55pt,align:center+horizon,inset:4pt,
+  table(columns:(111pt,85pt,112pt,107pt),stroke:.55pt,align:center+horizon,inset:(x:4pt,top:1pt,bottom:7.2pt),
    table.header(repeat:true,mb(23pt,[使用项目]),[金额（元）],[使用项目],[金额（元）]),
    ..billrows.map(x=>(mb(22pt,safe(at(x,0),100pt)),safe(at(x,1),75pt),safe(at(x,2),101pt),safe(at(x,3),96pt))).flatten(),
    td(4,align(left,[合计支出建设经费：#val(p("total"),70pt)元。])),

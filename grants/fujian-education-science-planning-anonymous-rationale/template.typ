@@ -69,11 +69,11 @@
   pagebreak(weak:true)
   band([],height:18.5pt)
   band([三、研究设计],height:21.5pt)
-  band([1.研究的目标、内容与重点],height:18.5pt)
+  band([1.研究的目标、内容与重点],height:21.5pt,top:2pt)
   area(raw("body"),216.5pt,has("body"))
   band([2.研究的思路、过程与方法],height:23.3pt)
   area(raw("methods"),198.5pt,has("methods"))
-  band([3.主要观点与创新之处],height:18.5pt)
+  band([3.主要观点与创新之处],height:21.5pt,top:2pt)
   area(raw("innovation"),198.5pt,has("innovation"),bottom:.5pt)
   pagebreak(weak:true)
   band([四、预期研究成果],height:31.8pt,top:10.5pt)
@@ -87,7 +87,7 @@
   table(columns:(264.6pt,68.4pt,75.6pt,1fr),rows:if lines.len()==0 {31.1pt}else{auto},
     stroke:.5pt,inset:5.5pt,align:left+top,
     table.header([成果名称],[成果形式],[完成时间],[负责人]),..cells.map(a=>if a=="" and lines.len()>0 {box(height:20.1pt)}else{a}))
-  band([五、完成研究任务的可行性分析（包括：①课题组核心成员的学术或学科背景、研究经历、研究能力、研究成果；②围绕本课题所开展的前期准备工作，包括文献搜集工作、调研工作等；③完成研究任务的保障条件，包括研究资料的获得、研究经费的筹措、研究时间的保障等。）],height:54.5pt,top:3.5pt)
+  band([五、完成研究任务的可行性分析（包括：①课题组核心成员的学术或学科背景、研究经历、研究能力、研究成果；②围绕本课题所开展的前期准备工作，包括文献搜集工作、调研工作等；③完成研究任务的保障条件，包括研究资料的获得、研究经费的筹措、研究时间的保障等。）],height:59.5pt,top:1pt)
   area(raw("feasibility"),414.5pt,has("feasibility"),bottom:.5pt)
   block(width:100%,above:4pt,below:0pt,inset:(left:5.5pt),[注：页数不够可增加。])
 }

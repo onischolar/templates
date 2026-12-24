@@ -94,7 +94,7 @@
       align:center+horizon,cell(32pt,[项目名称]),pad(x:5pt,fld(meta.title,350pt)),
       [项目负责人主要#linebreak()结项成果名称],fill(3,p("outcomes"),352pt),
       [项目负责人依托#linebreak()本项目所获得的#linebreak()纵横向科研项目#linebreak()名称],fill(3,p("related"),352pt))
-    table(columns:(32pt,62pt,140pt,56pt,169pt),inset:4pt,stroke:.55pt,align:center+horizon,
+    table(columns:(32pt,62pt,140pt,56pt,169pt),inset:(x:4pt,top:2pt,bottom:6.5pt),stroke:.55pt,align:center+horizon,
       td(5,cell(36pt,[项目负责人及课题组主要成员简况])),
       table.cell(rowspan:2,vtxt("项目负责人")),cell(29pt,[姓　名]),fld(name(lead),132pt),[所在单位],fld(unit,161pt),
       cell(28pt,[联系电话]),fld(p("tel"),132pt),[E-mail],fld(p("email"),161pt))
@@ -105,8 +105,8 @@
     let extra-public-height=calc.max(0,rows(p("outcomes")).len() - 3)+calc.max(0,rows(p("related")).len() - 3)
     let blanks=calc.max(1,8 - int(calc.ceil(title-reserve / 29pt)) - extra-public-height)
     let n=if team.len()==0 {blanks} else {team.len()}
-    table(columns:cp,inset:4pt,stroke:.55pt,align:center+horizon,
-      table.header(repeat:true,table.cell(inset:(x:1pt,y:3pt),text(size:10.5pt)[项目#linebreak()组主要#linebreak()成员]),[姓名],[工作单位],[职称],[承担任务]),
+    table(columns:cp,inset:(x:4pt,top:2pt,bottom:6.5pt),stroke:.55pt,align:center+horizon,
+      table.header(repeat:true,table.cell(inset:(x:1pt,top:1pt,bottom:5.5pt),text(size:10.5pt)[项目#linebreak()组主要#linebreak()成员]),[姓名],[工作单位],[职称],[承担任务]),
       ..range(n).map(i=>{
         let a=team.at(i,default:(:));let e=extra.at(i,default:"").split("|")
         ([],cell(21pt,fld(name(a),54pt)),fld(aff(a),189pt),fld(e.at(0,default:""),30pt),fld(e.at(1,default:""),122pt))

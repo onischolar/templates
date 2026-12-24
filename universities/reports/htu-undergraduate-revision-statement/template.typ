@@ -17,7 +17,7 @@
  v(8.5pt)
  align(center,txt([河南师范大学本科生毕业论文（设计）修改说明],s:16pt,f:zh-strong))
  v(38.2pt)
- frm(table(columns:(53.3pt,37.2pt,35.4pt,49.6pt,99.3pt,49.6pt,1fr),stroke:rule,inset:(x:5.5pt,y:0pt),align:center+horizon,
+ frm(table(columns:(53.3pt,37.2pt,35.4pt,49.6pt,99.3pt,49.6pt,1fr),stroke:rule,inset:(x:5.5pt,top:0pt,bottom:7pt),align:center+horizon,
   table.cell(colspan:1,boxrow(txt([姓名]),39.5pt)),
   table.cell(colspan:2,txt(authors.join("、"))),
   txt([学号]),txt(data("student_id",private:true)),txt([专业]),txt(data("major",private:true)),

@@ -25,7 +25,7 @@
   let h(n)=block(sticky:true,width:100%,above:0pt,below:6pt,text(font:zh-serif,weight:"bold",size:12pt,titles.at(n - 1)))
   let frame(n, body, height-blank:0pt)={
     h(n)
-    block(width:100%,height:if is-blank {height-blank}else{auto},breakable:true,stroke:1pt,inset:(x:5.4pt,y:4.8pt),above:0pt,below:0pt,body)
+    block(width:100%,height:if is-blank {height-blank}else{auto},breakable:true,stroke:1pt,inset:(x:5.4pt,top:4.8pt,bottom:6pt),above:0pt,below:0pt,body)
   }
   let subsection(n, k, tip, l)=frame(n, if has(part(k)){part(k)}else{tips.at(tip)},height-blank:l)
   show figure.where(kind:table):set figure.caption(position:top)

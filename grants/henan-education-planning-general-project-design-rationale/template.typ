@@ -79,7 +79,8 @@
   )
   let part(rows, w) = context {
     align(left + top, {
-      set par(spacing: 5.38pt)
+      set text(bottom-edge:-5.6pt)
+      set par(leading:0pt,spacing:5.38pt)
       for (k, label) in rows {
         let raw = s(k)
         if (if k == "bibliography" { (slots.at("bibliography", default: none) not in (none, [], [ ])) } else { measure(block(width: w, raw)).height > 0.1pt }) {
@@ -100,11 +101,11 @@
       if data-height > 0.1pt {
         v(5.1pt)
         pad(x: 5.1pt, data)
-        v(calc.max(5.1pt, minimum - divider - 5.1pt - data-height))
+        v(calc.max(7pt, minimum - divider - 5.1pt - data-height))
       } else { v(minimum - divider) }
     })
   }
-  pad(left: 7.9pt, frame(447.9pt, guide1, 165.1pt, 263.5pt, (
+  pad(left: 7.9pt, frame(447.9pt, guide1, 171.5pt, 263.5pt, (
     ("rationale", "（一）选题依据"), ("body", "（二）目标内容"), ("methods", "（三）方法过程"),
     ("innovation", "（四）拟创新点"), ("outcomes", "（五）预期成果"), ("bibliography", "（六）参考文献"),
   )))
@@ -113,6 +114,6 @@
   v(6.46pt)
   pad(left: 4.5pt, heading-band(454.7pt, "完成课题的可行性分析"))
   v(9.74pt)
-  pad(left: 4.5pt, frame(454.7pt, guide2, 129.2pt, 565pt, (("research-foundation", "（一）研究基础"), ("support-conditions", "（二）保障条件"))))
+  pad(left: 4.5pt, frame(454.7pt, guide2, 133.7pt, 565pt, (("research-foundation", "（一）研究基础"), ("support-conditions", "（二）保障条件"))))
   block(width: 100%, height: 0pt, above: 0pt, below: 0pt, at(30.7pt, 3.18pt, ink("注：本栏可加页。", font: zh-kai, size: 11.99pt)))
 }

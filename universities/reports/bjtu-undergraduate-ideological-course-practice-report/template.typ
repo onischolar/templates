@@ -61,7 +61,7 @@
     set text(font:cn,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
     align(center,table(
       columns:(1011fr,1211fr,1429fr,838fr,1022fr,1211fr,1644fr,920fr),
-      inset:(x:3pt,y:2.3pt),align:left+top,stroke:.5pt,
+      inset:(x:3pt,top:2.3pt,bottom:6pt),align:left+top,stroke:.5pt,
       table.header(..([姓名],[学院],[学号],[年级],[姓名],[学院],[学号],[年级]).map(v=>text(size:12pt,top-edge:12pt,bottom-edge:0pt,v))),
       ..rows.chunks(2).map(pair=>pair.flatten().map(x=>[#x])).flatten(),
     ))

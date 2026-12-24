@@ -25,7 +25,7 @@
   #v(23pt)
   #align(right,pad(right:8pt,t([年　　月　　日])))
  ]
- let approval(labels,k,sign-label,dx)=block(width:100%,above:0pt,below:0pt,breakable:true,table(columns:(41.7pt,1fr),stroke:st,inset:0pt,align:left+top,
+ let approval(labels,k,sign-label,dx)=block(width:100%,above:0pt,below:0pt,breakable:true,table(columns:(41.7pt,1fr),stroke:st,inset:(x:0pt,top:0pt,bottom:6pt),align:left+top,
   table.cell(align:center+top,breakable:true,pad(top:5.4pt,label-side(labels,step:1.3pt))),
   table.cell(breakable:true,pad(x:5.4pt,top:5.4pt,bottom:7pt,block(width:100%,breakable:true)[
    #block(above:0pt,below:0pt,sticky:true,t([审核意见：]))
@@ -43,7 +43,7 @@
   湖州学院#if d("cohort")=="" {box(line(length:36pt,stroke:0.5pt))}else{underline(d("cohort"))}届优秀毕业论文（设计）推荐表
  ])))
  v(38.1pt)
- block(width:100%,above:0pt,below:0pt,breakable:false,table(columns:(92.25pt,128.15pt,78.95pt,1fr),stroke:st,inset:(x:5.4pt,y:0pt),align:center+horizon,
+ block(width:100%,above:0pt,below:0pt,breakable:false,table(columns:(92.25pt,128.15pt,78.95pt,1fr),stroke:st,inset:(x:5.4pt,top:0pt,bottom:6pt),align:center+horizon,
   r([作　者]),t(names.join("、")),t([学　号]),t(d("student_id",private:true)),
   r([专　业]),t(d("major",private:true)),t([指导教师]),t(d("advisor",private:true)),
  ))
@@ -62,7 +62,7 @@
   table.hline(y:0,stroke:none),
   table.cell(align:center+top,breakable:true,place(top+center,dy:8pt,label-side(("毕","业","论","文","撰","写","情","况"),s:12pt,step:24pt))),
   table.cell(breakable:true,block(width:100%,breakable:true)[
-   #block(width:100%,above:0pt,below:0pt,breakable:false,table(columns:(67.4pt,128.15pt,78.95pt,1fr),stroke:st,inset:(x:4.4pt,y:0pt),align:center+horizon,
+   #block(width:100%,above:0pt,below:0pt,breakable:false,table(columns:(67.4pt,128.15pt,78.95pt,1fr),stroke:st,inset:(x:4.4pt,top:0pt,bottom:6pt),align:center+horizon,
     table.hline(y:0,stroke:none),table.vline(x:0,stroke:none),table.vline(x:4,stroke:none),
     r([论文题目]),c(3,t(meta.title),a:left+horizon),
     r([课题类型]),c(3,display-types.join(h(4.5pt)),a:left+horizon),

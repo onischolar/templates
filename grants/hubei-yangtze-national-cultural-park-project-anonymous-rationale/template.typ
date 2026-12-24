@@ -32,7 +32,7 @@
   show figure.where(kind:image):it=>context{let gap=text.size+par.leading;if it.placement==none{block(above:gap,below:gap,it)}else{set place(clearance:calc.max(gap.to-absolute(),place.clearance.to-absolute()));it}}
   place(top+left,dy:5.1pt,text(font:hei,size:16pt)[附件 3])
   let info(h,c,f)=block(width:100%,height:h,above:0pt,below:0pt,align(center+horizon,text(font:f,size:14pt,c)))
-  place(top+left,dy:74.8pt,table(columns:(49.6pt,92.1pt),stroke:.5pt,inset:0pt,align:center+horizon,
+  place(top+left,dy:74.8pt,table(columns:(49.6pt,92.1pt),stroke:.5pt,inset:(x:0pt,top:0pt,bottom:6pt),align:center+horizon,
     info(26.3pt,[年度],hei),info(26.3pt,[2026 年],song),
     info(22.2pt,[编号],hei),[]))
   place(top+left,dy:145.5pt,block(width:W,above:0pt,below:0pt,align(center,{

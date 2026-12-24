@@ -80,14 +80,14 @@
   pagebreak(weak:true)
   h([一、基本情况])
   let ends=split(get("dates"));let records=list(p("members"))
-  table(columns:(116pt,94pt,110pt,108pt),stroke:.55pt,align:center+horizon,inset:4pt,
+  table(columns:(116pt,94pt,110pt,108pt),stroke:.55pt,align:center+horizon,inset:(x:4pt,top:4pt,bottom:6.5pt),
    row(32pt,[课题名称]),td(3,safe(meta.title,305pt)),
    row(32pt,[计划完成时间]),if at(ends,0)=="" {[年　月]}else{safe(at(ends,0),84pt)},
    [实际完成时间],if at(ends,1)=="" {[年　月]}else{safe(at(ends,1),98pt)},
   )
   let data=a+range(calc.max(0,5 - a.len())).map(i=>(:))
   let lab=("课","题","主","要","研究","人员")
-  table(columns:(34.9pt,44.2pt,83pt,59pt,116.9pt,90pt),stroke:.55pt,align:center+horizon,inset:(x:4pt,y:2pt),
+  table(columns:(34.9pt,44.2pt,83pt,59pt,116.9pt,90pt),stroke:.55pt,align:center+horizon,inset:(x:4pt,top:2pt,bottom:6pt),
    table.header(repeat:true,[课],row(43pt,[序号]),[姓 名],[职称],[实际承担和完成\ 的课题研究工作],[签 名]),
    ..data.enumerate().map(((i,x))=>{
     let q=records.at(i,default:())
@@ -95,7 +95,7 @@
    }).flatten(),
   )
   let money=split(p("amounts"))
-  frame(text(size:12pt)[经费合计 #field(at(money,0),22pt) 元。其中，学校配套资助 #field(at(money,1),22pt) 元，其他自筹经费 #field(at(money,2),22pt) 元。])
+  frame({text(size:12pt)[经费合计 #field(at(money,0),22pt) 元。其中，学校配套资助 #field(at(money,1),22pt) 元，其他自筹经费 #field(at(money,2),22pt) 元。];v(1pt)})
   frame(room(239pt,{block(sticky:true,[经费支出情况]);if not b {sec("funding")}}))
   pagebreak(weak:true)
   set text(size:12pt)
@@ -119,7 +119,7 @@
    h([四、专家组成员名单])
    let xs=list(p("experts"))
    let ex=xs+range(calc.max(0,5 - xs.len())).map(i=>())
-   table(columns:(59.4pt,68.7pt,59.4pt,134.2pt,106.3pt),stroke:.55pt,align:center+horizon,inset:4pt,
+   table(columns:(59.4pt,68.7pt,59.4pt,134.2pt,106.3pt),stroke:.55pt,align:center+horizon,inset:(x:4pt,top:4pt,bottom:6.5pt),
     table.header(repeat:true,row(25pt,[专家组]),[姓 名],[职　称],[单　位],[签　名]),
     ..ex.enumerate().map(((i,x))=>(row(33pt,if i==0 {[组长]}else if i==1 {[成]}else if i==3 {[员]}),safe(at(x,0),58pt),safe(at(x,1),50pt),safe(at(x,2),122pt),[])).flatten(),
    )

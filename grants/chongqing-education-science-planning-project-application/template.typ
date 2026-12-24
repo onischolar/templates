@@ -62,7 +62,7 @@
   block(width:100%,above:0pt,below:0pt,stroke:(bottom:.55pt),inset:(bottom:2pt),if ok(x){tx(18pt,x,f:zh-fangsong)}else {[]}))
  let c(x,k:1,h:17pt,a:center)=table.cell(colspan:k,align:a+horizon,grid(columns:(1fr,0pt),align:(a+horizon,left+horizon),if ok(x) {x}else {[]},box(width:0pt,height:h)))
  let pc(x)=x.map(z=>c(z.first(),k:z.last()))
- let tb(cols,..cells,ys:3.5pt)=table(columns:cols,stroke:.55pt,inset:(x:4pt,y:ys),..cells)
+ let tb(cols,..cells,ys:3.5pt)=table(columns:cols,stroke:.55pt,inset:(x:4pt,top:calc.max(0pt,2*ys - 6pt),bottom:6pt),..cells)
  let mat(k,w,fill,private:false)={
   let val=if private {p(k)}else {m(k)}
   let dat=if ok(val){val.split("\n").filter(e=>e!="").map(l=>{

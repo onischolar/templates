@@ -47,7 +47,7 @@
     #sect([五、],[年度计划与预期成果],s("outcomes"))
   ]
   block(height:27.25pt,above:0pt,below:0pt,sticky:true,inset:(left:21.4pt,top:6.35pt),text(font:hei,size:16pt,top-edge:16pt,bottom-edge:0pt,weight:"bold")[二、拟开展的研究工作])
-  table(columns:(70.95pt,396.90pt),stroke:.5pt,inset:0pt,
+  table(columns:(70.95pt,396.90pt),stroke:.5pt,inset:(x:0pt,top:0pt,bottom:6pt),
     table.cell(colspan:2,align:center+horizon,block(height:31.7pt,above:0pt,below:0pt,align(center+horizon,label([研究工作基本情况])))),
     table.cell(align:center+horizon,block(width:70.95pt,height:33.5pt,above:0pt,below:0pt,inset:(left:5.5pt),align(left+horizon,move(dy:1.7pt,text(size:14pt,weight:"bold",stroke:.13pt)[研究方向])))),
     table.cell(inset:(x:5.5pt,y:5pt),align:center+horizon,direction),

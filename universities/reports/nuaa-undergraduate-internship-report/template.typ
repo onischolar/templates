@@ -14,7 +14,7 @@
   let section(c)=block(width:100%,sticky:true,above:8pt,below:9pt,t(c,size:14pt,b:true))
   let fixed-head(c)=block(width:100%,sticky:true,above:6pt,below:7pt,t(c,b:true))
   let item(h,k,min)=table(columns:(1fr,),align:left+top,stroke:.6pt,inset:0pt,
-    table.cell(fill:rgb("e0e0e0"),inset:5pt,t(h,b:true)),
+    table.cell(fill:rgb("e0e0e0"),inset:(x:5pt,top:5pt,bottom:6.5pt),t(h,b:true)),
     table.cell(inset:6pt,if has(k){s(k)}else{v(min)}))
 
   let ruled(x)=block(width:100%,stroke:(bottom:.65pt),inset:(bottom:2pt),t(x,size:14pt))

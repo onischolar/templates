@@ -74,13 +74,13 @@
   })
   br();[请按照下列提纲填报（可根据需要另加页）];v(8pt);h([一、基本情况])
   let date=get("started");let ct=pv("contact")
-  table(columns:(88pt,132pt,79pt,146pt),inset:4pt,stroke:.55pt,align:center+horizon,
+  table(columns:(88pt,132pt,79pt,146pt),inset:(x:4pt,top:4pt,bottom:6.7pt),stroke:.55pt,align:center+horizon,
     lc(23pt,[项目名称]),td(3,w(meta.title,344pt)),
     lc(23pt,[项目编号]),w(pv("code"),123pt),[立项时间],if date=="" {[年　　月]} else {[#w(val(date,0),80pt) 年　#w(val(date,1),39pt) 月]},
     lc(23pt,[负责人]),w(lead.at("name",default:""),123pt),[手机号],w(val(ct,0),137pt),
     lc(23pt,[负责人邮箱]),td(3,w(val(ct,1),344pt)))
   let tm=rows(pv("team_fields"));let dims=(35pt,39pt,58pt,63pt,61pt,57pt,66pt,66pt)
-  table(columns:dims,inset:4pt,stroke:.55pt,align:center+horizon,
+  table(columns:dims,inset:(x:4pt,top:4pt,bottom:6.7pt),stroke:.55pt,align:center+horizon,
     table.header(repeat:true,[项目主要研究人员],..([序号],[姓名],[学号],[专业班级],[所在学院],[项目分工],[本人签名]).map(x=>lc(30pt,x))),
     ..range(if people.len()==0 {5} else {people.len()}).map(i=>{
       let a=people.at(i,default:(:));let z=tm.at(i,default:());let v=(str(i+1),a.at("name",default:""),at(z,0),at(z,1),if at(z,2)=="" {dept(a)} else {at(z,2)},at(z,3),"")
@@ -95,13 +95,13 @@
     }
   }
   let a=get("practice")
-  table(columns:(77pt,368pt),inset:5pt,stroke:.55pt,align:center+horizon,
+  table(columns:(77pt,368pt),inset:(x:5pt,top:5pt,bottom:7pt),stroke:.55pt,align:center+horizon,
     [参与假期读书、实践调研、自主训练等情况],table.cell(align:left,list(get("reading"),3)),
     [参加学科竞赛情况（校级及以上级别）],table.cell(align:left,list(get("discipline"),3)),
     [参加中国国际大学生创新大赛、“青年红色筑梦之旅”活动情况],table.cell(align:left,list(get("national_activity"),2)),
     [参加其它创新创业比赛情况（校级及以上级别）],table.cell(align:left,list(get("other_contest"),4)),
     [参与相关训练或实践情况],table.cell(inset:0pt,align:left,table(
-      columns:(161pt,207pt),stroke:.45pt,inset:4pt,align:left+horizon,
+      columns:(161pt,207pt),stroke:.45pt,inset:(x:4pt,top:4pt,bottom:6.7pt),align:left+horizon,
       td(1,[校外：]),td(1,[校内：]),
       ..([创客空间],[实验室],[科研平台],[其他]).enumerate().map(((i,k))=>{
         let j=if i==0 {0} else {i+4}
@@ -120,11 +120,11 @@
   if not blind {
     br();h([三、经费使用明细情况]);let f=pv("funds")
     let budget=([项目获批总经费（元）],[已使用项目研究经费（元）],[已报销金额（元）],[未报销金额（元）])
-    table(columns:(139pt,84pt,137pt,85pt),inset:4pt,stroke:.55pt,align:center+horizon,
+    table(columns:(139pt,84pt,137pt,85pt),inset:(x:4pt,top:4pt,bottom:6.7pt),stroke:.55pt,align:center+horizon,
       ..budget.enumerate().map(((i,x))=>(lc(25pt,x),w(val(f,i),75pt))).flatten())
     let r=rows(pv("expenses"))
     let kinds=([论文版面费],[专利申请费],[调研、差旅费],[打印、复印费],[资料费],[试剂等耗材费],[元器件、软硬件测试、小型硬件购置费],[其他])
-    table(columns:(123pt,117pt,72pt,133pt),inset:4pt,stroke:.55pt,align:center+horizon,
+    table(columns:(123pt,117pt,72pt,133pt),inset:(x:4pt,top:4pt,bottom:6.7pt),stroke:.55pt,align:center+horizon,
       table.header(repeat:true,[名目],[用途],[金额（元）],[备注]),
       ..kinds.enumerate().map(((i,x))=>{let row=r.at(i,default:());(lc(25pt,x),w(at(row,0),108pt),w(at(row,1),63pt),w(at(row,2),124pt))}).flatten(),
       table.cell(colspan:4,align:left+top,block(width:100%,above:0pt,below:0pt,{[下阶段经费安排计划：];parbreak();w(pv("fund_plan"),430pt);v(58pt)})),
@@ -143,7 +143,7 @@
     br();h([六、审核意见])
     let ls=([学院专家初审意见],[学院审核意见],[学校专家评审意见],[学校创新创业学院审核意见])
     let sign=([专家签名：],[（公章）：],[专家签名：],[（盖章）：])
-    table(columns:(77pt,368pt),inset:5pt,stroke:.55pt,align:center+horizon,
+    table(columns:(77pt,368pt),inset:(x:5pt,top:5pt,bottom:7pt),stroke:.55pt,align:center+horizon,
       ..range(4).map(i=>(ls.at(i),table.cell(align:left+top,breakable:false,{
         if i==0 {[主要考察项目的研究进展情况、尚待解决的问题、已取得的阶段性成果、下阶段工作计划、经费安排计划及使用情况等。]}
         v(if i==0 {137pt} else if i < 3 {153pt} else {142pt})

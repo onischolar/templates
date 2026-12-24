@@ -28,12 +28,12 @@
       let fields=("10699",g("classification"),g("secret",default:"公开"),personal("student_id"))
       let w=calc.min(70mm,calc.max(22mm,..fields.map(x=>measure(text(size:10.5pt,x)).width+4.6pt)))
       let cell(x)=text(size:10.5pt,if measure(text(size:10.5pt,x)).width>w - 4.6pt{x.clusters().chunks(10).map(cs=>cs.join()).join(sym.zws)}else{x})
-      table(columns:(25mm,w),stroke:.6pt,align:center,inset:2.3pt,
+      table(columns:(25mm,w),stroke:.6pt,align:center,inset:(x:2.3pt,top:2.3pt,bottom:6.3pt),
         text(size:10.5pt)[学校代码],cell(fields.at(0)),text(size:10.5pt)[分类号],cell(fields.at(1)),
         text(size:10.5pt)[密级],cell(fields.at(2)),text(size:10.5pt)[学号],cell(fields.at(3)))
     })
     let long-cover=(personal("adviser_in").len()>20 and personal("adviser_out").len()>20) or (g("major").len()+personal("school").len()+meta.title.len()>150)
-    if long-cover{v(235pt);v(1fr)}else{v(269pt)}
+    if long-cover{v(219pt);v(1fr)}else{v(253pt)}
     grid(columns:(24mm,1fr),column-gutter:6pt,align:left+top,[题　目],align(left,block(width:100%,{
       text(meta.title,size:22pt,font:hei,weight:"bold")
       if g("subtitle")!=""{parbreak();text(g("subtitle"),size:16pt,font:hei)}

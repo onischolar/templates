@@ -44,15 +44,15 @@
     text(size:12pt,weight:"bold",[Team composition])
     let row(a) = (a.at("name",default:""),a.at("initials",default:""),a.at("project_task",default:a.at("role",default:"")))
     let values=authors.map(row).flatten()+range(calc.max(0,7-authors.len())*3).map(_=>[])
-    table(columns:(99pt,63.9pt,315.5pt),rows:(13.2pt,)+authors.map(_=>auto)+range(calc.max(0,7-authors.len())).map(_=>13.2pt),
-      stroke:.48pt,align:left+horizon,inset:(x:5pt,y:1pt),table.header([#strong[Team member]],[#strong[Initials]],[#strong[Short role descriptor (max 100 characters)]]),..values)
+    table(columns:(99pt,63.9pt,315.5pt),rows:(auto,)+authors.map(_=>auto)+range(calc.max(0,7-authors.len())).map(_=>18.2pt),
+      stroke:.48pt,align:left+horizon,inset:(x:5pt,top:1pt,bottom:6pt),table.header([#strong[Team member]],[#strong[Initials]],[#strong[Short role descriptor (max 100 characters)]]),..values)
   }
   pagebreak(weak:true)
   v(10.5pt)
   let frame(content,h,filled) = context {
-    let natural = if filled {measure(block(width:479pt,content)).height + 8pt} else {0pt}
+    let natural = if filled {measure(block(width:479pt,content)).height + 11pt} else {0pt}
     pad(left:-5.4pt,right:-5.4pt,block(width:100%,height:if natural>h {auto} else {h},breakable:natural>h,
-      above:0pt,below:0pt,inset:(x:5.4pt,y:4pt),stroke:.48pt,content))
+      above:0pt,below:0pt,inset:(x:5.4pt,top:4pt,bottom:7pt),stroke:.48pt,content))
   }
   let module(title,k,height,after:10pt,gap:10pt,refs:false) = {
     let content=s(k)

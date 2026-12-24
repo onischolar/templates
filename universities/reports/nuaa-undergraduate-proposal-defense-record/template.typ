@@ -29,7 +29,7 @@
  block(width:100%,above:0pt,below:0pt,align(center,ttl([本科毕业设计（论文）开题答辩记录表])))
  v(37.7pt)
  let st=.5pt
- block(above:0pt,below:0pt,width:100%,breakable:false,table(columns:(77.4pt,135pt,65pt,1fr),stroke:st,inset:(x:5.4pt,y:0pt),align:center+horizon,
+ block(above:0pt,below:0pt,width:100%,breakable:false,table(columns:(77.4pt,135pt,65pt,1fr),stroke:st,inset:(x:5.4pt,top:0pt,bottom:6pt),align:center+horizon,
   td([学生姓名]),tx(names.join("、")),tx([学号]),tx(sid),
   td([题　　目]),table.cell(colspan:3,tx(meta.title)),
  ))
@@ -49,7 +49,7 @@
     #if "appendix" in slots {slots.appendix}
    ]
    #v(1fr)
-   #block(width:100%,above:0pt,below:0pt,breakable:false,table(columns:(77.4pt,1fr),stroke:st,inset:0pt,align:center+horizon,
+   #block(width:100%,above:0pt,below:0pt,breakable:false,table(columns:(77.4pt,1fr),stroke:st,inset:(x:0pt,top:0pt,bottom:6pt),align:center+horizon,
     table.vline(x:0,stroke:none),table.vline(x:2,stroke:none),table.hline(y:1,stroke:none),
     table.cell(align:center+horizon,block(above:0pt,below:0pt)[#v(3.5pt)#tx([开题答辩组])#v(3.6pt)#tx([组长签名])#v(3.5pt)]),
     table.cell(align:left+horizon,pad(left:190.4pt,tx([年　月　日]))),

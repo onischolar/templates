@@ -22,11 +22,11 @@
  v(25pt)
  frame(align(center,[#t([学士],s:18pt,fonts:zh-kai,w:"bold")#t([学位论文撰写格式审查表],s:10.5pt)]))
  v(30pt)
- frame(table(columns:(111.75pt,106.3pt,84.35pt,1fr),stroke:rule,inset:(x:5pt,y:0pt),align:center+horizon,
+ frame(table(columns:(111.75pt,106.3pt,84.35pt,1fr),stroke:rule,inset:(x:5pt,top:0pt,bottom:7pt),align:center+horizon,
   min(lb([学 生 姓 名],s:14pt),24.1pt,a:center+horizon),t(names.join("、")),lb([导师姓名],s:14pt),t(value("advisor")),
   min(lb([最 终 论 文 题 目]),24.1pt,a:center+horizon),table.cell(colspan:3,t(meta.title)),
  ))
- frame(table(columns:(1fr,),stroke:rule,inset:0pt,
+ frame(table(columns:(1fr,),stroke:rule,inset:(x:0pt,top:0pt,bottom:7pt),
   table.hline(y:0,stroke:none),
   table.cell(breakable:true,align:left+top,pad(x:5pt,y:11pt,block(width:100%,breakable:true)[
    #frame(t([撰写格式审查意见：],s:14pt,fonts:zh-kai,w:"bold"))

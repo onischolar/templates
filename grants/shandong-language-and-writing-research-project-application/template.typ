@@ -74,28 +74,28 @@
  heading[一、数据表]
  {
  set block(spacing:0pt)
- table(columns:(72pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:5pt,y:2pt),
+ table(columns:(72pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:5pt,top:2pt,bottom:6pt),
   hc(23pt,[课题名称]),table.cell(align:left+horizon,safe(meta.title,404pt)),
   hc(24pt,[项目类别]),table.cell(align:left+horizon,kinds.enumerate().map(((i,x))=>mark(kind=="k"+str(i+1),x)).join([　])),
   hc(113pt,[项目方向]),table.cell(align:left+horizon,stack(dir:ttb,spacing:2pt,..dirs.enumerate().map(((i,x))=>mark(str(i+1) in ks,x)))))
  let L(i,w)=safe(c(lead-info,i),w)
- table(columns:(45pt,88pt,41pt,49pt,41pt,51pt,63pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:3pt,y:2pt),
+ table(columns:(45pt,88pt,41pt,49pt,41pt,51pt,63pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:3pt,top:2pt,bottom:6pt),
   hc(29pt,[负责人姓名]),safe(n(lead),81pt),[性别],L(0,42pt),[民族],L(1,44pt),[出生日期],if c(lead-info,2)==""{[年 月 日]}else{L(2,105pt)})
- table(columns:(67pt,89pt,58pt,95pt,60pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:3pt,y:2pt),
+ table(columns:(67pt,89pt,58pt,95pt,60pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:3pt,top:2pt,bottom:6pt),
   hc(13pt,[行政职务]),L(3,82pt),[专业职务],L(4,88pt),[研究专长],L(5,114pt),
   hc(17pt,[最后学历]),L(6,82pt),[最后学位],L(7,88pt),[担任导师],L(8,114pt))
- table(columns:(67pt,1fr,75pt,128pt),stroke:.55pt,align:center+horizon,inset:(x:3pt,y:2pt),
+ table(columns:(67pt,1fr,75pt,128pt),stroke:.55pt,align:center+horizon,inset:(x:3pt,top:2pt,bottom:6pt),
   hc(29pt,[所在市]),L(9,215pt),[所属系统],L(10,121pt),
   hc(13pt,[工作单位]),safe(unit,215pt),[联系电话],L(11,121pt),
   hc(13pt,[通讯地址]),L(12,215pt),[邮政编码],L(13,121pt))
  let team-head=([姓名],[性别],[出生年月],[专业职务],[研究专长],[工作单位])
  let team-widths=(29pt,61pt,42pt,55pt,78pt,66pt,1fr)
  if authors.len() <= 1{
-  table(columns:team-widths,stroke:.55pt,align:center+horizon,inset:(x:3pt,y:2pt),
+  table(columns:team-widths,stroke:.55pt,align:center+horizon,inset:(x:3pt,top:2pt,bottom:6pt),
     table.cell(rowspan:11,label-vertical("主要参加者")),hc(28pt,team-head.first()),..team-head.slice(1),
     ..range(10).map(_=>(hc(13pt,[]),[],[],[],[],[])).flatten())
  }else{
-  table(columns:team-widths,stroke:.55pt,align:center+horizon,inset:(x:3pt,y:2pt),
+  table(columns:team-widths,stroke:.55pt,align:center+horizon,inset:(x:3pt,top:2pt,bottom:6pt),
    table.header(hc(28pt,[主要参加者]),..team-head),
    ..range(authors.len() - 1).map(i=>{
     let a=authors.at(i+1)
@@ -105,9 +105,9 @@
  }
  block(breakable:false,{
   set block(spacing:0pt)
-  table(columns:(72pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:5pt,y:2pt),
+  table(columns:(72pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:5pt,top:2pt,bottom:6pt),
    hc(45pt,[预期成果]),table.cell(align:left+horizon,forms.enumerate().map(((i,x))=>mark(str(i+1) in fs,x)).join([　])))
-  table(columns:(158pt,92pt,105pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:5pt,y:2pt),
+  table(columns:(158pt,92pt,105pt,1fr),stroke:.55pt,align:center+horizon,inset:(x:5pt,top:2pt,bottom:6pt),
    hc(34pt,[申请经费（单位：万元）]),safe(p("funds"),81pt),[预计完成时间],if g("finish_date")==""{[年 月 日]}else{safe(g("finish_date"),125pt)})
  })
  }
@@ -150,11 +150,11 @@
  let results(k,shape,hs,header,widths)={
   let rs=rows(g(k))
   if rs.len()==0{
-   table(columns:widths,stroke:.55pt,align:center+horizon,inset:(x:4pt,y:2pt),
+   table(columns:widths,stroke:.55pt,align:center+horizon,inset:(x:4pt,top:2pt,bottom:6pt),
     table.cell(rowspan:hs.len()+1,label-vertical(shape)),hc(27pt,header.first()),..header.slice(1),
     ..hs.map(h=>(hc(h,[]),..range(header.len()-1).map(_=>[]))).flatten())
   }else{
-   table(columns:widths,stroke:.55pt,align:center+horizon,inset:(x:4pt,y:2pt),
+   table(columns:widths,stroke:.55pt,align:center+horizon,inset:(x:4pt,top:2pt,bottom:6pt),
     table.header(hc(27pt,shape),..header),
     ..rs.map(a=>{
       (C(hc(25pt,[])),..range(header.len()).map(j=>C(safe(if blind and j==header.len() - 1{""}else{c(a,j)},widths.at(j+1) - 11pt))))

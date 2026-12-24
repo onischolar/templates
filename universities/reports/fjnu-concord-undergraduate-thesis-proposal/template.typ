@@ -26,7 +26,7 @@
   block(width:426.3pt,height:31.7pt,above:0pt,below:0pt,sticky:true,inset:(top:8.85pt),align(center,text(font:hei,size:15pt,top-edge:15pt,bottom-edge:0pt)[福建师范大学协和学院本科毕业论文(设计)开题报告]))
   block(width:426.3pt,above:0pt,below:0pt,sticky:true,inset:(top:18.25pt,bottom:10.1pt,left:5.45pt,right:5.45pt),grid(columns:(126.75pt,192.65pt,1fr),align:left+top,gutter:0pt,
     [系别：#private("department")],[专业：#private("major")],[年级：#private("grade") 级]))
-  let field(it,span:1,w:32pt)=table.cell(colspan:span,align:center+horizon,inset:(x:2pt,y:5pt),context{
+  let field(it,span:1,w:32pt)=table.cell(colspan:span,align:center+horizon,inset:(x:2pt,top:4pt,bottom:6pt),context{
     let q=measure(it,width:w).height
     if q < 24.5pt {block(width:w,height:24.5pt,above:0pt,below:0pt,align(center+horizon,it))} else {it}
   })

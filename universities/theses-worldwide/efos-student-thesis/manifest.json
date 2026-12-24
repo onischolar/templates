@@ -1,0 +1,207 @@
+{
+  "id": "efos-student-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "hr-HR",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right-no-et-al",
+  "name": {
+    "zh": "奥西耶克大学经济学院毕业论文与课程论文",
+    "en": "Josip Juraj Strossmayer University of Osijek Faculty of Economics Student Papers"
+  },
+  "description": {
+    "zh": "适用于奥西耶克大学经济学院本科毕业论文、硕士学位论文和课程研讨论文。OniScholar 社区模板。",
+    "en": "For undergraduate final papers, graduate papers, and seminar papers at the Faculty of Economics and Business in Osijek. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Pisanje studentskih radova, Upute, inačica 2.1, 25.4.2023; EFOS 2024 official final-paper Word template",
+    "url": "https://www.efos.unios.hr/wp-content/uploads/2024/01/Upute_za_pisanje_studentskih_radova_travanj-2023_lekt.docx"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Paper type"
+      },
+      "description": "Select the official seminar, undergraduate final paper or graduate paper.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "seminar"
+      ],
+      "default": "bachelor",
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科毕业论文",
+          "en": "Undergraduate final paper"
+        },
+        "master": {
+          "zh": "硕士学位论文",
+          "en": "Graduate paper"
+        },
+        "seminar": {
+          "zh": "课程研讨论文",
+          "en": "Seminar paper"
+        }
+      }
+    },
+    "program_type": {
+      "type": "string",
+      "label": {
+        "zh": "本科类别",
+        "en": "Programme type"
+      },
+      "description": "Select university or professional undergraduate programme, if applicable.",
+      "options": [
+        "university",
+        "professional"
+      ],
+      "default": "university",
+      "optionLabels": {
+        "university": {
+          "zh": "大学本科",
+          "en": "University"
+        },
+        "professional": {
+          "zh": "职业本科",
+          "en": "Professional"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title for the third cover and abstract.",
+      "setup": true
+    },
+    "title_hr": {
+      "type": "string",
+      "label": {
+        "zh": "克罗地亚文题名",
+        "en": "Croatian title"
+      },
+      "description": "Enter Croatian title when the main manuscript title is in English."
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the exact Croatian study programme or specialisation.",
+      "setup": true
+    },
+    "program_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English programme"
+      },
+      "description": "Enter the English study programme name.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "JMBAG"
+      },
+      "description": "Enter JMBAG; for a multiple-author seminar separate each by semicolons.",
+      "setup": true
+    },
+    "contact_email": {
+      "type": "string",
+      "label": {
+        "zh": "邮箱",
+        "en": "Contact email"
+      },
+      "description": "Enter student email; for a seminar separate multiple emails by semicolons."
+    },
+    "personal_id": {
+      "type": "string",
+      "label": {
+        "zh": "个人识别号",
+        "en": "OIB"
+      },
+      "description": "Enter OIB for the signed declaration; leave blank in review copy."
+    },
+    "course": {
+      "type": "string",
+      "label": {
+        "zh": "课程",
+        "en": "Course"
+      },
+      "description": "Enter course name, especially for a seminar paper.",
+      "setup": true
+    },
+    "mentor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Mentor"
+      },
+      "description": "Enter academic title, full name and surname.",
+      "setup": true
+    },
+    "co_mentor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-mentor"
+      },
+      "description": "Enter co-mentor’s title and full name when applicable."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the completion year, e.g. 2026.",
+      "setup": true
+    },
+    "signature_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the actual date to appear before the year on the signed declaration."
+    },
+    "keywords_hr": {
+      "type": "string",
+      "label": {
+        "zh": "克文关键词",
+        "en": "Croatian keywords"
+      },
+      "description": "For English manuscripts enter three to five Croatian keywords separated by semicolons."
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "abstract-hr",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "personal_id",
+      "contact_email",
+      "mentor",
+      "co_mentor",
+      "signature_date"
+    ],
+    "privateSlots": [
+      "declaration"
+    ]
+  }
+}

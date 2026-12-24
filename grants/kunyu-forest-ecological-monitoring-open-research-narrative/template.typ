@@ -95,18 +95,18 @@
     let fonts=(12pt,12pt,12pt,12pt,12pt,12pt,12pt,10.5pt,12pt)
     let metrics(vals)=vals.zip(widths.zip(fonts)).map(((x,(w,z)))=>{
       let real=if x==none {""} else {x}
-      measure(block(width:w - 8pt,par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt,text(size:z,top-edge:z,real)))).height + 7.5pt
+      measure(block(width:w - 8pt,par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt,text(size:z,top-edge:z,real)))).height + 10pt
     }).fold(25.85pt,calc.max)
     let lead=metrics(project)
     let rest=team.map(metrics)
     set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)
     table(columns:widths,rows:(31.15pt,116.3pt,lead,30.4pt)+rest,stroke:.5pt,
-      align:center+horizon,inset:(x:4pt,y:2.5pt),
-      table.cell(colspan:9,align:left+horizon,inset:(x:5.5pt,y:2.5pt))[项目负责人],
+      align:center+horizon,inset:(x:4pt,top:2.5pt,bottom:6pt),
+      table.cell(colspan:9,align:left+horizon,inset:(x:5.5pt,top:2.5pt,bottom:6pt))[项目负责人],
       [姓　名],[性#linebreak()别],[年#linebreak()龄],[职务/职#linebreak()称],[专　业],[所在单位],[责任#linebreak()分工],
       text(size:10.5pt,top-edge:10.5pt,par(leading:8.8pt,spacing:8.8pt)[投入本#linebreak()课题的#linebreak()全时工#linebreak()作时间#linebreak()（人#linebreak()月）]),
       [本人签#linebreak()名],..project,
-      table.cell(colspan:9,align:left+horizon,inset:(x:5.5pt,y:2.5pt))[主要研究人员],
+      table.cell(colspan:9,align:left+horizon,inset:(x:5.5pt,top:2.5pt,bottom:6pt))[主要研究人员],
       ..team.flatten(),
     )
   }

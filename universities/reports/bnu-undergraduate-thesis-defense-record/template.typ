@@ -67,7 +67,7 @@
     #t([答辩小组组长签字：])#box(line(length:65.8pt,stroke:.45pt))]
     #v(24.5pt)
     #pad(left:292.2pt,t([20　年　　月　　日]))
-    #v(4.4pt)
+    #v(6.1pt)
     #place(bottom+left,dx:-26.1pt,dy:12.5pt,t([注：此表装订到毕业论文中。]))
    ]
   ]),

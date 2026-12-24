@@ -27,7 +27,7 @@
   {
     set par(first-line-indent:0pt,justify:false,leading:3pt,spacing:3pt)
     table(columns:(79pt,57pt,77pt,75pt,70pt,1fr),
-      stroke:.42pt,inset:(x:5pt,y:4pt),
+      stroke:.42pt,inset:(x:5pt,top:2pt,bottom:6pt),
       c([学生姓名]),merge(2,names.join("、")),c([学　号]),merge(2,g("student_no")),
       c([所在部院系]),merge(2,g("department")),c([专　业]),merge(2,g("major")),
       c([指导教师姓名]),g("supervisor"),c([指导教师职称]),g("supervisor_rank"),c([指导教师单位]),g("supervisor_unit"),

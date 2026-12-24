@@ -33,7 +33,7 @@
  block(width:100%,above:0pt,below:0pt,tx([院（系）：#bar(d("department",private:true))　专业年级：#bar(d("program_year",private:true))　姓名：#bar(names.join("、"))　学号：#bar(d("student_id",private:true))],s:15pt,font:zh-sans,b:true))
  v(16pt)
  let st=.5pt
- block(above:0pt,below:0pt,width:100%,breakable:false,table(columns:(62.1pt,22.3pt,22.7pt,39.55pt,36pt,71.25pt,60.2pt,1fr),stroke:st,inset:(x:4.5pt,y:0pt),align:center+horizon,
+ block(above:0pt,below:0pt,width:100%,breakable:false,table(columns:(62.1pt,22.3pt,22.7pt,39.55pt,36pt,71.25pt,60.2pt,1fr),stroke:st,inset:(x:4.5pt,top:0pt,bottom:6.5pt),align:center+horizon,
   c(3,r([论文（设计）题目],h:30.25pt)),c(5,tx(meta.title)),
   tx([题目来源]),c(5,block[
    #ck("topic_source","国家级课题") #ck("topic_source","省部级课题")

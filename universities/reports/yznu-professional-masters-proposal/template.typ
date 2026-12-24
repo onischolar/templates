@@ -87,11 +87,11 @@
     let depth(v,w)=measure(block(width:w,{
       set par(leading:5.4pt,spacing:5.4pt)
       v
-    })).height + 3pt
+    })).height + 8.5pt
     let advisors(region)=calc.max(31.7pt,depth(p("advisor_"+region),55.4pt),
       depth(p("rank_"+region),65.5pt),depth(p("institution_"+region),130.2pt))
     table(columns:(67.6pt,41.8pt,21.6pt,47.3pt,11.3pt,62.2pt,32.6pt,51.4pt,68.9pt,69.3pt),
-      rows:(advisors("internal"),advisors("external"),calc.max(62.9pt,depth(title0,356.6pt)),calc.max(62.9pt,depth(public("title_en"),356.6pt)),calc.max(37.7pt,depth(public("keywords"),356.6pt)),31.7pt,32pt,32pt),stroke:.5pt,inset:(x:4pt,y:1.5pt),align:left+horizon,
+      rows:(advisors("internal"),advisors("external"),calc.max(62.9pt,depth(title0,356.6pt)),calc.max(62.9pt,depth(public("title_en"),356.6pt)),calc.max(37.7pt,depth(public("keywords"),356.6pt)),31.7pt,32pt,32pt),stroke:.5pt,inset:(x:4pt,top:1.5pt,bottom:7pt),align:left+horizon,
       align(center,strong0[校内导师]),table.cell(colspan:2,p("advisor_internal")),align(center,strong0[职称]),table.cell(colspan:2,p("rank_internal")),table.cell(colspan:2,align(center,strong0[工作单位])),table.cell(colspan:2,p("institution_internal")),
       align(center,strong0[校外导师]),table.cell(colspan:2,p("advisor_external")),align(center,strong0[职称]),table.cell(colspan:2,p("rank_external")),table.cell(colspan:2,align(center,strong0[工作单位])),table.cell(colspan:2,p("institution_external")),
       table.cell(colspan:2,strong0[拟选论文题目（中文）]),table.cell(colspan:8,title0),

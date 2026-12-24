@@ -32,7 +32,7 @@
  )))
  v(10pt)
  let st=.5pt
- block(width:100%,above:0pt,below:0pt,breakable:false,table(columns:(107.85pt,140.25pt,34.5pt,1fr),stroke:st,inset:(x:5.1pt,y:0pt),align:center+horizon,
+ block(width:100%,above:0pt,below:0pt,breakable:false,table(columns:(107.85pt,140.25pt,34.5pt,1fr),stroke:st,inset:(x:5.1pt,top:0pt,bottom:6pt),align:center+horizon,
   r([课 程 名 称],27pt),t(d("course_name")),t([课程#linebreak()性质]),c(1,[#tk("course_kind","课内实训课")　#tk("course_kind","独立开设实训课")]),
   r([课程教学内容#linebreak()（实训项目标题）],48.75pt),c(3,t(meta.title)),
   r([课程类型],29.75pt),c(3,[#tk("report_kind","验证性")　#tk("report_kind","综合性")　#tk("report_kind","设计性")　#tk("report_kind","创新性")]),

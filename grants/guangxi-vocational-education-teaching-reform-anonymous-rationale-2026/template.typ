@@ -51,8 +51,8 @@
   let leftfield(body)=table.cell(colspan:2,align:center+horizon,body)
   let rightfield(body)=table.cell(colspan:7,align:left+horizon,body)
   let h-title=calc.max(31pt,measure(block(width:315.6pt,title)).height+10pt)
-  let base=table(columns:cols,rows:(31pt,h-title,31pt,31pt,47.15pt,27.95pt),stroke:.5pt,
-    inset:(x:5.4pt,y:2pt),align:center+horizon,
+  let base=table(columns:cols,rows:(31pt,h-title,31pt,31pt,51.15pt,34pt),stroke:.5pt,
+    inset:(x:5.4pt,top:1pt,bottom:8pt),align:center+horizon,
     table.cell(colspan:9,align:left+horizon,header([一、基本信息])),
     leftfield([项目名称]),rightfield(title),
     leftfield([项目类别]),rightfield(pad(left:48pt)[#picks(("中职","高职","社区教育"),category)]),

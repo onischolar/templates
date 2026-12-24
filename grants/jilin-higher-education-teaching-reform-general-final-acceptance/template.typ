@@ -13,7 +13,7 @@
  let heading(x)=block(sticky:true,above:0pt,below:10pt,tx(x,15pt,f:zh-strong,b:true))
  let centerline(x,q,f:zh-serif,b:false)=align(center,tx(x,q,f:f,b:b))
  let br()=pagebreak(weak:true)
- let cell(x,n:1,r:1,h:29pt,a:center)=table.cell(colspan:n,rowspan:r,align:a+horizon,
+ let cell(x,n:1,r:1,h:29pt,a:center,bottom:1.3pt)=table.cell(colspan:n,rowspan:r,align:a+horizon,inset:(x:4pt,top:1.3pt,bottom:bottom),
    grid(columns:(1fr,0pt),align:(a+horizon,left+horizon),if have(x){x}else{[]},box(width:0pt,height:h)))
  let tb(cols,..xs)=table(columns:cols,stroke:.5pt,inset:(x:4pt,y:1.3pt),..xs)
  let values(x,n)={
@@ -95,8 +95,8 @@
   a+range(calc.max(0,5 - a.len())).map(_=>("","","","",""))
  }
  tb((50pt,52pt,45pt,57pt,108pt,1fr),
-   table.header(cell([课题组#parbreak()主要成员]),..([姓　名],[年　龄],[职　称],[工作单位及部门],[课题分工]).map(it=>cell(it))),
-   ..ms.map(r=>(cell([]),..r.map(x=>cell(x)))).flatten())
+   table.header(cell([课题组#parbreak()主要成员],h:25pt,bottom:5.5pt),..([姓　名],[年　龄],[职　称],[工作单位及部门],[课题分工]).map(it=>cell(it))),
+   ..ms.map(r=>(cell([],h:25pt,bottom:5.5pt),..r.map(x=>cell(x,h:25pt,bottom:5.5pt)))).flatten())
  v(15pt)
  heading([二、课题研究工作报告（1000—1500 字）])
  block(sticky:true,above:0pt,below:8pt,tx([内容和结构提示要点：1.研究成果概述；2.研究过程和活动；3.计划执行情况；4.主要变更情况。],10.5pt))
@@ -119,7 +119,7 @@
  let funding = {
  heading([六、项目经费支出情况])
  tb((83pt,62pt,1fr,78pt,63pt),
-  table.header(..([经费来源],[总额#parbreak()（元）],[支出项目名称],[使用金额#parbreak()（元）],[余额#parbreak()（元）]).map(it=>cell(it,h:25pt))),
+  table.header(..([经费来源],[总额#parbreak()（元）],[支出项目名称],[使用金额#parbreak()（元）],[余额#parbreak()（元）]).map(it=>cell(it,h:21pt,bottom:5.5pt))),
   ..(([省拨经费],"fund_provincial"),([配套经费],"fund_matching"),([总　计],"fund_total")).map(((x,k))=>(cell(x),..values(p(k),4).map(it=>cell(it)))).flatten())
  }
  context block(breakable:measure(block(width:415pt,funding)).height > 600pt,above:0pt,below:0pt,funding)

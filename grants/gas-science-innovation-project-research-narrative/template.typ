@@ -95,7 +95,7 @@
   let entries=if rows.len() > 0 {rows.map(r=>("goal","result","indicator","kind","initial","interim","final","method").map(k=>val(r,k))).flatten()} else {examples}
   let dims=(23.8pt,23.7pt) + (if rows.len()==0 {(38.3pt,19.8pt,19.8pt,19.8pt,19.8pt,19.8pt)} else {()})
   pad(left:8.8pt,right:8.8pt,table(columns:(59.5pt,42.6pt,61.3pt,54.3pt,169.6pt,94.6pt,99.5pt,98.9pt),
-    rows:dims,align:center+horizon,stroke:.5pt,inset:(x:2pt,y:2pt),
+    rows:dims,align:center+horizon,stroke:.5pt,inset:(x:2pt,top:2pt,bottom:6pt),
     table.header(table.cell(rowspan:2,[项目目标]),table.cell(rowspan:2,[预期成果名称]),table.cell(colspan:5,[考核指标]),
       table.cell(rowspan:2,[考核方式（方法）及评价手段]),[指标名称],[指标性质],[立项时已有指标值/状态],[中期指标值/状态],[完成时指标值/状态]),
     ..entries))

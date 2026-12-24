@@ -19,7 +19,7 @@
   let vertical(t,step:18pt)=stack(dir:ttb,spacing:step - 12pt,..t.clusters().map(ch=>align(center,ch)))
   let instructions(lines,small:true)=block(inset:(left:5.4pt,top:1.3pt),align(top+left,text(size:if small {10.5pt}else {12pt},top-edge:if small {10.5pt}else {12pt},{set par(leading:5.1pt,spacing:5.1pt); lines.join(linebreak())})))
   let narrative(title,h,content,small:true)=table(
-    columns:(83.5pt,380.8pt),rows:(h,),stroke:line,inset:0pt,
+    columns:(83.5pt,380.8pt),rows:(h,),stroke:line,inset:(x:0pt,top:0pt,bottom:6pt),
     c(align:center+horizon,vertical(title)),
     c(align:left+top,instructions(content,small:small))
   )
@@ -30,7 +30,7 @@
   let identity(s)=stack(dir:ttb,spacing:0pt,block(inset:(x:3.5pt,y:2pt),above:0pt,below:0pt,s))
   let line-label(t,h)=block(height:h,align(horizon,move(dy:-1.7pt,t)))
   let words=authors.join("、")
-  let front=table(columns:(83.5pt,53pt,78.3pt,109.7pt,84.1pt,55.7pt),align:center+horizon,stroke:line,inset:0pt,
+  let front=table(columns:(83.5pt,53pt,78.3pt,109.7pt,84.1pt,55.7pt),align:center+horizon,stroke:line,inset:(x:0pt,top:0pt,bottom:6pt),
     line-label([姓名],24pt),identity(words),[专　业],identity(val("major")),[班　级],identity(val("class_name")),
     line-label([学号],24pt),identity(val("student_id")),[实习单位],identity(val("internship_unit")),[实习期间],identity(val("internship_period")),
     line-label([校内指导教师],35.5pt),c(colspan:2,identity(val("tutor_in"))),[实习单位指导教师],c(colspan:2,identity(val("tutor_out")))
@@ -54,7 +54,7 @@
     comment,c(colspan:3,align:right+bottom,signature(sign,extra:extra))
   )
   let square=box(width:9pt,height:9pt,stroke:0.7pt,baseline:8pt,[])
-  table(columns:(66pt,87.4pt,97.2pt,97.3pt,116.4pt),align:center+horizon,inset:0pt,stroke:line,
+  table(columns:(66pt,87.4pt,97.2pt,97.3pt,116.4pt),align:center+horizon,inset:(x:0pt,top:0pt,bottom:6pt),stroke:line,
     rows:(28.4pt,94.1pt,28.4pt,96.3pt,28.4pt,94.1pt,31.2pt,94.1pt,28.4pt,24.4pt,101.9pt),
     ..rating("实习单位导师评价",[导师评语],[校外导师签名：]),
     ..rating("实习单位评价",[实习单位#linebreak()评语],[实习单位盖章：]),

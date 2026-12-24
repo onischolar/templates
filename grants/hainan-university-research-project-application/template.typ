@@ -30,7 +30,7 @@
  let cell(x,k:1,h:18pt,a:center)=table.cell(colspan:k,align:a+horizon,
   grid(columns:(1fr,0pt),align:(a+horizon,left+horizon),if yes(x){x}else {[]},box(width:0pt,height:h)))
  let pairs(a)=a.map(z=>cell(z.first(),k:z.last()))
- let table0(cols,..data,ys:4pt)=table(columns:cols,stroke:.55pt,inset:(x:4pt,y:ys),..data)
+ let table0(cols,..data,ys:4pt)=table(columns:cols,stroke:.55pt,inset:(x:4pt,top:ys,bottom:6pt),..data)
  let field(label,x)=grid(columns:(114pt,1fr),align:left+bottom,tx(15pt,label,b:true),
    block(width:100%,above:0pt,below:0pt,stroke:(bottom:.65pt),inset:(bottom:2pt),if yes(x){tx(15pt,x)}else {[]}))
  let frame(label,x,min:0pt,seal:false,border:true)=block(width:100%,above:0pt,below:0pt,breakable:true,stroke:if border {.55pt}else {none},inset:(x:6pt,y:8pt),{

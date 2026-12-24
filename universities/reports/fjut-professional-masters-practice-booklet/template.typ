@@ -19,7 +19,7 @@
     #v(5pt)
     年　　月　　日
   ]))
-  let sum(k,h)=grid(columns:(0pt,1fr),align:left+top,box(width:0pt,height:h),if has(k){s(k)}else{[]})
+  let sum(k,h)=grid(columns:(0pt,1fr),align:left+top,box(width:0pt,height:h),if has(k){{set text(top-edge:1em);s(k)}}else{[]})
   let center-title(c)=align(center,t(c,size:16pt,b:true))
   set document(title:meta.title,author:n)
   set page(..paper)
@@ -55,7 +55,9 @@
   let span(c)=table.cell(colspan:6,align:left+top,c)
   let tag(x)=t(x,size:15pt)
   let inrow(k)=table.cell(colspan:5,align:left+horizon,k)
-  table(columns:(82pt,1fr,71pt,1fr,54pt,1fr),align:center+horizon,stroke:.6pt,inset:(x:5pt,y:2.5pt),
+  {
+  set text(top-edge:"ascender")
+  table(columns:(82pt,1fr,71pt,1fr,54pt,1fr),align:center+horizon,stroke:.6pt,inset:(x:5pt,top:0.5pt,bottom:6.5pt),
     tag([研究生姓名]),table.cell(colspan:2,n.join("、")),tag([学号]),table.cell(colspan:2,safe("student_id")),
     tag([校内导师]),table.cell(colspan:2,safe("mentor")),tag([学生形式]),table.cell(colspan:2,marks(g("study_form"),(("full",[全日制]),("part",[非全日制])))),
     tag([实践项目类别]),inrow(marks(g("activity_type"),(("study",[专业调研]),("placement",[专业实习]),("lab",[专业实验]),("work",[非全日制在职工作]),("other",[其他])))),
@@ -76,11 +78,14 @@
       span({tag([导师意见：]);sum("plan-mentor-opinion",18pt);sig([])}),
       span({tag([院系意见：]);sum("plan-faculty-opinion",18pt);sig([])}),
     )}else{()}))
+  }
   pagebreak(weak:true)
   set page(..paper)
   center-title([福建理工大学专业学位研究生实践总结报告]);v(12pt)
   let colspan(c)=table.cell(colspan:4,align:left+top,c)
-  table(columns:(88pt,1fr,80pt,1fr),align:center+horizon,stroke:.65pt,inset:(x:5pt,y:3pt),
+  {
+  set text(top-edge:"ascender")
+  table(columns:(88pt,1fr,80pt,1fr),align:center+horizon,stroke:.65pt,inset:(x:5pt,top:0.5pt,bottom:6.5pt),
     t([研究生姓名],size:15pt),n.join("、"),t([年　级],size:15pt),g("cohort"),
     t([学　　号],size:15pt),safe("student_id"),t([导师姓名],size:15pt),safe("mentor"),
     colspan({
@@ -97,6 +102,7 @@
         v(5pt);sig([评定小组])
       }),
     )}else{()}))
+  }
   if not meta.is_blind{v(8pt);t([备注：评定小组至少由3名本学科硕士研究生导师组成。],size:10.5pt)}
   if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:6pt,entry-spacing:6pt)

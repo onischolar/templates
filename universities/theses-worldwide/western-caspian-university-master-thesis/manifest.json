@@ -1,0 +1,158 @@
+{
+  "id": "western-caspian-university-master-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "az-AZ",
+  "requires": "0.18.4",
+  "citationStyle": "gost-r-7-0-5-2008-numeric-alphabetical",
+  "name": {
+    "zh": "西里海大学硕士学位论文",
+    "en": "Western Caspian University Master’s Dissertation"
+  },
+  "description": {
+    "zh": "适用于西里海大学硕士学位论文及独立答辩摘要。OniScholar 社区模板。",
+    "en": "For master’s dissertations and the separate defense summary at Western Caspian University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Magistr dissertasiyasının yazılması və qiymətləndirilməsi qaydalarına dair metodik göstərişlər, Baku 2022, full revised 2025 official PDF and annexes 4–8",
+    "url": "https://wcu.edu.az/uploads/files/Dissertasiya-Yazi-qaydas.pdf"
+  },
+  "params": {
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "文件类型",
+        "en": "Document type"
+      },
+      "description": "Select the main dissertation or the separately submitted signed defense summary.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "summary"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "毕业论文",
+          "en": "Dissertation"
+        },
+        "summary": {
+          "zh": "答辩摘要",
+          "en": "Defense summary"
+        }
+      },
+      "default": "thesis"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialty code and name"
+      },
+      "description": "Enter the specialty code and registered name.",
+      "setup": true
+    },
+    "specialisation": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialisation"
+      },
+      "description": "Enter your registered specialisation.",
+      "setup": true
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "班组",
+        "en": "Group"
+      },
+      "description": "Enter the academic group number.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the defence year, e.g. 2026.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Academic supervisor"
+      },
+      "description": "Enter supervisor’s degree/title and full name.",
+      "setup": true
+    },
+    "graduate_head": {
+      "type": "string",
+      "label": {
+        "zh": "硕士部负责人",
+        "en": "Graduate head"
+      },
+      "description": "Enter the head of the master’s department with degree and academic title."
+    },
+    "department_head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department head"
+      },
+      "description": "Enter department head with academic title."
+    },
+    "include_oath": {
+      "type": "string",
+      "label": {
+        "zh": "学术声明",
+        "en": "Academic oath"
+      },
+      "description": "Enable the academic oath page shown in the official annex; omit only where the programme requires separate submission.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      },
+      "default": "yes"
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "summary-relevance",
+    "summary-aim",
+    "summary-methods",
+    "summary-data",
+    "summary-limits",
+    "summary-novelty",
+    "summary-use",
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "abbreviations"
+  ],
+  "review": {
+    "privateFields": [
+      "group",
+      "supervisor",
+      "graduate_head",
+      "department_head"
+    ],
+    "privateSlots": [
+      "declaration"
+    ]
+  }
+}

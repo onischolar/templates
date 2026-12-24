@@ -95,7 +95,7 @@
       let short = h + 19.2pt <= nominal
       block(width: 504pt, height: if short { nominal } else { auto }, breakable: not short,
         above: 0pt, below: 0pt, stroke: (x: .5pt, bottom: .5pt),
-        inset: (x: 5.45pt, top: 13.7pt, bottom: 5.5pt), align(left + top, narrative))
+        inset: (x: 5.45pt, top: 13.7pt, bottom: 6.5pt), align(left + top, narrative))
     }
   })
   block(width: 100%, above: 4.85pt, below: 0pt, inset: (left: 37.25pt), {

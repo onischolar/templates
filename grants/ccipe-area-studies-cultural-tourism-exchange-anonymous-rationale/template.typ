@@ -30,7 +30,7 @@
   let has(k)=if k=="bibliography"{(slots.at("bibliography", default: none) not in (none, [], [ ]))}else{s(k) not in ([],none) and measure(block(width:W - 10.8pt,s(k))).height > .1pt}
   let hd(t)=block(width:100%,height:31.2pt,above:0pt,below:0pt,sticky:true,inset:(left:26.3pt,top:4pt),text(font:hei,size:15pt,t))
   let outer=1.5pt
-  let frame(b,h:auto,atleast:0pt)=block(width:W,height:h,breakable:h==auto,above:0pt,below:0pt,inset:(x:5.4pt,y:5.4pt),stroke:outer,{
+  let frame(b,h:auto,atleast:0pt)=block(width:W,height:h,breakable:h==auto,above:0pt,below:0pt,inset:(x:5.4pt,top:4pt,bottom:6.8pt),stroke:outer,{
     if atleast>0pt {block(width:100%,height:calc.max(atleast,measure(block(width:W - 10.8pt,b)).height),above:0pt,below:0pt,b)} else {b}
   })
   let atext=if has("abstract"){compact(s("abstract"))}else{[]}

@@ -28,7 +28,7 @@
  let fiv=(1fr,)*5
  let c(x,n:1,row:1,h:19pt,a:center)=table.cell(colspan:n,rowspan:row,align:a+horizon,
    grid(columns:(1fr,0pt),align:(a+horizon,left+horizon),if have(x){tx(x,12pt)}else{[]},box(width:0pt,height:h)))
- let tb(cols,..cells)=table(columns:cols,stroke:.5pt,inset:(x:4pt,y:3pt),..cells)
+ let tb(cols,..cells)=table(columns:cols,stroke:.5pt,inset:(x:4pt,top:3pt,bottom:6pt),..cells)
  let line(x,n)={
    let z=x.split("｜")
    range(n).map(i=>if i==n - 1 {z.slice(calc.min(i,z.len())).join("｜")}else{z.at(i,default:"")})
@@ -122,10 +122,10 @@
   c([项目申请人信息],row:5),c([姓　名]),c(applicant),c([出生年月]),c(p("birth")),
   c([高校具体工作单位]),c(p("department")),c([职称]),c(p("title_rank")),
   table.cell(colspan:4,align:left+horizon,inset:0pt,
-    grid(columns:(86pt,1fr,45pt,1fr,77pt,1fr),align:center+horizon,stroke:(left:.5pt),inset:(x:3pt,y:5pt),
+    grid(columns:(86pt,1fr,45pt,1fr,77pt,1fr),align:center+horizon,stroke:(left:.5pt),inset:(x:3pt,top:5pt,bottom:6pt),
      ..([学历],p("education"),[学位],p("degree"),[研究专长],p("specialty")).map(x=>tx(x,12pt)))),
   table.cell(colspan:4,align:left+horizon,inset:0pt,
-    grid(columns:(86pt,70pt,61pt,1fr),align:center+horizon,stroke:(left:.5pt),inset:(x:3pt,y:5pt),
+    grid(columns:(86pt,70pt,61pt,1fr),align:center+horizon,stroke:(left:.5pt),inset:(x:3pt,top:5pt,bottom:6pt),
      ..([手机号码],p("phone"),[电子邮箱],p("email")).map(x=>tx(x,12pt)))),
   c([通讯地址]),c(p("address"),n:3))
  data-table([申请人近四年来主要研究成果],([成果名称（与本申报项目相关）],[发表刊物／出版单位／采纳单位],[发表、出版、采纳时间],[成果影响力]),(1.16fr,1.3fr,1fr,.8fr),data(p("prior_outcomes"),4),5,rowheight:40pt)

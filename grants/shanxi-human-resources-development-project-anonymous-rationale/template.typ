@@ -33,9 +33,9 @@
   show figure.where(kind:table):it=>{show figure.caption:cap=>block(sticky:true,breakable:false,cap);it}
   show figure.where(kind:image):it=>context{let gap=text.size+par.leading;if it.placement==none{block(above:gap,below:gap,it)}else{set place(clearance:calc.max(gap.to-absolute(),place.clearance.to-absolute()));it}}
   place(top+left,dx:.3pt,dy:5.6pt,text(font:hei,size:16pt)[附件3])
-  let id(a,b,l,v)=table(columns:(a,b),inset:0pt,stroke:.5pt,align:left+top,
+  let id(a,b,l,v)=table(columns:(a,b),inset:(x:0pt,top:0pt,bottom:7pt),stroke:.5pt,align:left+top,
     table.cell(align:left+horizon,block(width:100%,height:30.7pt,above:0pt,below:0pt,inset:(left:6.1pt),align(left+horizon,text(font:song,size:10.5pt,l)))),
-    table.cell(align:left+top,inset:(left:6.6pt,right:4.2pt,y:1pt),{set text(font:song,size:10.5pt);set par(leading:4pt,spacing:4pt);v}))
+    table.cell(align:left+top,inset:(left:6.6pt,right:4.2pt,top:1pt,bottom:7pt),{set text(font:song,size:10.5pt);set par(leading:4pt,spacing:4pt);v}))
   place(top+left,dx:2.8pt,dy:43.45pt,id(54pt,105.5pt,[项目序号],if usable(p("project_no")){p("project_no")}else{[]}))
   place(top+right,dx:-2.9pt,dy:43.45pt,id(65pt,96.1pt,[选题编号],
     if usable(p("topic_no")){p("topic_no")}else{text(fill:rgb("#c00000"))[（填写对应的选题方向编号）]}))
@@ -49,7 +49,7 @@
   line([课题名称：],title)
   line([课题类别：],cat)
   v(-5.6pt)
-  block(width:W,height:if filled{auto}else{331.7pt},above:0pt,below:0pt,breakable:filled,stroke:.5pt,inset:(x:5.4pt,top:3.4pt,bottom:6pt),{
+  block(width:W,height:if filled{auto}else{331.7pt},above:0pt,below:0pt,breakable:filled,stroke:.5pt,inset:(x:5.4pt,top:3.4pt,bottom:7pt),{
     for (n,t,b,k) in fields {
       if has(k) or (k=="research-basis" and has("bibliography")){
         heading([#n\[#t\]],level:1,numbering:none,outlined:false)

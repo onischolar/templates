@@ -74,7 +74,7 @@
     (who(x),at(f,0),at(f,1),unit(x),at(f,2))
   })}
   let label="项目组人员情况".clusters()
-  table(columns:widths,stroke:.6pt,align:center+horizon,inset:(x:4pt,y:2pt),
+  table(columns:widths,stroke:.6pt,align:center+horizon,inset:(x:4pt,top:2pt,bottom:6.5pt),
     table.header(repeat:true,[项],vrow(25pt,[姓名]),[职称],[学历],[所在单位],[项目中的分工]),
     ..(members+range(calc.max(0,6 - members.len())).map(i=>())).enumerate().map(((i,v))=>(
      vrow(24pt,label.at(i+1,default:"")),..range(5).map(j=>safe(at(v,j),widths.at(j+1)-8pt)),
@@ -125,14 +125,14 @@
     let experts=parse(p("experts"))
     let expert-l="专家组成员名单".clusters()
     let ew=(58.4pt,81pt,98pt,98pt,145.5pt)
-    table(columns:ew,stroke:.6pt,inset:4pt,align:center+horizon,
+    table(columns:ew,stroke:.6pt,inset:(x:4pt,top:4pt,bottom:6.5pt),align:center+horizon,
      table.header(repeat:true,[专],vrow(25pt,[姓名]),[学科专业],[专业技术职务],[签字]),
      ..(experts+range(calc.max(0,6 - experts.len())).map(i=>())).enumerate().map(((i,q))=>(
         vrow(32pt,expert-l.at(i+1,default:"")),
         ..range(3).map(j=>safe(at(q,j),ew.at(j+1)-8pt)),[],
      )).flatten(),
     )
-    frame(text(size:12pt)[备注：不少于5人，副高以上职称，有项目研究相关的学科背景。])
+    frame({text(size:12pt)[备注：不少于5人，副高以上职称，有项目研究相关的学科背景。];v(1pt)})
     frame(written(w,265pt,{
       [专家组评审意见（研究报告、主要成果、创新点及对教育教学改革的应用或影响情况）：]
       v(171pt)

@@ -42,7 +42,7 @@
   block(width:100%,height:30pt,above:0pt,below:0pt,pad(left:12pt,top:6.2pt,text(font:hei,size:16pt,top-edge:16pt)[附件3]))
   block(width:100%,above:0pt,below:0pt,align(center,topbox))
   block(width:100%,height:57.9pt,above:0pt,below:0pt,inset:(top:19.4pt),align(center,text(font:song,weight:"bold",size:22pt,top-edge:22pt)[河北省人力资源社会保障研究课题论证活页]))
-  block(width:W,above:0pt,below:0pt,stroke:1.5pt,inset:(left:5.4pt,right:5.4pt,top:3.95pt,bottom:3.95pt),{
+  block(width:W,above:0pt,below:0pt,stroke:1.5pt,inset:(left:5.4pt,right:5.4pt,top:3.95pt,bottom:6.2pt),{
     set text(font:hei,size:15pt,top-edge:15pt)
     set par(leading:5pt,spacing:5pt)
     [课题名称：#if title=="" {text(font:song,size:14pt,weight:"bold",fill:red)[（课题名称与申请书课题名称完全一致）]}else{title}]

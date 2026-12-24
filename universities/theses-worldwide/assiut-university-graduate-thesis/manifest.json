@@ -1,0 +1,253 @@
+{
+  "id": "assiut-university-graduate-thesis",
+  "requires": "0.18.7",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ar-EG",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "亚斯尤特大学硕博士学位论文",
+    "en": "Assiut University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于埃及亚斯尤特大学阿拉伯语及英语硕博士学位论文。OniScholar 社区模板。",
+    "en": "For Arabic and English master’s and doctoral theses at Assiut University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Organizational Rules for Preparing Scientific Theses, 2019/2020, Postgraduate Studies and Research Sector",
+    "url": "https://aun.edu.eg/post/sites/default/files/pdf/tanzemRsael.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose degree. Arabic uses author-date; English manuscripts use NLM/Vancouver (citation-sequence, superscript) in Citation Style.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter your faculty name. Supply authorised university and faculty logos with meaningful alt text in their sections.",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Subject"
+      },
+      "description": "Enter the degree discipline or specialisation in the manuscript language.",
+      "setup": true
+    },
+    "qualification": {
+      "type": "string",
+      "label": {
+        "zh": "职称",
+        "en": "Qualification"
+      },
+      "description": "Enter the candidate’s academic or professional title if required.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s full name.",
+      "setup": true
+    },
+    "supervisor_details": {
+      "type": "string",
+      "label": {
+        "zh": "导师资料",
+        "en": "Supervisor details"
+      },
+      "description": "Enter title, department, faculty and university. Separate lines as needed.",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the co-supervisor’s full name, if applicable."
+    },
+    "co_details": {
+      "type": "string",
+      "label": {
+        "zh": "副导师资料",
+        "en": "Co-supervisor details"
+      },
+      "description": "Enter title, department, faculty and university."
+    },
+    "month_hijri": {
+      "type": "string",
+      "label": {
+        "zh": "伊历年月",
+        "en": "Hijri month/year"
+      },
+      "description": "Enter the official Hijri submission month and year.",
+      "setup": true
+    },
+    "month_gregorian": {
+      "type": "string",
+      "label": {
+        "zh": "公历年月",
+        "en": "Gregorian month/year"
+      },
+      "description": "Enter the official Gregorian submission month and year.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "通过日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the date approved by the examination committee."
+    },
+    "examiner1": {
+      "type": "string",
+      "label": {
+        "zh": "评审一",
+        "en": "Examiner 1"
+      },
+      "description": "Enter examiner name and academic title."
+    },
+    "examiner2": {
+      "type": "string",
+      "label": {
+        "zh": "评审二",
+        "en": "Examiner 2"
+      },
+      "description": "Enter examiner name and academic title."
+    },
+    "examiner3": {
+      "type": "string",
+      "label": {
+        "zh": "评审三",
+        "en": "Examiner 3"
+      },
+      "description": "Enter examiner name and academic title, if applicable."
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种题名",
+        "en": "Translated title"
+      },
+      "description": "Enter the exact translated title for the second abstract.",
+      "setup": true
+    },
+    "candidate_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种姓名",
+        "en": "Translated name"
+      },
+      "description": "Enter the candidate name for the translated abstract."
+    },
+    "supervisor_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种导师",
+        "en": "Translated supervisor"
+      },
+      "description": "Enter the translated supervisor’s name and designation."
+    },
+    "co_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语种副导师",
+        "en": "Translated co-supervisor"
+      },
+      "description": "Enter the translated co-supervisor name and designation, if applicable."
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "English drafts may use double spacing. Arabic text and standard submissions use 1.5 spacing.",
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "onehalf",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "faculty-logo",
+    "approval",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "appendix",
+    "bibliography",
+    "bib_manual",
+    "abstract",
+    "abstract-other"
+  ],
+  "review": {
+    "privateFields": [
+      "qualification",
+      "supervisor",
+      "supervisor_details",
+      "co_supervisor",
+      "co_details",
+      "month_hijri",
+      "month_gregorian",
+      "approval_date",
+      "examiner1",
+      "examiner2",
+      "examiner3",
+      "candidate_other",
+      "supervisor_other",
+      "co_other"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "faculty-logo",
+      "approval",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

@@ -61,8 +61,8 @@
   else {
     pad(left:35.4pt, table(
       columns:(92.1pt,127.6pt,1fr),
-      inset:(x:4pt,y:0pt),align:center+horizon,stroke:.7pt,
-      rows:(28.3pt,14.6pt,14.6pt),
+      inset:(x:4pt,top:0pt,bottom:6pt),align:center+horizon,stroke:.7pt,
+      rows:(auto,14.6pt,14.6pt),
       table.header(
         [Target timing of#linebreak()dissemination],
         [Type (Journal /#linebreak()Conference / Others)],

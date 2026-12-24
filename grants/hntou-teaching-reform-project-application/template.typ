@@ -20,13 +20,13 @@
   })
   let label(k,x)=grid(columns:(84pt,1fr),align:left+horizon,t(k,n:15pt,b:true),
     block(width:100%,stroke:(bottom:.6pt),inset:(bottom:2pt),t(if x==""{[ ]}else{x},n:15pt)))
-  let previous(k,head,n:4)=table(columns:(1fr,1.7fr,1fr,1fr,1.1fr).slice(0,head.len()),align:center+horizon,inset:(x:3pt,y:4pt),
+  let previous(k,head,n:4)=table(columns:(1fr,1.7fr,1fr,1fr,1.1fr).slice(0,head.len()),align:center+horizon,inset:(x:3pt,top:1.8pt,bottom:6.2pt),
     table.header(..head),
     ..range(calc.max(n,lines(k,hidden:true).len())).map(i=>{
       let row=lines(k,hidden:true).at(i,default:())
       range(head.len()).map(j=>row.at(j,default:""))
     }).flatten())
-  let side(label,x)=table(columns:(21pt,1fr),stroke:.55pt,inset:0pt,align:center+horizon,block(width:12pt,{set par(leading:1pt,spacing:1pt);t(label)}),table.cell(align:left, x))
+  let side(label,x)=table(columns:(21pt,1fr),stroke:.55pt,inset:0pt,align:center+horizon,block(width:12pt,{set par(leading:1pt,spacing:1pt);t(label);v(5pt)}),table.cell(align:left, x))
   let budget=lines("budget_rows")
   let facts=pv("applicant_details").split("｜")
   let parts=lines("member_details",hidden:true)
@@ -37,7 +37,7 @@
   set page(paper:"a4",margin:(x:74pt,top:80pt,bottom:69pt),footer-descent:28%)
   set text(font:zh-serif,lang:"zh",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(leading:10pt,spacing:10pt,justify:true)
-  set table(stroke:.55pt,inset:(x:4pt,y:5pt))
+  set table(stroke:.55pt,inset:(x:4pt,top:4pt,bottom:6pt))
   set heading(numbering:"1.1")
   show heading:set block(sticky:true,above:12pt,below:12pt)
   show figure:set block(above:22pt,below:22pt)
@@ -84,7 +84,7 @@
       side([项目组],{
       table(columns:6,align:center+horizon,[总人数],[高级职务],[中级职务],[初级职务],[博士],[硕士],
         str(people.len()),..range(5).map(i=>stat.at(i,default:"")))
-      table(columns:(53pt,40pt,34pt,60pt,82pt,84pt,1fr),align:center+horizon,inset:(x:3pt,y:4pt),
+      table(columns:(53pt,40pt,34pt,60pt,82pt,84pt,1fr),align:center+horizon,inset:(x:3pt,top:1.8pt,bottom:6.2pt),
         table.header([姓 名],[性 别],[年 龄],[专业技术职务],[工作单位],[项目中的分工],[签名（手签）]),
         ..range(calc.max(4,teammates.len())).map(i=>{
           let u=teammates.at(i,default:(:))

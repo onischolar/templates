@@ -24,9 +24,10 @@
   plain(table(
     columns:(102.95pt,120.45pt,92.15pt,1fr), rows:(auto,auto,auto), align:center+horizon,
     inset:(x:2.8pt,y:2pt),stroke:(x,y)=>(left:.5pt,right:.5pt,top:.5pt,bottom:if y==2{none}else{.5pt}),
-    label([学生姓名]),names.map(display-name).join("、"),label([学生学号]),if blind{[]}else{[#get("student_id")]},
-    label([学生班级]),table.cell(colspan:3,if blind{[]}else{[#get("student_class")]}),
-    label([论文（设计）题目]),table.cell(colspan:3,meta.title),
+    label([学生姓名]),table.cell(inset:(left:2.8pt,right:2.8pt,top:0pt,bottom:8.5pt),names.map(display-name).join("、")),
+    label([学生学号]),table.cell(inset:(left:2.8pt,right:2.8pt,top:0pt,bottom:8.5pt),if blind{[]}else{[#get("student_id")]}),
+    label([学生班级]),table.cell(colspan:3,inset:(left:2.8pt,right:2.8pt,top:0pt,bottom:8.5pt),if blind{[]}else{[#get("student_class")]}),
+    label([论文（设计）题目]),table.cell(colspan:3,inset:(left:2.8pt,right:2.8pt,top:0pt,bottom:8.5pt),meta.title),
   ))
   let head(c)=block(sticky:true,width:100%,above:0pt,below:8pt,plain(c))
   let frame(label,c,min:0pt,split:true)=block(width:w,breakable:split,inset:(x:5.5pt,y:9.5pt),above:0pt,below:0pt,stroke:.5pt,{

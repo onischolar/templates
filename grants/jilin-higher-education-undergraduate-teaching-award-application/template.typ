@@ -28,8 +28,8 @@
    if author.len()>0 {author.map(x=>(x,)+blank(13))}else{(blank(14),)}
  }
  let units=if unit-source.len() > 0 {unit-source}else{(blank(9),)}
- let c(x,n:1,h:22pt,a:center)=table.cell(colspan:n,align:a+horizon,
-   grid(columns:(1fr,0pt),align:(a+horizon,left+horizon),if has(x){tx(x,12pt)}else{[]},box(width:0pt,height:h)))
+ let c(x,n:1,h:22pt,a:center,bottom:0pt)=table.cell(colspan:n,align:a+horizon,
+   grid(columns:(1fr,0pt),align:(a+horizon,left+horizon),if has(x){pad(bottom:bottom,tx(x,12pt))}else{[]},box(width:0pt,height:h)))
  let tb(cols,..x)=table(columns:cols,stroke:.55pt,inset:(x:4pt,y:1pt),..x)
  let foot= context {
    let i=here().page()
@@ -69,13 +69,13 @@
  let people-table(r,i)=tb((95pt,166pt,60pt,1fr),
     c(if i==0{[主持人姓名]}else{[第（#(i+1)）完成人姓名]}),c(r.at(0)),c([性　别]),c(r.at(1)),
     c([出生年月]),c(r.at(2)),c([最后学历]),c(r.at(3)),
-    c([专业技术职称],h:29pt),c(r.at(4),h:29pt),c([现任党政职务],h:29pt),c(r.at(5),h:29pt),
-    c([现从事工作及专长],h:29pt),c(r.at(6),n:3,h:29pt),
+    c([专业技术职称],h:29pt),c(r.at(4),h:29pt),c([现任党政职务],h:29pt,bottom:5pt),c(r.at(5),h:29pt),
+    c([现从事工作及专长],h:29pt,bottom:5pt),c(r.at(6),n:3,h:29pt),
     c([工作单位]),c(r.at(7),n:3),
     c([联系电话]),c(r.at(8)),c([移动电话]),c(r.at(9)),
     c([电子信箱]),c(r.at(10),n:3),
     c([通讯地址]),c(r.at(11),n:3),
-    c([何时何地受何种省部级及以上奖励],h:38pt),c(r.at(12),n:3,h:38pt))
+    c([何时何地受何种省部级及以上奖励],h:38pt,bottom:5pt),c(r.at(12),n:3,h:38pt))
  let org-table(r,i)=tb((95pt,155pt,71pt,1fr),
     c(if i==0{[主持单位名称]}else{[第（#(i+1)）完成单位名称]}),c(r.at(0)),c([主管部门]),c(r.at(1)),
     c([联 系 人]),c(r.at(2)),c([联系电话]),c(r.at(3)),
@@ -89,7 +89,7 @@
  tx([附件4-1],16pt,f:zh-strong)
  v(8pt)
  align(right,grid(columns:(90pt,99pt),align:(right+bottom,center+horizon),tx([成果代码：],16pt),
-  table(columns:(1fr,)*6,inset:1pt,stroke:.5pt,
+  table(columns:(1fr,)*6,inset:(x:1pt,top:0pt,bottom:5pt),stroke:.5pt,
     ..("a","b","c","d","e","f").map(t=>c(tx(t,10pt,f:latin-serif),h:12pt)),
     ..range(6).map(i=>c(if i < 2 {m("discipline").clusters().at(i,default:"")}else if i==2{m("kind")}else{""},h:15pt)))))
  v(38pt)
@@ -147,7 +147,7 @@
     (table.header(c([成果曾获奖励情况],h:30pt),..([获奖时间],[奖项名称],[获奖等级],[授奖部门]).map(x=>c(x,h:30pt))),
      ..award-rows.map(r=>(c([]),..r.map(x=>c(x)))).flatten())
    },
-   c([成果起止时间],h:33pt),c([起始：#m("started")　实践检验期：#m("practice") 年#linebreak()完成：#m("finished")],n:4,h:33pt,a:left))
+   c([成果起止时间],h:33pt,bottom:5pt),c([起始：#m("started")　实践检验期：#m("practice") 年#linebreak()完成：#m("finished")],n:4,h:33pt,a:left,bottom:5pt))
  marginbox([1. 成果简介及主要解决的教学问题（对成果内容概述并阐明其主要解决的教学问题，不超过1000字）],{
    if has(s("body")){s("body")}
    if slots.at("bibliography",default:none) not in (none,[],[ ]) {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0 {oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}

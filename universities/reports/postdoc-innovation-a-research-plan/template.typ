@@ -18,7 +18,7 @@
   let sources = source-labels.map(((val,label))=>[
     #box(baseline:1pt,width:7.5pt,height:7.5pt,stroke:.5pt,if field("project_source")==val {align(center+horizon,text(size:7pt)[×])}) #label
   ]).join(h(4pt))
-  let cell-label(it) = table.cell(align:center+horizon,inset:(x:.25pt,y:.3pt),{set par(leading:1.8pt,spacing:1.8pt);it})
+  let cell-label(it) = table.cell(align:center+horizon,inset:(x:.25pt,top:0.3pt,bottom:5.5pt),{set par(leading:1.8pt,spacing:1.8pt);it})
   let wide(it)=table.cell(colspan:5,align:left+horizon,it)
   let section(it)=table.cell(colspan:6,align:left+horizon,text(size:12pt,it))
   let row(n,k,limit,height,bib:false)=(
@@ -42,7 +42,7 @@
   intro
   table(columns:(70.55pt,89.45pt,82.4pt,61.45pt,74.9pt,75.35pt),
     rows:(32.65pt,30.3pt,31.9pt,29.1pt,31.85pt,37.8pt,32.15pt),
-    stroke:.72pt,inset:(x:4pt,y:.3pt),align:center+horizon,
+    stroke:.72pt,inset:(x:4pt,top:0.3pt,bottom:5.5pt),align:center+horizon,
     section("（一）基本信息"),
     cell-label([研究计划#linebreak()名称]),wide(if has(meta.title) {meta.title}else{[]}),
     cell-label([研究计划#linebreak()来源]),wide(sources),
@@ -53,11 +53,11 @@
     cell-label(text(tracking:-.7pt,[与合作导师承#linebreak()担项目的关系])),wide(field("mentor_project_relation")),
     section("（二）研究计划内容"))
   v(-3.6pt)
-  table(columns:(70.55pt,383.55pt),stroke:.72pt,inset:(x:4pt,y:3pt),
+  table(columns:(70.55pt,383.55pt),stroke:.72pt,inset:(x:4pt,top:3pt,bottom:7pt),
     ..row("研究内容","body",2000,190.65pt),
     ..row("研究方案","research-method",3000,190.65pt),
   )
-  let last-table()=table(columns:(71.1pt,383pt),stroke:.72pt,inset:(x:4pt,y:3pt),
+  let last-table()=table(columns:(71.1pt,383pt),stroke:.72pt,inset:(x:4pt,top:3pt,bottom:7pt),
     ..row("研究基础","research-basis",1000,199.2pt),
     ..row("研究内容的特色与创新性","innovation",1000,199.2pt),
     ..row("研究内容对所属领域研究或技术发展的推动作用","impact",1000,199.2pt,bib:true))

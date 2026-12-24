@@ -29,7 +29,7 @@
  let hc(h,x)=grid(columns:(0pt,1fr),align:horizon,box(height:h),x)
  let room(h,w,x)=context{let y=measure(block(width:w,x)).height;x;if y < h{v(h - y)}}
  let B(x)=text(weight:"bold",x)
- let side(t,k,h)=table(columns:(59.8pt,1fr),align:(left+horizon,left+top),stroke:.5pt,inset:5.2pt,t,{set par(leading:19.2pt,spacing:19.2pt);room(h,362pt,s(k))})
+ let side(t,k,h)=table(columns:(59.8pt,1fr),align:(left+horizon,left+top),stroke:.5pt,inset:(x:5.2pt,top:5.2pt,bottom:6.5pt),t,{set par(leading:19.2pt,spacing:19.2pt);room(h,362pt,s(k))})
  let lab(t,more:[])=if more==[]{B(t)}else{[ #B(t)#linebreak() #more]}
  move(dx:-4.9pt,text(font:zh-sans,size:16pt)[附件 2])
  v(38pt)
@@ -51,7 +51,7 @@
   hc(52.8pt,B([课题#linebreak()负责人])),safe(n(lead),150pt),B[联系电话],safe(p("phone"),119pt),
   hc(21.7pt,B([单位地址])),safe(p("address"),150pt),B[邮政编码],safe(p("zip_code"),119pt),
   hc(52.8pt,B([具体#linebreak()联系人])),safe(p("contact"),150pt),B[电话#linebreak()（电子邮箱）],safe(p("contact_info"),119pt))
- table(columns:(59.8pt,1fr),align:(left+top,left+top),stroke:.5pt,inset:5.2pt,
+ table(columns:(59.8pt,1fr),align:(left+top,left+top),stroke:.5pt,inset:(x:5.2pt,top:5.2pt,bottom:6.5pt),
   {
    set par(leading:16pt,spacing:16pt)
    lab([课题立项#linebreak()论证],more:[（包括研究意义、工作基础、实践经验、队伍研究能力等）])
@@ -72,7 +72,7 @@
  {
   set par(leading:7pt,spacing:7pt)
   let count=if members.len()==0{9}else{members.len()}
-  table(columns:(59.8pt,41.2pt,30.6pt,40.4pt,28.7pt,102.2pt,56.2pt,1fr),stroke:.5pt,align:center+horizon,inset:4.5pt,
+  table(columns:(59.8pt,41.2pt,30.6pt,40.4pt,28.7pt,102.2pt,56.2pt,1fr),stroke:.5pt,align:center+horizon,inset:(x:4.5pt,top:3pt,bottom:6.5pt),
    table.header([],..([姓名],[性#linebreak()别],[出生#linebreak()年月],[民#linebreak()族],[单位],[职务或#linebreak()职称],[联系方式]).map(x=>hc(53.9pt,x))),
    ..range(count).map(i=>{
     let x=members.at(i,default:(:));let t=td.at(i,default:())

@@ -131,10 +131,11 @@
       [Perpustakaan boleh membuat salinan untuk pertukaran akademik. / The library may make copies for academic exchange.],
       [Sila pilih kategori. / Select a category.],
     )
+    v(4pt)
     let access=get("access",d:"unselected")
     let tick(k)=if access==k{[X]}else{[]}
     table(
-      columns:(12mm,35mm,1fr),align:(center+top,center+top,left+top),inset:4pt,stroke:.5pt,
+      columns:(12mm,35mm,1fr),align:(center+top,center+top,left+top),inset:(x:4pt,top:4pt,bottom:6pt),stroke:.5pt,
       table.header([✓],[Kategori / Category],[Syarat / Conditions]),
       tick("open"),[AKSES TERBUKA / OPEN ACCESS],[Dibenarkan diterbitkan secara fizikal atau akses terbuka dalam talian. / Physical or open online publication permitted.],
       tick("limited"),[TERHAD / LIMITED],[Akses disekat mengikut tempoh yang ditentukan oleh organisasi. / Access restricted for the period specified by the relevant organization.],

@@ -1,0 +1,236 @@
+{
+  "id": "uin-sunan-gunung-djati-bandung-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "id-ID",
+  "requires": "0.18.4",
+  "citationStyle": "chicago-notes-bibliography-17th-edition",
+  "name": {
+    "zh": "苏南古农查迪国立伊斯兰大学学位论文",
+    "en": "UIN Sunan Gunung Djati Bandung Theses and Dissertations"
+  },
+  "description": {
+    "zh": "适用于苏南古农查迪国立伊斯兰大学研究生院硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at UIN Sunan Gunung Djati Bandung Postgraduate School. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Panduan Penulisan Tesis dan Disertasi Pascasarjana, 2024–2029 (19.09.2024)",
+    "url": "https://pps.uinsgd.ac.id/wp-content/uploads/1.-2024-2029-Penulisan-Tesis-dan-Disertasi-Ok.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "Choose master or doctoral. Supply your authorised university logo in the logo slot.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "default": "master",
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the NIM.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Study programme"
+      },
+      "description": "Enter the official programme name.",
+      "setup": true
+    },
+    "qualification": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter specialization after Magister or Doktor.",
+      "setup": true
+    },
+    "title_id": {
+      "type": "string",
+      "label": {
+        "zh": "印尼语题名",
+        "en": "Indonesian title"
+      },
+      "description": "Enter Indonesian title when the manuscript is in another language.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语题名",
+        "en": "English title"
+      },
+      "description": "Enter English title when the manuscript is in another language.",
+      "setup": true
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿拉伯语题名",
+        "en": "Arabic title"
+      },
+      "description": "Enter Arabic title when the manuscript is in another language.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter submission year.",
+      "setup": true
+    },
+    "birth": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期地点",
+        "en": "Birth details"
+      },
+      "description": "Enter place and date of birth.",
+      "setup": false
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "地址",
+        "en": "Address"
+      },
+      "description": "Enter your correspondence address.",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the declaration date.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the date of the thesis or dissertation examination.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "第一导师",
+        "en": "First supervisor"
+      },
+      "description": "Enter full name of the first supervisor or promoter.",
+      "setup": false
+    },
+    "supervisor_2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Second supervisor"
+      },
+      "description": "Enter full name of the second supervisor or promoter.",
+      "setup": false
+    },
+    "supervisor_3": {
+      "type": "string",
+      "label": {
+        "zh": "第三导师",
+        "en": "Third promoter"
+      },
+      "description": "Enter full name of the third doctoral promoter.",
+      "setup": false
+    },
+    "program_head": {
+      "type": "string",
+      "label": {
+        "zh": "项目负责人",
+        "en": "Programme head"
+      },
+      "description": "Enter the programme head’s name.",
+      "setup": false
+    },
+    "head_id": {
+      "type": "string",
+      "label": {
+        "zh": "负责人编号",
+        "en": "Head identifier"
+      },
+      "description": "Enter the programme head’s NIP.",
+      "setup": false
+    },
+    "examiner_names": {
+      "type": "string",
+      "label": {
+        "zh": "评审人员",
+        "en": "Examiners"
+      },
+      "description": "Enter full examiner names separated by semicolons; maximum 3 master or 8 doctoral.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "logo",
+    "declaration",
+    "abstract",
+    "abstract-id",
+    "abstract-ar",
+    "abstract-en",
+    "examiners",
+    "corrections",
+    "transliteration",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "birth",
+      "address",
+      "date",
+      "supervisor",
+      "supervisor_2",
+      "supervisor_3",
+      "program_head",
+      "head_id",
+      "examiner_names"
+    ],
+    "privateSlots": [
+      "declaration",
+      "examiners",
+      "corrections",
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

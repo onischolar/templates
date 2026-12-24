@@ -18,7 +18,7 @@
  pad(left:20.8pt,tx([学院（部）：#field("college",private:true)],s:16pt))
  v(22.8pt)
  let borders=.5pt
- let header-rows=table(columns:(68.2pt,87pt,59.4pt,75.5pt,81.6pt,85pt),align:(center+horizon),stroke:borders,inset:(x:5.5pt,y:0pt),
+ let header-rows=table(columns:(68.2pt,87pt,59.4pt,75.5pt,81.6pt,85pt),align:(center+horizon),stroke:borders,inset:(x:5.5pt,top:0pt,bottom:6pt),
   fill(tx([姓　　名]),37.7pt,a:center+horizon),tx(authors.join("、")),tx([学　号]),tx(field("student_id",private:true)),tx([专　业]),tx(field("major",private:true)),
   fill(tx([论文题目]),43.3pt,a:center+horizon),table.cell(colspan:5,align:left+horizon,tx(meta.title)),
  )

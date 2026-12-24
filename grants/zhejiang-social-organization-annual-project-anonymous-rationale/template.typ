@@ -82,9 +82,9 @@
     head
     context {
       let h = measure(writing, width: 414.1pt).height
-      let short = h + 26.4pt <= 481.9pt and measure(head, width: 425pt).height <= 79pt
+      let short = h + 27.4pt <= 481.9pt and measure(head, width: 425pt).height <= 79pt
       block(width: 425pt, height: if short { 481.9pt } else { auto }, breakable: not short,
-        above: 0pt, below: 0pt, stroke: (x: .5pt, bottom: .5pt), inset: (x: 5.45pt, top: 20.9pt, bottom: 5.5pt),
+        above: 0pt, below: 0pt, stroke: (x: .5pt, bottom: .5pt), inset: (x: 5.45pt, top: 20.9pt, bottom: 6.5pt),
         align(left + top, writing))
     }
   })

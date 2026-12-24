@@ -56,7 +56,7 @@
     if people.len()>0 {
       set text(size:10.5pt,top-edge:10.5pt)
       block(above:2pt,below:8pt,sticky:true,txt(10.5pt,[本成果主要合作者]))
-      table(columns:(13%,13%,15%,11%,10%,25%,13%),align:center+horizon,inset:(x:4pt,y:5.4pt),stroke:.55pt,
+      table(columns:(13%,13%,15%,11%,10%,25%,13%),align:center+horizon,inset:(x:4pt,top:5.4pt,bottom:6pt),stroke:.55pt,
         table.header([姓名],[专业职务],[研究专长],[学历],[学位],[工作单位],[本人签名]),
         ..people.map(a=>(nm(a),a.at("position",default:""),a.at("specialization",default:""),a.at("education",default:""),a.at("degree",default:""),org(a),[])).flatten())
       pagebreak(weak:true)

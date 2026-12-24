@@ -35,7 +35,7 @@
   let ht=(27.75pt,27.1pt,27.1pt,27.3pt,27.8pt,95.6pt,95.5pt,134.7pt,27pt,26.75pt,26.75pt,26.5pt,27.35pt,44.9pt,60pt)
   let cw(i,x)=c(grid(columns:(0pt,1fr),align:(left,center+horizon),block(height:ht.at(i)),x))
   align(center,table(
-    columns:cols, rows:(auto,)*15, stroke:1.5pt+black,inset:(x:3pt,y:0pt),
+    columns:cols, rows:(auto,)*15, stroke:1.5pt+black,inset:(x:3pt,top:0pt,bottom:7pt),
     align:center+horizon,
     cw(0,[学生学号]),c(id("student_id")),c([学生姓名]),span(2,author.join("、")),c([联系方式]),c(id("contact")),
     cw(1,[行政院系]),c(id("home_school")),c([修读院系]),span(2,id("degree_school")),c([修读专业]),c(id("major")),

@@ -48,9 +48,9 @@
  let room(h,w,x)=context{let y=measure(block(width:w,x)).height;x;if y < h{v(h - y)}}
  let F(x)=block(width:100%,above:0pt,below:0pt,stroke:.45pt,inset:5.5pt,breakable:true,x)
  let H(t)=block(sticky:true,above:0pt,below:8pt,text(font:zh-sans,size:14pt,t))
- let P(x)=block(width:100%,above:0pt,below:0pt,stroke:.45pt,inset:4pt,breakable:true,x)
+ let P(x)=block(width:100%,above:0pt,below:0pt,stroke:.45pt,inset:(x:4pt,top:4pt,bottom:6pt),breakable:true,x)
  let C(x)=table.cell(breakable:false,x)
- let group(t,w,rows)=table(columns:w,stroke:.43pt,inset:(x:3.2pt,y:2.8pt),align:center+horizon,
+ let group(t,w,rows)=table(columns:w,stroke:.43pt,inset:(x:3.2pt,top:2.8pt,bottom:6pt),align:center+horizon,
   table.cell(rowspan:rows.len(),t),..rows.flatten())
  let cover(q)={
   text(font:zh-sans,size:16pt)[附件 1]
@@ -108,7 +108,7 @@
   set par(leading:3.6pt,spacing:3.6pt)
   let count=if a.len()==0{7}else{a.len()}
   let chars="创新团队构成情况".clusters()
-  table(columns:(26pt,56pt,48pt,62pt,62pt,78pt,52pt,1fr),stroke:.43pt,inset:(x:3.2pt,y:2.8pt),align:center+horizon,
+  table(columns:(26pt,56pt,48pt,62pt,62pt,78pt,52pt,1fr),stroke:.43pt,inset:(x:3.2pt,top:2.8pt,bottom:6pt),align:center+horizon,
    table.header([],..([姓名],[性别],[出生年月],[职称],[工作单位],[团队分工],[本人签字])),
    ..range(count).map(i=>{
     let b=a.at(i,default:(:));let t=m.at(i,default:())
@@ -118,7 +118,7 @@
    }).flatten())
  }
  let stat=split(p("numbers"))
- block(breakable:false,above:0pt,below:0pt,table(columns:(63pt,1fr,1fr,1fr,1fr,1fr,1fr),stroke:.43pt,inset:(x:3.2pt,y:2.8pt),align:center+horizon,
+ block(breakable:false,above:0pt,below:0pt,table(columns:(63pt,1fr,1fr,1fr,1fr,1fr,1fr),stroke:.43pt,inset:(x:3.2pt,top:2.8pt,bottom:6pt),align:center+horizon,
   ..([总人数],[高级],[中级],[初级],[博士后],[博士],[硕士]),..range(7).map(i=>hc(14.3pt,safe(c(stat,i),50pt)))))
  pagebreak(weak:true)
  H[二、创新团队的基本情况]
@@ -133,7 +133,7 @@
  P[简述大学以后学历、主要学术任职、主要科研工作经历，包括近五年主持或参加的部省级以上重大科研项目以及所获各种人才计划或基金的资助情况等（1000 字以内）。]
  F({room(285pt,430pt,if blind{[]}else{s("leader-cv")});block(above:8pt,below:20pt,breakable:false,pad(left:303pt,[本人签名：]));v(58pt)})
  H[五、研究骨干简介（不少于 5 人）]
- table(columns:(66pt,82pt,107pt,1fr),stroke:.43pt,inset:3pt,align:center+horizon,
+ table(columns:(66pt,82pt,107pt,1fr),stroke:.43pt,inset:(x:3pt,top:3pt,bottom:6pt),align:center+horizon,
   table.header([姓名],[学历、职务],[主要学术任职],[主要科研工作经历]),
   ..range(if kx.len()==0{6}else{kx.len()}).map(i=>{
    let t=kx.at(i,default:())
@@ -144,7 +144,7 @@
  let result(t, heads, k, widths, h)={
   let x=rows(p(k))
   let cc=widths.len()
-  table(columns:(36pt,..widths),stroke:.43pt,inset:3pt,align:center+horizon,
+  table(columns:(36pt,..widths),stroke:.43pt,inset:(x:3pt,top:3pt,bottom:6pt),align:center+horizon,
    table.header(t,..heads.map(v=>hc(h,v))),
    ..range(if x.len()==0 and k in ("reports","awards","standards"){2}else{calc.max(1,x.len())}).map(i=>{
     let y=x.at(i,default:())

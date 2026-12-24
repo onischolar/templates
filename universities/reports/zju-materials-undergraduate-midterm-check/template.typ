@@ -31,7 +31,7 @@
  v(9.5pt)
  frame(align(center,text(font:zh-sans,size:15pt,[浙江大学材料科学与工程学院本科毕业论文中期检查表])))
  v(5pt)
- frame(table(columns:(34.7pt,7.1pt,42.5pt,78pt,42.5pt,70.9pt,35.4pt,78pt,1fr),stroke:st,inset:(x:4pt,y:0pt),align:center+horizon,
+ frame(table(columns:(34.7pt,7.1pt,42.5pt,78pt,42.5pt,70.9pt,35.4pt,78pt,1fr),stroke:st,inset:(x:4pt,top:0pt,bottom:6pt),align:center+horizon,
   span(2,label([学号],31.7pt)),span(2,d("student_id",private:true)),[姓名],span(2,names.join("、")),[班级],d("student_class",private:true),
   span(3,label([指导教师姓名],31.7pt)),span(4,d("advisor",private:true)),[职称],d("advisor_rank",private:true),
   span(3,label([论文题目],31.7pt)),span(6,meta.title),
@@ -51,11 +51,11 @@
    #if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {block(sticky:true,[参考文献]);slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)}
    #if "appendix" in slots {slots.appendix}
   ])),
-  [],frame(table(columns:(48%,1fr),stroke:none,inset:(x:4pt,y:0pt),align:left+horizon,
+  [],frame(table(columns:(48%,1fr),stroke:none,inset:(x:4pt,top:0pt,bottom:6pt),align:left+horizon,
    table.vline(x:1,stroke:st),label([是否符合任务书要求的进度（导师填写）],35pt),align(center+horizon,pair("on_schedule","是","否")))),
  ))
  pagebreak(weak:true)
- frame(table(columns:(34.7pt,24pt,200pt,49pt,1fr),stroke:st,inset:0pt,align:left+top,
+ frame(table(columns:(34.7pt,24pt,200pt,49pt,1fr),stroke:st,inset:(x:0pt,top:0pt,bottom:6pt),align:left+top,
   table.cell(rowspan:2,align:center+top,vertical("尚需完成的任务",142pt)),
   span(4,lines([（学生填写）#if d("remaining")!="" {parbreak();d("remaining")}],145pt),align:left+top),
   span(2,label([能否按期完成毕业论文（导师填写）],35pt)),
@@ -68,7 +68,7 @@
  v(7pt)
  frame(text(font:zh-sans,size:14pt,weight:"bold",[学院中期抽查（抽查比例：≥25%）]))
  v(5pt)
- frame(table(columns:(59.25pt,1fr),stroke:st,inset:0pt,align:left+top,
+ frame(table(columns:(59.25pt,1fr),stroke:st,inset:(x:0pt,top:0pt,bottom:6pt),align:left+top,
   table.cell(align:center+top,vertical("抽查小组意见",125pt)),
   pad(x:5pt,y:8pt,block(width:100%,breakable:true)[
    学生对已完成部分的掌握情况，是否能按时完成论文？（由抽查组督导填写）

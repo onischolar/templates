@@ -28,7 +28,7 @@
   let role-grid(title,person,position,rank)={
     block(width:100%,above:3pt,below:3pt,{
       title
-      grid(columns:(25%,29%,22%,12%,12%),stroke:.4pt,inset:2pt,align:left+top,
+      grid(columns:(25%,29%,22%,12%,12%),stroke:.4pt,inset:(left:2pt,right:2pt,top:1pt,bottom:6pt),align:left+top,
         ..([Должность],[ФИО],[Ученая степень, звание],[Подпись],[Дата]).map(x=>text(size:9pt,align(center,x))),
         position,person,rank,[],[])
     })
@@ -43,11 +43,11 @@
     field([Отделение школы (НОЦ)],p("department"))
     v(4mm)
     centerline(strong(if degree=="bachelor"{[ВЫПУСКНАЯ КВАЛИФИКАЦИОННАЯ РАБОТА БАКАЛАВРА]}else if degree=="specialist"{[ВЫПУСКНАЯ КВАЛИФИКАЦИОННАЯ РАБОТА СПЕЦИАЛИСТА]}else{[ВЫПУСКНАЯ КВАЛИФИКАЦИОННАЯ РАБОТА МАГИСТРАНТА]}))
-    grid(columns:(1fr,),stroke:.4pt,inset:3pt,align:left+top,align(center,text(size:9pt,[Тема работы])),meta.title)
+    grid(columns:(1fr,),stroke:.4pt,inset:(left:3pt,right:3pt,top:2pt,bottom:7pt),align:left+top,align(center,text(size:9pt,[Тема работы])),meta.title)
     block(width:100%,[УДК #p("udc")])
     if named{
       [Обучающийся]
-      grid(columns:(20%,50%,15%,15%),stroke:.4pt,align:left+top,inset:2pt,
+      grid(columns:(20%,50%,15%,15%),stroke:.4pt,align:left+top,inset:(left:2pt,right:2pt,top:1pt,bottom:6pt),
         ..([Группа],[ФИО],[Подпись],[Дата]).map(x=>text(size:9pt,align(center,x))),
         p("group"),names.join(", "),[],[])
       role-grid([Руководитель ВКР],p("supervisor"),p("supervisor_position"),p("supervisor_rank"))
@@ -197,7 +197,7 @@
     if not research{
       if has(s("learning-outcomes")){part([ПЛАНИРУЕМЫЕ РЕЗУЛЬТАТЫ ОСВОЕНИЯ ООП/ОПОП],s("learning-outcomes"),listed:false)}
       if has(s("assignment")){part([ЗАДАНИЕ НА ВЫПОЛНЕНИЕ ВКР],{
-        if named{grid(columns:(20%,80%),stroke:.4pt,inset:3pt,align:left+top,[Группа],[ФИО],p("group"),names.join(", "))}
+        if named{grid(columns:(20%,80%),stroke:.4pt,inset:(left:3pt,right:3pt,top:2pt,bottom:7pt),align:left+top,[Группа],[ФИО],p("group"),names.join(", "))}
         block(width:100%,[Тема работы: #meta.title])
         s("assignment")
       },listed:false)}
@@ -249,7 +249,7 @@
         v(1fr)
         if named{
           [Обучающийся]
-          grid(columns:(20%,50%,15%,15%),stroke:.4pt,align:left+top,inset:3pt,
+          grid(columns:(20%,50%,15%,15%),stroke:.4pt,align:left+top,inset:(left:3pt,right:3pt,top:2pt,bottom:7pt),
             ..([Группа],[ФИО],[Подпись],[Дата]).map(x=>align(center,x)),p("group"),names.join(", "),[],[])
           role-grid([Консультант школы отделения (НОЦ)],p("foreign_consultant"),[],p("foreign_rank"))
           role-grid([Консультант – лингвист отделения (НОЦ) школы],p("linguist"),[],p("linguist_rank"))

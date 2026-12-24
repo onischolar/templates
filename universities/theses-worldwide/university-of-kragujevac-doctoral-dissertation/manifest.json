@@ -1,0 +1,323 @@
+{
+  "id": "university-of-kragujevac-doctoral-dissertation",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "sr-RS",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "克拉古耶瓦茨大学博士学位论文",
+    "en": "University of Kragujevac Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于克拉古耶瓦茨大学各学院博士论文，支持塞尔维亚语与英语。OniScholar 社区模板。",
+    "en": "For University of Kragujevac doctoral dissertations in Serbian and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Prilog 1: Oblik i sadržaj doktorske disertacije, 18.05.2026; Pravilnik prečišćen 14.10.2026",
+    "url": "https://www.kg.ac.rs/Docs/Prilog_-_oblik_i_sadrzaj_doktorske_disertacije_18052026.docx"
+  },
+  "params": {
+    "serbian_script": {
+      "type": "string",
+      "label": {
+        "zh": "塞尔维亚文字",
+        "en": "Serbian script"
+      },
+      "description": "Choose the script for Serbian fixed terms and the parallel title page.",
+      "setup": true,
+      "options": [
+        "cyrl",
+        "latn"
+      ],
+      "optionLabels": {
+        "cyrl": {
+          "zh": "西里尔字母",
+          "en": "Cyrillic"
+        },
+        "latn": {
+          "zh": "拉丁字母",
+          "en": "Latin"
+        }
+      },
+      "default": "cyrl"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the faculties involved. Insert the authorised logo with alt text in the cover-logo section.",
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "译名",
+        "en": "Parallel title"
+      },
+      "description": "Enter the thesis title in the second language (English or Serbian)."
+    },
+    "faculty_other": {
+      "type": "string",
+      "label": {
+        "zh": "学院译名",
+        "en": "Parallel faculty name"
+      },
+      "description": "Enter the faculty name in the other language."
+    },
+    "name_other": {
+      "type": "string",
+      "label": {
+        "zh": "姓名译写",
+        "en": "Parallel author name"
+      },
+      "description": "Enter your full name with middle initial in the other language or script."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年份",
+        "en": "Defence year"
+      },
+      "description": "Enter the defence year, e.g. 2026.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Mentor"
+      },
+      "description": "Enter name, title, position, faculty and university.",
+      "setup": true
+    },
+    "birth": {
+      "type": "string",
+      "label": {
+        "zh": "出生信息",
+        "en": "Birth details"
+      },
+      "description": "Enter date and place of birth for the identification page."
+    },
+    "employment": {
+      "type": "string",
+      "label": {
+        "zh": "现工作单位",
+        "en": "Current employment"
+      },
+      "description": "Enter your current position and institution."
+    },
+    "research_place": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Research institution"
+      },
+      "description": "Enter the institution and place where the dissertation was prepared."
+    },
+    "scientific_area": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Scientific area"
+      },
+      "description": "Enter the scientific area of the dissertation."
+    },
+    "udk": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "UDK"
+      },
+      "description": "Enter the Universal Decimal Classification number."
+    },
+    "topic_date": {
+      "type": "string",
+      "label": {
+        "zh": "选题日期",
+        "en": "Topic application date"
+      },
+      "description": "Enter the English identification form topic application date, if applicable."
+    },
+    "topic_decision": {
+      "type": "string",
+      "label": {
+        "zh": "选题批准文号",
+        "en": "Topic approval"
+      },
+      "description": "Enter the university council decision number and date."
+    },
+    "sign_place": {
+      "type": "string",
+      "label": {
+        "zh": "签署地点",
+        "en": "Signing place"
+      },
+      "description": "Enter the place of signature."
+    },
+    "sign_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signing date"
+      },
+      "description": "Enter the signing date."
+    },
+    "deposit": {
+      "type": "string",
+      "label": {
+        "zh": "存档授权",
+        "en": "Repository permission"
+      },
+      "description": "Select your actual permission; leave unselected to sign on the official form.",
+      "options": [
+        "unset",
+        "allow",
+        "deny"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "allow": {
+          "zh": "同意",
+          "en": "Allow"
+        },
+        "deny": {
+          "zh": "不同意",
+          "en": "Do not allow"
+        }
+      },
+      "default": "unset"
+    },
+    "reuse": {
+      "type": "string",
+      "label": {
+        "zh": "再使用授权",
+        "en": "Public reuse permission"
+      },
+      "description": "Choose your own reuse permission and licence, if applicable.",
+      "options": [
+        "unset",
+        "allow",
+        "deny"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "allow": {
+          "zh": "同意",
+          "en": "Allow"
+        },
+        "deny": {
+          "zh": "不同意",
+          "en": "Do not allow"
+        }
+      },
+      "default": "unset"
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "开放许可",
+        "en": "Creative Commons licence"
+      },
+      "description": "Choose the applicable Creative Commons licence only if you permit reuse.",
+      "options": [
+        "unset",
+        "by",
+        "by-sa",
+        "by-nd",
+        "by-nc",
+        "by-nc-sa",
+        "by-nc-nd"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "by": {
+          "zh": "署名",
+          "en": "CC BY"
+        },
+        "by-sa": {
+          "zh": "署名相同方式共享",
+          "en": "CC BY-SA"
+        },
+        "by-nd": {
+          "zh": "署名禁止演绎",
+          "en": "CC BY-ND"
+        },
+        "by-nc": {
+          "zh": "署名非商业",
+          "en": "CC BY-NC"
+        },
+        "by-nc-sa": {
+          "zh": "署名非商业相同共享",
+          "en": "CC BY-NC-SA"
+        },
+        "by-nc-nd": {
+          "zh": "署名非商业禁止演绎",
+          "en": "CC BY-NC-ND"
+        }
+      },
+      "default": "unset"
+    },
+    "keywords_sr": {
+      "type": "string",
+      "label": {
+        "zh": "塞语关键词",
+        "en": "Serbian keywords"
+      },
+      "description": "Enter up to ten Serbian keywords for the parallel abstract, separated by commas."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abstract-sr",
+    "body",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "source-code",
+    "biography",
+    "declaration",
+    "declaration-version",
+    "declaration-licence"
+  ],
+  "review": {
+    "privateFields": [
+      "name_other",
+      "faculty",
+      "faculty_other",
+      "advisor",
+      "birth",
+      "employment",
+      "research_place",
+      "topic_decision",
+      "topic_date",
+      "sign_place",
+      "sign_date",
+      "deposit",
+      "reuse",
+      "license"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "acknowledgements",
+      "biography",
+      "declaration",
+      "declaration-version",
+      "declaration-licence"
+    ]
+  }
+}

@@ -51,7 +51,7 @@
   context {
     let natural-title=measure(block(width:439.8pt,[#text(font:role,size:16pt)[课题名称：]#text(size:16pt,titles)])).height
     let title-height=if natural-title > 20pt {calc.max(24.5pt,natural-title+14pt)}else{24.5pt}
-    block(width:100%,height:title-height,stroke:.5pt,inset:(x:5.5pt,y:4pt),above:0pt,below:0pt,[#text(font:role,size:16pt,top-edge:16pt)[课题名称：]#text(size:16pt,titles)])
+    block(width:100%,height:title-height,stroke:.5pt,inset:(x:5.5pt,top:2pt,bottom:6pt),above:0pt,below:0pt,[#text(font:role,size:16pt,top-edge:16pt)[课题名称：]#text(size:16pt,titles)])
     let c={
       prompt
       for k in ("rationale","body") {if s(k)!=[] {s(k);parbreak()}}

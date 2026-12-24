@@ -27,7 +27,7 @@
  v(9pt)
  align(center,text(font:zh-sans,size:18pt,weight:"regular",top-edge:18pt,bottom-edge:0pt,[昆明城市学院专科毕业设计任务书]))
  v(6.5pt)
- block(above:0pt,below:0pt,breakable:false,table(columns:(61.8pt,106.25pt,46.85pt,79.4pt,47.5pt,1fr),stroke:.7pt,inset:0pt,align:center+horizon,
+ block(above:0pt,below:0pt,breakable:false,table(columns:(61.8pt,106.25pt,46.85pt,79.4pt,47.5pt,1fr),stroke:.7pt,inset:(x:0pt,top:0pt,bottom:6pt),align:center+horizon,
   r([选题]),cell(pad(x:5.5pt,t(meta.title)),n:5,flush:true),
   r([姓　名]),cell(t(names.join("、"))),t([学　号]),t(field("student_id",private:true)),t([班　级]),t(field("class_group",private:true)),
   r([指导教师]),t(field("advisor",private:true)),cell(t([指导教师职称]),n:2),cell(t(field("advisor_rank",private:true)),n:2),

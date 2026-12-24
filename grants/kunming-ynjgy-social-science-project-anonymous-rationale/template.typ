@@ -20,7 +20,7 @@
   show figure.where(kind:image):it=>context{let gap=text.size+par.leading;if it.placement==none{block(above:gap,below:gap,it)}else{set place(clearance:calc.max(gap.to-absolute(),place.clearance.to-absolute()));it}}
   let marker(t)=block(above:0pt,below:0pt,inset:(left:18.1pt),text(t,size:12pt))
   let fixed(t,h,a:center+horizon)=block(width:100%,height:h,above:0pt,below:0pt,align(a,t))
-  let cell(t,a:left+top)=table.cell(align:a,inset:(left:5.5pt,right:5.5pt,top:4pt,bottom:4pt),t)
+  let cell(t,a:left+top)=table.cell(align:a,inset:(left:5.5pt,right:5.5pt,top:4pt,bottom:7pt),t)
   let cap=[课题研究设计提要：研究的基本思路、主要内容（目的、理论及实践意义、方向、重点、难点、创新点等）及课题的预期效益，2000-3000 字]
   v(6.9pt);marker([活页 1]);v(23.6pt)
   pad(left:12.6pt,{

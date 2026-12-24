@@ -1,0 +1,120 @@
+{
+  "id": "ue-varna-finance-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "bg-BG",
+  "requires": "0.18.7",
+  "citationStyle": "chicago-notes-bibliography-16th-edition",
+  "name": {
+    "zh": "瓦尔纳经济大学金融系学位论文",
+    "en": "University of Economics – Varna Finance Thesis"
+  },
+  "description": {
+    "zh": "适用于瓦尔纳经济大学金融系本科和硕士学位论文。OniScholar 社区模板。",
+    "en": "For bachelor’s and master’s theses at the University of Economics – Varna, Department of Finance. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Указания за оформяне на дипломна работа (UODR 2024), currently linked by Department of Finance bachelor’s/master’s rules effective 01.02.2026",
+    "url": "https://ue-varna.bg/uploads/filemanager/316/UODR_2024.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose bachelor’s or master’s thesis.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "master"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the official degree programme, e.g. Корпоративни финанси.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the faculty record number.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s full name and academic title.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of defence, e.g. 2026.",
+      "setup": true
+    },
+    "include_abstract": {
+      "type": "string",
+      "label": {
+        "zh": "摘要",
+        "en": "Abstract page"
+      },
+      "description": "The official format omits abstracts. Use this option only if your supervisor has authorised an abstract page.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      },
+      "default": "no"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor"
+    ],
+    "privateSlots": []
+  }
+}

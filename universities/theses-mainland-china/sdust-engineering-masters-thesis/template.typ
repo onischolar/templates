@@ -260,7 +260,7 @@
     let cells=labels.enumerate().map(((i,k))=>(str(i+1),k,vals.at(i))).flatten()
     section([学位论文数据集],[Thesis Dataset],{
       show table:set text(font:face,size:9pt)
-      table(columns:(36pt,40%,1fr),stroke:.4pt,inset:(x:4pt,y:2pt),
+      table(columns:(36pt,40%,1fr),stroke:.4pt,inset:(left:4pt,right:4pt,top:2pt,bottom:6pt),
         table.header([序号],[项目],[内容]),..cells)
     },listed:false)
   }

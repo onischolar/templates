@@ -1,0 +1,130 @@
+{
+  "id": "monastir-faculty-pharmacy-doctoral-thesis",
+  "requires": "0.18.4",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-TN",
+  "citationStyle": "nlm-citation-sequence-brackets-no-et-al",
+  "name": {
+    "zh": "莫纳斯提尔大学药学院药学博士论文",
+    "en": "University of Monastir Faculty of Pharmacy Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于莫纳斯提尔大学药学院药学博士（执业博士）学位论文，包括实验研究与文献研究。OniScholar 社区模板。",
+    "en": "For the national Doctor of Pharmacy thesis at the Faculty of Pharmacy of Monastir. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Faculté de Pharmacie de Monastir, Guide de thèse 2025–2026 (PDF dated 6 March 2026), Étapes 2–3 and Annexes 3–5, 10",
+    "url": "https://fphm.rnu.tn/userfiles/files/Th%C3%A8se/guide%20de%20th%C3%A8se%20version%202025-2026.pdf"
+  },
+  "params": {
+    "study_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter the academic year of sixth-year pharmacy studies, e.g. 2025–2026.",
+      "setup": true
+    },
+    "order": {
+      "type": "string",
+      "label": {
+        "zh": "论文序号",
+        "en": "Order number"
+      },
+      "description": "Enter the official thesis order number after the defense; leave empty until assigned."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date of public defense, e.g. 24 décembre 2026.",
+      "setup": true
+    },
+    "president": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Jury president"
+      },
+      "description": "Enter the jury president’s title and full name.",
+      "setup": true
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Jury members"
+      },
+      "description": "Enter jury members’ titles and names; separate each member with a semicolon.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Thesis director"
+      },
+      "description": "Enter directors’ full titles and names; separate co-directors with semicolons. Attach the candidate’s signed forms in the relevant slots.",
+      "setup": true
+    },
+    "spine": {
+      "type": "string",
+      "label": {
+        "zh": "印刷书脊",
+        "en": "Binding spine"
+      },
+      "description": "Choose whether to append a separate printable spine pattern before the back cover.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不生成",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "生成",
+          "en": "Yes"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "faculty-list",
+    "oath",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "anti-plagiarism",
+    "validation",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "bib_manual",
+    "appendix",
+    "abstract",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "president",
+      "members",
+      "advisor",
+      "defense_date",
+      "order"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "anti-plagiarism",
+      "validation"
+    ]
+  }
+}

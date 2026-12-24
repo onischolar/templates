@@ -29,7 +29,7 @@
      tx(x,16pt)))
  let c(x,n:1,h:23pt,a:center)=table.cell(colspan:n,align:a+horizon,
     grid(columns:(1fr,0pt),align:(a+horizon,left+horizon),if have(x){tx(x,10.5pt,f:zh-sans)}else{[]},box(width:0pt,height:h)))
- let tb(cols,..xs)=table(columns:cols,stroke:.55pt,inset:(x:4pt,y:2pt),..xs)
+ let tb(cols,..xs)=table(columns:cols,stroke:.55pt,inset:(x:4pt,top:2pt,bottom:6pt),..xs)
  let checkbox(check,x)={
   box(baseline:1pt,width:10pt,height:10pt,stroke:.5pt,
    if check{align(center+horizon,tx([✓],8pt))}else{[]})

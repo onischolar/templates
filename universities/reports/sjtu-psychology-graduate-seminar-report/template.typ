@@ -64,7 +64,7 @@
   layout(size=>{
   let room=measure(block(width:325.6pt,reflection-content)).height < 138pt
   let reserve=if room{(table.cell(colspan:1,stroke:(top:none),[]),table.cell(colspan:3,stroke:(top:none),box(width:0pt,height:83.8pt)))}else{()}
-  block(above:0pt,below:0pt,table(columns:cols,stroke:.5pt,inset:(x:5.4pt,y:0pt),align:center+horizon,
+  block(above:0pt,below:0pt,table(columns:cols,stroke:.5pt,inset:(x:5.4pt,top:0pt,bottom:7pt),align:center+horizon,
     band([基本信息],28.35pt),
     label([姓名]),value(by.join("、")),[学号],value(get("student_id",private:true)),
     label([专业名称]),value(get("major",private:true)),[学生类别],
@@ -76,7 +76,7 @@
     ..big([心得体会],reflection-content,221.4pt),
     ..reserve,
   ))
-  block(above:0pt,below:0pt,breakable:false,table(columns:cols,stroke:.5pt,inset:(x:5.4pt,y:0pt),align:center+horizon,mark,checkrow,sign))
+  block(above:0pt,below:0pt,breakable:false,table(columns:cols,stroke:.5pt,inset:(x:5.4pt,top:0pt,bottom:7pt),align:center+horizon,mark,checkrow,sign))
   })
   v(13pt)
   pad(left:16pt,tx([注：总字数不少于 800 字。]))

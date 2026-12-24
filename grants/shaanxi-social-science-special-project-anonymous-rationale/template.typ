@@ -64,7 +64,7 @@
    #sec("7","[研究基础]",[项目负责人前期相关研究成果及其与本研究的学术递进关系。],s("research-basis"),end:true)
  ]
  let maybe-blank=s("topic-explanation")==[] and s("previous-research")==[] and s("innovation")==[] and s("outcomes")==[] and s("research-basis")==[] and (slots.at("bibliography", default: none) in (none, [], [ ]))
- let frame(c,height:auto,breakable:true)=pad(left:5.2pt,right:-5.2pt,block(width:487pt,height:height,breakable:breakable,stroke:.5pt,inset:(left:5.5pt,right:5.5pt,top:10.4pt,bottom:4pt),above:0pt,below:0pt,{set align(left+top);c}))
+ let frame(c,height:auto,breakable:true)=pad(left:5.2pt,right:-5.2pt,block(width:487pt,height:height,breakable:breakable,stroke:.5pt,inset:(left:5.5pt,right:5.5pt,top:10.4pt,bottom:7pt),above:0pt,below:0pt,{set align(left+top);c}))
  context { if maybe-blank and measure(s("body"),width:476pt).height == 0pt {
     frame(first,height:299pt,breakable:false)
     pagebreak()
