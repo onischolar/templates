@@ -148,7 +148,7 @@
  show figure.where(kind:image):set figure.caption(position:bottom)
  set figure.caption(separator:[: ])
  show figure.caption:c=>if c.kind in (table,image){
-   block(width:100%,sticky:c.kind==table,above:if c.kind==image {15.6pt}else{0pt},below:if c.kind==table {15.6pt}else{0pt},align(left,single(c)))
+   block(width:100%,inset:(bottom:if c.kind==table{4pt}else{0pt}),sticky:c.kind==table,above:if c.kind==image {15.6pt}else{0pt},below:if c.kind==table {15.6pt}else{0pt},align(left,single(c)))
  }else{c}
  show figure.where(kind:image):f=>context{
    if f.placement==none{set block(above:27.6pt, below:27.6pt);f}

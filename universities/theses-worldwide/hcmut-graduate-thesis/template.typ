@@ -236,7 +236,7 @@
   show figure.where(kind:image):set figure(supplement:[Hình])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
-  show figure.caption:c=>block(width:100%,above:single,below:single,sticky:c.kind==table,{
+  show figure.caption:c=>block(width:100%,above:single,below:single,inset:(bottom:if c.kind==table{4pt}else{0pt}),sticky:c.kind==table,{
     set par(first-line-indent:0pt,justify:false,leading:single,spacing:single)
     align(center,[#c.supplement #c.counter.display(c.numbering) #c.body])
   })

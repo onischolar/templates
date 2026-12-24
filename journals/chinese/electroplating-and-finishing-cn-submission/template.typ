@@ -96,7 +96,7 @@
   show footnote.entry:set text(font:zh-serif,size:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show figure.where(kind:image):set figure(supplement:[图],gap:2pt)
-  show figure.where(kind:table):set figure(supplement:[表],gap:2pt)
+  show figure.where(kind:table):set figure(supplement:[表],gap:5pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure:set block(above:3pt,below:3pt)
   show figure.where(kind:image):set text(font:zh-serif,size:9pt,fill:brown)

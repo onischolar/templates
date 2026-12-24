@@ -179,7 +179,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
   show figure.where(kind:image):set figure(supplement:[图],gap:3pt)
   show figure.where(kind:image):set block(above:10pt,below:18pt)
-  show figure.where(kind:table):set figure(supplement:[表],gap:3pt)
+  show figure.where(kind:table):set figure(supplement:[表],gap:6pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(above:18pt,below:10pt)
   set table(stroke:none,align:center+horizon,inset:(x:3pt,y:3pt))

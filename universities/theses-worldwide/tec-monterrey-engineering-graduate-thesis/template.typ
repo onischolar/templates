@@ -180,6 +180,7 @@
   })
   set figure.caption(separator:if doc {[. ]}else{[: ]})
   show figure:set block(above:lead,below:lead)
+  show figure.caption.where(kind: table): it => block(width: 100%, above: 0pt, below: 0pt, sticky: true, inset: (bottom: 4pt), it)
   set table(align:left+top,stroke:.5pt)
   show table.cell:set par(justify:false,first-line-indent:0pt,leading:2pt)
   set math.equation(numbering:if doc {n=>[(#n)]}else{n=>[(#counter(heading).get().first().#n)]})

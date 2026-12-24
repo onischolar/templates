@@ -61,7 +61,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
   show figure.where(kind:image):set block(above:pitch,below:pitch)
-  show figure.caption:c=>block(width:100%,above:lead,below:lead,sticky:c.kind==table,
+  show figure.caption:c=>block(width:100%,above:lead,below:lead,inset:(bottom:if c.kind==table{5pt}else{0pt}),sticky:c.kind==table,
     align(center,{set par(first-line-indent:0pt,leading:lead,spacing:lead);c}))
   show figure.where(kind:image):f=>context{
     let no=if f.caption!=none{numbering(f.numbering,..f.caption.counter.at(f.location()))}else{""}

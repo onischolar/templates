@@ -86,7 +86,7 @@
     new()
   }
   let tabs=figure.where(kind:table);let figs=figure.where(kind:image)
-  show tabs:set figure(supplement:[表],gap:0pt)
+  show tabs:set figure(supplement:[表],gap:6pt)
   show figs:set figure(supplement:[图],gap:4pt)
   show tabs:set figure.caption(position:top)
   set figure.caption(separator:h(1em))

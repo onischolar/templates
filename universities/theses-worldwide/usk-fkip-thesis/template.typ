@@ -175,6 +175,7 @@
     block(width:100%,sticky:c.position==top,align(if c.position==top{left}else{center},{set par(first-line-indent:0pt,leading:single,spacing:single,justify:false);if c.position==top{grid(columns:(auto,1fr),column-gutter:3pt,align:left+top,[#c.supplement #num],c.body)}else{text(size:fs,cap)}}))
   }
   show figure:set block(above:spacing,below:spacing)
+  show figure.caption.where(kind: table): it => block(width: 100%, above: 0pt, below: 0pt, sticky: true, inset: (bottom: 4pt), it)
   set table(align:left+top)
   show table.cell:set text(size:fs)
   show table.cell:set par(first-line-indent:0pt,leading:single,spacing:single,justify:false)

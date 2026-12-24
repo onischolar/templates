@@ -95,7 +95,7 @@
     block(width:100%,[#link(loc,mark(foot.at(loc).first(),loc.page()))#h(.5em)#e.note.body])
   }
   show figure.where(kind:image):set figure(supplement:[图],gap:2pt)
-  show figure.where(kind:table):set figure(supplement:[表],gap:2pt)
+  show figure.where(kind:table):set figure(supplement:[表],gap:5pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure:set block(above:5.1pt,below:5.1pt)
   set figure.caption(separator:h(.5em))

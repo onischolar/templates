@@ -163,7 +163,7 @@
   show figure.where(kind:image):set figure(supplement:[Şekil])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
-  show figure.caption:c=>block(width:100%,above:0pt,below:0pt,sticky:c.kind==table, {
+  show figure.caption:c=>block(width:100%,above:0pt,below:0pt,inset:(bottom:if c.kind==table{4pt}else{0pt}),sticky:c.kind==table, {
     set par(first-line-indent:0pt,justify:false,leading:1.65pt,spacing:1.65pt)
     align(if c.kind==table{left}else{center},[#c.supplement #c.counter.display(c.numbering). #c.body])
   })

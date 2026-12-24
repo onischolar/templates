@@ -97,6 +97,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure.caption(position:bottom)
   show figure.where(kind:image):set block(above:pitch,below:pitch)
+  show figure.caption.where(kind: table): it => block(width: 100%, above: 0pt, below: 0pt, sticky: true, inset: (bottom: 4pt), it)
   show figure.caption:c=>block(width:100%,above:0pt,below:0pt,sticky:c.kind==table,align(center,{
     set text(size:10.5pt,font:zh-sans)
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt)

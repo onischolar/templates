@@ -84,6 +84,7 @@
     c
   }))
   set figure.caption(separator:h(.7em))
+  show figure.caption.where(kind: table): it => block(width: 100%, above: 0pt, below: 0pt, sticky: true, inset: (bottom: 4pt), it)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   show figure.where(kind:table):f=>context{
     set table(align:left+top,inset:(x:2pt,y:2.5pt),stroke:(_,y)=>(bottom:if y==0{.33pt}else{none}))

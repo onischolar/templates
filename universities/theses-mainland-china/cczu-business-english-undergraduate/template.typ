@@ -123,6 +123,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:0pt)
   set figure.caption(separator:h(2em))
   set figure(gap:6pt)
+  show figure.caption.where(kind: table): it => block(width: 100%, above: 0pt, below: 0pt, sticky: true, inset: (bottom: 4pt), it)
   set table(stroke:none,inset:(x:3pt,y:3pt),align:center+horizon)
   let translated(f,txt,lang)=context{
     if txt!=[]{

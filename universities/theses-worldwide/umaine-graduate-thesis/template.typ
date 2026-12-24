@@ -141,7 +141,7 @@
  set figure.caption(separator:[. ])
  show figure.where(kind:table):set figure.caption(position:top)
  show figure.where(kind:image):set figure.caption(position:bottom)
- show figure.caption:c=>block(width:100%,sticky:c.kind==table,align(left,single(c)))
+ show figure.caption:c=>block(width:100%,inset:(bottom:if c.kind==table{4pt}else{0pt}),sticky:c.kind==table,align(left,single(c)))
  show figure.where(kind:image):f=>context{
    if f.placement==none {
      let legend=if f.caption==none {0pt}else{measure(single(f.caption.body),width:468pt).height+14pt}

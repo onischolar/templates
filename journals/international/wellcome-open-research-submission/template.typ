@@ -45,7 +45,7 @@
           if i==j {
             let last-row=if cells.len()>=n and cells.slice(cells.len()-n).all(c=>c.func()!=table.header and c.func()!=table.hline and c.func()!=table.vline){cells.slice(cells.len()-n)}else{()}
             let rows=cells.slice(0,cells.len()-last-row.len())
-            table(..fields,..rows,table.footer(repeat:false,..last-row,table.cell(colspan:n,stroke:(top:.5pt+rgb("#bbbbbb"),bottom:none,left:none,right:none),fill:none,inset:(top:f.gap,left:0pt,right:0pt,bottom:0pt),align:left+top,f.caption)))
+            table(..fields,..rows,table.footer(repeat:false,..last-row,table.cell(colspan:n,stroke:(top:.5pt+rgb("#bbbbbb"),bottom:none,left:none,right:none),fill:none,inset:(top:f.gap,left:0pt,right:0pt,bottom:5pt),align:left+top,f.caption)))
           }else{node}
         }
       })

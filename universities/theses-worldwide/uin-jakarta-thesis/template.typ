@@ -187,6 +187,7 @@
     block(width:100%,sticky:c.position==top,align(center,compact(text(size:if ug{12pt}else{10pt},cap))))
   }
   show figure:set block(above:spacing,below:spacing)
+  show figure.caption.where(kind: table): it => block(width: 100%, above: 0pt, below: 0pt, sticky: true, inset: (bottom: 4pt), it)
   set table(align:left+top)
   show table.cell:set text(size:if ug{12pt}else{10pt})
   show table.cell:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
