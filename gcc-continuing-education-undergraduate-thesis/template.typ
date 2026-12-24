@@ -125,11 +125,12 @@
  show table:set text(font:cn,size:12pt)
  show table:set par(first-line-indent:0pt,leading:7.5pt,spacing:7.5pt,justify:false)
  s("body")
- if slots.bib_entries.len()>0 {
+ if slots.at("bibliography",default:none) not in (none,[],[ ]){
   pagebreak(weak:true)
   index([参考文献],centered([参考文献]))
   v(7.5pt)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:7.5pt,entry-spacing:7.5pt)
+  slots.at("bib_manual", default: none)
+  if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:7.5pt,entry-spacing:7.5pt)}
  }
  if named and s("acknowledgements")!=[] {
   pagebreak(weak:true); index([致谢],centered([致谢]));v(7.5pt);s("acknowledgements")

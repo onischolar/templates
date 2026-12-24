@@ -1,10 +1,96 @@
 {
-"id":"zjiet-vocational-graduation-thesis",
-"name":{"zh":"浙江经贸职业技术学院毕业论文（设计）","en":"Zhejiang Institute of Economics and Trade graduation thesis"},
-"description":{"zh":"适用于浙江经贸职业技术学院理工类和文经管类专科毕业论文（设计）。","en":"For science, engineering, humanities, economics and management graduation theses at Zhejiang Institute of Economics and Trade."},
-"class":"thesis","category":"thesis","lang":"zh-CN","citationStyle":"gb-t-7714-2015-numeric",
-"reference":{"label":"浙江经贸职业技术学院教务处理工类和文经管类毕业论文2024年样张及格式说明","url":"https://jwc.zjiet.edu.cn/2060/list.htm"},
-"params":{"scheme":{"type":"string","default":"理工类","options":["理工类","文经管类"],"label":{"zh":"专业类别","en":"Discipline"}}, "advisor":{"type":"string","label":{"zh":"指导老师","en":"Adviser"}},"class_info":{"type":"string","label":{"zh":"专业班级","en":"Major and class"}},"studentid":{"type":"string","label":{"zh":"学号","en":"Student number"}},"date":{"type":"string","label":{"zh":"封面完成日期","en":"Completion date"}}},
-"review":{"privateFields":["advisor","class_info","studentid"],"privateSlots":["acknowledgements"]},
-"slotOrder":["abstract","toc","introduction","body","conclusion","bibliography","acknowledgements","appendix"]
+  "id": "zjiet-vocational-graduation-thesis",
+  "name": {
+    "zh": "浙江经贸职业技术学院毕业论文（设计）",
+    "en": "Zhejiang Institute of Economics and Trade graduation thesis"
+  },
+  "description": {
+    "zh": "适用于浙江经贸职业技术学院理工类和文经管类专科毕业论文（设计）。",
+    "en": "For science, engineering, humanities, economics and management graduation theses at Zhejiang Institute of Economics and Trade."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "浙江经贸职业技术学院教务处理工类和文经管类毕业论文2024年样张及格式说明",
+    "url": "https://jwc.zjiet.edu.cn/2060/list.htm"
+  },
+  "params": {
+    "scheme": {
+      "type": "string",
+      "default": "理工类",
+      "options": [
+        "理工类",
+        "文经管类"
+      ],
+      "label": {
+        "zh": "专业类别",
+        "en": "Discipline"
+      },
+      "setup": true,
+      "optionLabels": {
+        "理工类": {
+          "zh": "理工类",
+          "en": "Science and engineering"
+        },
+        "文经管类": {
+          "zh": "文经管类",
+          "en": "Humanities, economics and management"
+        }
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导老师",
+        "en": "Adviser"
+      },
+      "setup": true
+    },
+    "class_info": {
+      "type": "string",
+      "label": {
+        "zh": "专业班级",
+        "en": "Major and class"
+      },
+      "setup": true
+    },
+    "studentid": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面完成日期",
+        "en": "Completion date"
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "class_info",
+      "studentid"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "toc",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ]
 }

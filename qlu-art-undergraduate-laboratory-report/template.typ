@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   let m(k,private:false)={
     let a=meta.at(k,default:none)
@@ -46,11 +51,11 @@
     block(above:0pt,below:0pt,sticky:occupied,text(fill:rgb("#ff0000"),tx(label)))
     if occupied{v(8pt);x;v(12pt)}else{gap()}
   }))
-  let record=if s("body")==[] and s("bib_entries").len()==0{[]}else{
+  let record=if s("body")==[] and (slots.at("bibliography",default:none) in (none,[],[ ])){[]}else{
     s("body")
-    if s("bib_entries").len()>0{
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])){
       block(sticky:true,tx([参考文献]))
-      oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:7pt,entry-spacing:7pt)
+      manual-and-structured-bib(slots,mode:"hanging",entries:s("bib_entries"),leading:7pt,entry-spacing:7pt)
     }
   }
   part([一、实验目的和要求],m("objective"))

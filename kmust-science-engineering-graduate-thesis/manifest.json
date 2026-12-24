@@ -22,70 +22,82 @@
       "label": {
         "zh": "中图分类号",
         "en": "Chinese Library Classification"
-      }
+      },
+      "setup": true
     },
     "secrecy": {
       "type": "string",
       "label": {
-        "zh": "批准的密级；无保密要求留空",
-        "en": "Approved classification, blank when not applicable"
-      }
+        "zh": "密级",
+        "en": "Classification"
+      },
+      "description": "批准的密级，无保密要求留空。"
     },
     "udc": {
       "type": "string",
       "label": {
         "zh": "国际十进制分类号",
         "en": "Universal Decimal Classification"
-      }
+      },
+      "setup": true
     },
     "supervisor": {
       "type": "string",
       "label": {
         "zh": "指导教师姓名、职称",
         "en": "Supervisor name and academic title"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "学科专业",
         "en": "Discipline or programme"
-      }
+      },
+      "setup": true
     },
     "research": {
       "type": "string",
       "label": {
         "zh": "研究方向",
         "en": "Field of research"
-      }
+      },
+      "setup": true
     },
     "work_date": {
       "type": "string",
       "label": {
         "zh": "论文工作起止年月",
         "en": "Start and end dates of research"
-      }
+      },
+      "setup": true
     },
     "submitted": {
       "type": "string",
       "label": {
         "zh": "提交日期",
         "en": "Submission date"
-      }
+      },
+      "setup": true
     },
     "doctorate": {
       "type": "boolean",
       "label": {
-        "zh": "博士学位论文（关闭为硕士）",
-        "en": "Doctoral thesis (off for master’s)"
-      }
+        "zh": "博士学位论文",
+        "en": "Doctoral dissertation"
+      },
+      "setup": true,
+      "description": "关闭为硕士。"
     },
     "professional": {
       "type": "boolean",
       "label": {
-        "zh": "专业学位（关闭为学术学位）",
-        "en": "Professional degree (off for academic degree)"
-      }
+        "zh": "专业学位",
+        "en": "Professional degree"
+      },
+      "setup": true,
+      "description": "关闭为学术学位。"
     },
     "statement_pdf": {
       "type": "string",
@@ -114,10 +126,11 @@
     "anonymous_cover_pages": {
       "type": "number",
       "label": {
-        "zh": "学校下发的无署名送审封面 PDF 页数",
+        "zh": "匿名封面PDF页数",
         "en": "University-issued anonymized review cover PDF pages"
       },
-      "default": 1
+      "default": 1,
+      "description": "学校下发的无署名送审封面 PDF 页数"
     }
   },
   "review": {

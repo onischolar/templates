@@ -55,6 +55,6 @@
   sec([实验结果分析、讨论],"discussion")
   sec([实验结论],"conclusion")
   slots.body
-  if slots.at("bib_entries",default:()).len()>0 {heading(numbering:none,outlined:false)[参考文献];render-bib(slots.bibliography,size:10.5pt,leading:4pt,entry-spacing:4pt)}
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {heading(numbering:none,outlined:false)[参考文献];render-bib(slots.bibliography,size:10.5pt,leading:4pt,entry-spacing:4pt)}
   if s("appendix")!=none {heading(numbering:none,outlined:false)[附页];slots.appendix}
 }

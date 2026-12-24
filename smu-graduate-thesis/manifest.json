@@ -34,16 +34,18 @@
     "paper_cover": {
       "type": "boolean",
       "label": {
-        "zh": "用学校指定颜色封面纸打印（PDF 封面不铺印底色）",
+        "zh": "用学校指定颜色封面纸打印",
         "en": "Print on official colored cover stock without PDF background fill"
-      }
+      },
+      "description": "用学校指定颜色封面纸打印（PDF 封面不铺印底色）"
     },
     "title_en": {
       "type": "string",
       "label": {
         "zh": "论文英文标题",
         "en": "Thesis title in English"
-      }
+      },
+      "setup": true
     },
     "classification": {
       "type": "string",
@@ -57,70 +59,80 @@
       "label": {
         "zh": "封面 UDC 分类号",
         "en": "Universal Decimal Classification number"
-      }
+      },
+      "setup": true
     },
     "secrecy": {
       "type": "string",
       "label": {
-        "zh": "正式确定的密级（未定密留空）",
+        "zh": "正式确定的密级",
         "en": "Approved confidentiality level; leave blank if not classified"
-      }
+      },
+      "description": "未定密留空"
     },
     "archive_id": {
       "type": "string",
       "label": {
         "zh": "归档封面论文编号",
         "en": "Archive cover thesis number"
-      }
+      },
+      "setup": true
     },
     "review_id": {
       "type": "string",
       "label": {
-        "zh": "匿名评阅编号（不要填学号）",
+        "zh": "匿名评阅编号",
         "en": "Anonymous review number; do not use the student ID"
-      }
+      },
+      "description": "不要填学号"
     },
     "entry_year": {
       "type": "string",
       "label": {
         "zh": "入学年级，只填年份，如 2024",
         "en": "Entry cohort, year only, e.g. 2024"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "指导教师姓名及职称",
         "en": "Supervisor’s name and title"
-      }
+      },
+      "setup": true
     },
     "author_en": {
       "type": "string",
       "label": {
         "zh": "英文摘要的研究生姓名拼写",
         "en": "Candidate’s name romanization for the English abstract"
-      }
+      },
+      "setup": true
     },
     "advisor_en": {
       "type": "string",
       "label": {
         "zh": "英文摘要的指导教师姓名拼写",
         "en": "Supervisor’s name romanization for the English abstract"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业名称",
         "en": "Discipline or major"
-      }
+      },
+      "setup": true
     },
     "college": {
       "type": "string",
       "label": {
         "zh": "培养学院",
         "en": "Graduate college"
-      }
+      },
+      "setup": true
     },
     "funding": {
       "type": "string",
@@ -148,15 +160,17 @@
       "label": {
         "zh": "提交年月或年月日",
         "en": "Submission date, year and month or full date"
-      }
+      },
+      "setup": true
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "作者及导师已经签署的原创性声明和版权使用授权书，同一页 PDF",
+        "zh": "签署声明 PDF",
         "en": "Single PDF page with signed originality and licensing declarations"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "作者及导师已经签署的原创性声明和版权使用授权书，同一页 PDF"
     }
   },
   "review": {

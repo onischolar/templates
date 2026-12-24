@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -29,7 +30,7 @@
     v(17pt)
     for a in authors{
       front(a.name,8pt,8pt)
-      let u=a.at("affiliation",default:"")
+      let u=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup().join("; ")
       if u!=""{front(u,8pt,0pt,italic:true)}
       let email=a.at("email",default:"")
       if email!=""{front(link("mailto:"+email,email),8pt,0pt)}
@@ -95,7 +96,7 @@
     heading(numbering:none)[References]
     set text(size:9pt)
     let refs=slots.bib_entries.map(e=>e+(label: "["+str(e.index)+"]",))
-    oni-bib-default(mode:"grid",entries:refs,leading:2pt,entry-spacing:2pt)
+    {render-bib(slots.at("bib_manual", default: none),leading:2pt,entry-spacing:2pt);if refs.len()>0{oni-bib-default(mode:"grid",entries:refs,leading:2pt,entry-spacing:2pt)}}
   }
   if "appendix" in slots{
     counter(heading).update(0)

@@ -23,7 +23,7 @@
   par([#text(font:zh-sans,weight:"bold",label)#if fang{text(font:zh-fangsong,v)}else{v}])
  }
  let H(x)=block(width:100%,sticky:true,above:8pt,below:4pt,align(center,text(font:zh-sans,size:9pt,weight:"bold",x)))
- set page(paper:"a4",margin:(x:25.01mm,y:18.01mm),header:counter(footnote).update(0),footer-descent:0pt,numbering:"1",number-align:center)
+ set page(paper:"a4",margin:(x:25.01mm,y:18.01mm),header:counter(footnote).update(0),footer-descent:20pt,numbering:"1",number-align:center)
  set document(title:meta.title,author:a.map(x=>x.name))
  set text(font:(latin-serif,zh-serif).flatten(),size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt)
  set par(leading:5.1pt,spacing:5.1pt,justify:true,first-line-indent:(amount:2em,all:true))
@@ -115,9 +115,10 @@
    }
   }
  }
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[],[ ]){
   v(15.6pt);H[\[参考文献\]]
   set par(first-line-indent:0pt,hanging-indent:0pt)
+  {set text(size:9pt,top-edge:9pt,bottom-edge:0pt);set par(first-line-indent:0pt,spacing:6.1pt);(slots.at("bib_manual", default: none))}
   for (j,e) in slots.bib_entries.sorted(key:e=>e.at("order",default:e.index)).enumerate(){
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
    block(width:100%,breakable:true,below:6.1pt,{

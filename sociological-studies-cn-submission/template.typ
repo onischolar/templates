@@ -1,10 +1,11 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let named=not meta.is_blind
   let g(k)=meta.at(k,default:"")
   let face=(..latin-serif,..zh-serif)
-  let head=(..latin-serif,..zh-sans)
+  let head=zh-strong
   let size=12pt
   let gap=6pt
   let width=450pt
@@ -35,7 +36,7 @@
         block(width:100%,above:14pt,below:8pt,{
           f([姓名：],a.name)
           f([身份证号码：],x.at(0,default:""))
-          f([所属机构：],a.at("affiliation",default:""))
+          f([所属机构：],a.affiliation_list.map(u=>u.name).filter(x=>x!="").dedup().join("；"))
           f([联系电话：],x.at(1,default:""))
           f([通信地址：],x.at(2,default:""))
           f([E-mail：],a.at("email",default:""))
@@ -83,8 +84,9 @@
   slots.body
   if "appendix" in slots{heading([附录],numbering:none);slots.appendix}
   let refs=slots.at("bib_entries",default:())
-  if refs.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     heading([参考文献],numbering:none)
+    render-bib(slots.at("bib_manual",default:none),size:10.5pt,leading:5pt,entry-spacing:5pt)
     for e in refs.filter(e=>e.lang=="zh") + refs.filter(e=>e.lang!="zh"){
       block(width:100%,above:2pt,below:2pt,{
         set text(size:10.5pt)

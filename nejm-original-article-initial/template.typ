@@ -3,19 +3,8 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
-  let units-raw = meta.at("affiliations", default: ()).map(x =>
-    if repr(x).starts-with("\"") { x } else { x.name })
-  let expand(u) = {
-    if u == "" { () }
-    else if u in units-raw { (u,) }
-    else {
-      let k = units-raw.sorted(key: x => 0 - x.len()).find(x => u.starts-with(x + ", "))
-      if k == none { u.split(regex(";\\s*")).filter(x => x != "") }
-      else { (k,) + expand(u.slice(k.len() + 2)) }
-    }
-  }
-  let affiliations(a) = expand(a.at("affiliation", default: "")).dedup()
-  let units = authors.map(affiliations).flatten().dedup()
+  let affiliations(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup()
+  let units=authors.map(affiliations).flatten().dedup()
   let n(u) = str(units.position(x => x == u) + 1)
   let contacts = authors.filter(a => a.at("corresponding", default: false))
   let m(k) = meta.at(k, default: "")
@@ -42,7 +31,7 @@
   show table: set text(size: 10.5pt)
   show table: set par(leading: 10.5pt, first-line-indent: 0pt)
   set math.equation(numbering: "(1)")
-  show figure.where(kind: image): f => block(breakable: false, f)
+  show figure.where(kind: image): f => block(f)
   show regex("[!-~]{56,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
   block(sticky: true, below: 12pt, text(size: 15pt, weight: "bold", meta.title))
   if authors.len() > 0 {
@@ -81,7 +70,7 @@
     show-part("acknowledgements", [Acknowledgments])
     show-part("competing-interests", [Disclosure])
   }
-  if slots.bib_entries.len() > 0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(outlined: false)[References]
     render-bib(slots.bibliography, size: 12pt, leading: 12pt, entry-spacing: 7pt)
   }

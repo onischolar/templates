@@ -49,7 +49,6 @@
   let rr=slots.at("bib_entries",default:())
   if rr.len()>0 or has(slots.at("bibliography",default:none)){
     band("References")
-    if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:24pt,leading:lead,entry-spacing:lead)}
-    else{slots.bibliography}
+    slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:rr,hanging-indent:24pt,leading:lead,entry-spacing:lead)
   }
 }

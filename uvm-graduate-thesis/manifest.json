@@ -1,0 +1,125 @@
+{
+  "id": "uvm-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "佛蒙特大学硕博学位论文",
+    "en": "University of Vermont Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于佛蒙特大学硕士及博士学位论文。OniScholar 非官方模板。",
+    "en": "For University of Vermont master’s theses and doctoral dissertations. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "University of Vermont Graduate College Thesis/Dissertation Template and ETD Guidelines",
+    "url": "https://www.uvm.edu/graduate/academic-resources"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "options": [
+        "masters",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      },
+      "default": "masters",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "description": "Use the official full name of your degree."
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Degree month and year"
+      },
+      "setup": true,
+      "description": "Enter the month and year of your degree, separated by a comma."
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "One member per line, with degree or role where applicable. Include the advisor and chairperson.",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate College dean"
+      },
+      "setup": true
+    },
+    "copyright_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "article-citations",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary"
+  ],
+  "review": {
+    "privateFields": [
+      "defense_date",
+      "committee",
+      "dean"
+    ],
+    "privateSlots": [
+      "article-citations",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

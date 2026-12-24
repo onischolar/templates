@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -137,9 +138,9 @@
     }
    }
   }
-  if slots.bib_entries.len()>0{
+  if (slots.bibliography not in (none,[])){
    section([参考文献(References)：])
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:10.5pt,leading:9pt,entry-spacing:9pt)
+   render-bib(slots.at("bib_manual", default: none), leading: 9pt, entry-spacing: 9pt, hanging-indent: 10.5pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:10.5pt,leading:9pt,entry-spacing:9pt)}
   }
   if ok(m("figure_sources")){section([图表来源：]);rows(m("figure_sources"))}
  }

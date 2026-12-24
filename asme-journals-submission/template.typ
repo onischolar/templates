@@ -24,8 +24,8 @@
       set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
       let same=primary!=none and a.name==primary.name
       [#a.name#if same{super("*")}]
-      let aff=a.at("affiliation",default:"")
-      if aff!=""{linebreak();aff}
+      let aff=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.at("name",default:"")}).filter(x=>x!="").dedup().join("; ")
+      if aff not in ("",none){linebreak();aff}
       let addr=a.at("address",default:"")
       if addr!=""{linebreak();addr}
       let email=a.at("email",default:"")

@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta: (:), slots: (:)) = {
@@ -8,7 +9,7 @@
   let school=if blind{"****************"}else{"西北农林科技大学"}
   let work=if g("design_report")==true{"毕业设计"}else{"毕业论文"}
   let print-layout=g("print_layout")==true
-  let face=latin-serif+zh-serif;let bold=latin-serif+zh-sans
+  let face=latin-serif+zh-serif;let bold=zh-strong
   let geo=(paper:"a4",margin:(x:26mm,top:30mm,bottom:25mm))
   let leaf(c)=page(..geo,header:none,footer:none,numbering:none,c)
   let next()=pagebreak(weak:true)
@@ -183,7 +184,7 @@
       if hdr!=none and hdr.func()==table.header and not t.children.any(q=>q.func()==table.hline){
         let cols=hdr.children.len()
         let cont=table.cell(colspan:cols,inset:0pt,context if here().page()>f.location().page(){
-          centered([表 #numbering(f.numbering,..counter(tc).at(f.location()))（续）],n:10.5pt,f:face,w:"regular")
+          block(above:0pt,below:0pt,inset:(bottom:6pt),centered([表 #numbering(f.numbering,..counter(tc).at(f.location()))（续）],n:10.5pt,f:face,w:"regular"))
         })
         table(columns:(1fr,)*cols,align:t.align,inset:t.inset,stroke:none,
           table.header(cont,table.hline(stroke:1.5pt),..hdr.children,table.hline(stroke:1pt)),..t.children.slice(1),table.hline(stroke:1.5pt))
@@ -202,12 +203,13 @@
   }
   let part(h,c)={next();v(40pt);heading(h,numbering:none);c}
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     let group= ("zh","ja","en")
     let entries=group.map(k=>bib.filter(r=>r.lang==k)).flatten()+bib.filter(r=>not group.contains(r.lang))
     part([参考文献],{
       set text(size:10.5pt)
-      oni-bib-default(mode:"hanging",entries:entries,leading:5.5pt,entry-spacing:8.5pt,hanging-indent:2em)
+      {set par(first-line-indent:0pt,hanging-indent:2em,leading:5.5pt,spacing:8.5pt);slots.at("bib_manual", default: none)}
+      if entries.len()>0{oni-bib-default(mode:"hanging",entries:entries,leading:5.5pt,entry-spacing:8.5pt,hanging-indent:2em)}
     })
   }
   if "appendix" in slots{
@@ -215,8 +217,17 @@
     if not xs.any(chapter){app.update(1);zero();part([附录A],xs.join())}
     else {
       let i=0
-      for x in xs{
-        if chapter(x){i+=1;next();v(40pt);app.update(i);zero();counter(heading).update((i,0));heading([附录#numbering("A",i)#h(1em)#x.body],numbering:none)}
+      let first=xs.position(chapter)
+      for (idx,x) in xs.enumerate(){
+        if idx < first{continue}
+        if chapter(x){
+          i+=1;next();v(40pt);app.update(i);zero();counter(heading).update((i,0))
+          let prefix=if idx==first{xs.slice(0,idx)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+          let h=heading([附录#numbering("A",i)#h(1em)#x.body],numbering:none)
+          let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]}
+          prefix.join()
+        }
         else if x.func()==heading{heading(x.body,level:x.depth,numbering:"A.1")}
         else{x}
       }

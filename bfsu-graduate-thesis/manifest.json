@@ -22,28 +22,33 @@
       "label": {
         "zh": "外文题目",
         "en": "Title in the thesis foreign language"
-      }
+      },
+      "description": "中文正文时填写所学外语译题。"
     },
     "title_zh": {
       "type": "string",
       "label": {
-        "zh": "中文译题（外文正文时）",
-        "en": "Chinese title for a foreign-language thesis"
-      }
+        "zh": "中文译题",
+        "en": "Chinese title"
+      },
+      "setup": true,
+      "description": "外文正文时填写中文译题。"
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "导师",
         "en": "Supervisor"
-      }
+      },
+      "setup": true
     },
     "research_direction": {
       "type": "string",
@@ -57,56 +62,59 @@
       "label": {
         "zh": "专业",
         "en": "Program"
-      }
+      },
+      "setup": true
     },
     "department": {
       "type": "string",
       "label": {
         "zh": "系别",
         "en": "Department"
-      }
+      },
+      "setup": true
     },
     "submitted": {
       "type": "string",
       "label": {
         "zh": "年月日",
         "en": "Date on cover"
-      }
+      },
+      "setup": true
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的校方声明及授权合页 PDF",
-        "en": "Signed university declaration and permission PDF"
+        "zh": "声明授权 PDF",
+        "en": "Declaration PDF"
       },
       "kind": "asset-pdf",
-      "setup": true
+      "description": "上传已签署的校方声明及授权合页 PDF。"
     },
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校预印封面原件 PDF（不上传时只排预印封面的可填字）",
-        "en": "Official preprinted cover PDF; otherwise print only its variable fields"
+        "zh": "预印封面 PDF",
+        "en": "Preprinted cover PDF"
       },
       "kind": "asset-pdf",
-      "setup": true
+      "description": "学校预印封面原件；不上传时只排预印封面的可填字。"
     },
     "abstract_copy": {
       "type": "boolean",
       "label": {
-        "zh": "单独装订的中外文摘要（勾选后仅排摘要册）",
-        "en": "Print a separate booklet containing only the Chinese and foreign-language abstracts"
+        "zh": "摘要册",
+        "en": "Abstract volume"
       },
-      "setup": true
+      "description": "单独装订的中外文摘要（勾选后仅排摘要册）"
     },
     "backcover_pdf": {
       "type": "string",
       "kind": "asset-pdf",
-      "setup": true,
       "label": {
-        "zh": "正式封底 PDF（印制时使用）",
-        "en": "Official back cover PDF for print"
-      }
+        "zh": "正式封底 PDF",
+        "en": "Official back cover PDF"
+      },
+      "description": "印制时使用。"
     }
   },
   "review": {

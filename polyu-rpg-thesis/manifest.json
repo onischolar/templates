@@ -1,25 +1,136 @@
 {
-  "id":"polyu-rpg-thesis",
-  "name":{"zh":"香港理工大学研究型研究生学位论文","en":"Hong Kong Polytechnic University RPg Thesis"},
-  "description":{"zh": "适用于香港理工大学研究型硕士、博士及双博士学位论文。","en": "For research master’s, doctoral, and dual doctoral theses at the Hong Kong Polytechnic University."},
-  "reference":{"label":"PolyU 2026/27 RPG Handbook – Regulations on Format and Presentation","url":"https://www.polyu.edu.hk/gs/rpghandbook/ref-regulations-format-thesis/"},
-  "class":"thesis",
-  "category":"thesis",
-  "lang":"en-GB",
-  "citationStyle":"apa",
-  "params":{
-    "doctoral":{"type":"boolean","default":false,"label":{"zh":"博士学位","en":"PhD degree"}},
-    "dual_phd":{"type":"boolean","default":false,"label":{"zh":"双博士（需合作院校）","en":"Dual PhD"}},
-    "initial_submission":{"type":"boolean","default":false,"label":{"zh":"首次提交评审","en":"Initial submission for examination"}},
-    "double_spacing":{"type":"boolean","default":false,"label":{"zh":"两倍行距","en":"Double line spacing"}},
-    "transfer_in":{"type":"boolean","default":false,"label":{"zh":"转入理大博士","en":"Transfer-in doctorate"}},
-    "department":{"type":"string","label":{"zh":"学系","en":"Department"}},
-    "partner_university":{"type":"string","label":{"zh":"双博士合作院校","en":"Dual PhD partner university"}},
-    "partner_department":{"type":"string","label":{"zh":"双博士合作院校学系","en":"Dual PhD partner department"}},
-    "award_year":{"type":"string","label":{"zh":"学位授予年份","en":"Year of award"}},
-    "initial_date":{"type":"string","label":{"zh":"首次提交月和年","en":"Month and year of initial submission"}},
-    "list_figures":{"type":"boolean","default":false,"label":{"zh":"列插图目录","en":"List of Figures"}},
-    "list_tables":{"type":"boolean","default":false,"label":{"zh":"列表格目录","en":"List of Tables"}}
+  "id": "polyu-rpg-thesis",
+  "name": {
+    "zh": "香港理工大学研究型研究生学位论文",
+    "en": "Hong Kong Polytechnic University RPg Thesis"
   },
-  "review":{"privateFields":["department","partner_university","partner_department"],"privateSlots":["dedication","publications","acknowledgements","polyu-chapters","chief-supervisor","previous-university"]}
+  "description": {
+    "zh": "适用于香港理工大学研究型硕士、博士及双博士学位论文。",
+    "en": "For research master’s, doctoral, and dual doctoral theses at the Hong Kong Polytechnic University."
+  },
+  "reference": {
+    "label": "PolyU 2026/27 RPG Handbook – Regulations on Format and Presentation",
+    "url": "https://www.polyu.edu.hk/gs/rpghandbook/ref-regulations-format-thesis/"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "params": {
+    "doctoral": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "博士学位",
+        "en": "PhD degree"
+      },
+      "setup": true
+    },
+    "dual_phd": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "双博士",
+        "en": "Dual PhD"
+      },
+      "setup": true,
+      "description": "Select for a dual PhD with the partner institution."
+    },
+    "initial_submission": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "首次提交评审",
+        "en": "Initial submission for examination"
+      },
+      "setup": true
+    },
+    "double_spacing": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "两倍行距",
+        "en": "Double line spacing"
+      },
+      "setup": true
+    },
+    "transfer_in": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "转入理大博士",
+        "en": "Transfer-in doctorate"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "partner_university": {
+      "type": "string",
+      "label": {
+        "zh": "双博士合作院校",
+        "en": "Dual PhD partner university"
+      }
+    },
+    "partner_department": {
+      "type": "string",
+      "label": {
+        "zh": "双博士合作院校学系",
+        "en": "Dual PhD partner department"
+      }
+    },
+    "award_year": {
+      "type": "string",
+      "label": {
+        "zh": "学位授予年份",
+        "en": "Year of award"
+      },
+      "setup": true
+    },
+    "initial_date": {
+      "type": "string",
+      "label": {
+        "zh": "首次提交月和年",
+        "en": "Month and year of initial submission"
+      },
+      "setup": true
+    },
+    "list_figures": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "列插图目录",
+        "en": "List of Figures"
+      }
+    },
+    "list_tables": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "列表格目录",
+        "en": "List of Tables"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department",
+      "partner_university",
+      "partner_department"
+    ],
+    "privateSlots": [
+      "dedication",
+      "publications",
+      "acknowledgements",
+      "polyu-chapters",
+      "chief-supervisor",
+      "previous-university"
+    ]
+  }
 }

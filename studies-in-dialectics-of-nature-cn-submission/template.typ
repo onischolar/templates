@@ -43,6 +43,7 @@
  set footnote.entry(separator:line(length:28%,stroke:.45pt),clearance:7pt,gap:5pt,indent:0pt)
  show footnote.entry:set text(font:(latin-serif,zh-serif).flatten(),size:9pt,top-edge:9pt,bottom-edge:0pt)
  show footnote.entry:set par(leading:7.5pt,spacing:7.5pt,first-line-indent:0pt)
+ show footnote.entry:it=>pad(bottom:12pt,it)
  set heading(numbering:(..p)=>{
   let path=p.pos(); numbering(("一、","1.","（1）","（a）").at(calc.min(path.len()-1,3)),path.last())
  })
@@ -89,7 +90,7 @@
  }
  slots.body
  if present(s("appendix")){spine[附录];s("appendix")}
- if slots.bib_entries.len()>0{spine[参考文献];slots.bibliography}
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])){spine[参考文献];slots.bibliography}
  {
   set text(font:latin-serif,lang:"en")
   set par(leading:5.1pt,spacing:5.1pt,first-line-indent:0pt)

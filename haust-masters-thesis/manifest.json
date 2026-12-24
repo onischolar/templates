@@ -1,0 +1,198 @@
+{
+  "id": "haust-masters-thesis",
+  "name": {
+    "zh": "河南科技大学硕士学位论文",
+    "en": "Henan University of Science and Technology Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于河南科技大学学术和专业硕士的学位论文。",
+    "en": "For academic and professional master’s theses at Henan University of Science and Technology."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "河南科技大学研究生院：硕士学位论文格式的暂行规定",
+    "url": "https://yjsc.haust.edu.cn/info/1074/2664.htm"
+  },
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号"
+      }
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "密级"
+      },
+      "description": "非保密留空"
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "国际十进分类号 UDC"
+      }
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号"
+      },
+      "setup": true
+    },
+    "thesis_kind": {
+      "type": "string",
+      "label": {
+        "zh": "学位论文类型",
+        "en": "Thesis type"
+      },
+      "description": "封面学位论文种类（未填为硕士学位论文）"
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业（二级学科）"
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      },
+      "setup": true,
+      "description": "学位类别（例如工学硕士学位）"
+    },
+    "completion": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期（年、月）"
+      }
+    },
+    "english_title": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目"
+      },
+      "setup": true
+    },
+    "english_discipline": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业名称"
+      },
+      "setup": true
+    },
+    "english_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师英文姓名"
+      },
+      "setup": true
+    },
+    "english_names": {
+      "type": "string",
+      "label": {
+        "zh": "学位申请人英文姓名"
+      },
+      "setup": true
+    },
+    "research_type_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文类型"
+      },
+      "setup": true
+    },
+    "research_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型"
+      },
+      "options": [
+        "基础研究",
+        "应用基础研究",
+        "应用研究",
+        "研究报告",
+        "软件开发",
+        "设计报告",
+        "案例分析",
+        "调研报告",
+        "其他"
+      ],
+      "optionLabels": {
+        "基础研究": {
+          "zh": "基础研究",
+          "en": "Basic Research"
+        },
+        "应用基础研究": {
+          "zh": "应用基础研究",
+          "en": "Applied basic research"
+        },
+        "应用研究": {
+          "zh": "应用研究",
+          "en": "Applied research"
+        },
+        "研究报告": {
+          "zh": "研究报告",
+          "en": "Research report"
+        },
+        "软件开发": {
+          "zh": "软件开发",
+          "en": "Software Development"
+        },
+        "设计报告": {
+          "zh": "设计报告",
+          "en": "Design Report"
+        },
+        "案例分析": {
+          "zh": "案例分析",
+          "en": "Case analysis"
+        },
+        "调研报告": {
+          "zh": "调研报告",
+          "en": "Survey Report"
+        },
+        "其他": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "acknowledgements",
+    "publications"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "english_supervisor",
+      "english_names"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

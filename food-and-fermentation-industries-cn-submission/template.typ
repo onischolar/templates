@@ -52,7 +52,7 @@
  }
  let intro(x)=x.level==1 and x.body in ([引言],[前言],[Introduction])
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(paper:"a4",background:image(if research{"official-watermark-study.svg"}else{"official-watermark-review.svg"},width:210mm,height:297mm),margin:(x:20mm,top:29.35mm,bottom:if research{27mm}else{20mm}),header-ascent:0pt,footer-descent:0pt,header:{
+ set page(paper:"a4",background:image(if research{"official-watermark-study.svg"}else{"official-watermark-review.svg"},width:210mm,height:297mm),margin:(x:20mm,top:29.35mm,bottom:if research{35mm}else{20mm}),header-ascent:0pt,footer-descent:if research{8mm}else{0pt},header:{
   place(top+center,dy:47.5pt,tf([食品与发酵工业],10.5pt,ft:kai))
   place(top+center,dy:61.2pt,text([Food and Fermentation Industries],font:l,size:10.5pt,weight:"bold",style:"italic",top-edge:10.5pt,bottom-edge:0pt))
   place(top+center,dy:74.3pt,line(length:100%,stroke:.75pt))
@@ -129,10 +129,11 @@
  s("body")
  if not meta.is_blind and p(s("acknowledgements")){part([致谢],10.5pt,ft:black,above:7.8pt,below:5.1pt,stick:true);s("acknowledgements")}
  if p(s("appendix")){part([附录],10.5pt,ft:black,above:7.8pt,below:5.1pt,stick:true);s("appendix")}
- if slots.bib_entries.len()>0{
+ if slots.bibliography not in (none,[],[ ]){
   part([参 考 文 献],10.5pt,ft:black,w:"bold",ctr:true,above:7.8pt,below:5.1pt,stick:true)
   set text(size:9pt,font:song,top-edge:9pt,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
+  {slots.at("bib_manual", default: none)}
   for e in slots.bib_entries{
    if e.target!=none{[#metadata(none)#label(e.target)]}
    let en=if e.lang=="zh"{refs.at(e.key,default:none)}

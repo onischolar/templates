@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -61,9 +62,9 @@
   set par(first-line-indent:30pt,leading:13pt,spacing:13pt)
   copy(d("advisor_comment",private:true))
  }
- if slots.bib_entries.len()>0 {
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
   block(sticky:true,[参考文献])
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:12pt,entry-spacing:12pt)
+  ({render-bib(slots.at("bib_manual", default: none), leading:12pt, entry-spacing:12pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:12pt,entry-spacing:12pt)}})
  }
  if "appendix" in slots {slots.appendix}
 }

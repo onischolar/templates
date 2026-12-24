@@ -1,0 +1,152 @@
+{
+  "id": "securities-market-herald-cn-submission",
+  "name": {
+    "zh": "《证券市场导报》投稿稿",
+    "en": "Securities Market Herald Submission"
+  },
+  "description": {
+    "zh": "适用于《证券市场导报》的中文学术论文投稿稿，支持具名稿、匿名稿和作者信息页。",
+    "en": "For Chinese article submissions to Securities Market Herald, supporting named and anonymous manuscripts and a separate author information page."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E5%B7%A5%E4%B8%9A%E7%BB%8F%E6%B5%8E/%E4%B8%AD%E5%9B%BD%E5%B7%A5%E4%B8%9A%E7%BB%8F%E6%B5%8E.csl",
+  "reference": {
+    "label": "《证券市场导报》现行官网投稿须知与官方稿件模板，2026年5月刊样",
+    "url": "https://zqscdb.szse.cn/submission-guidelines"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "英文题名与中文题名一致。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": "填写实际分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "真实基金名称及项目编号。"
+    },
+    "bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "各作者实际姓名、学位、职务、职称、单位及研究方向。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "通信作者实际姓名及联系方式。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "详细填写所有作者的联系电话和电子邮件。"
+    },
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "投稿模式",
+        "en": "Submission mode"
+      },
+      "description": "按需要导出匿名或具名；作者信息页须关闭匿名。",
+      "default": "final",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名稿",
+          "en": "Anonymous"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named"
+        }
+      },
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      },
+      "description": "选填，不含前置破折号。"
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Document part"
+      },
+      "description": "作者信息页须选具名，独立导出供投稿系统使用。",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "author-info"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "论文稿",
+          "en": "Manuscript"
+        },
+        "author-info": {
+          "zh": "作者信息页",
+          "en": "Author information"
+        }
+      },
+      "setup": true
+    },
+    "doc_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "真实文献标识码。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "bio",
+      "corresponding",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

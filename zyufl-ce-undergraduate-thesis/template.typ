@@ -113,7 +113,7 @@
     else{""}
   }
   set page(header:none,footer-descent:0pt,
-    footer:place(bottom,dy:-68pt,context{block(width:100%,mid(text(phase(here().page()),font:latin-serif,size:9pt)))})
+    footer:place(bottom,dy:-45pt,context{block(width:100%,mid(text(phase(here().page()),font:latin-serif,size:9pt)))})
   )
   mark(fm)
   let abs(k,l,label,key,anchor,english:false)={
@@ -220,7 +220,7 @@
   set figure.caption(separator:h(1em))
   show figure.caption:set text(size:10.5pt,font:zh-sans)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
-  set table(align:center+horizon,stroke:(x,y)=>(top:if y==0{1.1pt}else if y==1{0.6pt}else{none}))
+  set table(align:center+horizon,stroke:(x,y)=>(top:if y==0{1.1pt},bottom:if y==0{0.6pt}))
   let continuation=(x,y)=>none
   show table:t=>if t.stroke==continuation{t}else{context{
     let first=here().position()
@@ -235,7 +235,7 @@
             let x=if chap==none{1}else{chap.value.idx}
             let base=if chap==none{0}else{query(tab).filter(e=>position-before(e.location().position(),chap.location().position())).len()}
             let n=counter(tab).at(f.location()).first()
-            align(right,clear(cn([续表#(x)-#(n - base)],size:10.5pt)))
+            align(right,clear(cn([续表#(x)-#(n - base)],size:10.5pt)));v(4pt)
           }
         }
       }

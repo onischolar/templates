@@ -64,14 +64,12 @@
  slots.body
  if has(s("appendix")) {s("appendix")}
  if named and has(s("acknowledgements")) {par([*致谢：*#s("acknowledgements")])}
- if slots.bib_entries.len()>0 {
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
   set text(font:song,size:9pt,top-edge:9pt,bottom-edge:0pt)
-  block(breakable:false,above:8pt,{
-   block(below:5pt,tx([参考文献：],font:zh-sans,strong:true))
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries.slice(0,1),leading:4pt,entry-spacing:4pt,hanging-indent:18pt)
-  })
-  if slots.bib_entries.len()>1 {
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries.slice(1),leading:4pt,entry-spacing:4pt,hanging-indent:18pt)
+  block(sticky:true,above:8pt,below:5pt,tx([参考文献：],font:zh-sans,strong:true))
+  {set par(first-line-indent:0pt,hanging-indent:18pt,leading:4pt,spacing:4pt);slots.at("bib_manual", default: none)}
+  if slots.bib_entries.len()>0 {
+   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4pt,entry-spacing:4pt,hanging-indent:18pt)
   }
  }
  if named and has(f("city_postcode")) {v(6pt);line(f("city_postcode"),to:end)}

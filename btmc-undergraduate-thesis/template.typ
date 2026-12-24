@@ -132,7 +132,7 @@
   counter(page).update(1)
   slots.body
   sec([结　论], use("conclusion"))
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots {
+  if slots.bibliography not in (none,[],[ ]) and "bibliography" in slots {
     sec([参考文献], {
       render-bib(slots.bibliography, size: 10.5pt, leading: 11.5pt,
         entry-spacing: 11.5pt)

@@ -22,50 +22,61 @@
       "label": {
         "zh": "专业班级",
         "en": "Major and class"
-      }
+      },
+      "setup": true
     },
     "year": {
       "type": "string",
       "label": {
-        "zh": "毕业届别（如 2027）",
-        "en": "Graduation cohort, e.g. 2027"
-      }
+        "zh": "毕业届别",
+        "en": "Graduation year"
+      },
+      "setup": true,
+      "description": "如 2027。"
     },
     "supervisor": {
       "type": "string",
       "label": {
         "zh": "校内指导教师姓名",
         "en": "On-campus supervisor"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "封面中文年月",
         "en": "Cover month and year in Chinese"
-      }
+      },
+      "setup": true
     },
     "track": {
       "type": "string",
       "label": {
-        "zh": "专业：环境设计／视觉传达设计／产品设计／数字媒体艺术／园林",
+        "zh": "专业",
         "en": "Program: 环境设计, 视觉传达设计, 产品设计, 数字媒体艺术 or 园林"
       },
-      "default": "环境设计"
+      "default": "环境设计",
+      "setup": true,
+      "description": "专业：环境设计／视觉传达设计／产品设计／数字媒体艺术／园林"
     },
     "chapter_color": {
       "type": "string",
       "label": {
-        "zh": "篇章页底色（十六进制，留空用白色）",
-        "en": "Chapter divider background hex color; leave empty for white"
-      }
+        "zh": "篇章页底色",
+        "en": "Chapter divider colour"
+      },
+      "setup": true,
+      "description": "十六进制，留空用白色。"
     },
     "back_color": {
       "type": "string",
       "label": {
-        "zh": "目录及篇章背页底色（十六进制，留空用白色）",
-        "en": "Blank verso hex color; leave empty for white"
-      }
+        "zh": "背页底色",
+        "en": "Back-page colour"
+      },
+      "setup": true,
+      "description": "目录及篇章背页底色；十六进制，留空用白色。"
     },
     "title_leaf": {
       "type": "boolean",
@@ -73,7 +84,8 @@
         "zh": "加印横版扉页",
         "en": "Print optional landscape half title"
       },
-      "default": false
+      "default": false,
+      "setup": true
     }
   },
   "review": {

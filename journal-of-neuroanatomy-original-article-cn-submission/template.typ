@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -93,6 +94,6 @@
  v(10pt)
  slots.body
  if named and "acknowledgements" in slots {line(strong[致谢],above:10pt);slots.acknowledgements}
- if slots.bib_entries.len()>0 {line(strong[参考文献],above:10pt);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt)}
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])) {line(strong[参考文献],above:10pt);({render-bib((slots.at("bib_manual", default: none)), leading:6pt, entry-spacing:6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt)}})}
  if "appendix" in slots {line(strong[附录],above:10pt);slots.appendix}
 }

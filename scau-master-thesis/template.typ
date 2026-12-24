@@ -177,7 +177,7 @@
       if row!=none and row.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=row.children.len()
         let continued=table.cell(colspan:n,inset:0pt,context if here().page() > f.location().page(){
-          cen([表 #counter(figure.where(kind:table)).at(f.location()).first()#h(1em)#f.caption.body（续表）],n:10.5pt,font:face)
+          block(width:100%,inset:(bottom:5pt),cen([表 #counter(figure.where(kind:table)).at(f.location()).first()#h(1em)#f.caption.body（续表）],n:10.5pt,font:face))
         })
         table(columns:it.columns,table.header(continued,table.hline(stroke:1.5pt),..row.children,table.hline(stroke:1pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -221,14 +221,21 @@
   }
   if "appendix" in slots{
     let app=children(slots.appendix)
-    let split=app.any(x=>x.func()==heading and x.depth==1)
+    let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
+    let k=app.position(root)
+    let split=k!=none
+    let app=if split and k>0{
+      let pre=app.slice(0,k)
+
+      (app.at(k),)+pre+app.slice(k+1)
+    }else{app}
     let idx=0
     if not split{
       idx+=1;new();[#metadata(none)<scau-app>];title([附录 A],listed:true)
       counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
     }
     for x in app{
-      if x.func()==heading and x.depth==1{
+      if root(x){
         idx+=1;new();[#metadata(none)<scau-app>]
         title([附录 #numbering("A",idx)#h(1em)#x.body],listed:true)
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)

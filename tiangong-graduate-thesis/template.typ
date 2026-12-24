@@ -176,7 +176,7 @@
     slots.body
   }
   section([结　论], s("conclusion"))
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots {
+  if slots.bibliography not in (none,[]) {
     section([参考文献], render-bib(slots.bibliography, size: 12pt, leading: 8pt, entry-spacing: 8pt))
   }
   if not blind { section([发表论文和参加科研情况], s("publications")) }

@@ -1,0 +1,128 @@
+{
+  "id": "journal-of-cufe-cn-submission",
+  "name": {
+    "zh": "《中央财经大学学报》投稿稿",
+    "en": "Journal of Central University of Finance & Economics Submission"
+  },
+  "description": {
+    "zh": "适用于《中央财经大学学报》财经理论与实证研究论文投稿。",
+    "en": "For economics, finance and management research articles submitted to Journal of Central University of Finance & Economics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《中央财经大学学报》现行投稿指南（2026-01-04官方征稿引述）",
+    "url": "https://xbbjb.cufe.edu.cn/CN/column/column6.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%A4%AE%E8%B4%A2%E7%BB%8F%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E4%B8%AD%E5%A4%AE%E8%B4%A2%E7%BB%8F%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "具名信息首页独立，匿名正文不含身份；匿名开关优先。",
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名稿",
+          "en": "Anonymous manuscript"
+        },
+        "final": {
+          "zh": "具名信息页及正文",
+          "en": "Named information page and manuscript"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "实词首字母大写。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写实际分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "编辑确认后填写，无则留空。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑确认后填写，未经分配留空。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑确认后填写，未经分配留空。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "姓名、性别、出生年月、单位、职称、研究方向；仅信息页。"
+    },
+    "contact_details": {
+      "type": "string",
+      "label": {
+        "zh": "通讯信息",
+        "en": "Contact details"
+      },
+      "description": "通信地址、邮编、电话及通讯作者；仅信息页。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目全称、课题及真实编号；仅具名信息页。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "received_date",
+      "author_bio",
+      "funding",
+      "contact_details"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

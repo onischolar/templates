@@ -1,0 +1,122 @@
+{
+  "id": "china-plastics-cn-submission",
+  "name": {
+    "zh": "中国塑料投稿",
+    "en": "China Plastics Submission"
+  },
+  "description": {
+    "zh": "适用于《中国塑料》投稿稿件。",
+    "en": "For submissions to China Plastics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%B1%B1%E4%B8%9C%E5%A4%A7%E5%AD%A6%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%89/%E5%B1%B1%E4%B8%9C%E5%A4%A7%E5%AD%A6%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%89.csl",
+  "reference": {
+    "label": "《中国塑料》稿件格式要求2027版、2026年最新参考文献著录要求",
+    "url": "https://www.plaschina.com.cn/CN/news/news10112.shtml"
+  },
+  "params": {
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      }
+    },
+    "first_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、出生年、性别、职称、主要研究方向及邮箱（若非通信作者则填需要的第一作者简介）。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "提供每位通信作者姓名、出生年、性别、职称、研究方向及邮箱。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      }
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      }
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      }
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录",
+        "en": "Translated references"
+      },
+      "description": "仅补原文确有的英文信息（无则留空，不自行翻译）；每行引用键=真实对应英文题录。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究类",
+          "en": "Research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "default": "research",
+      "setup": true,
+      "description": "综述文献标识码A，其余稿件B。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_bio",
+      "corresponding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

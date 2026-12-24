@@ -20,7 +20,7 @@
     }
     (before,after)
   }
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
   let chapter(..xs)=if xs.pos().len()==1{[第#xs.pos().first()章]}else if xs.pos().len()==5{numbering("（1）",xs.pos().last())}else{numbering("1.1",..xs.pos())}
   let cen(c,n:12pt,f:face,w:"regular")=align(center,{
     set par(first-line-indent:0pt,spacing:0pt,leading:6pt,justify:false)
@@ -108,7 +108,8 @@
     let start=query(<ncepu-body>).at(0,default:none)
     numbering(if start!=none and loc.page()>=start.location().page(){"1"}else{"I"},..counter(page).at(loc))
   }
-  let header=context {
+  let blank(p)=query(<ncepu-before-body>).zip(query(<ncepu-after-body>)).any(((a,b))=>a.location().page() < p and p < b.location().page())
+  let header=context if not blank(here().page()){
     let h=query(heading.where(level:1)).filter(j=>j.location().page()<=here().page()).at(-1,default:none)
     let top=if doctoral and calc.odd(here().page()) and h!=none{
       if h.numbering==none{h.body}else{[#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]}
@@ -116,7 +117,7 @@
     stack(dir:ttb,spacing:1pt,block(width:100%,cen(top,n:9pt)),
       line(length:100%,stroke:.8mm),line(length:100%,stroke:.45pt))
   }
-  set page(..sheet,header:header,header-ascent:10mm,footer-descent:5mm,footer:context cen(folio(here()),n:9pt),numbering:none)
+  set page(..sheet,header:header,header-ascent:10mm,footer-descent:5mm,footer:context if not blank(here().page()){cen(folio(here()),n:9pt)},numbering:none)
   set heading(numbering:chapter)
   show heading: it=>{
     let n=it.level
@@ -162,7 +163,7 @@
     }
   }
   if "symbols" in slots{title([物理量名称及符号表],slots.symbols)}
-  pagebreak(weak:true,to:"odd");counter(page).update(1);[#metadata(none)<ncepu-body>]
+  [#metadata(none)<ncepu-before-body>];pagebreak(weak:true,to:"odd");[#metadata(none)<ncepu-after-body>];counter(page).update(1);[#metadata(none)<ncepu-body>]
   counter(heading).update(0)
   set figure.caption(separator:h(1em))
   show figure.caption:set align(center)
@@ -190,7 +191,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续表）],n:10.5pt)
+          block(width:100%,inset:(bottom:5pt),cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续表）],n:10.5pt))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -210,6 +211,15 @@
   }
   let series(items,appendix:false)={
     let n=0
+    let k=items.position(root)
+    let items=if appendix{
+      if k==none{(heading([]),)+items}
+      else if k>0{
+        let pre=items.slice(0,k)
+        let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+        anchor+(items.at(k),)+pre+items.slice(k+1)
+      }else{items}
+    }else{items}
     for x in items{
       if root(x){
         if n>0 or appendix{new()};reset();n+=1
@@ -235,11 +245,11 @@
     let end-dot(c)=if c.func()==text{text(c.text.replace(regex("[.。]$"),""))}else if c.func()==[].func() and c.children.len()>0{
       let kids=c.children;kids.slice(0,kids.len() - 1).join()+end-dot(kids.last())
     }else{c}
-    title([参考文献],oni-bib-default(entries:slots.bib_entries.map(e=>(..e,body:end-dot(e.body))),leading:5pt,entry-spacing:0pt))
+    title([参考文献],{slots.at("bib_manual",default:none);oni-bib-default(entries:slots.bib_entries.map(e=>(..e,body:end-dot(e.body))),leading:5pt,entry-spacing:0pt)})
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if not xs.any(root){series((heading([]),)+xs,appendix:true)}else{series(xs,appendix:true)}
+    series(xs,appendix:true)
   }
   if "publications" in slots or "achievements-blind" in slots{
     title([攻读#degree 学位期间发表的学术论文及其它成果],if anonymous{slots.at("achievements-blind",default:[])}else{slots.publications})

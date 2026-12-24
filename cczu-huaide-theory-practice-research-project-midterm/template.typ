@@ -41,7 +41,7 @@
     hc(23pt,[课题性质]),[理论研究　（#sel("理论研究","nature")）],[实践操作　（#sel("实践操作","nature")）]))
   let field(label,k,min,bib:false)=block(width:100%,stroke:.6pt,inset:5pt,breakable:true,above:0pt,below:0pt,context {
     block(sticky:true,above:0pt,below:8pt,label)
-    let c={if k!="spending" or not b {s(k)};if bib and slots.bib_entries.len()>0 {render-bib(slots.bibliography)}}
+    let c={if k!="spending" or not b {s(k)};if bib and (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}}
     let z=measure(block(width:433pt,c)).height
     c
     if z < min {v(min - z)}
@@ -49,7 +49,7 @@
   field([目前项目进展情况（包括调研情况、资料收集等）],"body",94pt,bib:true)
   field([经费使用情况],"spending",85pt)
   field([后续研究计划],"next_steps",77pt)
-  block(width:100%,stroke:.6pt,inset:(x:5pt,y:4pt),above:0pt,below:0pt,breakable:false,{
+  block(width:100%,stroke:.6pt,inset:(x:5pt,y:4pt),above:0pt,below:0pt,breakable:false,sticky:true,{
     pad(left:232pt,grid(columns:(74pt,1fr),align:left,[填 表 人：],block(width:98pt,inset:(bottom:1pt),stroke:(bottom:.5pt),w(p("filler"),94pt)),[填表日期：],block(width:98pt,inset:(bottom:1pt),stroke:(bottom:.5pt),w(p("date"),94pt))))
   })
   v(5pt);text(size:10.5pt)[（注：表格如填写不下，可另附材料说明）]

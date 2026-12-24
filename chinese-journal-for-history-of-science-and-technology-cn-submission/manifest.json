@@ -1,0 +1,127 @@
+{
+  "id": "chinese-journal-for-history-of-science-and-technology-cn-submission",
+  "name": {
+    "zh": "《中国科技史杂志》投稿稿",
+    "en": "Chinese Journal for the History of Science and Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《中国科技史杂志》中文研究论文投稿。",
+    "en": "For Chinese-language research submissions to the Chinese Journal for the History of Science and Technology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%AE%81%E6%B3%A2%E5%A4%A7%E5%AD%A6/%E5%AE%81%E6%B3%A2%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "《中国科技史杂志》征稿简则（2024年6月修订，2026年第2期）",
+    "url": "https://zgks.cbpt.cnki.net/portal/journal/portal/client/paper/0e22f751b379852b0a3a0e73b460d0cd"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "如有副题名，请填写完整内容。"
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题名",
+        "en": "English subtitle"
+      },
+      "description": "如有英文副题名，请填写。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "按论文实际学科填写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目全称及编号，匿名稿隐藏。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "姓名、出生年、性别、籍贯、职称、学位及研究方向。匿名稿隐藏。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名及联系方式，匿名稿隐藏。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "文献著录校订",
+        "en": "Reference text corrections"
+      },
+      "description": "每行“引文键｜真实完整著录”，用于特殊档案、古籍等。"
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名审稿",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "匿名隐藏身份和基金，具名显示。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

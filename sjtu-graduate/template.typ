@@ -195,7 +195,12 @@
     }
     for part in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
       if part.func() == heading and part.at("depth", default: 1) == 1 and part.at("outlined", default: true) {
-        print-group(group, n)
+        let prefix = ()
+        if appendix and n == 0 {
+          prefix = group
+        } else {
+          print-group(group, n)
+        }
         group = ()
         pagebreak(weak: true)
         n += 1
@@ -203,7 +208,16 @@
         counter(figure.where(kind: table)).update(0)
         counter(math.equation).update(0)
         part
+        if prefix.len() > 0 { print-group(prefix, n) }
       } else { group.push(part) }
+    }
+    if appendix and n == 0 and group.len() > 0 {
+      pagebreak(weak: true)
+      counter(figure.where(kind: image)).update(0)
+      counter(figure.where(kind: table)).update(0)
+      counter(math.equation).update(0)
+      heading(depth: 1, [])
+      n = 1
     }
     print-group(group, n)
   }
@@ -213,10 +227,11 @@
     heading(numbering: none, label)
     body
   }
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
     section([参考文献],{
       set text(size:10.5pt)
       set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
+      slots.at("bib_manual", default: none)
       for e in slots.bib_entries{
         block(width:100%,breakable:true,below:5.5pt,{
           if e.target!=none{[#metadata(none)#label(e.target)]}

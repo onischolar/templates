@@ -1,0 +1,87 @@
+{
+  "id": "plating-and-finishing-cn-submission",
+  "name": {
+    "zh": "电镀与精饰投稿稿",
+    "en": "Plating and Finishing Submission"
+  },
+  "description": {
+    "zh": "适用于《电镀与精饰》中文论文与综述投稿，含中英文摘要、作者单位及首页基金和作者简介。",
+    "en": "Chinese research and review submissions to Plating and Finishing with bilingual abstracts, affiliations and first-page notes."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "《电镀与精饰》官方投稿须知及2026年刊目",
+    "url": "https://dyji.cbpt.cnki.net/EditorE2N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "仅填有正式编号的项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、出生年、性别、民族、籍贯、职称、学位。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、实际详细通信地址、电话及邮箱。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference correction"
+      },
+      "description": "每行引用键=完整真实题录，不含编号。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写准确的分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写准确文献标识码。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -130,7 +130,7 @@
    room(530pt,{
     for (title,k) in items {block(sticky:true,above:5pt,below:3pt,title);s(k)}
     block(sticky:true,above:5pt,[6.参考文献：开展本课题研究的主要中外参考文献。])
-    if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}
    })
  })
  pagebreak(weak:true)

@@ -23,7 +23,7 @@
   let gridfields(xs)=align(center,block(width:83%,grid(columns:(83pt,1fr),column-gutter:12pt,row-gutter:13pt,align:left+top,
     ..xs.map(((k,v))=>(text(k,font:s,size:16pt),
       block(width:100%,inset:(bottom:2pt),stroke:(bottom:.5pt),text(v,size:16pt,font:s)))).flatten())))
-  let fol(form,shift:0pt)=context align(center,move(dx:shift,text(counter(page).display(form),font:latin-serif,size:10.5pt)))
+  let fol(form,shift:0pt,down:0pt)=context align(center,move(dx:shift,dy:down,text(counter(page).display(form),font:latin-serif,size:10.5pt)))
   let section(t,above:0pt,below:15.75pt)={
     show heading:it=>block(width:100%,sticky:true,inset:(top:above),below:below,cent(it.body,n:15pt,f:hei,w:"bold"))
     heading(t,numbering:none,outlined:true)
@@ -96,7 +96,7 @@
     }
     br()
   }
-  set page(..body-conf,footer:fol("1",shift:-(27.25mm - 7.36mm)/2),footer-descent:1pt)
+  set page(..body-conf,footer:fol("1",shift:-(27.25mm - 7.36mm)/2,down:22.5pt),footer-descent:1pt)
   counter(page).update(1);[#metadata(none)<sxu-cont-body>];counter(heading).update(0)
   set heading(numbering:chno)
   show heading:it=>{
@@ -142,14 +142,18 @@
     let roots=xs.filter(x=>x.func()==heading and x.depth==1)
     if roots.len()==0{section([附录])}
     let n=0
-    for x in xs{
+    let first=xs.position(x=>x.func()==heading and x.depth==1)
+    for (idx,x) in xs.enumerate(){
+      if first!=none and idx < first{continue}
       if x.func()==heading and x.depth==1{
         if n>0{br()}
         n+=1
+        let prefix=if idx==first{xs.slice(0,idx)}else{()}
+        if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
         let label=if roots.len()==1{[附录　#x.body]}else{[附录 #numbering("A",n)　#x.body]}
         let t=section(label)
         let lab=x.at("label",default:none)
-        if lab==none{t}else{[#t#lab]}
+        if lab==none{t}else{[#t#lab]};prefix.join()
       }else{x}
     }
   }

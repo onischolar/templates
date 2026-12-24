@@ -3,18 +3,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
-  let units-raw = meta.at("affiliations", default: ()).map(x =>
-    if repr(x).starts-with("\"") { x } else { x.name })
-  let expand(u) = {
-    if u == "" { () }
-    else if u in units-raw { (u,) }
-    else {
-      let k = units-raw.sorted(key: x => 0 - x.len()).find(x => u.starts-with(x + ", "))
-      if k == none { u.split(regex(";\\s*")).filter(x => x != "") }
-      else { (k,) + expand(u.slice(k.len() + 2)) }
-    }
-  }
-  let affiliations(a) = expand(a.at("affiliation", default: "")).dedup()
+  let affiliations(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
   let units = authors.map(affiliations).flatten().dedup()
   let n(u) = str(units.position(x => x == u) + 1)
   let contacts = authors.filter(a => a.at("corresponding", default: false))
@@ -53,12 +42,12 @@
   show figure.where(kind: image): set figure(supplement: [FIG.])
   set figure.caption(separator: [. ])
   show figure.caption.where(kind:table): set align(left)
-  show figure.caption.where(kind:table): it => block(width:100%,it)
+  show figure.caption.where(kind:table): it => block(width:100%,sticky:true,it)
   show figure.caption: set text(size: 10pt)
   show figure.caption: set par(first-line-indent: 0pt, justify: true, leading: 5pt)
   set table(inset: (x: 3pt, y: 3pt))
   show table: set text(size: 10pt)
-  show figure.where(kind: image): f => block(breakable: false, f)
+  show figure.where(kind: image): f => f
   show regex("[!-~]{53,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
   let supplement-only = meta.at("supplement_only", default: false)
   let named = {
@@ -116,7 +105,7 @@
       set heading(numbering: none)
       slots.appendix
     }
-    if slots.bib_entries.len() > 0 {
+    if slots.at("bibliography",default:none) not in (none,[]) {
       render-bib(slots.bibliography, size: 12pt, leading: 6pt, entry-spacing: 4pt)
     }
   }

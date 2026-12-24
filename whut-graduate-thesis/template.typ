@@ -196,7 +196,12 @@
   if not blind and "publications" in slots{section([科研成果目录],slots.publications)}
   if "appendix" in slots{
     let x=nodes(slots.appendix)
-    if x.any(root){sequence(x,appendix:true)}else{section([附录],slots.appendix)}
+    let k=x.position(root)
+    if k==none{section([附录],slots.appendix)}else{
+      let last=x.slice(0,k).enumerate().filter(((_,e))=>e not in ([],[ ]) and e.func()!=parbreak).map(e=>e.first()).last(default:none)
+      let at=if last!=none and x.at(last).func()==(context []).func(){last}else{k}
+      sequence(x.slice(at,k)+(x.at(k),)+x.slice(0,at)+x.slice(k+1),appendix:true)
+    }
   }
   if not blind and g("spine")==true{
     page(width:25mm,height:297mm,margin:(x:2mm,y:55mm),header:none,footer:none,numbering:none,{

@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -80,12 +80,16 @@
  if named and ok(s("acknowledgements")){sec([ACKNOWLEDGEMENT]);s("acknowledgements")}
  if ok(s("appendix")){sec([APPENDIX]);s("appendix")}
  let bib=slots.at("bib_entries",default:())
- if bib.len()>0{
+ let manual=slots.at("bib_manual",default:none)
+ if bib.len()>0 or ok(manual){
   B([#h(8.5pt)#T([REFERENCES],z:9pt,track:1.8pt)],above:13.14pt,below:4.6pt,sticky:true)
   line(length:100%,stroke:.4pt)
   block(inset:(left:9.22pt),above:7.8pt,{
    set text(size:9pt,top-edge:9pt)
-   oni-bib-default(mode:"grid",entries:bib,hanging-indent:14.71pt,leading:2pt,entry-spacing:3.99pt)
+   manual
+   if bib.len()>0 {
+    oni-bib-default(mode:"grid",entries:bib,hanging-indent:14.71pt,leading:2pt,entry-spacing:3.99pt)
+   }
   })
  }
  if authors.len()>0{

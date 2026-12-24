@@ -4,17 +4,8 @@
   show:oni-academic-defaults
   let blind=meta.is_blind; let get(k)=meta.at(k,default:"")
   let authors=if blind{()}else{meta.authors}
-  let registry=meta.at("affiliations",default:()); let localized=registry.filter(a=>not repr(a).starts-with("\""))
-  let had=registry.map(a=>if repr(a).starts-with("\""){a}else{a.at("name",default:"")}).filter(x=>x!="")
-  let split-units(s)={
-    if s==""{()}
-    else if s in had{(s,)}
-    else {
-      let first=had.sorted(key:x=>0-x.len()).find(x=>s.starts-with(x+", "))
-      if first==none{s.split("\n").filter(x=>x!="")}else{(first,)+split-units(s.slice(first.len() + 2))}
-    }
-  }
-  let blocks(a)=split-units(a.at("affiliation",default:""))
+  let localized=authors.map(a=>a.at("affiliation_list",default:())).flatten()
+  let blocks(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(v=>v not in ("",none)).dedup()
   let units=authors.map(blocks).flatten().dedup()
   let face=zh-serif; let fmt(c,s:10.5pt,f:face,w:"regular")=text([#c],size:s,font:f,weight:w)
   let clear(body)=block(width:100%,{set par(first-line-indent:0pt,spacing:0pt);body})
@@ -40,8 +31,7 @@
       for (i,u) in units.enumerate(){
         let line-en=if en{
           let reg=localized.find(a=>a.at("name",default:"")==u and a.at("name_en",default:"")!="")
-          let alt=names.find(a=>blocks(a)==(u,) and a.at("affiliation_en",default:"")!="")
-          if reg!=none{reg.name_en}else if alt!=none{alt.affiliation_en}else{""}
+          if reg!=none{reg.name_en}else{""}
         }else{u}
         if line-en!=""{
           let mark=if units.len()>1{str(i + 1)+". "}else{""}
@@ -90,12 +80,13 @@
     f
   }
   show figure.where(kind:table):f=>context{
+    let token=("ssi-table-start",f.location());show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     let c=f.body.at("children",default:()); let n=if f.caption!=none and f.numbering!=none{f.caption.counter.display(f.numbering)}else{[]}
     show table:t=>{
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let num=h.children.len()
-        let repeat=table.cell(colspan:num,inset:0pt,context if here().page()>f.location().page(){ctr([续表 #n])})
+        let repeat=table.cell(colspan:num,inset:0pt,context{let anchor=query(metadata).find(x=>x.value==token);if anchor!=none and here().page()>anchor.location().page(){ctr([续表 #n]);v(4pt)}})
         block(breakable:t.children.len()>num*7,table(columns:(1fr,)*num,align:t.align,table.header(repeat,table.hline(stroke:.8pt),..h.children,table.hline(stroke:.5pt)),
           ..t.children.slice(1),table.hline(stroke:.8pt)))
       }else{t}

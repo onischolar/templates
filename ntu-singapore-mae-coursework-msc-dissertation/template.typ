@@ -22,7 +22,7 @@
   })
   set document(title:meta.title,author:names)
   page(..sheet,footer:none,{
-    align(center,image("ntu-singapore-cover-logo.png",width:110mm));v(1fr)
+    align(center,image("ntu-singapore-cover-logo.png",width:110mm,alt:"Nanyang Technological University, Singapore"));v(1fr)
     cen(upper(meta.title),s:19pt,f:latin-sans,w:"bold",step:11pt);v(1fr)
     if not blind and names.len()>0{cen(upper(names.join(", ")),s:16pt,f:latin-sans,w:"bold")}
     v(12pt);cen([SCHOOL OF MECHANICAL AND AEROSPACE ENGINEERING],s:12pt,f:latin-sans)
@@ -135,9 +135,19 @@
   if q("appendix"){
     let a=0
     let items=nodes(slots.appendix)
-    if not items.any(root){front([Appendix A]);a+=1;reset()}
-    for x in items{
-      if root(x){a+=1;front([Appendix #numbering("A",a)#h(.5em)#x.body]);reset()}
+    let k=items.position(root)
+    let prefix=if k==none{()}else{items.slice(0,k)}
+    if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+    if k==none{front([Appendix A]);a+=1;reset()}
+    for x in items.slice(if k==none{0}else{k}){
+      if root(x){a+=1;front([Appendix #numbering("A",a)#h(.5em)#x.body]);reset()
+        if a==1{
+          let key=numbering("A",a)
+          set figure(numbering:k=>[#key.#k])
+          set math.equation(numbering:k=>[(#key.#k)],number-align:right)
+          prefix.join()
+        }
+      }
       else{
         let key=numbering("A",calc.max(1,a))
         set figure(numbering:k=>[#key.#k])

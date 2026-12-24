@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -152,7 +153,7 @@
  show table:set text(font:f,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
  show table:set par(first-line-indent:0pt,justify:false,leading:9.5pt,spacing:9.5pt)
  let clear-stroke=(x,y)=>none
- set table(stroke:(x,y)=>(top:if y==0 {1pt}else if y==1 {.5pt}else{none}),inset:(x:5pt,y:4pt),align:center)
+ set table(stroke:(x,y)=>(top:if y==0 {1pt}else{none},bottom:if y==0 {.5pt}else{none}),inset:(x:5pt,y:4pt),align:center)
  show table:it=>if it.stroke==clear-stroke {it}else{context {
   let first=here().page()
   let start=here().position().y
@@ -165,7 +166,7 @@
      let ff=query(figure.where(kind:table)).filter(x=>x.location().page() < first or (x.location().page()==first and x.location().position().y <= start))
      if ff.len()>0 {
       let f=ff.last()
-      align(right,[续表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))])
+      block(width:100%,inset:(bottom:5pt),align(right,[续表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))]))
      }
     }
    }
@@ -174,10 +175,15 @@
   }
  }}
  s("body")
- if slots.bib_entries.len()>0 {
+ if slots.bibliography not in (none,[],[ ]) {
   heading(level:1,numbering:none,[参考文献])
   set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:9.5pt,entry-spacing:9.5pt)
+  {
+    slots.at("bib_manual", default: none)
+    if slots.bib_entries.len()>0 {
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:9.5pt,entry-spacing:9.5pt)
+    }
+  }
  }
  if named and s("acknowledgements")!=[] {heading(level:1,numbering:none,[致谢]);s("acknowledgements")}
  if s("appendix")!=[] {heading(level:1,numbering:none,[附录]);s("appendix")}

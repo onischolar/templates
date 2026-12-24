@@ -102,7 +102,7 @@
   h([二、研究成果（500字）])
   frame({
    room(282pt,{block(sticky:true,[1．成果形式（研究报告为必备）]);sec("forms")})
-   room(219pt,{block(sticky:true,[2．成果的主要观点与内容，实践效果或应用情况，社会影响等]);sec("body");if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}})
+   room(219pt,{block(sticky:true,[2．成果的主要观点与内容，实践效果或应用情况，社会影响等]);sec("body");if slots.at("bibliography",default:none) not in (none,[],[ ]) {render-bib(slots.bibliography)}})
    room(133pt,{block(sticky:true,[3.是否符合免结题答辩条件]);if not b {sec("exemption")}})
   })
   if not b {

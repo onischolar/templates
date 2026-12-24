@@ -50,7 +50,7 @@
     let data=([选题依据],[文献综述],[研究内容],[研究对象与研究方法],[研究重点],[研究特色与创新点],[研究假设及预期结果],[研究步骤与工作计划],[经费预算])
     if not keys.any(k=>s(k)!=none) and s("body")!=none {line(1,[选题依据],s("body"))}
     for index in range(7) {line(index+1,data.at(index),s(keys.at(index)))}
-    if slots.at("bib_entries",default:()).len()>0 {
+    if slots.at("bibliography",default:none) not in (none,[]) {
       line(8,[主要参考文献],render-bib(slots.bibliography,size:10.5pt,leading:8pt,entry-spacing:8pt))
     }
     line(9,data.at(7),s("schedule"))

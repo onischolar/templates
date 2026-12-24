@@ -8,7 +8,7 @@
   let s(k)=slots.at(k,default:[])
   let face=latin-serif
   let box-width=7in
-  let units(a)=a.at("affiliation",default:"").split(regex("[;；]")).filter(x=>x!="").dedup()
+  let units(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(x=>x!="").dedup()
   let names=people.map(units).flatten().dedup()
   let n(a)=units(a).map(u=>str(names.position(v=>u==v)+1)).join(",")
   let center-line(body,size,weight:"regular",gap:2pt)=block(width:100%,{
@@ -109,7 +109,7 @@
   let ai=meta.at("ai_statement",default:"")
   if ai!=""{heading[Declaration of Generative AI Use];ai;parbreak()}
   if not blind and s("acknowledgements")!=[]{heading[Acknowledgments];s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading[References]
     render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt,hanging-indent:9pt)
   }

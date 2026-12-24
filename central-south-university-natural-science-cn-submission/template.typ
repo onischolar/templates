@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))=context{
   let blind=meta.is_blind
@@ -9,8 +10,10 @@
   let serif=latin-serif
   let hei=latin-sans.slice(0,-2)+zh-sans
   let kai=zh-kai
-  let units(a,k)=a.at(k,default:"").split(regex("[;；]")).filter(x=>x!="")
-  let uni=people.map(a=>units(a,"affiliation")).flatten().dedup()
+  let units(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="").dedup()
+  let uni=people.map(units).flatten().dedup()
+  let registry=people.map(a=>a.affiliation_list).flatten()
+  let translated(u)=registry.find(a=>a.name==u and a.at("name_en",default:"")!="")
   let middle(c,font:face,fs:9pt,weight:"regular",lead:7pt)=block(width:100%,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
     align(center,text(c,font:font,size:fs,weight:weight,top-edge:1em,bottom-edge:0pt))
@@ -21,14 +24,12 @@
     if valid.len()>0{
       let fn=if en{serif}else{kai}
       middle(valid.map(a=>{
-        let ns=units(a,"affiliation").dedup().map(x=>uni.position(u=>u==x)).filter(i=>i!=none).map(i=>str(i + 1))
+        let ns=units(a).filter(u=>not en or translated(u)!=none).map(x=>uni.position(u=>u==x)).filter(i=>i!=none).map(i=>str(i + 1))
         [#a.at(nkey)#if ns.len()>0{super(ns.join(","))}]
       }).join(if en{", "}else{"，"}),font:fn,fs:if en{10.5pt}else{14pt},lead:4.1pt)
       let lines=uni.enumerate().map(((i,u))=>{
-        let e=if en{people.map(a=>{
-          let k=units(a,"affiliation").position(v=>v==u)
-          if k==none{""}else{units(a,"affiliation_en").at(k,default:"")}
-        }).find(t=>t!="")}else{u}
+        let t=translated(u)
+        let e=if en{if t==none{""}else{t.name_en}}else{u}
         if e not in (none,""){[#if uni.len()>0{[#(i + 1)#if en{[. ]}else{[．]}]}#e]}
       }).filter(v=>v!=none)
       if lines.len()>0{v(5.65pt);middle([#if en{[(#lines.join("; "))]}else{[（#lines.join("；")）]}],
@@ -135,8 +136,9 @@
   show heading.where(level:1):it=>if it.body in ([绪论],[引言],[Introduction]){counter(heading).update(0)}else{it}
   slots.body
   if not blind and s("acknowledgements")!=[]{middle([致谢],font:hei,fs:14pt,weight:"bold");s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading([参考文献],numbering:none)
+    render-bib(slots.at("bib_manual",default:none), size:9pt, leading:5pt, entry-spacing:5pt, hanging-indent:6.3mm)
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:5pt,{
         set text(font:face,size:9pt,top-edge:1em,bottom-edge:0pt)

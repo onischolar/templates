@@ -197,7 +197,7 @@
       if h!=none and h.func()==table.header and not it.children.any(c=>c.func()==table.hline){
         let n=h.children.len()
         let continued=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){
-          line([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],size:12pt,below:3pt)
+          block(inset:(bottom:5pt),line([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],size:12pt,below:3pt))
         })
         table(columns:it.columns,rows:it.rows,inset:it.inset,align:it.align,stroke:none,
           table.header(continued,table.hline(stroke:1pt),..h.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1pt))
@@ -226,7 +226,7 @@
   let end(name,c,outlined:true)={
     new();heading(name,numbering:none,outlined:outlined);c
   }
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{end([参考文献],render-bib(slots.bibliography,size:12pt))}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) and "bibliography" in slots{end([参考文献],render-bib(slots.bibliography,size:12pt))}
   if "appendix" in slots{
     let k=counter("scnu-app")
     end([附　录],{

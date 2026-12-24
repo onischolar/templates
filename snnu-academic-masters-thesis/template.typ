@@ -6,13 +6,13 @@
   let auth = if blind {()} else {meta.authors.map(a => a.name)}
   let private(k) = if blind {""} else {g(k)}
   let face = latin-serif + zh-serif
-  let hei = latin-serif + zh-sans
-  let kai = latin-serif + zh-kai
+  let hei = zh-strong
+  let kai = zh-kai
   let geo = (paper: "a4", margin: (x:30mm, top:36mm, bottom:25mm))
   let leaf(c, fill:white) = page(..geo, fill:fill, numbering:none, header:none, footer:none, c)
   let nxt() = pagebreak(weak:true)
   let nodes(c) = if c.func()==[].func() {c.children} else {(c,)}
-  let chapter(c) = c.func()==heading and c.depth==1
+  let chapter(c) = c.func()==heading and c.at("depth",default:c.at("level",default:1))==1
   let body = nodes(slots.body)
   let txt(c, n:12pt, f:face, w:"regular") = text(c, size:n, font:f, weight:w, top-edge:1em, bottom-edge:0pt)
   let title(c,n:16pt,f:hei,w:"bold") = block(width:100%, sticky:true, {
@@ -126,7 +126,7 @@
       if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let cells=head.children
         let again=table.cell(colspan:cells.len(),inset:0pt,context if here().page()>f.location().page(){
-          title([表#numbering(f.numbering,..counter(tbls).at(f.location()))（续）],n:10.5pt,f:face,w:"regular")
+          block(width:100%,inset:(bottom:5pt),title([表#numbering(f.numbering,..counter(tbls).at(f.location()))（续）],n:10.5pt,f:face,w:"regular"))
         })
         table(columns:t.columns,align:t.align,inset:t.inset,stroke:none,
           table.header(again,table.hline(stroke:1pt),..cells,table.hline(stroke:.6pt)),..t.children.slice(1),table.hline(stroke:1pt))
@@ -149,11 +149,17 @@
   }
   let part(h,c)={nxt();heading(h,numbering:none);c}
   if "conclusion" in slots {part([结论],slots.conclusion)}
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots {
+  if slots.bibliography not in (none,[],[ ]) and "bibliography" in slots {
     part([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:9.5pt,entry-spacing:9.5pt))
   }
   if "appendix" in slots {
     let items=nodes(slots.appendix)
+    let k=items.position(chapter)
+    if k!=none and k>0{
+      let pre=items.slice(0,k)
+      let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+      items=anchor+(items.at(k),)+pre+items.slice(k+1)
+    }
     if not items.any(chapter){part([附录A],items.join())}
     else {
       let i=0

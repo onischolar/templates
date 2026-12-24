@@ -1,10 +1,16 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -116,7 +122,7 @@
  }
  slots.body
  if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
- if slots.bib_entries.len()>0 {section[参考文献];oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)}
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])) {section[参考文献];manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)}
  if "appendix" in slots {section[附录];slots.appendix}
  if named {
    if au.len()>1 {row([作者贡献说明：],val("contributions"))}

@@ -8,7 +8,7 @@
   let sans=zh-sans+latin-serif
   let sheet=(paper:"a4",margin:(x:25mm,y:25mm))
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and (x.fields().at("level",default:auto)==1 or (x.fields().at("level",default:auto)==auto and x.fields().at("depth",default:1)==1))
   let new()=pagebreak(weak:true)
   let chapter(..xs)=if xs.pos().len()==1{[第#numbering("一",xs.pos().first())章]}else{numbering("1.1",..xs.pos())}
   let cen(c,n:16pt,f:sans,w:"bold")=align(center,{
@@ -103,7 +103,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt)
+          block(inset:(bottom:5pt),cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -150,7 +150,13 @@
   if not blind and "acknowledgements" in slots{tail([致　　谢],slots.acknowledgements)}
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},appendix:true)
+    let first=xs.position(root)
+    if first==none{series((heading([]),)+xs,appendix:true)}
+    else{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      series((xs.at(first),)+intro+xs.slice(first+1),appendix:true)
+    }
   }
   for (key,label) in (("foreign-source",[外文资料]),("translation",[外 文 译 文]),("proposal",[开题报告]),
     ("midterm",[中期进展情况检查表]),("supervisor-record",[教师指导毕业设计（论文）记录表])){

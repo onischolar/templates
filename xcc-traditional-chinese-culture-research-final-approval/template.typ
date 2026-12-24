@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -45,6 +45,13 @@
  set document(title:meta.title,author:authors.map(n))
  set text(font:zh-serif,size:14pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)
  set par(leading:10pt,spacing:10pt)
+ show footnote.entry: it=>pad(bottom:12pt,it)
+ show figure.where(kind:"proof"):set block(above:5pt,below:5pt)
+ show figure.where(kind:"algorithm"): it=>block(above:6pt,below:6pt,{
+  show line:rule=>block(above:3pt,below:3pt,rule)
+  it
+ })
+ show raw.where(block:true):set block(above:5pt,below:5pt)
  set page(paper:"a4",margin:(left:71pt,right:58pt,top:75pt,bottom:74pt),footer-descent:2%,footer:context {
   let num=counter(page).get().first()
   if num > 0 {align(center,text(font:latin-serif,size:10pt,str(num)))}
@@ -130,7 +137,7 @@
  F({
   block(sticky:true,below:5pt,[要内容提示：1.项目预期研究计划的执行情况；2.成果研究内容及方法的创新程度、突出特色和主要建树；3.成果的学术价值和应用价值，以及社会影响和效益；4.成果存在的不足或欠缺，尚需深入研究的问题等。2000字左右。])
   optional(285pt,450pt,slot("body"))
-  if slots.bib_entries.len() > 0{render-bib(slots.bibliography)}
+  if slots.at("bibliography",default:none) not in (none,[]){render-bib(slots.bibliography)}
   slot("appendix")
  })
  H[四、经费决算表（各项支出均须填写细目）]

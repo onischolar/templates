@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let pledge=("一、本人自愿申报重庆市教育科学规划课题，认可填写的《重庆市教育科学规划课题申报书》（以下简称为《课题申报书》）为有约束力协议，承诺对填写的《课题申报书》所涉及各项内容的真实性负责，保证没有知识产权争议；同意重庆市教育科学规划领导小组办公室有权使用《课题申报书》所有数据和资料；课题申报如获准立项,在研究中接受重庆市教育科学规划领导小组办公室及其委托部门的管理，并信守如下承诺：",
@@ -164,7 +165,7 @@
  pane(designs,{
   if ok(s("abstract")){s("abstract")}
   slots.body
-  if slots.bib_entries.len() > 0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){({render-bib((slots.at("bib_manual", default: none)));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}})}
  },462pt)
  notice(design-notes)
  br()

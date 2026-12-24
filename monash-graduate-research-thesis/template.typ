@@ -23,6 +23,7 @@
       v(5pt)
       block({
         show image: set image(width: auto, height: 9mm, fit: "contain")
+        show image.where(alt: none): set image(alt: if key == "student-signature" { "Student signature" } else { "Main supervisor signature" })
         contents(slots.at(key))
       })
     }
@@ -40,10 +41,10 @@
     is made in the text of the thesis.]
   set document(title: meta.title, author: names)
   set page(paper: "a4", margin: 20mm, footer: align(right, context text(size: 11pt)[Page | #counter(page).display("1")]))
-  set text(font: latin-sans + zh-serif, size: 12pt, top-edge: 1em, bottom-edge: 0pt, lang: meta.lang_code)
+  set text(font: latin-sans.slice(0, 3) + zh-serif, size: 12pt, top-edge: 1em, bottom-edge: 0pt, lang: meta.lang_code)
   set par(leading: 1.8pt, spacing: 13.8pt)
   align(center, {
-    image("monash-logo.jpg", width: 100%)
+    image("monash-logo.jpg", width: 100%, alt: "Monash University logo and wordmark")
     v(.55fr)
     block(text(size: 14pt, meta.title))
     if names.len() > 0 {
@@ -130,6 +131,7 @@
   set text(font: latin-serif + zh-serif)
   set par(leading: 6pt, spacing: 8pt)
   slots.body
-  if "bibliography" in slots { part("References", render-bib(slots.bibliography)) }
+  let has(c)=if c in (none,[],[ ]){false}else if c.has("children"){c.children.any(has)}else if c.func() in (metadata,parbreak,(context []).func()){false}else if c.has("text"){c.text.match(regex("\\S"))!=none}else{true}
+  if slots.at("bib_entries",default:()).len()>0 or has(slots.at("bibliography",default:none)) { part("References", render-bib(slots.bibliography)) }
   if "appendix" in slots { part("Appendices", slots.appendix) }
 }

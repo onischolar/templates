@@ -28,7 +28,7 @@
     }
     (before,after)
   }
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and {let lv=x.fields().at("level",default:auto);if lv==auto{x.fields().at("depth",default:1)==1}else{lv==1}}
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let cen(body,n:12pt,font:face,w:"regular")=align(center,{
     set par(first-line-indent:0pt,spacing:0pt,leading:4pt,justify:false)
@@ -200,7 +200,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,font:face)
+          block(above:0pt,below:0pt,inset:(bottom:6pt),cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,font:face))
         })
         table(columns:(1fr,)*n,
           table.header(repeat,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:1pt)),
@@ -221,16 +221,21 @@
   }
   let series(items,appendix:false)={
     let n=0
-    for x in items{
+    let first=if appendix{items.position(root)}else{none}
+    for (idx,x) in items.enumerate(){
+      if first!=none and idx < first{continue}
       if root(x){
         next();reset()
         let intro=not appendix and n==0 and x.body in ([前言],[绪论],[前　言],[绪　论])
         if not intro{n+=1}
         if appendix{
+          let prefix=if idx==first{items.slice(0,idx)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           let h=heading([附录#if items.filter(root).len()>1{[ #n]}　#x.body],numbering:none)
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))
+          {set heading(numbering:(..xs)=>numbering("A.1",..xs.pos()));set figure(numbering:k=>numbering("A-1",n,k));show figure.where(kind:image):set figure(supplement:[附图]);show figure.where(kind:table):set figure(supplement:[附表]);set math.equation(numbering:k=>[（#numbering("A-1",n,k)）]);prefix.join()}
         }else if intro{
           let h=heading(x.body,numbering:none)
           let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]}

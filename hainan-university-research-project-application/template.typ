@@ -92,7 +92,7 @@
  frame([2. 国内外研究现状分析],s("status-review"),min:161pt,border:false)
  frame([3. 主要参考文献及出处],{
    if yes(s("references")){s("references")}
-   if slots.bib_entries.len()>0 {oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+   if slots.bibliography not in (none,[],[ ]) {{slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}}
  },min:177pt,border:false)
  })
  v(5pt);tx(10.5pt,[注：不够可加页，下同。])

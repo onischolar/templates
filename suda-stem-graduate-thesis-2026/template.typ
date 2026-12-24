@@ -172,14 +172,15 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:table): f=>{
+  show figure.where(kind:table): f=>context{
+    let token=("suda-table-start",f.location());show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #split-caption(f.caption.body).first()（续）],n:10.5pt)
-        })
+        let repeat=table.cell(colspan:n,inset:0pt,context{let anchor=query(metadata).find(x=>x.value==token);
+if anchor!=none and here().page()>anchor.location().page() and f.caption!=none and f.numbering!=none{cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #split-caption(f.caption.body).first()（续）],n:10.5pt);
+v(4pt)}})
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..h.children,
           table.hline(stroke:1pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
@@ -201,8 +202,10 @@
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
   }
   let series(items,appendix:false)={
-    let n=0
-    for x in items{
+    let n=0;let k=if appendix{items.position(root)}else{none}
+    let prefix=if k!=none and k>0{items.slice(0,k)}else{()};let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func();if anchored{anchor}
+    for x in (if k!=none{items.slice(k)}else{items}){
       if root(x){
         new();reset();n+=1
         if appendix{
@@ -210,6 +213,7 @@
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))
+          if n==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set figure(numbering:k=>numbering("A1",1,k));set math.equation(numbering:k=>[(#numbering("A1",1,k))]);q}}
         }else{x}
       }else{
         let i=calc.max(1,n)
@@ -243,7 +247,7 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},appendix:true)
+    series(if xs.any(root){xs}else{(heading(depth:1,[]),)+xs},appendix:true)
   }
   if not blind{
     if "publications" in slots{section([攻读学位期间取得的研究成果],slots.publications)}

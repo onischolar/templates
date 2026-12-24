@@ -7,8 +7,8 @@
   let journal = [International Journal of Interactive Multimedia and Artificial Intelligence]
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
-  let affiliation(a) = a.at("affiliation", default: "")
-  let units = authors.map(affiliation).filter(u => u != "").dedup()
+  let membership(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
+  let units = authors.map(membership).flatten().dedup()
   let contacts = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
   let initials = if named { meta.at("short_author_list", default: "") } else { "" }
   let article-doi = meta.at("article_doi", default: "")
@@ -66,7 +66,6 @@
   show figure.caption: set text(size: 8pt)
   show figure.caption: set par(first-line-indent: 0pt, justify: false)
   show figure.caption.where(kind: table): it => block(sticky: true, smallcaps(it))
-  show figure.where(kind: image): f => block(breakable: false, f)
   set table(inset: 2pt); set footnote.entry(indent: 0pt)
   show regex("[!-~]{64,}"): s => s.text.clusters().chunks(13).map(x => x.join("")).join(sym.zws)
   let title-label(t) = {
@@ -83,9 +82,9 @@
     })
     if authors.len() > 0 {
       block(below: 6mm, text(size: 12pt, fill: accent, authors.map(a => {
-        let unit = units.position(u => u == affiliation(a))
+        let unit = membership(a).map(u=>str(units.position(x=>x==u)+1)).join(",")
         a.name
-        if unit != none { super(str(unit + 1)) }
+        if unit != "" { super(unit) }
         let orcid = a.at("orcid", default: "")
         if orcid != "" { h(2pt); link("https://orcid.org/" + orcid, box(image("ORCID_iD.svg", height: 8pt, alt: "ORCID iD"))) }
         if a.at("corresponding", default: false) { super(sym.star) }
@@ -189,7 +188,7 @@
     slots.at("acknowledgements", default: [])
     slots.at("funding", default: [])
   }
-  if slots.bib_entries.len() > 0 {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     major([References])
     render-bib(slots.bibliography, size: 8pt, leading: 4pt, entry-spacing: 5pt)
   }

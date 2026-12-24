@@ -97,7 +97,7 @@
   }
   let overview={
     slot("body")
-    if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+    if slots.at("bibliography",default:none) not in (none,[]) {render-bib(slots.bibliography)}
   }
   box-area([二、研究成果简介],[　　内容提示：该项目研究的目的、意义；研究成果的主要内容、重要观点或对策建议；成果的学术价值、实践意义和社会影响；研究成果和研究方法的特色和重要建树等。字数限定在2000字以内。],overview,606pt)
   box-area([三、项目研究总结报告],[　　内容提示：预定计划执行情况，项目研究和实践情况，研究工作中取得的主要成绩和收获，研究工作有哪些不足，有哪些问题尚需深入研究，研究工作中的困难、问题和建议。],slot("summary"),596pt)
@@ -115,11 +115,13 @@
         rowbox(pad(left:6pt,right:6pt,top:4pt,review-body([内容提示：项目主持人所在学校对结题的意见，包括对项目研究工作和研究成果的评价等。],102pt,[学校负责人签章　　　#linebreak()年　　　月　　　日])),198pt),
         table.cell(stroke:none,review-head([六、专家结题审核意见])),
         rowbox(pad(left:6pt,right:6pt,top:4pt,review-body([内容提示：专家组对项目研究的任务、目标、方法和研究成果等进行评价，是否同意结题。],157pt,[专家组组长签名：　　　　　　　　#linebreak()年　　　月　　　日])),258pt),
+         )
+      block(breakable:false,above:0pt,below:0pt,table(columns:(431pt,),stroke:.55pt,inset:0pt,
         table.cell(stroke:none,review-head([七、省教育厅对结题的备案意见])),
-        table.cell(breakable:true,{
+        table.cell(breakable:false,{
           for i in range(9) {block(width:100%,height:13pt,above:0pt,below:0pt,breakable:false)}
           pad(right:18pt,bottom:3pt,block(width:100%,breakable:false,align(right)[湖北省教育厅（盖章）#linebreak()年　　　月　　　日]))
-        }))
+        })))
 
     })
   }

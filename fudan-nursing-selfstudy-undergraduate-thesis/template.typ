@@ -70,6 +70,7 @@
   }
   if q("bibliography") not in ([],none){v(13pt);ce([参考文献],n:14pt,f:zh-sans,w:"bold",l:20pt);v(9pt)
     render-bib(q("bibliography"),size:12pt,leading:13pt,entry-spacing:13pt)}
+  if q("appendix") not in ([],none){v(13pt);ce([附录],n:14pt,f:zh-sans,w:"bold",l:20pt);q("appendix")}
   if not blind and q("acknowledgements")!=[]{v(13pt);ce([致谢],n:14pt,f:zh-sans,w:"bold",l:20pt);q("acknowledgements")}
   if not blind and g("record")=="纸质稿"{
     pagebreak(weak:true)

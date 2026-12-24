@@ -67,7 +67,7 @@
     let bib=slots.at("bib_entries",default:())
     if bib.len()>0 or has(slots.at("bibliography",default:none)){
       band("References")
-      if bib.len()>0{oni-bib-default(mode:"hanging",entries:bib,hanging-indent:.5in,leading:lead,entry-spacing:lead)}else{slots.bibliography}
+      slots.at("bib_manual", default: none);if bib.len()>0{oni-bib-default(mode:"hanging",entries:bib,hanging-indent:.5in,leading:lead,entry-spacing:lead)}
     }
     if has(slots.at("appendix",default:none)){
       let ac=counter("pajais-appendix")

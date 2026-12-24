@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -11,7 +12,7 @@
  let row(k,v)=if has(v) {block(width:100%,above:0pt,below:0pt,{set par(first-line-indent:(amount:21pt,all:true),leading:5.25pt,spacing:5.25pt);set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt);[#k#v]})}
  show:oni-academic-defaults
  set document(title:meta.title,author:authors.map(a=>a.name))
- set page(paper:"a4",margin:(left:59.55pt,right:59.55pt,top:70.9pt,bottom:42.55pt),header:none,footer-descent:0%,footer:context {align(center,text(font:latin-serif,size:9pt,counter(page).display("1")))},numbering:none)
+ set page(paper:"a4",margin:(left:59.55pt,right:59.55pt,top:70.9pt,bottom:42.55pt),header:none,footer-descent:40%,footer:context {align(center,text(font:latin-serif,size:9pt,counter(page).display("1")))},numbering:none)
  set text(font:zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt,lang:"zh",hyphenate:false)
  set par(first-line-indent:(amount:21pt,all:true),leading:5.25pt,spacing:5.25pt,justify:true)
  let units=authors.map(a=>a.at("affiliation_list",default:())).flatten()
@@ -57,6 +58,12 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table): f => {
+   if f.caption != none { block(width:100%,sticky:true,below:f.gap,align(center,f.caption)) }
+   set align(center)
+   show block:set block(breakable:true)
+   f.body
+ }
  set figure.caption(separator:h(.5em))
  show figure.caption:set par(first-line-indent:0pt,justify:false)
  show figure.caption:set align(center)
@@ -95,10 +102,10 @@
    line(txt([致  谢],w:"bold"),above:9pt,below:4pt,sticky:true)
    slots.acknowledgements
  }
- if slots.bib_entries.len()>0 {
+ if (slots.bibliography not in (none,[])) {
    set par(first-line-indent:0pt,justify:false,leading:5.25pt,spacing:5.25pt)
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
    line(txt([参考文献],s:10.5pt,w:"bold"),above:11pt,below:6pt,sticky:true)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+   render-bib(slots.at("bib_manual",default:none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
  }
 }

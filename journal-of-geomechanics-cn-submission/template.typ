@@ -3,7 +3,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -125,7 +125,7 @@
   lineblock([#text([致谢：],font:sans,weight:"bold")#s("acknowledgements")],10.5pt,font:kai,above:8pt)
  }
  if p(s("appendix")){lineblock([附录],10.5pt,font:sans,w:"bold",above:10pt);s("appendix")}
- if slots.bib_entries.len()>0{
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
   let beng=(..l,..zh-serif)
   let zh=slots.bib_entries.filter(e=>e.lang=="zh").sorted(key:e=>e.at("order",default:e.index))
   let entry(en:false,x)={
@@ -137,6 +137,7 @@
   }
   set par(first-line-indent:0pt,leading:8.5pt,spacing:8.5pt,justify:false)
   lineblock([参考文献],10.5pt,font:sans,w:"bold",above:8pt,below:5pt)
+    (slots.at("bib_manual", default: none))
   for e in slots.bib_entries{entry(en:true,e)}
   if zh.len()>0{
    let safe=calc.min(2,zh.len())

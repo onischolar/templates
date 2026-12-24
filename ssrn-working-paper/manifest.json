@@ -1,0 +1,100 @@
+{
+  "id": "ssrn-working-paper",
+  "name": {
+    "zh": "SSRN 通用工作论文",
+    "en": "SSRN Working Paper"
+  },
+  "description": {
+    "zh": "适用于 SSRN 社会科学研究网络的一般工作论文投稿，支持作者、摘要、JEL分类、目录、正文与附录。",
+    "en": "General working paper manuscript for the SSRN research network, including author information, abstract, JEL codes, optional contents, main text and appendices."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "SSRN Submission Requirements and 2024–2026 submission guidance (verified 2026-12-23)",
+    "url": "https://blog.ssrn.com/2022/09/02/want-to-submit-to-ssrn/"
+  },
+  "params": {
+    "manuscript_date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter the draft date or revision date."
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类",
+        "en": "JEL codes"
+      },
+      "description": "Enter applicable Journal of Economic Literature classification codes, separated by commas."
+    },
+    "corresponding_index": {
+      "type": "number",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the contact author's position in the author list, starting at 1."
+    },
+    "title_page": {
+      "type": "string",
+      "label": {
+        "zh": "题名页",
+        "en": "Title page"
+      },
+      "description": "Choose a separate working-paper title and abstract page or a compact title block on the first text page.",
+      "options": [
+        "separate",
+        "integrated"
+      ],
+      "optionLabels": {
+        "separate": {
+          "zh": "单独一页",
+          "en": "Separate page"
+        },
+        "integrated": {
+          "zh": "与正文同页",
+          "en": "Integrated"
+        }
+      },
+      "default": "separate",
+      "setup": true
+    },
+    "include_toc": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录",
+        "en": "Contents"
+      },
+      "description": "Include a contents list before the main text for longer working papers.",
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ethics",
+    "data-availability",
+    "code-availability",
+    "funding",
+    "competing-interests",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_index"
+    ],
+    "privateSlots": [
+      "funding",
+      "competing-interests",
+      "acknowledgements"
+    ]
+  }
+}

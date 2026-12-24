@@ -43,7 +43,7 @@
   show figure.caption:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   heading([附件 1：外文资料翻译译文],numbering:none);v(9pt);title(meta.title)
   v(9pt);s("body")
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:6pt,entry-spacing:6pt)
   }
   if has("appendix"){heading([附页],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

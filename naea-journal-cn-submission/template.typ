@@ -70,7 +70,7 @@
  v(5pt)
  slots.body
  if has(S("appendix")){sec[附录];S("appendix")}
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   sec[参考文献]
   set par(leading:4pt,spacing:4pt,first-line-indent:0pt,hanging-indent:1em)
   render-bib(slots.bibliography)

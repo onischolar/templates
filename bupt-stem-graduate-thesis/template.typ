@@ -16,7 +16,7 @@
   let sheet=(paper:"a4",margin:(left:31.7mm,right:31.7mm,top:25.4mm,bottom:25.4mm))
   let cn(n)=numbering("一",n)
   let chapter(..xs)=if xs.pos().len()==1{[第#cn(xs.pos().first())章]}else{numbering("1.1",..xs.pos())}
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let cen(body,n:12pt,font:face,w:"regular")=align(center,{
     set par(first-line-indent:0pt,spacing:0pt,leading:5pt,justify:false)
@@ -38,14 +38,19 @@
     }
     (before,after)
   }
-  let recto()=if single{pagebreak(weak:true)}else{pagebreak(weak:true,to:"odd")}
+  let recto()=if single{pagebreak(weak:true)}else{
+    [#metadata(none)<bupt-before-recto>]
+    pagebreak(weak:true,to:"odd")
+    [#metadata(none)<bupt-after-recto>]
+  }
+  let blank(p)=not single and query(<bupt-before-recto>).zip(query(<bupt-after-recto>)).any(((a,b))=>a.location().page() < p and p < b.location().page())
   let heading-text(h)=if h==none{[]}else if h.numbering==none{h.body}else{[#numbering(h.numbering,..counter(heading).at(h.location()))　#h.body]}
   let fm(loc)={
     let start=query(<bupt-body>).at(0,default:none)
     if start!=none and loc.page()>=start.location().page(){"1"}else{"I"}
   }
-  let folio=context cen(counter(page).display(fm(here())),n:10.5pt,font:latin-serif)
-  let header=context {
+  let folio=context if not blank(here().page()){cen(counter(page).display(fm(here())),n:10.5pt,font:latin-serif)}
+  let header=context if not blank(here().page()){
     let h=query(heading.where(level:1).before(here())).at(-1,default:none)
     let own=query(heading.where(level:1)).find(x=>x.location().page()==here().page())
     let label=if calc.odd(here().page()){heading-text(if own==none{h}else{own})}else{school+(if blind{""}else{deg})+"学位论文"}
@@ -159,7 +164,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body],n:10.5pt)
+          block(width:100%,inset:(bottom:5pt),cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body],n:10.5pt))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))

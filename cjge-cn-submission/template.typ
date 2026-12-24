@@ -8,7 +8,7 @@
   let en=latin-serif
   let song=en+zh-serif
   let hei=latin-serif.slice(0,-2)+zh-sans
-  let fang=latin-serif+zh-fangsong
+  let fang=zh-fangsong
   let width=504.5pt
   let linebox(c,font:song,s:10.5pt,w:"regular",leading:4pt,j:false)=block(width:100%,{
     set par(first-line-indent:0pt,justify:j,leading:leading,spacing:0pt)
@@ -32,16 +32,7 @@
   }
   let entries=if not blind{value("affiliation_lines").split("\n").filter(x=>x!="").map(x=>x.split("|"))}else{()}
   let explicit=entries.map(x=>x.first()).filter(x=>x!="").dedup()
-  let known=(explicit+people.map(a=>a.at("affiliation",default:"")).filter(x=>x not in ("",none))).dedup()
-  let blocks(a)={
-    let parse(u)=if u in ("",none){()}
-    else if u in explicit{(u,)}
-    else{
-      let prefix=known.sorted(key:x=>0-x.len()).find(x=>u.starts-with(x+", ") and u.slice(x.len()+2) in known)
-      if prefix==none{(u,)}else{parse(prefix)+parse(u.slice(prefix.len()+2))}
-    }
-    parse(a.at("affiliation",default:"")).dedup()
-  }
+  let blocks(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()
   let units=people.map(blocks).flatten().dedup()
   let author-lines(english:false)={
     let fields=if english{"name_en"}else{"name"}
@@ -53,8 +44,8 @@
       }).join(if english{", "}else{[　]}),font:if english{en}else{fang},s:10.5pt)
       let texts=units.enumerate().map(((i,u))=>{
         let item=entries.find(x=>x.first()==u)
-        let a=people.find(a=>blocks(a)==(u,) and a.at("affiliation_en",default:"")!="")
-        let t=if not english{u}else if item!=none{item.at(1,default:"")}else if a!=none{a.affiliation_en}else{""}
+        let translated=people.map(a=>a.at("affiliation_list",default:()).filter(x=>x.name==u).map(x=>x.at("name_en",default:"")).find(x=>x!="")).find(x=>x not in (none,""))
+        let t=if not english{u}else if translated!=none{translated}else if item!=none{item.at(1,default:"")}else{""}
         if t not in (none,""){[#(i+1). #t]}
       }).filter(x=>x not in (none,[]))
       if texts.len()>0{v(4pt);mid([(#if english{texts.join("; ")}else{texts.join("；")})],font:if english{en}else{song},s:7.5pt,leading:3pt)}
@@ -163,12 +154,13 @@
         table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.75pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
       }else{t}
     }
-    block(breakable:true,above:7pt,below:7pt,if f.caption!=none and cs.len()==2 and cs.first().func()==table{
+    if f.caption!=none and cs.len()==2 and cs.first().func()==table{
+      set block(above:7pt,below:7pt,breakable:true)
       f.caption
       {show align:_=>[];show block.where(above:.35em):b=>if b.body.func()!=align{block(sticky:true,width:100%,above:2pt,centered([Table #n #b.body],font:en))};cs.last()}
       v(3pt);cs.first()
       {show block:b=>if b.body.func()==align{b};cs.last()}
-    }else{f})
+    }else{set block(above:7pt,below:7pt);f}
   }
   let names=(theorem:"定理",lemma:"引理",corollary:"推论",definition:"定义",proof:"证明",example:"例",proposition:"命题",algorithm:"算法",remark:"注")
   show figure:f=>{

@@ -1,0 +1,196 @@
+{
+  "id": "sspu-engineering-masters-practice-proposal",
+  "name": {
+    "zh": "上海第二工业大学工科硕士实践成果开题报告",
+    "en": "SSPU Engineering Master's Practice Output Proposal"
+  },
+  "description": {
+    "zh": "适用于上海第二工业大学资源与环境工程学院工科专业学位硕士实践成果开题报告。",
+    "en": "For practice output proposals by professional engineering master's students at SSPU's School of Resources and Environmental Engineering."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海第二工业大学资源与环境工程学院2026年秋季开题通知附件1",
+    "url": "https://zihuan.sspu.edu.cn/2026/1113/c2230a173722/page.htm"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline"
+      },
+      "setup": true
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research area"
+      },
+      "setup": true
+    },
+    "school_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "学校导师",
+        "en": "University supervisor"
+      },
+      "setup": true
+    },
+    "industry_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "企业导师",
+        "en": "Industry supervisor"
+      },
+      "setup": true
+    },
+    "output_kind": {
+      "type": "string",
+      "label": {
+        "zh": "成果类型",
+        "en": "Output type"
+      },
+      "setup": true,
+      "options": [
+        "调查",
+        "案例",
+        "产品",
+        "创作",
+        "方案",
+        "装备",
+        "仪器",
+        "软硬件",
+        "标准",
+        "其他"
+      ],
+      "optionLabels": {
+        "调查": {
+          "zh": "调研报告",
+          "en": "Survey report"
+        },
+        "案例": {
+          "zh": "案例分析报告",
+          "en": "Case analysis"
+        },
+        "产品": {
+          "zh": "产品设计",
+          "en": "Product design"
+        },
+        "创作": {
+          "zh": "作品创作",
+          "en": "Creative work"
+        },
+        "方案": {
+          "zh": "方案设计",
+          "en": "Solution design"
+        },
+        "装备": {
+          "zh": "装备",
+          "en": "Equipment"
+        },
+        "仪器": {
+          "zh": "仪器设备",
+          "en": "Instrumentation"
+        },
+        "软硬件": {
+          "zh": "软件和硬件产品",
+          "en": "Software and hardware product"
+        },
+        "标准": {
+          "zh": "技术标准",
+          "en": "Technical standard"
+        },
+        "其他": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "output_other": {
+      "type": "string",
+      "label": {
+        "zh": "其他类型",
+        "en": "Other output type"
+      },
+      "description": "成果类型选其他时填写。"
+    },
+    "topic_origin": {
+      "type": "string",
+      "label": {
+        "zh": "课题来源",
+        "en": "Project origin"
+      },
+      "setup": true,
+      "options": [
+        "合作",
+        "导师",
+        "企业"
+      ],
+      "optionLabels": {
+        "合作": {
+          "zh": "校企合作课题",
+          "en": "University–industry collaboration"
+        },
+        "导师": {
+          "zh": "导师课题（纵向或自设）",
+          "en": "Supervisor project"
+        },
+        "企业": {
+          "zh": "企业课题",
+          "en": "Industry project"
+        }
+      }
+    },
+    "schedule_rows": {
+      "type": "string",
+      "label": {
+        "zh": "进度表",
+        "en": "Schedule"
+      },
+      "description": "每行用竖线分隔起止时间和工作进度。另在时间进度栏目填预计答辩时间。"
+    }
+  },
+  "slotOrder": [
+    "background",
+    "literature-review",
+    "body",
+    "research-schedule",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "department",
+      "discipline",
+      "direction",
+      "school_advisor",
+      "industry_advisor"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-bio",
+      "funding"
+    ]
+  }
+}

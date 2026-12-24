@@ -60,9 +60,10 @@
  let summary=boxline({
   [（500字以上，可附页）]
   if slots.body != [] {parbreak();slots.body}
-  if slots.bib_entries.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
    block(sticky:true,above:8pt,below:4pt,[参考文献])
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:12pt,entry-spacing:12pt)
+   slots.at("bib_manual", default: none)
+   if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:12pt,entry-spacing:12pt)}
   }
   if "appendix" in slots {slots.appendix}
  })

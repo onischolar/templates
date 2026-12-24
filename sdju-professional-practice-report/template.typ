@@ -34,12 +34,12 @@
         ..labels.zip(values).map(((l,x))=>(text(l,size:14pt,weight:"bold"),text(x,size:14pt,font:if l==[实践时间]{zh-fangsong}else{base-font}))).flatten()))
     })
   }
-  align(center,text([目录],size:18pt,font:base-font,weight:"bold"))
-  {
+  context if query(heading.where(level:1,outlined:true)).len()>0{
+    align(center,text([目录],size:18pt,font:base-font,weight:"bold"))
     show outline.entry: it=>link(it.element.location(),block(above:15.6pt,below:15.6pt,text([#it.prefix()#it.body()],size:14pt,weight:"bold")))
     outline(depth:1,title:none,indent:0pt)
+    pagebreak(weak:true)
   }
-  pagebreak(weak:true)
   align(center,text(meta.title,size:16pt,weight:"bold"));v(12pt)
   slots.body
   if slots.bibliography not in (none,[]) {heading(level:1,numbering:none,outlined:false)[参考文献];render-bib(slots.bibliography)}

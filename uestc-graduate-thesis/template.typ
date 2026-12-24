@@ -56,7 +56,16 @@
       v(50pt);title([学　位　论　文],24pt,font:zh-serif);v(25pt);title(meta.title,18pt,font:zh-serif)
       v(25pt);title(author,16pt,font:zh-serif)
       v(1fr)
-      let vals=(([指导教师],p("supervisor")),([单位及城市],p("institution_line")),([合作导师],p("additional")),([申请学位级别],level),((if pro{[专业学位类别]}else{[学科专业]}),g("major"))) + (if pro and g("subdivision")!=""{(([专业学位领域],g("subdivision")),)}else{()}) + (([提交论文日期],p("submission")),([论文答辩日期],p("defence")),([学位授予单位和日期],p("confer")),([答辩委员会主席],p("chair")))
+      let vals=((([指导教师],p("supervisor")),
+        ([单位及城市],p("institution_line")),
+        ([合作导师],p("additional")),
+        ([申请学位级别],level),
+        ((if pro{[专业学位类别]}else{[学科专业]}),g("major"))) +
+         (if pro and g("subdivision")!=""{(([专业学位领域],g("subdivision")),)}else{()}) +
+         (([提交论文日期],p("submission")),
+        ([论文答辩日期],p("defence")),
+        ([学位授予单位和日期],p("confer")),
+        ([答辩委员会主席],p("chair"))))
       align(center,block(width:133mm,text(size:14pt,grid(columns:(55mm,1fr),row-gutter:6pt,
         ..vals.map(((k,x))=>line-row(k,x)).flatten()))))
       v(23pt)
@@ -105,10 +114,12 @@
   }
   if s("abstract")!=[]{section([摘要],{s("abstract");words(false,meta.keywords_list)},outlined:false)}
   if s("abstract-en")!=[]{section([ABSTRACT],{set text(font:latin-serif);s("abstract-en");words(true,meta.keywords_en_list)},outlined:false)}
-  section([目录],{
+  let contains-heading(c)=if c.func()==heading{c.fields().at("outlined",default:true)}else if c.has("children"){c.children.any(contains-heading)}else{false}
+  let toc-present=contains-heading(s("body")) or ("conclusions","appendix").any(k=>s(k) not in (none,[],[ ])) or (not blind and ("acknowledgements","publications").any(k=>s(k) not in (none,[],[ ]))) or s("bibliography") not in (none,[],[ ])
+  if toc-present{section([目录],{
     show outline.entry:set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
     outline(title:none,depth:3,indent:24pt)
-  },outlined:false)
+  },outlined:false)}
   if meta.at("list_figures",default:false){
     section([图目录],outline(title:none,target:figure.where(kind:image)),outlined:false)
   }
@@ -137,7 +148,7 @@
   }
   let chapters(c,appendix:false)={
     let xs=if c.func()==[].func(){c.children}else{(c,)}
-    let is-top(x)=x.func()==heading and x.depth==1
+    let is-top(x)=x.func()==heading and {let lv=x.fields().at("level",default:auto);if lv==auto{x.fields().at("depth",default:1)==1}else{lv==1}}
     let main=xs.enumerate().filter(((i,x))=>is-top(x)).map(q=>q.first())
     let unit(a,n)={
       let part(i)=if appendix{numbering("A-1",n,i)}else{numbering("1-1",n,i)}
@@ -146,9 +157,9 @@
       set math.equation(numbering:i=>[(#part(i))],supplement:[式])
       a.join()
     }
-    if main.len()==0{unit(xs,1)}
+    if main.len()==0{if appendix{mark([附录]);heading([附录],numbering:none)};unit(xs,1)}
     else{
-      if main.first()>0{unit(xs.slice(0,main.first()),1)}
+      if main.first()>0 and not appendix{unit(xs.slice(0,main.first()),1)}
       for (k,i) in main.enumerate(){
         if k>0{pagebreak(weak:true)}
         let h=xs.at(i)
@@ -156,16 +167,18 @@
         counter(figure.where(kind:image)).update(0)
         counter(figure.where(kind:table)).update(0)
         counter(math.equation).update(0)
+        let prefix=if appendix and k==0{xs.slice(0,i)}else{()}
+
         if appendix{mark([附录 #numbering("A",n) #h.body]);heading([附录 #numbering("A",n) #h.body],numbering:none)}
         else{mark([第#numbering("一",n)章　#h.body]);h}
-        unit(xs.slice(i+1,main.at(k+1,default:xs.len())),n)
+        unit(prefix+xs.slice(i+1,main.at(k+1,default:xs.len())),n)
       }
     }
   }
   chapters(s("body"))
   if s("conclusions")!=[]{section([结论],s("conclusions"))}
   if not blind and s("acknowledgements")!=[]{section([致谢],s("acknowledgements"))}
-  if s("bibliography")!=[]{section([参考文献],render-bib(s("bibliography"),size:10.5pt,leading:5.5pt,entry-spacing:5.5pt,hanging-indent:21pt))}
+  if s("bibliography") not in (none,[],[ ]){section([参考文献],render-bib(s("bibliography"),size:10.5pt,leading:5.5pt,entry-spacing:5.5pt,hanging-indent:21pt))}
   if s("appendix")!=[]{pagebreak(weak:true);chapters(s("appendix"),appendix:true)}
   if not blind and s("publications")!=[]{section([攻读学位期间取得的成果],s("publications"))}
 }

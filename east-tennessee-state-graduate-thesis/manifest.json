@@ -1,0 +1,237 @@
+{
+  "id": "east-tennessee-state-graduate-thesis",
+  "name": {
+    "zh": "东田纳西州立大学学位论文（APA标准格式）",
+    "en": "East Tennessee State University Graduate Thesis and Dissertation (APA Standard Format)"
+  },
+  "description": {
+    "zh": "适用于东田纳西州立大学 APA 标准格式硕博学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for traditional APA-format theses and dissertations at East Tennessee State University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ETSU Thesis and Dissertation Guide",
+    "url": "https://oupub.etsu.edu/gradschool/etd/documents/etdguide.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "committee-chair": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Separate names with semicolons."
+    },
+    "plain-abstract": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通俗摘要",
+        "en": "Plain-language abstract"
+      },
+      "description": "Limit to 150 words for master’s theses or 350 words for doctoral dissertations."
+    },
+    "ai-disclosure": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "AI 声明",
+        "en": "AI disclosure"
+      },
+      "description": "Describe actual AI use only, if applicable."
+    },
+    "dedication": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "献词",
+        "en": "Dedication"
+      }
+    },
+    "references-title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "书目标题",
+        "en": "References title"
+      }
+    },
+    "vita-education": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学历",
+        "en": "Education"
+      }
+    },
+    "vita-experience": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "工作经历",
+        "en": "Experience"
+      }
+    },
+    "vita-publications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "发表成果",
+        "en": "Publications"
+      }
+    },
+    "vita-awards": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "奖励",
+        "en": "Awards"
+      }
+    },
+    "vita": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者简介",
+        "en": "Vita"
+      }
+    },
+    "copyright": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      }
+    },
+    "rights-reserved": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "保留权利",
+        "en": "Rights reserved"
+      }
+    },
+    "list-tables": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "表目录",
+        "en": "List of tables"
+      }
+    },
+    "list-figures": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "图目录",
+        "en": "List of figures"
+      }
+    },
+    "degree-level": {
+      "type": "string",
+      "setup": true,
+      "default": "doctoral",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "committee-chair",
+      "committee",
+      "dedication",
+      "vita-education",
+      "vita-experience",
+      "vita-publications",
+      "vita-awards",
+      "vita"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

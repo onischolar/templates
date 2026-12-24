@@ -8,9 +8,9 @@
   let a=if blind{()}else{meta.authors.map(x=>x.name)}
   let authors=a.join("、")
   let affiliations=if blind{""}else if p("author_affiliation")!=""{p("author_affiliation")}
-    else{meta.authors.map(x=>x.at("affiliation",default:"")).filter(x=>x!="").dedup().join("；")}
+    else{meta.authors.map(x=>x.affiliation_list.map(y=>y.name)).flatten().filter(x=>x!="").dedup().join("；")}
   let affiliations-en=if blind{""}else if p("author_affiliation_en")!=""{p("author_affiliation_en")}
-    else{meta.authors.map(x=>x.at("affiliation_en",default:"")).filter(x=>x!="").dedup().join("; ")}
+    else{meta.authors.map(x=>x.affiliation_list.map(y=>y.at("name_en",default:""))).flatten().filter(x=>x!="").dedup().join("; ")}
   let author-en=if blind{""}else if p("author_en")!=""{p("author_en")}
     else{meta.authors.map(x=>x.at("name_en",default:"")).filter(x=>x!="").join(", ")}
   let face=zh-serif
@@ -211,7 +211,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let c=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none and f.numbering!=none{
-          centered([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular")
+          centered([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular");v(5pt,weak:false)
         })
         table(columns:(1fr,)*n,table.header(c,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -243,11 +243,15 @@
   if "appendix" in slots{
     let extra=nodes(slots.appendix)
     if extra.any(ch1){
+      let k=extra.position(ch1)
+      let prefix=extra.slice(0,k)
+
       let ix=0
-      for e in extra{
+      for e in (extra.at(k),)+prefix+extra.slice(k+1){
         if ch1(e){
           new();ix+=1
           counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)
+          if ug{counter(math.equation).update(0)}
           let h=heading([附录 #numbering("A",ix)#h(.5em)#e.body],numbering:none)
           let tag=e.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
@@ -257,10 +261,19 @@
           let nr=n=>numbering("A",i)+"-"+str(n)
           show figure.where(kind:image):set figure(numbering:nr)
           show figure.where(kind:table):set figure(numbering:nr)
+          set math.equation(numbering:if ug{n=>[（#nr(n)）]}else{"(1)"})
           e
         }
       }
-    }else{new();heading([附录],numbering:none);slots.appendix}
+    }else{
+      new();heading([附录],numbering:none)
+      counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)
+      show figure.where(kind:image):set figure(numbering:n=>numbering("A-1",1,n))
+      show figure.where(kind:table):set figure(numbering:n=>numbering("A-1",1,n))
+      if ug{counter(math.equation).update(0)}
+      set math.equation(numbering:if ug{n=>[（#numbering("A-1",1,n)）]}else{"(1)"})
+      slots.appendix
+    }
   }
   if not ug{ack()}
   if not blind and not ug and "publications" in slots{new();heading([在学期间所发表的文章],numbering:none);slots.publications}

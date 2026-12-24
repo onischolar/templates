@@ -3,9 +3,9 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let cn=latin-serif+zh-serif
-  let sans=latin-serif+zh-sans
-  let fang=latin-serif+zh-fangsong
-  let kai=latin-serif+zh-kai
+  let sans=zh-strong
+  let fang=zh-fangsong
+  let kai=zh-kai
   let get(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
@@ -18,7 +18,7 @@
       if prefix==none{s.split(regex("[；;\\n]\\s*")).filter(u=>u!="")}else{(prefix,)+units-of(s.slice(prefix.len()+2))}
     }
   }
-  let belongs(a)=units-of(a.at("affiliation",default:"")).dedup()
+  let belongs(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()
   let units=authors.map(belongs).flatten().dedup()
   let contacts=authors.filter(a=>a.at("corresponding",default:false)==true)
   let name-key(en)=if en{"name_en"}else{"name"}
@@ -40,8 +40,8 @@
       v(4pt)
       for (i,u) in units.enumerate(){
         let reg=named.find(r=>r.name==u and r.at("name_en",default:"")!="")
-        let alt=visible.find(a=>belongs(a)==(u,) and a.at("affiliation_en",default:"")!="")
-        let line=if not en{u}else if reg!=none{reg.name_en}else if alt!=none{alt.affiliation_en}else{""}
+        let alt=visible.map(a=>a.at("affiliation_list",default:()).filter(x=>x.name==u).map(x=>x.at("name_en",default:"")).find(x=>x!="")).find(x=>x not in (none,""))
+        let line=if not en{u}else if reg!=none{reg.name_en}else if alt!=none{alt}else{""}
         if line!=""{centered([#if units.len()>1{[#(i+1).#h(.25em)]}#line],size:9pt,font:if en{latin-serif}else{fang})}
       }
     }

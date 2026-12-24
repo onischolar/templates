@@ -21,7 +21,23 @@
   let fields(rows,columns:(38mm,1fr),f:face,n:16pt)=grid(columns:columns,row-gutter:9pt,column-gutter:5pt,align:left+horizon,
     ..rows.map(((k,v))=>(text(k,font:f,size:n),block(width:100%,inset:(bottom:3pt),stroke:(bottom:.4pt),
       text([#v],font:f,size:n)))).flatten())
-  let writefields(rows)=fields(rows,columns:(28mm,1fr,26mm,1fr))
+  let writefields(rows)=context{
+    let n=16pt;let c1=36mm;let c2=28mm;let avail=(149mm - c1 - c2 - 15pt)/2
+    let key(k)=text(k,font:face,size:n,weight:"bold")
+    let val(v)=block(width:100%,inset:(bottom:3pt),stroke:(bottom:.4pt),text(v,font:face,size:n))
+    let items=()
+    for i in range(0,rows.len(),step:2){
+      let (k,v)=rows.at(i);let next=rows.at(i+1,default:none)
+      if next==none{items+=(key(k),grid.cell(colspan:3,val(v)))}
+      else{
+        let (k2,v2)=next
+        if measure(text(v,size:n),width:avail).height>2.4*n or measure(text(v2,size:n),width:avail).height>2.4*n{
+          items+=(key(k),grid.cell(colspan:3,val(v)),key(k2),grid.cell(colspan:3,val(v2)))
+        }else{items+=(key(k),val(v),key(k2),val(v2))}
+      }
+    }
+    grid(columns:(c1,1fr,c2,1fr),row-gutter:9pt,column-gutter:5pt,align:left+top,..items)
+  }
   let new()=pagebreak(weak:true)
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let root(x)=x.func()==heading and x.depth==1
@@ -100,7 +116,7 @@
   let kw(t,x,sep)=if x.len()>0{v(6pt);block({set par(first-line-indent:0pt);strong(t);x.join(sep)})}
   let ap-title(letter,c)=if c==[]{[附录]}else{[附录 #letter　#c]}
   let chapters=nodes(slots.body)
-  set page(..paper,footer:foot,footer-descent:.15mm,numbering:none)
+  set page(..paper,footer:foot,footer-descent:35%,numbering:none)
   counter(page).update(1)
   if "abstract" in slots{section(if phd{[中文摘要]}else{[摘要]},{
     slots.abstract;kw([关键词：],meta.keywords_list,"，")
@@ -119,7 +135,7 @@
   }
   if "symbols" in slots{section([符号和缩略词注释表],slots.symbols)}
   new()
-  set page(..paper,header:if chapters.any(root){hdr}else{none},header-ascent:6.3mm,footer:foot,footer-descent:.15mm,numbering:none)
+  set page(..paper,header:if chapters.any(root){hdr}else{none},header-ascent:6.3mm,footer:foot,footer-descent:35%,numbering:none)
   counter(page).update(1)
   counter(heading).update(0)
   set figure.caption(separator:h(1em))
@@ -129,13 +145,18 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:table):f=>{
+  show figure.where(kind:table):f=>context{
+    let token=("cugb-table-start",f.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face)
+        let repeat=table.cell(colspan:n,inset:0pt,context{
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page() and f.numbering!=none{
+            cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face);v(4pt)
+          }
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..h.children.map(x=>strong(x)),
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -163,8 +184,13 @@
   }
   let series(xs,appendix:false)={
     let j=0
+    let k=if appendix{xs.position(root)}else{none}
+    let prefix=if k!=none and k>0{xs.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
     if appendix and not xs.any(root){new();reset();j=1;heading(ap-title("A",[]),numbering:none)}
-    for x in xs{
+    for x in (if k!=none{xs.slice(k)}else{xs}){
       if root(x){
         new();reset();j+=1
         if appendix{
@@ -172,6 +198,7 @@
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((j,0))
+          if j==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set figure(numbering:k=>numbering("A-1",1,k));set math.equation(numbering:k=>[(#numbering("A-1",1,k))]);q}}
         }else{x}
       }else{
         let k=calc.max(1,j)

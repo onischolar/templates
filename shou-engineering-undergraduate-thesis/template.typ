@@ -142,7 +142,7 @@
     show heading.where(numbering:none):it=>block(sticky:true,width:100%,text(font:sans,size:10.5pt,weight:"bold",it.body))
     heading([参考文献],numbering:none)
     set text(size:9pt)
-    oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.3pt,entry-spacing:5.3pt)
+    {set par(first-line-indent:0pt,leading:5.3pt,spacing:5.3pt);slots.at("bib_manual", default: none)};oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.3pt,entry-spacing:5.3pt)
   }
   if not blind and part("acknowledgements")!=[] {
     skip()

@@ -43,10 +43,10 @@
     if authors.len() > 0 {
       block(below: 12pt, authors.map(a => a.name).join(", ", last: " and "))
       for a in authors {
-        let aff = a.at("affiliation", default: "")
+        let aff = a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup().join("; ")
         let mail = a.at("email", default: "")
-        if aff != "" or mail != "" {
-          block(below:6pt, [#a.name#if aff != "" { [: #aff] }#if mail != "" { [ (#link("mailto:" + mail, mail))] }])
+        if (aff != none and aff != "") or mail != "" {
+          block(below:6pt, [#a.name#if (aff != none and aff != "") { [: #aff] }#if mail != "" { [ (#link("mailto:" + mail, mail))] }])
         }
       }
       if "author-note" in slots { slots.at("author-note") }
@@ -74,7 +74,7 @@
     heading(numbering: none)[Acknowledgements]
     slots.acknowledgements
   }
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(numbering: none)[References]
     render-bib(slots.bibliography, leading: 12pt, entry-spacing: 0pt)
   }

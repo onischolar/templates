@@ -130,9 +130,10 @@
   if slots.bib_entries.len()>0{
     new()
     title([主要参考文献],listed:true)
+    render-bib(slots.at("bib_manual",default:none),size:12pt,leading:6pt)
     let listed=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index)).enumerate().map(((i,e))=>e+(label:[\[#(i + 1)\]],))
     render-bib(oni-bib-default(mode:"hanging",entries:listed),size:12pt,leading:6pt)
-  }
+  }else if slots.at("bibliography",default:none) not in (none,[],[ ]){new();title([主要参考文献],listed:true);render-bib(slots.bibliography,size:12pt,leading:6pt)}
   if "appendix" in slots{new();title([附　录],listed:true);slots.appendix}
   if not blind and "acknowledgements" in slots{new();title([后　记],listed:true);slots.acknowledgements}
 }

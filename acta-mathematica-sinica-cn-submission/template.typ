@@ -7,7 +7,7 @@
   let get(k)=meta.at(k,default:"")
   let serif=(..latin-serif,..zh-serif)
   let sans=(..latin-sans,..zh-sans)
-  let kai=(..latin-serif,..zh-kai)
+  let kai=zh-kai
   let frame(c,s:10.5pt,font:serif)=block(breakable:true,{
     set text(font:font,size:s)
     set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
@@ -15,11 +15,11 @@
   })
   let folks(en:false)={
     let key=if en{"name_en"}else{"name"}
-    let unit=if en{"affiliation_en"}else{"affiliation"}
+    let unit=if en{"name_en"}else{"name"}
     let rows=authors.filter(a=>a.at(key,default:"")!="")
     if rows.len()>0{
       align(center,frame(rows.map(a=>a.at(key)).join(if en{", "}else{"，"}),s:12pt,font:if en{serif}else{kai}))
-      for u in rows.map(a=>a.at(unit,default:"")).filter(v=>v!="").dedup(){
+      for u in rows.map(a=>a.at("affiliation_list",default:()).map(u=>u.at(unit,default:""))).flatten().filter(v=>v!="").dedup(){
         align(center,frame(u,s:9.5pt))
       }
     }
@@ -74,7 +74,7 @@
   if not blind{
     part("funding",[基金项目]);part("acknowledgements",[致谢]);part("author-contributions",[作者贡献])
   }
-  if slots.bib_entries.len()>0{heading(numbering:none)[参考文献];render-bib(slots.bibliography,size:9pt,leading:4pt,entry-spacing:4pt)}
+  if slots.bibliography not in (none,[],[ ]){heading(numbering:none)[参考文献];render-bib(slots.bibliography,size:9pt,leading:4pt,entry-spacing:4pt)}
   part("appendix",[附录])
   if get("title_en")!="" or "abstract-en" in slots{
     v(10pt)

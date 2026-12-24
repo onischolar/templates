@@ -167,7 +167,7 @@
           cen([表#number（续）],n:10.5pt,font:latin-serif.slice(0, -2) + zh-sans,w:"bold")
           if f.caption!=none and split-caption(f.caption.body).last()!=none{
             cen([Tab. #number Cont],n:10.5pt,font:latin-serif,w:"bold")
-          }
+          };v(5pt,weak:false)
         })
         table(columns:it.columns,align:it.align,
           table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
@@ -228,6 +228,7 @@
       }
       if all.len()==0{render-bib(slots.bibliography,size:12pt,leading:7pt,entry-spacing:11pt)}
       else{
+        {set par(first-line-indent:0pt,leading:7pt,spacing:11pt);(slots.at("bib_manual", default: none))}
         if z.len()>0{strong([一、中文类]);entries(z)}
         if other.len()>0{strong([二、外文类]);entries(other)}
       }
@@ -235,8 +236,13 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if not xs.any(root){title([附　录],[]);reset()}
-    series(xs,appendix:true)
+    let first=xs.position(root)
+    if first==none{title([附　录],[]);reset();series(xs,appendix:true)}
+    else{
+      let prefix=xs.slice(0,first)
+      if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+      series((xs.at(first),)+prefix+xs.slice(first+1),appendix:true)
+    }
   }
   let bio-next="publications" in slots or "biography" in slots or "achievements-blind" in slots
   if not anonymous and "acknowledgements" in slots{title([致谢],slots.acknowledgements)} else if anonymous and body.any(root){title([致谢],[])}

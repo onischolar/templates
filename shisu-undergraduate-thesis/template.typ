@@ -178,8 +178,8 @@
     let es=slots.bib_entries
     let zh(e)=e.lang.starts-with("zh")
     let groups=(es.filter(zh),es.filter(x=>not zh(x)))
-    if es.len()==0{render-bib(slots.bibliography,size:10.5pt,leading:5.25pt,entry-spacing:0pt)}
-    else{
+    render-bib(slots.at("bib_manual", default: none),size:10.5pt,leading:5.25pt,entry-spacing:0pt)
+    if es.len()>0{
       for group in (if foreign{groups.rev()}else{groups}){
         if group.len()>0{render-bib(oni-bib-default(entries:group),size:10.5pt,leading:5.25pt,entry-spacing:0pt)}
       }

@@ -174,7 +174,12 @@
   if "appendix" in slots{
     new()
     let xs=nodes(slots.appendix)
-    if not xs.any(root){title([附　录],[]);reset()}
-    series(xs,appendix:true)
+    let k=xs.position(root)
+    if k==none{title([附　录],[]);reset();series(xs,appendix:true)}
+    else{
+      let prefix=xs.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      series(anchor+(xs.at(k),)+prefix+xs.slice(k+1),appendix:true)
+    }
   }
 }

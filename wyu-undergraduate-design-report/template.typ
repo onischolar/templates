@@ -134,7 +134,7 @@
   show figure.caption:set text(font:song,size:10.5pt)
   show figure.caption.where(kind:table):set text(font:headfont,size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)
-  set table(stroke:(x,y)=>(top:if y == 0{.8pt}else if y == 1{.45pt}else{none}),align:center+horizon)
+  set table(stroke:(x,y)=>(top:if y==0{.8pt},bottom:if y==0{.45pt}),align:center+horizon)
   show table:it=>block(breakable:true,stroke:(bottom:.8pt),it)
   show table.cell:set text(font:song,size:10.5pt)
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)
@@ -151,6 +151,14 @@
       let a=xs.pos()
       if a.len()==1{[附录 #numbering("A",a.first())]}else{[#numbering("A",a.first())#numbering("1.1",..a.slice(1))]}
     })
-    s("appendix")
+    let ap=s("appendix")
+    let nodes=if ap.func()==[].func(){ap.children}else{(ap,)}
+    let first=nodes.position(x=>x.func()==heading and x.at("depth",default:1)==1)
+    if first==none{heading(depth:1,[]);ap}
+    else{
+      let prefix=nodes.slice(0,first)
+      if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+      nodes.at(first);prefix.join();nodes.slice(first+1).join()
+    }
   }
 }

@@ -1,0 +1,127 @@
+{
+  "id": "chinese-journal-of-journalism-and-communication-cn-submission",
+  "name": {
+    "zh": "国际新闻界 投稿论文",
+    "en": "Chinese Journal of Journalism & Communication Submission"
+  },
+  "description": {
+    "zh": "适用于《国际新闻界》中英文研究论文投稿。",
+    "en": "For Chinese and English research manuscripts submitted to Chinese Journal of Journalism & Communication."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%BD%E9%99%85%E6%96%B0%E9%97%BB%E7%95%8C/%E5%9B%BD%E9%99%85%E6%96%B0%E9%97%BB%E7%95%8C.csl",
+  "reference": {
+    "label": "《国际新闻界》格式规范（2025年版，2024-12-11发布）；2026年第6期实际原刊首图",
+    "url": "https://cjjc.ruc.edu.cn/CN/column/column4.shtml"
+  },
+  "params": {
+    "language_order": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "default": "zh",
+      "options": [
+        "zh",
+        "en"
+      ],
+      "optionLabels": {
+        "zh": {
+          "zh": "中文稿件",
+          "en": "Chinese manuscript"
+        },
+        "en": {
+          "zh": "英文稿件",
+          "en": "English manuscript"
+        }
+      },
+      "setup": true,
+      "description": "中文稿中英文摘要依次出现；英文稿英文在前，中文在后。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "对应中文题名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副题",
+        "en": "Chinese subtitle"
+      },
+      "description": "中文副标题，无则留空。"
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题",
+        "en": "English subtitle"
+      },
+      "description": "英文副标题，无则留空。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "各作者姓名、单位、身份与联系信息；匿名稿隐去。未填写时使用作者列表单位与邮件。"
+    },
+    "author_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文简介",
+        "en": "English biography"
+      },
+      "description": "如需英文作者详细简介可填；匿名稿隐去。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目正式名称及编号；匿名稿隐去。"
+    },
+    "book_info": {
+      "type": "string",
+      "label": {
+        "zh": "书籍信息",
+        "en": "Book details"
+      },
+      "description": "仅书评填写书名、作者、出版社、出版年、总页数、ISBN、售价等；其他稿件留空。"
+    },
+    "interview_bio": {
+      "type": "string",
+      "label": {
+        "zh": "访谈对象简介",
+        "en": "Interviewee biography"
+      },
+      "description": "仅访谈稿填写受访者学术简介；需避免透露作者身份。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "author_bio_en",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ]
+}

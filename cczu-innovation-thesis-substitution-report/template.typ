@@ -108,7 +108,7 @@
     ]
     br()
   }
-  if has(s("body")) and m("toc",d:true)!=false{
+  context if m("toc",d:true)!=false and (query(heading).any(h=>h.outlined and h.level<=2) or ("abstract","abstract-en","symbols","bibliography","appendix","acknowledgements","declaration").any(k=>has(s(k)))){
     [#metadata(none)<cczu-toc>]
     sect([目　录],z:16pt,below:70pt)
     {
@@ -174,7 +174,7 @@
           }).at(-1,default:none)
           if f!=none{
             let num=numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))
-            mid(tx([表#num （续）],z:10.5pt,b:true))
+            block(width:100%,inset:(bottom:6pt),mid(tx([表#num （续）],z:10.5pt,b:true)))
           }
         }
       }
@@ -221,7 +221,15 @@
           block(above:9pt,below:9pt,sticky:true,flat(tx(e.body,b:true)))
         }
       }
-      s("appendix")
+      let ax=if s("appendix").func()==[].func(){s("appendix").children}else{(s("appendix"),)}
+      let k=ax.position(x=>x.func()==heading and x.at("depth",default:1)==1)
+      if k==none{s("appendix")}else{
+        let prefix=ax.slice(0,k)
+        if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+        ax.at(k)
+        prefix.join()
+        ax.slice(k+1).join()
+      }
     }
   }
   if not blind and has(s("declaration")){br();app-start();app-head([团队成果授权书]);s("declaration")}

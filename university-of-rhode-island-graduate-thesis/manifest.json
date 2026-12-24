@@ -1,0 +1,131 @@
+{
+  "id": "university-of-rhode-island-graduate-thesis",
+  "name": {
+    "zh": "罗德岛大学学位论文",
+    "en": "University of Rhode Island Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于罗德岛大学硕士和博士学位论文，含罗德岛学院联合教育学博士。",
+    "en": "For University of Rhode Island master’s theses and doctoral dissertations, including the joint URI–RIC Education PhD."
+  },
+  "lang": "en-US",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "University of Rhode Island Graduate School Thesis and Dissertation Formatting Guidelines",
+    "url": "https://web.uri.edu/graduate-school/academics/thesis-dissertation/formatting/"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "masters",
+        "joint-uri-ric"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "joint-uri-ric": {
+          "zh": "URI–RIC 联合教育学博士",
+          "en": "Joint URI–RIC Education PhD"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "degree-year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "setup": true
+    },
+    "graduate-dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "setup": true
+    },
+    "major-professor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Major professor"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Separate members with semicolons.",
+      "setup": true
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "preface": {
+      "type": "string",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "graduate-dean",
+      "major-professor",
+      "committee",
+      "dedication",
+      "preface"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "category": "thesis"
+}

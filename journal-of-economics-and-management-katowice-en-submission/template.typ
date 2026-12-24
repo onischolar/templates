@@ -91,8 +91,9 @@
   }
  }
  let bib=slots.at("bib_entries",default:())
- if bib.len()>0 {
+ if bib.len()>0 or ok(slots.at("bibliography",default:none)) {
   H([References])
+  slots.at("bib_manual",default:none)
   oni-bib-default(mode:"hanging",entries:bib,hanging-indent:0.75cm,leading:3.5pt,entry-spacing:3.5pt)
  }
  if ok(s("appendix")){H([Appendix]);s("appendix")}

@@ -36,7 +36,7 @@
   let date=g("date")
   let cn-title=if g("title_zh")==""{meta.title}else{g("title_zh")}
   let school(art:false)=unpaginated({
-    if art{v(29.25pt);align(left,image("cover-wordmark.png",width:211.9pt))}else{cen([山西大学],n:26pt,w:"bold")}
+    if art{v(29.25pt);align(left,image("cover-wordmark.png",width:211.9pt,alt:"Shanxi University"))}else{cen([山西大学],n:26pt,w:"bold")}
     v(10pt);cen([#if g("cohort")!=""{[#g("cohort")届]}#if dc{[博士]}else{[硕士]}学位论文],n:21pt)
     v(1fr);cen(cn-title,n:24pt,w:"bold");v(1fr)
     fields((([作者姓名],names.join("、")),([指导教师],p("supervisor")),([学科专业],g("discipline")),
@@ -68,10 +68,10 @@
       }else{[]}
       let s=if not en and it.numbering==none{raw(dual(it.body)).replace("　","")}else{dual(it.body,en:en)}
       let typ=if en{latin-serif}else if it.level==1{black}else{face}
-      block(width:100%,breakable:false,above:0pt,below:10pt,link(loc,[
-        #h((it.level - 1) * 2em)#tx([#code#s],f:typ,w:if en and it.level==1{"bold"}else{"regular"})
-        #h(.35em)#box(width:1fr,repeat[.])#h(.35em)#tx(numbering(if loc.page() < mark.location().page(){"I"}else{"1"},fol),f:latin-serif)
-      ]))
+      block(width:100%,breakable:false,above:0pt,below:10pt,[
+        #h((it.level - 1) * 2em)#link(loc,tx([#code#s],f:typ,w:if en and it.level==1{"bold"}else{"regular"}))
+        #h(.35em)#box(width:1fr,pdf.artifact(repeat[.]))#h(.35em)#tx(numbering(if loc.page() < mark.location().page(){"I"}else{"1"},fol),f:latin-serif)
+      ])
     }
   }
   show:oni-academic-defaults
@@ -163,48 +163,40 @@
     set block(breakable:false)
     f
   }
-  show ts:fl=>{
-    let tb=nodes(fl.body).find(x=>x.func()==table)
-    let styled=tb!=none and not tb.children.any(x=>x.func()==table.hline)
-    let extra=if fl.body.func()==[].func(){fl.body.children.last()}else{[]}
-    let translated={
-      show block.where(above:.35em):x=>if x.body.func()!=align{cen(x.body,n:10.5pt,f:latin-serif)}
-      extra
+  show ts:fl=>context {
+    let pieces=nodes(fl.body)
+    let tb=pieces.find(x=>x.func()==table)
+    let hd=if tb==none{none}else{tb.children.at(0,default:none)}
+    if tb==none or hd==none or hd.func()!=table.header or tb.children.any(x=>x.func()==table.hline){block(breakable:true,above:8pt,below:8pt,fl)}else{
+      let n=tb.columns.len()
+      let no=num(ts,counter(ts).at(fl.location()).first())
+      let more=table.cell(colspan:n,inset:0pt,context if fl.caption!=none and here().page()>fl.location().page(){
+        block(above:0pt,below:0pt,inset:(bottom:6pt),cen([Tab. #no#h(.65em)#fl.caption.body (continued)],n:10.5pt,f:latin-serif))
+      })
+      let translated=pieces.filter(x=>x.func()!=table)
+      block(width:100%,breakable:true,above:8pt,below:8pt,{
+        if fl.caption!=none{block(sticky:true,width:100%,below:5pt,fl.caption)}
+        for x in translated{show block.where(above:.35em):q=>if q.body.func()==align{annotation(q)}else{cen(q.body,n:10.5pt,f:latin-serif)};x}
+        table(columns:tb.columns,stroke:none,table.header(more,table.hline(stroke:1.2pt),..hd.children,table.hline(stroke:.5pt)),..tb.children.slice(1),table.hline(stroke:1.2pt))
+      })
     }
-    show block.where(above:.35em):x=>if x.body.func()==align{annotation(x)}
-    show figure.caption.where(kind:table):it=>if not styled{it;translated}
-    show table:it=>{
-      let hd=it.children.at(0,default:none)
-      if styled and hd!=none and hd.func()==table.header and not it.children.any(x=>x.func()==table.hline){
-        let n=it.columns.len()
-        let cap=if fl.caption==none{()}else{(table.cell(colspan:n,inset:(y:5pt),context
-          {
-            let cont=here().page()>fl.location().page()
-            cen([Tab. #num(ts,counter(ts).at(fl.location()).first())#h(.65em)#fl.caption.body#if cont{[ (continued)]}],n:10.5pt,f:latin-serif)
-            if not cont{translated}
-          }),)}
-        table(columns:it.columns,table.header(..cap,table.hline(stroke:1.2pt),..hd.children,table.hline(stroke:.5pt)),
-          ..it.children.slice(1),table.hline(stroke:1.2pt))
-      }else{it}
-    }
-    block(breakable:true,above:8pt,below:8pt,fl)
   }
   set table(align:center+horizon,stroke:none,inset:(x:4pt,y:4pt))
   show table:set text(size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:3pt,spacing:0pt)
   show eq:set math.equation(supplement:[Eq.],numbering:eq-num,number-align:right)
   show eq:e=>if e.numbering==none{e}else{context layout(size=>{
-    let item=math.equation(e.body,block:true,numbering:none)
+    let item=math.equation(e.body,block:true,numbering:none,alt:e.at("alt",default:none))
     let tag=tx(numbering(e.numbering,..counter(math.equation).at(e.location())),f:latin-serif)
     let spare=(size.width - measure(item).width)/2
     if spare>measure(tag).width+12pt{
       grid(columns:(1fr,auto,1fr),align:horizon,[],item,
-        box(width:100%)[#h(.65em)#box(width:1fr,repeat[.])#h(.65em)#tag])
+        box(width:100%)[#h(.65em)#box(width:1fr,pdf.artifact(repeat[.]))#h(.65em)#tag])
     }else{e}
   })}
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt)
-  set footnote(numbering:i=>context{
+  set footnote(numbering:i=>{
     let ns=query(footnote);let a=ns.at(i - 1,default:none)
     let j=if a==none{1}else{ns.slice(0,i).filter(q=>q.location().page()==a.location().page()).len()}
     if j<=20{str.from-unicode(0x245f+j)}else{str(j)}
@@ -212,7 +204,9 @@
   let spread(xs,ap:false)={
     let ch=0
     if ap and not xs.any(chapter){[#metadata(none)<sxu-app>];section([Appendix],"附录",english:true)}
-    for x in xs{
+    let first=if ap{xs.position(chapter)}else{none}
+    for (idx,x) in xs.enumerate(){
+      if first!=none and idx < first{continue}
       if chapter(x){
         if ch>0{br()}
         ch+=1
@@ -220,9 +214,11 @@
       }
       if chapter(x) and ap{
         [#metadata(none)<sxu-app>]
+        let prefix=if idx==first{xs.slice(0,idx)}else{()}
+        if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
         let ap-label=section([Appendix #numbering("A",ch) #dual(x.body,en:true)],[附录 #numbering("A",ch)　#dual(x.body)],english:true)
         let lab=x.at("label",default:none)
-        if lab==none{ap-label}else{[#ap-label#lab]}
+        if lab==none{ap-label}else{[#ap-label#lab]};prefix.join()
       }else{x}
     }
   }

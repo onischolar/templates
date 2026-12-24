@@ -1,0 +1,156 @@
+{
+  "id": "torontomu-graduate-thesis",
+  "name": {
+    "zh": "多伦多都会大学硕博学位论文",
+    "en": "Toronto Metropolitan University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于多伦多都会大学硕博学位论文，不含 MRP。OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for Toronto Metropolitan University theses and dissertations, excluding major research papers."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Toronto Metropolitan University Thesis, MRP and Dissertation Guidelines",
+    "url": "https://www.torontomu.ca/content/dam/graduate/student-guide/academic-matters/dissertation-thesis-exams/Thesis_MRP_Dissertation_Guidelines-Apr-25.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography",
+    "symbols"
+  ],
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "setup": true,
+      "default": "master",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "line-spacing": {
+      "type": "string",
+      "setup": true,
+      "default": "one-half",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "一倍半",
+          "en": "One and a half"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Convocation year"
+      },
+      "setup": true
+    },
+    "previous-degrees": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已获学位",
+        "en": "Previous degrees"
+      },
+      "description": "Separate degrees with semicolons or line breaks.",
+      "setup": true
+    },
+    "partner-university": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Partner university"
+      },
+      "description": "Only for a formal joint program."
+    },
+    "dedication": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "献词",
+        "en": "Dedication"
+      }
+    },
+    "frontispiece": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "卷首图",
+        "en": "Frontispiece"
+      }
+    },
+    "index": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "索引",
+        "en": "Index"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "previous-degrees",
+      "dedication"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

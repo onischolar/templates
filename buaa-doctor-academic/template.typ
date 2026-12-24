@@ -199,14 +199,14 @@
   show figure.caption.where(kind: table): set block(above: 12pt, below: 6pt)
   show figure.caption.where(kind: image): set block(above: 6pt, below: 12pt)
   let detail(c) = get("caption_details", default: (:)).at(flatten(c), default: (:))
-  show figure.caption: it => {
+  show figure.caption: it => block(width:100%,sticky:it.position==top, {
     it
     let en = detail(it.body).at("en", default: "")
     if en != "" and it.numbering != none {
       linebreak()
       text(font: latin-serif)[#if it.kind == table [Table] else [Fig.] #context it.counter.display(it.numbering)#h(0.5em)#en]
     }
-  }
+  })
   set table(stroke: none, inset: (y: 3pt, x: 4pt), align: center + horizon)
   show table: set text(font: zh-serif, size: 10.5pt)
   show table: set par(first-line-indent: 0pt, leading: 2.1pt)
@@ -219,7 +219,7 @@
         let continuation = context {
           if here().page() != item.location().page() {
             let n = counter(figure.where(kind: table)).at(item.location()).first()
-            center-text([表#numbering(item.numbering, n) #item.caption.body（续）], 10.5pt, font: zh-serif, weight: "bold")
+            block(width:100%,inset:(bottom:5pt),center-text([表#numbering(item.numbering, n) #item.caption.body（续）], 10.5pt, font: zh-serif, weight: "bold"))
           }
         }
         table(columns: t.columns, align: t.align,
@@ -242,7 +242,11 @@
   show math.equation.where(block: true): set block(inset: (left: 24pt)) if get("equation_indent") == true
   let render(doc, appendix: false) = {
     let nodes = if doc.func() == [].func() { doc.children } else { (doc,) }
-    let chapter(x) = x.func() == heading and x.at("depth", default: 1) == 1 and x.at("outlined", default: true)
+    let chapter(x) = x.func() == heading and x.at("depth", default: 1) == 1 and x.at("outlined", default: true);
+      if appendix and nodes.any(chapter){let k=nodes.position(chapter);
+      let p=nodes.slice(0,k);let j=p.enumerate().filter(((_,v))=>v.func()==(context []).func()).map(v=>v.first()).last(default:none);
+      let a=if j==none{()}else{(p.at(j),)};let intro=if j==none{p}else{p.slice(0,j)+p.slice(j+1)};
+      nodes=a+(nodes.at(k),)+intro+nodes.slice(k+1)}
     let piece(content, i) = {
       let n(x) = if appendix { numbering("A.1", i, x) } else { numbering("1.1", i, x) }
       show figure.where(kind: image): set figure(numbering: n, supplement: [图])

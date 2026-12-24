@@ -48,7 +48,14 @@
   B(line(length:100%,stroke:0.75pt),below:15.7pt,sticky:true)
  }
  let back-matter()={
-  let rows=(("acknowledgements",[Acknowledgments]),("funding_statement",[Funding]),("conflict_statement",[Conflict of interest]),("contribution_statement",[Author contributions]),("ethics_statement",[Ethics approval and consent to participate]),("consent_statement",[Consent for publication]),("data_statement",[Availability of data]),("further_disclosure",[Further disclosure]))
+  let rows=(("acknowledgements",[Acknowledgments]),
+    ("funding_statement",[Funding]),
+    ("conflict_statement",[Conflict of interest]),
+    ("contribution_statement",[Author contributions]),
+    ("ethics_statement",[Ethics approval and consent to participate]),
+    ("consent_statement",[Consent for publication]),
+    ("data_statement",[Availability of data]),
+    ("further_disclosure",[Further disclosure]))
   let content(k)=if k=="acknowledgements"{s(k)}else{p(k)}
   if rows.any(x=>ok(content(x.first()))) {
    pagebreak(weak:true)
@@ -89,7 +96,8 @@
   show table.cell:set par(first-line-indent:0pt,leading:7.7pt,spacing:7.7pt,justify:false)
   if ok(s("body")){s("body")}
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0 {H([References],above:20.7pt)
+  if slots.bibliography not in (none,[],[ ]) {H([References],above:20.7pt)
+   (slots.at("bib_manual", default: none))
    oni-bib-default(entries:bib,mode:"plain",leading:2.87pt,entry-spacing:15.87pt)
   }
   if ok(s("appendix")){H([Appendix],above:20.7pt);s("appendix")}

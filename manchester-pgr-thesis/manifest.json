@@ -8,7 +8,10 @@
     "zh": "曼彻斯特大学 PGR 研究型学位论文",
     "en": "University of Manchester PGR Research Thesis"
   },
-  "description": {"zh": "适用于曼彻斯特大学采用通用格式的研究型学位论文。","en": "For postgraduate research theses that follow the University of Manchester’s standard format."},
+  "description": {
+    "zh": "适用于曼彻斯特大学采用通用格式的研究型学位论文。",
+    "en": "For postgraduate research theses that follow the University of Manchester’s standard format."
+  },
   "reference": {
     "label": "University of Manchester Presentation of Theses Policy, March 2026 §§6–9",
     "url": "https://documents.manchester.ac.uk/display.aspx?DocID=7420"
@@ -19,28 +22,32 @@
         "zh": "学位全称",
         "en": "Full degree title"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true
     },
     "faculty": {
       "label": {
         "zh": "学院正式名称",
         "en": "Official faculty"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true
     },
     "department": {
       "label": {
         "zh": "学校／分部／系",
         "en": "Official school, division or department"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true
     },
     "presentation_year": {
       "label": {
         "zh": "提交年份",
         "en": "Year of presentation"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true
     },
     "native_name": {
       "label": {
@@ -51,10 +58,11 @@
     },
     "word_count": {
       "label": {
-        "zh": "最终字数（按政策含脚注和尾注计）",
+        "zh": "最终字数",
         "en": "Final policy word count (include footnotes and endnotes)"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true
     },
     "double_spacing": {
       "label": {
@@ -62,7 +70,8 @@
         "en": "Double main spacing"
       },
       "type": "boolean",
-      "default": false
+      "default": false,
+      "setup": true
     },
     "final_copy": {
       "label": {
@@ -76,9 +85,10 @@
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "作者确认未曾用于其他学位或资格申请",
+        "zh": "未用于其他学位声明",
         "en": "Author confirms no prior use for another degree or qualification"
-      }
+      },
+      "description": "Enter Author confirms no prior use for another degree or qualification."
     }
   },
   "review": {

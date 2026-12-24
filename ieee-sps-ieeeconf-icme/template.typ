@@ -5,7 +5,7 @@
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let s(k)=slots.at(k,default:none)
-  let units(a)=a.at("affiliation",default:"").split("|").filter(u=>u!="")
+  let units(a)={let raw=authors.map(b=>b.at("affiliation_list",default:())).flatten();a.at("affiliation_list",default:()).map(u=>{let key=u.at("name",default:"");let v=raw.find(x=>x.at("name",default:"")==key and x.at("name_en",default:"") not in ("",none));if v!=none{v.name_en}else{key}}).filter(v=>v not in ("",none)).dedup()}
   let aff=authors.map(units).flatten().dedup()
   let emails=authors.map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
   set document(title:meta.title,author:authors.map(a=>a.name))

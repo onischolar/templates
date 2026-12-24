@@ -1,0 +1,168 @@
+{
+  "id": "university-of-toledo-graduate-thesis",
+  "name": {
+    "zh": "托莱多大学硕博学位论文",
+    "en": "University of Toledo Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于托莱多大学硕士及博士学位论文，由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for master’s theses and doctoral dissertations at the University of Toledo."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Toledo Thesis and Dissertation Preparation and official Word templates",
+    "url": "https://www.utoledo.edu/graduate/success-center/etd.html"
+  },
+  "params": {
+    "degree_level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "masters",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "format": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "options": [
+        "default",
+        "apa",
+        "humanities"
+      ],
+      "optionLabels": {
+        "default": {
+          "zh": "默认",
+          "en": "Default"
+        },
+        "apa": {
+          "zh": "APA",
+          "en": "APA"
+        },
+        "humanities": {
+          "zh": "人文",
+          "en": "Humanities"
+        }
+      },
+      "default": "default",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "conferral": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年",
+        "en": "Copyright year"
+      },
+      "description": "Leave blank for the required unnumbered blank leaf."
+    },
+    "copyright_statement": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright statement"
+      },
+      "description": "Add any applicable copyright statement. No rights statement is inserted automatically."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Separate committee members by semicolons.",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "setup": true
+    },
+    "dean_role": {
+      "type": "string",
+      "label": {
+        "zh": "院长职称",
+        "en": "Dean title"
+      },
+      "default": "Dean"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee",
+      "dean"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

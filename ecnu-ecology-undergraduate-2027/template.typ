@@ -127,21 +127,6 @@
   show figure.caption:set par(first-line-indent:0pt,leading:4pt)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:image):set align(center)
-  show figure.where(kind:image):f=>{
-    show image:im=>if im.width==auto{
-      context {box(width:if measure(im).width>60mm{115mm}else{58mm},im)}
-    }else{
-      layout(size=>{
-        let used=im.width.length+im.width.ratio*size.width
-        let wanted=if used>60mm {calc.min(128mm,calc.max(102mm,used))}else{calc.min(58mm,used)}
-        if used>0pt and wanted!=used {
-          let z=100%*(wanted/used)
-          scale(x:z,y:z,reflow:true,im)
-        }else{im}
-      })
-    }
-    f
-  }
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   show table:set text(size:10.5pt,font:zh-serif)

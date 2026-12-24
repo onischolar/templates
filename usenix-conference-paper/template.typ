@@ -60,5 +60,5 @@
   if "ethics-considerations" in slots{section([Ethical Considerations],slots.at("ethics-considerations"))}
   if "open-science" in slots{section([Open Science],slots.at("open-science"))}
   if "appendix" in slots{section([Appendix],slots.appendix)}
-  if slots.bib_entries.len()>0{section([References],render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt,hanging-indent:16pt))}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){section([References],render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt,hanging-indent:16pt))}
 }

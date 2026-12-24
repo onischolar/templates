@@ -105,14 +105,16 @@
         counter(figure.where(kind:image)).update(0)
         counter(figure.where(kind:table)).update(0)
         counter(math.equation).update(0)
+        let prefix=if k==0 and appendix{xs.slice(0,i)}else{()}
+        if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
         if appendix{mark([附录 #numbering("A",n) #h.body]);heading([附录 #numbering("A",n) #h.body],numbering:none)}
         else{mark([第 #n 章　#h.body]);h}
-        unit(xs.slice(i+1,main.at(k+1,default:xs.len())),n)
+        unit(prefix+xs.slice(i+1,main.at(k+1,default:xs.len())),n)
       }
     }
   }
   chapters(s("body"))
-  if s("bibliography")!=[]{section([参考文献],render-bib(s("bibliography"),size:10.5pt,leading:5.5pt,entry-spacing:5.5pt,hanging-indent:21pt))}
+  if s("bibliography")!=none and s("bibliography")!=[]{section([参考文献],render-bib(s("bibliography"),size:10.5pt,leading:5.5pt,entry-spacing:5.5pt,hanging-indent:21pt))}
   if s("appendix")!=[]{pagebreak(weak:true);chapters(s("appendix"),appendix:true)}
   if not blind and s("acknowledgements")!=[]{section([致谢],text(font:zh-fangsong,s("acknowledgements")))}
   if not blind and (s("biography")!=[] or s("publications")!=[]){

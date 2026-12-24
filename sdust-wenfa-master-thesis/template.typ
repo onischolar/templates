@@ -5,14 +5,10 @@
   let author=names.join("、"); let face=(..latin-serif,..zh-serif); let black=latin-serif.slice(0,-2)+zh-sans
   let sheet=(paper:"a4",margin:(top:25mm,bottom:20mm,inside:30mm,outside:20mm)); let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,c)
   let br()=pagebreak(weak:true); let root(x)=x.func()==heading and x.depth==1; let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
-  let cen(c,n:18pt,font:zh-sans,w:"bold")=align(center,{
-    set par(first-line-indent:0pt,justify:false,spacing:0pt,leading:5pt)
-    text([#c],font:font,size:n,weight:w)
-  })
+  let cen(c,n:18pt,font:zh-sans,w:"bold")=align(center,{set par(first-line-indent:0pt,justify:false,spacing:0pt,leading:5pt);text([#c],font:font,size:n,weight:w)})
   let folio(fmt)=context cen(counter(page).display(fmt),n:10.5pt,font:latin-serif,w:"regular")
   let linebox(v)=block(width:100%,stroke:(bottom:.45pt),inset:(bottom:3pt,x:3pt),text([#v],font:face,size:14pt))
-  let rowfields(xs)=grid(columns:(auto,1fr),column-gutter:5pt,row-gutter:9pt,
-    ..xs.map(((k,v))=>(text(k,font:face,size:14pt),linebox(v))).flatten())
+  let rowfields(xs)=grid(columns:(auto,1fr),column-gutter:5pt,row-gutter:9pt,..xs.map(((k,v))=>(text(k,font:face,size:14pt),linebox(v))).flatten())
   let signed(k,cb)=if g(k)!=""{oni-embed-pdf-pages(g(k),pages:(1,))}else{leaf(cb)}; let title-en=g("title_en"); let chosen=g("degree")
   let kind=if chosen in ("法律硕士","公共管理硕士"){chosen}else{"法学硕士"}; let degree=[#kind#[]学位论文]; let clc=if g("clc")!=""{g("clc")}else if kind=="公共管理硕士"{"C93"}else{"D9"}
   let udc=if g("udc")!=""{g("udc")}else if kind=="公共管理硕士"{"35"}else{"34"}; let secrecy=if g("secrecy")==""{"公开"}else{g("secrecy")}
@@ -197,7 +193,7 @@
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let k=h.children.len()
-        let repeat=table.cell(colspan:k,inset:0pt,context if here().page()>f.location().page(){cen([表 #n（续）],n:10.5pt,font:face,w:"regular")})
+        let repeat=table.cell(colspan:k,inset:0pt,context if here().page()>f.location().page(){block(above:0pt,below:0pt,inset:(bottom:6pt),cen([表 #n（续）],n:10.5pt,font:face,w:"regular"))})
         table(columns:(1fr,)*k,table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1.2pt))
       }else{t}
     }
@@ -249,22 +245,23 @@
   }
   br()
   set page(..sheet,header:none,footer:folio("1"),footer-descent:5mm,numbering:none); let omit=g("exclude_bib_keys").split(",")
-  let entries=slots.bib_entries.filter(x=>x.type not in ("legislation","bill") and x.key not in omit)
-    .sorted(key:x=>x.at("order",default:x.index))
+  let entries=slots.bib_entries.filter(x=>x.type not in ("legislation","bill") and x.key not in omit).sorted(key:x=>x.at("order",default:x.index))
   let ordered=entries.filter(x=>x.lang=="zh")+entries.filter(x=>x.lang!="zh")
-  if ordered.len()>0{
+  if ordered.len()>0 or slots.at("bib_manual", default: none) not in (none,[],[ ]){
     let data=ordered.enumerate().map(((j,x))=>x+(label:[\[#(j + 1)\]],))
-    section([参考文献],[References],render-bib(oni-bib-default(mode:"grid",entries:data,leading:9.5pt,entry-spacing:9.5pt),
+    section([参考文献],[References],render-bib(slots.at("bib_manual", default: none)+if data.len()>0{oni-bib-default(mode:"grid",entries:data,leading:9.5pt,entry-spacing:9.5pt)}else{[]},
       size:10.5pt,leading:9.5pt,entry-spacing:9.5pt))
   }
   if "appendix" in slots{
-    let a=0; let xs=nodes(slots.appendix)
-    if not xs.any(root){br();reset();heading([附录 A],numbering:none)}
-    for x in xs{
+    let a=0; let xs=nodes(slots.appendix);if not xs.any(root){br();reset();heading([附录 A],numbering:none)}
+    let first=xs.position(root)
+    for (idx,x) in xs.enumerate(){
+      if first!=none and idx < first{continue}
       if root(x){
         a+=1;br();let n=numbering("A",a);reset()
+        let prefix=if idx==first{xs.slice(0,idx)}else{()};if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
         let title=[附录 #n#linebreak()#x.body];mark(title,[Appendix #n]); let h=heading(title,numbering:none);let tag=x.at("label",default:none)
-        if tag==none{h}else{[#h#tag]}
+        if tag==none{h}else{[#h#tag]};for y in prefix{emit(n,y)}
       }else{emit(numbering("A",calc.max(1,a)),x)}
     }
   }
@@ -276,8 +273,6 @@
       })
     }
     if "acknowledgements" in slots{section([致谢],[Acknowledgements],text(slots.acknowledgements,font:zh-kai))}
-  }
-  if not blind{
     let labels=("关键词","密级","中图分类号","UDC","论文资助","学位授予单位名称","学位授予单位代码","学位类别","学位级别",
       "论文题名","并列题名","论文语种","作者姓名","学号","培养单位名称","培养单位代码","培养单位地址","邮编",
       "学科专业","研究方向","学制","学位授予年","论文提交日期","导师姓名","职称","评阅人","答辩委员会主席","答辩委员会成员",

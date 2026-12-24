@@ -1,3 +1,5 @@
+
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -35,7 +37,8 @@
    block(width:100%,above:0pt,below:below,breakable:true,tx(size,[#text(font:if english {latin-serif}else{zh-sans},weight:"bold",k)#v],font:if english {latin-serif}else{zh-serif}))
  }
  set document(title:meta.title,author:au.map(a=>a.name))
- set page(paper:"a4",margin:(x:48.2pt,top:62.3pt,bottom:42.55pt),header:none,footer:none,numbering:none)
+ set columns(gutter:21.25pt)
+ set page(columns:2,paper:"a4",margin:(x:48.2pt,top:62.3pt,bottom:42.55pt),header:none,footer:none,numbering:none)
  set text(font:(..latin-serif,..zh-serif).dedup(),size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt,hyphenate:false)
  set par(justify:true,first-line-indent:(amount:21pt,all:true),leading:8.8pt,spacing:8.8pt)
  set heading(numbering:"1.1.1")
@@ -88,21 +91,10 @@
    }
  }))
  let section(k)=block(sticky:true,above:10.35pt,below:6.5pt,tx(12pt,k,font:zh-sans,weight:"bold"))
- {
+ place(top,scope:"parent",float:true,clearance:8pt,{
    set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
    centerline(tx(18pt,meta.title,font:zh-sans,weight:"bold"),below:14pt)
    byline()
-   if named {
-    let bio=if has(val("first_author_biography")) {val("first_author_biography")}else{slots.at("biography",default:none)}
-    if has(val("funding")) or has(bio) or has(val("corresponding_bio")) {
-      block(height:0pt,above:0pt,below:0pt,footnote(numbering:n=>[],{
-       row([基金项目：],val("funding"),size:7.5pt,below:0pt)
-       row([第一作者：],bio,size:7.5pt,below:0pt)
-       row([通信作者：],val("corresponding_bio"),size:7.5pt,below:0pt)
-      }))
-      counter(footnote).update(0)
-    }
-   }
    pad(x:20.15pt,{
     row([摘要：],slots.at("abstract",default:none))
     if meta.keywords_list.len()>0 {row([关键词：],meta.keywords_list.join("；"))}
@@ -117,21 +109,29 @@
     if meta.keywords_en_list.len()>0 {row([Key words: ],meta.keywords_en_list.join("; "),english:true)}
    })
    if has(slots.at("abstract-en",default:none)) {v(8pt)}
- }
+  })
+   if named {
+    let bio=if has(val("first_author_biography")) {val("first_author_biography")}else{slots.at("biography",default:none)}
+    if has(val("funding")) or has(bio) or has(val("corresponding_bio")) {
+      block(height:0pt,above:0pt,below:0pt,footnote(numbering:n=>[],{
+       row([基金项目：],val("funding"),size:7.5pt,below:0pt)
+       row([第一作者：],bio,size:7.5pt,below:0pt)
+       row([通信作者：],val("corresponding_bio"),size:7.5pt,below:0pt)
+      }))
+      counter(footnote).update(0)
+    }
+   }
  let body=slots.body
- let nodes=body.at("children",default:(body,))
- let first-h=nodes.position(x=>x.func()==heading)
- let intro=if first-h!=none and is-intro(nodes.at(first-h)) {first-h}else{none}
- if intro!=none {nodes.slice(0,intro+1).join()}
+
  let article={
-   if intro!=none {nodes.slice(intro+1).join()}else{body}
+   body
    if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
-   if slots.bib_entries.len()>0 {
+   if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
      section[参考文献]
      set text(font:(..latin-serif,..zh-serif).dedup(),size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
-     oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6.25pt,entry-spacing:6.25pt)
+     ({render-bib(slots.at("bib_manual", default: none), leading:6.25pt, entry-spacing:6.25pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6.25pt,entry-spacing:6.25pt)}})
    }
    if "appendix" in slots {section[附录];slots.appendix}
  }
- columns(2,gutter:21.25pt,article)
+ article
 }

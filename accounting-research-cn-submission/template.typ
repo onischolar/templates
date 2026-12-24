@@ -5,15 +5,7 @@
   let cn=zh-serif+latin-serif
   let head=zh-sans+latin-serif
   let a=if meta.is_blind{()}else{meta.authors}
-  let unit-names=meta.at("affiliations",default:()).filter(x=>not repr(x).starts-with("\"")).map(x=>x.name)
-  let split-units(s)={
-    if s==""{()}
-    else if s in unit-names{(s,)}
-    else{
-      let first=unit-names.sorted(key:x=>-x.len()).find(x=>s.starts-with(x+", "))
-      if first==none{s.split(regex("[;；]")).filter(x=>x!="")}else{(first,)+split-units(s.slice(first.len()+2))}
-    }
-  }
+  let au(x)=x.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(v=>v not in ("",none)).dedup()
   let size=10.5pt
   let pitch=12.6pt
   let style(body,size:10.5pt,font:cn,weight:"regular")=align(center,block(width:100%,sticky:true,{
@@ -62,7 +54,7 @@
   if get("subtitle")!=""{v(4pt);style([——#get("subtitle")],size:15pt,font:head,weight:"bold")}
   if a.len()>0{
     v(5pt);style(a.map(x=>x.name).join("，"))
-    let available=a.map(x=>split-units(x.at("affiliation",default:""))).flatten().dedup()
+    let available=a.map(au).flatten().dedup()
     if available.len()>0{style(available.join("；"))}
   }
   if "abstract" in slots{v(7pt);inline-field([【摘要】],slots.abstract)}
@@ -72,8 +64,9 @@
   if "appendix" in slots{heading(numbering:none)[附录];slots.appendix}
   if not meta.is_blind and "acknowledgements" in slots{heading(numbering:none)[致谢];slots.acknowledgements}
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0{
+  if slots.bibliography not in (none,[]){
     heading(numbering:none)[参考文献]
+    {set par(first-line-indent:0pt);slots.at("bib_manual", default: none)}
     for e in bib{
       block(width:100%,below:2.1pt,{
         if e.target!=none{[#metadata(none)#label(e.target)]}

@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -54,11 +55,11 @@
       ..rows.map(((k,v))=>(text(k,size:14pt),block(width:100%,stroke:(bottom:.5pt),inset:(bottom:3pt),text([#v],size:14pt)))).flatten())))
     v(25mm);cen(if g("date")==""{[年　　月　　日]}else{g("date")},n:16pt,font:zh-sans,w:"bold")
   })
-  leaf({
+  if g("title_en")!="" or p("author_en")!="" or g("date_en")!=""{leaf({
     v(1fr);cen(g("title_en"),n:22pt,font:latin-serif,w:"bold")
     v(1fr);if p("author_en")!=""{cen(p("author_en"),n:16pt,font:latin-serif);v(16pt)}
     cen(g("date_en"),n:16pt,font:latin-serif);v(1fr)
-  })
+  })}
   if not anonymous and g("declaration_pdf")!=""{oni-embed-pdf-pages(g("declaration_pdf"),pages:(1,))}
   else if not anonymous{leaf({
     set par(leading:11pt)
@@ -157,7 +158,7 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         table(columns:(1fr,)*h.children.len(),
-          table.header(table.cell(colspan:h.children.len(),inset:0pt,context if here().page()>f.location().page(){cen([续表],n:10.5pt)}),
+          table.header(table.cell(colspan:h.children.len(),inset:0pt,context if here().page()>f.location().page(){block(above:0pt,below:0pt,inset:(bottom:6pt),cen([续表],n:10.5pt))}),
             table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
@@ -196,7 +197,7 @@
   }
   if slots.bibliography!=none and slots.bibliography!=[]{
     let labeled=slots.bib_entries.sorted(key: e => e.at("order", default: e.index)).enumerate().map(((i,r))=>(..r,label:[\[#(i + 1)\]]))
-    title([参考文献],render-bib(oni-bib-default(mode:"hanging",entries:labeled),size:12pt,leading:10pt,entry-spacing:0pt))
+    title([参考文献],render-bib(slots.at("bib_manual", default: none)+oni-bib-default(mode:"hanging",entries:labeled),size:12pt,leading:10pt,entry-spacing:0pt))
   }
   if not anonymous and "publications" in slots{title([在读期间科研成果],text(size:10.5pt,slots.publications))}
   if "appendix" in slots{
@@ -208,13 +209,17 @@
       counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
       heading([附录 A],numbering:none)
     }
-    for x in appendix{
+    let first=appendix.position(root)
+    for (idx,x) in appendix.enumerate(){
+      if first!=none and idx < first{continue}
       if root(x){
         new();a+=1;appendix-no.update(a)
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+        let prefix=if idx==first{appendix.slice(0,idx)}else{()}
+        if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
         let h=heading([附录 #numbering("A",a)　#x.body],numbering:none)
         let tag=x.at("label",default:none)
-        if tag==none{h}else{[#h#tag]}
+        if tag==none{h}else{[#h#tag]};prefix.join()
       }else{x}
     }
   }

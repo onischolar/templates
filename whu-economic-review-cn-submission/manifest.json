@@ -1,0 +1,110 @@
+{
+  "id": "whu-economic-review-cn-submission",
+  "name": {
+    "zh": "《经济评论》投稿稿",
+    "en": "Economic Review (Wuhan University) Submission"
+  },
+  "description": {
+    "zh": "适用于武汉大学主办《经济评论》的中文学术论文投稿，支持双向匿名审稿。",
+    "en": "For Chinese scholarly manuscripts submitted to Economic Review, published by Wuhan University, with double-anonymous review support."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "reference": {
+    "label": "《经济评论》2026年刊内投稿须知转载及2026年第6期题录",
+    "url": "https://eshukan.com/sci/scidisplayj.aspx?jid=4374&jtype=0"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "params": {
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "正式网上投稿选匿名稿；具名稿供作者自审。软件匿名开关如有明示则优先。",
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写实际学科分类号。"
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL classification"
+      },
+      "description": "多个实际分类号可逗号分隔。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "仅用于具名稿，送审稿不展示。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "仅用于具名稿，送审稿不展示。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "文献校订",
+        "en": "Reference corrections"
+      },
+      "description": "每行引用键｜完整原文著录；无需重复填序号。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

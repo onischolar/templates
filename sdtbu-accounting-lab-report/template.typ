@@ -64,7 +64,7 @@
   {
     align(center,text(font:sans,size:18pt,weight:"bold",title))
     slots.body
-    if slots.at("bib_entries", default:()).len() > 0 {
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
       heading(numbering:none,outlined:false)[参考文献]
       render-bib(slots.bibliography,size:10.5pt,leading:4pt,entry-spacing:4pt)
     }

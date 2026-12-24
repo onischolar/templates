@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
  let named=not meta.is_blind
@@ -57,9 +62,9 @@
   table.cell(align:top+left,breakable:true,block(breakable:true)[
    #v(11pt)#tx([5. 实验数据记录及（分析）讨论],b:true)#parbreak()
    #tx(value("data_discussion"))
-   #if slots.bib_entries.len()>0 {
+   #if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     block(sticky:true,tx([参考文献],b:true))
-    oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)
+    manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)
    }
    #if "appendix" in slots {slots.appendix}
    #v(1fr)

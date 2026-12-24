@@ -64,7 +64,6 @@
   let refs=slots.at("bib_entries",default:())
   if refs.len()>0 or has(slots.at("bibliography",default:none)){
     block-title([References])
-    if refs.len()>0{oni-bib-default(mode:"hanging",entries:refs,hanging-indent:20pt,leading:lead,entry-spacing:lead)}
-    else{slots.bibliography}
+    slots.at("bib_manual", default: none);if refs.len()>0{oni-bib-default(mode:"hanging",entries:refs,hanging-indent:20pt,leading:lead,entry-spacing:lead)}
   }
 }

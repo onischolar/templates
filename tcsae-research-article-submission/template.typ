@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -6,12 +7,12 @@
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let records=meta.at("affiliations",default:())
-  let units-of(a)=a.at("affiliation",default:"").split(regex("[；;\n]")).filter(x=>x!="").dedup()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()
   let units=authors.map(units-of).flatten().dedup()
   let cn=latin-serif+zh-serif
-  let sans=latin-serif+zh-sans
-  let kai=latin-serif+zh-kai
-  let fang=latin-serif+zh-fangsong
+  let sans=zh-strong
+  let kai=zh-kai
+  let fang=zh-fangsong
   let paper=(paper:"a4",margin:(left:42.55pt,right:42.55pt,top:65.2pt,bottom:48.2pt))
   let run-head=context{
     set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
@@ -57,8 +58,8 @@
   }
   let en-unit(u)={
     let reg=records.find(x=>not repr(x).starts-with("\"") and x.name==u and x.at("name_en",default:"")!="")
-    let au=authors.find(x=>units-of(x)==(u,) and x.at("affiliation_en",default:"")!="")
-    if reg!=none{reg.name_en}else if au!=none{au.affiliation_en}else{""}
+    let au=authors.map(a=>a.at("affiliation_list",default:()).filter(x=>x.name==u).map(x=>x.at("name_en",default:"")).find(x=>x!="")).find(x=>x not in (none,""))
+    if reg!=none{reg.name_en}else if au!=none{au}else{""}
   }
   let person-data(en:false)={
     let names=authors.map(a=>{
@@ -183,10 +184,15 @@
   show raw.where(block:true):oni-raw-block
     slots.body
     if not blind and s("acknowledgements")!=[]{v(6pt);p([致谢],n:10pt,f:sans,keep:true);s("acknowledgements")}
-    if slots.bib_entries.len()>0{
+    if slots.bibliography not in (none,[],[ ]){
       v(6pt);p([\[参　考　文　献\]],n:9pt,f:sans,w:"bold",a:center,keep:true)
       set text(size:9pt)
-      references(slots.bib_entries,3pt)
+      {
+        slots.at("bib_manual", default: none)
+        if slots.bib_entries.len()>0 {
+          references(slots.bib_entries,3pt)
+        }
+      }
     }
     if s("appendix")!=[]{v(6pt);p([附录],n:10pt,f:sans,w:"bold",keep:true);s("appendix")}
   let en=g("title_en")

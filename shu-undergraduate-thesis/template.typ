@@ -159,7 +159,7 @@
     render(pending,k,s)
   }
   body(slots.body)
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:11pt,entry-spacing:11pt,hanging-indent:12.7mm))
   }
   context{

@@ -1,24 +1,13 @@
+
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))=context{
-  let blind=meta.is_blind
-  let people=if blind{()}else{meta.authors}
-  let s(k)=slots.at(k,default:[])
-  let g(k)=meta.at(k,default:"")
+  let blind=meta.is_blind; let people=if blind{()}else{meta.authors}
+  let s(k)=slots.at(k,default:[]); let g(k)=meta.at(k,default:"")
   let p(k)=if blind{""}else{g(k)}
   let face=(..latin-serif,..zh-serif)
-  let serif=latin-serif
-  let hei=(..latin-sans,..zh-sans)
-  let kai=zh-kai
-  let wide=170mm
-  let known=meta.at("affiliations",default:()).map(a=>if repr(a).starts-with("\""){a}else{a.name})
-  let split(v)=v.split(regex("\s*[；;]\s*")).filter(x=>x!="")
-  let units-cn(v)={
-    if v==""{()}else if v in known{(v,)}else{
-      let lead=known.sorted(key:x=>0-x.len()).find(x=>v.starts-with(x+", "))
-      if lead==none{split(v)}else{(lead,)+units-cn(v.slice(lead.len()+2))}
-    }
-  }
-  let units(a,k)=if k=="affiliation"{units-cn(a.at(k,default:""))}else{split(a.at(k,default:""))}
+  let serif=latin-serif; let hei=(..latin-sans,..zh-sans)
+  let kai=zh-kai; let wide=170mm
+  let units(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if k=="affiliation"{"name"}else{"name_en"},default:""))
   let uni=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let middle(c,font:face,fs:9pt,weight:"regular",lead:7pt)=block(width:100%,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -174,8 +163,9 @@
   if tags.len()>0{paragraph(tags.join(h(1em)),ins:0pt)}
   slots.body
   if not blind and s("acknowledgements")!=[]{middle([致谢],font:hei,fs:14pt,weight:"bold");s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     heading([参考文献],numbering:none)
+    {set text(font:face,size:8pt,top-edge:8pt,bottom-edge:0pt);set par(first-line-indent:0pt,hanging-indent:6.3mm,leading:4pt,spacing:4pt,justify:false);slots.at("bib_manual", default: none)}
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:4pt,{
         set text(font:face,size:8pt,top-edge:8pt,bottom-edge:0pt)

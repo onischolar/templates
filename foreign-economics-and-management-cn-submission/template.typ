@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -5,15 +6,7 @@
   let cn=zh-serif+latin-serif
   let head=zh-sans+latin-serif
   let a=if meta.is_blind{()}else{meta.authors}
-  let unit-names=meta.at("affiliations",default:()).filter(x=>not repr(x).starts-with("\"")).map(x=>x.name)
-  let split-units(s)={
-    if s==""{()}
-    else if s in unit-names{(s,)}
-    else{
-      let first=unit-names.sorted(key:x=>-x.len()).find(x=>s.starts-with(x+", "))
-      if first==none{s.split(regex("[;；]")).filter(x=>x!="")}else{(first,)+split-units(s.slice(first.len()+2))}
-    }
-  }
+  let units-in(x)=x.at("affiliation_list",default:()).map(u=>u.name).filter(x=>x!="").dedup()
   let size=10.5pt
   let pitch=15.75pt
   let style(body,size:10.5pt,font:cn,weight:"regular")=align(center,block(width:100%,sticky:true,{
@@ -74,10 +67,10 @@
   if a.len()>0{
     title-line()
     v(7pt);en-title();v(16pt)
-    let units=a.map(x=>split-units(x.at("affiliation",default:""))).flatten().dedup()
-    let registry=meta.at("affiliations",default:()).filter(x=>not repr(x).starts-with("\""))
+    let units=a.map(units-in).flatten().dedup()
+    let registry=a.map(x=>x.at("affiliation_list",default:())).flatten()
     let author(a,name)={
-      let ids=split-units(a.at("affiliation",default:"")).dedup().map(u=>str(units.position(x=>x==u)+1))
+      let ids=units-in(a).map(u=>str(units.position(x=>x==u)+1))
       [#name#if ids.len()>0{super(ids.join(","))}]
     }
     style(a.map(x=>author(x,x.name)).join([，]),size:12pt)
@@ -107,8 +100,10 @@
   slots.at("body",default:[])
   if "appendix" in slots{heading(numbering:none)[附录];slots.appendix}
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0{
+  let manual=slots.at("bib_manual", default: none)
+  if bib.len()>0 or manual not in (none,[],[ ]){
     heading(numbering:none)[参考文献]
+    if manual not in (none,[],[ ]){set par(first-line-indent:0pt);manual}
     for (i,e) in bib.enumerate(){
       block(width:100%,below:2.1pt,{
         if e.target!=none{[#metadata(none)#label(e.target)]}

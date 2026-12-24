@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -141,13 +142,14 @@
     slots.body
   }
   if "conclusion" in slots {skip();section([Conclusion]);slots.conclusion}
-  if slots.bibliography!=none {
+  if slots.bibliography not in (none,[],[ ]) {
     skip()
     section([Works Cited])
+    slots.at("bib_manual", default: none)
     let es=slots.bib_entries
     let order=es.filter(e=>e.lang!="zh")+es.filter(e=>e.lang=="zh")
-    oni-bib-default(mode:"hanging",hanging-indent:1.8em,entries:order.enumerate().map(((i,e))=>e+(label:[\[#(i+1)\]])),
-      leading:8.7pt,entry-spacing:8.7pt)
+    if es.len()>0{oni-bib-default(mode:"hanging",hanging-indent:1.8em,entries:order.enumerate().map(((i,e))=>e+(label:[\[#(i+1)\]])),
+      leading:8.7pt,entry-spacing:8.7pt)}
   }
   if signed and "acknowledgements" in slots {skip();section([Acknowledgements]);slots.acknowledgements}
   if signed and "publications" in slots {skip();section([大学本科期间发表的学术成果]);slots.publications}

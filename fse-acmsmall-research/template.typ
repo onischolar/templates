@@ -76,9 +76,9 @@
     block(below: 9pt, text(font: latin-sans, size: 14.4pt, top-edge: .744em, weight: "bold", meta.title))
     if blind { block(below: 6pt, text(font: latin-sans, size: 11pt, [ANONYMOUS AUTHOR(S)])) }
     else {
-      let units = authors.map(a => a.at("affiliation", default: "")).dedup()
+      let units = authors.map(a => a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")).dedup()
       for unit in units {
-        let group = authors.filter(a => a.at("affiliation", default: "") == unit)
+        let group = authors.filter(a => a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ") == unit)
         block(spacing: 2pt, [
           #text(font: latin-sans, size: 11pt, upper(group.map(a => a.name).join(", ", last: " and ")))#if unit != "" and unit != none { [,#h(.25em)#text(size: 9pt, unit)] }
         ])
@@ -104,7 +104,7 @@
       line(length: 48pt, stroke: .4pt)
       [Authors’ Contact Information: #authors.map(a => {
         let email = a.at("email", default: "")
-        let unit = a.at("affiliation", default: "")
+        let unit = a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")
         let parts = ([#a.name],)
         if unit not in ("", none) { parts.push([#unit]) }
         if email not in ("", none) { parts.push(link("mailto:" + email, email)) }
@@ -116,7 +116,7 @@
   let data = slots.at(if blind { "data-availability-blind" } else { "data-availability" }, default: [])
   if data != [] { heading(numbering: none, [Data Availability]); data }
   if not blind and slots.at("acknowledgements", default: []) != [] { heading(numbering: none, [Acknowledgments]); slots.acknowledgements }
-  if slots.at("bibliography", default: []) != [] {
+  if slots.at("bibliography", default: []) not in ([],none) {
     heading(numbering: none, [References])
     render-bib(slots.bibliography, size: 8pt, leading: 1pt, entry-spacing: 0pt)
   }

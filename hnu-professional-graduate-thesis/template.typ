@@ -29,7 +29,7 @@
     let skipped=if start!=none{query(<hnu-before-recto>).filter(x=>{
       let i=x.location().page()
       i>=start.location().page() and i + 1 < loc.page() and calc.odd(i)
-    }).len()}else{0}
+    }).map(x=>x.location().page()).dedup().len()}else{0}
     numbering(pattern,calc.max(1,n - skipped))
   }
   let is-verso(loc)=calc.even(loc.page()) and query(<hnu-before-recto>).any(
@@ -213,8 +213,12 @@
   if "appendix" in slots{
     recto()
     let xs=nodes(slots.appendix)
-    if not xs.any(root){title([附　录],[]);reset()}
-    series(xs,appendix:true)
+    let k=xs.position(root)
+    if k==none{title([附　录],[]);reset();series(xs,appendix:true)}else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      series(xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1),appendix:true)
+    }
   }
   if "detailed-zh-abstract" in slots{
     title([详细中文摘要],{

@@ -3,8 +3,8 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let cn=latin-serif+zh-serif
-  let sans=latin-serif+zh-sans
-  let fang=latin-serif+zh-fangsong
+  let sans=zh-strong
+  let fang=zh-fangsong
   let get(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
@@ -109,7 +109,7 @@
         let h=t.children.at(0,default:none)
         if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
           let count=h.children.len()
-          let cont=table.cell(colspan:count,inset:0pt,context if here().page()>f.location().page(){centered([续表 #n],size:9pt)})
+          let cont=table.cell(colspan:count,inset:0pt,context if here().page()>f.location().page(){centered([续表 #n],size:9pt);v(5pt)})
           block(breakable:t.children.len()>count*8,table(columns:(1fr,)*count,align:t.align,
             table.header(cont,table.hline(stroke:.8pt),..h.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.8pt)))
         }else{t}

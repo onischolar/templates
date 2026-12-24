@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))=context{
   let blind=meta.is_blind
@@ -8,10 +9,8 @@
   let face=zh-serif
   let serif=latin-serif
   let hei=latin-sans.slice(0,-2)+zh-sans
-  let kai=zh-kai
-  let wide=480.25pt
-  let units(a,k)=a.at(k,default:"").split(regex("[;；]")).filter(x=>x!="")
-  let uni=people.map(a=>units(a,"affiliation")).flatten().dedup()
+  let units(a)=a.affiliation_list.map(u=>u.name).filter(u=>u!="").dedup()
+  let registry=people.map(a=>a.affiliation_list).flatten();let uni=people.map(units).flatten().dedup()
   let middle(c,font:face,fs:9pt,weight:"regular",lead:7pt)=block(width:100%,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
     align(left,text(c,font:font,size:fs,weight:weight,top-edge:1em,bottom-edge:0pt))
@@ -21,16 +20,13 @@
     let nkey=if en{"name_en"}else{"name"}
     let valid=people.filter(a=>a.at(nkey,default:"")!="")
     if valid.len()>0{
-      let fn=if en{serif}else{zh-fangsong}
       middle(valid.map(a=>{
-        let ns=units(a,"affiliation").dedup().map(x=>uni.position(u=>u==x)).filter(i=>i!=none).map(i=>str(i + 1))
+        let ns=units(a).map(x=>uni.position(u=>u==x)).filter(i=>i!=none).map(i=>str(i + 1))
         [#a.at(nkey)#if uni.len()>1 and ns.len()>0{super(ns.join(",")+")")}#if corresponding!=none and a==corresponding and a!=people.first(){super("*")}]
-      }).join(if en{", "}else{"，"}),font:fn,fs:if en{10.5pt}else{14pt},lead:6.15pt)
+      }).join(if en{", "}else{"，"}),font:if en{serif}else{zh-fangsong},fs:if en{10.5pt}else{14pt},lead:6.15pt)
       let lines=uni.enumerate().map(((i,u))=>{
-        let e=if en{people.map(a=>{
-          let k=units(a,"affiliation").position(v=>v==u)
-          if k==none{""}else{units(a,"affiliation_en").at(k,default:"")}
-        }).find(t=>t!="")}else{u}
+        let r=registry.find(t=>t.name==u and t.at("name_en",default:"")!="")
+        let e=if en{if r==none{""}else{r.name_en}}else{u}
         if e not in (none,""){
           let digits=e.match(regex("[0-9]{4,8}$"))
           let addr=if en and digits!=none{[#emph(e.slice(0,digits.start))#digits.text]}else if en{emph(e)}else{e}
@@ -97,7 +93,7 @@
   }
   show:oni-academic-defaults
   set document(title:meta.title,author:people.map(a=>a.name))
-  let foot-h=measure(block(width:wide,foot())).height
+  let foot-h=measure(block(width:480.25pt,foot())).height
   let under=foot-h>0pt and foot-h < 150pt
   set page(width:570.95pt,height:780pt,columns:2,margin:(left:45.35pt,right:45.35pt,top:61.15pt,bottom:22pt),
     header:header,header-ascent:6pt)
@@ -167,14 +163,15 @@
     show regex("^(Theorem|Definition|Lemma|Proof|Proposition|Corollary|Algorithm)"):t=>text(theorem.at(t.text),font:hei,weight:"bold")
     it
   }
-  if measure(front(),width:wide).height < 510pt{
+  if measure(front(),width:480.25pt).height < 510pt{
     place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,front()))
   }else{set page(columns:1);front()}
   if under{place(bottom,scope:"parent",float:true,clearance:6pt,block(width:100%,{line(length:29mm,stroke:.5pt);v(3pt);foot()}))}
   slots.body
-  if not blind and s("acknowledgements")!=[]{middle([致谢],font:hei,fs:14pt,weight:"bold");s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if not blind and s("acknowledgements")!=[]{block(sticky:true,middle([致谢],font:hei,fs:14pt,weight:"bold"));s("acknowledgements")}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading([参考文献],numbering:none)
+    render-bib(slots.at("bib_manual", default: none), size:8pt, leading:5pt, entry-spacing:5pt, hanging-indent:6.3mm)
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:5pt,{
         set text(font:face,size:8pt,top-edge:1em,bottom-edge:0pt)
@@ -193,10 +190,8 @@
     counter(heading).update(0)
     set heading(numbering:"A.1")
     for (i,e) in splits.enumerate(){
-      let first=if i==0{0}else{splits.at(i - 1)}
-      let piece=items.slice(first,e)
-      let letter=numbering("A",i + 1)
-      let label(n)=[#letter#n]
+      let piece=items.slice(if i==0{0}else{splits.at(i - 1)},e)
+      let letter=numbering("A",i + 1); let label(n)=[#letter#n]
       counter(figure.where(kind:image)).update(0)
       counter(figure.where(kind:table)).update(0)
       counter(math.equation).update(0)

@@ -1,0 +1,165 @@
+{
+  "id": "joitechs-en-submission",
+  "name": {
+    "zh": "JoiTechs 投稿稿",
+    "en": "JoiTechs Submission"
+  },
+  "description": {
+    "zh": "适用于 Universitas Yatsi Madani 的 Journal of Information Technology and Computer Science（JoiTechs）匿名投稿稿。",
+    "en": "Anonymous research manuscript for Universitas Yatsi Madani's Journal of Information Technology and Computer Science (JoiTechs)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JoiTechs current Author Guidelines and linked Word template (ISSN 3123-5638)",
+    "url": "https://jurnal.uym.ac.id/index.php/JoiTechs/authorguideline"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "tables",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "output": {
+      "type": "string",
+      "default": "preview",
+      "label": {
+        "zh": "输出",
+        "en": "Output"
+      },
+      "options": [
+        "preview",
+        "manuscript",
+        "metadata"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "本地总览",
+          "en": "Local preview"
+        },
+        "manuscript": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "metadata": {
+          "zh": "作者信息",
+          "en": "OJS author metadata"
+        }
+      },
+      "setup": true,
+      "description": "Select anonymous review manuscript; copy author details to OJS. The journal requires its official Word format."
+    },
+    "manuscript_language": {
+      "type": "string",
+      "default": "en",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "options": [
+        "en",
+        "id"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "id": {
+          "zh": "印度尼西亚语",
+          "en": "Bahasa Indonesia"
+        }
+      },
+      "setup": true,
+      "description": "Both abstracts are required whichever manuscript language is chosen."
+    },
+    "abstract_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "印尼语摘要",
+        "en": "Indonesian abstract"
+      },
+      "description": "One paragraph in Bahasa Indonesia, at most 250 words. Use the Abstract section for the English abstract."
+    },
+    "keywords_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "印尼语关键词",
+        "en": "Indonesian keywords"
+      },
+      "description": "Enter 3–5 Indonesian keywords."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the exact author name as listed in Authors."
+    },
+    "author_emails": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email addresses"
+      },
+      "description": "Each line: exact author name | email."
+    },
+    "funding": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      },
+      "description": "Enter the actual funding information for OJS. Do not identify authors in the review manuscript."
+    },
+    "conflicts": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "description": "Private disclosure for OJS."
+    },
+    "conflicts_review": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymous conflict disclosure"
+      },
+      "description": "Enter the actual disclosure in non-identifying form if it can accompany the review manuscript."
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "AI 声明",
+        "en": "AI disclosure"
+      },
+      "description": "Enter an actual non-identifying disclosure if required."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "author_emails",
+      "funding",
+      "conflicts"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

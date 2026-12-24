@@ -1,0 +1,186 @@
+{
+  "id": "kansas-state-etdr-thesis",
+  "name": {
+    "zh": "堪萨斯州立大学硕博士学位论文",
+    "en": "Kansas State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于堪萨斯州立大学硕士论文及博士学位论文，由 OniScholar 制作的非官方模板。",
+    "en": "Kansas State University master’s thesis and doctoral dissertation, an unofficial template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "K-State 2023 ETDR Handbook and current official 2024 Word templates, 2026-11-09",
+    "url": "https://www.k-state.edu/grad/academics/etdr/template/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "previous-degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既有学位",
+        "en": "Previous degrees"
+      },
+      "description": "List previously earned degrees separated by semicolons."
+    },
+    "major-professor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Major professor"
+      },
+      "setup": true
+    },
+    "co-major-professor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-major professor"
+      }
+    },
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree level"
+      },
+      "options": [
+        "masters",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "masters",
+      "setup": true
+    },
+    "figure-caption": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption"
+      },
+      "options": [
+        "above",
+        "below"
+      ],
+      "optionLabels": {
+        "above": {
+          "zh": "图上",
+          "en": "Above"
+        },
+        "below": {
+          "zh": "图下",
+          "en": "Below"
+        }
+      },
+      "default": "above",
+      "setup": true
+    },
+    "bibliography-heading": {
+      "type": "string",
+      "label": {
+        "zh": "书目标题",
+        "en": "Bibliography heading"
+      },
+      "options": [
+        "references",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "References",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "Bibliography",
+          "en": "Bibliography"
+        }
+      },
+      "default": "references"
+    },
+    "binding": {
+      "type": "boolean",
+      "label": {
+        "zh": "装订版",
+        "en": "Binding margin"
+      },
+      "description": "Use the official optional 1.5-inch left binding margin.",
+      "default": false,
+      "setup": true
+    },
+    "copyright_page": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include the optional copyright page when the author and graduation year are entered. Kansas State strongly recommends this page.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "acknowledgements",
+    "dedication",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "previous-degrees",
+      "major-professor",
+      "co-major-professor"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "preface"
+    ]
+  }
+}

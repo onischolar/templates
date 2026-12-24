@@ -6,8 +6,7 @@
   let authors=if named{meta.authors}else{()}
   let has(k)=slots.at(k,default:[])!=[]
   let get(k)=meta.at(k,default:"")
-  let split(v)=if v=="" or v==none{()}else{v.split(regex("\\s*[；;]\\s*")).filter(x=>x!="")}
-  let au(a,k)=split(a.at(k,default:""))
+  let au(a,key)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>if key=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let serif=(..latin-serif,..zh-serif)
   let sans=(..latin-sans,..zh-sans)
   let kai=(..latin-serif,..zh-kai)
@@ -101,11 +100,12 @@
   slots.body
   if named and has("acknowledgements"){printed(slots.acknowledgements,size:10.5pt,above:6pt)}
 
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
     printed([参考文献],font:sans,size:12pt,weight:"bold",above:6pt,below:4pt,keep:true)
     render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt)
   }
 
+  if get("title_en")=="" and get("subtitle_en")=="" and authors.any(a=>a.at("name_en",default:"")!=""){v(6pt)}
   if get("title_en")!=""{printed(get("title_en"),font:latin-serif,size:14pt,weight:"bold",place:center,above:6pt,keep:true)}
   if get("subtitle_en")!=""{printed([—#get("subtitle_en")],font:latin-serif,place:center)}
   people(english:true)

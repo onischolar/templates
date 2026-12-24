@@ -57,7 +57,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set text(font:zh-sans,size:10.5pt)
   show figure.caption:set figure.caption(separator:[ ])
-  show table:set table(stroke:(_,y)=>(top:if y==0 {1.5pt} else if y==1 {.5pt}),align:center)
+  show table:set table(stroke:(_,y)=>(top:if y==0 {1.5pt}else{none},bottom:if y==0 {.5pt}else{none}),align:center)
   show table:set text(size:10.5pt)
   show table:set par(leading:6pt,spacing:6pt,first-line-indent:0pt)
   set math.equation(numbering:eq-num,supplement:[式])

@@ -60,7 +60,7 @@
     heading([专业实践成效]);for (k,h) in outcomes{sect(k,h,2)}
   }
   sect("reflection",[心得体会],1)
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:8pt,entry-spacing:8pt)
   }
   if has("appendix"){heading([附录],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

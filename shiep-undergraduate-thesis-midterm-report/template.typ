@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  // Put the lower rule on the header row so it repeats with the header.
   let named=not meta.is_blind
   let author=if named{meta.authors.map(a=>a.name)}else{()}
   let get(k)=meta.at(k,default:"")
@@ -23,31 +24,32 @@
   let cap(l,x)=grid(columns:(91pt,1fr),align:left+horizon,l,block(width:100%,above:0pt,below:0pt,inset:(bottom:2pt),
     stroke:(bottom:.56pt),if x==""{[#h(1em)]}else{x}))
   page(..props,margin:(left:72pt,right:72pt,top:72pt,bottom:65pt),{
+    let wide=(meta.title,get("college"),get("major"),author.join("、"),priv("student_id"),priv("student_class"),priv("phone"),priv("email"),priv("site"),priv("organization"),priv("advisor"),priv("external_advisor")).any(x=>x!=none and str(x).len()>18)
     place(top+left,image("midterm-emblem.png",width:85.35pt))
-    v(41pt)
+    v(if wide{30pt}else{41pt})
     align(center,pad(right:33pt,text(font:sans,size:42pt,weight:"bold")[上海电力大学]))
-    v(49pt)
+    v(if wide{38pt}else{49pt})
     align(center,text(font:sans,size:36pt,weight:"bold")[本科毕业设计（论文）])
-    v(42pt)
+    v(if wide{30pt}else{42pt})
     align(center,text(font:sans,size:36pt,weight:"bold")[中期检查表])
-    v(65pt)
-    pad(left:42pt,right:35pt,block(width:100%,{
+    v(if wide{35pt}else{65pt})
+    pad(left:if wide{8pt}else{42pt},right:if wide{8pt}else{35pt},block(width:100%,{
       set text(size:14pt)
       set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
       let d(l1,v1,l2,v2)=grid(columns:(1fr,1fr),column-gutter:15pt,cap(l1,v1),cap(l2,v2))
       for row in (
         cap([课题名称：],meta.title),cap([学院（部）：],get("college")),
-        grid(columns:(1.55fr,1fr),align:left+horizon,column-gutter:12pt,cap([学生姓名：],author.join("、")),cap([学号：],priv("student_id"))),
+        ..if str(priv("student_id")).len()>14 {(cap([学生姓名：],author.join("、")),cap([学号：],priv("student_id")))}else{(grid(columns:(1.55fr,1fr),align:left+horizon,column-gutter:12pt,cap([学生姓名：],author.join("、")),cap([学号：],priv("student_id"))),)},
         d([专　　业：],get("major"),[班级：],priv("student_class")),
-        d([联系电话：],priv("phone"),[Email：],priv("email")),
+        ..if str(priv("email")).len()>24 {(cap([联系电话：],priv("phone")),cap([Email：],priv("email")))}else{(d([联系电话：],priv("phone"),[Email：],priv("email")),)},
         cap([毕业设计地点：],priv("site")),cap([毕业设计单位：],priv("organization")),
         cap([校内指导教师：],priv("advisor")),cap([校外指导教师：],priv("external_advisor")),
-      ) {block(above:0pt,below:0pt,row);v(10pt)}
+      ) {block(above:0pt,below:0pt,row);v(if wide{7pt}else{10pt})}
       v(4pt)
       align(center,if priv("date")=="" {[20　年　月　日]}else{priv("date")})
     }))
   })
-  set page(..props,margin:(left:66.5pt,right:100.5pt,top:103.2pt,bottom:85pt))
+  set page(..props,margin:(left:66.5pt,right:100.5pt,top:103.2pt,bottom:85pt),footer-descent:20%)
   let blockrow(l,c,h)=block(width:100%,breakable:true,above:0pt,below:0pt,stroke:(left:stroke,right:stroke,bottom:stroke),inset:(x:6pt,y:9pt),{
     block(sticky:true,above:0pt,below:8pt,l)
     if c==[] and h>0pt{v(h)}else{c}

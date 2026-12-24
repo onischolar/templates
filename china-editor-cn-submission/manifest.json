@@ -1,0 +1,106 @@
+{
+  "id": "china-editor-cn-submission",
+  "name": {
+    "zh": "《中国编辑》投稿稿",
+    "en": "China Editor Submission"
+  },
+  "description": {
+    "zh": "适用于《中国编辑》中文编辑出版研究论文投稿，含中文摘要和逐次编号文后注。",
+    "en": "Chinese research manuscript for China Editor, with a Chinese abstract and sequential endnotes."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89.csl",
+  "reference": {
+    "label": "中国编辑编辑部现行投稿须知",
+    "url": "https://bjzg.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目全称及编号，原则至多2个；不填单位内部项目。"
+    },
+    "author_bios": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "按署名顺序填写姓名、单位、职务职称、研究方向；官规作者不超过3名。"
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写真实收件地址。"
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Phone"
+      },
+      "description": "填写真实联系电话。"
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱",
+        "en": "Email"
+      },
+      "description": "填写真实电子邮箱。"
+    },
+    "note_text": {
+      "type": "string",
+      "label": {
+        "zh": "校订尾注",
+        "en": "Corrected endnotes"
+      },
+      "description": "每行 序号=真实完整著录，重复文献按各次实际页码分别校订。"
+    },
+    "wechat": {
+      "type": "string",
+      "label": {
+        "zh": "微信",
+        "en": "WeChat"
+      },
+      "description": "填写作者实际微信联系方式。"
+    },
+    "postcode": {
+      "type": "string",
+      "label": {
+        "zh": "邮编",
+        "en": "Postcode"
+      },
+      "description": "填写通信地址邮编。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bios",
+      "contact_address",
+      "contact_phone",
+      "email",
+      "wechat",
+      "postcode"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

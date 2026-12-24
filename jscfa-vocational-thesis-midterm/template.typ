@@ -45,9 +45,13 @@
     #if exists(s("appendix")){v(8pt);heading-row([附录]);s("appendix")}
   ]
   section([已完成的工作：],if ("abstract","abstract-en","body","bibliography","appendix").any(k=>exists(s(k))) {work}else{[]},min-height:94pt)
-  section([未完成的工作：],arg("pending_work"),min-height:88pt)
-  if not blind {align(right,nil([学生：　　　　　　　年　　月　　日]))}
+  let signed-section(label, content, min-height, signing)=context {
+    let group={section(label,content,min-height:min-height);if not blind {align(right,nil(signing))}}
+    if not blind and measure(block(width:100%,group)).height <= 247mm {
+      block(width:100%,breakable:false,group)
+    } else { group }
+  }
+  signed-section([未完成的工作：],arg("pending_work"),88pt,[学生：　　　　　　　年　　月　　日])
   v(14pt)
-  section([指导教师评议（指出优点和不足，如有其他建议，可另附页）],if blind{[]}else{priv("supervisor_review")},min-height:100pt)
-  if not blind {align(right,nil([指导教师：　　　　　　年　　月　　日]))}
+  signed-section([指导教师评议（指出优点和不足，如有其他建议，可另附页）],if blind{[]}else{priv("supervisor_review")},100pt,[指导教师：　　　　　　年　　月　　日])
 }

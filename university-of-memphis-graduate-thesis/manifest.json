@@ -1,0 +1,168 @@
+{
+  "id": "university-of-memphis-graduate-thesis",
+  "name": {
+    "zh": "孟菲斯大学学位论文",
+    "en": "University of Memphis Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于孟菲斯大学硕士及博士学位论文，由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for University of Memphis graduate theses and dissertations."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Memphis Thesis and Dissertation Preparation",
+    "url": "https://www.memphis.edu/graduateschool/current_students/td-prep.php"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "master"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "graduation-date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "setup": true
+    },
+    "bound-copy": {
+      "type": "boolean",
+      "label": {
+        "zh": "装订稿",
+        "en": "Bound copy"
+      },
+      "default": false,
+      "setup": true
+    },
+    "copyright-page": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false
+    },
+    "appendix-orientation": {
+      "type": "string",
+      "label": {
+        "zh": "附录方向",
+        "en": "Appendix orientation"
+      },
+      "default": "portrait",
+      "options": [
+        "portrait",
+        "landscape"
+      ],
+      "optionLabels": {
+        "portrait": {
+          "zh": "纵向",
+          "en": "Portrait"
+        },
+        "landscape": {
+          "zh": "横向",
+          "en": "Landscape"
+        }
+      },
+      "setup": true
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献词",
+        "en": "Dedication"
+      }
+    },
+    "preface": {
+      "type": "string",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      }
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "缩略词",
+        "en": "Abbreviations"
+      }
+    },
+    "copyright-permission": {
+      "type": "string",
+      "label": {
+        "zh": "版权许可",
+        "en": "Copyright permission"
+      }
+    },
+    "ai-disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI 声明",
+        "en": "AI disclosure"
+      },
+      "description": "Enter only the truthful disclosure applicable to your own work."
+    },
+    "glossary": {
+      "type": "string",
+      "label": {
+        "zh": "术语表",
+        "en": "Glossary"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "dedication",
+      "preface",
+      "ai-disclosure"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

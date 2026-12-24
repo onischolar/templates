@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -110,10 +110,10 @@
   if yes(sym){head([Notations]);sym}
   slots.body
   declare([Declaration on the Use of Artificial Intelligence (AI)],field(if named{"ai_declaration"}else{"blind_ai_declaration"}))
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
    head([References])
    set text(size:9pt,top-edge:9pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:14.4pt,leading:1.35pt,entry-spacing:7.35pt)
+   { {set par(first-line-indent:0pt,leading:1.35pt,spacing:7.35pt,hanging-indent:14.4pt);(slots.at("bib_manual", default: none))};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:14.4pt,leading:1.35pt,entry-spacing:7.35pt)}}
   }
   if yes(get("appendix")){
    set heading(numbering:none)

@@ -7,7 +7,8 @@
   let authors=if named {meta.authors}else{()}
   let support=meta.at("manuscript_part",default:"main")=="supporting"
   let got(k)=meta.at(k,default:"");let val(a,k)=a.at(k,default:"")
-  let units=authors.map(a=>val(a,"affiliation")).filter(u=>u!="").dedup()
+  let aff(a)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="")
+  let units=authors.map(a=>aff(a).map(u=>u.name)).flatten().dedup()
   let corresponding=authors.filter(a=>val(a,"corresponding")==true)
   let block-zero(content)=block(breakable:true,{set par(first-line-indent:0pt);content})
   let low-heading(label)=heading(numbering:none,label)
@@ -17,18 +18,18 @@
     let group=authors.filter(a=>val(a,field)!="")
     if group.len()>0{
       align(center,block-zero(group.map(a=>{
-        let i=units.position(x=>x==val(a,"affiliation"))
+        let marks-list=aff(a).map(u=>units.position(x=>x==u.name)).dedup().filter(i=>i!=none).map(i=>numbering("a",i+1))
         let nm=val(a,field)
-        let marks=if units.len()>1 and i!=none {numbering("a",i+1)}else{""}
+        let marks=if units.len()>1 {marks-list.join(",")}else{""}
         let star=if a in corresponding {"*"}else{""}
         let tagged=[#nm#super(marks+star)]
         if nm.clusters().len() < 36 {box(tagged)}else{tagged}
       }).join(if en {"; "}else{"，"})))
       if locations {
         for (i,u) in units.enumerate(){
-          let a=authors.find(x=>val(x,"affiliation")==u and val(x,unitkey)!="")
-          if a!=none {
-            let out=[#if units.len()>1 {super(numbering("a",i+1));h(.35em)}#val(a,unitkey)]
+          let label=if not en{u}else{authors.map(aff).flatten().filter(x=>x.name==u).map(x=>x.at("name_en",default:"")).filter(x=>x!="").at(0,default:"")}
+          if label!="" {
+            let out=[#if units.len()>1 {super(numbering("a",i+1));h(.35em)}#label]
             align(center,block-zero(text(size:10pt,style:if en {"italic"}else{"normal"},out)))
           }
         }
@@ -108,7 +109,7 @@
       let a=f.body.at("children",default:())
       if f.caption!=none and a.len()==2 and a.first().func()==table {
         let n=context f.caption.counter.display(f.caption.numbering)
-        block(breakable:true,{
+        let rendered=block(breakable:true,{
           f.caption
           {show align:_=>[];show block.where(above:.35em):b=>if b.body.func()!=align {
             block(sticky:true,above:2pt,text(size:9pt,lang:"en")[Table #n #b.body])
@@ -130,6 +131,7 @@
             }
           }
         })
+        if f.scope=="parent" and f.placement!=none{place(top,scope:"parent",float:true,clearance:6pt,rendered)}else{rendered}
       }else{f}
     }
     if support {
@@ -161,10 +163,11 @@
       if named and "acknowledgements" in slots {low-heading([致谢]);slots.acknowledgements}
       if "appendix" in slots {low-heading([附录]);slots.appendix}
     }
-    if end-ref!=none {
+    if end-ref not in (none,[],[ ]) {
       low-heading(if support {[References]}else{[参考文献]})
       let extras=meta.at("zh_reference_originals",default:(:))
       let bib-entries=slots.at("bib_entries",default:())
+      render-bib((slots.at("bib_manual", default: none)),size:9pt,leading:5pt,entry-spacing:5pt)
       if bib-entries.len()>0 {
         let accurate=bib-entries.enumerate().map(((i,e))=>{
           let n=str(i+1)
@@ -173,7 +176,7 @@
           (..e,label:[\[#n\]],body:body)
         })
         render-bib(oni-bib-default(mode:"hanging",entries:accurate),size:9pt,leading:5pt,entry-spacing:5pt)
-      }else{render-bib(end-ref,size:9pt,leading:5pt,entry-spacing:5pt)}
+      }
     }
     if not support and named and "biography" in slots {low-heading([作者简介]);slots.biography}
     if not support and "graphical-abstract" in slots {

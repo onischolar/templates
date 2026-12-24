@@ -10,7 +10,7 @@
   let sheet=(paper:"a4",margin:(top:25.4mm,bottom:25.4mm,left:35mm,right:25.4mm))
   let new()=pagebreak(weak:true)
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
   let cen(c,n:16pt,font:face,w:"regular")=align(center,{
     set par(first-line-indent:0pt,leading:5pt,spacing:0pt,justify:false)
     text([#c],font:font,size:n,weight:w)
@@ -105,24 +105,32 @@
   show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.where(kind:table):set figure(supplement:[Table])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:table):f=>{
-    show table:it=>{
-      let h=it.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
-        let n=h.children.len()
-        let hd=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){align(left,[Continued])})
-        let ft=table.cell(colspan:n,inset:0pt,context {
-          let tail=query(metadata).find(x=>x.value==("nuist-table-end",f.location()))
-          if tail!=none and tail.location().page()>here().page(){align(right,[Continued on the next page])}
-        })
-        let rows=it.children.slice(1)
-        let old-footer=rows.filter(x=>x.func()==table.footer).map(x=>x.children).flatten()
+  show figure.where(kind:table):f=>context {
+    let bits=if f.body.func()==table{(f.body,)}else{nodes(f.body)}
+    let it=bits.first()
+    let h=if it.func()==table{it.children.at(0,default:none)}else{none}
+    if f.caption!=none and h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
+      let n=h.children.len()
+      let head-token=("nuist-table-head",f.location())
+      let tail-token=("nuist-table-end",f.location())
+      let hd=table.cell(colspan:n,inset:0pt,context {
+        let start=query(metadata).find(x=>x.value==head-token)
+        if start!=none and here().page()>start.location().page(){block(width:100%,inset:(bottom:5pt),align(left,[Continued]))}
+      })
+      let ft=table.cell(colspan:n,inset:0pt,context {
+        let tail=query(metadata).find(x=>x.value==tail-token)
+        if tail!=none and tail.location().page()>here().page(){block(width:100%,inset:(top:3pt),align(right,[Continued on the next page]))}
+      })
+      let rows=it.children.slice(1)
+      let old-footer=rows.filter(x=>x.func()==table.footer).map(x=>x.children).flatten()
+      block(width:100%,breakable:true,{
+        block(sticky:true,above:0pt,below:f.gap,{metadata(head-token);f.caption})
         table(columns:(1fr,)*n,table.header(hd,table.hline(stroke:.75pt),..h.children,table.hline(stroke:.5pt)),
           ..rows.filter(x=>x.func()!=table.footer),table.hline(stroke:.75pt),table.footer(ft,..old-footer))
-      }else{it}
-    }
-    f
-    context metadata(("nuist-table-end",f.location()))
+        if bits.len()>1{bits.slice(1).join()}
+        metadata(tail-token)
+      })
+    }else{f}
   }
   set table(stroke:none,align:left+horizon,inset:(x:4pt,y:4pt))
   show table:set text(font:face,size:10.5pt)
@@ -140,6 +148,12 @@
     if not sections{sec([Appendix I],slots.appendix)}
     else{
       let n=0
+      let k=xs.position(root)
+      let xs=if k>0{
+        let pre=xs.slice(0,k)
+        let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+        anchor+(xs.at(k),)+pre+xs.slice(k+1)
+      }else{xs}
       for x in xs{
         if root(x){
           new();n+=1

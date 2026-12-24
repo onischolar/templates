@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -132,8 +133,9 @@
   }
   if not blind and has(g("competing_interests")) {hd([Conflict of Interest]);par(g("competing_interests"))}
   if not blind and has(g("author_contributions")) {hd([Authors Contribution]);par(g("author_contributions"))}
-  if slots.bib_entries.len()>0 {
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
     hd([References])
+    slots.at("bib_manual", default: none)
     oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:17.9pt,leading:1.52pt,entry-spacing:7.52pt)
   }
   if "appendix" in slots {

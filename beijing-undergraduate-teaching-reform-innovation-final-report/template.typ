@@ -27,18 +27,19 @@
   let cover(x,k)=grid(columns:(112pt,1fr),align:right+bottom,column-gutter:6pt,tx(18pt,x,font:fs),
     block(width:100%,above:0pt,below:0pt,inset:(bottom:3pt),stroke:(bottom:.6pt),if has(k) {align(left,tx(18pt,k,font:fs))}else {[#h(1pt)]}))
   context {
+  let cover-body(reduction:0pt)={
   let hint=measure(block(width:203pt,tx(18pt,meta.title,font:fs))).height
   let stretch=calc.max(0pt,hint - 21pt)
   v(calc.max(21pt,45pt - stretch*.2))
   pad(left:246pt,tx(14pt,[编号：#h(2pt)#pv("project_no")],font:he,bold:true))
-  v(95pt)
+  v(95pt - reduction*.40)
   ct(22pt,[北京高等教育“本科教学改革创新项目”],font:he)
-  v(76pt)
+  v(76pt - reduction*.35)
   ct(38pt,[结题报告书],bold:true)
   {
     let wide=203pt
     let extra=calc.max(0pt,measure(block(width:wide,tx(18pt,meta.title,font:fs))).height - 18pt)
-    v(calc.max(25pt,91pt - extra*.7))
+    v(calc.max(8pt,calc.max(25pt,91pt - extra*.7) - reduction*.25))
     pad(x:if stretch>90pt {35pt}else {50pt},{
       cover([项目名称],meta.title);v(23pt)
       cover([项目负责人],lead);v(23pt)
@@ -48,6 +49,9 @@
   }
   v(calc.max(17pt,56pt - stretch*.30))
   ct(16pt,[北京市教育委员会制],font:zh-kai)
+  }
+  let overflow=calc.max(0pt, measure(block(width:415.28pt,above:0pt,below:0pt,cover-body())).height - 695pt)
+  cover-body(reduction:overflow)
   }
   br()
   let rules=(x,y)=>.5pt
@@ -112,11 +116,11 @@
   let refs=slots.bib_entries
   let work=[
     #a2
-    #if refs.len()>0 {v(9pt);oni-bib-default(mode:"hanging",entries:refs)}
+    #if slots.bibliography not in (none,[],[ ]) {v(9pt);slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:refs)}
   ]
   boxgroup({
     compact([一、项目主要内容（1000字以内）],a1,min:250pt)
-    compact([二、研究的重点和难点，主要改革成果和创新点（1500字以内）],if has(a2) or refs.len()>0 {work}else {none},min:340pt)
+    compact([二、研究的重点和难点，主要改革成果和创新点（1500字以内）],if has(a2) or slots.bibliography not in (none,[],[ ]) {work}else {none},min:340pt)
   })
   br()
   boxgroup({

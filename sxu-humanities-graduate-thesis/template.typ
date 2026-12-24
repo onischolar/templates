@@ -237,7 +237,14 @@
   }
   if not b and has("publications"){br();section([攻读学位期间取得的研究成果],"Research achievements");slots.publications}
   if not b and has("acknowledgements"){br();section([致　谢],"Acknowledgment");slots.acknowledgements}
-  if has("appendix"){br();spread(nodes(slots.appendix),ap:true)}
+  if has("appendix"){
+    br();let xs=nodes(slots.appendix);let k=xs.position(chapter)
+    if k==none{spread(xs,ap:true)}else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      spread(xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1),ap:true)
+    }
+  }
   if not b{
     br();section([个人简况及联系方式],"Personal profiles")
     par([个人简况：#linebreak()#p("profile")]);v(12pt)

@@ -43,6 +43,7 @@
   show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.where(kind:table):set figure(supplement:[Table])
   set figure.caption(position:bottom)
+  show figure.where(kind:table): f=>{set figure.caption(position:bottom);f}
   show figure.caption:it=>block(width:100%,{
     set par(first-line-indent:0pt,justify:false,leading:lead,spacing:lead)
     align(center,at([#it.supplement #it.counter.display(it.numbering). #it.body]))
@@ -103,8 +104,9 @@
     if not blind and "acknowledgements" in slots {head([Acknowledgements]);slots.acknowledgements}
     if slots.bib_entries.len()>0 {
       head([References])
+      {set par(first-line-indent:0pt,leading:lead,spacing:12.12pt);slots.at("bib_manual", default: none)}
       oni-bib-default(mode:"stack",entries:slots.bib_entries,leading:lead,entry-spacing:12.12pt)
-    }
+    } else if slots.bibliography not in (none,[]){head([References]);slots.bibliography}
     if "appendix" in slots {head([Appendix]);slots.appendix}
   }
   context {

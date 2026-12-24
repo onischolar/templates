@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -177,9 +178,9 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let c=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none and f.numbering!=none{
+        let c=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           centered([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular")
-        })
+        })})
         table(columns:(1fr,)*n,table.header(c,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
@@ -203,7 +204,7 @@
     new();heading([参考文献],numbering:none)
     let entries=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
     let labeled=entries.enumerate().map(((i,e))=>e+(label:[\[#(i + 1)\]],))
-    render-bib(oni-bib-default(mode:"grid",entries:labeled),size:10.5pt,leading:9.5pt,entry-spacing:0pt)
+    render-bib([#slots.at("bib_manual", default: none)#oni-bib-default(mode:"grid",entries:labeled)],size:10.5pt,leading:9.5pt,entry-spacing:0pt)
   }
   let ack()=if not blind and "acknowledgements" in slots{
     new();heading([致谢],numbering:none);slots.acknowledgements
@@ -215,7 +216,11 @@
   if "appendix" in slots{
     set text(size:10.5pt);set par(leading:9.5pt)
     let extra=nodes(slots.appendix)
-    if extra.any(ch1){
+    let k=extra.position(ch1)
+    if k!=none{
+      let last=extra.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and extra.at(last).func()==(context []).func(){last}else{k}
+      extra=extra.slice(at,k)+(extra.at(k),)+extra.slice(0,at)+extra.slice(k+1)
       let ix=0
       for e in extra{
         if ch1(e){
@@ -233,7 +238,7 @@
           e
         }
       }
-    }else{new();heading([附录],numbering:none);slots.appendix}
+    }else{new();heading([附录],numbering:none);counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);show figure.where(kind:image):set figure(numbering:n=>"A-"+str(n));show figure.where(kind:table):set figure(numbering:n=>"A-"+str(n));slots.appendix}
   }
   if not ug{set text(size:12pt);set par(leading:8pt);ack()}
   if not blind and not ug and "publications" in slots{new();heading([在学期间所发表的文章],numbering:none);slots.publications}

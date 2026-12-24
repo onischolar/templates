@@ -129,7 +129,7 @@
   context if not blind and g("list_tables")==true and query(figure.where(kind:table)).any(f=>f.outlined){
     start([表格清单]);outline(title:none,target:figure.where(kind:table))
   }
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     start([参考文献]);render-bib(s("bibliography"),size:12pt,leading:8pt,entry-spacing:8pt)
   }
   if has("appendix") {

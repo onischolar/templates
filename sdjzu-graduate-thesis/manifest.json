@@ -37,17 +37,19 @@
       "type": "string",
       "setup": true,
       "label": {
-        "zh": "指导教师（匿名稿不印）",
+        "zh": "指导教师",
         "en": "Supervisor (omitted when anonymous)"
-      }
+      },
+      "description": "匿名稿不印"
     },
     "school": {
       "type": "string",
       "setup": true,
       "label": {
-        "zh": "培养单位（匿名稿不印）",
+        "zh": "培养单位",
         "en": "School (omitted when anonymous)"
-      }
+      },
+      "description": "匿名稿不印"
     },
     "date": {
       "type": "string",
@@ -61,9 +63,10 @@
       "type": "string",
       "setup": true,
       "label": {
-        "zh": "学号（匿名不印）",
+        "zh": "学号",
         "en": "Student ID (omitted when anonymous)"
-      }
+      },
+      "description": "匿名不印"
     },
     "classification": {
       "type": "string",
@@ -83,19 +86,21 @@
     },
     "cover_pdf": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "校方正式封面PDF（匿名稿不载入）",
-        "en": "Official cover PDF (not used when anonymous)"
-      }
+        "zh": "学校封面 PDF",
+        "en": "School cover PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "校方正式封面PDF（匿名稿不载入）"
     },
     "declaration_pdf": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "已签署的学校声明及授权书PDF（匿名稿不载入）",
-        "en": "Signed university declarations PDF (not used when anonymous)"
-      }
+        "zh": "声明及授权书 PDF",
+        "en": "Declarations PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "已签署的学校声明及授权书PDF（匿名稿不载入）"
     },
     "declaration_pages": {
       "type": "number",
@@ -118,6 +123,24 @@
       "label": {
         "zh": "学位类别",
         "en": "Degree category"
+      },
+      "optionLabels": {
+        "academic-master": {
+          "zh": "学术学位硕士",
+          "en": "Academic master’s"
+        },
+        "professional-master": {
+          "zh": "专业学位硕士",
+          "en": "Professional master’s"
+        },
+        "academic-doctor": {
+          "zh": "学术学位博士",
+          "en": "Academic doctorate"
+        },
+        "professional-doctor": {
+          "zh": "专业学位博士",
+          "en": "Professional doctorate"
+        }
       }
     },
     "humanities": {
@@ -132,25 +155,26 @@
       "type": "string",
       "setup": true,
       "label": {
-        "zh": "扉页受资助项目及项目编号（匿名稿不印）",
+        "zh": "扉页受资助项目及项目编号",
         "en": "Funding details on title page (not in anonymous copy)"
-      }
+      },
+      "description": "匿名稿不印"
     },
     "reviewers": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "评阅人（匿名稿不印）",
+        "zh": "评阅人",
         "en": "Reviewers (not in anonymous copy)"
-      }
+      },
+      "description": "匿名稿不印"
     },
     "dean": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "院长（匿名稿不印）",
+        "zh": "院长",
         "en": "Dean (not in anonymous copy)"
-      }
+      },
+      "description": "匿名稿不印"
     }
   },
   "review": {

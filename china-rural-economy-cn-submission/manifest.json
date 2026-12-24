@@ -21,9 +21,24 @@
       "type": "string",
       "default": "review",
       "label": {
-        "zh": "投稿保持 review（匿名），个人核对可填 final（具名）",
-        "en": "Use review for anonymous submission; final is a named preview only"
-      }
+        "zh": "投稿模式",
+        "en": "Submission mode"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名核对",
+          "en": "Named preview"
+        }
+      },
+      "description": "默认匿名投稿；当软件设置了匿名开关时，以该开关为准，旧模式值仅作兼容。"
     },
     "subtitle": {
       "type": "string",
@@ -56,16 +71,18 @@
     "short_title": {
       "type": "string",
       "label": {
-        "zh": "第二页起页眉短题（留空用论文题名）",
+        "zh": "第二页起页眉短题",
         "en": "Running title from page two; defaults to the manuscript title"
-      }
+      },
+      "description": "留空用论文题名"
     },
     "issue_header": {
       "type": "string",
       "label": {
-        "zh": "已确定的期次（留空不印；例如 2026 年第 8 期）",
+        "zh": "期次",
         "en": "Confirmed issue header; leave blank if not assigned"
-      }
+      },
+      "description": "已确定的期次（留空不印；例如 2026 年第 8 期）"
     },
     "jel": {
       "type": "string",
@@ -77,23 +94,26 @@
     "author_notice": {
       "type": "string",
       "label": {
-        "zh": "具名稿作者信息（可填通讯作者及邮箱；留空使用作者和单位）",
+        "zh": "作者信息",
         "en": "Named-preview author information; include correspondence if applicable"
-      }
+      },
+      "description": "具名稿作者信息（可填通讯作者及邮箱；留空使用作者和单位）"
     },
     "affiliations_en": {
       "type": "string",
       "label": {
-        "zh": "英文单位，按中文单位首次出现的顺序以分号分隔",
+        "zh": "英文单位",
         "en": "English affiliations separated by semicolons, in first-appearance order"
-      }
+      },
+      "description": "按中文单位首次出现的顺序以分号分隔"
     },
     "editor": {
       "type": "string",
       "label": {
-        "zh": "编辑部指定的责任编辑（未指定留空）",
+        "zh": "责任编辑",
         "en": "Assigned handling editor; leave blank if unassigned"
-      }
+      },
+      "description": "编辑部指定的责任编辑（未指定留空）"
     }
   },
   "review": {

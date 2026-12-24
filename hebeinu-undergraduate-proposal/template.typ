@@ -49,7 +49,7 @@
   item([研究（设计）的内容、技术路线、研究方法及关键问题], "methods")
   item([进度安排], "timing")
   if s("body")!=none {slots.body}
-  if slots.at("bib_entries",default:()).len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     heading(level:1)[参考文献]
     render-bib(slots.bibliography,size:12pt,leading:8pt,entry-spacing:8pt)
   }

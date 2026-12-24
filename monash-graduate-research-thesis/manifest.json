@@ -1,17 +1,101 @@
 {
-  "id":"monash-graduate-research-thesis",
-  "name":{"zh":"莫纳什大学研究生学位论文","en":"Monash University Graduate Research Thesis"},
-  "description":{"zh": "适用于莫纳什大学研究型学位论文，包括纳入已发表成果的论文。","en": "For graduate research theses at Monash University, including theses that incorporate published work."},
-  "reference":{"label":"Monash graduate research approved preliminary pages, February 2026","url":"https://www.monash.edu/__data/assets/word_doc/0020/2341424/Template-thesis-preliminary-pages-Feb-2026.docx"},
-  "class":"thesis","category":"thesis","lang":"en-AU","citationStyle":"apa",
-  "params":{
-    "prior_degrees":{"type":"string","label":{"zh":"作者已有学位","en":"Candidate’s academic degrees"}},
-    "degree":{"type":"string","label":{"zh":"本论文提交所求学位","en":"Degree to which this thesis is submitted"}},
-    "year":{"type":"string","label":{"zh":"提交年份","en":"Submission year"}},
-    "academic_unit":{"type":"string","label":{"zh":"注册学部或研究所","en":"Enrolling academic unit or institute"}},
-    "confirm_copyright_permissions":{"type":"boolean","default":false,"label":{"zh":"已确认第三方版权许可，加入声明 2","en":"Confirmed third-party copyright permissions (Notice 2)"}},
-    "published_works":{"type":"boolean","default":false,"label":{"zh":"采用含出版成果的论文声明","en":"Thesis including published works"}},
-    "rtp":{"type":"boolean","default":false,"label":{"zh":"获得澳大利亚 RTP 奖学金","en":"Australian RTP scholarship recipient"}}
+  "id": "monash-graduate-research-thesis",
+  "name": {
+    "zh": "莫纳什大学研究生学位论文",
+    "en": "Monash University Graduate Research Thesis"
   },
-  "review":{"privateFields":["prior_degrees","academic_unit","rtp","confirm_copyright_permissions"],"privateSlots":["publication-list","publication-overview","publication-contributions","publication-renumbering","publication-supervisor","student-signature","supervisor-signature","acknowledgements","funding","editorial-assistance","ai-disclosure"]}
+  "description": {
+    "zh": "适用于莫纳什大学研究型学位论文，包括纳入已发表成果的论文。",
+    "en": "For graduate research theses at Monash University, including theses that incorporate published work."
+  },
+  "reference": {
+    "label": "Monash graduate research approved preliminary pages, February 2026",
+    "url": "https://www.monash.edu/__data/assets/word_doc/0020/2341424/Template-thesis-preliminary-pages-Feb-2026.docx"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-AU",
+  "citationStyle": "apa",
+  "params": {
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者已有学位",
+        "en": "Candidate’s academic degrees"
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "本论文提交所求学位",
+        "en": "Degree to which this thesis is submitted"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "setup": true
+    },
+    "academic_unit": {
+      "type": "string",
+      "label": {
+        "zh": "注册学部或研究所",
+        "en": "Enrolling academic unit or institute"
+      },
+      "setup": true
+    },
+    "confirm_copyright_permissions": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "已确认第三方版权许可",
+        "en": "Confirmed third-party copyright permissions (Notice 2)"
+      },
+      "setup": true,
+      "description": "Confirmed third-party copyright permissions (Notice 2)"
+    },
+    "published_works": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "采用含出版成果的论文声明",
+        "en": "Thesis including published works"
+      },
+      "setup": true
+    },
+    "rtp": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "获得澳大利亚 RTP 奖学金",
+        "en": "Australian RTP scholarship recipient"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "prior_degrees",
+      "academic_unit",
+      "rtp",
+      "confirm_copyright_permissions"
+    ],
+    "privateSlots": [
+      "publication-list",
+      "publication-overview",
+      "publication-contributions",
+      "publication-renumbering",
+      "publication-supervisor",
+      "student-signature",
+      "supervisor-signature",
+      "acknowledgements",
+      "funding",
+      "editorial-assistance",
+      "ai-disclosure"
+    ]
+  }
 }

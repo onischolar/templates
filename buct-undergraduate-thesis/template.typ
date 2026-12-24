@@ -118,7 +118,12 @@
   }
   let series(items,appendix:false)={
     let n=0
-    for x in items{
+    let k=if appendix{items.position(root)}else{none}
+    let prefix=if k!=none and k>0{items.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
+    for x in (if k!=none{items.slice(k)}else{items}){
       if root(x){
         new();reset();n+=1
         if appendix{
@@ -126,6 +131,7 @@
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))
+          if n==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set heading(numbering:(..xs)=>numbering("A.1",..xs.pos()));set figure(numbering:k=>numbering("A1",1,k));set math.equation(numbering:k=>[（#numbering("A1",1,k)）]);q}}
         }else{x}
       }else{
         let i=calc.max(1,n)

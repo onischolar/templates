@@ -139,10 +139,12 @@
     set text(font:latin-serif,lang:"en")
     v(12pt);slots.at("abstract-en");keywords(g("program_keyword_label",default:[Keywords:]),meta.keywords_en_list,"; ")
   }) }
-  section([目　录],outline(depth:3,title:none,indent:1em),listed:false)
+  let body-items=if slots.body.func()==[].func(){slots.body.children}else{(slots.body,)}
+  let toc-needed=body-items.any(x=>x.func()==heading and x.at("outlined",default:true)) or ("abstract","abstract-en","conclusions","appendix","figures-list","symbols","acknowledgements","publications","anonymous-results").any(k=>slots.at(k,default:none) not in (none,[])) or slots.bib_entries.len()>0
+  if toc-needed{section([目　录],outline(depth:3,title:none,indent:1em),listed:false)}
   if g("automatic_lists")==true {
-    section([插图清单],outline(target:figure.where(kind:image),title:none))
-    section([表格清单],outline(target:figure.where(kind:table),title:none))
+    context if query(figure.where(kind:image)).len()>0{section([插图清单],outline(target:figure.where(kind:image),title:none))}
+    context if query(figure.where(kind:table)).len()>0{section([表格清单],outline(target:figure.where(kind:table),title:none))}
   } else if "figures-list" in slots {section([图表清单],slots.at("figures-list"))}
   if "symbols" in slots {section([主要符号表],slots.symbols)}
   pagebreak(weak:true)
@@ -186,7 +188,7 @@
       if h.func()==table.header and fig.numbering!=none and fig.caption!=none and not t.children.any(x=>x.func()==table.hline) {
         let cont=context if here().page()>fig.location().page() {
           let n=counter(figure.where(kind:table)).at(fig.location()).first()
-          centered([表 #numbering(fig.numbering,n) #fig.caption.body（续）],10.5pt,font:zh-serif)
+          block(above:0pt,below:0pt,inset:(bottom:6pt),centered([表 #numbering(fig.numbering,n) #fig.caption.body（续）],10.5pt,font:zh-serif))
         }
         let units=if fig.caption==none {""}else{info(fig.caption.body).at("units",default:"")}
         let unitrow=if units=="" {()}else{(table.cell(colspan:t.columns.len(),align:right,inset:(right:4pt,top:2pt,bottom:2pt),[(#units)]),)}
@@ -246,13 +248,21 @@
     }
     let run=();let i=0
     if not items.any(lvl1) and app { tick([附录 1]);heading(numbering:none,[附录 1]) }
-    for x in items {
+    let first=if app{items.position(lvl1)}else{none}
+    for (idx,x) in items.enumerate() {
+      if first!=none and idx < first{continue}
       if lvl1(x) {
         put(run,calc.max(1,i));run=()
         let concluding=not app and plain(x.body)=="结论"
         if not concluding {i+=1}
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
-        body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[])
+        if app and idx==first {
+          let prefix=items.slice(0,idx)
+          let title=[附录 #i　#x.body]
+          pagebreak(weak:true);tick(title);v(9pt)
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+          heading(title,numbering:none);put(prefix,i)
+        }else{body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[])}
       } else {run.push(x)}
     }
     put(run,calc.max(1,i))

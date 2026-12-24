@@ -1,15 +1,9 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
-  show figure.where(kind: image): it => context {
-    let step = text.size + par.leading
-    if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
-    } else {
-      set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
-      it
-    }
-  }
+  show figure.where(kind:image): set block(above:15.85pt,below:15.85pt)
+  show figure.where(kind:image): set place(clearance:15.85pt)
   show:oni-academic-defaults
   let body-font=latin-serif.slice(0,2)+zh-serif
   let sans=latin-serif.slice(0,2)+zh-sans
@@ -52,7 +46,8 @@
     }
   }
   set document(title:meta.title,author:authors.map(a=>a.name))
-  set page(paper:"a4",margin:(x:20mm,y:25.4mm),header-ascent:0pt,footer:none,header:context {
+  set columns(gutter:17.8pt)
+  set page(columns:2,paper:"a4",margin:(x:20mm,y:25.4mm),header-ascent:0pt,footer:none,header:context {
     let first=here().page()==1
     let cn=ty(text(tracking:1.7pt,[北京工业大学学报]),sz:9pt)
     let en=ty([JOURNAL OF BEIJING UNIVERSITY OF TECHNOLOGY],sz:9pt,font:latin-serif,g:10pt)
@@ -75,10 +70,6 @@
   let nodes=body.at("children",default:(body,))
   let first=nodes.position(x=>x.func()==heading and x.at("depth",default:1)==1)
   let intro=first!=none and is-intro(nodes.at(first))
-  let next=if intro {nodes.enumerate().find(((i,x))=>i>first and x.func()==heading and x.at("depth",default:1)==1)}
-  let stop=if first==none {0}else if intro {if next==none {nodes.len()}else{next.first()}}else{first}
-  let front=if first!=none and stop>0 {nodes.slice(0,stop).join()}
-  let tail=if first!=none and stop>0 {nodes.slice(stop).join()}else{body}
   set heading(numbering:(..n)=>context {
     let xs=n.pos()
     let offset=if intro {1}else{0}
@@ -102,6 +93,14 @@
   }
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table): f=>context {
+    if f.placement==none and measure(f.body,width:300pt).height>210pt{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        {show block:set block(breakable:true);f.body}
+      })
+    }else{f}
+  }
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.caption:cap=>block(width:100%,sticky:cap.kind==table,align(center,{
     let tab=cap.kind==table
@@ -115,13 +114,10 @@
       ty([#if n!=none {[#(if tab {"Table "}else{"Fig."})#n#h(9pt)]}#pieces.slice(cut + 1).join()],sz:9pt,font:latin-serif,lang:"en")
     }
   }))
+  place(top,scope:"parent",float:true,clearance:5pt,{
   v(38.5pt,weak:false)
   center-row(ty(meta.title,sz:22pt,font:sans,g:30pt,weight:"bold"),bottom:9pt)
   byline()
-  if fn-band.len()>0 {
-    block(height:0pt,above:0pt,below:0pt,footnote(numbering:_=>[],fn-band.map(((a,k))=>[#strong(a)#field(k)]).join(linebreak())))
-    counter(footnote).update(0)
-  }
   pad(x:23pt,{
     label-row([摘#h(9pt)要：],slots.at("abstract",default:none))
     if meta.keywords_list.len()>0 {label-row([关键词：],meta.keywords_list.join("；"))}
@@ -135,17 +131,21 @@
     label-row([Abstract: ],slots.at("abstract-en",default:none),font:latin-serif,size:10.5pt)
     if meta.keywords_en_list.len()>0 {label-row([Key words: ],meta.keywords_en_list.join("; "),font:latin-serif,size:10.5pt)}
   })
-  if front!=none {ty(front,indent:21pt,just:true)}
-  columns(2,gutter:17.8pt,{
+  })
+  if fn-band.len()>0 {
+    block(height:0pt,above:0pt,below:0pt,footnote(numbering:_=>[],fn-band.map(((a,k))=>[#strong(a)#field(k)]).join(linebreak())))
+    counter(footnote).update(0)
+  }
+  {
     show:ty.with(indent:21pt,just:true)
-    tail
+    body
     if named and "acknowledgements" in slots {label-row([致谢：],slots.acknowledgements,size:10.5pt)}
     if ok(field("ai_use")) {label-row([人工智能工具使用声明：],field("ai_use"),size:10.5pt)}
-    if slots.bib_entries.len()>0 {
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
       block(sticky:true,above:8pt,below:5pt,ty([参考文献：],font:sans,weight:"bold"))
       set text(font:body-font,size:9pt,top-edge:9pt,bottom-edge:0pt)
-      oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:6.85pt,entry-spacing:6.85pt)
+      ({render-bib(slots.at("bib_manual",default:none), leading:6.85pt, entry-spacing:6.85pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:6.85pt,entry-spacing:6.85pt)}})
     }
     if "appendix" in slots {label-row([附录：],slots.appendix,size:10.5pt)}
-  })
+  }
 }

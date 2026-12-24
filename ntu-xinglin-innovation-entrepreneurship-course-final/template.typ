@@ -79,7 +79,7 @@
   frame({
     block(sticky:true,below:8pt,major(guide))
     if s(key)==[]{cell(height,[])}else{room(height,s(key))}
-    if key=="body" and slots.bib_entries.len()>0{render-bib(slots.bibliography)}
+    if key=="body" and (slots.at("bibliography",default:none) not in (none,[],[ ])){render-bib(slots.bibliography)}
   })
  }
  section([三、],[课程建设概况],[（简要介绍课程目标、教学内容、教学方法等）],"body",190pt)

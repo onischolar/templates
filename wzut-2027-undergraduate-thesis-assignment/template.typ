@@ -20,19 +20,21 @@
   set par(first-line-indent:(amount:24pt,all:true),leading:bod,spacing:bod,justify:true)
   if not anon{
     set par(first-line-indent:no-indent,leading:3pt,spacing:3pt,justify:false)
+    let cover(compact:false)={
     mid(image("assets/cover-mark.png",width:415.3pt))
     v(21pt)
     mid(bold([本科毕业设计（论文）],z:26pt))
-    v(60pt)
+    v(if compact{36pt}else{60pt})
     mid(bold([任务书],z:26pt))
-    v(86pt)
+    v(if compact{45pt}else{86pt})
     for (k,val) in (([题　目：],w),([学　院：],m("school")),([专　业：],m("major")),([班　级：],m("group")),([姓　名：],a),
       ([学　号：],m("student_id")),([指导教师：],m("advisor")),([职　称：],m("advisor_rank"))){
       pad(left:46.5pt,right:42pt, grid(columns:(90pt,1fr),align:(left,center),
         bold(k,z:15pt),
         block(width:100%,stroke:(bottom:.8pt),inset:(bottom:2pt),mid(text(size:14pt,weight:"bold",val)))))
-      v(12pt)
-    }
+      v(if compact{6pt}else{12pt})
+    }}
+    context if measure(cover()).height > 247mm {cover(compact:true)}else{cover()}
     br()
   }
   mid(text(font:zh-sans,size:16pt)[温州理工学院本科毕业设计（论文）任务书])

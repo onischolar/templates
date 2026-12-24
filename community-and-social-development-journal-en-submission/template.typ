@@ -27,7 +27,7 @@
   show figure.where(kind:image):set block(above:6pt,below:6pt)
  show figure.where(kind:image):it=>context {
    let step=text.size + par.leading
-   if it.placement==none {block(above:step,below:step,breakable:false,it)}
+   if it.placement==none {block(above:step,below:step,it)}
    else {set place(clearance:calc.max(step.to-absolute(),place.clearance.to-absolute()));it}
  }
   show figure.caption:set par(first-line-indent:0pt,justify:false)
@@ -63,9 +63,10 @@
     heading(level:1,[Acknowledgement])
     slots.acknowledgements
   }
-  if slots.bib_entries.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     heading(level:1,[References])
-    oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:0.5in,leading:2.6pt,entry-spacing:2.6pt)
+    { {set par(first-line-indent:0pt,leading:2.6pt,spacing:2.6pt,hanging-indent:0.5in);
+slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:0.5in,leading:2.6pt,entry-spacing:2.6pt)}}
   }
   if "appendix" in slots {slots.appendix}
 }

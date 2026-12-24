@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -18,7 +19,7 @@
   let margin=if ug{(top:30mm,bottom:25mm,left:25mm,right:20mm)}else{(top:25.4mm,bottom:25.4mm,x:31.7mm)}
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let body=nodes(slots.body)
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and (x.fields().at("level",default:auto)==1 or (x.fields().at("level",default:auto)==auto and x.fields().at("depth",default:1)==1))
   let chapter(..xs)={
     let q=xs.pos();let i=q.last()
     if q.len()==1{[第#numbering("一",i)章]}else if q.len()==4{("" ,"⑴","⑵","⑶","⑷","⑸","⑹","⑺","⑻","⑼","⑽").at(i,default:[（#i）])}
@@ -127,12 +128,17 @@
     let main=b!=none and loc.page()>=b.location().page();let first=if main{b}else{a}
     numbering(if main{"1"}else{"I"},if first==none{1}else{calc.max(1,loc.page()-first.location().page()+1)})
   }
-  let head=context {
+  let filler(loc)={
+    let a=query(<zjut-front-end>).first(default:none);let b=query(<zjut-body>).first(default:none)
+    let empty=not ("abstract" in slots or "abstract-en" in slots or body.any(root) or "symbols" in slots)
+    a!=none and b!=none and loc.page() < b.location().page() and (loc.page()>a.location().page() or (empty and loc.page()==a.location().page()))
+  }
+  let head=context if not filler(here()){
     set par(spacing:0pt)
     let cap=if ug{[浙江工业大学本科生毕业论文（设计）]}else if calc.odd(here().page()){meta.title}else{school + degree + "学位论文"}
     cen(cap,n:if ug{9pt}else{10.5pt});v(4pt);line(length:100%,stroke:if ug{.5pt}else{.75pt})
   }
-  set page(paper:"a4",margin:margin,header:head,header-ascent:6mm,footer:context cen(pg(here()),n:if ug{10.5pt}else{9pt},f:latin-serif),footer-descent:if ug{0mm}else{4mm},numbering:none)
+  set page(paper:"a4",margin:margin,header:head,header-ascent:6mm,footer:context if not filler(here()){cen(pg(here()),n:if ug{10.5pt}else{9pt},f:latin-serif)},footer-descent:if ug{0mm}else{4mm},numbering:none)
   let split-text(c)={
     let a=[];let b=none
     for j in nodes(c){if b!=none{b+=j}else if j.func()==text and j.text.contains("｜"){let z=j.text.split("｜");a+=text(z.first());b=text(z.slice(1).join("｜"))}else{a+=j}}
@@ -182,6 +188,7 @@
     if query(figure.where(kind:table)).len()>0{title(if ug{[表目录]}else{[表格清单]},out(figure.where(kind:table)))}
   }}
   if "symbols" in slots{title([符号说明],slots.symbols)}
+  [#metadata(none)<zjut-front-end>]
   if ug{new()}else{pagebreak(weak:true,to:"odd")}
   [#metadata(none)<zjut-body>];counter(heading).update(0)
   set figure.caption(separator:h(2em))
@@ -242,11 +249,17 @@
     }
   }
   series(body)
-  if slots.bib_entries.len()>0{title([参考文献],{
-    set text(size:10.5pt);oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:2em,leading:(10.5pt / 4),entry-spacing:0pt)
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){title([参考文献],{
+    set text(size:10.5pt);({render-bib((slots.at("bib_manual", default: none)), hanging-indent:2em, leading:(10.5pt / 4), entry-spacing:0pt);if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:2em,leading:(10.5pt / 4),entry-spacing:0pt)}})
   })}
   if "appendix" in slots{
-    let r=nodes(slots.appendix);series(if r.any(root){r}else{(heading([]),)+r},app:true)
+    let r=nodes(slots.appendix);let first=r.position(root)
+    if first==none{series((heading([]),)+r,app:true)}
+    else{
+      let intro=r.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      series((r.at(first),)+intro+r.slice(first+1),app:true)
+    }
   }
   if "index" in slots{title([索引],slots.index)}
   if not blind and "acknowledgements" in slots{title([致　　谢],slots.acknowledgements)}
@@ -256,7 +269,40 @@
     title([学位论文数据集],{
       if "dataset" in slots{slots.dataset}else{
         set text(size:10.5pt)
-        let pairs=(("密级",g("confidentiality")),("中图分类号",g("classification")),("UDC",g("udc")),("论文资助",g("funding")),("学位授予单位名称",school),("学位授予单位代码","10337"),("学位类型",dtype),("学位级别",degree),("论文题名",meta.title),("关键词",meta.keywords_list.join("，")),("论文语种",g("thesis_language")),("并列题名",g("title_en")),("作者姓名",name),("学号",p("student_id")),("培养单位名称",department),("培养单位代码",g("department_code")),("培养单位地址",g("department_address")),("邮政编码",g("postcode")),("学科专业",major),("研究方向",g("research")),("学制",g("program_length")),("学位授予年",g("year")),("论文提交日期",g("date")),("导师姓名",p("advisor")),("职称",p("advisor_rank")),("评阅人",g("reviewers")),("答辩委员会主席",g("chair")),("答辩委员会成员",g("members")),("电子版论文提交格式",g("submission_media")),("电子版论文出版（发布）者",g("publisher")),("电子版论文出版（发布）地",g("publisher_place")),("版权声明",g("copyright")),("论文总页数",context {let end=query(<zjut-end>).at(0,default:none);str(if end==none{here().page()}else{end.location().page()})}))
+        let pairs=(
+          ("密级",g("confidentiality")),
+          ("中图分类号",g("classification")),
+          ("UDC",g("udc")),
+          ("论文资助",g("funding")),
+          ("学位授予单位名称",school),
+          ("学位授予单位代码","10337"),
+          ("学位类型",dtype),
+          ("学位级别",degree),
+          ("论文题名",meta.title),
+          ("关键词",meta.keywords_list.join("，")),
+          ("论文语种",g("thesis_language")),
+          ("并列题名",g("title_en")),
+          ("作者姓名",name),
+          ("学号",p("student_id")),
+          ("培养单位名称",department),
+          ("培养单位代码",g("department_code")),
+          ("培养单位地址",g("department_address")),
+          ("邮政编码",g("postcode")),
+          ("学科专业",major),
+          ("研究方向",g("research")),
+          ("学制",g("program_length")),
+          ("学位授予年",g("year")),
+          ("论文提交日期",g("date")),
+          ("导师姓名",p("advisor")),
+          ("职称",p("advisor_rank")),
+          ("评阅人",g("reviewers")),
+          ("答辩委员会主席",g("chair")),
+          ("答辩委员会成员",g("members")),
+          ("电子版论文提交格式",g("submission_media")),
+          ("电子版论文出版（发布）者",g("publisher")),
+          ("电子版论文出版（发布）地",g("publisher_place")),
+          ("版权声明",g("copyright")),
+          ("论文总页数",context {let end=query(<zjut-end>).at(0,default:none);str(if end==none{here().page()}else{end.location().page()})}))
         table(columns:(1.08fr,1.42fr,1.08fr,1.42fr),rows:auto,stroke:.5pt,align:left+horizon,..pairs.map(((k,v))=>([#k],[#v])).flatten())
       }
     })

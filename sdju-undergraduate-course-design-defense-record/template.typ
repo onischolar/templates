@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -42,7 +42,7 @@
       #let record=[
         #body
         #if extra!=[]{extra}
-        #if entries.len()>0 { parbreak(); [参考文献]; parbreak(); oni-bib-default(mode:"hanging",entries:entries,leading:6pt,entry-spacing:6pt) }
+        #if slots.at("bibliography",default:none) not in (none,[]) { parbreak(); [参考文献]; parbreak(); {set par(first-line-indent:0pt,leading:6pt,spacing:6pt);(slots.at("bib_manual", default: none))};if entries.len()>0{oni-bib-default(mode:"hanging",entries:entries,leading:6pt,entry-spacing:6pt)} }
       ]
       #layout(size => context {
         let used=measure(record,width:size.width).height

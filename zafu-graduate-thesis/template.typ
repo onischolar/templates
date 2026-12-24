@@ -11,7 +11,7 @@
   let thesis=if g("degree")=="doctor"{[博士学位论文]}else{[硕士学位论文]}
   let kind=if g("degree_type")=="professional"{[专业学位]}else{[学术学位]}
   let cw=(..latin-serif,..zh-serif)
-  let ch=(..latin-serif,..zh-sans)
+  let ch=zh-strong
   let tx(c,size:12pt,font:cw,weight:"regular")=text(c,size:size,font:font,weight:weight)
   let title(c,s:16pt,font:ch)=align(center,tx(c,size:s,font:font,weight:"bold"))
   let paper=(paper:"a4",margin:(x:25mm,y:35mm))
@@ -35,10 +35,11 @@
       tx([中文题目：],size:16pt,weight:"bold"),rule(meta.title,s:16pt),
       tx([英文题目：],size:16pt,weight:"bold"),rule(g("title_en"),s:16pt))
     v(4mm)
-    align(center,block(width:100mm,grid(columns:(32mm,1fr),column-gutter:3mm,row-gutter:13pt,align:left+bottom,
+    let info(w)=block(width:w,grid(columns:(32mm,1fr),column-gutter:3mm,row-gutter:13pt,align:left+bottom,
       ..(([学生姓名：],names.join("、")),([学　　号：],safe("student_id")),([指导教师：],(safe("supervisor"),safe("supervisor_title")).filter(x=>x!="").join(" ")),
       ([],safe("supervisor_two")),([专业名称：],g("major")),([研究方向：],g("research_field")),([所在学院：],g("college")))
-      .map(((a,b))=>(tx(a,size:14pt,weight:"bold"),rule(b))).flatten())))
+      .map(((a,b))=>(tx(a,size:14pt,weight:"bold"),rule(b))).flatten()))
+    context{let width=if measure(info(100mm)).height>260pt{140mm}else{100mm};align(center,info(width))}
     v(1fr);align(center,tx([论文提交日期：#g("date")],size:14pt,weight:"bold"))
   })
   if not blind{
@@ -134,7 +135,7 @@
   set math.equation(numbering:n=>[(#by-chapter(n))])
   s("body")
   let start(t)={pb();heading(t,numbering:none)}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{start([参考文献]);render-bib(s("bibliography"),size:10.5pt,leading:11.5pt,entry-spacing:11.5pt)}
+  if has("bibliography"){start([参考文献]);render-bib(s("bibliography"),size:10.5pt,leading:11.5pt,entry-spacing:11.5pt)}
   if has("appendix"){start([附录]);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}
   for (k,t) in (("index",[内容索引]),("biography",[作者简历]),("acknowledgements",[致谢])){
     if has(k) and (k=="index" or not blind){start(t);s(k)}

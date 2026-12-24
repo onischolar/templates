@@ -3,7 +3,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -16,8 +16,8 @@
  let p(v)=v!=none and v!="" and v!=[]
  let z=10.5pt
  let g=4.5pt
- let ser=(..latin-serif,..zh-serif)
- let black=zh-sans
+ let ser=zh-serif
+ let black=zh-strong
  let face(t,x,font:ser,w:"regular")=text(font:font,size:x,top-edge:x,bottom-edge:0pt,weight:w,t)
  let center-line(t,x,font:ser,above:0pt,below:0pt,w:"regular")=block(width:100%,sticky:true,above:above,below:below,{
   set par(first-line-indent:0pt,leading:g,spacing:g,justify:false)
@@ -67,7 +67,6 @@
  set page(paper:"a4",margin:(x:71pt,y:71pt),header:none,footer:none,numbering:none)
  set text(font:ser,size:z,top-edge:z,bottom-edge:0pt,lang:"zh")
  set par(first-line-indent:(amount:21pt,all:true),leading:g,spacing:g,justify:true)
- show regex("[A-Za-z0-9]+"):set text(font:latin-serif)
  let hs=(counter("forest-h1"),counter("forest-h2"),counter("forest-h3"),counter("forest-h4"))
  show heading:x=>{
   let i=calc.min(x.level,4)-1
@@ -101,6 +100,7 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table):set block(breakable:true)
  show figure.caption:x=>context{
   let i=x.counter.get().at(0,default:1)
   let tab=x.kind==table
@@ -117,7 +117,7 @@
   })
  }
  show figure.where(kind:table):x=>{
-  x
+  if x.placement==none{block(width:100%,breakable:true,{if x.caption!=none{block(sticky:true,above:0pt,below:x.gap,x.caption)};show block:set block(breakable:true);x.body})}else{x}
   context{note("表"+str(counter(figure.where(kind:table)).get().at(0,default:1)))}
  }
  set table(align:center,stroke:none,inset:(x:3pt,y:2.7pt))
@@ -168,10 +168,11 @@
  }
  if p(s("appendix")){block(sticky:true,above:7pt,below:5pt,face([附录],12pt));s("appendix")}
  if not meta.is_blind and p(s("acknowledgements")){s("acknowledgements")}
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   block(sticky:true,above:9pt,below:5pt,face([参 考 文 献],10.5pt))
   set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:4.3pt,spacing:4.3pt,justify:false)
+  {set par(hanging-indent:17pt);slots.at("bib_manual", default: none)}
   for e in slots.bib_entries{
    let tr=if e.lang=="zh" and e.key!=""{translations.at(e.key,default:none)}
    block(width:100%,below:4.3pt,{

@@ -1,0 +1,123 @@
+{
+  "id": "chinese-journal-of-pathophysiology-cn-submission",
+  "name": {
+    "zh": "《中国病理生理杂志》投稿稿",
+    "en": "Chinese Journal of Pathophysiology Submission"
+  },
+  "description": {
+    "zh": "适用于《中国病理生理杂志》中文论著、短篇论著、实验技术及综述投稿。",
+    "en": "For Chinese research, short research, experimental methods and review submissions to the Chinese Journal of Pathophysiology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A.csl",
+  "reference": {
+    "label": "《中国病理生理杂志》2024年第1期投稿须知（正式转载）",
+    "url": "https://www.fx361.com/page/2024/0314/23075734.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "figures",
+    "tables"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名；一般不设副标题。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "实际资助项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者信息",
+        "en": "First author details"
+      },
+      "description": "姓名、学位职称、单位、联系方式。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "通信作者姓名、电话及邮箱。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "short",
+        "methods",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research article"
+        },
+        "short": {
+          "zh": "短篇论著",
+          "en": "Short research article"
+        },
+        "methods": {
+          "zh": "实验技术",
+          "en": "Experimental methods"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "综述仅英文摘要；其他为中英结构摘要。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "中文文献英文对照",
+        "en": "English reference translations"
+      },
+      "description": "每行填写“引文键｜真实英文著录”，英文刊名用规范缩写。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note"
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -45,7 +46,7 @@
       if first==none{x.split(regex("[;；]")).filter(u=>u!="")}else{(first,)+us(x.slice(first.len()+2))}
     }
   }
-  let units=a.map(x=>us(x.at("affiliation",default:""))).flatten().dedup()
+  let units=a.map(x=>x.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()).flatten().dedup()
   let chinese-summary()={
     if s("abstract")!=[]{field([内容提要：],s("abstract"),font:zh-kai)}
     if meta.keywords_list.len()>0{field([关键词：],meta.keywords_list.join("　"),font:zh-kai)}
@@ -59,7 +60,7 @@
     title-zh()
     v(8pt)
     align(center,a.map(x=>{
-      let n=us(x.at("affiliation",default:"")).dedup().map(u=>str(units.position(k=>k==u)+1))
+      let n=x.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup().dedup().map(u=>str(units.position(k=>k==u)+1))
       [#x.name#if n.len()>0{super(n.join(","))}]
     }).join("　"))
     if units.len()>0{align(center,units.enumerate().map(((i,k))=>[#super(str(i+1))#k]).join("；"))}
@@ -102,8 +103,9 @@
   }
   if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
   let refs=slots.at("bib_entries",default:())
-  if refs.len()>0{
+  if slots.bibliography not in (none,[],[ ]){
     heading(numbering:none)[参考文献]
+    slots.at("bib_manual", default: none)
     for e in refs{
       block(width:100%,breakable:true,{
         set par(first-line-indent:0pt,hanging-indent:2em,justify:false)

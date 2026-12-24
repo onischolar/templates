@@ -45,7 +45,7 @@
     if s("body")!=none {slots.body}
     parbreak()
     text(weight:"bold")[参考文献：]
-    if slots.at("bib_entries",default:()).len()>0 {render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt)}
+    if slots.bibliography not in (none,[]) {render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt)}
   },338pt)
   line([三、本课题所需要解决的问题],s("questions"),64pt)
   line([四、本课题研究的技术流程],s("methods"),64pt)

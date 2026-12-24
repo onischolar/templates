@@ -35,7 +35,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set par(justify:false)
   show figure.caption:set text(size:10pt)
-  let address(a)=a.at("affiliation",default:"")
+  let address(a)=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.at("name",default:"")}).filter(x=>x!="").dedup().join("; ")
   let groups=authors.map(a=>address(a)).dedup()
   v(7pt)
   align(center,{set par(leading:4pt,spacing:4pt);text(size:16pt,weight:"bold",top-edge:.85em,bottom-edge:.15em,meta.title)})

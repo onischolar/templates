@@ -1,0 +1,115 @@
+{
+  "id": "probe-cn-submission",
+  "name": {
+    "zh": "《探索》投稿稿",
+    "en": "Probe Submission"
+  },
+  "description": {
+    "zh": "适用于中共重庆市委党校主办《探索》的学术论文投稿，支持中英文摘要、作者单位、页下注和文末参考文献。",
+    "en": "Chinese-language manuscript for Probe, with bilingual abstracts, author affiliations, footnotes and references."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8D%8E%E5%8D%97%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E5%8D%8E%E5%8D%97%E5%86%9C%E4%B8%9A%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "reference": {
+    "label": "《探索》官方格式规范要求及2026年第1期",
+    "url": "https://www.cqdx.gov.cn/stacteresource/30056/REPRINT/SIMPLE/DOCUMENT/2025/9/5/3abf51e7bfd34504b389efa4e15ee591.pdf#page=195"
+  },
+  "params": {
+    "author_info": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author information"
+      },
+      "description": "填写姓名（出生年—）、性别、学位、工作单位、职务、职称。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目性质、项目名称（编号）、项目负责人。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "如需附英文摘要，填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写实际中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写实际文献标识码。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献修订",
+        "en": "Reference correction"
+      },
+      "description": "可按每行“引用键｜完整著录（不含序号）”精确修改个别文献格式，如外文作者姓全大写；保留自动引用编号。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写文章副标题（如有），不重复输入破折号。"
+    },
+    "headings": {
+      "type": "string",
+      "default": "arabic",
+      "setup": true,
+      "options": [
+        "arabic",
+        "chinese"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic numerals"
+        },
+        "chinese": {
+          "zh": "中文序号",
+          "en": "Chinese numerals"
+        }
+      },
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "默认按编辑部投稿格式规范采用1、1.1等阿拉伯数字；如编辑部要求与2026原刊同式，可切换中文一、（一）、1.。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_info",
+      "funding"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

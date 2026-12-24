@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -44,6 +44,12 @@
  set page(paper:"a4",margin:(left:90pt,right:90pt,top:72pt,bottom:72pt))
  set text(font:zh-fangsong,size:14pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)
  set par(leading:8pt,spacing:8pt)
+ show figure.where(kind:"proof"):set block(above:5pt,below:5pt)
+ show figure.where(kind:"algorithm"): it=>block(above:6pt,below:6pt,{
+  show line:rule=>block(above:3pt,below:3pt,rule)
+  it
+ })
+ show raw.where(block:true):set block(above:5pt,below:5pt)
  let cover(q)={
   text(size:16pt)[附件1]
   v(46pt*q)
@@ -117,7 +123,7 @@
   F({
    block(sticky: true,below:4pt,t)
    room(h,403pt,slot(k))
-   if k=="body" and slots.bib_entries.len() > 0{render-bib(slots.bibliography)}
+   if k=="body" and slots.at("bibliography",default:none) not in (none,[]){render-bib(slots.bibliography)}
   })
  }
  v(9pt)

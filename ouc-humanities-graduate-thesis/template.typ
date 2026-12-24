@@ -99,7 +99,7 @@
     body==none or loc.page() < body.location().page()
   }
   let folio(loc)=numbering(if roman(loc){"I"}else{"1"},..counter(page).at(loc))
-  let is-blank(loc)=query(<ouc-body>).any(x=>x.location().page()==loc.page()+1) and query(<ouc-before-body>).any(x=>x.location().page()==loc.page() - 1)
+  let is-blank(loc)=(not (nodes(slots.body).any(root) or "abstract" in slots or "abstract-en" in slots or "symbols" in slots) and roman(loc)) or (query(<ouc-body>).any(x=>x.location().page()==loc.page()+1) and query(<ouc-before-body>).any(x=>x.location().page()==loc.page() - 1))
   let header=context if not is-blank(here()){
     stack(dir:ttb,spacing:3pt,cen(if calc.odd(counter(page).get().first()){
       [中国海洋大学#(degree)学位论文]
@@ -128,9 +128,7 @@
   let section(t,c,track:true)={
     new();heading(t,outlined:track,numbering:none);c
   }
-  let kw(t,x,s)=if x.len()>0{
-    block({set par(first-line-indent:0pt);strong(t);x.join(s)})
-  }
+  let kw(t,x,s)=if x.len()>0{block({set par(first-line-indent:0pt);strong(t);x.join(s)})}
   let cn-short=[摘 #h(4*.25em) 要];let results=[攻读#(degree)学位期间取得的研究成果]
   let ap-title(letter,c)=[附录 #letter#h(.5em)#c]
   set page(..sheet,footer:foot,footer-descent:14.3mm,numbering:none)
@@ -213,9 +211,9 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
+        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           cen([#(if eng{[Tab.]}else{[续表]}) #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))#(if eng{[ (continued)]})],n:10.5pt,f:face)
-        })
+        })})
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
@@ -265,12 +263,16 @@
   series(chapters)
   if slots.bibliography!=none and slots.bibliography!=[]{
     section([参考文献],{
-      let entries=slots.bib_entries;if entries.len()==0{render-bib(slots.bibliography,size:10.5pt,leading:9.5pt,entry-spacing:0pt)}
-      else{render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,
+      let entries=slots.bib_entries
+      render-bib(slots.at("bib_manual",default:none),size:10.5pt,leading:9.5pt,entry-spacing:0pt)
+      if entries.len()>0{render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,
         leading:9.5pt,entry-spacing:0pt,hanging-indent:2em)}
     })
   }
-  if "appendix" in slots{series(nodes(slots.appendix),appendix:true)}
+  if "appendix" in slots{let xs=nodes(slots.appendix);let k=xs.position(root)
+    if k==none{series(xs,appendix:true)}else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none);let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      series(xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1),appendix:true)}}
   if blind and g("review_results")!=""{
     section(results,{
       let entries=g("review_results").split(";").map(x=>x.split("|"));let groups=entries.map(x=>x.first()).dedup()

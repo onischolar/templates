@@ -66,6 +66,11 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table):f=>block(width:100%,breakable:true,{
+   if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+   show block:set block(breakable:true)
+   f.body
+ })
  set figure.caption(separator:h(.5em))
  show figure.caption:set text(font:zh-sans,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show figure.caption:set par(first-line-indent:0pt,leading:5.28pt,spacing:5.28pt)
@@ -95,10 +100,10 @@
  slots.body
  if "appendix" in slots {part[附录];slots.appendix}
  if named and "acknowledgements" in slots {part[致谢];slots.acknowledgements}
- if slots.bib_entries.len()>0 {
+ if slots.bibliography not in (none,[],[ ]) {
    part[参考文献]
    set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.8pt,entry-spacing:3.8pt)
+   {slots.at("bib_manual",default:none);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.8pt,entry-spacing:3.8pt)}}
  }
  if has(get("title_en")) or "abstract-en" in slots or meta.keywords_en_list.len()>0 {
    set par(first-line-indent:(amount:21.36pt,all:true),leading:3.8pt,spacing:3.8pt)

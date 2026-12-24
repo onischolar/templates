@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif,latin-sans
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -31,7 +32,7 @@
     [#s([#if it.numbering!=none {numbering(it.numbering,..counter(heading).at(it.location()));h(if it.level==1 {.66em}else{.45em})}#it.body],n:12pt,w:"bold")]
   },above:if it.level==1 {18.15pt} else {10pt},below:8.7pt,sticky:true)
   set math.equation(numbering:"(1)",number-align:right+bottom)
-  set table(stroke:(_,y)=>(top:if y<=1 {.5pt}),inset:(x:5pt,y:3pt))
+  set table(stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}),inset:(x:5pt,y:3pt))
   show table: t=>block(breakable:true,stroke:(bottom:.5pt),t)
   show table: set par(justify:false,first-line-indent:0pt)
   show figure.where(kind:table):set figure(supplement:[Table])
@@ -106,11 +107,12 @@
     }
     slots.body
     if has(get("data_availability")) {band([Data availability]); get("data_availability");parbreak()}
-    if slots.bib_entries.len()>0 {
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
       band([References])
       set par(first-line-indent:0pt,justify:false,leading:8.7pt,spacing:8.7pt)
       set text(size:12pt,top-edge:12pt,bottom-edge:0pt)
-      oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:21pt,leading:8.7pt,entry-spacing:8.7pt)
+      ({render-bib(slots.at("bib_manual", default: none), hanging-indent:21pt, leading:8.7pt, entry-spacing:8.7pt);
+if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:21pt,leading:8.7pt,entry-spacing:8.7pt)}})
     }
     if has(get("supplementary_materials")) {band([Electronic supplementary materials]); get("supplementary_materials")}
     if "appendix" in slots {slots.appendix}

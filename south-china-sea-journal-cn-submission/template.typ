@@ -12,7 +12,7 @@
   let unit-rows=pv("author_units").split("\n")
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    if v!=""{v.split("｜").filter(s=>s!="")}else{a.affiliation_list.map(u=>u.name).filter(x=>x!="")}
   })
   let units=rows.flatten().dedup()
   let en-auth=pv("authors_en").split("\n")

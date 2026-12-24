@@ -8,7 +8,7 @@
   let hz=g("humanities",d:false)
   let serif=latin-serif+zh-serif
   let hei=latin-serif.slice(0,-2)+zh-sans
-  let kai=latin-serif+zh-kai
+  let kai=zh-kai
   let a4=(paper:"a4",margin:(top:20mm,bottom:20mm,left:25mm,right:20mm))
   let new()=pagebreak(weak:true)
   let view(x)=page(..a4,header:none,footer:none,numbering:none,x)
@@ -30,7 +30,7 @@
   let body=nodes(slots.body)
   let num(..q)={
     let r=q.pos()
-    if not hz{numbering("1.1",..r)}
+    if r.len()==0{[]}else if not hz{numbering("1.1",..r)}
     else{
       let i=r.last()
       if r.len()==1{numbering("一、",i)}
@@ -111,7 +111,7 @@
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and f.numbering!=none and not t.children.any(x=>x.func()==table.hline){
         let n=h.children.len()
-        let more=context if here().page()>f.location().page(){align(right,[续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))])}
+        let more=context if here().page()>f.location().page(){block(width:100%,inset:(bottom:5pt),align(right,[续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))]))}
         table(columns:t.columns,table.header(table.cell(colspan:n,inset:0pt,more),table.hline(stroke:1.5pt),
           ..h.children,table.hline(stroke:1pt)),..t.children.slice(1),table.hline(stroke:1.5pt))
       }else{t}
@@ -128,13 +128,17 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt)
   let text-part(items,app:false)={
     let k=0
+    let first=items.position(chapter)
+    let preface=app and first!=none and first>0
     if app and not items.any(chapter){new();k=1;heading([附录 1],numbering:none)}
+    if preface{new();heading([附录 1],numbering:none)}
     for it in items{
       if chapter(it){
         k+=1
         counter(math.equation).update(0)
         if app{
-          new();let h=heading([附录 #k　#it.body],numbering:none)
+          if not (preface and k==1){new()}
+          let h=if preface and k==1{heading(it.body,level:2,numbering:none)}else{heading([附录 #k　#it.body],numbering:none)}
           let a=it.at("label",default:none)
           if a==none{h}else{[#h#a]}
         }else{it}

@@ -81,9 +81,9 @@
   #set par(justify:true,leading:13pt,spacing:13pt,first-line-indent:(amount:24pt,all:true))
   #s("body")
   #s("appendix")
-  #if s("bib_entries")!=[] and s("bib_entries").len()>0{
+  #if slots.at("bibliography",default:none) not in (none,[]){
     block(sticky:true)[参考文献]
-    oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:13pt,entry-spacing:13pt)
+    { {set par(first-line-indent:0pt,leading:13pt,spacing:13pt);(slots.at("bib_manual", default: none))};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:13pt,entry-spacing:13pt)}}
   }
  ]
  block(width:100%,above:0pt,below:0pt,inset:(left:3.7pt))[

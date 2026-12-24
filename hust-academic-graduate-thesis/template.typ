@@ -109,7 +109,7 @@
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   let chapters(c,appendix:false)={
     let xs=if c.func()==[].func(){c.children}else{(c,)}
-    let is-top(x)=x.func()==heading and x.depth==1
+    let is-top(x)=x.func()==heading and x.fields().at("depth",default:x.fields().at("level",default:1))==1
     let main=xs.enumerate().filter(((i,x))=>is-top(x)).map(q=>q.first())
     let unit(a,n)={
       let part(i)=if appendix{numbering("A.1",n,i)}else{numbering("1.1",n,i)}
@@ -118,9 +118,17 @@
       set math.equation(numbering:i=>[(#part(i))],supplement:[式])
       a.join()
     }
-    if main.len()==0{unit(xs,1)}
-    else{
-      if main.first()>0{unit(xs.slice(0,main.first()),1)}
+    if main.len()==0{
+      if appendix{
+        mark([附录]);heading([附录],numbering:none)
+        counter(figure.where(kind:image)).update(0)
+        counter(figure.where(kind:table)).update(0)
+        counter(math.equation).update(0)
+      }
+      unit(xs,1)
+    }else{
+      let intro=xs.slice(0,main.first())
+      if not appendix and intro.len()>0{unit(intro,1)}
       for (k,i) in main.enumerate(){
         if k>0{pagebreak(weak:true)}
         let h=xs.at(i)
@@ -128,16 +136,19 @@
         counter(figure.where(kind:image)).update(0)
         counter(figure.where(kind:table)).update(0)
         counter(math.equation).update(0)
-        if appendix{mark([附录 #numbering("A",n) #h.body]);heading([附录 #numbering("A",n) #h.body],numbering:none)}
-        else{mark(h.body);h}
-        unit(xs.slice(i+1,main.at(k+1,default:xs.len())),n)
+        if appendix{
+          if k==0 and intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+          mark([附录 #numbering("A",n) #h.body]);heading([附录 #numbering("A",n) #h.body],numbering:none)
+        }else{mark(h.body);h}
+        let tail=xs.slice(i+1,main.at(k+1,default:xs.len()))
+        unit(if appendix and k==0{intro+tail}else{tail},n)
       }
     }
   }
   chapters(s("body"))
   if s("conclusions")!=[]{section([结论],s("conclusions"))}
   if not blind and s("acknowledgements")!=[]{section([致谢],s("acknowledgements"))}
-  if s("bibliography")!=[]{section([参考文献],render-bib(s("bibliography"),size:10.5pt,leading:5.5pt,entry-spacing:5.5pt,hanging-indent:21pt))}
+  if s("bibliography") not in (none,[]){section([参考文献],render-bib(s("bibliography"),size:10.5pt,leading:5.5pt,entry-spacing:5.5pt,hanging-indent:21pt))}
   if not blind and s("publications")!=[]{section([附录1　攻读学位期间发表的学术论文],s("publications"))}
   if s("appendix")!=[]{pagebreak(weak:true);chapters(s("appendix"),appendix:true)}
 }

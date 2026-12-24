@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
  let named=not meta.is_blind
@@ -67,7 +72,7 @@
   },50pt)),
  )
  block(width:100%,above:2pt,below:0pt,t([备注：题目改动时应同步更换并签署任务书和开题报告；定题后原则上不再更改。表中各项必须真实准确，毕业论文正文不少于一万字。指导教师据实判断，以便学院及时提供帮助。],size:10pt))
- if not appending or slots.body!=[] or slots.bib_entries.len()>0 {
+ if not appending or slots.body!=[] or (slots.at("bibliography",default:none) not in (none,[],[ ])) {
   pagebreak(weak:true)
   show heading:it=>block(sticky:true,above:7pt,below:5pt,b(it))
   set heading(numbering:"1.1")
@@ -81,7 +86,7 @@
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   set math.equation(numbering:"(1)")
   slots.body
-  if slots.bib_entries.len()>0 {block(sticky:true,b([参考文献]));oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt)}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {block(sticky:true,b([参考文献]));manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt)}
   if "appendix" in slots {slots.appendix}
  }
 }

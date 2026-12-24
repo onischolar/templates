@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -49,6 +50,16 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table):f=>{
+   let t=if f.body.func()==table{f.body}else if f.body.func()==[].func(){f.body.children.find(x=>x.func()==table)}else{none}
+   if f.placement!=none or (t!=none and t.children.len()<=1+t.columns.len()*3){f}else{
+     block(width:100%,breakable:true,{
+       if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+       show block:set block(breakable:true)
+       f.body
+     })
+   }
+ }
  set figure.caption(separator:h(1em))
  show figure.caption:set align(start)
  show figure.caption:set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt)
@@ -92,10 +103,10 @@
  slots.body
  if "acknowledgements" in slots and not meta.is_blind {pane(strong[致谢],above:8pt,below:3pt,sticky:true);slots.acknowledgements}
  if "appendix" in slots {pane(strong[附录],above:8pt,below:3pt,sticky:true);slots.appendix}
- if slots.bib_entries.len()>0 {
+ if slots.at("bibliography",default:none) not in (none,[]) {
   set text(font:zh-serif,size:7.5pt,top-edge:7.5pt)
   set par(first-line-indent:0pt,leading:8.1pt,spacing:8.1pt)
   pane(fs([参考文献],s:9pt),above:8pt,below:4pt,sticky:true)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+  { {set par(first-line-indent:0pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}
  }
 }

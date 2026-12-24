@@ -64,7 +64,7 @@
     item([2. 实习遇到的问题与解决办法],"problems",125pt)
     item([3. 实习总结与体会],"reflection",125pt)
   }
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and slots.at("bibliography",default:none) not in (none,[]){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:7pt,entry-spacing:7pt)
   }
   if has("appendix"){section([四、 相关成果附件]);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

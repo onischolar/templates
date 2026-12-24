@@ -1,0 +1,122 @@
+{
+  "id": "tennessee-knoxville-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "田纳西大学诺克斯维尔分校硕博学位论文",
+    "en": "University of Tennessee, Knoxville Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于田纳西大学诺克斯维尔分校硕士及博士学位论文，由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for University of Tennessee, Knoxville theses and dissertations."
+  },
+  "reference": {
+    "label": "UT Knoxville Guide to the Preparation of Theses and Dissertations, 2026–27",
+    "url": "https://gradschool.utk.edu/documents/2023/07/preparation-guide-for-theses-and-dissertations.pdf/"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Thesis"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "single",
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "one-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "double",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Use May, August, or December and the year, without a comma.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Leave blank to omit the copyright page."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abstract",
+    "attachments",
+    "nomenclature",
+    "abbreviations",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "preface",
+      "biography"
+    ]
+  }
+}

@@ -145,10 +145,21 @@
     counter(heading).update(0)
     set heading(supplement: [Appendix], numbering: (..ns) => {
       let n = ns.pos().filter(x => x > 0)
-      if n.len() == 1 { [Appendix #n.first()] } else { numbering("1.1", ..n) }
+      if n.len() == 1 { [Appendix #numbering("A",n.first())] } else { numbering("A.1", ..n) }
     })
     show heading.where(level: 1): h => { start(); align(center, h) }
-    s("appendix")
+    let app=s("appendix")
+    let xs=app.at("children",default:(app,))
+    let k=xs.position(x=>x.func()==heading and x.depth==1)
+    if k==none{heading(depth:1,[]);xs.join()}
+    else{
+      let prefix=xs.slice(0,k);let anchor=prefix.last(default:none)
+      let anchored=anchor!=none and anchor.func()==(context {}).func()
+      if anchored{anchor}
+      xs.at(k)
+      (if anchored{prefix.slice(0,-1)}else{prefix}).join()
+      xs.slice(k+1).join()
+    }
   }
   opt("Endnotes", "endnotes", tight-mode: true)
   if slots.bibliography != none {

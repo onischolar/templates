@@ -108,7 +108,7 @@
     show heading:set text(font:latin-serif,weight:"bold",size:18pt)
     abstract("abstract-en","keywords_en",[Abstract],[Key words: ],eng:true)
   }
-  if m("toc")!=false{
+  context if m("toc")!=false and query(heading.where(outlined:true)).len()>0{
     mid(black([目　　　录]))
     v(20pt)
     show outline.entry: e=>context{
@@ -150,27 +150,28 @@
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:3pt)
   show table.cell:set text(size:10.5pt)
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:3pt,spacing:3pt)
-  set table(stroke:(x,y)=>(top:if y==0 {1pt}else if y==1 {.5pt}else{none}),align:center+horizon)
+  set table(stroke:(x,y)=>(top:if y==0{1pt},bottom:if y==0{.5pt}),align:center+horizon)
   let cont=(x,y)=>none
-  show table:it=>if it.stroke==cont{it}else{context {
-    let first=here().page()
-    let hdr=it.children.find(x=>x.func()==table.header)
-    if hdr==none{block(breakable:true,stroke:(bottom:1pt),it)}
-    else{
-      let marker=context{
-        if here().page()>first{
-          let f=query(figure.where(kind:table)).filter(x=>x.location().page() <= first)
-          if f.len()>0{
-            let last=f.last()
-            let n=numbering(last.numbering,..counter(figure.where(kind:table)).at(last.location()))
-            align(right,plain([续表 #n]))
+  show figure.where(kind:table): f=>{
+    let start=("xzit-table-start",f.location())
+    show figure.caption:c=>{metadata(start);c}
+    show table:it=>if it.stroke==cont{it}else{context{
+      let hdr=it.children.find(x=>x.func()==table.header)
+      if hdr==none{block(breakable:true,stroke:(bottom:1pt),it)}
+      else{
+        let marker=context{
+          let anchor=query(metadata.where(value:start)).first(default:none)
+          if anchor!=none and here().page()>anchor.location().page(){
+            let n=numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))
+            align(right,plain([续表 #n]));v(5pt)
           }
         }
+        let h=table.header(table.cell(colspan:it.columns.len(),inset:(bottom:2pt),marker),table.hline(stroke:1pt),..hdr.children,table.hline(stroke:.5pt),repeat:true)
+        table(columns:it.columns,align:it.align,inset:it.inset,stroke:cont,..it.children.map(x=>if x==hdr{h}else{x}),table.hline(stroke:1pt))
       }
-      let h=table.header(table.cell(colspan:it.columns.len(),inset:(bottom:2pt),marker),table.hline(stroke:1pt),..hdr.children,table.hline(stroke:.5pt),repeat:true)
-      table(columns:it.columns,align:it.align,inset:it.inset,stroke:cont,..it.children.map(x=>if x==hdr{h}else{x}),table.hline(stroke:1pt))
-    }
-  }}
+    }}
+    f
+  }
   set math.equation(number-align:right+horizon)
   let body=s("body")
   let flow(xs)=if xs.len()>0{context{

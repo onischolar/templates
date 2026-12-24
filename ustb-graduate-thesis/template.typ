@@ -42,7 +42,8 @@
     start!=none and loc.page()>=start.location().page()
   }
   let fmt(loc)=if on-body(loc){"1"}else{"I"}
-  let folio=context cen(counter(page).display(fmt(here())),n:9pt)
+  let is-verso(loc)=calc.even(loc.page()) and query(<ustb-before-recto>).any(m=>m.location().page()+1==loc.page())
+  let folio=context if not is-verso(here()){cen(counter(page).display(fmt(here())),n:9pt)}
   show: oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
@@ -92,7 +93,7 @@
     set par(first-line-indent:0pt,leading:5pt,spacing:0pt,justify:false)
     align(if l==1{center}else{left},block(above:if l==1{18.4pt}else{11.5pt},below:11.5pt,sticky:true,it))
   }
-  let recto()=pagebreak(weak:true,to:"odd")
+  let recto()={ [#metadata(none)<ustb-before-recto>];pagebreak(weak:true,to:"odd")}
   let new()=pagebreak(weak:true)
   let unprinted-back()={new();back();counter(page).update(n=>n - 1)}
   let pad-section(c)=context {
@@ -103,7 +104,7 @@
   let title(t,c,listed:true)={new();heading(t,numbering:none,outlined:listed);c}
   let kw(tag,x,sep)=if x.len()>0{v(1em);block({set par(first-line-indent:0pt);strong(tag);x.join(sep)})}
   let body=nodes(slots.body)
-  let running=context{
+  let running=context if not is-verso(here()){
     set par(spacing:0pt)
     let f=here().page()
     cen(if calc.odd(f){heading-school}else{meta.title},n:10.5pt);v(2pt);line(length:100%,stroke:.4pt)
@@ -158,13 +159,13 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
+        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           let number=numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))
           cen([表#number（续）],n:10.5pt,font:latin-serif.slice(0, -2) + zh-sans,w:"bold")
           if f.caption!=none and split-caption(f.caption.body).last()!=none{
             cen([Tab. #number Cont],n:10.5pt,font:latin-serif,w:"bold")
           }
-        })
+        })})
         table(columns:(1fr,)*n,
           table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -209,8 +210,12 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if not xs.any(root){title([附　录],[]);reset()}
-    series(xs,appendix:true)
+    let k=xs.position(root)
+    if k==none{title([附　录],[]);reset();series(xs,appendix:true)}else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      series(xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1),appendix:true)
+    }
   }
   let bio-next="publications" in slots or "biography" in slots or "achievements-blind" in slots
   if "acknowledgements" in slots or anonymous{
@@ -248,7 +253,10 @@
     if spine-next{leaf({
       set text(font:zh-serif,weight:"bold",size:16pt,top-edge:1em,bottom-edge:0pt)
       let vertical(x)=stack(dir:ttb,spacing:0pt,..x.clusters())
-      v(20mm);align(center,grid(columns:(auto,)*calc.max(1,calc.ceil(meta.title.clusters().len()/20)),column-gutter:5pt,..meta.title.clusters().chunks(20).map(a=>vertical(a.join()))));v(1fr);align(center,grid(columns:(auto,)*calc.max(1,calc.ceil(author.clusters().len()/12)),column-gutter:5pt,..author.clusters().chunks(12).map(a=>vertical(a.join()))))
+      v(20mm)
+      align(center,grid(columns:(auto,)*calc.max(1,calc.ceil(meta.title.clusters().len()/20)),column-gutter:5pt,..meta.title.clusters().chunks(20).map(a=>vertical(a.join()))))
+      v(1fr)
+      align(center,grid(columns:(auto,)*calc.max(1,calc.ceil(author.clusters().len()/12)),column-gutter:5pt,..author.clusters().chunks(12).map(a=>vertical(a.join()))))
       v(1fr);align(center,vertical("北京科技大学"));v(30mm)
     })}
   }

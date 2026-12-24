@@ -5,7 +5,9 @@
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
   let face=zh-serif+latin-serif
   let sans=zh-sans+latin-sans
-  let fang=zh-fangsong+latin-serif
+  let cn-face=face.filter(f=>f not in cjk-faces.ja.serif)
+  let cn-sans=sans.filter(f=>f not in cjk-faces.ja.sans)
+  let fang=(zh-fangsong+latin-serif).filter(f=>f not in cjk-faces.ja.serif)
   let page-setup=(paper:"a4",margin:(x:20mm,y:25mm),header:none,numbering:none)
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let root(x)=x.func()==heading and x.depth==1
@@ -52,7 +54,7 @@
   set heading(numbering:ch)
   show heading:it=>{
     let l=it.level
-    if it.body==[致谢]{cen([致　谢],n:14pt,font:sans,w:"bold")}else{
+    if it.body==[致谢]{cen([致　谢],n:14pt,font:cn-sans,w:"bold")}else{
     set text(font:face,weight:"bold",size:(14pt,12pt,10.5pt).at(l - 1,default:10.5pt))
     set par(first-line-indent:0pt,leading:3pt,spacing:0pt,justify:false)
     align(if l==1{center}else{left},block(inset:(left:if l==3{1em}else{0pt}),
@@ -61,14 +63,14 @@
   }
   show quote.where(block:true):it=>block(inset:(x:1em),it)
   let ident()=if not blind{
-    cen([#names.join("、")　　#g("student_id")],n:10.5pt)
-    cen([南京信息工程大学日语系，南京 210044],n:9pt)
+    cen([#names.join("、")　　#g("student_id")],n:10.5pt,font:cn-face)
+    cen([南京信息工程大学日语系，南京 210044],n:9pt,font:cn-face)
     v(10.5pt)
   }
   let abstract-note(title,keywords,a,ks,f)=block(inset:(x:42pt),{
     set par(first-line-indent:0pt,leading:9pt)
-    [#text(title,font:sans,weight:"bold")#text(a,font:f,size:9pt)]
-    if ks.len()>0{v(6pt);[#text(keywords,font:sans,weight:"bold")#text(ks.join("；"),font:f,size:9pt)]}
+    [#text(title,font:if f==fang{cn-sans}else{sans},weight:"bold")#text(a,font:f,size:9pt)]
+    if ks.len()>0{v(6pt);[#text(keywords,font:if f==fang{cn-sans}else{sans},weight:"bold")#text(ks.join("；"),font:f,size:9pt)]}
   })
   set page(..page-setup,footer:none)
   cen(meta.title,n:16pt,w:"bold")
@@ -82,7 +84,7 @@
   if body.any(root){
     cen([目次],n:16pt,w:"bold");v(10.5pt)
     show outline.entry:it=>link(it.element.location(),it.indented(it.prefix(),[
-      #text(it.body(),font:if it.element.body==[致谢]{sans}else{face},size:14pt,weight:"bold")
+      #text(it.body(),font:if it.element.body==[致谢]{cn-sans}else{face},size:14pt,weight:"bold")
       #h(.25em)#box(width:1fr,it.fill)#h(.25em)#it.page()
     ]))
     outline(title:none,depth:1,indent:1em);new()
@@ -103,19 +105,28 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let hd=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){align(left,[続き])})
+        let hd=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){pad(y:2pt,align(left,[続き]))})
         let ft=table.cell(colspan:n,inset:0pt,context {
           let tail=query(metadata).find(x=>x.value==("nuist-table-end",f.location()))
-          if tail!=none and tail.location().page()>here().page(){align(right,[次ページに続く])}
+          if tail!=none and tail.location().page()>here().page(){pad(y:2pt,align(right,[次ページに続く]))}
         })
         let rows=it.children.slice(1)
         let old-footer=rows.filter(x=>x.func()==table.footer).map(x=>x.children).flatten()
+        let cells=rows.filter(x=>x.func()!=table.footer)
+        if cells.len()>0 {
+          let last=cells.pop()
+          let end=metadata(("nuist-table-end",f.location()))
+          if last.func()==table.cell {
+            let fields=last.fields()
+            let body=fields.remove("body")
+            cells.push(table.cell(..fields,[#body#end]))
+          } else {cells.push([#last#end])}
+        }
         table(columns:(1fr,)*n,table.header(hd,table.hline(stroke:.75pt),..h.children,table.hline(stroke:.5pt)),
-          ..rows.filter(x=>x.func()!=table.footer),table.hline(stroke:.75pt),table.footer(ft,..old-footer))
+          ..cells,table.hline(stroke:.75pt),table.footer(ft,..old-footer))
       }else{it}
     }
     f
-    context metadata(("nuist-table-end",f.location()))
   }
   set table(stroke:none,align:left+horizon,inset:(x:4pt,y:4pt))
   show table:set text(font:face,size:9pt)
@@ -143,11 +154,12 @@
       }
     }
   }
-  if es.len()>0{
+  if slots.bibliography not in (none,[]){
     v(26pt)
     show heading:it=>align(left,text(it,font:sans,size:10.5pt,weight:"bold"))
     heading([参考文献],numbering:none,outlined:false)
     set par(first-line-indent:0pt,leading:10.5pt * .25,spacing:8pt)
+    slots.at("bib_manual",default:none)
     let manual=g("reference_sort").split(regex("[| 　]+")).filter(k=>k!="")
     let jp(e)=e.lang == "ja"
     let jp-rows=es.filter(jp)
@@ -164,10 +176,10 @@
   }
   if "abstract-zh" in slots{
     new();set text(lang:"zh")
-    cen(g("title_zh"),n:16pt,w:"bold");v(10.5pt);ident()
+    cen(g("title_zh"),n:16pt,font:cn-face,w:"bold");v(10.5pt);ident()
     abstract-note([摘要：],[关键词：],slots.at("abstract-zh"),meta.keywords_en_list,fang)
   }
   if not blind and "acknowledgements" in slots{
-    new();heading([致谢],numbering:none);v(10.5pt);slots.acknowledgements
+    new();heading([致谢],numbering:none);v(10.5pt);text(font:cn-face,lang:"zh",slots.acknowledgements)
   }
 }

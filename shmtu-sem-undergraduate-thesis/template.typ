@@ -21,6 +21,7 @@
   let hd=<shmtu-heading>
   let nt=<shmtu-note>
   let endmatter=<shmtu-after-folio>
+  let app=<shmtu-appendix-start>
   let margins=(top:25.4mm,bottom:25.4mm,left:41.7mm,right:21.7mm)
   set document(title:title,author:people)
   set text(size:12pt,font:face,lang:"zh",top-edge:.88em,bottom-edge:-.12em)
@@ -30,20 +31,26 @@
   if not blind{
     page(margin:(top:58pt,bottom:76pt,left:70.9pt,right:79.4pt))[
       #set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
-      #flush(tx([学号：#m("student_id")],z:16pt))
-      #v(64pt)
-      #mid(image("cover-wordmark.png",width:252pt))
-      #v(9pt)
-      #mid(tx([本科毕业论文（设计）],z:36pt,b:true))
-      #v(54pt)
-      #mid(image("cover-crest.png",width:105.72pt))
-      #v(1fr)
-      #pad(left:75.5pt,right:43pt)[
-        #for (l,vv) in (([论文题目：],full-title),([姓　　名：],name),([学　　院：],m("college",default:"经济管理学院")),([专　　业：],m("major")),([班　　级：],m("cohort")),([指导教师：],m("supervisor")),([完成时间：],if has(m("completion_date")){m("completion_date")}else{[　　年　　月]})){
-          grid(columns:(90pt,1fr),align:left+top,tx(l,z:16pt),block(width:if l==[论文题目：]{100%}else{161pt},inset:(bottom:1.3pt),stroke:(bottom:.6pt),tx(vv,z:16pt)))
-          v(14pt)
-        }
-      ]
+      #context {
+        let fields=(( [论文题目：],full-title),([姓　　名：],name),([学　　院：],m("college",default:"经济管理学院")),([专　　业：],m("major")),([班　　级：],m("cohort")),([指导教师：],m("supervisor")),([完成时间：],if has(m("completion_date")){m("completion_date")}else{[　　年　　月]}))
+        let details(gap:14pt)=pad(left:75.5pt,right:43pt,{
+          for (l,vv) in fields {
+            let long=measure(tx(vv,z:16pt),width:161pt).height > 37pt
+            grid(columns:(90pt,1fr),align:left+top,tx(l,z:16pt),block(width:if l==[论文题目：] or long{100%}else{161pt},inset:(bottom:1.3pt),stroke:(bottom:.6pt),tx(vv,z:16pt)))
+            v(gap)
+          }
+        })
+        let excess=calc.max(0pt,measure(details(),width:445pt).height - 290pt)
+        flush(tx([学号：#m("student_id")],z:16pt))
+        v(calc.max(20pt,64pt - excess*.55))
+        mid(image("cover-wordmark.png",width:252pt))
+        v(9pt)
+        mid(tx([本科毕业论文（设计）],z:36pt,b:true))
+        v(calc.max(18pt,54pt - excess*.45))
+        mid(image("cover-crest.png",width:105.72pt))
+        v(1fr)
+        details(gap:calc.max(8pt,14pt - calc.max(0pt,excess - 50pt)/7))
+      }
     ]
   }
   let folio(loc)={
@@ -145,7 +152,8 @@
     let numbered=it.numbering!=none and not special
     context{
       let anchor=query(main).first().location()
-      if it.location().page() > anchor.page() or here().position().y > 110pt{br()}
+      let appendix=query(app).at(0,default:none)
+      if (appendix==none or here().page() < appendix.location().page()) and (it.location().page() > anchor.page() or here().position().y > 110pt){br()}
     }
     if numbered{
       chapter.step()
@@ -178,7 +186,7 @@
   set figure.caption(separator:h(1em))
   show figure.caption:set par(first-line-indent:0pt,justify:false)
   show figure.caption:set text(font:face,size:12pt)
-  set table(stroke:(x,y)=>(top:if y==0{1pt}else if y==1{.55pt}else{none}),align:center+horizon)
+  set table(stroke:(x,y)=>(top:if y==0{1pt}else{none},bottom:if y==0{.55pt}else{none}),align:center+horizon)
   show table:it=>block(breakable:true,stroke:(bottom:1pt),it)
   show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set math.equation(numbering:i=>context [（#item(i)）],number-align:right+horizon)
@@ -201,7 +209,7 @@
   if has(s("bibliography")){
     br();heading(numbering:none,[参考文献]);plain(render-bib(s("bibliography"),size:12pt))
   }
-  if has(s("appendix")){br();heading(numbering:none,[附录]);s("appendix")}
+  if has(s("appendix")){br();tag(none,app);heading(numbering:none,[附录]);s("appendix")}
   context{
     let rows=query(nt)
     if rows.len() > 0{

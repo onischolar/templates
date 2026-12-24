@@ -1,10 +1,11 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -119,7 +120,9 @@
    checkbox(m("past")=="是",[是]);h(42pt);checkbox(m("past")=="否",[否])
   },n:3,h:27pt))
  br()
- set page(footer:footer(later:true))
+ let has-note(x)=if x==none{false}else if x.func()==footnote{true}else if x.has("children"){x.children.any(has-note)}else if x.has("body") and x.func() not in (text,raw){has-note(x.body)}else{false}
+ let note-margin=if has-note(s("body")) or has-note(s("development-plan")){12pt}else{0pt}
+ set page(footer:footer(later:true),margin:(left:85pt,right:84pt,top:72pt,bottom:72pt+note-margin),footer-descent:note-margin)
  hd([二、社科普及工作人员情况])
  tb((62pt,97pt,58pt,66pt,59pt,1fr),
   c([现有从事社科普及工作人员数],n:3,h:29pt),c([专职　#m("full_time")　名，兼职　#m("part_time")　名],n:3,h:29pt),
@@ -129,7 +132,7 @@
  v(20pt);hd([三、近3年开展社科普及活动主要内容、规模、特色及成效])
  boxarea({
   if have(s("body")){s("body")}
-  if slots.bib_entries.len() > 0 {oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+  if slots.bibliography not in (none,[],[ ]) {{slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}}
  },364pt)
  br()
  hd([四、2026-2028年度社科普及基地建设的基本思路与规划])

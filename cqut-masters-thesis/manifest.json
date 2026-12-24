@@ -12,8 +12,8 @@
   "lang": "zh-CN",
   "citationStyle": "gb-t-7714-2015-numeric",
   "reference": {
-    "label": "重庆理工大学硕士学位论文规范",
-    "url": "https://jxgc.cqut.edu.cn/0855-2024.pdf"
+    "label": "重庆理工大学学位论文格式规范（国科大重庆学院2022-03-24转载，2014调整通知及学硕/专硕封面示例）",
+    "url": "https://www.cqucas.ac.cn/Education/GraduateEdu/peiyangyuxuewei/zhongqingligongdaxue2/peiyangfangan3/1755.html"
   },
   "params": {
     "department": {
@@ -21,50 +21,57 @@
       "label": {
         "zh": "院系/培养单位全称",
         "en": "School or training unit"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业全称",
         "en": "Full program name"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student ID"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "指导教师姓名",
         "en": "Supervisor name"
-      }
+      },
+      "setup": true
     },
     "completed": {
       "type": "string",
       "label": {
         "zh": "提交日期",
         "en": "Submission date"
-      }
+      },
+      "setup": true
     },
     "title_en": {
       "type": "string",
       "label": {
         "zh": "论文英文标题",
         "en": "Thesis title in English"
-      }
+      },
+      "setup": true
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的声明 PDF（单页）",
+        "zh": "原创性声明PDF",
         "en": "Signed declaration PDF (one page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的声明 PDF（单页）"
     },
     "print_duplex": {
       "type": "boolean",
@@ -83,9 +90,10 @@
     "secrecy": {
       "type": "string",
       "label": {
-        "zh": "密级及保密年限（公开论文留空）",
+        "zh": "密级及保密年限",
         "en": "Confidentiality and duration (leave blank if public)"
-      }
+      },
+      "description": "密级及保密年限（公开论文留空）"
     },
     "research": {
       "type": "string",
@@ -104,16 +112,18 @@
     "paper_id": {
       "type": "string",
       "label": {
-        "zh": "学位办编排的论文编号（11660＋年份后两位＋四位序号）",
+        "zh": "论文编号",
         "en": "Assigned thesis number: 11660, two-digit year, four-digit serial"
-      }
+      },
+      "description": "学位办编排的论文编号（11660＋年份后两位＋四位序号）"
     },
     "author_en": {
       "type": "string",
       "label": {
         "zh": "作者英文姓名",
         "en": "Author name in English"
-      }
+      },
+      "setup": true
     },
     "advisor_en": {
       "type": "string",
@@ -127,14 +137,16 @@
       "label": {
         "zh": "导师职称",
         "en": "Supervisor title"
-      }
+      },
+      "setup": true
     },
     "defended": {
       "type": "string",
       "label": {
         "zh": "答辩日期",
         "en": "Defence date"
-      }
+      },
+      "setup": true
     },
     "completed_en": {
       "type": "string",
@@ -167,9 +179,11 @@
     "professional": {
       "type": "boolean",
       "label": {
-        "zh": "专业学位（按专业学位类别显示）",
+        "zh": "专业学位封面",
         "en": "Professional degree"
-      }
+      },
+      "setup": true,
+      "description": "专业学位（按专业学位类别显示）"
     },
     "spine": {
       "type": "boolean",
@@ -181,18 +195,20 @@
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校公布的最新中文封面（可替换，单页PDF）",
+        "zh": "封面PDF",
         "en": "Current school-issued Chinese cover (one PDF page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校公布的最新中文封面（可替换，单页PDF）"
     },
     "title_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校公布的最新英文扉页（可替换，单页PDF）",
+        "zh": "英文扉页PDF",
         "en": "Current school-issued English title page (one PDF page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校公布的最新英文扉页（可替换，单页PDF）"
     }
   },
   "slotOrder": [

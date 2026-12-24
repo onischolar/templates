@@ -1,0 +1,104 @@
+{
+  "id": "jtlu-en-submission",
+  "name": {
+    "zh": "Journal of Transport and Land Use 投稿稿",
+    "en": "Journal of Transport and Land Use Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Transport and Land Use 的初投匿名评审稿和独立附录。",
+    "en": "Initial anonymous PDF manuscript and separate appendix for Journal of Transport and Land Use."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Current JTLU submissions and 2026 formatting guide",
+    "url": "https://jtlu.org/index.php/jtlu/about/submissions"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出",
+        "en": "Output"
+      },
+      "default": "working",
+      "options": [
+        "working",
+        "manuscript",
+        "appendix"
+      ],
+      "optionLabels": {
+        "working": {
+          "zh": "本地校稿总览",
+          "en": "Local working preview"
+        },
+        "manuscript": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "appendix": {
+          "zh": "独立附录",
+          "en": "Separate appendix"
+        }
+      },
+      "setup": true,
+      "description": "Export the anonymized initial PDF and appendix separately. Do not submit the local proof overview; after acceptance send the Word file."
+    },
+    "author_emails": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮件",
+        "en": "Email addresses"
+      },
+      "default": "",
+      "description": "Enter one name | email address per line."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "default": "",
+      "description": "Enter the corresponding author’s full name as listed among the authors."
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI说明",
+        "en": "AI disclosure"
+      },
+      "default": "",
+      "description": "Describe actual use; shown only in the named proof."
+    },
+    "author_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "default": "",
+      "description": "Describe actual contributions; shown only in the named proof."
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "author_emails",
+      "corresponding_author",
+      "ai_disclosure",
+      "author_contribution"
+    ]
+  }
+}

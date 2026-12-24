@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -118,12 +119,14 @@
   }
   if slots.bibliography!=none and slots.bibliography!=[]{
     let labeled=slots.bib_entries.sorted(key: e => e.at("order", default: e.index)).enumerate().map(((i,r))=>(..r,label:[\[#(i + 1)\]]))
-    title([参考文献],render-bib(oni-bib-default(mode:"hanging",entries:labeled),size:12pt,leading:10pt,entry-spacing:0pt))
+    title([参考文献],render-bib({slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:labeled)},size:12pt,leading:10pt,entry-spacing:0pt))
   }
   if "appendix" in slots{
     new();let n=0
     let xs=nodes(slots.appendix)
-    if not xs.any(root){heading([附录一],numbering:none)}
+    let first=xs.position(root)
+    if first==none{heading([附录一],numbering:none)}
+    else if first>0{let pre=xs.slice(0,first);let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()};xs=anchor+(xs.at(first),)+pre+xs.slice(first+1)}
     for x in xs{
       if root(x){
         if n>0{new()}

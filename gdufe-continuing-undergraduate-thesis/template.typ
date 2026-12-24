@@ -116,7 +116,7 @@
       if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
         table(columns:it.columns,align:it.align,stroke:none,inset:(x:3pt,y:4pt),
           table.header(table.cell(colspan:it.columns.len(),inset:0pt,context if here().page() > f.location().page(){
-            align(right,paint([续表#numbering(f.numbering,..counter(tabs).at(f.location()))],n:10.5pt))
+            block(inset:(bottom:5pt),align(right,paint([续表#numbering(f.numbering,..counter(tabs).at(f.location()))],n:10.5pt)))
           }),table.hline(stroke:1.35pt),..h.children,table.hline(stroke:.65pt)),
           ..it.children.slice(1),table.hline(stroke:1.35pt))
       }else{it}
@@ -146,6 +146,12 @@
   if q("appendix"){
     let a=0
     let content=nodes(slots.appendix)
+    let first=content.position(is-root)
+    if first!=none and first>0{
+      let intro=content.slice(0,first)
+      let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()}
+      content=anchor+(content.at(first),)+intro+content.slice(first+1)
+    }
     if not content.any(is-root){headline([附录]);a+=1;reset()}
     for t in content{
       if is-root(t){a+=1;headline([附录#numbering("一",a)：#t.body]);reset()}

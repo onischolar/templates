@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -109,6 +109,7 @@
    }).flatten())
  }
  pagebreak(weak:true)
+ set block(spacing:10pt)
  let narrative(title,prompt,x,bib:false)={
   H(title)
   let contents={
@@ -116,7 +117,7 @@
    line(length:100%,stroke:.45pt)
    v(3pt)
    x
-   if bib and slots.bib_entries.len() > 0{render-bib(slots.bibliography)}
+   if bib and (slots.at("bibliography",default:none) not in (none,[],[ ])){render-bib(slots.bibliography)}
   }
   context {
    let z=measure(block(width:443pt,contents)).height

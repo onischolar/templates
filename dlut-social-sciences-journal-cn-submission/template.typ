@@ -81,10 +81,10 @@
  {
   set par(first-line-indent:0pt,justify:false,leading:5.5pt,spacing:5.5pt)
   if named and ok(s("acknowledgements")){section[致谢];s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
    set text(font:basis,size:9pt,top-edge:9pt,bottom-edge:0pt)
    section[参考文献]
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+   { {set par(first-line-indent:0pt);slots.at("bib_manual",default:none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}
   }
   if ok(m("title_en")){align(center,block(sticky:true,above:8pt,below:6pt,text(font:latin-serif,size:14pt,top-edge:14pt,bottom-edge:0pt,weight:"bold",m("title_en"))))}
   author-lines(en:true)

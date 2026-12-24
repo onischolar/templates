@@ -1,10 +1,11 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -73,9 +74,9 @@
   statement([Funding],get("funding"))
  }
  statement([Declaration of AI use in an article],field(if named{"ai_declaration"}else{"blind_ai_declaration"}))
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   p(strong[REFERENCES],above:12pt,sticky:true)
-  oni-bib-default(mode:"grid",entries:slots.bib_entries)
+  { {set par(first-line-indent:0pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries)}}
  }
  if yes(get("appendix")){
   if get("appendix_labels_provided")!=true{p(strong[APPENDIX],above:12pt,sticky:true)}

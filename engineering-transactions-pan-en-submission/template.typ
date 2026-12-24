@@ -96,8 +96,9 @@
  }
  if ok(s("declaration")){back([Declaration of Conflicting Interest]);s("declaration")}
  let bib=slots.at("bib_entries",default:())
- if bib.len()>0{
+ if ok(s("bibliography")){
    back([References])
-   oni-bib-default(mode:"grid",entries:bib,hanging-indent:22pt,leading:15.6pt,entry-spacing:0pt)
+   {set par(first-line-indent:0pt,leading:15.6pt,spacing:0pt);slots.at("bib_manual",default:none)}
+   if bib.len()>0{oni-bib-default(mode:"grid",entries:bib,hanging-indent:22pt,leading:15.6pt,entry-spacing:0pt)}
  }
 }

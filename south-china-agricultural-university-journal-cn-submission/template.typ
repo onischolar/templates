@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -74,6 +75,11 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table):f=>block(width:100%,breakable:true,{
+   if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+   show block:set block(breakable:true)
+   f.body
+ })
  show figure.caption:cap=>block(width:100%,sticky:cap.kind==table,align(center,{
    let tab=cap.kind==table
    let pieces=cap.body.at("children",default:(cap.body,))
@@ -132,10 +138,15 @@
  {
    slots.body
    if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
-   if slots.bib_entries.len()>0 {
+   if slots.bibliography not in (none,[],[ ]) {
      section[参考文献]
      set text(font:(..latin-serif,..zh-serif).dedup(),size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
-     oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:9pt,entry-spacing:9pt)
+     {
+       slots.at("bib_manual", default: none)
+       if slots.bib_entries.len()>0 {
+         oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:9pt,entry-spacing:9pt)
+       }
+     }
    }
    if "appendix" in slots {section[附录];slots.appendix}
  }

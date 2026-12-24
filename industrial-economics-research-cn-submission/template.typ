@@ -130,10 +130,10 @@
  v(18pt)
  slots.body
  if ok(s("appendix")){cent(lab([附录]),size:11pt,above:10pt,below:6pt);s("appendix")}
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   block(sticky:true,above:9pt,below:6pt,text(font:zh-sans,weight:"bold",size:10.29pt,[参考文献：]))
   set text(font:song,size:8.83pt,top-edge:8.83pt,bottom-edge:0pt)
-  oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:15pt,entry-spacing:4.2pt,leading:4.2pt)
+  { {set par(first-line-indent:0pt,leading:4.2pt,spacing:4.2pt,hanging-indent:15pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:15pt,entry-spacing:4.2pt,leading:4.2pt)}}
  }
  if ok(f("title_en")) or ok(s("abstract-en")) or meta.keywords_en_list.len()>0{
   v(17pt)

@@ -32,21 +32,26 @@
       "label": {
         "zh": "博士学位论文（不选为硕士）",
         "en": "Doctoral dissertation (unchecked is master’s)"
-      }
+      },
+      "setup": true
     },
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "校方统一印制的外封 PDF（可选，电子版可不附）",
-        "en": "Official external cover PDF (optional for digital copy)"
-      }
+        "zh": "封面PDF",
+        "en": "Cover PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "校方统一印制的外封 PDF（可选，电子版可不附）。"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已亲签的独创性声明和授权书 PDF（可选）",
-        "en": "Signed declaration and permission PDF (optional)"
-      }
+        "zh": "声明PDF",
+        "en": "Declaration PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "已亲签的独创性声明和授权书 PDF（可选）。"
     },
     "title_en": {
       "type": "string",
@@ -60,42 +65,50 @@
       "label": {
         "zh": "一级学科或专业学位类别",
         "en": "Primary discipline or professional degree category"
-      }
+      },
+      "setup": true
     },
     "research": {
       "type": "string",
       "label": {
         "zh": "研究方向",
         "en": "Research specialty"
-      }
+      },
+      "setup": true
     },
     "supervisor": {
       "type": "string",
       "label": {
         "zh": "指导教师姓名",
         "en": "Supervisor’s name"
-      }
+      },
+      "setup": true
     },
     "defense_date": {
       "type": "string",
       "label": {
-        "zh": "答辩日期（年、月、日）",
+        "zh": "答辩日期",
         "en": "Defense date"
-      }
+      },
+      "setup": true,
+      "description": "填写年、月、日。"
     },
     "committee": {
       "type": "string",
       "label": {
-        "zh": "答辩委员会（首行为主席，每行按姓名|职称|工作单位填写）",
+        "zh": "答辩委员会",
         "en": "Defense committee (chair first; one name|rank|institution per line)"
-      }
+      },
+      "description": "答辩委员会（首行为主席，每行按姓名|职称|工作单位填写）"
     },
     "submit_date": {
       "type": "string",
       "label": {
-        "zh": "论文提交年月（按封面填写）",
+        "zh": "论文提交年月",
         "en": "Submission month and year"
-      }
+      },
+      "setup": true,
+      "description": "按封面填写"
     }
   }
 }

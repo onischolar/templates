@@ -77,7 +77,7 @@
     }
     br()
   }
-  if m("toc",d:true)!=false and has(s("body")){
+  context if m("toc",d:true)!=false and query(heading).any(h=>h.outlined and h.level<=3){
     sect([目　录])
     {
       show outline.entry:r=>context{
@@ -118,6 +118,10 @@
   set math.equation(numbering:"（1）")
   s("body")
   if has(s("bibliography")){head([参考文献],above:23.4pt);render-bib(s("bibliography"),size:12pt,leading:baseline,entry-spacing:baseline)}
-  if has(s("appendix")){br();head([附录]);s("appendix")}
+  if has(s("appendix")){br();head([附录]);{
+    set heading(numbering:none)
+    show heading:e=>[#metadata(e.location())<xafu-outlined>#block(width:100%,sticky:true,above:12pt,below:8pt,flat(tx(e.body,z:14pt,b:true)))]
+    s("appendix")
+  }}
   if not blind and has(s("acknowledgements")){br();head([致　　谢],z:14pt,above:23.4pt);s("acknowledgements")}
 }

@@ -19,7 +19,7 @@
       else{(u,)+expand(s.slice(u.len()+2))}
     }
   }
-  let affiliation(a)=expand(a.at("affiliation",default:"")).dedup()
+  let affiliation(a)=a.at("affiliation_list",default:()).map(x=>x.at("name",default:"")).filter(x=>x!="").dedup()
   let units=authors.map(affiliation).flatten().dedup()
   let numbered(u)=str(units.position(x=>x==u)+1)
   let frame(c,font:serif,s:10pt,line:3.5pt)=block(breakable:true,{
@@ -37,7 +37,7 @@
         let t=if not english {u}else{
           rows.map(a=>{
             let k=affiliation(a).position(x=>x==u)
-            if k==none{""}else{a.at("affiliation_en",default:"").split(regex("\\s*[；;]\\s*")).at(k,default:"")}
+            if k==none{""}else{a.at("affiliation_list",default:()).filter(x=>x.at("name",default:"")!="").map(x=>x.at("name_en",default:"")).at(k,default:"")}
           }).find(s=>s!="")
         }
         if t!=none and t!="" { frame([#(i+1). #t],s:9pt) }
@@ -120,7 +120,7 @@
   }
   slots.body
   if not blind{part("acknowledgements",[致谢]);part("author-contributions",[作者贡献])}
-  if slots.bib_entries.len()>0{heading(numbering:none)[参考文献];render-bib(slots.bibliography,size:9pt,leading:4pt,entry-spacing:4pt)}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){heading(numbering:none)[参考文献];render-bib(slots.bibliography,size:9pt,leading:4pt,entry-spacing:4pt)}
   part("appendix",[附录])
   if not blind{part("author-bios",[作者信息])}
 }

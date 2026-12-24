@@ -7,26 +7,26 @@
   let authors = if named { meta.authors } else { () }
   let get(k) = meta.at(k, default: "")
   let authorval(a, k) = a.at(k, default: "")
-  let institutions = authors.map(a => authorval(a,"affiliation")).filter(a=>a!="").dedup()
-  let correspondence = authors.position(a=>a.at("corresponding",default:false)==true)
-  let affiliation(a) = {
-    let value = authorval(a,"affiliation")
-    if value != "" { institutions.position(x=>x==value) }
-  }
+  let au-units(a)=a.affiliation_list.map(u=>u.name).filter(u=>u!="").dedup()
+  let institutions=authors.map(au-units).flatten().dedup()
+  let registry=authors.map(a=>a.affiliation_list).flatten()
+  let correspondence=authors.position(a=>a.at("corresponding",default:false)==true)
+  let translated(u)=registry.find(a=>a.name==u and a.at("name_en",default:"")!="")
+  let affiliation(a,en:false)=au-units(a).filter(u=>not en or translated(u)!=none).map(u=>str(institutions.position(x=>x==u)+1)).join(",")
   let people(en: false) = {
     let namekey=if en {"name_en"} else {"name"}
-    let affkey=if en {"affiliation_en"} else {"affiliation"}
     let parts=authors.enumerate().filter(p=>authorval(p.last(),namekey)!="")
     if parts.len()>0 {
       align(center,text(size:12pt,parts.map(((i,a)) => {
-        let n=affiliation(a)
+        let n=affiliation(a,en:en)
         let name=a.at(namekey)
-        let author=[#name#super(if n!=none and institutions.len()>1 {str(n+1)})#super(if i==correspondence {"*"})]
+        let author=[#name#super(if n!="" and institutions.len()>1 {n})#super(if i==correspondence {"*"})]
         if name.clusters().len()<=32 {box(author)} else {author}
       }).join(if en {", "} else {"，"})))
       let addresses=institutions.enumerate().map(((i,inst))=>{
-        let a=authors.find(a=>authorval(a,"affiliation")==inst and authorval(a,affkey)!="")
-        if a!=none { [#(i+1). #a.at(affkey)] }
+        let a=translated(inst)
+        let name=if en{if a==none{""}else{a.name_en}}else{inst}
+        if name!="" { [#(i+1). #name] }
       }).filter(x=>x!=none)
       if addresses.len()>0 {align(center,text(size:9pt,[(#addresses.join(if en {"; "} else {"；"}))]))}
     }
@@ -63,20 +63,28 @@
   }
   show figure.where(kind:table): set figure(supplement:[表])
   show figure.where(kind:table): set figure.caption(position:top)
+  show figure.where(kind:table):set block(breakable:true)
   show figure.where(kind:table): f=>{
     let parts=if f.body.func()==[].func(){f.body.children}else{()}
     if f.caption!=none and parts.len()==2 and parts.first().func()==table {
       let n=context f.caption.counter.display(f.caption.numbering)
       block(breakable:true,{
-        f.caption
-        // The standard figure contributes its translation and note separately.
-        {show align: _=>[];show block: it=>if it.body.func()!=align {
-          v(2pt);text(size:9pt,lang:"en")[Table #n #it.body];parbreak();v(2pt)
-        };parts.last()}
-        parts.first()
+        block(sticky:true,{
+          f.caption
+          // The standard figure contributes its translation and note separately.
+          {show align: _=>[];show block: it=>if it.body.func()!=align {
+            v(2pt);text(size:9pt,lang:"en")[Table #n #it.body];parbreak();v(2pt)
+          };parts.last()}
+        })
+        {show block:set block(breakable:true);parts.first()}
         {show block: it=>if it.body.func()==align {it};parts.last()}
       })
-    }else{f}
+    }else{context if f.placement==none and measure(f.body,width:300pt).height>210pt{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        {show block:set block(breakable:true);f.body}
+      })
+    }else{f}}
   }
   show figure.caption: set text(size:9pt,weight:"bold")
   show figure.caption: set par(first-line-indent:0pt,justify:false)

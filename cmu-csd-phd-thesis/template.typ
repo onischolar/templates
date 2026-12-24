@@ -114,16 +114,32 @@
     let app=nodes(slots.appendix)
     if app.any(root){
       let index=0
-      for c in app{
+      let first=app.position(root)
+      let prefix=app.slice(0,first)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}else{[]}
+      for c in app.slice(first){
         if root(c){
           index+=1
           br()
+          if index==1{anchor}
           let title=heading([Appendix #numbering("A",index): #c.body],numbering:none)
           let label=c.at("label",default:none)
           if label==none{title}else{[#title#label]}
-        }else{c}
+          counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+          counter(heading).update((index,0))
+          if index==1{
+            set figure(numbering:i=>numbering("A.1",index,i));set math.equation(numbering:i=>[(#numbering("A.1",index,i))]);prefix.join()
+          }
+        }else{
+          let j=calc.max(index,1)
+          set figure(numbering:i=>numbering("A.1",j,i));set math.equation(numbering:i=>[(#numbering("A.1",j,i))]);set heading(numbering:"A.1")
+          c
+        }
       }
-    }else{br();heading([Appendix],numbering:none);slots.appendix}
+    }else{br();heading([Appendix A],numbering:none);counter(figure.where(kind:image)).update(0);
+counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);
+set figure(numbering:i=>numbering("A.1",1,i));set math.equation(numbering:i=>[(#numbering("A.1",1,i))]);
+slots.appendix}
   }
   if slots.bibliography not in (none,[]){br();heading([Bibliography],numbering:none);render-bib(slots.bibliography,size:12pt,leading:2.45pt,entry-spacing:6.45pt)}
 }

@@ -164,6 +164,7 @@
         size:10.5pt,leading:7pt,entry-spacing:7pt,hanging-indent:0pt))
     }
     start([参考文献],{
+      render-bib(slots.at("bib_manual", default: none),size:10.5pt,leading:7pt,entry-spacing:7pt)
       if g("compact_references")==true{formatted(entries.sorted(key:group))}
       else{
         let idx=0
@@ -173,7 +174,7 @@
         }
       }
     },listed:true)
-  }
+  }else if slots.bibliography not in (none,[]){start([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:7pt,entry-spacing:7pt),listed:true)}
   if not blind and "acknowledgements" in slots{start([谢辞],slots.acknowledgements,listed:true)}
   if "appendix" in slots{start([附录],normalize(slots.appendix),listed:true)}
   if not blind and "publications" in slots{start([攻读硕士学位期间的研究成果],slots.publications,listed:true)}

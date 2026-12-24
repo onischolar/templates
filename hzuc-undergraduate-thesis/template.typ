@@ -103,17 +103,21 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
   s("body")
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography"){
     pb();heading([参考文献],numbering:none)
     render-bib(s("bibliography"),size:10.5pt,leading:7pt,entry-spacing:7pt)
   }
   if has("appendix"){
     pb();counter(heading).update(0)
-    let parts=parts(s("appendix"))
-    if not parts.any(x=>x.func()==heading and x.depth==1){heading([附　　录],numbering:none)}
+    let xs=parts(s("appendix"))
+    let k=xs.position(x=>x.func()==heading and x.depth==1)
+    let prefix=if k!=none and k>0{xs.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if k==none{heading([附　　录],numbering:none)}
     show heading.where(level:1):h=>{pb();h}
     set heading(numbering:(a,..m)=>if m.pos().len()==0{[附录#box(width:1em)#numbering("A",a)#box(width:1em)]}else{numbering("A.1",a,..m)})
-    s("appendix")
+    if k==none{xs.join()}else{if anchored{anchor};xs.at(k);(if anchored{prefix.slice(0,-1)}else{prefix}).join();xs.slice(k+1).join()}
   }
   if not blind and has("acknowledgements"){pb();heading([后　　记],numbering:none);s("acknowledgements")}
   if not blind and g("back_cover_pdf")!=""{oni-embed-pdf-pages(g("back_cover_pdf"),pages:(1,))}

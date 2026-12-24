@@ -7,8 +7,8 @@
   let s(k)=slots.at(k,default:none)
   let p(k,default:"")=meta.at(k,default:default)
   let blue=rgb("#001966")
-  let unit(a)=a.at("affiliation",default:"")
-  let aff=aa.map(unit).filter(x=>x!="").dedup()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup()
+  let aff=aa.map(units-of).flatten().dedup()
   let who=if blind or aa.len()==0{"AUTHOR(S)"}else{upper(aa.slice(0,if aa.len()>3{1}else{aa.len()}).map(a=>a.name.split(" ").last()).join(", "))+(if aa.len()>3{" et al."}else{""})}
   let raw-short=p("running_title")
   let short=if raw-short in ("",none){meta.title}else{raw-short}
@@ -64,7 +64,7 @@
     v(32pt)
   }else if aa.len()>0{
     let left=aa.map(a=>block(below:5pt,[
-      #a.name#if unit(a)!=""{super(str(aff.position(x=>x==unit(a))+1))}
+      #a.name#if units-of(a).len()>0{super(units-of(a).map(u=>str(aff.position(x=>x==u)+1)).join(","))}
       #let mail=a.at("email",default:"")
       #if mail!=""{linebreak();text(size:9pt,fill:blue,link("mailto:"+mail,mail))}
     ])).join()
@@ -89,19 +89,12 @@
   if not blind and s("acknowledgements") not in (none,[]){heading(numbering:none,[Acknowledgments]);s("acknowledgements")}
   if s("bibliography") not in (none,[]){
     heading(numbering:none,[References])
-    let compiled=s("bibliography")
-    let original=slots.bib_entries
-    let parts=if compiled.func()==[].func(){compiled.children}else{(compiled,)}
-    let kinds=("grid","hanging","plain")
-    let mode=kinds.find(k=>parts.any(x=>x==oni-bib-default(mode:k,entries:original)))
-    let refs=if mode==none{compiled}else{
-      let old=oni-bib-default(mode:mode,entries:original)
-      let at=parts.position(x=>x==old)
-      let labeled=original.map(e=>e+(label:[\[#e.index\]]))
-      parts.slice(0,at).join()
-      oni-bib-default(mode:mode,entries:labeled)
-      parts.slice(at + 1).join()
+    let original = slots.bib_entries
+    let labeled = original.map(e => e + (label: [\[#e.index\]]))
+    let refs = slots.at("bib_manual", default: none)
+    render-bib(refs, size: 9pt, leading: 2.9pt, entry-spacing: 4pt)
+    if labeled.len()>0 {
+      oni-bib-default(mode: "hanging", entries: labeled, leading: 2.9pt, entry-spacing: 4pt)
     }
-    render-bib(refs,size:9pt,leading:2.9pt,entry-spacing:4pt)
   }
 }

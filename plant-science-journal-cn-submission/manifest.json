@@ -1,0 +1,115 @@
+{
+  "id": "plant-science-journal-cn-submission",
+  "name": {
+    "zh": "《植物科学学报》投稿稿",
+    "en": "Plant Science Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《植物科学学报》中文研究论文及综述投稿。",
+    "en": "For Chinese-language research articles and reviews submitted to Plant Science Journal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《植物科学学报》投稿模板（2014版，官网2022年11月17日提供）",
+    "url": "https://plantscience.cn/fileZWKXXB/common/img/424bfd99-8b6d-4d1d-8347-eeabd26b5101.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "plate-notes",
+    "plate-notes-en",
+    "plates"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名一致，实词首字母大写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及编号。匿名稿隐藏。"
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名（出生年-）、性别、职称或学历、研究方向及E-mail；匿名稿隐藏。"
+    },
+    "corresponding_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "责任作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "通信作者的实际E-mail，多个地址用分号隔开；匿名稿隐藏。"
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding authors"
+      },
+      "description": "填写通信作者的中文姓名；多位用分号隔开，姓名后加星号。匿名稿隐藏。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部确认的收稿日期；未确认留空。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "编辑部确认的实际修回日期；未确认留空。"
+    },
+    "data_statement": {
+      "type": "string",
+      "label": {
+        "zh": "数据共享",
+        "en": "Data availability"
+      },
+      "description": "如已提交论文关联数据，填写真实数据链接及说明。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献精确著录",
+        "en": "Exact reference text"
+      },
+      "description": "每行：引文键｜完整著录（不含序号），以*刊名*标注斜体；替换对应自动条目，编号不变。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "corresponding_author_bio",
+      "corresponding_author"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

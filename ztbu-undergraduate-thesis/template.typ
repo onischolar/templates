@@ -129,7 +129,6 @@
   show figure.caption.where(position:top):set block(sticky:true)
   set figure.caption(separator:h(21pt))
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:image):it=>block(breakable:false,it)
   set table(stroke:none,inset:(x:4pt,y:3pt),align:center+horizon)
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:5.5pt,spacing:5.5pt)
   show table.cell:set text(font:song,size:10.5pt,top-edge:10.5pt)
@@ -147,10 +146,10 @@
           block(breakable:false,regular)
         }else {
           let source=f.location()
-          let mark=context if here().page()>source.page() {
+          let mark=context if here().page()>source.page() {block(width:100%,inset:(bottom:5pt),{
             let n=numbering(f.numbering,..counter(figure.where(kind:table)).at(source))
             align(center,text(font:he,size:10.5pt,top-edge:10.5pt, [表#n#h(21pt)#if cap!=none {cap.body}（续）]))
-          }
+          })}
           compose(table.header(table.cell(colspan:it.columns.len(),inset:0pt,mark),table.hline(stroke:1pt),
             ..head.children,table.hline(stroke:.5pt),repeat:true))
         }
@@ -190,11 +189,11 @@
     heading(level:1,numbering:none,t)
   }
   let refs=slots.at("bib_entries",default:())
-  if refs.len()>0 {
+  if refs.len()>0 or has(get("bibliography")) {
     separate([参考文献])
     set text(size:10.5pt,top-edge:10.5pt)
     set par(first-line-indent:0pt,leading:10pt,spacing:10pt,justify:false)
-    oni-bib-default(mode:"hanging",entries:refs,hanging-indent:21pt)
+    (slots.at("bib_manual", default: none));if refs.len()>0{oni-bib-default(mode:"hanging",entries:refs,hanging-indent:21pt)}
   }
   if named and has(get("acknowledgements")) {separate([致谢]);get("acknowledgements")}
   if has(get("appendix")) {
@@ -212,6 +211,7 @@
       if n>1 {br()}
       title([附录#numbering("A",n)#h(16pt)#it.body])
     }
-    get("appendix")
+    let doc=get("appendix");let xs=if doc.func()==[].func(){doc.children}else{(doc,)};let k=xs.position(x=>x.func()==heading and x.depth==1)
+    if k==none{doc}else{let p=xs.slice(0,k);let j=p.enumerate().filter(((_,v))=>v.func()==(context []).func()).map(v=>v.first()).last(default:none);let a=if j==none{()}else{(p.at(j),)};let intro=if j==none{p}else{p.slice(0,j)+p.slice(j+1)};(a+(xs.at(k),)+intro+xs.slice(k+1)).join()}
   }
 }

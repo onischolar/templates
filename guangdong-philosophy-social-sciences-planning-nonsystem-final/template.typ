@@ -38,13 +38,15 @@
  v(86pt);ctr(24pt,[广东省哲学社会科学规划项目],f:zh-strong,b:true)
  v(72pt);ctr(24pt,[鉴定结项审批书],f:zh-strong,b:true)
  context {
- let extra=calc.max(0pt,measure(block(width:171pt,tx(14pt,meta.title))).height - 14pt)
- v(calc.max(28pt,106pt - extra))
- pad(x:68pt,{
-   let entries=(([项目批准号],p("number")),([项目类别],m("project_kind")),([学科分类],m("discipline")),([项目名称],meta.title),([项目负责人],lead),([所在单位],p("unit")),([填表日期],if p("dated") not in (none,"") {p("dated")}else {[年　月　日]}))
-   for (i,item) in entries.enumerate(){line0(..item);if i < 6 {v(if i in (1,2) {15pt}else {9pt})}}
+ let entries=(([项目批准号],p("number")),([项目类别],m("project_kind")),([学科分类],m("discipline")),([项目名称],meta.title),([项目负责人],lead),([所在单位],p("unit")),([填表日期],if p("dated") not in (none,"") {p("dated")}else {[年　月　日]}))
+ let details(px,example:false)=pad(x:px,{
+   for (i,item) in entries.enumerate(){line0(item.first(),if example{[字]}else{item.last()});if i < 6 {v(if i in (1,2) {15pt}else {9pt})}}
  })
- v(81pt);ctr(14pt,[广东省哲学社会科学规划专项小组])
+ let px=if measure(block(width:415pt,details(68pt))).height>240pt{45pt}else{68pt}
+ let extra=calc.max(0pt,measure(block(width:415pt,details(px))).height - measure(block(width:415pt,details(px,example:true))).height)
+ v(calc.max(28pt,106pt - extra))
+ details(px)
+ v(calc.max(20pt,81pt - calc.max(0pt,extra - 78pt)));ctr(14pt,[广东省哲学社会科学规划专项小组])
  v(8pt);ctr(14pt,[二〇二四年九月修订])
  }
  br()
@@ -71,7 +73,36 @@
  v(9pt)
  table0((.558fr,1.080fr,1.057fr,.660fr,.675fr,.705fr,.366fr,.975fr,1.095fr,1.470fr),
    table.cell(rowspan:5,align:center+horizon,tx(10.5pt,[项#linebreak()目#linebreak()负#linebreak()责#linebreak()人])),
-   ..pairs((([姓　名],1),(lead,1),([性别],1),(p("gender"),1),([民　族],2),(p("ethnicity"),1),([出生日期],1),(p("dob"),1),([所在单位],1),(p("unit"),3),([行政职务],2),(p("job"),1),([专业职务],1),(p("professional_job"),1),([研究专长],1),(p("specialty"),3),([学　历],2),(p("education"),1),([学　位],1),(p("degree"),1),([通信地址],1),(p("address"),6),([邮政编码],1),(p("postal"),1),([手机号码],1),(p("phone"),4),([电子邮箱],2),(p("email"),2))))
+   ..pairs((
+     ([姓　名],1),
+     (lead,1),
+     ([性别],1),
+     (p("gender"),1),
+     ([民　族],2),
+     (p("ethnicity"),1),
+     ([出生日期],1),
+     (p("dob"),1),
+     ([所在单位],1),
+     (p("unit"),3),
+     ([行政职务],2),
+     (p("job"),1),
+     ([专业职务],1),
+     (p("professional_job"),1),
+     ([研究专长],1),
+     (p("specialty"),3),
+     ([学　历],2),
+     (p("education"),1),
+     ([学　位],1),
+     (p("degree"),1),
+     ([通信地址],1),
+     (p("address"),6),
+     ([邮政编码],1),
+     (p("postal"),1),
+     ([手机号码],1),
+     (p("phone"),4),
+     ([电子邮箱],2),
+     (p("email"),2),
+   )))
  let rows(k,w,min,inprivate:false)={
    let x=if inprivate {p(k)}else {m(k)}
    let lines=if x in (none,"") {()}else {x.split("\n").filter(line=>line!="").map(line=>{
@@ -100,7 +131,7 @@
    let ab=s("abstract")
    if ab!=none {ab}
    slots.body
-   let bib=if slots.bib_entries.len()>0 {oni-bib-default(mode:"hanging",entries:slots.bib_entries)}else {none}
+   let bib=if slots.at("bibliography",default:none) not in (none,[],[ ]) {slots.at("bib_manual",default:none);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}else {none}
    if bib!=none and bib!=[] {bib}
  },min:568pt)
  br()

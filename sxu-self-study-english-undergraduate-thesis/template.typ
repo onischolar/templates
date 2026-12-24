@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   let b=meta.is_blind
@@ -135,7 +136,7 @@
     if it.func()!=metadata{seen=true}
     it
   }
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
     br()
     mark([Bibliography])
     block(sticky:true,below:0pt,text([Bibliography:],font:latin-serif,size:14pt,weight:"bold"))
@@ -144,6 +145,7 @@
     let labeled=grouped.enumerate().map(((i,e))=>e+(label:[\[#(i + 1)\]],))
     set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt)
     set block(spacing:5.25pt)
+    slots.at("bib_manual", default: none)
     for e in labeled{
       let item=par(e.body)
       let target=e.at("target",default:none)

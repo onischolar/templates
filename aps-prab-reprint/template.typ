@@ -10,14 +10,14 @@
   let lead=if two {3.46pt} else {11.32pt}
   let width=if two {508pt} else {466pt}; let nd=if two {6pt} else {7pt}
   let indent=if two {10pt} else {15pt}; let side=if two {53.5pt} else {72pt}
-  let split-addr(a)=a.affiliation.split("; ").filter(s=>s!="")
+  let split-addr(a)=a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")
   let addrs=aa.map(split-addr).flatten().dedup()
   let symbols=("*","†","‡","§","¶","‖")
   let bynote(a)=a.at("email",default:"")!="" or a.at("present_address",default:"")!="" or a.at("homepage",default:"")!="" or a.at("author_note",default:"")!=""
   let notes=aa.enumerate().filter(((i,a))=>bynote(a)).map(((i,a))=>i)
   let mark(i)=symbols.at(calc.rem(i,symbols.len()))*(1+calc.floor(i / symbols.len()))
   let org=meta.at("collaboration",default:"")
-  let supaddr=meta.at("superscript_address",default:false) or aa.len()>5 or org!=""
+  let supaddr=meta.at("superscript_address",default:false) or aa.len()>5 or org.len()>0
   let date=meta.at("date",default:"")
   let stamp=if named {meta.at("preprint_number",default:"")} else {""}
   set document(title:meta.title,author:aa.map(a=>a.name))
@@ -84,23 +84,29 @@
     let cap=if it.numbering==none {it.body} else {[#it.supplement #it.counter.display(it.numbering). #it.body]}
     layout(area=>align(if measure(cap).width<=area.width {center} else {left},cap))
   }
-  set table(inset:(x:3pt,y:if two {2.4pt} else {4pt}),stroke:(_,y)=>(top:if y==1 {.4pt}))
+  set table(inset:(x:3pt,y:if two {2.4pt} else {4pt}),stroke:(_,y)=>(bottom:if y==0 {.4pt}))
   show table: set text(size:small)
   show table: set par(leading:if two {4pt} else {10pt},first-line-indent:0pt,justify:false)
-  show table: it=>context {
+  let aps-table(it,floating:false)=context {
     let owner=here()
+    let initial=counter(footnote).at(owner).first()
     let c=counter("aps-table-note")
     let rule()=line(length:100%,stroke:.4pt)
     block(width:100%,breakable:true,{
+      set footnote(numbering:if floating {n=>numbering("a",calc.max(1,n - initial))}else{"1"})
       show footnote: f=>context {c.step();context {
         let n=numbering("a",c.get().first()-c.at(owner).first())
         [#super(n)#metadata((owner:owner,n:n,loc:f.location(),body:f.body)) <aps-tab-note>]
       }}
       rule(); v(1.05pt); rule(); it; rule(); v(1.05pt); rule()
     })
-    for t in query(<aps-tab-note>).filter(t=>t.value.owner==owner) {
+    if not floating {for t in query(<aps-tab-note>).filter(t=>t.value.owner==owner) {
       block(above:2pt, align(left,text(size:nd)[#super(t.value.n)#h(.2em)#t.value.body]))
-    }
+    }}
+  }
+  show figure.where(kind:table): f=>{
+    show table: t=>aps-table(t,floating:f.scope=="parent" and f.placement!=none)
+    f
   }
   show raw: set text(font:mono-stack,size:small)
   show raw.where(block:true): oni-raw-block
@@ -138,15 +144,15 @@
       v(if two {13pt} else {20pt})
       if supaddr {
         align(center,block(sticky:true,text(size:fs,aa.enumerate().map(((i,a))=>byline(i,a)).join([, ],last:[ and ]))))
-        if org!="" {align(center,text(size:fs)[(#org)])}
+        if org.len()>0 {align(center,text(size:fs)[(#org)])}
         for (i,s) in addrs.enumerate() {align(center,text(size:small,style:"italic")[#super(str(i+1))#s])}
       } else {
-        let groups=aa.map(a=>a.affiliation).dedup()
+        let groups=aa.map(split-addr).dedup()
         for (j,g) in groups.enumerate() {
           if j>0 { v(if two {8pt} else {17pt}) }
-          let people=aa.enumerate().filter(((i,a))=>a.affiliation==g)
-          align(center,block(sticky:g!="",text(size:fs,people.map(((i,a))=>byline(i,a)).join([, ],last:[ and ]))))
-          if g!="" {align(center,text(size:if two {9pt} else {12pt},style:"italic",split-addr(people.first().at(1)).join([; ])))}
+          let people=aa.enumerate().filter(((i,a))=>split-addr(a)==g)
+          align(center,block(sticky:g.len()>0,text(size:fs,people.map(((i,a))=>byline(i,a)).join([, ],last:[ and ]))))
+          if g.len()>0 {align(center,text(size:if two {9pt} else {12pt},style:"italic",split-addr(people.first().at(1)).join([; ])))}
         }
       }
     }

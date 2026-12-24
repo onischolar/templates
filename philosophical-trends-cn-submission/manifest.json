@@ -1,0 +1,87 @@
+{
+  "id": "philosophical-trends-cn-submission",
+  "name": {
+    "zh": "哲学动态 投稿论文",
+    "en": "Philosophical Trends Submission"
+  },
+  "description": {
+    "zh": "适用于《哲学动态》中文哲学学术论文投稿。",
+    "en": "For Chinese-language philosophy research manuscripts submitted to Philosophical Trends."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%A4%BE%E4%BC%9A%E5%AD%A6%E7%A0%94%E7%A9%B6/%E7%A4%BE%E4%BC%9A%E5%AD%A6%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "《哲学动态》现行投稿须知（2022年起新体例）",
+    "url": "https://zxdt.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "副题内容，无须自带破折号。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author information"
+      },
+      "description": "姓名、单位、职称、研究方向，仅具名稿显示。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "稿件最前端注明详细地址、邮编、电话、邮箱；仅具名稿。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "基金名称和项目编号，仅具名稿显示。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写文章实际中图分类号。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "abstract-en",
+    "acknowledgements"
+  ],
+  "class": "article"
+}

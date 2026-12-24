@@ -113,7 +113,7 @@
     [1.本课题国内外研究现状评述，选题意义和价值。];parbreak()
     [2.本课题研究的主要内容和重点难点，主要观点和创新之处，基本思路和方法。];parbreak()
     [3.课题负责人近年来的前期相关研究成果和主要参考文献（两类共限填 20 项）。]
-    parbreak();v(8pt);slots.at("body",default:[]);if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+    parbreak();v(8pt);slots.at("body",default:[]);if (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}
   },654pt)
   br()
   form("完成课题的条件和保证",{

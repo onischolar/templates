@@ -65,8 +65,9 @@
  panel([（三）预计主要创新点],prose("innovation"))
  panel([（四）进程安排],prose("schedule"))
  panel([（五）参考文献],{
-  if slots.bib_entries.len()>0 {
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:12pt,entry-spacing:12pt)
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
+   slots.at("bib_manual", default: none)
+   if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:12pt,entry-spacing:12pt)}
   }
  })
  let chk(x,choice,active)=[#x#h(2pt)#box(width:9pt,height:9pt,stroke:.6pt,baseline:-1pt,{

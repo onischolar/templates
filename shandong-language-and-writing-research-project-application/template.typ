@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -112,7 +112,13 @@
  })
  }
  pagebreak(weak:true)
- let design-lines=("本表参照以下提纲撰写，要求逻辑清晰，主题突出。","1．[研究背景]  项目对接的国家战略、语言文字事业重点任务、山东经济社会发展需求以及拟解决的实际问题。","2． [研究内容]  研究对象、山东样本、实施场景、主要任务及重点难点。","3． [思路方法]  研究方法、数据来源、技术路线、实施步骤、协同机制及可行性。","4．[研究基础]  项目负责人及团队已有研究成果、数据资源、实践经验、试点条件和合作基础。","5．[创新之处]  在学术思想、学术观点、研究方法等方面的特色和创新，和同类研究相比所具优势和特点。","6． [预期成果]  拟形成的成果类型、量化指标、服务对象、试点应用和复制推广安排。")
+ let design-lines=("本表参照以下提纲撰写，要求逻辑清晰，主题突出。",
+   "1．[研究背景]  项目对接的国家战略、语言文字事业重点任务、山东经济社会发展需求以及拟解决的实际问题。",
+   "2． [研究内容]  研究对象、山东样本、实施场景、主要任务及重点难点。",
+   "3． [思路方法]  研究方法、数据来源、技术路线、实施步骤、协同机制及可行性。",
+   "4．[研究基础]  项目负责人及团队已有研究成果、数据资源、实践经验、试点条件和合作基础。",
+   "5．[创新之处]  在学术思想、学术观点、研究方法等方面的特色和创新，和同类研究相比所具优势和特点。",
+   "6． [预期成果]  拟形成的成果类型、量化指标、服务对象、试点应用和复制推广安排。")
  let conditions-lines=("本表参照以下提纲撰写，要求填写内容真实准确。","1．[研究基础]  项目负责人及团队已有研究成果、数据资源、实践经验、试点条件和合作基础","2． [承担项目]  项目负责人及团队曾承担的科研项目情况，包括项目名称、资助机构、资助金额、结项情况、研究起止时间等。","3． [条件保障]  完成本课题的时间保证、资料设备、科研手段等科研条件。","4． [数据安全、知识产权和科研伦理说明] 涉及语料、数据库、大语言模型、智能体、未成年人或个人信息的项目，应说明数据来源、授权情况、知识产权、安全管理和伦理审查安排（不涉及的可填写“无”）。")
  let argument(name,lines,x,aux:false)={
   let argument-content={
@@ -128,7 +134,7 @@
     }))
    }
    x
-   if aux and slots.bib_entries.len() > 0{render-bib(slots.bibliography)}
+   if aux and slots.at("bibliography",default:none) not in (none,[]){render-bib(slots.bibliography)}
   }
   context {
    let z=measure(block(width:475pt,argument-content)).height

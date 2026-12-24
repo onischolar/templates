@@ -169,8 +169,13 @@
     new()
     let xs=nodes(slots.appendix)
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)
-    if not xs.any(root){heading([附录],numbering:none)}
-    series(xs,app:true)
+    let k=xs.position(root)
+    if k==none{heading([附录],numbering:none);series(xs,app:true)}
+    else{
+      let prefix=xs.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      series(anchor+(xs.at(k),)+prefix+xs.slice(k+1),app:true)
+    }
   }
   if not anonymous and "publications" in slots{title([攻读学位期间取得的研究成果],slots.publications)}
   if not anonymous and "acknowledgements" in slots{title([致谢],slots.acknowledgements)}

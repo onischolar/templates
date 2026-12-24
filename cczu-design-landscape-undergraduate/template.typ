@@ -17,7 +17,16 @@
   let leaf(x,fill:none,m:margin)=page(paper:"a4",flipped:true,margin:m,header:none,footer:none,numbering:none,fill:fill,{set par(spacing:0pt);x})
   let next()=pagebreak(weak:true)
   let verso()=leaf([],fill:color("back_color"))
-  let new-spread()=pagebreak(weak:true,to:"odd")
+  let new-spread()={
+    [#metadata(none)<cczu-recto-tail>]
+    pagebreak(weak:true,to:"odd")
+    [#metadata(none)<cczu-recto-start>]
+  }
+  let recto-blank(p)=(
+    query(<cczu-recto-tail>).any(e=>e.location().page()==p - 1) and
+    query(<cczu-recto-start>).any(e=>e.location().page()==p + 1) and
+    not query(<cczu-recto-start>).any(e=>e.location().page()==p)
+  )
   show:oni-academic-defaults
   set document(title:meta.title,author:names)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
@@ -93,7 +102,9 @@
     })
     verso()
   }
-  let foot()=context cent(str(folio(here())),size:12pt,weight:"regular")
+  let foot()=context if not recto-blank(here().page()){
+    cent(str(folio(here())),size:12pt,weight:"regular")
+  }
   set page(paper:"a4",flipped:true,margin:margin,numbering:none,header:none,footer:foot(),footer-descent:2mm)
   counter(page).update(1)
   counter(heading).update(0)

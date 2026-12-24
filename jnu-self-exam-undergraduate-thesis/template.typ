@@ -90,7 +90,7 @@
   show figure.where(kind:image):it=>align(center,block(width:86%,it))
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:table):f=>{show figure.caption: it=>align(left,it); f}
+  show figure.where(kind:table):set figure.caption(separator:[：])
   set table(stroke:none,align:center+horizon,inset:(x:3pt,y:4pt))
   show table:set text(font:face,size:12pt)
   show table:set par(first-line-indent:0pt,leading:4pt,justify:false)
@@ -100,10 +100,12 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let c=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:12pt,w:"regular")
+          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:12pt,w:"regular");v(5pt,weak:false)
         })
-        table(columns:(1fr,)*n,table.header(c,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
-          ..it.children.slice(1),table.hline(stroke:1.5pt))
+        table(columns:(1fr,)*n,
+          stroke:(x,y)=>(left:if x>0 and y>0{.45pt}else{none},right:none,top:if y>1{.45pt}else{none},bottom:none),
+          table.header(c,table.hline(stroke:.45pt),..h.children,table.hline(stroke:.45pt)),
+          ..it.children.slice(1),table.hline(stroke:.45pt))
       }else{it}
     };f
   }
@@ -125,16 +127,30 @@
   if "appendix" in slots{
     let extra=nodes(slots.appendix)
     if extra.any(h1){
+      let k=extra.position(h1)
+      let prefix=extra.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
       let ix=0
-      for e in extra{
+      for e in anchor+(extra.at(k),)+prefix+extra.slice(k+1){
         if h1(e){
           new();ix+=1
+          counter(figure.where(kind:image)).update(0)
+          counter(figure.where(kind:table)).update(0)
           let a=heading([附录 #numbering("A",ix)#h(.5em)#e.body],numbering:none)
           let tag=e.at("label",default:none)
           if tag==none{a}else{[#a#tag]}
-        }else{e}
+        }else{
+          let ap=calc.max(ix,1)
+          set figure(numbering:n=>numbering("A-1",ap,n))
+          e
+        }
       }
-    }else{part([附录],slots.appendix)}
+    }else{
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      set figure(numbering:n=>numbering("A-1",1,n))
+      part([附录],slots.appendix)
+    }
   }
   if slots.bibliography!=none and slots.bibliography!=[]{
     part([参考文献],render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:0pt))

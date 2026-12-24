@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -56,7 +56,7 @@
     if has(get("abstract-en")) {heading(numbering:none,[Abstract]);get("abstract-en")}
     if has(get("body")) {get("body")}
     let bib=slots.at("bib_entries",default:())
-    if bib.len()>0 {heading(numbering:none,[参考文献]);oni-bib-default(entries:bib)}
+    if slots.bibliography not in (none,[],[ ]) {heading(numbering:none,[参考文献]);slots.at("bib_manual", default: none);oni-bib-default(entries:bib)}
     if has(get("appendix")) {get("appendix")}
     if not blind and has(get("acknowledgements")) {get("acknowledgements")}
   }

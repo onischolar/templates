@@ -5,8 +5,8 @@
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let face=(..latin-serif,..zh-serif)
-  let heads=(..latin-serif,..zh-sans)
-  let abstract-font=(..latin-serif,..zh-kai)
+  let heads=zh-strong
+  let abstract-font=zh-kai
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
   let leading=if human{6.2pt}else{5.5pt}
   let margin=(top:28mm,bottom:24mm,left:23.5mm,right:23.5mm)
@@ -30,7 +30,7 @@
         bio-row([出生年：],columns.at(1,default:""))
         bio-row([学位：],columns.at(2,default:""))
         bio-row([职称：],columns.at(3,default:""))
-        bio-row([单位：],if columns.at(4,default:"")!=""{columns.at(4)}else{a.at("affiliation",default:"")})
+        bio-row([单位：],if columns.at(4,default:"")!=""{columns.at(4)}else{a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(x=>x!="").dedup().join("；")})
         bio-row([联系方式：],if columns.at(5,default:"")!=""{columns.at(5)}else{a.at("email",default:"")})
         bio-row([通讯地址：],columns.at(6,default:""))
         bio-row([邮政编码：],columns.at(7,default:""))
@@ -90,7 +90,7 @@
     show link:l=>if human and l.dest in native-entry-targets{l.body}else{l}
     show emph:e=>if human{text(e.body,style:"normal")}else{e}
     let loc=it.note.location()
-    block(breakable:false,[
+    block(breakable:true,[
       #link(loc,mark(foot.at(loc).at(0,default:1),loc.page()))#h(.65em)#it.note.body
     ])
   }
@@ -129,14 +129,15 @@
   set table(stroke:none,align:center+horizon,inset:(x:2pt,y:3pt))
   show table:set text(size:8.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,justify:false)
-  show figure.where(kind:table):f=>{
+  show figure.where(kind:table):f=>context{
+    let token=("sysu-jss-table-start",f.location());show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table:t=>{
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and not t.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let cont=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          centered([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:9pt,weight:"regular")
-        })
+        let cont=table.cell(colspan:n,inset:0pt,context{let anchor=query(metadata).find(x=>x.value==token);if anchor!=none and here().page()>anchor.location().page() and f.numbering!=none{
+          centered([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:9pt,weight:"regular");v(4pt)
+        }})
         table(columns:t.columns,table.header(cont,table.hline(stroke:1pt),..h.children,table.hline(stroke:.55pt)),..t.children.slice(1),table.hline(stroke:1pt))
       }else{t}
     }

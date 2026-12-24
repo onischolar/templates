@@ -1,0 +1,119 @@
+{
+  "id": "malaysian-journal-of-syariah-and-law-en-submission",
+  "name": {
+    "zh": "Malaysian Journal of Syariah and Law 英文投稿",
+    "en": "Malaysian Journal of Syariah and Law Submission"
+  },
+  "description": {
+    "zh": "适用于 Malaysian Journal of Syariah and Law 英文研究稿件。",
+    "en": "English research submissions to the Malaysian Journal of Syariah and Law."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "MJSL Submission Guidelines",
+    "url": "https://mjsl.usim.edu.my/index.php/jurnalmjsl/about/submissions"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "setup": true,
+      "default": "preview",
+      "label": {
+        "zh": "稿件输出",
+        "en": "Manuscript output"
+      },
+      "options": [
+        "preview",
+        "manuscript",
+        "title-page"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "具名预览",
+          "en": "Named preview"
+        },
+        "manuscript": {
+          "zh": "匿名稿",
+          "en": "Anonymous manuscript"
+        },
+        "title-page": {
+          "zh": "作者页",
+          "en": "Title page"
+        }
+      }
+    },
+    "corresponding_author": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      }
+    },
+    "author_orcids": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者 ORCID",
+        "en": "Author ORCIDs"
+      },
+      "description": "One author per line: Name | ORCID."
+    },
+    "funding": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "经费",
+        "en": "Funding"
+      }
+    },
+    "conflicts": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      }
+    },
+    "ethics": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics statement"
+      }
+    },
+    "anonymous_ethics": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "匿名伦理",
+        "en": "Anonymous ethics statement"
+      },
+      "description": "Omit names or other identifying details."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "correspondence_email",
+      "author_orcids",
+      "funding",
+      "ethics"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

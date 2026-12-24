@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -5,7 +6,10 @@
   let g(k)=meta.at(k,default:"")
   let p(k)=if b{""}else{g(k)}
   let au=if b{()}else{meta.authors}
-  let uni=au.map(a=>a.at("affiliation",default:"")).filter(u=>u!="").dedup()
+  let unit-list(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="")
+  let uni=au.map(unit-list).flatten().dedup()
+  let registry=au.map(a=>a.affiliation_list).flatten()
+  let en-unit(u,fallback)={let a=registry.find(x=>x.name==u and x.at("name_en",default:"")!="");if a==none{fallback}else{a.name_en}}
   let en=latin-serif
   let cn=en+zh-serif
   let hei=latin-sans+zh-sans
@@ -15,12 +19,12 @@
     c
   })
   let people(english:false)=au.enumerate().map(((i,a))=>{
-    let strg=if english{p("authors_en").split("\n").at(i,default:"")}else{a.name}
-    let af=a.at("affiliation",default:"")
-    if strg==""{[]}else{[#strg#if af!="" and uni.len()>1{super(str(uni.position(u=>u==af) + 1))}]}
+    let strg=if english{if a.at("name_en",default:"")!=""{a.name_en}else{p("authors_en").split("\n").at(i,default:"")}}else{a.name}
+    let af=unit-list(a)
+    if strg==""{[]}else{[#strg#if af.len()>0 and uni.len()>1{super(af.dedup().map(x=>str(uni.position(u=>u==x)+1)).join(","))}]}
   }).filter(a=>a!=[]).join(if english{[, ]}else{[，]})
   let units(english:false)=uni.enumerate().map(((i,u))=>{
-    let v=if english{p("affiliations_en").split("\n").at(i,default:"")}else{u}
+    let v=if english{en-unit(u,p("affiliations_en").split("\n").at(i,default:""))}else{u}
     if v==""{[]}else{[#if uni.len()>1{[#(i + 1). ]}#v]}
   }).filter(u=>u!=[]).join(if english{[; ]}else{[；]})
   let head=context {
@@ -33,6 +37,7 @@
     else{grid(columns:(1fr,auto,1fr),[],middle,align(right,str(page-no)))}
   }
   show:oni-academic-defaults
+  set table(stroke:(_,y)=>(top:if y==0{.9pt},bottom:if y==0{.5pt}))
   set document(title:meta.title,author:au.map(a=>a.name))
   set page(width:570.95pt,height:781.05pt,margin:(left:44.25pt,right:44.25pt,top:90.7pt,bottom:22.7pt),header:head,header-ascent:17pt,footer:none)
   set text(font:cn,lang:meta.lang_code,size:10.5pt,top-edge:1em,bottom-edge:0pt)
@@ -85,14 +90,16 @@
   let figs=pairs("figures_en");let tbls=pairs("tables_en")
   let fn=pairs("figure_notes");let tn=pairs("table_notes")
   let show-note(o,n,f:cn)=if o!=none and o.last()!=""{lines(o.last(),n:n,step:11.1pt,f:f)}
-  show figure:f=>{
+  show figure:f=>context{
+    let number=if f.numbering==none{""}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
+    let extra=if f.kind==image{fn.find(x=>x.first()==number)}else{none}
+    let notes=show-note(extra,9pt)
     show figure.caption:c=>context{
       let n=if f.numbering==none{""}else{numbering(f.numbering,..counter(figure.where(kind:f.kind)).at(f.location()))}
       let item=(if f.kind==table{tbls}else{figs}).find(x=>x.first()==n)
       let lead=if n==""{[]}else{[#c.supplement#n#h(.6em)]}
       lines(lead+c.body,bold:true)
       if item!=none and item.last()!=""{lines([#(if f.kind==table{[Table]}else{[Fig.]}) #n#h(.6em)#item.last()],f:en,bold:true)}
-      if f.kind==image{show-note(fn.find(x=>x.first()==n),9pt)}
     }
     if f.kind==table{
       context{
@@ -100,7 +107,18 @@
         let c=f+show-note(tn.find(x=>x.first()==n),9pt)
         if measure(c,width:482.45pt).height < 295pt{block(breakable:false,c)}else{c}
       }
-    }else{f}
+    }else{
+      let gap=text.size+par.leading
+      if f.placement==none{
+        block(width:100%,above:gap,below:gap,{
+          if extra==none{f}else{block(width:100%,sticky:true,f);notes}
+        })
+      }else{
+        set place(clearance:calc.max(gap.to-absolute(),place.clearance.to-absolute()))
+        if extra==none{f}else{block(width:100%,sticky:true,f);notes}
+      }
+
+    }
   }
   show table:set text(size:9pt,font:cn)
   show table:set par(first-line-indent:0pt,leading:2.1pt,spacing:2.1pt)
@@ -113,15 +131,15 @@
   if "appendix" in slots{v(6pt);block(sticky:true,lines([附录：],bold:true));slots.appendix}
   let bib=slots.at("bib_entries",default:())
   let bilingual=pairs("reference_pairs",n:3)
-  if bib.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     v(20pt);block(sticky:true,lines([参考文献（References）：],bold:true));v(10pt)
     set text(size:9pt)
-    oni-bib-default(entries:bib.map(e=>{
+    {render-bib(slots.at("bib_manual",default:none),leading:4.2pt,entry-spacing:4.2pt);if bib.len()>0{oni-bib-default(entries:bib.map(e=>{
       let pair=bilingual.find(q=>q.first()==e.key)
       if e.lang=="zh" and pair!=none and pair.at(1)!="" and pair.last()!=""{
         e.insert("body",[#text(pair.at(1),font:en)#linebreak()#pair.last()])
       }
       e
-    }),leading:2.3pt,entry-spacing:2.3pt)
+    }),leading:2.3pt,entry-spacing:2.3pt)}}
   }
 }

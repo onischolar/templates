@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let blind=meta.at("is_blind",default:meta.at("mode",default:"review")=="review")
   show: oni-academic-defaults
   let song = zh-serif
   let hei = zh-sans
@@ -20,16 +21,8 @@
       text(font: song, size: 7.5pt)[#label-cn[资料来源：]#value]
     }
   }
-  let authors = if meta.is_blind { () } else { meta.authors }
-  let unit-names=meta.at("affiliations",default:()).filter(x=>not repr(x).starts-with("\"")).map(x=>x.name)
-  let split-units(s)={
-    if s==""{()}
-    else if s in unit-names{(s,)}
-    else{
-      let first=unit-names.sorted(key:x=>-x.len()).find(x=>s.starts-with(x+", "))
-      if first==none{s.split(regex("[;；]")).filter(x=>x!="")}else{(first,)+split-units(s.slice(first.len()+2))}
-    }
-  }
+  let authors = if blind { () } else { meta.authors }
+  let units-of(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="")
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: (x: 31.75mm, y: 25.4mm),
     footer: align(left, move(dy: -10.8pt,[#h(135.7pt)#text(font: latin-serif, size: 9pt, context counter(page).display("1"))])))
@@ -50,11 +43,11 @@
   }
   if authors.len()>0{
     let keep=authors.filter(x=>x.at("name_en",default:"")!="")
-    let units=keep.map(a=>split-units(a.at("affiliation",default:""))).flatten().dedup()
-    let registry=meta.at("affiliations",default:()).filter(x=>not repr(x).starts-with("\""))
+    let units=keep.map(a=>units-of(a)).flatten().dedup()
+    let registry=authors.map(a=>a.affiliation_list).flatten()
     if keep.len()>0{
       block(below:5pt,field(keep.map(a=>{
-        let ii=split-units(a.at("affiliation",default:"")).dedup().map(u=>str(units.position(x=>x==u)+1))
+        let ii=units-of(a).dedup().map(u=>str(units.position(x=>x==u)+1))
         [#a.name_en#if ii.len()>0{super(ii.join(","))}]
       }).join([, ]),font:latin-serif,size:12pt,centered:true))
       for (i,u) in units.enumerate(){
@@ -64,7 +57,7 @@
       }
     }else{
       block(below:6pt,field(authors.map(a=>a.name).join("，"),centered:true))
-      let units=authors.map(a=>split-units(a.at("affiliation",default:""))).flatten().dedup()
+      let units=authors.map(a=>units-of(a)).flatten().dedup()
       if units.len()>0{block(below:6pt,field(units.join("；"),centered:true))}
     }
   }
@@ -74,7 +67,7 @@
   if meta.keywords_en_list.len() > 0 {
     block(below: 8pt, field([#strong[Key words:] #meta.keywords_en_list.join("; ")], font: latin-serif))
   }
-  if not meta.is_blind{
+  if not blind{
     let fund=meta.at("funding",default:"")
     let bio=meta.at("biography",default:"")
     if fund!=""{block(below:6pt,field([#label-cn[基金项目：]#fund]))}
@@ -106,13 +99,13 @@
   set figure.caption(separator: h(.6em))
   set table(inset: (x: 2pt, y: 3pt))
   show table: set text(font: song, size: 9pt)
-  show figure.where(kind: image): f => block(breakable: false, {f; src(f, "figure_sources")})
+  show figure.where(kind: image): f => block({f; src(f, "figure_sources")})
   show figure.where(kind: table): f => { f; src(f, "table_sources") }
   show regex("[!-~]{50,}"): s => s.text.clusters().chunks(9).map(x => x.join("")).join(sym.zws)
   slots.body
   if "appendix" in slots { slots.appendix }
-  if not meta.is_blind and "acknowledgements" in slots { heading(numbering:none)[致谢]; slots.acknowledgements }
-  if slots.bib_entries.len() > 0 {
+  if not blind and "acknowledgements" in slots { heading(numbering:none)[致谢]; slots.acknowledgements }
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     block(sticky: true, above: 9pt, below: 5pt, field([参考文献：], font: hei, size: 14pt))
     render-bib(slots.bibliography, size: 9pt, leading: 5pt, entry-spacing: 2pt)
   }

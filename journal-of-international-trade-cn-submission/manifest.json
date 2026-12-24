@@ -1,0 +1,79 @@
+{
+  "id": "journal-of-international-trade-cn-submission",
+  "name": {
+    "zh": "国际贸易问题 投稿论文",
+    "en": "Journal of International Trade Submission"
+  },
+  "description": {
+    "zh": "适用于《国际贸易问题》中文论文投稿，独立信息页和匿名审稿正文。",
+    "en": "For Chinese manuscripts submitted to Journal of International Trade, with a separate information page and anonymous main manuscript."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "《国际贸易问题》2026-08-19官网投稿指南与2026年第1期正文",
+    "url": "https://gjmw.cbpt.cnki.net/portal/journal/portal/client/news/GJMW_2b1566e1-05d8-4eed-bb49-a8a4bf984967"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名一致的英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写《中国图书馆分类法》分类号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author information"
+      },
+      "description": "姓名、单位、职称、研究方向等，仅具名信息页显示。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "通讯地址、电话、邮箱，仅具名信息页显示。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "基金名称和项目编号，仅具名信息页显示。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ],
+  "class": "article"
+}

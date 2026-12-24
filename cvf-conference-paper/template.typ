@@ -68,7 +68,7 @@
     if e!=none and e.func()==math.equation {link(e.location(),[Eq. #numbering(e.numbering,..counter(math.equation).at(e.location()))])}
     else {it}
   }
-  set table(inset:(x:4pt,y:2.6pt),stroke:(_,y)=>(top:if y<=1 {.5pt}))
+  set table(inset:(x:4pt,y:2.6pt),stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}))
   show table: it=>align(center,block(breakable:true,stroke:(bottom:.5pt),it))
   show table: set text(size:9pt)
   show table: set par(first-line-indent:0pt,leading:3pt)
@@ -89,7 +89,7 @@
   let author(a)=block(width:100%,sticky:true,align(center,{
     set par(first-line-indent:0pt,leading:4pt,spacing:4.2pt,justify:false)
     block(text(size:12pt,a.name))
-    for affiliation in a.affiliation.split("; ").filter(s=>s!="") {block(text(size:12pt,affiliation))}
+    for affiliation in a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="") {block(text(size:12pt,affiliation))}
     let email=a.at("email",default:""); let home=a.at("url",default:"")
     if email!="" {block(text(size:9pt,font:mono-stack,link("mailto:"+email,email)))}
     else if home!="" {block(text(size:9pt,font:mono-stack,link(home,home)))}

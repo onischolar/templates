@@ -4,7 +4,8 @@
   show: oni-academic-defaults
   let get(k) = meta.at(k, default: "")
   let authors = if meta.is_blind { () } else { meta.authors }
-  let units = authors.map(a => a.at("affiliation", default: "")).filter(a => a != "").dedup()
+  let au-units(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup()
+  let units=authors.map(au-units).flatten().dedup()
   let contacts = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
   let journal = [Applied Ontology]
   set document(title: meta.title, author: authors.map(a => a.name))
@@ -44,8 +45,8 @@
       text(size: 18pt, weight: "bold", meta.title), text(size: 7pt, journal))
     if authors.len() > 0 {
       block(above: 14pt, text(size: 12pt, weight: "bold", authors.map(a => {
-        let u = a.at("affiliation", default: "")
-        [#a.name#if u != "" { super(str(units.position(x => x == u) + 1)) }]
+        let u = au-units(a)
+        [#a.name#if u.len()>0 { super(u.map(k=>str(units.position(x=>x==k)+1)).join(",")) }]
       }).join([, ], last: [ and ])))
     }
     if "abstract" in slots { heading[Abstract]; slots.abstract }

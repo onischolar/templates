@@ -116,7 +116,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face,w:"regular")
+          block(above:0pt,below:0pt,inset:(bottom:6pt),cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face,w:"regular"))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1pt),..h.children.map(x=>strong(x)),
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1pt))
@@ -159,7 +159,9 @@
   let series(xs,ap:false)={
     let j=0
     if ap and not xs.any(root){new();heading([附录 A],numbering:none,supplement:[附录]);j=1}
-    for x in xs{
+    let first=if ap{xs.position(root)}else{none}
+    for (idx,x) in xs.enumerate(){
+      if first!=none and idx < first{continue}
       if root(x){
         new();j+=1
         if by-chapter or ap{
@@ -168,10 +170,13 @@
           counter(math.equation).update(0)
         }
         if ap{
+          let prefix=if idx==first{xs.slice(0,idx)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           let h=heading([附录 #numbering("A",j)],numbering:none,supplement:[附录])
           let a=x.at("label",default:none)
           if a==none{h}else{[#h#a]}
           cen(x.body,n:14pt)
+          {set figure(numbering:i=>numbering("A-1",j,i));set math.equation(numbering:i=>[（#numbering("A.1",j,i)）]);prefix.join()}
         }else{x}
       }else{
         let k=calc.max(j,1)

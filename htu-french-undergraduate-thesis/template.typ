@@ -132,7 +132,7 @@
     slots.body
   }
   if "conclusion" in slots {skip();section([Conclusion]);slots.conclusion}
-  if slots.bibliography!=none {skip();section([Bibliographie]);set text(size:10.5pt);oni-bib-default(entries:slots.bib_entries,leading:3.2pt,entry-spacing:3.2pt)}
+  if slots.bibliography!=none {skip();section([Bibliographie]);set text(size:10.5pt);let manual-bib=slots.at("bib_manual", default: none);if manual-bib not in ([],none,[ ]) {manual-bib};if slots.bib_entries.len()>0 {oni-bib-default(entries:slots.bib_entries,leading:3.2pt,entry-spacing:3.2pt)}}
   if signed and "acknowledgements" in slots {skip();section([Remerciements]);slots.acknowledgements}
   if "appendix" in slots {skip();section([Annexe]);slots.appendix}
   if signed and "publications" in slots {skip();section([本科阶段发表的学术成果]);slots.publications}

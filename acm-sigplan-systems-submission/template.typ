@@ -110,7 +110,7 @@
   if "ai-use" in slots{section([AI Use],slots.at("ai-use"))}
   if not b and "acknowledgements" in slots{section([Acknowledgments],slots.acknowledgements)}
   [#metadata(none)<sigcomm-main-end>]
-  if slots.bib_entries.len()>0{section([References],render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){section([References],render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
   if "appendix" in slots{
     set heading(numbering:"A.1");counter(heading).update(0)
     slots.appendix

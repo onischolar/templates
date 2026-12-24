@@ -1,0 +1,81 @@
+{
+  "id": "cau-technology-garden-survey-report",
+  "name": {
+    "zh": "中国农业大学“科技小院行”暑期联合社会实践调研报告",
+    "en": "CAU Science and Technology Backyard Summer Practice Survey Report"
+  },
+  "description": {
+    "zh": "适用于中国农业大学组织的“科技小院行”大学生暑期联合社会实践调研报告。",
+    "en": "For the Science and Technology Backyard summer joint practice survey report organized by China Agricultural University."
+  },
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "中国农业大学2026年科技小院行通知及附件5-1调研报告",
+    "url": "https://zihuan.cau.edu.cn/art/2026/6/16/art_49176_1118619.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "cover-photos",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "year": {
+      "type": "string",
+      "default": "2026",
+      "label": {
+        "zh": "活动年份"
+      },
+      "setup": true,
+      "description": "活动年份，仅填四位数字"
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "提交月份"
+      },
+      "setup": true,
+      "description": "报告提交月份，仅填数字"
+    },
+    "project": {
+      "type": "string",
+      "label": {
+        "zh": "项目名称",
+        "en": "Project title"
+      },
+      "description": "正式立项项目名，留空使用报告题目"
+    },
+    "school": {
+      "type": "string",
+      "default": "中国农业大学",
+      "label": {
+        "zh": "实践学校",
+        "en": "Fieldwork institution"
+      },
+      "setup": true,
+      "description": "填写参与小队所在学校全称"
+    },
+    "team": {
+      "type": "string",
+      "label": {
+        "zh": "团队名称",
+        "en": "Team name"
+      },
+      "setup": true,
+      "description": "填写正式实践小队名称"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "school",
+      "team"
+    ],
+    "privateSlots": [
+      "cover-photos"
+    ]
+  }
+}

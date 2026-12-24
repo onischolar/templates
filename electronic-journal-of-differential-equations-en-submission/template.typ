@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif, mono-stack
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -5,7 +6,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -114,10 +115,10 @@
     }
     slots.appendix
   }
-  if slots.bib_entries.len()>0 {
+  if (slots.bibliography not in (none,[])) {
     plain-head([References])
     set text(size:7.97pt,top-edge:7.97pt,bottom-edge:0pt)
-    oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.99pt,entry-spacing:1.99pt)
+    render-bib(slots.at("bib_manual", default: none), leading: 1.99pt, entry-spacing: 1.99pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.99pt,entry-spacing:1.99pt)}
   }
   if names.len()>0 {
     block(width:100%,above:7.97pt,{

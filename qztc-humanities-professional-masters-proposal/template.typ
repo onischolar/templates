@@ -8,7 +8,7 @@
   let ns=if meta.is_blind{()}else{meta.authors.map(a=>a.name)}
   let only(k)=if meta.is_blind{""}else{g(k)}
   let sf=(..latin-serif,..zh-serif)
-  let hf=(..latin-serif,..zh-sans)
+  let hf=zh-strong
   let paper=(paper:"a4",margin:(x:28.5mm,y:25.4mm))
   let pb()=pagebreak(weak:true)
   let tx(c,size:12pt,b:false)=text(c,font:sf,size:size,weight:if b{"bold"}else{"regular"})
@@ -60,7 +60,7 @@
     if k=="research-contents"{s("body")}
   }
   lead([七、主要参考文献])
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     render-bib(s("bibliography"),size:12pt,leading:10pt,entry-spacing:10pt)
   }
   if not meta.is_blind{

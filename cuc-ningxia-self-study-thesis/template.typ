@@ -133,7 +133,13 @@
   if not anonymous and "acknowledgements" in slots{title([致　谢],slots.acknowledgements)}
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if not xs.any(root){title([附　录],[]);reset()}
-    series(xs,appendix:true)
+    let first=xs.position(root)
+    if first==none{title([附　录],[]);reset();series(xs,appendix:true)}
+    else{
+      new()
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      series((xs.at(first),)+intro+xs.slice(first+1),appendix:true)
+    }
   }
 }

@@ -1,3 +1,5 @@
+
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -53,6 +55,10 @@
   p(pad(left:if it.level==1{0pt}else{18pt},v+it.body),above:10pt,below:16.7pt,sticky:true,weight:"bold",size:12pt)
  }
  set figure(gap:6pt)
+ show figure.where(kind:image):f=>{
+  show grid:g=>block(breakable:false,sticky:true,g)
+  f
+ }
  show figure.where(kind:table):set figure.caption(position:top)
  show figure.caption:it=>block(width:100%,sticky:it.kind==table,align(center,text(size:9pt,top-edge:9pt,bottom-edge:0pt,[
   #strong([#it.supplement #if it.numbering!=none{it.counter.display(it.numbering)}:]) #it.body
@@ -72,9 +78,9 @@
  }
  statement([Data Availability Statement],field(if named{"data_availability"}else{"blind_data_availability"}))
  statement([Ethics statement],field(if named{"ethics"}else{"blind_ethics"}))
- if slots.bib_entries.len()>0{
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])){
   p([References],size:12pt,weight:"bold",above:10pt,sticky:true)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:24.1pt,leading:3.6pt,entry-spacing:3.6pt)
+  ({render-bib(slots.at("bib_manual", default: none), hanging-indent:24.1pt, leading:3.6pt, entry-spacing:3.6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:24.1pt,leading:3.6pt,entry-spacing:3.6pt)}})
  }
  if yes(get("appendix")){
   if get("appendix_labels_provided")!=true{p([Appendix],size:12pt,weight:"bold",above:10pt,sticky:true)}

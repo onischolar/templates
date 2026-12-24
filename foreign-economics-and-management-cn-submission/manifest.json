@@ -21,8 +21,23 @@
       "type": "string",
       "default": "review",
       "label": {
-        "zh": "review 仅输出匿名正文；final 同时输出单独作者信息页",
-        "en": "review exports only the anonymous main text; final also includes the separate author page"
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "description": "旧模式兼容设置。软件匿名评审开关优先；未显式设置开关时，review 为匿名，final 为具名核对稿。",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名核对稿",
+          "en": "Named preview"
+        }
       }
     },
     "subtitle": {
@@ -56,9 +71,10 @@
     "biography": {
       "type": "string",
       "label": {
-        "zh": "按署名顺序填写作者简介，并标明通信作者",
+        "zh": "作者简介",
         "en": "Author biographies in byline order; identify the corresponding author"
-      }
+      },
+      "description": "按署名顺序填写作者简介，并标明通信作者"
     },
     "correspondence": {
       "type": "string",
@@ -84,16 +100,18 @@
     "figure_sources": {
       "type": "string",
       "label": {
-        "zh": "图的资料来源，按图号逐行填写，未填的表号留空行",
+        "zh": "图来源",
         "en": "Figure data sources by figure number, with blank lines for omitted numbers"
-      }
+      },
+      "description": "图的资料来源，按图号逐行填写，未填的表号留空行"
     },
     "table_sources": {
       "type": "string",
       "label": {
-        "zh": "表的资料来源，按表号逐行填写，未填的表号留空行",
+        "zh": "表来源",
         "en": "Table data sources by table number, with blank lines for omitted numbers"
-      }
+      },
+      "description": "表的资料来源，按表号逐行填写，未填的表号留空行"
     }
   },
   "review": {

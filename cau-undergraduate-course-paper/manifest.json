@@ -1,0 +1,97 @@
+{
+  "id": "cau-undergraduate-course-paper",
+  "name": {
+    "zh": "中国农业大学本科课程论文",
+    "en": "China Agricultural University Undergraduate Course Paper"
+  },
+  "description": {
+    "zh": "适用于中国农业大学本科课程论文。",
+    "en": "For undergraduate course papers at China Agricultural University."
+  },
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "url": "https://cft.cau.edu.cn/module/download/downfile.jsp?classid=0&filename=2b516c8864c649a281dc15a10cede86d.doc",
+    "label": "中国农业大学统一课程论文封面与格式要求，2026年春季结课通知附件1"
+  },
+  "params": {
+    "academic-year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic Year"
+      },
+      "description": "用起止年份表示，如 2025–2026。"
+    },
+    "term": {
+      "type": "string",
+      "label": {
+        "zh": "学期",
+        "en": "Term"
+      },
+      "options": [
+        "spring",
+        "autumn"
+      ],
+      "optionLabels": {
+        "spring": {
+          "zh": "春季",
+          "en": "Spring"
+        },
+        "autumn": {
+          "zh": "秋季",
+          "en": "Autumn"
+        }
+      },
+      "default": "spring"
+    },
+    "course": {
+      "type": "string",
+      "label": {
+        "zh": "课程名称",
+        "en": "Course"
+      }
+    },
+    "teacher": {
+      "type": "string",
+      "label": {
+        "zh": "任课教师",
+        "en": "Instructor"
+      }
+    },
+    "class-name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      }
+    },
+    "student-id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "teacher",
+      "class-name",
+      "student-id"
+    ],
+    "privateSlots": [
+      "author-bio",
+      "acknowledgements",
+      "funding"
+    ]
+  }
+}

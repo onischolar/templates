@@ -1,0 +1,168 @@
+{
+  "id": "ut-dallas-graduate-thesis",
+  "name": {
+    "zh": "得克萨斯大学达拉斯分校硕士及博士学位论文（APA）",
+    "en": "UT Dallas Thesis and Dissertation (APA)"
+  },
+  "description": {
+    "zh": "适用于得克萨斯大学达拉斯分校采用 APA 体例的传统硕士及博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for traditional UT Dallas theses and dissertations using APA citations."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UT Dallas OGE Dissertation and Thesis Formatting Guide and June 2026 Sample Pages",
+    "url": "https://graduate.utdallas.edu/new-and-current-students/dissertation-and-thesis/formatting-guide/"
+  },
+  "class": "thesis",
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "default": "dissertation",
+      "options": [
+        "dissertation",
+        "thesis"
+      ],
+      "optionLabels": {
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "degree_short": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      }
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field"
+      },
+      "setup": true
+    },
+    "conferred": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "setup": true
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Previous degrees"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "setup": true,
+      "description": "Full names separated by semicolons: chair, co-chair if any, then members by surname. No signatures."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervising professor"
+      },
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "defended": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Defense date"
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "double",
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography",
+    "biography",
+    "curriculum-vitae"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee",
+      "previous_degrees",
+      "dedication",
+      "defended",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "curriculum-vitae"
+    ]
+  }
+}

@@ -32,7 +32,7 @@
     align(center,text(size:18pt,weight:"bold",meta.title))
     if authors.len()>0{
       align(center,authors.map(a=>a.name).join(", ",last:if authors.len()==2{" and "}else{", and "}))
-      for unit in authors.map(a=>a.at("affiliation",default:"")).filter(a=>a!="").dedup(){align(center,unit)}
+      for unit in authors.map(a=>a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup()).flatten().dedup(){align(center,unit)}
       if "author-note" in slots{slots.at("author-note")}
     }
     if "abstract" in slots{block(above:12pt,sticky:true,strong[Abstract]);slots.abstract}
@@ -41,7 +41,7 @@
   v(12pt)
   slots.body
   if not meta.is_blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgements];slots.acknowledgements}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[],[ ]){
     heading(numbering:none)[References]
     render-bib(slots.bibliography,leading:12pt,entry-spacing:12pt)
   }

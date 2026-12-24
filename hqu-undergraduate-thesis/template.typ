@@ -98,7 +98,6 @@
   set footnote(numbering:n=>if n<=20{str.from-unicode(0x245f+n)}else if n<=35{str.from-unicode(0x3250+n - 20)}else{numbering("(1)",n)})
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
-  show figure.where(kind:image):f=>block(breakable:false,f)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
@@ -133,21 +132,27 @@
     if root(x){if ch>0{br()};ch+=1;reset()}
     emit(str(calc.max(1,ch)),x)
   }
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
     br();section([参考文献])
     render-bib(slots.bibliography,size:12pt,leading:3.6pt,entry-spacing:3.6pt)
   }
   if has("appendix"){
     let ix=0
     let data=children(slots.appendix)
-    if not data.any(root){br();reset();section([附录 A])}
-    for x in data{
+    let k=data.position(root)
+    let prefix=if k!=none and k>0{data.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
+    if k==none{br();reset();section([附录 A])}
+    for x in (if k!=none{data.slice(k)}else{data}){
       if root(x){
         br();ix+=1;reset()
         let h=heading([附录 #numbering("A",ix)　#x.body],numbering:none)
         let lab=x.at("label",default:none)
         if lab==none{h}else{[#h#lab]}
         counter(heading).update((0,0))
+        if ix==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){emit("A",q,dot:false)}}
       }else if x.func()==heading{
         let alp=numbering("A",calc.max(ix,1))
         let aps(..a)={let n=a.pos().slice(1);[附 #alp#numbering("1.1",..n)]}

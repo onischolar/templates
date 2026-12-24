@@ -43,23 +43,26 @@
     "authors_en": {
       "type": "string",
       "label": {
-        "zh": "英文署名，每行一人，按作者顺序",
-        "en": "English author names, one per line in author order"
-      }
+        "zh": "英文署名",
+        "en": "English author names"
+      },
+      "description": "英文署名，每行一人，按作者顺序"
     },
     "author_units": {
       "type": "string",
       "label": {
-        "zh": "作者的完整单位（含省、市、邮编）；每行一作者，一人有多个单位用竖线｜分隔",
-        "en": "Full affiliations with location and postal code. One author per line; split multiple affiliations with ｜"
-      }
+        "zh": "作者单位",
+        "en": "Author affiliations"
+      },
+      "description": "作者单位列表优先；缺项用此字段。每行一位，完整单位含省市邮编；多单位用｜分隔。"
     },
     "units_en": {
       "type": "string",
       "label": {
-        "zh": "英文单位（含城市、邮编、国家），按照中文单位去重编号每行对应一个",
-        "en": "English affiliations with city, postal code and country, one per numbered Chinese affiliation"
-      }
+        "zh": "英文单位",
+        "en": "English affiliations"
+      },
+      "description": "优先使用作者单位列表中的英译；缺失时可在此备用字段补充。英文单位（含城市、邮编、国家），按照中文单位去重编号每行对应一个"
     },
     "first_author": {
       "type": "string",
@@ -85,21 +88,33 @@
     "reference_translation": {
       "type": "string",
       "label": {
-        "zh": "中文参考文献英文译文，每行「文献键｜英文译文」",
-        "en": "Translations of Chinese references, one citation key ｜ translation per line"
-      }
+        "zh": "中文参考文献英译",
+        "en": "Reference translations"
+      },
+      "description": "中文参考文献英文译文，每行「文献键｜英文译文」"
     },
     "first_corresponding": {
       "type": "string",
       "default": "否",
       "label": {
-        "zh": "第一作者是否同时为通信作者（是则在第一作者右上标 *）",
-        "en": "Is the first author also the corresponding author? Yes adds an asterisk."
+        "zh": "第一作者为通信作者",
+        "en": "First author is corresponding author"
       },
       "options": [
         "否",
         "是"
-      ]
+      ],
+      "description": "第一作者是否同时为通信作者（是则在第一作者右上标 *）",
+      "optionLabels": {
+        "否": {
+          "zh": "否",
+          "en": "No"
+        },
+        "是": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      }
     }
   }
 }

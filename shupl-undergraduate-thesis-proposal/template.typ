@@ -8,8 +8,9 @@
   let s(k)=slots.at(k,default:none)
   let face=zh-serif+latin-serif
   set document(title:meta.title,author:names)
-  set page(paper:"a4",margin:(x:20mm,y:25mm),header:none,footer-descent:0pt,
+  set page(paper:"a4",margin:(x:20mm,y:25mm),header:none,footer-descent:6.4pt,
     footer:context align(center,text(font:latin-serif,size:12pt,counter(page).display("1"))))
+  show footnote.entry:it=>pad(bottom:8pt,it)
   set text(font:face,size:12pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
   set par(leading:7pt,spacing:7pt,first-line-indent:(amount:2em,all:true),justify:true)
   set heading(numbering:"1.1")

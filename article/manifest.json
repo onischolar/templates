@@ -17,37 +17,66 @@
     "label": "OniScholar",
     "url": "https://onischolar.com/desktop"
   },
-  "slotOrder": ["abstract", "body", "bibliography", "appendix", "acknowledgements"],
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
   "review": {
-    "privateFields": ["author", "authors", "affiliation", "affiliations", "email"],
-    "privateSlots": ["acknowledgements"]
+    "privateFields": [
+      "author",
+      "authors",
+      "affiliation",
+      "affiliations",
+      "email"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
   },
   "params": {
     "author": {
       "type": "string",
-      "label": { "en": "Author", "zh": "作者" },
+      "label": {
+        "en": "Author",
+        "zh": "作者"
+      },
       "setup": true,
       "description": "Shown under the title."
     },
     "date": {
       "type": "string",
-      "label": { "en": "Date", "zh": "日期" },
+      "label": {
+        "en": "Date",
+        "zh": "日期"
+      },
       "setup": true,
       "description": "Shown under the author."
     },
     "abstract": {
       "type": "string",
-      "label": { "en": "Abstract", "zh": "摘要" },
-      "description": "Rendered as a 摘要 / Abstract block before the body."
+      "label": {
+        "en": "Abstract",
+        "zh": "摘要"
+      },
+      "description": "Rendered as an abstract block before the body."
     },
     "keywords": {
       "type": "string",
-      "label": { "en": "Keywords", "zh": "关键词" },
-      "description": "Rendered as a 关键词 / Keywords line; a YAML list is joined with semicolons."
+      "label": {
+        "en": "Keywords",
+        "zh": "关键词"
+      },
+      "description": "Rendered as a keywords line; YAML list items are joined with semicolons."
     },
     "toc": {
       "type": "boolean",
-      "label": { "en": "Table of contents", "zh": "生成目录" },
+      "label": {
+        "en": "Table of contents",
+        "zh": "生成目录"
+      },
       "default": false,
       "description": "Insert a table of contents before the body."
     }

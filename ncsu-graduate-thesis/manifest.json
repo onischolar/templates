@@ -1,0 +1,190 @@
+{
+  "id": "ncsu-graduate-thesis",
+  "name": {
+    "zh": "北卡罗来纳州立大学硕博学位论文",
+    "en": "NC State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于北卡罗来纳州立大学硕士学位论文及博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for North Carolina State University master’s theses and doctoral dissertations."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NC State Graduate School Electronic Theses and Dissertations Guide",
+    "url": "https://grad.ncsu.edu/students/etd/etd-guide/"
+  },
+  "class": "thesis",
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "default": "dissertation",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      }
+    },
+    "folio": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page numbers"
+      },
+      "setup": true,
+      "default": "bottom-right",
+      "options": [
+        "top-right",
+        "bottom-right",
+        "bottom-center"
+      ],
+      "optionLabels": {
+        "top-right": {
+          "zh": "右上",
+          "en": "Top right"
+        },
+        "bottom-right": {
+          "zh": "右下",
+          "en": "Bottom right"
+        },
+        "bottom-center": {
+          "zh": "底中",
+          "en": "Bottom center"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "setup": true,
+      "default": "double",
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      }
+    },
+    "abstract_name": {
+      "type": "string",
+      "label": {
+        "zh": "摘要姓名",
+        "en": "Abstract name"
+      },
+      "description": "Enter the exact MyPack name in last-name-first order, using a comma between surname and given names."
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "setup": true
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会共同主席",
+        "en": "Committee co-chair"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One member per line. Use name | External Member where it applies. Do not add representatives, consultants or signatures."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Leave blank to omit the optional copyright page."
+    },
+    "binding": {
+      "type": "boolean",
+      "label": {
+        "zh": "加宽左边距",
+        "en": "Wider left margin"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "biography",
+    "acknowledgements",
+    "authorship-statement",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "abstract_name",
+      "chair",
+      "cochair",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "biography",
+      "acknowledgements",
+      "authorship-statement"
+    ]
+  }
+}

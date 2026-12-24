@@ -1,0 +1,103 @@
+{
+  "id": "journal-of-international-studies-cn-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "《国际政治研究》投稿稿",
+    "en": "The Journal of International Studies Submission"
+  },
+  "description": {
+    "zh": "适用于《国际政治研究》中文学术论文及评论投稿。",
+    "en": "For Chinese-language research and review submissions to The Journal of International Studies."
+  },
+  "reference": {
+    "label": "《国际政治研究》官方投稿须知及2024写作规范：注释体例",
+    "url": "https://www.jis.pku.edu.cn/Zhushi1407/1104743cn61951382765.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%BD%E9%99%85%E6%94%BF%E6%B2%BB%E7%A0%94%E7%A9%B6/%E5%9B%BD%E9%99%85%E6%94%BF%E6%B2%BB%E7%A0%94%E7%A9%B6.csl",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      }
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "职务、职称、学位等作者信息。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact information"
+      },
+      "description": "填写通讯地址、邮编、电话及电子邮箱。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名审稿",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "匿名稿隐藏身份首页；具名稿独立首页列作者和联系信息。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "必要时填写，不含前置破折号。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ]
+}

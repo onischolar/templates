@@ -69,7 +69,6 @@
   }
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:image):it=>{
-    set block(breakable:false)
     it
   }
   show figure.where(kind:table):set figure(supplement:[表])
@@ -98,7 +97,12 @@
   if has("appendix"){
     pagebreak(weak:true)
     let xs=nodes(slots.appendix)
-    let count=xs.filter(root).len()
+    let count=xs.filter(root).len();let k=xs.position(root)
+    if k!=none{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      xs=xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1)
+    }
     if count==0{named-heading([附录])}
     let n=0
     for it in xs{

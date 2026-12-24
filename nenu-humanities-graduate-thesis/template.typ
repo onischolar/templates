@@ -11,7 +11,7 @@
   let pro=g("professional")==true
   let kind=if phd{"博士"}else{"硕士"}
   let f=(..latin-serif,..zh-serif)
-  let he=(..latin-serif,..zh-sans)
+  let he=zh-strong
   let names=if b{()}else{meta.authors.map(a=>a.name)}
   let page-base=(paper:"a4",margin:(x:25mm,y:20mm))
   let next()=pagebreak(weak:true)
@@ -26,7 +26,7 @@
   let line(c)=block(width:100%,inset:(bottom:2pt),stroke:(bottom:.5pt),align(center,c))
   let front(en-page,art:false)=leaf({
     set par(first-line-indent:0pt,leading:8pt,spacing:0pt,justify:false)
-    let title=if en-page{if en{meta.title}else{g("title_en")}}else{if en{g("title_zh")}else{meta.title}}
+    let title=if en-page{g("title_en")}else{meta.title}
     v(12pt)
     centered(if en-page{if phd{[A Dissertation]}else{[A Thesis]}}else{[#kind#[]研究生学位论文]},n:14pt,font:f,weight:"regular")
     v(5pt)
@@ -57,7 +57,6 @@
   if private("cover_pdf")!=""{oni-embed-pdf-pages(private("cover_pdf"),pages:(1,))}else{front(en,art:true)}
   front(en)
   if not en and g("title_en")!=""{front(true)}
-  if en and g("title_zh")!=""{front(false)}
   if not b{
     if private("committee_pdf")!=""{oni-embed-pdf-pages(private("committee_pdf"),pages:(1,))}
     else if "committee" in slots{leaf({centered([学位论文评阅专家及答辩委员会人员信息]);v(24pt);align(center,slots.committee)})}
@@ -112,13 +111,8 @@
     }
     next()
   }
-  if en{
-    if "abstract" in slots{abs-show(true,slots.abstract,meta.keywords_list)}
-    if "abstract-zh" in slots{abs-show(false,slots.at("abstract-zh"),meta.keywords_en_list)}
-  }else{
-    if "abstract" in slots{abs-show(false,slots.abstract,meta.keywords_list)}
-    if "abstract-en" in slots{abs-show(true,slots.at("abstract-en"),meta.keywords_en_list)}
-  }
+  if "abstract" in slots{abs-show(false,slots.abstract,meta.keywords_list)}
+  if "abstract-en" in slots{abs-show(true,slots.at("abstract-en"),meta.keywords_en_list)}
   let body=kids(slots.body)
   let chapter(c)=c.func()==heading and c.depth==1
   if body.any(chapter){
@@ -156,7 +150,7 @@
         let cols=hd.children.len()
         let continued=table.cell(colspan:cols,inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none and fg.numbering!=none{
           let n=numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))
-          centered([#choose([续表],[Table]) #n #h(.5em)#fg.caption.body#if en{[ (continued)]}],n:10.5pt,font:f,weight:"regular")
+          block(above:0pt,below:0pt,inset:(bottom:6pt),centered([#choose([续表],[Table]) #n #h(.5em)#fg.caption.body#if en{[ (continued)]}],n:10.5pt,font:f,weight:"regular"))
         })
         table(columns:(1fr,)*cols,table.header(continued,table.hline(stroke:1.5pt),..hd.children,table.hline(stroke:1pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
@@ -183,7 +177,7 @@
       numbered(body.slice(j,idx.at(i+1,default:body.len())),str(i+1))
     }
   }
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     section(choose([参考文献],[References]),render-bib(slots.bibliography,size:12pt,leading:3.6pt,entry-spacing:3.6pt,hanging-indent:6mm))
   }
   if "appendix" in slots{
@@ -194,7 +188,11 @@
     else{
       for (i,j) in jj.enumerate(){
         let a=numbering("A",i+1)
-        section(title(a,seq.at(j).body),numbered(seq.slice(j+1,jj.at(i+1,default:seq.len())),a))
+        let prefix=if i==0{seq.slice(0,j)}else{()}
+        next()
+        if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+        h1(title(a,seq.at(j).body))
+        numbered(prefix+seq.slice(j+1,jj.at(i+1,default:seq.len())),a)
       }
     }
   }

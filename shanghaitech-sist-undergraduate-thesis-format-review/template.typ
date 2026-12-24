@@ -58,9 +58,9 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   slots.body
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
    block(sticky:true,[参考文献])
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.6pt,entry-spacing:4.6pt)
+   {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.6pt,entry-spacing:4.6pt)}}
   }
   slots.at("appendix",default:[])
  }

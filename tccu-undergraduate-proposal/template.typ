@@ -58,7 +58,7 @@
   bordered([论文框架及主要内容],s("framing"))
   bordered([本课题的操作步骤],s("procedure"))
   slots.body
-  if slots.at("bib_entries",default:()).len()>0 {bordered([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:3pt,entry-spacing:3pt))}
+  if slots.at("bibliography",default:none) not in (none,[]){bordered([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:3pt,entry-spacing:3pt))}
   if s("appendix") != none { heading(numbering:none,outlined:false)[附录];slots.appendix }
   if named {
     pagebreak(weak:true)

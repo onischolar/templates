@@ -11,7 +11,8 @@
   let face=latin-serif.slice(4)
   let authors=if b{()}else{meta.authors}
   let names=authors.map(a=>a.name)
-  let afs=authors.map(a=>a.at("affiliation",default:"")).filter(x=>x!="").dedup()
+  let au-units(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup()
+  let afs=authors.map(au-units).flatten().dedup()
   let sn=if g("running_title")!=""{g("running_title")}else{meta.title}
   let sa=if g("running_authors")!="" and not b{g("running_authors")}
     else if b{[Anonymized Author et al.]}else if names.len()>2{[#names.first() et al.]}else{names.join(" and ")}
@@ -35,8 +36,8 @@
   let author-line=for (i,a) in authors.enumerate(){
     if i>0{if i==authors.len()-1{[ and ]}else{[, ]}}
     a.name
-    let aff=a.at("affiliation",default:"")
-    if afs.len()>1 and aff!=""{super(str(afs.position(x=>x==aff)+1))}
+    let aff=au-units(a)
+    if afs.len()>1 and aff.len()>0{super(aff.map(u=>str(afs.position(x=>x==u)+1)).join(","))}
   }
   let ruler=n=>{
     let ns=str(n)
@@ -115,7 +116,7 @@
   if not supplement{run(slots.body)}
   let section(t,x)={heading(t,numbering:none);x}
   if not supplement and not b and "acknowledgements" in slots{section([Acknowledgments],slots.acknowledgements)}
-  if not supplement and slots.bib_entries.len()>0{section([References],render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
+  if not supplement and (slots.at("bibliography",default:none) not in (none,[],[ ])){section([References],render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
   if "appendix" in slots and g("output_part")!="main"{
     if r and not supplement{pagebreak(weak:true)}
     section(if r{[Supplementary Material]}else{[Appendix]},slots.appendix)

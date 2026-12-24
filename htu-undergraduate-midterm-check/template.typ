@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -30,9 +31,9 @@
  set math.equation(numbering:"(1)")
  let supplied={
   slots.body
-  if slots.bib_entries.len()>0 {
+  if (slots.bibliography not in (none,[])) {
    block(sticky:true,tx([参考文献]))
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)
+   render-bib(slots.at("bib_manual", default: none), leading: 5pt, entry-spacing: 5pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)}
   }
   if "appendix" in slots {slots.appendix}
  }
@@ -47,9 +48,8 @@
  block(above:0pt,below:0pt,table(columns:(1fr,),inset:(x:5.5pt,y:10.4pt),stroke:borders,
   table.cell(align:left+top,breakable:true,block(breakable:true)[
    #tx([指导教师意见：（存在的主要问题和下一步工作意见）])#parbreak()
-   #if field("advisor_opinion",private:true)!="" {tx(field("advisor_opinion",private:true))}
-   #v(86.6pt)
-   #block(sticky:true,width:100%,align(right,tx([指导教师签名：　　　　　年　　月　　日])))
+   #let opinion=field("advisor_opinion",private:true)
+   #context{let c=if opinion!=""{tx(opinion)}else{[]};c;v(calc.max(0pt,100pt-measure(c,width:430pt).height))}
   ]),
  ))
 }

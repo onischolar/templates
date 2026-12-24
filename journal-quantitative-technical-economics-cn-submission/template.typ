@@ -8,14 +8,8 @@
   let hei=zh-strong
   let base=10.5pt
   let gap=18pt - base
-  let registry=meta.at("affiliations",default:()).filter(a=>not repr(a).starts-with("\"")).map(a=>a.name)
-  let us(x)={
-    if x==""{()}else if x in registry{(x,)}else{
-      let first=registry.sorted(key:u=>-u.len()).find(u=>x.starts-with(u+", "))
-      if first==none{x.split(regex("[;；]")).filter(u=>u!="")}else{(first,)+us(x.slice(first.len()+2))}
-    }
-  }
-  let units=p.map(a=>us(a.at("affiliation",default:""))).flatten().dedup()
+  let membership(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(x=>x!="").dedup()
+  let units=p.map(a=>membership(a)).flatten().dedup()
   let mid(c,f:cn,z:base)=align(center,block(width:100%,sticky:true,{
     set par(justify:false,first-line-indent:0pt,leading:6pt,spacing:6pt)
     text(font:f,size:z,c)
@@ -28,7 +22,7 @@
   let correspondence=g("corresponding").split(regex("[;；]"))
   let front-note=if meta.is_blind{""}else{g("author_note")}
   let grant=if meta.is_blind{""}else{g("funding")}
-  let a-start(a)=us(a.at("affiliation",default:"")).dedup().map(u=>str(units.position(x=>x==u)+1))
+  let a-start(a)=membership(a).dedup().map(u=>str(units.position(x=>x==u)+1))
   let nature=units.enumerate().map(((i,u))=>[#super(str(i+1))#u]).join("；")
   set page(paper:"a4",margin:(x:90pt,y:72pt),header:context{counter(footnote).update(0)})
   set document(title:meta.title,author:p.map(a=>a.name))
@@ -82,8 +76,9 @@
   if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
   if not meta.is_blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
   let refs=slots.at("bib_entries",default:())
-  if refs.len()>0{
+  if refs.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
     heading(numbering:none)[参考文献]
+    {set text(size:9pt);set par(first-line-indent:0pt,hanging-indent:18pt,leading:4.5pt,spacing:4.5pt,justify:false);slots.at("bib_manual",default:none)}
     for (i,e) in refs.enumerate(){
       block(width:100%,breakable:true,{
         set text(size:9pt)
@@ -100,7 +95,8 @@
     if authors.len()>0{
       mid(authors.map(a=>[#a.name_en#super(a-start(a).join(","))]).join("　"),f:latin-serif,z:12pt)
     }
-    let eu=if p.len()==0{()}else{g("affiliations_en").split(regex("[;；]")).filter(a=>a!="")}
+    let explicit=g("affiliations_en").split(regex("[;；]")).filter(a=>a!="")
+    let eu=if explicit.len()==units.len(){explicit}else{units.map(u=>p.map(a=>a.at("affiliation_list",default:())).flatten().filter(v=>v.at("name",default:"")==u).map(v=>v.at("name_en",default:"")).find(x=>x!="")).map(x=>if x==none{""}else{x})}
     if eu.len()>0{mid([( #eu.enumerate().map(((i,u))=>[#str(i+1). #u]).join("; ") )],f:latin-serif)}
     if s("abstract-en")!=[]{line([Summary: ],s("abstract-en"),f:latin-serif,mark:latin-serif)}
     if meta.keywords_en_list.len()>0{line([Keywords: ],meta.keywords_en_list.join("; "),f:latin-serif,mark:latin-serif)}

@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let blind=meta.is_blind
@@ -160,13 +165,13 @@
     flow(run,calc.max(1,ch))
   }
   let bib=s("bib_entries")
-  if bib!=none and bib.len()>0 {
+  if has(s("bibliography")) {
     br();[#metadata(none)#ref-mark];v(12pt)
     heading(numbering:none,[参考文献])
     {
       set text(size:10.5pt,top-edge:10.5pt)
       set par(leading:11.5pt,spacing:11.5pt,first-line-indent:0pt,justify:false)
-      oni-bib-default(entries:bib)
+      manual-and-structured-bib(slots,entries:bib)
     }
   }
   let ack=s("acknowledgements")

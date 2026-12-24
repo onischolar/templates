@@ -1,0 +1,124 @@
+{
+  "id": "san-francisco-state-graduate-thesis",
+  "name": {
+    "zh": "旧金山州立大学硕士论文与教育博士论文",
+    "en": "San Francisco State University Master’s Thesis and Ed.D. Dissertation"
+  },
+  "description": {
+    "zh": "适用于旧金山州立大学硕士论文和教育博士论文。",
+    "en": "For master’s theses and Ed.D. dissertations at San Francisco State University."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "San Francisco State University Graduate Studies: Thesis and Dissertation Guidelines and Word Templates",
+    "url": "https://www.sfsu.edu/departments/graduate-studies/graduate-studies-current-students/graduate-studies-thesis-dissertation-guidelines"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "master"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "教育博士",
+          "en": "Ed.D."
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "graduation-date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业学期",
+        "en": "Graduation term"
+      },
+      "setup": true
+    },
+    "copyright-year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      }
+    },
+    "committee-chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      }
+    },
+    "chair-rank": {
+      "type": "string",
+      "label": {
+        "zh": "主席职称",
+        "en": "Chair rank"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Separate committee members with semicolons. Each entry may contain name and faculty rank separated by |."
+    },
+    "preface": {
+      "type": "string",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee-chair",
+      "chair-rank",
+      "committee",
+      "preface",
+      "copyright-year"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "category": "thesis"
+}

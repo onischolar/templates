@@ -75,10 +75,11 @@
  slots.body
  if p(s("appendix")){center-line([附录],size:11.84pt,weight:"bold",above:8pt);s("appendix")}
  if named and p(s("acknowledgements")){s("acknowledgements")}
- if slots.bib_entries.len()>0{
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
   block(sticky:true,above:11pt,below:6pt,text(font:zh-sans,weight:"bold",[参考文献：]))
   set text(size:8.83pt,top-edge:8.83pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:5.97pt,spacing:5.97pt,justify:true)
+    slots.at("bib_manual", default: none)
   let tr=if p(f("translated_keys")){f("translated_keys").split("\n")}else{()}
   let bib=slots.bib_entries
   let ordered=bib.filter(x=>x.lang=="zh" and x.key not in tr)+bib.filter(x=>x.key in tr)+bib.filter(x=>x.lang!="zh" and x.key not in tr)

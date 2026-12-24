@@ -1,0 +1,277 @@
+{
+  "id": "ustc-graduate-thesis-2026",
+  "name": {
+    "zh": "中国科学技术大学研究生学位论文",
+    "en": "University of Science and Technology of China Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于中国科学技术大学学术或专业硕士、博士学位论文。",
+    "en": "For academic and professional master’s and doctoral theses at the University of Science and Technology of China."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%89.csl",
+  "reference": {
+    "label": "中国科学技术大学研究生院官方写作模板",
+    "url": "https://gradschool.ustc.edu.cn/column/190"
+  },
+  "params": {
+    "degree_level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      },
+      "setup": true,
+      "options": [
+        "academic",
+        "professional"
+      ],
+      "optionLabels": {
+        "academic": {
+          "zh": "学术学位",
+          "en": "Academic degree"
+        },
+        "professional": {
+          "zh": "专业学位",
+          "en": "Professional degree"
+        }
+      },
+      "default": "academic"
+    },
+    "ai_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "AI 工具声明",
+        "en": "AI tool declaration"
+      },
+      "options": [
+        "used",
+        "not-used"
+      ],
+      "optionLabels": {
+        "used": {
+          "zh": "使用人工智能工具",
+          "en": "AI tools used"
+        },
+        "not-used": {
+          "zh": "未使用人工智能工具",
+          "en": "No AI tools used"
+        }
+      },
+      "description": "人工智能工具声明（按实际情况选择）"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor name and title"
+      },
+      "setup": true
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文姓名及职称",
+        "en": "Supervisor name and title in English"
+      }
+    },
+    "practice_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "实践导师",
+        "en": "Practice supervisor"
+      },
+      "description": "实践导师（工程类必填，其他依规定选填）"
+    },
+    "practice_supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "实践导师英文名及职称",
+        "en": "Practice supervisor in English"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "School or department"
+      },
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "院系英文名",
+        "en": "School or department in English"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline and major"
+      },
+      "setup": true
+    },
+    "discipline_en": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业英文名",
+        "en": "Discipline and major in English"
+      }
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      },
+      "setup": true
+    },
+    "direction_en": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向英文名",
+        "en": "Research direction in English"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文提交日期",
+        "en": "Submission date"
+      },
+      "setup": true
+    },
+    "submission_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文提交日期",
+        "en": "Submission date in English"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      }
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC 分类号",
+        "en": "UDC number"
+      }
+    },
+    "security": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Security level"
+      }
+    },
+    "security_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文密级",
+        "en": "Security level in English"
+      }
+    },
+    "ai_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "AI 工具及用途",
+        "en": "AI tools and purposes"
+      },
+      "description": "如使用 AI，请填工具名称及用途"
+    },
+    "illustration_lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表清单",
+        "en": "Illustration and table lists"
+      },
+      "options": [
+        "combined",
+        "separate"
+      ],
+      "optionLabels": {
+        "combined": {
+          "zh": "插图和附表清单",
+          "en": "Combined list"
+        },
+        "separate": {
+          "zh": "分列插图清单与附表清单",
+          "en": "Separate lists"
+        }
+      }
+    },
+    "table_titles_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文表题",
+        "en": "English table titles"
+      },
+      "description": "英文表题（每行：表序号|英文题；同表不再填写 caption-en）"
+    }
+  },
+  "slotOrder": [
+    "innovation",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "publications"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "supervisor_en",
+      "practice_supervisor",
+      "practice_supervisor_en",
+      "ai_purpose"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

@@ -92,7 +92,7 @@
       if h!=none and h.func()==table.header and f.numbering!=none and not t.children.any(x=>x.func()==table.hline){
         let n=h.children.len()
         let more=context if here().page()>f.location().page(){
-          align(right,[续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))])
+          block(inset:(bottom:5pt),align(right,[续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))]))
         }
         table(columns:t.columns,table.header(table.cell(colspan:n,inset:0pt,more),table.hline(stroke:1.5pt),
           ..h.children,table.hline(stroke:1pt)),..t.children.slice(1),table.hline(stroke:1.5pt))
@@ -157,5 +157,14 @@
   spread(body)
   if slots.bibliography!=none and slots.bibliography!=[]{sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:6pt))}
   if not blind and "acknowledgements" in slots{sec([致谢],slots.acknowledgements)}
-  if "appendix" in slots{spread(nodes(slots.appendix),app:true)}
+  if "appendix" in slots{
+    let xs=nodes(slots.appendix)
+    let first=xs.position(is-chapter)
+    if first==none{spread(xs,app:true)}
+    else{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      spread((xs.at(first),)+intro+xs.slice(first+1),app:true)
+    }
+  }
 }

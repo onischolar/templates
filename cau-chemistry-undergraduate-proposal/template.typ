@@ -38,7 +38,7 @@
     block(sticky:true,breakable:false,text(font:hei,size:16pt,t))
     block(width:100%,breakable:true,stroke:.55pt,inset:4pt,d)
   }
-  let bibliography=if slots.at("bib_entries",default:()).len()>0 {
+  let bibliography=if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     render-bib(slots.bibliography,size:10.5pt,leading:7pt,entry-spacing:7pt)
   } else {none}
   major([一、立论依据（以下各项均可加页）],{

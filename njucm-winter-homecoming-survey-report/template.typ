@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
  let m(k,d:"")={let v=meta.at(k,default:d);if v==none{d}else{v}}
  let s(k)=slots.at(k,default:[])
@@ -18,7 +18,7 @@
  set text(font:song,lang:"zh",size:14pt,top-edge:14pt,bottom-edge:0pt,overhang:false)
  set par(justify:true,first-line-indent:(amount:28pt,all:true),leading:nominal - 14pt,spacing:nominal - 14pt)
  // The graphic and its caption remain one native Typst figure.
- show figure.where(kind:image):set block(above:nominal,below:nominal,breakable:false)
+ show figure.where(kind:image):set block(above:nominal,below:nominal)
  show raw.where(block:true):oni-raw-block
  show heading:it=>context{
   block(width:100%,above:6.12pt,below:6.12pt,sticky:true)[
@@ -50,9 +50,10 @@
  let kws=m("keywords_list",d:())
  if kws.len() > 0{block(width:100%,above:0pt,below:6.12pt)[关键词：#kws.join("；")]}
  s("body")
- if s("bib_entries")!=[] and s("bib_entries").len() > 0{
+ if s("bibliography") not in (none,[]){
   heading(numbering:none,[参考文献])
-  oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:6.12pt,entry-spacing:6.12pt)
+  render-bib(slots.at("bib_manual",default:none),leading:6.12pt,entry-spacing:6.12pt)
+  if s("bib_entries").len()>0{oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:6.12pt,entry-spacing:6.12pt)}
  }
  let ap=s("appendix")
  let protected=if blind{[]}else{s("identity-materials")}

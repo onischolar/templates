@@ -49,7 +49,7 @@
     v(20mm);align(right,paint([学生（签名）：　　　　　　 \ 年　　　月　　　日]))
   })}
   let nodes(x)=if x.func()==[].func(){x.children}else{(x,)}
-  let is-root(x)=x.func()==heading and x.depth==1
+  let is-root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
   let body=nodes(slots.body)
   let headline(c,listed:true)={new();heading(c,numbering:none,outlined:listed)}
   set page(..sheet,header:none,footer:none)
@@ -102,7 +102,7 @@
   show pics:set figure(supplement:[图])
   show tabs:set figure(supplement:[表])
   show tabs:set figure.caption(position:top)
-  show figure.caption:set text(size:10.5pt,font:latin-serif+zh-sans)
+  show figure.caption:set text(size:10.5pt,font:zh-strong)
   show figure.caption:set align(center)
   show figure.caption:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   show table:set text(size:10.5pt,font:face)
@@ -140,6 +140,12 @@
   if q("appendix"){
     let a=0
     let content=nodes(slots.appendix)
+    let k=content.position(is-root)
+    if k!=none and k>0{
+      let pre=content.slice(0,k)
+
+      content=(content.at(k),)+pre+content.slice(k+1)
+    }
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
       if is-root(t){a+=1;headline([附#numbering("A",a)#h(.6em)#t.body]);reset()}

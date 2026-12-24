@@ -36,18 +36,23 @@
       #mid(image("cover-wordmark.png",width:389.3pt))
       #v(59pt)
       #mid(text([实验实训报告本],font:zh-sans,size:42pt,weight:"bold"))
-      #v(202pt)
-      #align(left,block(width:353pt,inset:(left:35.8pt))[
-        #set text(size:18pt)
-        #set par(leading:10pt,spacing:10pt)
-        #linefield([课程名称：],p("course"))
-        #v(4pt)
-        #linefield([学生姓名：],names.join("、"))
-        #v(4pt)
-        #linefield([专业班级：],private("major_class"))
-        #v(4pt)
-        #linefield([学　　号：],private("student_id"))
-      ])
+      #context {
+        let fields(course,who,major,num)=align(left,block(width:353pt,inset:(left:35.8pt))[
+          #set text(size:18pt)
+          #set par(leading:10pt,spacing:10pt)
+          #linefield([课程名称：],course)
+          #v(4pt)
+          #linefield([学生姓名：],who)
+          #v(4pt)
+          #linefield([专业班级：],major)
+          #v(4pt)
+          #linefield([学　　号：],num)
+        ])
+        let actual=fields(p("course"),names.join("、"),private("major_class"),private("student_id"))
+        let extra=calc.max(0pt,measure(actual,width:353pt).height - measure(fields([],[],[],[]),width:353pt).height)
+        v(calc.max(24pt,202pt - extra))
+        actual
+      }
       #v(26pt)
       #mid(text(size:15pt,if has(p("term")){p("term")}else{key([20　- 20　 学年第　学期])}))
     ]

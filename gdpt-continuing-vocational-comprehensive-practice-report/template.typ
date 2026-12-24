@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
  let m(k,d:"")={let v=meta.at(k,default:d);if v==none{d}else{v}}
  let s(k)=slots.at(k,default:[])
@@ -50,7 +50,7 @@
   v(16pt)
   centered(12pt,m("cover_month",d:"2026年5月"))
  }
- if s("body")!=[] or s("appendix")!=[] or (s("bib_entries")!=[] and s("bib_entries").len()>0){
+ if s("body")!=[] or s("appendix")!=[] or (s("bibliography") not in (none,[])){
    set text(font:serif,size:12pt,top-edge:12pt)
    set par(justify:true,leading:6pt,spacing:6pt,first-line-indent:(amount:24pt,all:true))
    if title!=""{
@@ -61,9 +61,10 @@
    }
    s("body")
    s("appendix")
-   if s("bib_entries")!=[] and s("bib_entries").len()>0{
+   if s("bibliography") not in (none,[]){
     block(sticky:true)[参考文献]
-    oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:6pt,entry-spacing:6pt)
+    render-bib(slots.at("bib_manual", default: none),leading:6pt,entry-spacing:6pt)
+    if s("bib_entries").len()>0{oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:6pt,entry-spacing:6pt)}
    }
  }
 }

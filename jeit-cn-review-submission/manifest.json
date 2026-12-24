@@ -34,37 +34,56 @@
     "affiliations_en": {
       "type": "string",
       "label": {
-        "zh": "去重后的英文单位，按单位顺序每行一项，含城市、邮编、省份或国家",
-        "en": "English affiliations in deduplicated order, one per line with city, postcode, and province or country"
-      }
+        "zh": "英文单位",
+        "en": "English affiliations"
+      },
+      "description": "去重后的英文单位，按单位顺序每行一项，含城市、邮编、省份或国家"
     },
     "funding": {
       "type": "string",
       "label": {
-        "zh": "首页的中文基金项目名称及编号；匿名稿不印",
-        "en": "Chinese funding names and award numbers; omitted for anonymous review"
-      }
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "首页的中文基金项目名称及编号；匿名稿不印"
     },
     "reference_translation": {
       "type": "string",
       "label": {
-        "zh": "中文来源的英文对照，每行写文献引用键｜英文完整条目及语种说明",
-        "en": "English references for Chinese sources, one citation key｜complete English entry and language note per line"
-      }
+        "zh": "英文参考文献对照",
+        "en": "English reference translations"
+      },
+      "description": "中文来源的英文对照，每行写文献引用键｜英文完整条目及语种说明"
     },
     "author_biography": {
       "type": "string",
       "label": {
-        "zh": "全体作者简介，每人一行，按官方范例填写性别、职称和研究方向",
+        "zh": "作者简介",
         "en": "One biography per author with gender, title and research interests"
-      }
+      },
+      "description": "全体作者简介，每人一行，按官方范例填写性别、职称和研究方向"
     },
     "mode": {
       "type": "string",
       "default": "review",
       "label": {
-        "zh": "初投稿保持 review（匿名）；按编辑部通知补回身份时才选 final",
-        "en": "Keep review for anonymous submission. Use final only to restore identities when the editors request them."
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "匿名开关优先于此旧稿件模式；关闭匿名后才显示身份。初投按编辑部要求保持匿名。",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
       }
     },
     "clc": {
@@ -77,44 +96,50 @@
     "funding_en": {
       "type": "string",
       "label": {
-        "zh": "基金中英文对照的英文项目名称及编号；匿名稿不印",
-        "en": "English funding names and award numbers; not shown in anonymous review"
-      }
+        "zh": "英文基金信息",
+        "en": "Funding en"
+      },
+      "description": "基金中英文对照的英文项目名称及编号；匿名稿不印"
     },
     "corresponding_contact": {
       "type": "string",
       "label": {
-        "zh": "通信作者姓名及联系方式；匿名稿不印",
-        "en": "Corresponding author’s name and contact details; omitted for anonymous review"
-      }
+        "zh": "通信作者联系方式",
+        "en": "Corresponding contact"
+      },
+      "description": "通信作者姓名及联系方式；匿名稿不印"
     },
     "abstract_objective": {
       "type": "string",
       "label": {
-        "zh": "英文长摘要：研究目的（可选；或直接在英文摘要内容区填写）",
-        "en": "Extended English abstract: Objective (optional alternative to the abstract-en slot)"
-      }
+        "zh": "英文摘要目的",
+        "en": "Abstract objective"
+      },
+      "description": "英文长摘要：研究目的（可选；或直接在英文摘要内容区填写）"
     },
     "abstract_methods": {
       "type": "string",
       "label": {
-        "zh": "英文长摘要：方法（可选；或直接在英文摘要内容区填写）",
-        "en": "Extended English abstract: Methods (optional alternative to the abstract-en slot)"
-      }
+        "zh": "英文摘要方法",
+        "en": "Abstract methods"
+      },
+      "description": "英文长摘要：方法（可选；或直接在英文摘要内容区填写）"
     },
     "abstract_results": {
       "type": "string",
       "label": {
-        "zh": "英文长摘要：结果与讨论（可选；或直接在英文摘要内容区填写）",
-        "en": "Extended English abstract: Results and Discussions (optional alternative to the abstract-en slot)"
-      }
+        "zh": "英文摘要结果与讨论",
+        "en": "Abstract results and discussion"
+      },
+      "description": "英文长摘要：结果与讨论（可选；或直接在英文摘要内容区填写）"
     },
     "abstract_conclusions": {
       "type": "string",
       "label": {
-        "zh": "英文长摘要：结论（可选；或直接在英文摘要内容区填写）",
-        "en": "Extended English abstract: Conclusions (optional alternative to the abstract-en slot)"
-      }
+        "zh": "英文摘要结论",
+        "en": "Abstract conclusions"
+      },
+      "description": "英文长摘要：结论（可选；或直接在英文摘要内容区填写）"
     }
   },
   "review": {

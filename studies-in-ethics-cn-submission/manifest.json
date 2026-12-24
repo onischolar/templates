@@ -1,0 +1,103 @@
+{
+  "id": "studies-in-ethics-cn-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "《伦理学研究》投稿稿",
+    "en": "Studies in Ethics Submission"
+  },
+  "description": {
+    "zh": "适用于《伦理学研究》中文学术论文投稿。",
+    "en": "For Chinese-language research submissions to Studies in Ethics."
+  },
+  "reference": {
+    "label": "《伦理学研究》官网2022-11-16投稿指南及2022-05-06征稿启事",
+    "url": "https://llx.hunnu.edu.cn/CN/column/column6.shtml"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%AD%A6%E6%B1%89%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E5%93%B2%E5%AD%A6%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E6%AD%A6%E6%B1%89%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E5%93%B2%E5%AD%A6%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      }
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "职务、职称、学位等作者信息。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact information"
+      },
+      "description": "填写通讯地址、邮编、电话和电子邮件，匿名稿隐藏。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "正式投稿应填写对应英文题名。"
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名审稿",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "匿名稿去掉独立身份首页；具名稿包含作者等信息页。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "文献著录校订",
+        "en": "Reference text corrections"
+      },
+      "description": "每行“引文键｜真实完整著录”，不含编号；正文定位页码不放文后。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ]
+}

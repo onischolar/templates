@@ -1,3 +1,5 @@
+#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
@@ -71,6 +73,14 @@
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table): f=>context {
+    if f.placement==none and measure(f.body,width:300pt).height>210pt{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        {show block:set block(breakable:true); f.body}
+      })
+    }else{f}
+  }
  show figure.caption:x=>context{
   let tab=x.kind==table
   let idx=str(x.counter.get().first())
@@ -115,10 +125,11 @@
  s("body")
  if not meta.is_blind and p(s("acknowledgements")){s("acknowledgements")}
  if p(s("appendix")){lineblock([附录],10pt,ff:sans,w:"bold",a:10pt,sticky:true);s("appendix")}
- if slots.bib_entries.len()>0{
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])){
   lineblock([参考文献],8.5pt,ff:sans,w:"bold",a:9.5pt,b:7.1pt,sticky:true)
   set text(font:serif,size:8.5pt,top-edge:8.5pt,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:7.1pt,spacing:7.1pt,justify:false)
+  render-bib(slots.at("bib_manual", default: none))
   for e in slots.bib_entries{
    let eng=if e.lang=="zh"{ref-en.at(e.key,default:none)}
    block(width:100%,above:0pt,below:7.1pt,{

@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let named=not meta.is_blind
@@ -42,7 +42,7 @@
   set text(font:form-font,lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   set par(leading:5.1pt,spacing:5.1pt,justify:false)
   set math.equation(numbering:"(1)")
-  show figure.where(kind:image): it=>block(above:7pt,below:7pt,breakable:false,it)
+  show figure.where(kind:image): set block(above:7pt,below:7pt)
   set heading(numbering:"一、")
   let scorebox=text(font:form-font,size:10.5pt,weight:"regular",table(columns:(42pt,62pt),rows:(23.8pt,23.8pt),inset:0pt,align:center+horizon,stroke:border,[得分],[评卷人],[],[]))
   show heading.where(level:1): it=>{
@@ -74,7 +74,7 @@
   }
   let b=slots.at("body",default:none)
   b
-  let bib=slots.at("bib_entries",default:())
-  if bib.len()>0 {oni-bib-default(entries:bib)}
+  let bib=slots.at("bibliography",default:none)
+  if bib not in (none,[],[ ]) {render-bib(bib)}
   slots.at("appendix",default:none)
 }

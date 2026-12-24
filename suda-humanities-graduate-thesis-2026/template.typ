@@ -178,7 +178,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #split-caption(f.caption.body).first()（续）],n:10.5pt)
+          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #split-caption(f.caption.body).first()（续）],n:10.5pt);v(5pt,weak:false)
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..h.children,
           table.hline(stroke:1pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -245,7 +245,13 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},appendix:true)
+    let k=xs.position(root)
+    if k==none{series((heading(depth:1,[]),)+xs,appendix:true)}
+    else{
+      let prefix=xs.slice(0,k)
+
+      series((xs.at(k),)+prefix+xs.slice(k+1),appendix:true)
+    }
   }
   if not blind{
     if "publications" in slots{section([攻读学位期间取得的研究成果],slots.publications)}

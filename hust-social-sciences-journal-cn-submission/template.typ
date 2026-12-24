@@ -115,11 +115,12 @@
     }
    }
  if named and has(s("acknowledgements")) {field("致谢：",s("acknowledgements"),z:9pt)}
- if slots-bib.len()>0 {
+ if slots.bibliography not in (none,[],[ ]) {
   let ordered=slots-bib.sorted(key:e=>e.at("order",default:e.index))
   block(breakable:false,above:8pt,{
    block(below:6pt,tx([参考文献],z:14pt,face:song))
-   oni-bib-default(mode:"hanging",entries:ordered.slice(0,1),leading:3.15pt,entry-spacing:3.15pt,hanging-indent:21pt)
+   if slots.at("bib_manual", default: none)!=[]{slots.at("bib_manual", default: none)}
+   if ordered.len()>0{oni-bib-default(mode:"hanging",entries:ordered.slice(0,1),leading:3.15pt,entry-spacing:3.15pt,hanging-indent:21pt)}
   })
   if ordered.len()>1 {oni-bib-default(mode:"hanging",entries:ordered.slice(1),leading:3.15pt,entry-spacing:3.15pt,hanging-indent:21pt)}
  }

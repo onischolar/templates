@@ -26,24 +26,26 @@
   let cell(x)=block(width:100%,stroke:(bottom:.5pt),plain(x),inset:(bottom:2pt))
   let boxcell(label,value)=block(width:100%,stroke:.5pt,inset:6pt,above:0pt,below:0pt)[#kai(label)#v(2pt)#plain(kai(str(value).clusters().join("\u{200b}")))]
   if not blind{
-    page(margin:(left:78pt,right:78pt,top:105pt,bottom:95pt))[
-      #set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:6pt)
+    page(margin:(left:78pt,right:78pt,top:105pt,bottom:95pt),context {
+      set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:6pt)
+      let cover-body(reduction:0pt,flex:false)=[
+
       #pad(left:11pt,right:18pt)[
         #grid(columns:(114pt,1fr,103pt),align:top,
           boxcell([学号：],m("student_id")),[],
           boxcell([成绩：],m("grade")))
       ]
-      #v(24pt)
+      #v(calc.max(8pt,24pt - reduction*.16))
       #mid(text([苏州科技大学],font:zh-sans,size:37pt))
-      #v(39pt)
+      #v(calc.max(8pt,39pt - reduction*.30))
       #mid(text([毕业设计（论文）],font:zh-serif,size:35pt,tracking:3pt))
-      #v(55pt)
+      #v(calc.max(12pt,55pt - reduction*.42))
       #grid(columns:(56pt,1fr),align:(left+top,center+top),kai([题　目]),cell(mid(kai(title))))
       #v(17pt)
       #line(length:100%,stroke:.5pt)
-      #v(1fr)
+      #if flex{v(1fr)}
       #mid(kai([性　质：毕业设计#if design{[☑]}else{[□]}　　　毕业论文#if design{[□]}else{[☑]}]))
-      #v(21pt)
+      #v(calc.max(8pt,21pt - reduction*.12))
       #pad(left:79pt,right:86pt)[
         #for (i,(k,value)) in (([院　　系：],m("department",d:"数学科学学院")),([专　　业：],m("major")),([年　　级：],m("cohort")),([姓　　名：],names.join("、")),([指导教师：],m("supervisor"))).enumerate(){
           grid(columns:(79pt,1fr),align:(left+horizon,center+horizon),tx(k,size:15pt),cell(mid(tx(value,size:15pt))))
@@ -52,9 +54,12 @@
         #v(5pt)
         #pad(left:79pt)[#cell([#str(m("supervisor_secondary"))])]
       ]
-      #v(1fr)
+      #if flex{v(1fr)}
       #mid(tx([#if has(m("completion_year")){m("completion_year")}else{[二〇　　]}年],size:16pt))
-    ]
+      ]
+      let overflow=calc.max(0pt,measure(block(width:439.28pt,cover-body())).height - 638pt)
+      cover-body(reduction:overflow,flex:true)
+    })
   }
   let front=<usts-front>
   let body=<usts-body>
@@ -150,7 +155,7 @@
   show figure.caption:set text(font:latin-serif+zh-serif,size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
   set math.equation(numbering:n=>[(#local-num(eq,n,here().position()))],number-align:right+horizon)
-  set table(stroke:(x,y)=>(top:if y==0{1pt}else if y==1{.6pt}else{none}),align:center+horizon)
+  set table(stroke:(x,y)=>(top:if y==0{1pt}else{none},bottom:if y==0{.6pt}else{none}),align:center+horizon)
   let wrapped=(x,y)=>none
   show table:t=>if t.stroke==wrapped{t}else{context{
     let start=here().position()
@@ -192,7 +197,12 @@
       block(width:100%,sticky:true,above:0pt,below:20pt,mid(head(context [#metadata((source:it.location(),idx:ap.get().first()))<usts-appos>附录 #numbering("A",ap.get().first())　#it.body])))
     }
     set heading(numbering:none)
-    s("appendix")
+    let doc=s("appendix")
+    let xs=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let k=xs.position(x=>x.func()==heading and x.at("depth",default:x.at("level",default:1))==1)
+    if k==none{heading([]);xs.join()}
+    else if k>0{let pre=xs.slice(0,k);((xs.at(k),)+pre+xs.slice(k+1)).join()}
+    else{xs.join()}
   }
   context{
     let notes=query(footnote)

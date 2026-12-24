@@ -60,6 +60,17 @@
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption: set text(size: 10.5pt, weight: "regular")
   show figure.caption: set par(first-line-indent: 0pt, leading: 3pt, spacing: 3pt)
+  let notes=counter("imut-note")
+  show footnote: it=>{
+    notes.step()
+    context {
+      let n=notes.get().first()
+      [#metadata((n:n,body:it.body))<imut-note>]
+      super(link(label("imut-note-"+str(n)),str(n)))
+    }
+  }
+  set footnote.entry(separator:none)
+  show footnote.entry:_=>[]
   if named and g("cover_pdf") != "" { oni-embed-pdf-pages(g("cover_pdf")) }
   else {
     align(center, {
@@ -115,7 +126,7 @@
     let chapter-number(n) = numbering("1-1",
       calc.max(1, counter(heading).get().first()), n)
     show figure: set figure(numbering: chapter-number)
-    show math.equation: set math.equation(numbering: chapter-number)
+    show math.equation: set math.equation(numbering: n=>[(#chapter-number(n))])
     show heading.where(level: 1): h => {
       if h.numbering != none {
         pagebreak(weak:true)
@@ -128,10 +139,50 @@
     slots.body
   }
   section([结　论], s("conclusion"))
-  if slots.at("bib_entries", default: ()).len() > 0 {
+  context {
+    let ns=query(<imut-note>)
+    if ns.len()>0 {
+      section([注　释], {
+        set par(first-line-indent:0pt)
+        for x in ns {
+          let z=x.value
+          [#(z.n). #z.body #label("imut-note-"+str(z.n))]
+          parbreak()
+        }
+      })
+    }
+  }
+  if slots.bibliography not in (none,[]) {
     section([参考文献], render-bib(slots.bibliography, size: 12pt,
       leading: 6pt, entry-spacing: 6pt), center-title: true)
   }
-  section([附　录], s("appendix"))
+  if s("appendix") not in (none,[]) {
+    let app=s("appendix")
+    let xs=app.at("children",default:(app,))
+    let starts=xs.enumerate().filter(p=>p.last().func()==heading and p.last().depth==1).map(p=>p.first())
+    let render(n,title,body,anchor:none)={
+      pagebreak(weak:true)
+      if anchor!=none{anchor}
+      heading-only([附录 #numbering("A",n) #title],listed:true)
+      let nr(i)=numbering("A1",n,i)
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      show figure:set figure(numbering:nr)
+      show math.equation:set math.equation(numbering:i=>[(#nr(i))])
+      set heading(numbering:none)
+      body.join()
+    }
+    if starts.len()==0{render(1,[],xs)}
+    else{
+      for (i,k) in starts.enumerate(){
+        let prefix=if i==0{xs.slice(0,k)}else{()}
+        let last=prefix.last(default:none)
+        let anchored=last!=none and last.func()==(context {}).func()
+        let body=(if anchored{prefix.slice(0,-1)}else{prefix})+xs.slice(k+1,starts.at(i+1,default:xs.len()))
+        render(i+1,xs.at(k).body,body,anchor:if anchored{last}else{none})
+      }
+    }
+  }
   if named { section([谢　辞], s("acknowledgements")) }
 }

@@ -1,0 +1,79 @@
+{
+  "id": "archaeology-and-cultural-relics-cn-submission",
+  "name": {
+    "zh": "考古与文物投稿",
+    "en": "Archaeology and Cultural Relics Submission"
+  },
+  "description": {
+    "zh": "适用于《考古与文物》研究论文、考古调查和发掘报告投稿。",
+    "en": "Research articles, archaeological surveys and excavation reports for Archaeology and Cultural Relics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "《考古与文物》官方投稿须知、2023年第6期修订重要启事及2026年第2/5期原刊转载",
+    "url": "https://kgyw.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名对应。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "最多三项实际相关基金项目名称及编号。"
+    },
+    "author_contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系信息",
+        "en": "Author contact"
+      },
+      "description": "随稿附姓名、单位、电话、邮箱及通讯地址。"
+    },
+    "reference_entries": {
+      "type": "string",
+      "label": {
+        "zh": "文献著录",
+        "en": "Reference entries"
+      },
+      "description": "每行引用键｜真实完整尾注。页码、同前等可按原刊校订。"
+    },
+    "excavation_team": {
+      "type": "string",
+      "label": {
+        "zh": "考古工作信息",
+        "en": "Excavation credits"
+      },
+      "description": "领队、发掘、绘图摄影及执笔等实际人员。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_contact",
+      "excavation_team"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

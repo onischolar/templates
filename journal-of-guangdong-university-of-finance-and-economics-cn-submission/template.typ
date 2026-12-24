@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -94,10 +95,10 @@
  s("body")
  if p(s("appendix")){center-line([附录],11.84pt,font:zh-sans,above:9pt,below:5pt,w:"bold");s("appendix")}
  if not meta.is_blind and p(s("acknowledgements")){s("acknowledgements")}
- if slots.bib_entries.len()>0{
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])){
   center-line([参考文献],10.29pt,font:zh-sans,above:10pt,below:6pt,w:"bold")
   set text(size:7.76pt,top-edge:7.76pt,bottom-edge:0pt)
-  oni-bib-default(mode:"flush",entries:slots.bib_entries,leading:4.38pt,entry-spacing:4.38pt)
+  ({render-bib(slots.at("bib_manual", default: none), leading:4.38pt, entry-spacing:4.38pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"flush",entries:slots.bib_entries,leading:4.38pt,entry-spacing:4.38pt)}})
  }
  if p(f("title_en")) or p(s("abstract-en")) or meta.keywords_en_list.len()>0{
   if p(f("title_en")){center-line(f("title_en"),13.68pt,font:latin-serif,above:12pt,below:10pt,w:"bold")}

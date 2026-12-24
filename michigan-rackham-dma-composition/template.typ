@@ -144,6 +144,11 @@
     next()
   }
   if "appendix" in slots {
+    let body = s("appendix")
+    let xs = body.fields().at("children", default: (body,))
+    let root(x) = x.func() == heading and x.fields().at("depth", default: 1) == 1
+    let first = xs.position(root)
+    let count = xs.filter(root).len()
     next()
     counter(heading).update(0)
     set heading(supplement: [Appendix], numbering: (..ns) => {
@@ -151,10 +156,15 @@
       if n.len() == 1 { [Appendix #n.first()] } else { numbering("1.1", ..n) }
     })
     show heading.where(level: 1): h => { start(); align(center, h) }
-    s("appendix")
+    if first == none { heading([Appendix], level: 1, numbering: none); body }
+    else {
+      let intro = xs.slice(0, first)
+      if intro.len() > 0 and repr(intro.last().func()) == "context" { intro.pop() }
+      xs.at(first); intro.join(); xs.slice(first + 1).join()
+    }
   }
   opt("Endnotes", "endnotes", tight-mode: true)
-  if slots.bibliography != none {
+  if slots.bibliography not in (none, [], [ ]) {
     part(if "bibliography-heading" in slots { "Bibliography" } else { "References" },
       render-bib(slots.bibliography, leading: 0pt, entry-spacing: 12pt))
   }

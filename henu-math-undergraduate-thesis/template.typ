@@ -11,7 +11,7 @@
   let new()=pagebreak(weak:true)
   let new-chapter()=new()
   let nodes(x)=if x.func()==[].func(){x.children}else{(x,)}
-  let is-chapter(x)=x.func()==heading and x.depth==1
+  let is-chapter(x)=x.func()==heading and {let lv=x.fields().at("level",default:auto);if lv==auto{x.fields().at("depth",default:1)==1}else{lv==1}}
   let clean(c)=page(..spec,header:none,footer:none,numbering:none,c)
   let cen(c,n:12pt,f:face,w:"regular")=align(center,{
     set par(first-line-indent:0pt,leading:6pt,spacing:0pt,justify:false)
@@ -76,24 +76,18 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:table):f=>block(breakable:false,{
+  // 原规范要求能在一页放下的表不分页；超整页的输入保留原数据并自然续排。
+  show figure.caption.where(position:top):set block(sticky:true)
+  show figure.where(kind:table):f=>context{
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
-        let n=h.children.len();let rows=it.children.slice(1).chunks(n)
-        let nlines=40
-        let groups=rows.chunks(nlines)
-        let panel(data)=table(columns:(1fr,)*n,
-          table.header(table.hline(stroke:1.5pt),..h.children,table.hline(stroke:1pt)),
-          ..data.flatten(),table.hline(stroke:1.5pt))
-        if groups.len()>1{
-          grid(columns:(1fr,)*groups.len(),column-gutter:7pt,
-            ..groups.map(data=>{set table(inset:(x:1pt,y:2pt));panel(data)}))
-        }else{panel(rows)}
+        table(columns:it.columns,align:it.align,table.header(table.hline(stroke:1.5pt),..h.children,table.hline(stroke:1pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
     }
-    f
-  })
+    let tall=measure(f.body,width:453.54pt).height + 32pt > 700pt
+    block(breakable:tall,f)
+  }
   set table(stroke:none,align:center+horizon,inset:(x:4pt,y:4pt))
   show table:set text(font:face,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:0pt)
@@ -109,14 +103,19 @@
   let spread(items,app:false)={
     let k=0
     if app and not items.any(is-chapter){new();restart();k=1;heading([附录 A],numbering:none)}
-    for x in items{
+    let first=if app{items.position(is-chapter)}else{none}
+    for (idx,x) in items.enumerate(){
+      if first!=none and idx < first{continue}
       if is-chapter(x){
         new-chapter();restart()
         if app{
           k+=1
+          let prefix=if idx==first{items.slice(0,idx)}else{()}
+
           let h=heading([附录 #numbering("A",k)　#x.body],numbering:none)
           let a=x.at("label",default:none)
           if a==none{h}else{[#h#a]}
+          {set figure(numbering:n=>numbering("A1",k,n));set math.equation(numbering:n=>[(#numbering("A1",k,n))]);prefix.join()}
         }else if x.body in ([结论],[结论与展望],[结论与建议],[总结与展望]){
           let h=heading(x.body,numbering:none)
           let a=x.at("label",default:none)

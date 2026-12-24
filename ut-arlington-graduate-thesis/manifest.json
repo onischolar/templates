@@ -1,0 +1,165 @@
+{
+  "id": "ut-arlington-graduate-thesis",
+  "name": {
+    "zh": "德克萨斯大学阿灵顿分校硕博学位论文",
+    "en": "UT Arlington Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于德克萨斯大学阿灵顿分校传统章式硕博学位论文，OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for monograph-style graduate theses and dissertations at UT Arlington."
+  },
+  "lang": "en-US",
+  "category": "thesis",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UT Arlington Graduate School Monograph Manual",
+    "url": "https://resources.uta.edu/gradschool/advisors/thesis-and-dissertation-forms.php"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisors",
+      "committee",
+      "dedication"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "prelim-numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "前置页码",
+        "en": "Preliminary numbering"
+      },
+      "default": true,
+      "setup": true
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false,
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "degree-abbreviation": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月",
+        "en": "Month"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisors"
+      },
+      "description": "Separate multiple supervisors with semicolons.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Separate multiple committee members with semicolons.",
+      "setup": true
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "缩略语",
+        "en": "Abbreviations"
+      }
+    },
+    "symbols": {
+      "type": "string",
+      "label": {
+        "zh": "符号表",
+        "en": "Symbols"
+      }
+    },
+    "references-title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "References title"
+      }
+    }
+  }
+}

@@ -1,15 +1,9 @@
+#import "/__oni__/bib.typ": render-bib
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
-  show figure.where(kind: image): it => context {
-    let step = text.size + par.leading
-    if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
-    } else {
-      set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
-      it
-    }
-  }
+  show figure.where(kind: image): set block(above:15.6pt,below:15.6pt)
  let named=not meta.is_blind
  let au=if named {meta.authors}else{()}
  let get(o,k)={let x=o.at(k,default:"");if x==none {""}else{x}}
@@ -46,7 +40,8 @@
    block(width:100%,above:0pt,below:below,breakable:true,tx(size,[#strong(k)#v],font:if english {latin-serif}else{zh-serif}))
  }
  set document(title:meta.title,author:au.map(a=>a.name))
- set page(paper:"a4",margin:(left:53pt,right:53pt,top:77pt,bottom:46pt),header-ascent:13pt,header:context {if counter(page).get().first()>1 {line(length:100%,stroke:.65pt)}},footer:none,numbering:none)
+ set page(paper:"a4",margin:(left:53pt,right:53pt,top:77pt,bottom:46pt),header-ascent:13pt,header:context {if counter(page).get().first()>1 {line(length:100%,stroke:.65pt)}},footer:none,numbering:none,columns:2)
+ set columns(gutter:26pt)
  set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt,hyphenate:false)
  set par(justify:true,first-line-indent:(amount:21pt,all:true),leading:5.1pt,spacing:5.1pt)
  set heading(numbering:(..nn)=>{
@@ -96,7 +91,19 @@
    let copy=if fields.len()==4 {fields.join(h(.45em))}else{fallback}
    if has(copy) {row(prefix,copy,english:english,size:9pt,below:0pt)}
  }
- {
+ let note-panel={
+   if named {
+     let ci=if cor==none {[]}else{[#cor.name#if has(get(cor,"email")) [，E-mail: #cor.email]]}
+     let fb=if has(val("first_author_bio")) {val("first_author_bio")}else{slots.at("biography",default:none)}
+     let nf=(("基金项目",val("funding")),("作者简介",fb),("通信作者",ci)).filter(r=>has(r.last()))
+     if nf.len()>0 {block(width:100%,{
+       set par(first-line-indent:0pt,leading:2.5pt,spacing:2.5pt)
+       line(length:108pt,stroke:.55pt);v(3pt)
+       for kv in nf {block(width:100%,above:0pt,below:0pt,tx(8pt,[#strong[#kv.first()：]#kv.last()]))}
+     })}
+   }
+ }
+ place(top,scope:"parent",float:true,clearance:0pt,{
    set par(first-line-indent:0pt)
    centerline(tx(22pt,meta.title,font:zh-serif,weight:"bold"),below:13pt)
    byline()
@@ -104,33 +111,23 @@
      summary()
      if meta.keywords_list.len()>0 {row([关键词：],meta.keywords_list.join("；"),size:9pt,below:0pt)}
    })
-   if named {
-     let ci=if cor==none {[]}else{[#cor.name#if has(get(cor,"email")) [，E-mail: #cor.email]]}
-     let fb=if has(val("first_author_bio")) {val("first_author_bio")}else{slots.at("biography",default:none)}
-     let nf=(("基金项目",val("funding")),("作者简介",fb),("通信作者",ci)).filter(r=>has(r.last()))
-     if nf.len()>0 {
-       block(height:0pt,above:0pt,below:0pt,footnote(numbering:n=>[],{
-        set par(first-line-indent:0pt,leading:2.5pt,spacing:2.5pt)
-        for kv in nf {block(width:100%,above:0pt,below:0pt,tx(8pt,[#strong[#kv.first()：]#kv.last()]))}
-       }))
-       counter(footnote).update(0)
-     }
-   }
    if has(val("title_en")) {centerline(tx(15pt,val("title_en"),font:latin-serif,weight:"bold"),above:8pt,below:9pt)}
    byline(english:true)
    block(width:100%,inset:(x:37pt),breakable:true,above:3pt,below:13pt,{
      summary(english:true)
      if meta.keywords_en_list.len()>0 {row([Key words: ],meta.keywords_en_list.join("; "),english:true,size:9pt,below:0pt)}
    })
- }
- columns(2,gutter:26pt,{
+ })
+ if note-panel!=[] {place(bottom,scope:"parent",float:true,clearance:9pt,note-panel)}
+ {
    slots.body
    if named and has(slots.at("acknowledgements",default:none)) {slots.acknowledgements}
-   if slots.bib_entries.len()>0 {
+   if slots.at("bibliography",default:none) not in (none,[],[ ]) {
      block(sticky:true,above:7.5pt,below:4.5pt,tx(12pt,[参考文献：],font:zh-sans,weight:"bold"))
      set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
+     render-bib(slots.at("bib_manual", default: none),leading:3.2pt,entry-spacing:3.2pt)
      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.2pt,entry-spacing:3.2pt)
    }
    if "appendix" in slots {slots.appendix}
- })
+ }
 }

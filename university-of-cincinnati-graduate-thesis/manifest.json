@@ -1,0 +1,168 @@
+{
+  "id": "university-of-cincinnati-graduate-thesis",
+  "name": {
+    "zh": "辛辛那提大学硕士及博士学位论文",
+    "en": "University of Cincinnati Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于辛辛那提大学硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at the University of Cincinnati."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Cincinnati Graduate College ETD Page Order and Formatting Guidelines",
+    "url": "https://www.grad.uc.edu/student-life/etd/page-order.html"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "master"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "degree-date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Graduation date"
+      },
+      "setup": true
+    },
+    "credentials": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Previous degrees"
+      },
+      "description": "Separate previous degrees with semicolons."
+    },
+    "committee-chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "setup": true
+    },
+    "copyright-year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "setup": true
+    },
+    "copyright-page": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false,
+      "setup": true
+    },
+    "foreword": {
+      "type": "string",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      }
+    },
+    "illustrations-list": {
+      "type": "string",
+      "label": {
+        "zh": "插图清单",
+        "en": "List of illustrations"
+      }
+    },
+    "symbols": {
+      "type": "string",
+      "label": {
+        "zh": "符号清单",
+        "en": "List of symbols"
+      }
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "缩写清单",
+        "en": "List of abbreviations"
+      }
+    },
+    "glossary": {
+      "type": "string",
+      "label": {
+        "zh": "术语表",
+        "en": "Glossary"
+      }
+    },
+    "index": {
+      "type": "string",
+      "label": {
+        "zh": "索引",
+        "en": "Index"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee-chair",
+      "credentials",
+      "copyright-year"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "category": "thesis"
+}

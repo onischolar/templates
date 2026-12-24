@@ -1,0 +1,144 @@
+{
+  "id": "moe-humanities-general-project-review-draft",
+  "name": {
+    "zh": "教育部人文社会科学研究一般项目申请评审书正文",
+    "en": "MOE Humanities and Social Sciences General Project Application Draft"
+  },
+  "description": {
+    "zh": "适用于教育部人文社会科学研究一般项目申请评审书的正文和匿名 B 表。",
+    "en": "For the narrative and anonymous Form B of MOE humanities and social sciences general project applications."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "教育部人文社科管理平台 2026 年申请评审书",
+    "url": "https://sinoss.moe.edu.cn/indexAction%21to_articleView.action?articleId=2c90883c870710ab01870e31be4c1a23"
+  },
+  "slotOrder": [
+    "applicant-research",
+    "team-research",
+    "context",
+    "body",
+    "methods-plan",
+    "results",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "school_code",
+      "school",
+      "fill_date",
+      "member_tasks"
+    ],
+    "privateSlots": [
+      "applicant-research",
+      "team-research"
+    ]
+  },
+  "params": {
+    "project": {
+      "type": "string",
+      "default": "planning",
+      "label": {
+        "zh": "具名封面项目类别"
+      },
+      "options": [
+        "planning",
+        "youth"
+      ],
+      "optionLabels": {
+        "planning": {
+          "zh": "规划基金项目",
+          "en": "Planning Fund Project"
+        },
+        "youth": {
+          "zh": "青年基金项目",
+          "en": "Young Scholars Fund Project"
+        }
+      },
+      "setup": true
+    },
+    "discipline_range": {
+      "type": "string",
+      "label": {
+        "zh": "受理范围"
+      },
+      "setup": true
+    },
+    "school_code": {
+      "type": "string",
+      "label": {
+        "zh": "学校代码",
+        "en": "Institution code"
+      },
+      "setup": true,
+      "description": "实际学校代码"
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "所在学校",
+        "en": "Institution"
+      },
+      "setup": true,
+      "description": "所在学校（未填时取负责人工作单位）"
+    },
+    "fill_date": {
+      "type": "string",
+      "label": {
+        "zh": "申请日期",
+        "en": "Application date"
+      },
+      "setup": true,
+      "description": "实际申请日期"
+    },
+    "member_tasks": {
+      "type": "string",
+      "label": {
+        "zh": "成员分工",
+        "en": "Team roles"
+      },
+      "description": "成员分工（按成员顺序填写，用中文分号分隔）"
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "重点研究方向"
+      }
+    },
+    "subject_code": {
+      "type": "string",
+      "label": {
+        "zh": "学科代码和名称"
+      }
+    },
+    "research_type": {
+      "type": "string",
+      "label": {
+        "zh": "研究类别"
+      }
+    },
+    "end_date": {
+      "type": "string",
+      "label": {
+        "zh": "计划完成时间"
+      }
+    },
+    "result_type": {
+      "type": "string",
+      "label": {
+        "zh": "最终成果形式"
+      }
+    },
+    "requested_funding": {
+      "type": "string",
+      "label": {
+        "zh": "申请经费总额",
+        "en": "Total requested funding"
+      },
+      "description": "实际申请经费总额（单位：万元）"
+    }
+  }
+}

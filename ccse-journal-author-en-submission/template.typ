@@ -111,8 +111,9 @@
    }else{it}
    if ok(s("body")){s("body")}
    let bib=slots.at("bib_entries",default:())
-   if bib.len()>0{
+   if slots.bibliography not in (none,[],[ ]){
      back([References])
+     (slots.at("bib_manual", default: none))
      oni-bib-default(mode:"grid",entries:bib,hanging-indent:20pt,leading:2pt,entry-spacing:4pt)
    }
    if ok(s("notes")){back([Notes]);s("notes")}

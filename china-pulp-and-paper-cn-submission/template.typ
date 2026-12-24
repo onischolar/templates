@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  let named=not meta.is_blind
  let authors=if named {meta.authors}else{()}
@@ -109,13 +114,10 @@
  slots.body
  if has(s("appendix")) {s("appendix")}
  if named and has(s("acknowledgements")) {field("致谢：",s("acknowledgements"),z:9pt)}
- if slots-bib.len()>0 {
+ if has(s("bibliography")) {
   set text(size:12pt,top-edge:12pt,bottom-edge:0pt)
-  block(breakable:false,above:8pt,{
-   block(width:100%,below:7pt,align(center,tx([参考文献],z:14pt,face:song,bold:true)))
-   oni-bib-default(mode:"hanging",entries:slots-bib.slice(0,1),leading:5pt,entry-spacing:5pt,hanging-indent:20pt)
-  })
-  if slots-bib.len()>1 {oni-bib-default(mode:"hanging",entries:slots-bib.slice(1),leading:5pt,entry-spacing:5pt,hanging-indent:20pt)}
+  block(width:100%,above:8pt,below:7pt,sticky:true,align(center,tx([参考文献],z:14pt,face:song,bold:true)))
+  manual-and-structured-bib(slots,mode:"hanging",entries:slots-bib,leading:5pt,entry-spacing:5pt,hanging-indent:20pt)
  }
  let ending=(("作者简介：","author_biography"),("通信作者：","corresponding_biography_1"),("通信作者：","corresponding_biography_2"),("基金项目：","funding")).filter(((_,k))=>named and has(f(k)))
  if ending.len()>0 {

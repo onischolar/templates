@@ -1,0 +1,163 @@
+{
+  "id": "queens-university-graduate-thesis",
+  "name": {
+    "zh": "女王大学硕博学位论文",
+    "en": "Queen’s University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于女王大学硕士及博士学位论文。",
+    "en": "For master’s and doctoral manuscripts at Queen’s University."
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master",
+      "setup": true
+    },
+    "ai-use": {
+      "type": "string",
+      "label": {
+        "zh": "人工智能使用",
+        "en": "AI use"
+      },
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填写",
+          "en": "Not entered"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Used"
+        },
+        "no": {
+          "zh": "未使用",
+          "en": "Not used"
+        }
+      },
+      "default": "unspecified",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "submission-month": {
+      "type": "string",
+      "label": {
+        "zh": "提交月份",
+        "en": "Submission month"
+      },
+      "setup": true
+    },
+    "submission-year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "setup": true
+    },
+    "lay-abstract": {
+      "type": "string",
+      "label": {
+        "zh": "通俗摘要",
+        "en": "Lay abstract"
+      }
+    },
+    "sdg": {
+      "type": "string",
+      "label": {
+        "zh": "可持续发展目标",
+        "en": "SDG connections"
+      }
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Contributions"
+      }
+    },
+    "funding-disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "资助和利益冲突",
+        "en": "Funding and conflicts of interest"
+      }
+    },
+    "ai-disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "人工智能声明",
+        "en": "AI disclosure"
+      }
+    },
+    "bibliography-title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "Bibliography heading"
+      }
+    }
+  },
+  "lang": "en-CA",
+  "category": "thesis",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Queen’s University Graduate Thesis and Dissertation format guidelines",
+    "url": "https://www.queensu.ca/grad-postdoc/grad-studies/completion/thesis-formatting"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "contributions",
+      "funding-disclosure",
+      "ai-disclosure"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

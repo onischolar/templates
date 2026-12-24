@@ -161,8 +161,15 @@
   show figure: set block(spacing: 0.5 * pitch)
   show figure.caption: set text(size: 12pt, font: zh-sans)
   show figure.caption: set par(first-line-indent: 0pt, justify: false)
-  show table: it => block(width: 100%, breakable: true, stroke: (bottom: 1.5pt), it)
-  set table(stroke: (x,y)=>(top:if y==0 {1.5pt} else if y==1 {1pt} else {none}),
+  show table: it => {
+    let h=it.children.at(0,default:none)
+    if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
+      table(columns:it.columns,align:it.align,inset:it.inset,stroke:none,
+        table.header(table.hline(stroke:1.5pt),..h.children,table.hline(stroke:1pt)),
+        ..it.children.slice(1),table.hline(stroke:1.5pt))
+    }else{it}
+  }
+  set table(stroke: (x,y)=>(top:if y==0 {1.5pt} else {none},bottom:if y==0 {1pt} else {none}),
     columns: (1fr,), inset: (x:0.5em,y:0.35em), align: center + horizon)
   show table.cell: set par(first-line-indent: 0pt, justify: false)
   show math.equation.where(block: true): set block(spacing:0.5*pitch)
@@ -182,8 +189,19 @@
     let items = ()
     if appendix { counter(heading).update(0) }
     set heading(numbering:if appendix { (..ns)=>lead+ns.pos().map(str).join(".") } else { style })
-    for el in if doc.func()==[].func() {doc.children} else {(doc,)} {
-      if el.func()==heading and el.depth==1 {
+    let all=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
+    let k=all.position(root)
+    let all=if appendix {
+      if k==none {(heading([]),)+all}
+      else if k>0 {
+        let pre=all.slice(0,k)
+        let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+        anchor+(all.at(k),)+pre+all.slice(k+1)
+      }else{all}
+    }else{all}
+    for el in all {
+      if root(el) {
         compose(items)
         items=()
         counter(figure.where(kind:image)).update(0)

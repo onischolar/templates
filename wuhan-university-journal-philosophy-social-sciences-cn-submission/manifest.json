@@ -1,0 +1,126 @@
+{
+  "id": "wuhan-university-journal-philosophy-social-sciences-cn-submission",
+  "name": {
+    "zh": "《武汉大学学报（哲学社会科学版）》投稿稿",
+    "en": "Wuhan University Journal (Philosophy and Social Sciences) Submission"
+  },
+  "description": {
+    "zh": "适用于《武汉大学学报（哲学社会科学版）》中文学术论文投稿。",
+    "en": "For Chinese scholarly article submissions to Wuhan University Journal (Philosophy and Social Sciences)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%AD%A6%E6%B1%89%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E5%93%B2%E5%AD%A6%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E6%AD%A6%E6%B1%89%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E5%93%B2%E5%AD%A6%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "reference": {
+    "label": "《武汉大学学报（哲学社会科学版）》投稿及出版格式规范（2022-06-21）",
+    "url": "https://wujhss.whu.edu.cn/tgzn/qikanchubanguifan/2022-06-21/101.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际分类号。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "由编辑部确定后填写。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按编辑部要求填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "由编辑部确定后填写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实基金项目名称及编号；匿名稿隐藏。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写作者职称、单位、所在地、邮编等，匿名稿隐藏。"
+    },
+    "editor": {
+      "type": "string",
+      "label": {
+        "zh": "责任编辑",
+        "en": "Responsible editor"
+      },
+      "description": "由编辑部确定后填写。"
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名审稿",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "默认匿名；具名稿保留作者和基金等信息。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

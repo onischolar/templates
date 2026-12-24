@@ -34,7 +34,7 @@
     link(r.element.location(),r.element.body)
   } else {r}
   set math.equation(numbering:"(1)",number-align:right+bottom)
-  set table(stroke:(_,y)=>(top:if y <= 1 {.5pt}),inset:(x:4pt,y:3pt))
+  set table(stroke:(_,y)=>(top:if y == 0 {.5pt},bottom:if y == 0 {.5pt}),inset:(x:4pt,y:3pt))
   show table: t => align(center,block(breakable:true,stroke:(bottom:.5pt),{
     set text(size:9pt,top-edge:9pt)
     set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
@@ -95,9 +95,9 @@
     if not blind and "acknowledgements" in slots {band([Acknowledgement]);slots.acknowledgements}
     let competing=if blind {get("blind_competing_interest")} else {get("competing_interest",d:get("blind_competing_interest"))}
     if has(competing) {band([Declaration of competing interest]);par(competing)}
-    if slots.bib_entries.len() > 0 {
+    if slots.bibliography not in (none,[],[ ]) {
       band([References])
-      oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:28.35pt,leading:1.55pt,entry-spacing:1.55pt)
+      {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:28.35pt,leading:1.55pt,entry-spacing:1.55pt)}}
     }
     if "appendix" in slots {slots.appendix}
   }

@@ -8,9 +8,10 @@
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let get(k) = meta.at(k, default: "")
-  let aff(a) = a.at("affiliation", default: "")
-  let units = authors.map(aff).filter(x => x != "").dedup()
-  let nmark(a) = units.position(x => x == aff(a))
+  let aff(a) = a.affiliation_list.map(u=>u.name).filter(x=>x!="")
+  let units = authors.map(aff).flatten().dedup()
+  let registry = authors.map(a=>a.affiliation_list).flatten()
+  let shown-en(u)=registry.find(x=>x.name==u and x.at("name_en",default:"")!="")
   let header-line(x, en: false, size: 12pt, bold: false) = block(width: 100%, sticky: true, above: 4pt, below: 4pt, align(center, {
     set text(font: if en { latin-serif } else { cn }, size: size, weight: if bold { "bold" } else { "regular" })
     set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
@@ -21,13 +22,13 @@
     if people.len() > 0 {
       header-line(people.map(a => {
         let name = if en { a.name_en } else { a.name }
-        let i = nmark(a)
-        let unit-visible = i != none and (not en or people.any(b => aff(b) == aff(a) and b.at("affiliation_en", default: "") != ""))
-        [#name#if unit-visible { super(str(i+1)) }#if a.at("corresponding",default:false) { super("*") }]
+        let marks = aff(a).filter(u=>not en or shown-en(u)!=none).dedup().map(u=>str(units.position(x=>x==u)+1))
+        [#name#if marks.len()>0 { super(marks.join(",")) }#if a.at("corresponding",default:false) { super("*") }]
       }).join(if en { ", " } else { "，" }), en: en)
       let lines = ()
       for (i, u) in units.enumerate() {
-        let shown = if en { people.filter(a => aff(a) == u).map(a => a.at("affiliation_en",default:"")).find(s => s!="") } else { u }
+        let translated=shown-en(u)
+        let shown = if en { if translated==none { "" } else { translated.name_en } } else { u }
         if shown != none and shown != "" { lines.push([#str(i+1). #shown]) }
       }
       if lines.len() > 0 { header-line(if en { [(#lines.join("; "))] } else { [（#lines.join("；")）] }, en: en, size: 10.5pt) }
@@ -95,7 +96,7 @@
       let n = f.caption.counter.display(f.numbering)
       let media = parts.first()
       if media.func() == grid { journal-panels(media) } else { block(sticky: true, media) }
-      block(breakable: false, {
+      block(breakable:block.breakable, {
         cap([图 #n #f.caption.body])
         extra(parts.last(), false, n)
         extra(parts.last(), true, n)
@@ -157,7 +158,7 @@
     heading(numbering: none)[作者贡献声明]
     if "author-contributions" in slots { slots.at("author-contributions") } else { get("contributions") }
   }
-  if slots.bib_entries.len() > 0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(numbering: none)[参考文献]
     render-bib(slots.bibliography, size: 10.5pt, leading: 5.25pt, entry-spacing: 5.25pt, hanging-indent: 1em)
   }

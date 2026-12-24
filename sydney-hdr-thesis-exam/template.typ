@@ -109,6 +109,6 @@
   set page(numbering: "1")
   counter(page).update(1)
   slots.body
-  if "bibliography" in slots { sect("References", render-bib(slots.bibliography)) }
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) { sect("References", render-bib(slots.bibliography)) }
   if "appendix" in slots { sect("Appendices", slots.appendix) }
 }

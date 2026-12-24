@@ -27,24 +27,42 @@
     "funding_en": {
       "type": "string",
       "label": {
-        "zh": "与中文对应的英文基金项目全称及批准号",
+        "zh": "英文基金项目",
         "en": "Matching English funding bodies and grant numbers"
-      }
+      },
+      "description": "与中文对应的英文基金项目全称及批准号"
     },
     "biography": {
       "type": "string",
       "label": {
-        "zh": "作者简介与通讯作者联系方式（仅具名稿）",
+        "zh": "作者简介与通讯作者联系方式",
         "en": "Author bios and corresponding author details for the named manuscript"
-      }
+      },
+      "description": "作者简介与通讯作者联系方式（仅具名稿）"
     },
     "mode": {
       "type": "string",
       "default": "review",
       "label": {
-        "zh": "初投保持 review（匿名）；备稿可用 final（具名）",
-        "en": "Use review for anonymous initial manuscripts and final for the named revision"
-      }
+        "zh": "投稿模式",
+        "en": "Submission mode"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名核对稿",
+          "en": "Named preview"
+        }
+      },
+      "description": "默认匿名投稿；匿名审稿开关显式设置时优先于本选项。",
+      "setup": true
     }
   },
   "review": {

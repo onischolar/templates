@@ -1,0 +1,116 @@
+{
+  "id": "acta-ilocandia-en-submission",
+  "name": {
+    "zh": "ACTA ILOCANDIA 英文投稿稿件",
+    "en": "ACTA ILOCANDIA English Submission"
+  },
+  "description": {
+    "zh": "适用于 ACTA ILOCANDIA: The DMMMSU International Science and Innovative Technology Journal 英文投稿稿件。",
+    "en": "English submission for ACTA ILOCANDIA: The DMMMSU International Science and Innovative Technology Journal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Current submission guidelines and four official manuscript templates",
+    "url": "https://drej.dmmmsu.edu.ph/index.php/DOJ/about/submissions"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review article"
+        }
+      },
+      "setup": true
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "default": "",
+      "description": "Eight words or fewer; do not identify an author."
+    },
+    "running_author": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running author"
+      },
+      "default": "",
+      "description": "Shown only in the named manuscript."
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "default": "",
+      "description": "Exact name in the author list."
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "default": "",
+      "description": ""
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "default": "",
+      "description": "Actual declaration."
+    },
+    "blind_conflict": {
+      "type": "string",
+      "label": {
+        "zh": "匿名利益冲突",
+        "en": "Anonymised conflict of interest"
+      },
+      "default": "",
+      "description": "Actual anonymised declaration."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "running_author",
+      "corresponding",
+      "email",
+      "conflict"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

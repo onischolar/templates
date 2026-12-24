@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -126,9 +127,10 @@
  }else{s("body")}
  if ok(s("appendix")){block(sticky:true,q([附录],10.5pt,font:black,bold:true));s("appendix")}
  if not meta.is_blind and ok(s("acknowledgements")){row([致谢：],s("acknowledgements"))}
- if slots.bib_entries.len()>0{
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
   block(sticky:true,above:9pt,below:7.5pt,q([参考文献],14pt,font:black,bold:true))
   set text(font:song,size:9pt,top-edge:9pt,bottom-edge:0pt)
+  slots.at("bib_manual", default: none)
   oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:16pt,leading:6pt,entry-spacing:6pt)
  }
  if ok(m("title_en")) or ok(s("abstract-en")) or meta.keywords_en_list.len()>0{

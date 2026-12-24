@@ -1,14 +1,72 @@
 {
-  "id":"aip-revtex-numerical-preprint","name":{"zh":"AIP REVTeX 单栏研究论文初投稿","en":"AIP REVTeX Numerical Preprint Submission"},
-  "description":{"zh":"适用于《Journal of Applied Physics》等采用 AIP REVTeX 单栏顺序编码制版式的期刊研究论文初次投稿。","en":"For initial research article submissions to Journal of Applied Physics and other AIP journals using the single-column numbered REVTeX preprint format."},
-  "class":"article","category":"journal","lang":"en-US",
-  "reference":{"label":"AIP general author instructions and REVTeX 4.2 preprint","url":"https://pubs.aip.org/pages/author-instructions/"},
-  "citationStyle":"nature-no-et-al",
-  "params":{
-    "preprint_identifier":{"type":"string","label":{"zh":"预印本内部稿件编号（如有）","en":"Preprint manuscript identifier, if applicable"}},
-    "manuscript_date":{"type":"string","label":{"zh":"稿件日期（例如 18 December 2026）","en":"Manuscript date (for example 18 December 2026)"}},
-    "supplement_only":{"type":"boolean","default":false,"label":{"zh":"从同一原稿另存补充材料 PDF","en":"Export a separate supplementary materials PDF from the same source"}}
+  "id": "aip-revtex-numerical-preprint",
+  "name": {
+    "zh": "AIP REVTeX 单栏研究论文初投稿",
+    "en": "AIP REVTeX Numerical Preprint Submission"
   },
-  "review":{"privateFields":["preprint_identifier"],"privateSlots":["title-note","author-notes","acknowledgements","competing-interests","author-contributions"]},
-  "slotOrder":["title-note","author-notes","abstract","body","conclusion","supplementary-material","acknowledgements","competing-interests","ethics-approval","author-contributions","data-availability","appendix","bibliography","supplementary-content"]
+  "description": {
+    "zh": "适用于《Journal of Applied Physics》等采用 AIP REVTeX 单栏顺序编码制版式的期刊研究论文初次投稿。",
+    "en": "For initial research article submissions to Journal of Applied Physics and other AIP journals using the single-column numbered REVTeX preprint format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "AIP general author instructions and REVTeX 4.2 preprint",
+    "url": "https://pubs.aip.org/pages/author-instructions/"
+  },
+  "citationStyle": "nature-no-et-al",
+  "params": {
+    "preprint_identifier": {
+      "type": "string",
+      "label": {
+        "zh": "预印本内部稿件编号（如有）",
+        "en": "Preprint manuscript identifier, if applicable"
+      }
+    },
+    "manuscript_date": {
+      "type": "string",
+      "label": {
+        "zh": "稿件日期",
+        "en": "Manuscript date"
+      },
+      "description": "(for example 18 December 2026)"
+    },
+    "supplement_only": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "从同一原稿另存补充材料 PDF",
+        "en": "Export a separate supplementary materials PDF from the same source"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "preprint_identifier"
+    ],
+    "privateSlots": [
+      "title-note",
+      "author-notes",
+      "acknowledgements",
+      "competing-interests",
+      "author-contributions"
+    ]
+  },
+  "slotOrder": [
+    "title-note",
+    "author-notes",
+    "abstract",
+    "body",
+    "conclusion",
+    "supplementary-material",
+    "acknowledgements",
+    "competing-interests",
+    "ethics-approval",
+    "author-contributions",
+    "data-availability",
+    "appendix",
+    "bibliography",
+    "supplementary-content"
+  ]
 }

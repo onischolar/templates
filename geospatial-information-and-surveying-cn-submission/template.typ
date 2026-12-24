@@ -1,10 +1,11 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -46,7 +47,7 @@
       #text(font:if en {latin-serif}else{zh-sans},weight:"bold",title)#content
     ],font:if kw and en {latin-sans}else if en {latin-serif}else{zh-serif},sz:sz,g:16pt,lang:if en {"en"}else{"zh"}))
   }
-  set page(paper:"a4",margin:(x:10mm,y:20mm),header:none,footer:none)
+  set page(columns:2,paper:"a4",margin:(x:16mm,y:20mm),header:none,footer:none)
   set document(title:meta.title,author:aa.map(a=>a.name))
   set heading(numbering:"1.1.1")
   show heading:set block(sticky:true,above:7pt,below:3pt)
@@ -69,12 +70,23 @@
   }
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table): f=>context {
+    if f.placement==none and measure(f.body,width:300pt).height>210pt{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        {show block:set block(breakable:true);f.body}
+      })
+    }else{f}
+  }
   show figure.where(kind:image):set figure(supplement:[图])
   set figure.caption(separator:h(7.5pt))
   show figure.caption:set text(font:latin-serif.slice(0,2)+zh-serif,size:9pt)
   show figure.caption:set align(center)
   show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show figure.caption.where(kind:table):it=>block(sticky:true,it)
+  set columns(gutter:21.25pt)
+  place(top,scope:"parent",float:true,clearance:0pt,{
+    pad(x:-6mm,{
   if named and (full(val("doi")) or full(val("article_id"))) {
     let make(k,t)=if full(val(k)) {tx([#strong(t)#val(k)],sz:9pt,g:17pt)}
     v(8pt,weak:false)
@@ -84,10 +96,7 @@
   block(width:100%,sticky:true,above:4pt,below:23pt,inset:(left:26.55pt),
     tx(meta.title,sz:18pt,font:zh-sans,weight:"bold",g:25pt))
   byline()
-  if named and full(val("funding")) {
-    block(height:0pt,above:0pt,below:0pt,footnote(numbering:_=>[],[#text(font:zh-sans,weight:"bold",[项目资助：])#val("funding")]))
-    counter(footnote).update(0)
-  }
+
   if full(val("title_en")) {v(6pt);cen(tx(val("title_en"),sz:14pt,font:latin-serif,g:18pt,lang:"en"),space:4pt)}
   if full(val("title_en")) or "abstract-en" in slots or meta.keywords_en_list.len()>0 {byline(en:true)}
   if "abstract" in slots or "abstract-en" in slots or meta.keywords_list.len()+meta.keywords_en_list.len()>0 or full(val("clc")) or full(val("document_code")) {
@@ -101,14 +110,22 @@
       if meta.keywords_en_list.len()>0 {kv([Keywords: ],meta.keywords_en_list.join("; "),en:true,kw:true)}
     })
   }
-  pad(x:6mm,columns(2,gutter:21.25pt,{
+    })
+  })
+  if named and full(val("funding")){place(bottom,scope:"parent",float:true,clearance:8pt,block(width:100%,{
+   set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
+   set par(first-line-indent:0pt,leading:6.6pt,spacing:6.6pt,justify:false)
+   line(length:85pt,stroke:.45pt);v(4pt)
+   [#text(font:zh-sans,weight:"bold",[项目资助：])#val("funding")]
+  }))}
+ {
     show:tx.with(indent:21pt,just:true)
     slots.body
     if named and "acknowledgements" in slots {kv([致谢：],slots.acknowledgements)}
-    if slots.bib_entries.len()>0 {
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
       block(sticky:true,above:9pt,below:4pt,tx([参考文献],sz:10.5pt,font:zh-sans,weight:"bold"))
       set text(font:latin-serif.slice(0,2)+zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
-      oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:6.6pt,entry-spacing:6.6pt)
+      ({render-bib((slots.at("bib_manual", default: none)), leading:6.6pt, entry-spacing:6.6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:6.6pt,entry-spacing:6.6pt)}})
     }
     if "appendix" in slots {kv([附录：],slots.appendix,sz:10.5pt)}
     if named {
@@ -116,5 +133,5 @@
       kv([第一作者：],val("first_author_bio"))
       kv([通讯作者：],val("corresponding_author_bio"))
     }
-  }))
+  }
 }

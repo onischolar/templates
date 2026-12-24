@@ -1,10 +1,11 @@
+
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -81,13 +82,13 @@
   st("conflict_statement","Conflicts of Interest",private:true)
   st("ai_statement","AI Use Statement",private:true)
   let rr=slots.at("bib_entries",default:())
-  if rr.len()>0 or "bibliography" in slots{
+  if rr.len()>0 or slots.at("bibliography",default:none) not in (none,[],[ ]){
     head("References")
     block(width:100%,breakable:true,{
       set text(size:11pt,top-edge:11pt,bottom-edge:0pt)
       set par(leading:1.65pt,spacing:1.65pt)
+      slots.at("bib_manual", default: none)
       if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:.5in,leading:1.65pt,entry-spacing:1.65pt)}
-      else{slots.bibliography}
     })
   }
   if has(slots.at("appendix",default:none)){slots.appendix}

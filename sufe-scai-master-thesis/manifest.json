@@ -22,51 +22,60 @@
       "label": {
         "zh": "指导教师姓名及职称",
         "en": "Supervisor name and academic title"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "硕士专业全称",
         "en": "Graduate major"
-      }
+      },
+      "setup": true
     },
     "finish_date": {
       "type": "string",
       "label": {
-        "zh": "定稿日期（如 2027 年 5 月）",
+        "zh": "定稿日期",
         "en": "Finalization date, e.g. May 2027"
-      }
+      },
+      "setup": true,
+      "description": "定稿日期（如 2027 年 5 月）"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的原创性声明和版权使用授权书（单页 PDF）",
+        "zh": "原创性声明和版权使用授权书",
         "en": "Signed originality and copyright authorization form (one PDF page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的原创性声明和版权使用授权书（单页 PDF）"
     },
     "print_duplex": {
       "type": "boolean",
       "label": {
-        "zh": "打印版（封面和声明单面，正文从右页开始）",
-        "en": "Print version with single-sided cover and declaration and right-hand body opening"
+        "zh": "双面打印",
+        "en": "Duplex printing"
       },
-      "default": false
+      "default": false,
+      "setup": true,
+      "description": "打印版（封面和声明单面，正文从右页开始）"
     },
     "secrecy": {
       "type": "string",
       "label": {
-        "zh": "密级和保密期限（公开论文留空）",
+        "zh": "密级和保密期限",
         "en": "Classification and duration (leave blank for public theses)"
-      }
+      },
+      "description": "公开论文留空"
     }
   },
   "review": {

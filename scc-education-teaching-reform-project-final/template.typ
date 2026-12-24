@@ -32,7 +32,7 @@
   let rule(x)=box(width:x,height:.5pt,baseline:-1pt,fill:black)
   let covrow(a,x)=grid(columns:(101pt,1fr),align:(left,left),text(weight:"bold",a),if x=="" {rule(271pt)}else{block(width:271pt,below:0pt,above:0pt,stroke:(bottom:.45pt),safe(x,267pt))})
   set document(title:meta.title,author:authors.map(n))
-  set page(paper:"a4",margin:(top:72pt,bottom:72pt,left:90pt,right:90pt),footer-descent:0pt,footer:context align(center,text(font:zh-serif,size:12pt,numbering("1",counter(page).get().first()))))
+  set page(paper:"a4",margin:(top:72pt,bottom:72pt,left:90pt,right:90pt),footer-descent:40%,footer:context align(center,text(font:zh-serif,size:12pt,numbering("1",counter(page).get().first()))))
   set text(font:zh-fangsong,size:12pt,lang:"zh",top-edge:1em,bottom-edge:0pt,overhang:false)
   set par(leading:11.4pt,spacing:11.4pt)
   let dept=if private("department")!=""{private("department")}else{lead.at("affiliation_list",default:()).map(x=>x.name).join("；")}
@@ -109,7 +109,7 @@
   let content={
     s("body")
     s("conclusion")
-    if refs.len()>0 {render-bib(slots.bibliography)}
+    if slots.bibliography not in (none,[]) {render-bib(slots.bibliography)}
     s("attachments")
   }
   frame({

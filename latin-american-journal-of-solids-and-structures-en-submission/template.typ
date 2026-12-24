@@ -3,7 +3,7 @@
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     if it.placement == none {
-      block(above: 12pt, below: 12pt, breakable: false, it)
+      set block(above: 12pt, below: 12pt);it
     } else {
       set place(clearance: calc.max(12pt, place.clearance.to-absolute()))
       it
@@ -76,6 +76,16 @@
  set figure(gap:3pt)
  show figure.where(kind:table):set figure(supplement:[Table],gap:3pt)
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table):g=>{
+  let t=if g.body.func()==table{g.body}else if g.body.func()==[].func(){g.body.children.find(x=>x.func()==table)}else{none}
+  if t!=none and t.children.len()<=1+t.columns.len()*3{g}else{
+   block(width:100%,breakable:true,{
+    if g.caption!=none{block(sticky:true,above:0pt,below:g.gap,g.caption)}
+    show block:set block(breakable:true)
+    g.body
+   })
+  }
+ }
  show figure.where(kind:image):set figure(supplement:[Figure])
  show figure.caption:it=>p(align(center,f([#strong([#it.supplement #if it.numbering!=none{it.counter.display(it.numbering)}.]) #it.body],s:9.5pt)),z:if it.kind==table{0pt}else{12pt},k:it.kind==table)
  set table(fill:rgb("#F2F2F2"),stroke:0.35pt,inset:2pt)
@@ -97,10 +107,10 @@
  }
  if named{decl([Author’s Contributions:],"contributions")}
  decl([Data Availability:],if named{"data_availability"}else{"blind_data_availability"})
- if slots.bib_entries.len()>0{
+ if slots.bibliography not in (none,[],[ ]){
   mainhead([References])
   set text(size:9.5pt,top-edge:9.5pt)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:21.25pt,leading:2pt,entry-spacing:8pt)
+  {(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:21.25pt,leading:2pt,entry-spacing:8pt)}}
  }
  if yes(get("appendix")){
   if get("appendix_labels_provided")!=true{mainhead([Appendix])}

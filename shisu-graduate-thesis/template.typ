@@ -125,8 +125,8 @@
       {
         let es=slots.bib_entries
         let langs=es.map(e=>e.lang.split("-").first()).dedup()
-        if es.len()==0{render-bib(slots.bibliography,size:12pt,entry-spacing:0pt,leading:8pt)}
-        else{for lg in langs{render-bib(oni-bib-default(entries:es.filter(e=>e.lang.split("-").first()==lg)),size:12pt,entry-spacing:0pt,leading:8pt)}}
+        render-bib(slots.at("bib_manual", default: none),size:12pt,entry-spacing:0pt,leading:8pt)
+        {for lg in langs{render-bib(oni-bib-default(entries:es.filter(e=>e.lang.split("-").first()==lg)),size:12pt,entry-spacing:0pt,leading:8pt)}}
       })
   }
   let paras(txt)=for x in txt.split("\n"){if x!=""{par(x)}}

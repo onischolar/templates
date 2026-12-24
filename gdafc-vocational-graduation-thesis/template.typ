@@ -191,7 +191,7 @@
             }).at(-1,default:none)
             if f!=none and f.caption!=none{
               let n=counter(figure.where(kind:table)).at(f.location()).first()
-              mid(text(size:12pt,weight:"bold")[表#(n)　#(f.caption.body)（续表）])
+              mid(text(size:12pt,weight:"bold")[表#(n)　#(f.caption.body)（续表）]);v(4pt)
             }
           }
         }

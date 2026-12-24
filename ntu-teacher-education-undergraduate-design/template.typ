@@ -83,7 +83,7 @@
     })
   }
   let header=if blind{none}else{align(left,text([南通大学毕业设计],font:face,size:9pt))}
-  let folio(f)=context align(center,text(numbering(f,..counter(page).get()),font:latin-serif,size:10.5pt))
+  let folio(f)=context align(center,move(dy:6pt,text(numbering(f,..counter(page).get()),font:latin-serif,size:10.5pt)))
   let front(t)=heading(t,numbering:none,supplement:[ntu-front])
   show heading.where(supplement:[ntu-front]):x=>box(width:0pt,height:0pt)
   let bs=seq(slots.body)
@@ -139,7 +139,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let cont=table.cell(colspan:n,inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
-          align(right,text([续表 #nu],size:10.5pt))
+          block(inset:(bottom:5pt),align(right,text([续表 #nu],size:10.5pt)))
         })
         table(columns:(1fr,)*n,table.header(cont,table.hline(stroke:1.1pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.1pt))
@@ -170,10 +170,12 @@
     let s=seq(slots.appendix);let ii=indexes(s)
     if ii.len()==0{new();sec([附录 A]);group(s,"A")}
     else{for (v,k) in ii.enumerate(){
-      new();let n=numbering("A",v + 1);sec([附录 #n#h(1em)#s.at(k).body])
+      new();let n=numbering("A",v + 1);let intro=if v==0{s.slice(0,k)}else{()}
+
+      sec([附录 #n#h(1em)#s.at(k).body])
       counter(heading).update((v + 1,0))
       set heading(numbering:(..z)=>numbering("A.1",..z.pos()))
-      group(s.slice(k + 1,ii.at(v + 1,default:s.len())),n)
+      group(intro+s.slice(k + 1,ii.at(v + 1,default:s.len())),n)
     }}
   }
 }

@@ -132,10 +132,10 @@
       let head=it.children.at(0,default:none)
       if head!=none and head.func()==table.header and not it.children.any(x=>x.func()==table.hline or x.func()==table.footer){
         let loc=f.location()
-        let row=table.cell(x:0,colspan:it.columns.len(),inset:0pt,context if here().page()>loc.page(){
+        let row=table.cell(x:0,colspan:it.columns.len(),inset:0pt,context if here().page()>loc.page(){block(width:100%,inset:(bottom:5pt),{
           let n=locnum(counter(figure.where(kind:table)).at(loc).first(),loc)
           block(below:6pt,align(center,text([续表#n  #f.caption.body],font:song,size:10.5pt)))
-        })
+        })})
         table(columns:it.columns,align:center+horizon,inset:(x:5pt,y:4pt),stroke:none,
           table.header(row,table.hline(stroke:1.5pt),..head.children,table.hline(stroke:1pt)),
           ..it.children.slice(1),table.footer(table.hline(stroke:1.5pt)))
@@ -158,7 +158,8 @@
     }else if take{ai.push(node)}else{node}
   }
   let end(t,c)={new();heading(t,numbering:none);c}
-  if "bibliography" in slots{end([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:(10.5pt / 4),entry-spacing:0pt))}
+  let has(c)=if c in (none,[],[ ]){false}else if c.has("children"){c.children.any(has)}else if c.func() in (metadata,parbreak,(context []).func()){false}else if c.has("text"){c.text.match(regex("\\S"))!=none}else{true}
+  if slots.at("bib_entries",default:()).len()>0 or has(slots.at("bibliography",default:none)){end([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:(10.5pt / 4),entry-spacing:0pt))}
   if ai.len()>0 or g("ai_note")!=""{end([#ai-name],{
     if ai.len()>0{ai.join()}
     else{
@@ -173,7 +174,10 @@
   })}
   if "appendix" in slots{
     let a=0
-    let sec=kids(slots.appendix)
+    let sec=kids(slots.appendix);let k=sec.position(x=>x.func()==heading and x.depth==1);
+if k!=none{let p=sec.slice(0,k);let j=p.enumerate().filter(((_,v))=>v.func()==(context []).func()).map(v=>v.first()).last(default:none);
+let a=if j==none{()}else{(p.at(j),)};let intro=if j==none{p}else{p.slice(0,j)+p.slice(j+1)};
+sec=a+(sec.at(k),)+intro+sec.slice(k+1)}
     if not sec.any(x=>x.func()==heading and x.depth==1){
       new();a=1;counter(heading).update((a,));heading([附录A],numbering:none)
     }

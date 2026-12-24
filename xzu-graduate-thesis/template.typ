@@ -11,7 +11,7 @@
   let spec=(paper:"a4",margin:(x:31.8mm,y:25.4mm))
   let face=latin-serif+zh-serif
   let sans=latin-serif.slice(0,-2)+zh-sans
-  let kai=latin-serif+zh-kai
+  let kai=zh-kai
   let cen(c,n:12pt,f:face,w:"regular")=align(center,{
     set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:0pt)
     text([#c],font:f,size:n,weight:w,top-edge:1em,bottom-edge:0pt)
@@ -137,7 +137,7 @@
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and f.numbering!=none and not t.children.any(x=>x.func()==table.hline){
         let n=h.children.len()
-        let more=context if here().page()>f.location().page(){align(right,[续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))])}
+        let more=context if here().page()>f.location().page(){block(above:0pt,below:0pt,inset:(bottom:6pt),align(right,[续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))]))}
         table(columns:t.columns,table.header(table.cell(colspan:n,inset:0pt,more),table.hline(stroke:1.5pt),
           ..h.children,table.hline(stroke:1pt)),..t.children.slice(1),table.hline(stroke:1.5pt))
       }else{t}
@@ -163,14 +163,19 @@
   let parts(xs,app:false)={
     let j=0
     if app and not xs.any(chapter){chapter-cut();j=1;heading([附录 A],numbering:none)}
-    for x in xs{
+    let first=if app{xs.position(chapter)}else{none}
+    for (idx,x) in xs.enumerate(){
+      if first!=none and idx < first{continue}
       if chapter(x){
         if app or j>0{chapter-cut()}
         j+=1;reset()
         if app{
+          let prefix=if idx==first{xs.slice(0,idx)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           let tag=x.at("label",default:none)
           let h=heading([附录 #numbering("A",j)　#x.body],numbering:none)
           if tag==none{h}else{[#h#tag]}
+          {let label(n)=[#numbering("A",j)–#n];set figure(numbering:label);set math.equation(numbering:n=>[(#label(n))]);prefix.join()}
         }else{x}
       }else{
         let c=calc.max(1,j)

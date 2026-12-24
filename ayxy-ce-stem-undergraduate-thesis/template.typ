@@ -89,7 +89,7 @@
   set page(
     header:page-head,
     header-ascent:0pt,footer-descent:0pt,
-    footer:place(bottom,dy:-64pt,context block(width:100%,mid(txt(folio(here().page()),size:10.5pt)))))
+    footer:place(bottom,dy:-37pt,context block(width:100%,mid(txt(folio(here().page()),size:10.5pt)))))
   [#metadata(none)<ayxy-prelims>]
   let majorhead(x)=block(width:100%,above:0pt,below:24pt,sticky:true,mid(sans(x)))
   if has(s("abstract")){
@@ -130,7 +130,7 @@
     else if n.len()==1{[第 #txt(str(n.first()),size:16pt) 章#h(.5em)]}
     else{txt(numbering(nfmt,..n),size:if it.level==2{14pt}else{12pt})+h(.5em)}
   }}
-  if m("toc",d:true)!=false{
+  context if m("toc",d:true)!=false and query(heading).any(h=>h.outlined and h.level<=3){
     v(24pt)
     majorhead([目　录])
     {
@@ -165,7 +165,7 @@
   set figure.caption(separator:h(1em))
   show figure.caption:set text(font:zh-kai,size:12pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
-  set table(stroke:(x,y)=>(top:if y==0{1pt}else if y==1{.6pt}else{none}),align:center+horizon)
+  set table(stroke:(x,y)=>(top:if y==0{1pt}else{none},bottom:if y==0{.6pt}else{none}),align:center+horizon)
   show table:t=>block(breakable:true,stroke:(bottom:1pt),t)
   show table.cell:set text(size:10.5pt)
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)

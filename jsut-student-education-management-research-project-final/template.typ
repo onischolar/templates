@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -34,7 +34,7 @@
   let section(t,k,min,bib:false)= block(width:100%,inset:5.5pt,stroke:.55pt,above:0pt,below:0pt,breakable:true,{
     h(t)
     context {
-      let c={s(k);if bib and slots.bib_entries.len()>0 {render-bib(slots.bibliography)}}
+      let c={s(k);if bib and (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}}
       let z=measure(block(width:451pt,c)).height
       c
       if z < min {v(min - z)}

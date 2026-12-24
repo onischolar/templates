@@ -81,9 +81,9 @@
   if named and authors.len()>0{
     let bio=authors.map(a=>{
       let role=a.at("position",default:a.at("academic_title",default:a.at("professional_title",default:"")))
-      let aff=a.at("affiliation",default:"")
+      let aff=a.affiliation_list.map(u=>u.name).filter(x=>x!="").dedup().join("；")
       let email=a.at("email",default:"")
-      [#a.name#if a.at("corresponding",default:false){[（通讯作者）]}#if aff!=""{[，#aff]}#if role!=""{[，#role]}#if email!=""{[。电子邮箱：#link("mailto:"+email,email)]}]
+      [#a.name#if a.at("corresponding",default:false){[（通讯作者）]}#if aff!=none and aff!=""{[，#aff]}#if role!=""{[，#role]}#if email!=""{[。电子邮箱：#link("mailto:"+email,email)]}]
     })
     line-text([*作者简介：*#bio.join("；")],size:10.5pt,below:4pt)
   }
@@ -98,9 +98,9 @@
   slots.body
   if has("appendix"){line-text([附录],font:sans,weight:"bold",above:6pt,keep:true);slots.appendix}
   if named and has("acknowledgements"){line-text(slots.acknowledgements,size:10.5pt,above:6pt)}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     line-text([参考文献],font:sans,size:12pt,weight:"bold",above:6pt,below:4pt,keep:true)
     let refs=slots.bib_entries.enumerate().map(((i,e))=>e+(label:text(str(i+1)),))
-    render-bib(oni-bib-default(mode:"hanging",entries:refs),size:10.5pt,leading:5pt,entry-spacing:5pt)
+    render-bib(({render-bib(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:refs)}}),size:10.5pt,leading:5pt,entry-spacing:5pt)
   }
 }

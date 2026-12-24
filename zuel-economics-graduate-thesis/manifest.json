@@ -42,7 +42,8 @@
           "zh": "博士",
           "en": "Doctoral"
         }
-      }
+      },
+      "setup": true
     },
     "clc": {
       "type": "string",
@@ -68,79 +69,91 @@
     "confidentiality": {
       "type": "string",
       "label": {
-        "zh": "经审批的密级及保密年限",
-        "en": "Approved designation and confidentiality term"
-      }
+        "zh": "密级和保密年限",
+        "en": "Security classification and duration"
+      },
+      "description": "经审批的密级及保密年限"
     },
     "college": {
       "type": "string",
       "label": {
         "zh": "培养单位",
         "en": "Academic unit"
-      }
+      },
+      "setup": true
     },
     "supervisor": {
       "type": "string",
       "label": {
-        "zh": "导师姓名及职称；专业学位填校内导师",
-        "en": "Supervisor name and title, internal supervisor for a professional master’s degree"
-      }
+        "zh": "导师姓名及职称",
+        "en": "Supervisor and title"
+      },
+      "setup": true,
+      "description": "导师姓名及职称；专业学位填校内导师"
     },
     "external_supervisor": {
       "type": "string",
       "label": {
-        "zh": "校外导师，仅专业学位填写",
-        "en": "External supervisor, for a professional master’s degree"
-      }
+        "zh": "校外导师",
+        "en": "External supervisor"
+      },
+      "description": "校外导师，仅专业学位填写"
     },
     "discipline": {
       "type": "string",
       "label": {
         "zh": "学科门类；专业学位填写类别全称",
         "en": "Discipline or full category of professional degree"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业名称",
         "en": "Degree programme"
-      }
+      },
+      "setup": true
     },
     "research": {
       "type": "string",
       "label": {
         "zh": "研究方向",
         "en": "Research concentration"
-      }
+      },
+      "setup": true
     },
     "admission": {
       "type": "string",
       "label": {
         "zh": "以汉字填写入学年月",
         "en": "Enrollment year and month, in Chinese characters"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "以汉字填写成文年月日",
         "en": "Thesis date, in Chinese characters"
-      }
+      },
+      "setup": true
     },
     "title_en": {
       "type": "string",
       "label": {
         "zh": "外文题目",
         "en": "Title in English"
-      }
+      },
+      "setup": true
     },
     "author_en": {
       "type": "string",
       "label": {
         "zh": "外文姓名",
         "en": "Name in English"
-      }
+      },
+      "setup": true
     },
     "date_en": {
       "type": "string",
@@ -152,11 +165,11 @@
     "signed_forms": {
       "type": "string",
       "label": {
-        "zh": "上传签字后的原版独创性及授权声明 PDF（一页）",
-        "en": "Upload the original signed one-page originality and authorization declaration PDF"
+        "zh": "签署声明PDF",
+        "en": "Signed declarations PDF"
       },
       "kind": "asset-pdf",
-      "setup": true
+      "description": "上传签字后的原版独创性及授权声明 PDF（一页）"
     },
     "figure_list": {
       "type": "boolean",
@@ -203,6 +216,7 @@
     "introduction",
     "body",
     "conclusion",
+    "summary",
     "bibliography",
     "publications",
     "appendix",

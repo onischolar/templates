@@ -49,7 +49,7 @@
     set text(size:16pt)
     let cover-title=meta.title
     let title-parts=cover-title.clusters()
-    let split=if title-parts.len()>19{let m=calc.ceil(title-parts.len()/2);(title-parts.slice(0,m).join(),title-parts.slice(m).join())}
+    let split=if title-parts.len()>14{let m=calc.min(14,calc.ceil(title-parts.len()/2));(title-parts.slice(0,m).join(),title-parts.slice(m).join())}
       else{(cover-title,"")}
     align(center,block(width:114mm,grid(columns:(31mm,1fr),row-gutter:7pt,align:left+horizon,
       [题　　目：],line-field(strong(split.first())),[],line-field(strong(split.last())),
@@ -132,9 +132,9 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let c=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none and f.numbering!=none{
+        let c=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:9pt,w:"regular")
-        })
+        })})
         table(columns:(1fr,)*n,table.header(c,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
@@ -162,7 +162,11 @@
   }
   if "appendix" in slots{
     let extra=nodes(slots.appendix)
-    if extra.any(h1){
+    let k=extra.position(h1)
+    if k!=none{
+      let last=extra.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and extra.at(last).func()==(context []).func(){last}else{k}
+      extra=extra.slice(at,k)+(extra.at(k),)+extra.slice(0,at)+extra.slice(k+1)
       let ix=0
       for e in extra{
         if h1(e){
@@ -180,7 +184,7 @@
           e
         }
       }
-    }else{part([附录],slots.appendix)}
+    }else{part([附录],{counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);set figure(numbering:n=>"A-"+str(n));set heading(numbering:"A.1");slots.appendix})}
   }
   if not blind{part([致　谢],slots.at("acknowledgements",default:[]))}
   if p("back_cover_pdf")!=""{new();asset("back_cover_pdf")}

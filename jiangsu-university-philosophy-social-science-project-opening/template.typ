@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -86,7 +86,7 @@
     [*二、开题报告要点：*研究现状、目标、内容、方法、过程、分工、预期成果等，要求具体明确、可操作，限1000字。]
     parbreak()
     slots.at("body",default:[])
-    if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}
   }
   pane(414.7pt,535pt,report,sign:if blind {[]} else {[#text(font:zh-serif)[课题负责人签名：]#linebreak()#v(20pt)　　　年　月　日]},after:54pt,indent:226pt)
   if not blind {

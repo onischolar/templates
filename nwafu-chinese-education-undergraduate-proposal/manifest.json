@@ -1,0 +1,95 @@
+{
+  "id": "nwafu-chinese-education-undergraduate-proposal",
+  "name": {
+    "zh": "西北农林科技大学汉语国际教育本科毕业论文开题报告",
+    "en": "NWAFU Chinese International Education Undergraduate Thesis Proposal"
+  },
+  "description": {
+    "zh": "适用于西北农林科技大学语言文化学院汉语国际教育专业本科毕业论文开题报告。",
+    "en": "For undergraduate thesis proposals in Chinese International Education at Northwest A&F University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E8%A5%BF%E5%8C%97%E5%86%9C%E6%9E%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%EF%BC%88%E6%9C%AC%E7%A7%91%EF%BC%89/%E8%A5%BF%E5%8C%97%E5%86%9C%E6%9E%97%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%A6%EF%BC%88%E6%9C%AC%E7%A7%91%EF%BC%89.csl",
+  "reference": {
+    "label": "语言文化学院2027届本科毕业论文开题答辩通知·附件6-2",
+    "url": "https://fld.nwsuaf.edu.cn/tzgg/d8b90103599d454b9a02d6887ab0e182.htm"
+  },
+  "params": {
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "毕业届次，填四位公历年",
+        "en": "Graduating year"
+      },
+      "default": "2027",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "student_class": {
+      "type": "string",
+      "label": {
+        "zh": "年级班级",
+        "en": "Year and class"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "合作指导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "合作指导教师（选填）"
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "开题论证日期",
+        "en": "Proposal review date"
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "student_class",
+      "advisor",
+      "coadvisor",
+      "date"
+    ],
+    "privateSlots": [
+      "advisor-opinion",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "basis",
+    "research-objective",
+    "body",
+    "research-plan",
+    "expected-results",
+    "difficulties",
+    "risk-assessment",
+    "schedule",
+    "advisor-opinion",
+    "bibliography"
+  ]
+}

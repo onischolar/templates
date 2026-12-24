@@ -34,10 +34,11 @@
     "session": {
       "type": "string",
       "label": {
-        "zh": "届次（四位年份）",
+        "zh": "届次",
         "en": "Graduation cohort year"
       },
-      "setup": true
+      "setup": true,
+      "description": "届次（四位年份）"
     },
     "student_id": {
       "type": "string",
@@ -92,26 +93,25 @@
       "label": {
         "zh": "英文论文题目",
         "en": "English thesis title"
-      },
-      "setup": true
+      }
     },
     "statement_pdf": {
       "type": "string",
       "kind": "asset-pdf",
       "label": {
-        "zh": "已签署的声明及论文使用的授权 PDF（电子终稿）",
+        "zh": "原创性声明PDF",
         "en": "Signed declaration and usage authorization PDF"
       },
-      "setup": true
+      "description": "已签署的声明及论文使用的授权 PDF（电子终稿）"
     },
     "task_pdf": {
       "type": "string",
       "kind": "asset-pdf",
       "label": {
-        "zh": "已签署的毕业设计任务书 PDF（仅纸本归档按学院要求附入）",
+        "zh": "任务书PDF",
         "en": "Signed project task-sheet PDF for print archives"
       },
-      "setup": true
+      "description": "已签署的毕业设计任务书 PDF（仅纸本归档按学院要求附入）"
     },
     "duplex": {
       "type": "boolean",
@@ -125,20 +125,22 @@
     "kai_body": {
       "type": "boolean",
       "label": {
-        "zh": "中文正文采用楷体（默认宋体）",
+        "zh": "中文正文采用楷体",
         "en": "Use Kai for Chinese body text"
       },
       "default": false,
-      "setup": true
+      "setup": true,
+      "description": "中文正文采用楷体（默认宋体）"
     },
     "continuous_floats": {
       "type": "boolean",
       "label": {
-        "zh": "图、表、公式采用全文连续编号（默认分章）",
+        "zh": "图表公式连续编号",
         "en": "Number figures, tables, and equations continuously"
       },
       "default": false,
-      "setup": true
+      "setup": true,
+      "description": "图、表、公式采用全文连续编号（默认分章）"
     },
     "task_pages": {
       "type": "number",
@@ -146,8 +148,7 @@
         "zh": "纸本任务书的总页数",
         "en": "Number of task-sheet PDF pages"
       },
-      "default": 1,
-      "setup": true
+      "default": 1
     }
   }
 }

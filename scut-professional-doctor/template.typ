@@ -185,8 +185,7 @@
   show figure.caption: set text(size:10.5pt)
   show figure.caption: set par(first-line-indent:0pt,leading:2pt)
   show figure.where(kind:table): set figure.caption(position:top)
-  show table: set text(size:10.5pt)
-  show table: set par(first-line-indent:0pt)
+  show table: set text(size:10.5pt);show table: set par(first-line-indent:0pt)
   set table(stroke:none,align:center+horizon)
   show figure.where(kind:table): fig => {
     show table: t => {
@@ -194,7 +193,7 @@
       if h.func()==table.header and fig.numbering!=none and fig.caption!=none and not t.children.any(x=>x.func()==table.hline) {
         let cont=context if here().page()>fig.location().page() {
           let n=counter(figure.where(kind:table)).at(fig.location()).first()
-          centered([表 #numbering(fig.numbering,n) #fig.caption.body（续）],10.5pt,font:zh-serif)
+          block(width:100%,inset:(bottom:5pt),centered([表 #numbering(fig.numbering,n) #fig.caption.body（续）],10.5pt,font:zh-serif))
         }
         let units=if fig.caption==none {""}else{info(fig.caption.body).at("units",default:"")}
         let unitrow=if units=="" {()}else{(table.cell(colspan:t.columns.len(),align:right,inset:(right:4pt,top:2pt,bottom:2pt),[(#units)]),)}
@@ -211,8 +210,7 @@
     it
   }
   set footnote(numbering:n=>[注#n])
-  let is-end=g("endnotes")==true
-  let en-counter=counter("scut-endnote")
+  let is-end=g("endnotes")==true;let en-counter=counter("scut-endnote")
   show footnote.entry: note => if is-end {[]} else {note}
   show footnote: note => if not is-end {note} else {
     en-counter.step()
@@ -236,9 +234,13 @@
   }
   let body-section(c,b) = {pagebreak(weak:true);tick(c);v(9pt);heading(c,numbering:none);b}
   let layout(doc, app:false) = {
-    let humanity=g("humanities")==true and not app
-    let items=if doc.func()==[].func(){doc.children}else{(doc,)}
-    let lvl1(x)=x.func()==heading and x.depth==1 and x.at("outlined",default:true)
+    let humanity=g("humanities")==true and not app;let items=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let lvl1(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1 and x.at("outlined",default:true)
+    let k=if app{items.position(lvl1)}else{none}
+    if k!=none and k>0 {
+      let pre=items.slice(0,k);let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+      items=anchor+(items.at(k),)+pre+items.slice(k+1)
+    }
     let put(run,i) = {
       let f(n)=numbering("1-1",i,n)
       set heading(numbering:(..a)=>{
@@ -252,7 +254,7 @@
       set math.equation(numbering:n => [(#f(n))],supplement:[式])
       run.join()
     }
-    let run=();let i=0
+    let run=();let i=0;
     if not items.any(lvl1) and app { tick([附录 1]);heading(numbering:none,[附录 1]) }
     for x in items {
       if lvl1(x) {

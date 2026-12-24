@@ -1,18 +1,11 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
   let a=if meta.is_blind{()}else{meta.authors}
-  let aff=a.map(author=>{
-    let s=author.at("affiliation",default:"")
-    let list=meta.at("affiliations",default:())
-    let names=list.map(x=>x.name)
-    if s in names{s}else{
-      let first=names.sorted(key:x=>-x.len()).find(x=>s.starts-with(x+", ") or s.starts-with(x+"；") or s.starts-with(x+";"))
-      if first==none{s.split(regex("[;；]")).first()}else{first}
-    }
-  })
-  let unique=aff.filter(x=>x!="").dedup()
+  let aff=a.map(a=>{let us=a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup();us.slice(0,calc.min(1,us.len()))})
+  let unique=aff.flatten().dedup()
   let cn=zh-serif+latin-serif
   let c=counter("zhuangshi-endnote")
   let anchor(i)=label("zhuangshi-note-"+str(i))
@@ -69,7 +62,7 @@
     v(6pt)
     centered(a.enumerate().map(((i,x))=>{
       let unit=aff.at(i)
-      [#x.name#if unique.len()>1 and unit!=""{super(str(unique.position(y=>y==unit)+1))}]
+      [#x.name#if unique.len()>1 and unit.len()>0{super(unit.map(u=>str(unique.position(y=>y==u)+1)).join(","))}]
     }).join([　]))
     for (i,u) in unique.enumerate(){centered([#if unique.len()>1{[#(i+1) ]}#u],size:10.5pt)}
     let contacts=a.map(x=>x.at("email",default:"")).filter(x=>x!="").dedup()
@@ -114,10 +107,12 @@
       }
     }
   }
-  if "further-reading" in slots and slots.at("further-reading")!=[]{
+  let manual=slots.at("bib_manual", default: none)
+  if manual!=[] or ("further-reading" in slots and slots.at("further-reading")!=[]){
     heading(numbering:none,outlined:false)[参考文献]
     set text(size:10.5pt)
     set par(first-line-indent:0pt,hanging-indent:2em,leading:5.25pt,spacing:5.25pt)
-    slots.at("further-reading")
+    slots.at("further-reading",default:[])
+    manual
   }
 }

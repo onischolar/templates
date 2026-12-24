@@ -61,7 +61,7 @@
     }
   }
   let nodes(x)=if x.func()==[].func(){x.children}else{(x,)}
-  let chapter(x)=x.func()==heading and x.depth==1
+  let chapter(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
   let fol(p)=context mid(counter(page).display(p),n:9pt,font:latin-serif,pitch:14pt)
   let body=nodes(slots.body)
   let face=latin-serif+zh-serif
@@ -144,7 +144,7 @@
         let n=h.children.len()
         let more=context if here().page()>f.location().page(){
           let k=counter(figure.where(kind:table)).at(f.location()).first()
-          align(right,[续表 #numbering(f.numbering,k)])
+          block(inset:(bottom:5pt),width:100%,align(right,[续表 #numbering(f.numbering,k)]))
         }
         table(columns:t.columns,table.header(table.cell(colspan:n,inset:0pt,more),table.hline(stroke:1pt),
           ..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1pt))
@@ -196,7 +196,15 @@
   let back(t,c)={new();heading(t,numbering:none);c}
   let run(items,app:false)={
     let k=0
-    if app and not items.any(chapter){new();reset();k=1;heading([附录 A],numbering:none)}
+    let i=items.position(chapter)
+    let items=if app{
+      if i==none{(heading([]),)+items}
+      else if i>0{
+        let pre=items.slice(0,i)
+
+        (items.at(i),)+pre+items.slice(i+1)
+      }else{items}
+    }else{items}
     for x in items{
       if chapter(x){
         new();reset()

@@ -65,7 +65,7 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   s("body")
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and slots.at("bibliography",default:none) not in (none,[]){
     block(sticky:true,above:9pt,below:9pt,title([主要参考文献]));render-bib(s("bibliography"),size:10.5pt,leading:7.5pt,entry-spacing:7.5pt)
   }
   if has("appendix"){v(9pt);title([附录]);counter(heading).update(0);set heading(numbering:"A.1");s("appendix")}

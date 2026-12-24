@@ -34,7 +34,7 @@
     let lab=if c.numbering==none{[]}else{smallcaps([#c.supplement #c.counter.display(c.numbering)])}
     block(sticky:c.kind == table,width:100%,align(center,text(size:8pt,[#lab#if lab!=[]{if c.kind==table{[—]}else{[. ]}}#smallcaps(c.body)])))
   }
-  set table(stroke:(_,y)=>if y<=1{(top:.5pt)}else{none},inset:(x:3pt,y:3pt))
+  set table(stroke:(_,y)=>(top:if y==0{.5pt},bottom:if y==0{.5pt}),inset:(x:3pt,y:3pt))
   show table:set text(size:12pt)
   show table:t=>block(breakable:true,stroke:(bottom:.5pt),t)
   show raw.where(block:true):oni-raw-block
@@ -48,9 +48,9 @@
     if people.len()>0 and not supplemental{
       let author-line=people.map(a=>a.name).join(", ",last:if people.len()==2{" and "}else{", and "})
       let contacts=people.map(a=>{
-        let u=a.at("affiliation",default:"")
+        let u=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.at("name",default:"")}).filter(x=>x!="").dedup().join("; ")
         let e=a.at("email",default:"")
-        if u!="" or e!=""{[#a.name#if u!=""{[: #u]}#if e!=""{[ (#e)]}]}else{[]}
+        if u not in ("",none) or e!=""{[#a.name#if u not in ("",none){[: #u]}#if e!=""{[ (#e)]}]}else{[]}
       }).filter(x=>x!=[]).join("; ")
       let note=(if title_sheet{[]}else{contacts},slots.at("author-note",default:none),slots.at("acknowledgements",default:none),slots.at("funding",default:none)).filter(x=>x!=none and x!=[]).join(parbreak())
       v(8pt)
@@ -67,7 +67,7 @@
   if title_sheet {return}
   if supplemental {
     slots.at("supplement",default:slots.body)
-    if slots.bib_entries.len()>0 {
+    if slots.bibliography not in (none,[]){
       block(width:100%,above:13pt,below:13pt,sticky:true,align(center,smallcaps[References]))
       render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:2pt)
     }
@@ -101,6 +101,7 @@
   if start!=none and lower(body.at(start).body.at("text",default:""))=="introduction"{
     let tag=body.at(start).at("label",default:none)
     body.slice(0,start).join()
+    {show heading:_=>[];heading(depth:1,numbering:none,outlined:false,body.at(start).body)}
     if tag!=none{[#metadata(none)#tag]}
     let rest=body.slice(start+1)
     let boundary=rest.enumerate().find(((i,x))=>x.func()==parbreak and rest.slice(0,i).any(y=>y.has("text") and y.text.match(regex("\\S"))!=none))
@@ -134,7 +135,7 @@
       x
     }
   }
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
     block(width:100%,above:13pt,below:13pt,sticky:true,align(center,smallcaps[References]))
     render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:2pt)
   }

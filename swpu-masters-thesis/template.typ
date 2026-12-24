@@ -116,7 +116,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let r=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,w:"bold")
+          block(inset:(bottom:5pt),cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,w:"bold"))
         })
         table(columns:(1fr,)*n,table.header(r,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
@@ -157,6 +157,15 @@
   spread(body)
   if not blind and "acknowledgements" in slots{sec([致　谢],slots.acknowledgements)}
   if slots.bibliography!=none and slots.bibliography!=[]{sec([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:0pt))}
-  if "appendix" in slots{spread(nodes(slots.appendix),app:true)}
+  if "appendix" in slots{
+    let xs=nodes(slots.appendix)
+    let first=xs.position(is-chapter)
+    if first!=none and first>0{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      xs=(xs.at(first),)+intro+xs.slice(first+1)
+    }
+    spread(xs,app:true)
+  }
   if not blind and "publications" in slots{sec([攻读硕士学位期间发表的论文及科研成果],slots.publications)}
 }

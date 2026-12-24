@@ -94,7 +94,7 @@
   B[主要创新点],merge(5,first("innovations",95pt,stack(dir:ttb,spacing:5pt,R[1.],R[2.],R[3.],R[… ])),l:true),
   B[存在问题],merge(5,optional(59pt,slot("problems")),l:true))
  slot("body")
- if slots.bib_entries.len()>0{render-bib(slots.bibliography)}
+ if slots.at("bibliography",default:none) not in (none,[],[ ]){render-bib(slots.bibliography)}
  slot("appendix")
  pagebreak(weak:true)
  let sign(x)=pad(left:282pt,stack(dir:ttb,spacing:13pt,x,[年　　月　　日]))

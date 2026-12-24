@@ -40,16 +40,18 @@
     start!=none and loc.page()>=start.location().page()
   }
   let fmt(loc)=if on-body(loc){"1"}else{"I"}
-  let folio=context cen([－#counter(page).display(fmt(here()))－],n:12pt)
+  let filler(p)=not single and query(<neu-recto-end>).any(x=>x.location().page()==p - 1) and not query(<neu-recto-start>).any(x=>x.location().page()==p)
+  let folio=context if not filler(here().page()){cen([－#counter(page).display(fmt(here()))－],n:12pt)}
   show: oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:10pt,justify:true)
   leaf({
-    v(24pt);align(center,grid(columns:(37mm,18mm,35mm),align:center+horizon,
+    v(24pt)
+    if not anonymous{align(center,grid(columns:(37mm,18mm,35mm),align:center+horizon,
       image("neu_title.jpg",width:35mm,height:10mm,fit:"stretch"),
       image("neu_logo.jpg",width:16mm,height:16mm,fit:"stretch"),
-      cen([NORTHEASTERN\ UNIVERSITY],n:12pt,font:latin-serif,w:"bold")))
+      cen([NORTHEASTERN\ UNIVERSITY],n:12pt,font:latin-serif,w:"bold")))}else{v(16mm)}
     v(1fr);cen(deg,n:54pt,font:zh-serif,w:"bold")
     v(13pt);cen(degree-en,n:22pt,font:latin-serif)
     v(1fr)
@@ -109,7 +111,7 @@
     set par(first-line-indent:0pt,leading:5pt,spacing:0pt,justify:false)
     align(if l==1{center}else{left},block(above:(0pt,8pt,7pt,6pt).at(l - 1,default:6pt),below:(22pt,8pt,7pt,6pt).at(l - 1,default:6pt),sticky:true,it))
   }
-  let header=context {
+  let header=context if not filler(here().page()){
     let h=query(heading.where(level:1).before(here())).at(-1,default:none)
     let here-title=query(heading.where(level:1)).filter(x=>x.location().page()==here().page()).at(0,default:h)
     let title=if here-title==none{[]}else if here-title.numbering==none{here-title.body}else{
@@ -117,7 +119,11 @@
     }
     cen(title,n:10.5pt,font:zh-kai);line(length:100%,stroke:.8pt)
   }
-  let recto()=if single{pagebreak(weak:true)}else{pagebreak(weak:true,to:"odd")}
+  let recto()=if single{pagebreak(weak:true)}else{
+    [#metadata(none)<neu-recto-end>]
+    pagebreak(weak:true,to:"odd")
+    [#metadata(none)<neu-recto-start>]
+  }
   let title(t,c,listed:true)={
     recto();heading(t,numbering:none,outlined:listed);c
   }
@@ -205,10 +211,15 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if not xs.any(root){title([附　录],[]);reset()}
-    series(xs,appendix:true)
+    let first=xs.position(root)
+    if first==none{title([附　录],[]);reset();series(xs,appendix:true)}
+    else{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      series((xs.at(first),)+intro+xs.slice(first+1),appendix:true)
+    }
   }
-  if "acknowledgements" in slots or anonymous{title([致　谢],if anonymous{[]}else{slots.acknowledgements})}
+  if "acknowledgements" in slots{title([致　谢],if anonymous{[]}else{slots.acknowledgements})}
   if "publications" in slots or "biography" in slots or "achievements-blind" in slots{
     let t=if phd{[攻读博士学位期间取得的学术成果]}else{[攻读学位期间发表的论著、获奖情况及发明专利等项]}
     title(t,{

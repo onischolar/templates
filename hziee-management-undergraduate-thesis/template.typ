@@ -8,8 +8,8 @@
   let n=if meta.is_blind{()}else{meta.authors.map(x=>x.name)}
   let safe(k)=if meta.is_blind{""}else{g(k)}
   let sf=(..latin-serif,..zh-serif)
-  let hf=(..latin-serif,..zh-sans)
-  let kf=(..latin-serif,..zh-kai)
+  let hf=zh-strong
+  let kf=zh-kai
   let pp=(paper:"a4",margin:(left:40mm,right:20mm,top:30mm,bottom:20mm))
   let pb()=pagebreak(weak:true)
   let t(c,size:12pt,font:sf,b:false)=text(c,font:font,size:size,weight:if b{"bold"}else{"regular"})
@@ -93,7 +93,7 @@
     s("body")
   }
   if has("conclusion"){pb();heading([结　论],numbering:none);s("conclusion")}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and slots.at("bibliography",default:none) not in (none,[]){
     pb();heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:9.5pt,entry-spacing:9.5pt)
   }
   if not meta.is_blind and has("acknowledgements"){pb();heading([致　谢],numbering:none);s("acknowledgements")}

@@ -164,10 +164,12 @@
     }
     for node in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
       if node.func() == heading and node.at("depth", default: 1) == 1 and node.at("outlined", default: true) {
-        compose(pending, chapter)
+        let prefix=if appendix and chapter==0{pending}else{()}
+        if not appendix or chapter>0{compose(pending, chapter)}
         pending = ()
         chapter += 1
         pagebreak(weak: true)
+
         counter(figure.where(kind: image)).update(0)
         counter(figure.where(kind: table)).update(0)
         counter(math.equation).update(0)
@@ -175,6 +177,7 @@
         marker([#label #h(1em) #node.body])
         v(43.2pt)
         node
+        pending=prefix
       } else { pending.push(node) }
     }
     compose(pending, chapter)
@@ -193,7 +196,13 @@
   if slots.bibliography != none and slots.bibliography != [] {
     section([参考文献], render-bib(slots.bibliography, size: 10.5pt, leading: 5pt, entry-spacing: 5pt, hanging-indent: 1em))
   }
-  if "appendix" in slots { counter(heading).update(0); content(slots.appendix, appendix: true) }
+  if "appendix" in slots {
+    counter(heading).update(0)
+    let ap=slots.appendix
+    let xs=if ap.func()==[].func(){ap.children}else{(ap,)}
+    if xs.any(x=>x.func()==heading and x.at("depth",default:1)==1 and x.at("outlined",default:true)){content(ap,appendix:true)}
+    else{content(heading(depth:1,[])+ap,appendix:true)}
+  }
   finish
   if not meta.is_blind {
     import-form("task")

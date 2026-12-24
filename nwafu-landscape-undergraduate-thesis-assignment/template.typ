@@ -23,6 +23,7 @@
   show raw.where(block:true):oni-raw-block
   show figure:set align(center)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
+  let form(height)= {
   pad(left:5pt,text(plain([附表 2（指导教师和学生用）]),size:10.5pt))
   v(14pt)
   centerline(text([西北农林科技大学],size:16pt))
@@ -42,7 +43,7 @@
     #if has(s("abstract")) {text([摘要：#s("abstract")]);parbreak()}
     #if has(s("abstract-en")) {text([Abstract: #s("abstract-en")]);parbreak()}
     #s("body")
-  ],216pt)
+  ],height)
   frame([基本要求：],[
     #s("requirements")
     #if has(s("bibliography")) {centerline(plain([参考资料]));render-bib(s("bibliography"),size:10.5pt)}
@@ -58,5 +59,11 @@
         centerline([备注]),[ #plain([注：一式两份，指导教师、学生各一份，由指导教师填写。]) #if has(p("remarks")){parbreak();p("remarks")} ])
       #pad(left:15.7pt,grid(columns:(195pt,1fr),gutter:4pt,plain([指导教师签字：　　　　　　　　]),plain(if has(p("signed_date")){p("signed_date")}else{[　　年　　月　　日]})))
     ]
+  }
+  }
+  context {
+    let body-height=measure(s("body"),width:453.6pt).height
+    let extra=if body-height < 216pt {calc.max(0pt,measure(form(216pt),width:463.7pt).height - (842pt - 93.5pt - 57pt) + 3pt)}else{0pt}
+    form(calc.max(145pt,216pt - extra))
   }
 }

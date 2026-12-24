@@ -1,0 +1,199 @@
+{
+  "id": "university-of-north-texas-graduate-thesis",
+  "name": {
+    "zh": "北德克萨斯大学传统硕博学位论文",
+    "en": "University of North Texas Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于北德克萨斯大学传统硕博学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for traditional University of North Texas graduate theses and dissertations."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UNT Thesis and Dissertation Handbook",
+    "url": "https://www.unt.edu/graduate/files_images/etd-handbook.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "setup": true,
+      "default": "doctoral",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "paper": {
+      "type": "string",
+      "setup": true,
+      "default": "letter",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper"
+      },
+      "options": [
+        "letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "letter": {
+          "zh": "Letter",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "prior-degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已获学位",
+        "en": "Prior degree"
+      },
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "major-professor": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "导师",
+        "en": "Major professor"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Separate committee names with semicolons.",
+      "setup": true
+    },
+    "department-chair": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "系主任",
+        "en": "Department chair"
+      }
+    },
+    "dean": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      }
+    },
+    "vp-research": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "研究副校长",
+        "en": "VP for research"
+      }
+    },
+    "administration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "行政职称",
+        "en": "Administration"
+      }
+    },
+    "abbreviations": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "缩略语",
+        "en": "Abbreviations"
+      }
+    },
+    "symbols": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "符号",
+        "en": "Symbols"
+      }
+    },
+    "references-title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "书目标题",
+        "en": "References title"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "prior-degree",
+      "major-professor",
+      "committee",
+      "department-chair",
+      "dean",
+      "vp-research"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

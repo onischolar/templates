@@ -92,9 +92,9 @@
    if yes(get("acknowledgements")){get("acknowledgements")}
    if yes(get("funding")){get("funding")}
   }
-  if slots.bib_entries.len()>0{
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
    head([REFERENCES])
-   oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.55pt,entry-spacing:1.55pt)
+   slots.at("bib_manual", default: none);oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.55pt,entry-spacing:1.55pt)
   }
   if yes(get("appendix")){
    if get("appendix_labels_provided")!=true{head([APPENDIX])}

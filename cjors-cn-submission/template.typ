@@ -20,12 +20,7 @@
     fmt(x,n:n,f:f)
   })
   let registry=meta.at("affiliations",default:())
-  let known=registry.map(a=>if repr(a).starts-with("\""){a}else{a.at("name",default:"")}).filter(x=>x!="")
-  let split-units(x)=if x==""{()}else if x in known{(x,)}else{
-    let f=known.sorted(key:y=> -y.len()).find(y=>x.starts-with(y+", "))
-    if f==none{x.split("\n").filter(y=>y!="")}else{(f,)+split-units(x.slice(f.len()+2))}
-  }
-  let units-for(a)=split-units(a.at("affiliation",default:""))
+  let units-for(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(x=>x!="").dedup()
   let units=people.map(units-for).flatten().dedup()
   let labels(u)=if units.len()>1{str(units.position(x=>x==u)+1)+". "}else{""}
   let english(a)=a.at("name_en",default:"")
@@ -41,8 +36,8 @@
     let localized=units.map(u=>{
       if not e{labels(u)+u}else{
         let r=registry.find(a=>not repr(a).starts-with("\"") and a.at("name",default:"")==u)
-        let via=people.find(a=>units-for(a)==(u,) and a.at("affiliation_en",default:"")!="")
-        let y=if r!=none and r.at("name_en",default:"")!=""{r.name_en}else if via!=none{via.affiliation_en}else{""}
+        let via=people.map(a=>a.at("affiliation_list",default:())).flatten().find(v=>v.at("name",default:"")==u and v.at("name_en",default:"")!="")
+        let y=if r!=none and r.at("name_en",default:"")!=""{r.name_en}else if via!=none{via.name_en}else{""}
         if y==""{""}else{labels(u)+y}
       }
     }).filter(y=>y!="")

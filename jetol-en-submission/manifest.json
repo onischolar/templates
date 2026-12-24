@@ -1,0 +1,150 @@
+{
+  "id": "jetol-en-submission",
+  "name": {
+    "zh": "Journal of Educational Technology and Online Learning 投稿稿",
+    "en": "Journal of Educational Technology and Online Learning Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Educational Technology and Online Learning 的匿名英文投稿正文及独立署名页。",
+    "en": "Anonymous manuscript and separate title page for Journal of Educational Technology and Online Learning."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JETOL Author Guidelines and official submission templates, 2026-12-21",
+    "url": "https://dergipark.org.tr/en/pub/jetol/writing-rules"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出",
+        "en": "Output"
+      },
+      "default": "preview",
+      "options": [
+        "preview",
+        "manuscript",
+        "title-page"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "本地总览",
+          "en": "Local preview"
+        },
+        "manuscript": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "title-page": {
+          "zh": "署名页",
+          "en": "Title page"
+        }
+      },
+      "setup": true,
+      "description": "The local preview is not a submission file."
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Review Article",
+        "Book Review"
+      ],
+      "optionLabels": {
+        "Research Article": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "Review Article": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "Book Review": {
+          "zh": "书评",
+          "en": "Book Review"
+        }
+      }
+    },
+    "highlights": {
+      "type": "string",
+      "label": {
+        "zh": "亮点",
+        "en": "Highlights"
+      },
+      "description": "Enter three to five non-identifying highlights, one per line."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      }
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter department, affiliation and country."
+    },
+    "cover_ai": {
+      "type": "string",
+      "label": {
+        "zh": "署名页AI声明",
+        "en": "Title-page AI disclosure"
+      }
+    },
+    "social_media": {
+      "type": "string",
+      "label": {
+        "zh": "社媒账号",
+        "en": "Social media handles"
+      }
+    },
+    "author_orcids": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Enter one ORCID per line as Author name | ORCID, using the name exactly as in the author list."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "ai_declaration",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "correspondence_email",
+      "correspondence_address",
+      "cover_ai",
+      "social_media",
+      "author_orcids"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

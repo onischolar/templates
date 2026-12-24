@@ -1,0 +1,101 @@
+{
+  "id": "chinese-journal-of-ecology-cn-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "生态学杂志投稿论文",
+    "en": "Chinese Journal of Ecology Submission"
+  },
+  "description": {
+    "zh": "适用于《生态学杂志》研究报告、专论与综述、新方法与新技术、研究简报等中文投稿及具名修订稿。",
+    "en": "For Chinese research reports, reviews, methods and short papers submitted to Chinese Journal of Ecology, including anonymous manuscripts and named revisions."
+  },
+  "reference": {
+    "label": "《生态学杂志》论文模板（2026-12-03官网更新）及2026年11月修订投稿须知",
+    "url": "https://www.cje.net.cn/fileup/1000-4890/ITEM/20261203124231.docx"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E8%91%97%E8%80%85-%E5%87%BA%E7%89%88%E5%B9%B4%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E8%91%97%E8%80%85-%E5%87%BA%E7%89%88%E5%B9%B4%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "资助项目及编号；初次匿名投稿不显示身份相关信息。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      }
+    },
+    "accepted_date": {
+      "type": "string",
+      "label": {
+        "zh": "接受日期",
+        "en": "Accepted date"
+      }
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "姓名及电子邮箱；请同时在作者列表标记通信作者。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、性别、出生年、学位、职称、研究方向及邮箱；仅修订具名稿显示。"
+    },
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名初稿",
+          "en": "Anonymous initial manuscript"
+        },
+        "final": {
+          "zh": "具名修订稿",
+          "en": "Named revised manuscript"
+        }
+      },
+      "default": "review",
+      "setup": true,
+      "description": "初次投稿须匿名；软件匿名开关优先。具名修订时才显示作者信息、简介和资助。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "corresponding",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "nssfc-late-stage-project-application-narrative",
+  "name": {
+    "zh": "国家社会科学基金后期资助项目申请书正文",
+    "en": "National Social Science Fund Late-Stage Project Application Narrative"
+  },
+  "description": {
+    "zh": "适用于国家社会科学基金后期资助重点项目与一般项目的申报成果介绍。",
+    "en": "For the research-outcome narrative in a general or key National Social Science Fund late-stage funding application."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "全国哲学社会科学工作办公室2026年7月申报公告附件1",
+    "url": "https://www.nopss.gov.cn/n1/2026/0708/c431030-40756095.html"
+  },
+  "slotOrder": [
+    "body",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "institution",
+      "date_filled"
+    ],
+    "privateSlots": []
+  },
+  "params": {
+    "project_category": {
+      "type": "string",
+      "default": "general",
+      "label": {
+        "zh": "项目类别",
+        "en": "Project category"
+      },
+      "options": [
+        "general",
+        "key"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "一般项目",
+          "en": "General Project"
+        },
+        "key": {
+          "zh": "重点项目",
+          "en": "Key Project"
+        }
+      },
+      "setup": true,
+      "description": "项目类别（原表重点项目或一般项目）"
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科分类（一级学科）"
+      },
+      "setup": true
+    },
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "责任单位",
+        "en": "Responsible institution"
+      },
+      "setup": true,
+      "description": "责任单位（未填用申请人所列单位）"
+    },
+    "date_filled": {
+      "type": "string",
+      "label": {
+        "zh": "填表日期",
+        "en": "Form date"
+      },
+      "setup": true,
+      "description": "填表日期（按实际填表日）"
+    }
+  }
+}

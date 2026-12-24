@@ -95,7 +95,7 @@
   }
   let main=<bttc-main>
   let folio(p)=p - query(main).first().location().page() + 1
-  if m("toc",d:true)!=false and has(s("body")){
+  context if m("toc",d:true)!=false and query(heading).any(h=>h.outlined and h.level<=4){
     v(24pt)
     block(sticky:true,width:100%,below:28pt,mid(tx([目　录],z:16pt,f:sans)))
     {
@@ -151,6 +151,12 @@
   set math.equation(numbering:(n)=>[公式 #n],number-align:right+horizon)
   s("body")
   if has(s("bibliography")){br();labeled([参考文献]);render-bib(s("bibliography"),size:12pt,leading:bas,entry-spacing:bas)}
-  if has(s("appendix")){br();labeled([附　录]);s("appendix")}
+  if has(s("appendix")){
+    br();labeled([附　录]);{
+      set heading(numbering:none)
+      show heading:e=>[#metadata(e.location())<bttc-outline>#block(sticky:true,width:100%,above:12pt,below:8pt,flat(tx(e.body,z:if e.level==1{15pt}else{14pt},f:sans)))]
+      s("appendix")
+    }
+  }
   if not blind and has(s("acknowledgements")){br();labeled([致　谢]);s("acknowledgements")}
 }

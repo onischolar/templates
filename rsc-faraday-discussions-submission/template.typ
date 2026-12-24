@@ -4,7 +4,11 @@
   show: oni-academic-defaults
   let value(k) = meta.at(k, default: "")
   let auth = if meta.is_blind { () } else { meta.authors }
-  let units = auth.map(a => a.at("affiliation", default: "")).filter(u => u != "").dedup()
+  let au(a)={let raw=auth.map(b=>b.at("affiliation_list",default:())).flatten();
+a.at("affiliation_list",default:()).map(u=>{let key=u.at("name",default:"");
+let v=raw.find(x=>x.at("name",default:"")==key and x.at("name_en",default:"") not in ("",none));
+if v!=none{v.name_en}else{key}}).filter(v=>v not in ("",none)).dedup()}
+  let units = auth.map(au).flatten().dedup()
   let contacts = auth.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
   let mark = numbering.with("a")
   let journal = [Faraday Discussions]
@@ -30,8 +34,8 @@
   block(sticky: true, text(size: 14.5pt, weight: "bold", meta.title))
   if auth.len() > 0 {
     block(above: 9pt, text(size: 10pt, auth.map(a => {
-      let u = a.at("affiliation", default: "")
-      [#a.name#super((if a.at("corresponding", default: false) {"*"} else {""}) + if u == "" {""} else {mark(units.position(b => b == u) + 1)})]
+      let ids=au(a).map(u=>mark(units.position(b=>b==u)+1))
+      [#a.name#super((if a.at("corresponding", default: false) {"*"} else {""})+ids.join(","))]
     }).join([, ], last: [ and ])))
   }
   if "abstract" in slots { block(above: 44pt, below: 16pt, text(size: 8pt, slots.abstract)) }
@@ -53,6 +57,12 @@
   show heading: set par(justify: false)
   show figure.where(kind: image): set figure(supplement: [Fig.])
   show figure.where(kind: table): set figure.caption(position: top)
+  show figure.where(kind:table): f=>{
+    if f.caption!=none{block(width:100%,sticky:true,below:f.gap,align(left,f.caption))}
+    set align(center)
+    show block:set block(breakable:true)
+    f.body
+  }
   show figure.caption: set figure.caption(separator: h(0.5em))
   show figure.caption: set text(size: 8pt)
   show figure.caption: set align(left)

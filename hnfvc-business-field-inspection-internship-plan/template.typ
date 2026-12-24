@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -19,12 +20,12 @@
  let boxed(x)=block(width:100%,above:0pt,below:0pt,x)
  let dated=if get("issued_date",priv:true)=="" {[　年　月　日]}else{get("issued_date",priv:true)}
  boxed(align(center,text(font:zh-sans,size:22pt,weight:"bold",[河南林业职业学院教学实习计划表])))
- v(40pt)
+ v(20pt)
  boxed(align(center,[#get("year") 学年第 #get("term") 学期　 第#get("week")周　 #dated]))
- v(22pt)
+ v(10pt)
  boxed(grid(columns:(1fr,1fr,1.25fr),column-gutter:10pt,
   [学院　商务学院],[专业　#get("major",priv:true)],[班级　#get("student_class",priv:true)]))
- v(20pt)
+ v(10pt)
  let rows=get("plan_rows",priv:true).split("\n").filter(s=>s!="").map(s=>{
   let cells=s.split("｜")
   let used=if cells.len()>5 {cells.slice(0,5)+(cells.slice(5).join("｜"),)}else{cells}
@@ -65,26 +66,26 @@
    [日期],[星期],span(2,[实习项目]),[地点],[节次],[备注],
    ..schedule-cells.flatten())
  }
- v(18pt)
+ v(8pt)
  {
   set text(font:zh-kai,size:12pt,top-edge:12pt,bottom-edge:0pt)
-  set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
+  set par(first-line-indent:0pt,leading:7pt,spacing:7pt)
   note([#text(font:zh-sans,[注：])1.实习教师在每学期第三周前填好本表报各学院(部)；])
-  v(10pt)
+  v(2pt)
   note([2.本表一式二份，实习教师、学院(部)各存一份；])
-  v(10pt)
+  v(2pt)
   note([3.实习地点原则上要选在学校的实习基地内；])
-  v(10pt)
+  v(2pt)
   note([4.实习地点公交车能到达的原则上乘坐公交车。],sticky:true)
  }
- v(34pt)
+ v(9pt)
  note(sign)
- if slots.body!=[] or slots.bib_entries.len()>0 or "appendix" in slots {
+ if slots.body!=[] or (slots.bibliography not in (none,[])) or "appendix" in slots {
   pagebreak(weak:true)
   slots.body
-  if slots.bib_entries.len()>0 {
+  if (slots.bibliography not in (none,[])) {
    block(sticky:true,above:8pt,below:4pt,text(weight:"bold",[参考文献]))
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:9pt,entry-spacing:9pt)
+   render-bib(slots.at("bib_manual", default: none), leading: 9pt, entry-spacing: 9pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:9pt,entry-spacing:9pt)}
   }
   if "appendix" in slots {slots.appendix}
  }

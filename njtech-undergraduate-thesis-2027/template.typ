@@ -113,7 +113,7 @@
   counter(page).update(1)
   [#metadata(none)<njtech-body-marker>]
   show figure.where(kind:image):set figure(supplement:[图])
-  show figure.where(kind:image):f=>block(breakable:false,above:8pt,below:8pt,f)
+  show figure.where(kind:image):f=>block(above:8pt,below:8pt,f)
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set align(center)
@@ -130,7 +130,7 @@
       let head=t.children.at(0,default:none)
       if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let width=head.children.len()
-        let continuation=table.cell(colspan:width,inset:0pt,context if here().page()>f.location().page(){align(right,[续表 #mark])})
+        let continuation=table.cell(colspan:width,inset:0pt,context if here().page()>f.location().page(){block(width:100%,inset:(bottom:5pt),{align(right,[续表 #mark])})})
         block(breakable:true,table(columns:t.columns,align:t.align,
           table.header(continuation,table.hline(stroke:.8pt),..head.children,table.hline(stroke:.4pt)),
           ..t.children.slice(1),table.hline(stroke:.8pt)))
@@ -160,8 +160,14 @@
     pagebreak(weak:true)
     let items=slots.appendix.at("children",default:(slots.appendix,))
     let top(h)=h.func()==heading and h.depth==1
+    let k=items.position(top)
+    if k!=none{
+      let last=items.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and items.at(last).func()==(context []).func(){last}else{k}
+      items=items.slice(at,k)+(items.at(k),)+items.slice(0,at)+items.slice(k+1)
+    }
     let n=0
-    if not items.any(top){heading([附录],numbering:none)}
+    if k==none{heading([附录],numbering:none)}
     for el in items{
       if top(el){
         if n>0{pagebreak(weak:true)}

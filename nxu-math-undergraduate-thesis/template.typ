@@ -160,7 +160,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let cont=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          align(right,fmt([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:zh-sans))
+          block(width:100%,inset:(bottom:5pt),align(right,fmt([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:zh-sans)))
         })
         table(columns:(1fr,)*n,table.header(cont,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.6pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
@@ -186,7 +186,9 @@
     let s=node(slots.appendix);let i=indexes(s)
     if i.len()==0{new();sec([附录1]);group(s,"A")}
     else{
-      for (n,v) in i.enumerate(){new();sec([附录#(n + 1)：#s.at(v).body]);group(s.slice(v + 1,i.at(n + 1,default:s.len())),numbering("A",n + 1))}
+      for (n,v) in i.enumerate(){new();let prefix=if n==0{s.slice(0,v)}else{()};
+if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()};
+sec([附录#(n + 1)：#s.at(v).body]);group(prefix+s.slice(v + 1,i.at(n + 1,default:s.len())),numbering("A",n + 1))}
     }
   }
 }

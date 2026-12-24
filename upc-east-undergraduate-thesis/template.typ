@@ -128,7 +128,7 @@
       if a!=none and a.func()==table.header and not t.children.any(k=>k.func()==table.hline){
         let n=a.children.len()
         let cont=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          align(right,[续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))])
+          block(width:100%,inset:(bottom:5pt),align(right,[续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))]))
         })
         table(columns:t.columns,table.header(cont,table.hline(stroke:1pt),..a.children,table.hline(stroke:.55pt)),..t.children.slice(1),table.hline(stroke:1pt))
       }else{t}
@@ -168,7 +168,7 @@
   }
   run(slots.body)
   if not blind and "acknowledgements" in slots{special([致　谢],slots.acknowledgements,listed:true)}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[],[ ]){
     special([参考文献],render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:6pt,hanging-indent:2em),listed:true)
   }
   if "appendix" in slots{

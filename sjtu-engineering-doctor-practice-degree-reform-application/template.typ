@@ -94,7 +94,7 @@
     room(h,s(k))
   }
   context {
-    let exact=few and sections.all(((a,k))=>measure(block(width:450pt,s(k))).height < 28pt) and slots.bib_entries.len()==0
+    let exact=few and sections.all(((a,k))=>measure(block(width:450pt,s(k))).height < 28pt) and slots.at("bibliography",default:none) in (none,[])
     let outline(x)=pad(left:-26pt,right:-26pt,frame(x))
     if exact {
       outline({
@@ -108,7 +108,7 @@
       outline({
         block(sticky:true,below:8pt,strong(intro))
         for item in sections {entry(item,57pt)}
-        if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+        if slots.at("bibliography",default:none) not in (none,[]) {render-bib(slots.bibliography)}
       })
     }
   }
@@ -124,10 +124,10 @@
     table.header([序号],[经费开支科目],[金额（万元）],[序号],[经费开支科目],[金额（万元）]),
     ..range(4).map(i=>(minimum(25.9pt,str(i+1)),bills.at(i),safe(get(fund,i),73pt),str(i+5),bills.at(i+4),safe(get(fund,i+4),75pt))).flatten(),
     span(5,[合计]),safe(get(fund,8),66pt))}
-  header([五、项目负责人承诺])
+  block(breakable:false,{header([五、项目负责人承诺])
   frame({
     [我承诺对本申报书填写的各项内容的真实性负责，保证没有知识产权争议。如获准立项，我承诺遵守学校相关规定，按计划认真开展研究工作，取得预期研究成果，完成项目任务。]
     v(94pt)
     block(width:100%,breakable:false,align(right,stack(dir:ttb,spacing:8pt,[项目负责人：　　],[年　　月　　日])))
-  })
+  })})
 }

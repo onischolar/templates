@@ -98,7 +98,7 @@
       }),
     )}else{()}))
   if not meta.is_blind{v(8pt);t([备注：评定小组至少由3名本学科硕士研究生导师组成。],size:10.5pt)}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:6pt,entry-spacing:6pt)
   }
   if has("appendix"){heading([附页],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

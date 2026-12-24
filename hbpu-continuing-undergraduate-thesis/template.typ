@@ -71,7 +71,7 @@
   }
   set page(header-ascent:0pt,footer-descent:0pt,
     header:[#place(top,dy:45.6pt,block(width:100%,mid(cn(h-doc,size:10.5pt))))#place(top+left,dy:63.2pt,line(length:100%,stroke:0.5pt))],
-    footer:place(bottom,dy:-50.4pt,context{block(width:100%,mid(text(phase(here().page()),font:latin-serif,size:10.5pt)))})
+    footer:place(bottom,dy:-36pt,context{block(width:100%,mid(text(phase(here().page()),font:latin-serif,size:10.5pt)))})
   )
   mark(fm)
   let abs(k,l,label,key,anchor,english:false)={
@@ -168,7 +168,7 @@
   set figure.caption(separator:h(1em))
   show figure.caption:set text(size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
-  set table(align:center+horizon,stroke:(x,y)=>(top:if y==0{1.1pt}else if y==1{0.6pt}else{none}))
+  set table(align:center+horizon,stroke:(x,y)=>(top:if y==0{1.1pt},bottom:if y==0{.6pt}))
   show table:t=>block(breakable:true,stroke:(bottom:1.1pt),t)
   show table.cell:set text(size:10.5pt)
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)

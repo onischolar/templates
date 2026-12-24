@@ -90,10 +90,11 @@
  if present(slot("appendix")){H[附录];slot("appendix")}
  if named and present(slot("acknowledgements")){field("致谢：",slot("acknowledgements"))}
  if named{field("利益冲突声明 Statement of Conflict of Interests：",f("conflict"))}
- if slots.bib_entries.len()>0{
+ if slots.bibliography not in (none,[]){
   H[参考文献：]
   set par(leading:8pt,spacing:8pt,first-line-indent:0pt,hanging-indent:1em)
   let translations=if present(f("translated_refs")){f("translated_refs").split("\n")}else{()}
+  slots.at("bib_manual", default: none)
   for e in slots.bib_entries{
    block(width:100%,breakable:true,below:4pt,{
     if e.target!=none{[#metadata(none)#label(e.target)]}

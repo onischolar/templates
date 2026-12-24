@@ -1,0 +1,120 @@
+{
+  "id": "population-journal-cn-submission",
+  "name": {
+    "zh": "人口学刊 投稿论文",
+    "en": "Population Journal Submission"
+  },
+  "description": {
+    "zh": "适用于吉林大学主办《人口学刊》中文研究论文投稿，支持匿名稿和独立作者信息页。",
+    "en": "For Chinese research manuscripts submitted to Population Journal, including anonymous review and a separate author information page."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《人口学刊》官网投稿须知、2026年第3期征订/征稿启事及2026年第2期原刊首页",
+    "url": "https://rkxk.cbpt.cnki.net/EditorH3N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文标题对应。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "按《中国图书馆分类法》填写。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按编辑部要求填写，无则留空。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部确定后填写。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Date received"
+      },
+      "description": "编辑部确定后填写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "资助项目名称及编号，仅具名稿显示。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "作者姓名、出生年、性别、籍贯、单位及职称职务，仅具名稿显示。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "通讯地址、邮编、第一作者或通信作者联系电话，仅具名稿显示。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部确定后填写。"
+    },
+    "author_id": {
+      "type": "string",
+      "label": {
+        "zh": "身份证号",
+        "en": "Author identification number"
+      },
+      "description": "仅按编辑部要求选填第一作者或通信作者身份证号，匿名稿隐藏。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact",
+      "author_id"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

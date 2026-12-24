@@ -21,35 +21,41 @@
       "label": {
         "zh": "作者学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "title_en": {
       "type": "string",
       "label": {
         "zh": "英文题目",
         "en": "English title"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "导师姓名",
         "en": "Supervisor"
-      }
+      },
+      "setup": true
     },
     "advisor_title": {
       "type": "string",
       "label": {
         "zh": "导师职称",
         "en": "Supervisor title"
-      }
+      },
+      "setup": true
     },
     "discipline": {
       "type": "string",
       "label": {
-        "zh": "学科专业（学术学位按二级学科，专业学位按专业领域）",
+        "zh": "学科专业",
         "en": "Discipline or professional field"
-      }
+      },
+      "setup": true,
+      "description": "学科专业（学术学位按二级学科，专业学位按专业领域）"
     },
     "faculty": {
       "type": "string",
@@ -63,42 +69,48 @@
       "label": {
         "zh": "研究方向",
         "en": "Research area"
-      }
+      },
+      "setup": true
     },
     "research_dates": {
       "type": "string",
       "label": {
         "zh": "论文起止日期",
         "en": "Research dates"
-      }
+      },
+      "setup": true
     },
     "first_discipline": {
       "type": "string",
       "label": {
         "zh": "一级学科名称",
         "en": "First-level discipline"
-      }
+      },
+      "setup": true
     },
     "degree_name": {
       "type": "string",
       "label": {
         "zh": "申请学位名称",
         "en": "Degree sought"
-      }
+      },
+      "setup": true
     },
     "chair": {
       "type": "string",
       "label": {
-        "zh": "答辩委员会主席姓名（答辩后填）",
+        "zh": "答辩委员会主席姓名",
         "en": "Committee chair"
-      }
+      },
+      "description": "答辩后填"
     },
     "committee": {
       "type": "string",
       "label": {
-        "zh": "答辩委员会委员姓名（答辩后填）",
+        "zh": "答辩委员会委员姓名",
         "en": "Committee members"
-      }
+      },
+      "description": "答辩后填"
     },
     "defended": {
       "type": "string",
@@ -112,7 +124,8 @@
       "label": {
         "zh": "论文完成年月",
         "en": "Completion month and year"
-      }
+      },
+      "setup": true
     },
     "classification": {
       "type": "string",
@@ -124,37 +137,42 @@
     "confidentiality": {
       "type": "string",
       "label": {
-        "zh": "批准的密级及保密年限（公开留空）",
+        "zh": "批准的密级及保密年限",
         "en": "Approved confidentiality label and term"
-      }
+      },
+      "description": "公开留空"
     },
     "doctor": {
       "type": "boolean",
       "label": {
-        "zh": "博士学位（关闭为硕士）",
+        "zh": "博士学位",
         "en": "Doctoral degree (off for master’s)"
-      }
+      },
+      "description": "关闭为硕士"
     },
     "professional": {
       "type": "boolean",
       "label": {
-        "zh": "专业学位（关闭为学术学位）",
+        "zh": "专业学位",
         "en": "Professional degree (off for academic)"
-      }
+      },
+      "description": "关闭为学术学位"
     },
     "number_by_chapter": {
       "type": "boolean",
       "label": {
-        "zh": "按章编号图、表和公式（关闭为全文连续）",
+        "zh": "图表和公式按章编号",
         "en": "Number figures, tables and equations by chapter"
-      }
+      },
+      "description": "按章编号图、表和公式（关闭为全文连续）"
     },
     "print_duplex": {
       "type": "boolean",
       "label": {
-        "zh": "印刷时为摘要前的单面部分预留空白背面",
+        "zh": "双面印刷",
         "en": "Reserve blank versos for the single-sided front matter"
-      }
+      },
+      "description": "印刷时为摘要前的单面部分预留空白背面"
     },
     "spine": {
       "type": "boolean",
@@ -167,9 +185,10 @@
       "type": "string",
       "kind": "asset-pdf",
       "label": {
-        "zh": "已手签的原创性声明与授权书原页（单页 PDF）",
+        "zh": "原创性声明与授权书原页",
         "en": "Signed originality declaration and use authorization PDF (one page)"
-      }
+      },
+      "description": "已手签的原创性声明与授权书原页（单页 PDF）"
     }
   },
   "class": "thesis"

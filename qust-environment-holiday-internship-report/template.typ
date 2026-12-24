@@ -45,7 +45,7 @@
   if s("internship")!=none {heading(level:1)[实习内容];s("internship")}
   if s("body")!=none {slots.body}
   if s("summary")!=none {heading(level:1)[实习总结];s("summary")}
-  if slots.at("bib_entries",default:()).len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     heading(level:1,numbering:none)[参考文献]
     render-bib(slots.bibliography,size:10.5pt,leading:6pt,entry-spacing:6pt)
   }

@@ -21,17 +21,33 @@
       "type": "string",
       "default": "review",
       "label": {
-        "zh": "review 导出匿名论文，final 导出具名核对稿",
-        "en": "review for blind submission, final for a named preview"
-      }
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named draft"
+        }
+      },
+      "description": "兼容旧稿件设置；软件的匿名评审开关优先。"
     },
     "output_part": {
       "type": "string",
       "default": "article",
       "label": {
-        "zh": "article 为投稿正文，case 为独立案例研究贡献说明",
-        "en": "article for the main manuscript, case for the separate case research contribution"
-      }
+        "zh": "输出部分",
+        "en": "Output part"
+      },
+      "description": "article 为投稿正文，case 为独立案例研究贡献说明"
     }
   },
   "review": {

@@ -17,7 +17,7 @@
       else { value.split(regex("\s*[;；]\s*")).filter(u => u != "") }
     }
   }
-  let units-of(a) = split-units(a.at("affiliation", default: "")).dedup()
+  let units-of(a) = a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()
   let units = authors.map(units-of).flatten().dedup()
   let mark(a) = {
     let nums = units-of(a).map(u => str(units.position(x => x == u) + 1))
@@ -97,7 +97,7 @@
       heading(numbering: none)[致谢]
       slots.acknowledgements
     }
-    if slots.bib_entries.len() > 0 {
+    if slots.bibliography not in (none,[],[ ]) {
       heading(numbering: none)[参考文献]
       set par(justify: false)
       render-bib(slots.bibliography, size: 9pt, leading: 3.5pt, entry-spacing: 3.5pt, hanging-indent: 10pt)
@@ -115,8 +115,9 @@
           }).join(", ")
           centered(roman-text, face: latin-serif, size: 9pt)
         }
-        if field("affiliations_en") != "" {
-          let aff = field("affiliations_en").split("\n").filter(x => x != "").dedup()
+        let structured=units.map(u=>authors.map(a=>a.at("affiliation_list",default:()).filter(x=>x.name==u).map(x=>x.at("name_en",default:"")).find(x=>x!="")).find(x=>x not in (none,"")))
+        if structured.any(x=>x!=none) or field("affiliations_en")!="" {
+          let aff=if structured.any(x=>x!=none){structured.enumerate().map(((i,x))=>if x==none{field("affiliations_en").split("\n").at(i,default:"")}else{x})}else{field("affiliations_en").split("\n").filter(x=>x!="").dedup()}
           let text-aff = aff.enumerate().map(((i,u)) => if aff.len() > 1 { str(i + 1) + ". " + u } else { u })
           centered(text-aff.join("; "), face: latin-serif, size: 9pt)
         }

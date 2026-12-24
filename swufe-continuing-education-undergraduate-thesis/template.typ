@@ -166,6 +166,12 @@
   }
   if is-there("appendix"){
     br();let xs=nodes(slots.appendix)
+    let first=xs.position(root)
+    if first!=none and first>0{
+      let intro=xs.slice(0,first)
+      let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()}
+      xs=anchor+(xs.at(first),)+intro+xs.slice(first+1)
+    }
     if not xs.any(root){section([附录 A])}
     layout(xs,appendix:true)
   }

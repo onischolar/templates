@@ -1,11 +1,13 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let p(k)=if blind{""}else{g(k)}
   let authors=if blind{()}else{meta.authors}
-  let uni=authors.map(a=>a.at("affiliation",default:"")).filter(x=>x!="").dedup()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup()
+  let uni=authors.map(units-of).flatten().dedup()
+  let native-en(u)=authors.map(a=>a.at("affiliation_list",default:())).flatten().filter(x=>x.at("name",default:"")==u).map(x=>x.at("name_en",default:"")).filter(x=>x!=none and x!="").at(0,default:"")
   let provided=p("institution_rows").split("\n").filter(x=>x!="")
   let provided-en=p("institution_rows_en").split("\n")
   let uni-en=p("affiliations_en").split("\n")
@@ -22,18 +24,18 @@
     if centered{align(center,c)}else{c}
   })
   let people(en:false)=authors.enumerate().map(((i,a))=>{
-    let n=if en{nam.at(i,default:"")}else{a.name}
-    let affiliation=a.at("affiliation",default:"")
+    let n=if en{let custom=nam.at(i,default:"");if custom!=""{custom}else{a.at("name_en",default:"")}}else{a.name}
+    let affiliation=units-of(a)
     let idx=if manual{
       let effective=provided.map(x=>str(all.position(y=>y==x) + 1))
       let valid=range(1,provided.len() + 1).map(str)
       ac.at(i,default:"").replace("，",",").split(regex(" *, *")).filter(x=>x in valid).map(x=>effective.at(int(x) - 1)).dedup().join(",")
-    }else if uni.len()>1 and affiliation!=""{str(uni.position(x=>x==affiliation) + 1)}else{""}
+    }else if uni.len()>1 and affiliation.len()>0{affiliation.map(u=>str(uni.position(x=>x==u)+1)).join(",")}else{""}
     if n==""{[]}else{[#n#if idx!=""{super(idx)}]}
   }).filter(x=>x!=[]).join([, ])
   let units(en:false)={
     for (idx,a) in all.enumerate(){
-      let u=if not en{a}else if manual{provided-en.at(provided.position(x=>x==a),default:"")}else{uni-en.at(idx,default:"")}
+      let u=if not en{a}else if manual{provided-en.at(provided.position(x=>x==a),default:"")}else{let custom=uni-en.at(idx,default:"");if custom!=""{custom}else{native-en(a)}}
       if u!=""{row([(#if all.len()>1{[#(idx + 1). ]}#u)],step:15.3pt,face:if en{latin}else{cn},centered:true)}
     }
   }
@@ -133,11 +135,11 @@
   }
   show-section(bits)
   if not blind and "acknowledgements" in slots{heading([致谢],numbering:none);slots.acknowledgements}
-  let refs=slots.at("bib_entries",default:())
-  if refs.len()>0{
+  let refs=slots.at("bibliography",default:none)
+  if refs not in (none,[],[ ]){
     v(13pt);block(sticky:true,row([参 考 文 献],n:11.95pt,step:16pt,w:"bold",centered:true));v(7pt)
     set text(size:9pt)
-    oni-bib-default(entries:refs,leading:3.95pt,entry-spacing:3.1pt)
+    render-bib(refs,leading:3.95pt,entry-spacing:3.1pt)
   }
   if g("title_en")!="" or "abstract-en" in slots or meta.keywords_en_list.len()>0{
     v(20pt)

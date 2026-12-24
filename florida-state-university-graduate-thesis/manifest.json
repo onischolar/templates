@@ -1,0 +1,202 @@
+{
+  "id": "florida-state-university-graduate-thesis",
+  "name": {
+    "zh": "佛罗里达州立大学硕博学位论文",
+    "en": "Florida State University Thesis, Dissertation and Treatise"
+  },
+  "description": {
+    "zh": "适用于佛罗里达州立大学硕士论文、博士论文及博士音乐专题论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for Florida State University theses, dissertations and doctoral treatises."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Florida State University Graduate School Formatting Guidelines & Requirements",
+    "url": "https://gradschool.fsu.edu/current-students/thesis-treatise-and-dissertation/formatting-guidelines"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "default": "dissertation",
+      "options": [
+        "thesis",
+        "dissertation",
+        "treatise"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "treatise": {
+          "zh": "博士专题论文",
+          "en": "Treatise"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "defense_year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年份",
+        "en": "Defense year"
+      },
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      }
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "联合主席",
+        "en": "Committee co-chair"
+      }
+    },
+    "representative": {
+      "type": "string",
+      "label": {
+        "zh": "校方代表",
+        "en": "University representative"
+      }
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One name per line, in official committee order and without honorifics."
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright notice"
+      },
+      "default": false
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "double",
+      "setup": true
+    },
+    "contents": {
+      "type": "string",
+      "label": {
+        "zh": "目录层级",
+        "en": "Contents levels"
+      },
+      "options": [
+        "main",
+        "unnumbered",
+        "numbered"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "仅主标题",
+          "en": "Main headings only"
+        },
+        "unnumbered": {
+          "zh": "含不编号小标题",
+          "en": "Unnumbered subheadings"
+        },
+        "numbered": {
+          "zh": "含编号小标题",
+          "en": "Numbered subheadings"
+        }
+      },
+      "default": "main",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "defense_date",
+      "chair",
+      "cochair",
+      "representative",
+      "members"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

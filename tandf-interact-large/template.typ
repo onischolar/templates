@@ -21,7 +21,7 @@
     set par(leading:if double {9pt} else {2.8pt},spacing:if double {9pt} else {2.8pt},first-line-indent:0pt)
     pad(left:12pt,right:60pt,[#strong(lbl)#linebreak()#txt])
   })
-  let zip(a)=a.affiliation.split("; ").filter(v=>v!="")
+  let zip(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(v=>v!="").dedup()
   let affs=authors.map(zip).flatten().dedup()
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:(x:m,top:y,bottom:bottom),
@@ -80,17 +80,20 @@
   set table(inset:(x:4pt,y:2.5pt),stroke:(_,y)=>(top:if y<=1 {0.5pt}))
   show table: set text(size:8pt)
   show table: set par(leading:2.6pt,spacing:0pt,first-line-indent:0pt)
-  show table: it=>context {
+  let interact-table(it,floating:false)=context {
     let start=here(); let c=counter("interact-notes")
+    let initial=counter(footnote).at(start).first()
     align(center,block(breakable:true,stroke:(bottom:.5pt),{
-  show footnote: f=>context {c.step(); context {
+      set footnote(numbering:if floating {n=>numbering("a",calc.max(1,n - initial))} else {"1"})
+      show footnote: f=>context {c.step(); context {
         let n=numbering("a",c.get().first() - c.at(start).first())
         [#super(n)#metadata((start:start,loc:f.location(),n:n,body:f.body)) <interact-table-note>]
       }}
       it
     }))
-    for a in query(<interact-table-note>).filter(a=>a.value.start==start) {align(left,text(size:8pt)[#super(a.value.n)#h(.3em)#a.value.body])}
+    if not floating {for a in query(<interact-table-note>).filter(a=>a.value.start==start) {align(left,text(size:8pt)[#super(a.value.n)#h(.3em)#a.value.body])}}
   }
+  show figure.where(kind:table): f=>{show table: it=>interact-table(it,floating:f.scope=="parent" and f.placement!=none);f}
   set footnote.entry(separator:line(length:100%,stroke:0.25pt))
   let contact-number(_)=[]
   let footnum(loc)=context str(counter(footnote).at(loc).first() - query(selector(<interact-table-note>).before(loc)).len())

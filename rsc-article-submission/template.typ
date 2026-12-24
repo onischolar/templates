@@ -5,7 +5,8 @@
   let value(k) = meta.at(k, default: "")
   let journal = value("journal_name")
   let authors = if meta.is_blind { () } else { meta.authors }
-  let units = authors.map(a => a.at("affiliation", default: "")).filter(u => u != "").dedup()
+  let author-units(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
+  let units=authors.map(author-units).flatten().dedup()
   let corresponding = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
   let gap = 18.4pt
   let wide = 527pt
@@ -32,8 +33,7 @@
       block(sticky: true, below: 13pt, text(font: latin-sans, size: 14.3pt, weight: "bold", meta.title))
       if authors.len() > 0 {
         text(font: latin-sans, size: 10pt, authors.map(a => {
-          let u = a.at("affiliation", default: "")
-          let mark = if u == "" { "" } else { sn(units.position(x => x == u) + 1) }
+          let mark=author-units(a).map(u=>sn(units.position(x=>x==u)+1)).join(",")
           let star = if a.at("corresponding", default: false) { "*" } else { "" }
           [#a.name#super(star + mark)]
         }).join([, ], last: [ and ]))

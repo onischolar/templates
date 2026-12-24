@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -71,7 +71,7 @@
    #pad(x:5.4pt,top:5.4pt,block(width:100%,breakable:true)[
     #block(above:0pt,below:0pt,sticky:true,t([论文要点（作者填写）]))
     #slots.body
-    #if slots.bib_entries.len()>0 {block(sticky:true,[参考文献]);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)}
+    #if slots.at("bibliography",default:none) not in (none,[]) {block(sticky:true,[参考文献]);{ {set par(first-line-indent:0pt,leading:3.6pt,spacing:3.6pt);(slots.at("bib_manual", default: none))};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)}}}
     #if "appendix" in slots {slots.appendix}
    ])
    #v(172pt)

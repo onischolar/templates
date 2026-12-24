@@ -1,0 +1,124 @@
+{
+  "id": "jurnal-ecopsy-en-submission",
+  "name": {
+    "zh": "Jurnal Ecopsy 英文投稿模板",
+    "en": "Jurnal Ecopsy English Submission"
+  },
+  "description": {
+    "zh": "适用于 Jurnal Ecopsy 英文研究稿件。",
+    "en": "English research submissions to Jurnal Ecopsy."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Jurnal Ecopsy Submission Guidelines",
+    "url": "https://ppjp.ulm.ac.id/journal/index.php/ecopsy/about/submissions"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "setup": true,
+      "default": "preview",
+      "label": {
+        "zh": "稿件输出",
+        "en": "Manuscript output"
+      },
+      "options": [
+        "preview",
+        "review",
+        "title-page"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整预览",
+          "en": "Complete preview"
+        },
+        "review": {
+          "zh": "匿名稿",
+          "en": "Anonymous manuscript"
+        },
+        "title-page": {
+          "zh": "作者页",
+          "en": "Title page"
+        }
+      }
+    },
+    "title_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "印尼语题名",
+        "en": "Indonesian title"
+      }
+    },
+    "abstract_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "印尼语摘要",
+        "en": "Indonesian abstract"
+      }
+    },
+    "keywords_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "印尼语关键词",
+        "en": "Indonesian keywords"
+      }
+    },
+    "corresponding_author": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      }
+    },
+    "email": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email"
+      }
+    },
+    "phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "电话",
+        "en": "Phone"
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      }
+    },
+    "blind_declarations": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "匿名声明",
+        "en": "Anonymous declarations"
+      },
+      "description": "Do not include names or other identifying information."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "email",
+      "phone"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

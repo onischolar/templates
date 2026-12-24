@@ -1,15 +1,64 @@
 {
- "id":"nju-undergraduate-exchange-summary",
- "name":{"zh":"南京大学本科校际交流总结","en":"Nanjing University Undergraduate Exchange Summary"},
- "description":{"zh":"适用于南京大学本科生完成校际交换学习后提交的中文《交流总结》。"},
- "class":"article","category":"coursework","lang":"zh-CN","status":"draft","version":"1.0.0",
- "citationStyle":"gb-t-7714-2015-numeric",
- "reference":{"label":"南京大学国际化工作处学生交流办公室《交流期结束须知》","url":"https://stuex.nju.edu.cn/2575/list.htm"},
- "slotOrder":["body","bibliography"],
- "params":{
-   "host_school":{"type":"string","label":{"zh":"实际交换学校（如需在题下注明）"}},
-   "exchange_period":{"type":"string","label":{"zh":"实际交换起止时间（选填）"}},
-   "student_id":{"type":"string","label":{"zh":"学号仅用于给校方命名文件，不显示在正文"}}
- },
- "review":{"privateFields":["author","authors","student_id","host_school","exchange_period"],"privateSlots":["acknowledgements","funding","declaration"]}
+  "id": "nju-undergraduate-exchange-summary",
+  "name": {
+    "zh": "南京大学本科校际交流总结",
+    "en": "Nanjing University Undergraduate Exchange Summary"
+  },
+  "description": {
+    "zh": "适用于南京大学本科生完成校际交换学习后提交的中文《交流总结》。",
+    "en": "For Chinese-language exchange summaries submitted after undergraduate inter-university exchange at Nanjing University."
+  },
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "status": "draft",
+  "version": "1.0.0",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南京大学国际化工作处学生交流办公室《交流期结束须知》",
+    "url": "https://stuex.nju.edu.cn/2575/list.htm"
+  },
+  "slotOrder": [
+    "body",
+    "bibliography"
+  ],
+  "params": {
+    "host_school": {
+      "type": "string",
+      "label": {
+        "zh": "交换学校",
+        "en": "Host university"
+      },
+      "description": "如需在题下注明，填写实际交换学校。"
+    },
+    "exchange_period": {
+      "type": "string",
+      "label": {
+        "zh": "交换时间",
+        "en": "Exchange period"
+      },
+      "description": "填写实际交换起止时间，选填。"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号仅用于给校方命名文件"
+      },
+      "description": "学号仅用于给校方命名文件，不显示在正文"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author",
+      "authors",
+      "student_id",
+      "host_school",
+      "exchange_period"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "declaration"
+    ]
+  }
 }

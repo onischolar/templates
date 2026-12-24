@@ -1,0 +1,96 @@
+{
+  "id": "financial-economics-research-cn-submission",
+  "name": {
+    "zh": "金融经济学研究 投稿论文",
+    "en": "Financial Economics Research Submission"
+  },
+  "description": {
+    "zh": "适用于《金融经济学研究》学术论文，包含独立作者信息页和匿名正文。",
+    "en": "For research manuscripts submitted to Financial Economics Research, with a separate author information page and anonymous text."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "reference": {
+    "label": "《金融经济学研究》现行投稿须知及2024-09-30投稿模板入口",
+    "url": "https://jiro.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文标题一致。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "按《中国图书馆分类法》填写，若需。"
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填通讯作者姓名与电子邮箱，仅具名信息页显示。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "各作者通讯地址、邮编、手机号码等，仅信息页显示。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "资助项目名称、编号，仅具名信息页显示。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "按作者顺序填写性别、学位、职称、研究方向等；仅信息页显示。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "编辑部指定后填写，不填不印。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_author",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ]
+}

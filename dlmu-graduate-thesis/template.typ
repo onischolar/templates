@@ -173,7 +173,7 @@
     slots.body
   }
   if "conclusion" in slots { part([结论与展望], slots.conclusion) }
-  if slots.bib_entries.len() > 0 { part([参考文献], render-bib(slots.bibliography, size: 10.5pt, leading: 5pt, entry-spacing: 5pt, hanging-indent: 2em)) }
+  if slots.bibliography not in (none,[],[ ]) { part([参考文献], render-bib(slots.bibliography, size: 10.5pt, leading: 5pt, entry-spacing: 5pt, hanging-indent: 2em)) }
   if "appendix" in slots {
     counter(figure.where(kind: image)).update(0)
     counter(figure.where(kind: table)).update(0)

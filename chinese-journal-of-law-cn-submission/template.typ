@@ -1,0 +1,116 @@
+#import "/__oni__/prelude.typ": *
+
+#let oni-template(meta:(:),slots:(:))={
+  show: oni-academic-defaults
+  let g(k)=meta.at(k,default:"")
+  let s(k)=slots.at(k,default:[])
+  let has(k)=s(k) not in (none,[])
+  let authors=if meta.is_blind{()}else{meta.authors}
+  let size=11.74pt
+  let pitch=18.2pt
+  let lead=pitch - size
+  set document(title:meta.title,author:authors.map(a=>a.name))
+  set page(width:216mm,height:291mm,margin:(inside:31mm,outside:25mm,top:27mm,bottom:24mm),
+    binding:left,numbering:"1",footer:context align(if calc.odd(here().page()){right}else{left},
+      text(size:9pt,"· " + str(counter(page).get().first()) + " ·")))
+  set text(font:zh-serif,size:size,lang:"zh",top-edge:size,bottom-edge:0pt)
+  set par(first-line-indent:(amount:2em,all:true),leading:lead,spacing:lead,justify:true)
+  let nfmt(..n)={
+    let p=n.pos()
+    let i=p.last()
+    if p.len()==1{[#numbering("一",i)、]}
+    else if p.len()==2{[（#numbering("一",i)）]}
+    else if p.len()==3{[#i. ]}
+    else{[（#i）]}
+  }
+  set heading(numbering:nfmt)
+  show heading:h=>context{
+    let special=h.level==1 and h.body in ([引言],[引 言],[引　言],[结语],[结 语],[结　语])
+    let n=if h.numbering==none or special{[]}else{
+      let counts=counter(heading).at(h.location())
+      let omitted=query(heading.where(level:1).before(h.location())).filter(x=>
+        x.numbering!=none and x.body in ([引言],[引 言],[引　言],[结语],[结 语],[结　语])
+      ).len()
+      if counts.len()>0 and omitted>0{counts.at(0)=calc.max(1,counts.first()-omitted)}
+      nfmt(..counts)
+    }
+    block(width:100%,sticky:true,above:pitch,below:lead,{
+      set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
+      align(if h.level==1{center}else{left},pad(left:if h.level==1{0pt}else{2em},
+        text(font:zh-serif,size:if h.level==1{14.75pt}else{size},[#n#h.body])))
+    })
+  }
+  let cite-targets=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
+  show link:l=>if l.dest in cite-targets{l.body}else{l}
+  set footnote(numbering:"1")
+  set footnote.entry(separator:line(length:40%,stroke:.4pt),gap:3pt,clearance:10pt)
+  show footnote.entry:set text(font:zh-serif,size:8.73pt,top-edge:8.73pt,bottom-edge:0pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:4.6pt,spacing:4.6pt)
+  let full(c,font:zh-serif,size:size,weight:"regular",where:left,gap:lead)=block(
+    width:100%,above:gap,below:gap,align(where,{
+      set text(font:font,size:size,weight:weight,top-edge:size,bottom-edge:0pt)
+      set par(first-line-indent:0pt,leading:calc.max(4pt,pitch - size),spacing:lead,justify:where==left)
+      c
+    })
+  )
+  let double-rule()={
+    line(length:100%,stroke:.35pt)
+    v(1.2pt)
+    line(length:100%,stroke:.35pt)
+  }
+  block(width:100%,above:8pt,below:pitch,pad(left:1em,
+    full(meta.title,size:22.55pt,gap:10pt)))
+  let notes=if meta.is_blind{()}else{(
+    if g("author_bio")!=""{g("author_bio")},
+    if g("author_bio")=="" and authors.len()>0{
+      let units=authors.map(a=>a.affiliation_list.map(u=>u.name)).flatten().filter(n=>n not in (none,"")).dedup()
+      if units.len()>0{units.join("；")}
+    },
+    if g("funding")!=""{g("funding")},
+    if has("acknowledgements"){s("acknowledgements")},
+  ).filter(x=>x!=none)}
+  if authors.len()>0{
+    full([#authors.map(a=>a.name).join("　")#if notes.len()>0{
+      footnote(numbering:_=>"*",notes.join(linebreak()))
+    }],font:zh-kai,size:12pt,where:right,gap:lead)
+  }else if notes.len()>0{footnote(numbering:_=>"*",notes.join(linebreak()))}
+  if notes.len()>0{counter(footnote).update(0)}
+  if has("abstract") or meta.keywords_list.len()>0{
+    block(width:100%,inset:(x:2em),above:pitch,below:pitch,{
+      double-rule()
+      v(6pt)
+      set text(font:zh-kai,size:size,top-edge:size,bottom-edge:0pt)
+      set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:true)
+      if has("abstract"){[#text(font:zh-sans)[内容提要：]#s("abstract")];parbreak()}
+      if meta.keywords_list.len()>0{[#text(font:zh-sans)[关键词：]#meta.keywords_list.join("　")]}
+      v(6pt)
+      double-rule()
+    })
+  }
+  set figure(numbering:"1",gap:5pt)
+  set figure.caption(separator:h(.8em))
+  show figure.where(kind:image):set figure(supplement:[图])
+  show figure.where(kind:table):set figure(supplement:[表])
+  show figure.where(kind:image):set figure.caption(position:bottom)
+  show figure.where(kind:table):set figure.caption(position:top)
+  show figure:set block(above:pitch,below:pitch)
+  show figure.caption:set text(size:10pt)
+  show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
+  show table.cell:set text(size:10pt)
+  show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
+  set math.equation(numbering:"(1)",number-align:right,supplement:[式])
+  s("body")
+  if has("appendix"){heading(numbering:none)[附录];s("appendix")}
+  if has("abstract-en") or meta.keywords_en_list.len()>0{
+    block(width:100%,above:pitch,below:pitch,{
+      double-rule()
+      v(6pt)
+      set text(font:latin-serif,size:size,top-edge:size,bottom-edge:0pt)
+      set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:true)
+      if has("abstract-en"){[#strong[Abstract: ]#s("abstract-en")];parbreak()}
+      if meta.keywords_en_list.len()>0{[#strong[Key Words: ]#meta.keywords_en_list.join(", ")]}
+      v(6pt)
+      double-rule()
+    })
+  }
+}

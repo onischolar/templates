@@ -6,7 +6,7 @@
   let s(k)=slots.at(k,default:[])
   let m(k)=meta.at(k,default:"")
   let song=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   set document(title:meta.title,author:people.map(a=>a.name),keywords:meta.keywords_list)
   let header=context{
     set text(font:song,size:9pt)
@@ -22,8 +22,8 @@
     footer:align(center,text(font:latin-serif,size:7.5pt,weight:"bold")[http://www.ecologica.cn]),numbering:none)
   set text(font:song,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   set par(leading:16.5pt,spacing:16.5pt,first-line-indent:(amount:21pt,all:true),justify:true)
-  let kai=latin-serif+zh-kai
-  let units(a,key)=a.at(key,default:"").split(regex("\\s*[;；]\\s*")).filter(x=>x!="")
+  let kai=zh-kai
+  let units(a,key)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if key=="affiliation"{"name"}else{"name_en"},default:""))
   let all=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let corr=people.find(a=>a.at("corresponding",default:false)==true)
   let centerline(c,font:song,size:10.5pt,leading:3pt,weight:"regular")=block(width:100%,{
@@ -160,22 +160,22 @@
   if intro{
     nodes.slice(0,i).join()
     let introductory=nodes.at(i)
-    if introductory.at("label",default:none)!=none{[#metadata(none)#introductory.label]}
+    {set heading(numbering:none,outlined:false);show heading:it=>metadata(none);introductory}
     let rest=nodes.slice(i+1)
     let edge=rest.position(x=>x.func()==heading and x.depth==1)
     let split=if edge==none{rest.len()}else{edge}
     for q in rest.slice(0,split){
       if q.func()==heading{
-        if q.at("label",default:none)!=none{[#metadata(none)#q.label]}
-        block(sticky:true,above:3pt,below:3pt,text(q.body,weight:"bold"))
+        {set heading(numbering:none);show heading:it=>block(sticky:true,above:3pt,below:3pt,text(it.body,weight:"bold"));q}
       }else{q}
     }
     rest.slice(split).join()
   }else{slots.body}
   if s("appendix")!=[]{s("appendix")}
   if not blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     block(sticky:true,above:3pt,below:3pt,text(font:hei,weight:"bold",size:10.5pt)[参考文献：])
+    {set text(size:7.5pt,top-edge:7.5pt);set par(first-line-indent:0pt,leading:8pt,spacing:8pt,justify:false);slots.at("bib_manual",default:none)}
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:4pt,{
         set text(size:7.5pt,top-edge:7.5pt)

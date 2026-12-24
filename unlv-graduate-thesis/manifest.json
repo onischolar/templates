@@ -1,0 +1,165 @@
+{
+  "id": "unlv-graduate-thesis",
+  "name": {
+    "zh": "内华达大学拉斯维加斯分校学位论文",
+    "en": "University of Nevada, Las Vegas Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于内华达大学拉斯维加斯分校硕士、博士学位论文及同版博士项目，由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for theses, dissertations, and doctoral projects at the University of Nevada, Las Vegas."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Nevada, Las Vegas Graduate College Thesis and Dissertation Guidelines",
+    "url": "https://www.unlv.edu/graduatecollege/thesis"
+  },
+  "params": {
+    "work-type": {
+      "type": "string",
+      "label": {
+        "zh": "文种",
+        "en": "Manuscript type"
+      },
+      "default": "dissertation",
+      "options": [
+        "thesis",
+        "dissertation",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "project": {
+          "zh": "博士项目",
+          "en": "Doctoral project"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "degree-date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "description": "Use May, August, or December followed by the year.",
+      "setup": true
+    },
+    "copyright-year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年",
+        "en": "Copyright year"
+      },
+      "setup": true
+    },
+    "credentials": {
+      "type": "string",
+      "label": {
+        "zh": "既往学历",
+        "en": "Previous degrees"
+      },
+      "description": "Format as Degree | University | Year. Separate credentials with semicolons."
+    },
+    "vita-email": {
+      "type": "string",
+      "label": {
+        "zh": "简历邮箱",
+        "en": "CV email"
+      },
+      "description": "Use a public non-student or alumni email only."
+    },
+    "copyright-page": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false,
+      "setup": true
+    },
+    "table-list": {
+      "type": "boolean",
+      "label": {
+        "zh": "表目录",
+        "en": "List of tables"
+      },
+      "default": false,
+      "setup": true
+    },
+    "figure-list": {
+      "type": "boolean",
+      "label": {
+        "zh": "图目录",
+        "en": "List of figures"
+      },
+      "default": false,
+      "setup": true
+    },
+    "references-title": {
+      "type": "string",
+      "label": {
+        "zh": "书目标题",
+        "en": "Reference section title"
+      },
+      "default": "References",
+      "description": "Use the heading required by your citation style, such as References, Bibliography, or Works Cited."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "foreword",
+    "abbreviations",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "credentials",
+      "vita-email"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "biography"
+    ]
+  }
+}

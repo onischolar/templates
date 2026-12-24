@@ -71,7 +71,7 @@
   show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   slots.body
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
     heading([参考文献],numbering:none)
     render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:5.5pt,hanging-indent:1em)
   }

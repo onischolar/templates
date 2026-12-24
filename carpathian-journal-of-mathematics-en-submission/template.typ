@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -5,7 +6,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -58,20 +59,25 @@
     if it.level==1 {main-head([#tag #it.body])}
     else {block(width:100%,sticky:true,above:7.97pt,below:2pt,tx(strong([#tag #it.body.]),9.96pt))}
   }
-  let th-section=state("cjm-theorem-section",1)
-  show heading.where(level:1):it=>context {
-    th-section.update(counter(heading).at(it.location()).first())
-    it
+  let secnum(n) = {
+    let h=counter(heading).get()
+    [#if h.len()>0{h.first()}else{0}.#n]
   }
-  show figure.where(kind:"theorem"):set figure(numbering:n=>context {str(th-section.get())+"."+str(n)})
-  set math.equation(numbering:"(1)",number-align:right)
+  show figure.where(kind:"theorem"):set figure(numbering:secnum)
+  show figure.where(kind:"lemma"):set figure(numbering:secnum)
+  show figure.where(kind:"corollary"):set figure(numbering:secnum)
+  show figure.where(kind:"proposition"):set figure(numbering:secnum)
+  show figure.where(kind:"definition"):set figure(numbering:secnum)
+  show figure.where(kind:"example"):set figure(numbering:secnum)
+  show figure.where(kind:"remark"):set figure(numbering:secnum)
+  set math.equation(numbering:n=>[(#secnum(n))],number-align:right)
   show math.equation.where(block:true):set block(above:7pt,below:7pt)
   set figure(numbering:"1",gap:6pt)
   show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.where(kind:table):set figure(supplement:[Table])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:it=>align(center,tx([#smallcaps[#it.supplement #it.counter.display(it.numbering).] #it.body],7.97pt))
-  set table(stroke:(_,y)=>(top:if y in (0,1) {.5pt}),inset:3pt)
+  set table(stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}),inset:3pt)
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   set footnote.entry(separator:line(length:59.78pt,stroke:.4pt))
   show footnote.entry:set text(size:7.97pt,top-edge:7.97pt)
@@ -112,10 +118,10 @@
   slots.body
   if not blind and "acknowledgements" in slots {main-head([Acknowledgements]);slots.acknowledgements}
   if "appendix" in slots {main-head([Appendix]);slots.appendix}
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     main-head([References])
     set text(size:7.97pt,top-edge:7.97pt,bottom-edge:0pt)
-    oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:2pt,entry-spacing:2pt)
+    ({render-bib(slots.at("bib_manual", default: none), leading:2pt, entry-spacing:2pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:2pt,entry-spacing:2pt)}})
   }
   if aa.len()>0 {
     block(width:100%,above:9.96pt,{

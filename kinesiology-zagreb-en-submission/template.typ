@@ -28,9 +28,9 @@
  if aa.len()>0{
   align(center,clean(aa.map(a=>{
    let marks=own(a).map(k=>str(units.position(x=>x==k)+1)).join(",")
-   [#a.name#if marks!=""{super(marks)}]
-  }).join([, ],last:[ and ])))
-  for (i,k) in units.enumerate() {align(center,clean([#super(str(i+1)) #unit(k)]))}
+   [#a.name#if marks not in (none,"",[]){super(marks)}]
+  }).join([, ],last:[ and ]),above:15.6pt))
+  for (i,k) in units.enumerate() {align(center,clean([#super(str(i+1)) #unit(k)],above:15.6pt))}
   for c in aa.filter(a=>a.at("corresponding",default:false)){
    let mail=c.at("email",default:"")
    hd([Corresponding author])
@@ -53,7 +53,7 @@
  show figure.caption:it=>clean([
   #strong([#it.supplement #if it.numbering!=none{it.counter.display(it.numbering)}])#if it.kind==table{linebreak();emph(it.body)}else{[. #it.body]}
  ],sticky:it.kind==table)
- set table(inset:5pt,stroke:(x,y)=>(top:if y<=1{.5pt}else{none}))
+ set table(inset:5pt,stroke:(x,y)=>(top:if y==0{.5pt}else{none},bottom:if y==0{.5pt}else{none}))
  show table:set par(first-line-indent:0pt)
  slots.body
  if named and (yes(get("acknowledgements")) or yes(get("funding"))){
@@ -63,11 +63,11 @@
  }
  let disclosure=meta.at(if named{"ai_declaration"}else{"blind_ai_declaration"},default:"")
  if yes(disclosure){hd([AI disclosure]);clean(disclosure)}
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   pagebreak(weak:true)
   hd([References])
   set par(first-line-indent:0pt)
-  oni-bib-default(mode:"hanging",hanging-indent:12.7mm,entries:slots.bib_entries)
+  { {set par(first-line-indent:0pt,hanging-indent:12.7mm);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",hanging-indent:12.7mm,entries:slots.bib_entries)}}
  }
  if yes(get("appendix")){
   pagebreak(weak:true)

@@ -1,10 +1,11 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -67,11 +68,19 @@
  show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
  show table:t=>{
   if t.children.any(c=>c.func()==table.hline or c.func()==table.vline) {t}
-  else {table(columns:t.columns,align:center,stroke:none,table.hline(y:0,stroke:1pt),table.hline(y:1,stroke:.5pt),..t.children,table.hline(stroke:1pt))}
+  else {table(columns:t.columns,align:center,stroke:(_,y)=>(top:if y==0{1pt},bottom:if y==0{.5pt}),..t.children,table.hline(stroke:1pt))}
  }
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table):f=>context {
+   if f.placement==none and measure(f.body,width:300pt).height>210pt{
+     block(width:100%,breakable:true,{
+       if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+       {show block:set block(breakable:true);f.body}
+     })
+   }else{f}
+ }
  show figure.where(kind:table):set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
  set figure.caption(separator:h(.6em))
  show figure.caption:set text(font:zh-sans,weight:"bold",size:9pt,top-edge:9pt,bottom-edge:0pt)
@@ -91,10 +100,10 @@
  {
   slots.body
   if named and has(slots.at("acknowledgements",default:none)) {item([致谢：],slots.acknowledgements)}
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
    block(sticky:true,above:10.5pt,below:5.25pt,tx(10.5pt,[参考文献],weight:"bold"))
    set text(font:latin-serif+zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.25pt,entry-spacing:5.25pt,hanging-indent:17pt)
+   ({render-bib(slots.at("bib_manual", default: none), leading:5.25pt, entry-spacing:5.25pt, hanging-indent:17pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.25pt,entry-spacing:5.25pt,hanging-indent:17pt)}})
   }
   if "appendix" in slots {slots.appendix}
   if named {

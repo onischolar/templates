@@ -7,16 +7,19 @@
   let pv(k)=if blind{""}else{g(k)}
   let aa=if blind{()}else{meta.authors}
   let zh=(..latin-serif,..zh-serif)
-  let fangsong=(..latin-serif,..zh-fangsong)
+  let fangsong=zh-fangsong
   let ens=latin-serif
   let unit-rows=pv("author_units").split("\n")
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    let listed=a.at("affiliation_list",default:()).map(x=>x.at("name",default:"")).filter(x=>x!="")
+    if listed.len()>0{listed}else if v!=""{v.split("｜").filter(s=>s!="")}else{()}
   })
   let units=rows.flatten().dedup()
   let en-auth=pv("authors_en").split("\n")
-  let en-units=pv("units_en").split("\n")
+  let unit-info=aa.map(a=>a.at("affiliation_list",default:())).flatten()
+  let old-en=pv("units_en").split("\n")
+  let en-units=units.enumerate().map(((i,u))=>{let item=unit-info.find(x=>x.at("name",default:"")==u);let name=if item==none{""}else{item.at("name_en",default:"")};if name!=""{name}else{old-en.at(i,default:"")}})
   let people(en:false)=aa.enumerate().map(((i,a))=>{
     let raw=if en{en-auth.at(i,default:"")}else{a.name}
     let n=if not en and raw.clusters().len()==2 and raw.clusters().all(c=>c.match(regex("[一-龥]"))!=none){raw.clusters().join("　")}else{raw}
@@ -65,7 +68,7 @@
   let english={
     if g("title_en")!=""{v(10pt);row(g("title_en"),size:10.5pt,step:15.5pt,font:ens,w:"bold",centred:true)}
     if pv("authors_en")!=""{row(emph(people(en:true)),size:10.5pt,step:14.5pt,font:ens,centred:true)}
-    if pv("units_en")!=""{row(emph(affiliations(en:true)),size:7.5pt,step:11.5pt,font:ens,centred:true)}
+    if en-units.any(x=>x!=""){row(emph(affiliations(en:true)),size:7.5pt,step:11.5pt,font:ens,centred:true)}
     if has("abstract-en"){field([Abstract: ],slots.at("abstract-en"),size:9pt,step:13.5pt,font:ens,head:ens)}
     if meta.keywords_en_list.len()>0{field([Key words: ],meta.keywords_en_list.join("; "),size:9pt,step:13.5pt,font:ens,head:ens)}
   }
@@ -132,21 +135,21 @@
     set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
     let bb=slots.bib_entries
     let tr=g("reference_translation").split("\n").map(x=>x.split("｜")).filter(x=>x.len()==2)
-    let body=slots.bibliography
-    if tr.len()>0 and bb.len()>0{
-      let ps=if body.func()==[].func(){body.children}else{(body,)}
-      let mode=("plain","grid","hanging").find(m=>ps.contains(oni-bib-default(mode:m,entries:bb)))
-      if mode!=none{
-        let i=ps.position(x=>x==oni-bib-default(mode:mode,entries:bb))
-        let translated=bb.map(e=>{
-          let pair=tr.find(k=>k.first()==e.key)
-          if e.lang=="zh" and pair!=none{e.insert("body",[#e.body#linebreak()#text(pair.last(),font:ens)])}
-          e
-        })
-        body=ps.slice(0,i).join()+oni-bib-default(mode:mode,entries:translated)+ps.slice(i+1).join()
-      }
+    let manual = slots.at("bib_manual", default: none)
+    if manual != none {
+      render-bib(manual, size: 9pt, leading: 4.5pt, entry-spacing: 4.5pt)
     }
-    render-bib(body,size:9pt,leading:4.5pt,entry-spacing:4.5pt)
+    if bb.len() > 0 {
+      let translated = bb.map(e => {
+        let pair = tr.find(k => k.first() == e.key)
+        if e.lang == "zh" and pair != none {
+          e.insert("body", [#e.body#linebreak()#text(pair.last(), font: ens)])
+        }
+        e
+      })
+      render-bib(oni-bib-default(mode: "grid", entries: translated),
+        size: 9pt, leading: 4.5pt, entry-spacing: 4.5pt)
+    }
   }
   place(bottom,scope:"parent",float:true,clearance:6pt,english)
 }

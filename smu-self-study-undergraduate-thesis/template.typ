@@ -15,7 +15,7 @@
     set par(first-line-indent:0pt,leading:5pt,spacing:0pt,justify:false)
     text(x,font:f,size:n,weight:w)
   })
-  let scheme=if g("numbering_scheme") in (1,2,3){g("numbering_scheme")}else{4}
+  let scheme=if str(g("numbering_scheme")) in ("1","2","3"){int(g("numbering_scheme"))}else{4}
   let num(..ax)={
     let a=ax.pos();let l=a.len();let i=a.last();let c=numbering("一",i)
     if scheme==4{numbering("1.1",..a)}

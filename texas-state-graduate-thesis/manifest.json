@@ -1,0 +1,163 @@
+{
+  "id": "texas-state-graduate-thesis",
+  "name": {
+    "zh": "得克萨斯州立大学硕博学位论文",
+    "en": "Texas State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于得克萨斯州立大学硕士及博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at Texas State University."
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master",
+      "setup": true
+    },
+    "chapter-numbers": {
+      "type": "string",
+      "label": {
+        "zh": "章编号",
+        "en": "Chapter numbers"
+      },
+      "options": [
+        "arabic",
+        "roman"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic"
+        },
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman"
+        }
+      },
+      "default": "arabic",
+      "setup": true
+    },
+    "numbered-subheads": {
+      "type": "boolean",
+      "label": {
+        "zh": "小节编号",
+        "en": "Number subsections"
+      },
+      "default": true,
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      }
+    },
+    "graduation-year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "setup": true
+    },
+    "graduation-month": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月份",
+        "en": "Graduation month"
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Enter one member per line."
+    },
+    "prior-degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Prior degrees"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "reference-title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "References heading"
+      }
+    }
+  },
+  "lang": "en-US",
+  "category": "thesis",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Texas State University Thesis and Dissertation formatting guidelines",
+    "url": "https://www.gradcollege.txst.edu/students/research-thesis-dissertation/thesis-dissertation/word-template-guide.html"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "symbols",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "prior-degrees",
+      "chair",
+      "committee",
+      "dedication"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

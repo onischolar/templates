@@ -27,8 +27,9 @@
   let lines(items,font)=block(inset:(left:30mm,right:6mm),{
     set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:0pt)
     set text(font:font,size:16pt,weight:"bold")
-    grid(columns:(103pt,1fr),column-gutter:6pt,row-gutter:3pt,
-      ..items.map(((key,val))=>([#key：],[#val])).flatten())
+    let colon=if font==latin-serif {[:]} else {[：]}
+    grid(columns:(auto,auto,1fr),column-gutter:6pt,row-gutter:3pt,align:left+top,
+      ..items.map(((key,val))=>([#key],colon,[#val])).flatten())
   })
   let nums(c,font)={
     set text(font:font,size:14pt,weight:"bold")
@@ -46,7 +47,7 @@
     v(43mm);cen(label,n:24pt,f:kai,w:"bold")
     v(16mm);cen(meta.title,n:26pt,f:sans,w:"bold")
     v(31mm);lines((("研 究 生",au.join("、")),("指导教师",(p("advisor"),p("advisor_title")).filter(x=>x!="").join(" ")),
-      (major-label,p("major")),("研究方向",g("research")),("培养单位",p("department")),
+      ("学位类型",if prof{"专业学位"}else{"学术学位"}),(major-label,p("major")),("研究方向",g("research")),("培养单位",p("department")),
       ("论文完成时间",p("completed")),("论文答辩日期",p("defended"))),fang)
   })};verso()
   if not blind and g("title_pdf")!=""{oni-embed-pdf-pages(g("title_pdf"),pages:(1,))}
@@ -55,7 +56,7 @@
     v(43mm);cen([Master’s Dissertation of Chongqing University of Technology],n:16pt,f:latin-serif,w:"bold")
     v(15mm);cen(g("title_en"),n:24pt,f:latin-serif,w:"bold")
     v(29mm);lines((("Postgraduate",p("author_en")),("Supervisor",p("advisor_en")),
-      (if prof{"Professional Degree"}else{"Specialty"},p("major_en")),("Research Direction",g("research_en")),
+      ("Degree Category",if prof{"Professional Degree"}else{"Academic Degree"}),("Specialty",p("major_en")),("Research Direction",g("research_en")),
       ("Training Unit",p("department_en")),("Thesis Deadline",p("completed_en")),("Oral Defense Date",p("defended_en"))),latin-serif)
   })};verso()
   if not blind{
@@ -172,12 +173,19 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let r=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          align(right,text([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:10.5pt))
+          block(width:100%,inset:(bottom:5pt),align(right,text([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:10.5pt)))
         })
         table(columns:(1fr,)*n,table.header(r,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
     }
-    context if measure(f,width:155mm).height <= 238mm {block(breakable:false,f)}else{f}
+    let t=if f.body.func()==table{f.body}else if f.body.func()==[].func(){f.body.children.find(x=>x.func()==table)}else{none}
+    if t!=none and t.children.len()<=1+t.columns.len()*3 {block(breakable:false,f)}else{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        show block:set block(breakable:true)
+        f.body
+      })
+    }
   }
   set table(stroke:none,align:center+horizon,inset:(x:4pt,y:1.25pt))
   show table:set text(font:face,size:10.5pt)
@@ -193,7 +201,11 @@
   }
   let spread(items,app:false)={
     let k=0
-    if app and not items.any(is-chapter){new();restart();k=1;heading([附录 1],numbering:none)}
+    if app{
+      let first=items.position(is-chapter)
+      if first==none{new();restart();k=1;heading([附录 1],numbering:none)}
+      else if first>0{let pre=items.slice(0,first);items=(items.at(first),)+pre+items.slice(first+1)}
+    }
     for x in items{
       if is-chapter(x){
         new-chapter();restart();k+=1

@@ -94,13 +94,14 @@
  }
  slots.body
  if named and has(slots.at("acknowledgements",default:none)){slots.acknowledgements}
- if slots.bib_entries.len()>0 {
+ if slots.at("bibliography",default:none) not in (none,[]) {
   centerline(tx(10.5pt,[参考文献],font:zh-sans),above:11pt,below:6pt)
   set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4pt,entry-spacing:4pt)
+  { {set par(first-line-indent:0pt,leading:4pt,spacing:4pt);(slots.at("bib_manual", default: none))};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4pt,entry-spacing:4pt)}}
  }
  if has(slots.at("appendix",default:none)){slots.appendix}
  if has(val("title_en")) {centerline(tx(12pt,val("title_en"),font:latin-serif,weight:"bold"),above:13pt,below:7.5pt)}
+ if not has(val("title_en")) and au.any(a=>has(get(a,"name_en"))) {v(13pt)}
  byline(english:true)
  let abe=slots.at("abstract-en",default:none)
  if has(abe) {para([#tx(9pt,[Abstract: ],font:latin-serif,weight:"bold")#abe],english:true,after:3pt,le:1.4pt)}

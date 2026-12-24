@@ -62,9 +62,10 @@
     "members": {
       "type": "string",
       "label": {
-        "zh": "组员每行填写：姓名；学号；专业班级；学院；分工",
-        "en": "One team member per line: name; ID; class; school; role"
-      }
+        "zh": "组员",
+        "en": "Team members"
+      },
+      "description": "组员每行填写：姓名；学号；专业班级；学院；分工"
     },
     "apply_date": {
       "type": "string",
@@ -139,9 +140,10 @@
     "budget": {
       "type": "string",
       "label": {
-        "zh": "经费预算，按行填写：科目；金额；主要用途；前半；后半",
-        "en": "Budget row: item; amount; purpose; first stage; final stage"
-      }
+        "zh": "经费预算",
+        "en": "Budget"
+      },
+      "description": "经费预算，按行填写：科目；金额；主要用途；前半；后半"
     },
     "level": {
       "type": "string",
@@ -152,7 +154,17 @@
       "options": [
         "省级",
         "校级"
-      ]
+      ],
+      "optionLabels": {
+        "省级": {
+          "zh": "省级",
+          "en": "Provincial"
+        },
+        "校级": {
+          "zh": "校级",
+          "en": "University"
+        }
+      }
     },
     "project_type": {
       "type": "string",
@@ -165,7 +177,21 @@
         "创业训练",
         "创业实践"
       ],
-      "default": "创新训练"
+      "default": "创新训练",
+      "optionLabels": {
+        "创新训练": {
+          "zh": "创新训练",
+          "en": "Innovation training"
+        },
+        "创业训练": {
+          "zh": "创业训练",
+          "en": "Entrepreneurship training"
+        },
+        "创业实践": {
+          "zh": "创业实践",
+          "en": "Entrepreneurship practice"
+        }
+      }
     }
   },
   "slotOrder": [

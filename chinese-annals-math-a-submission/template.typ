@@ -13,10 +13,9 @@
   let tag(label,value)=group([#strong(label)#value])
   let people(en:false) = {
     let name = if en {"name_en"}else{"name"}
-    let address = if en {"affiliation_en"}else{"affiliation"}
     let a = authors.filter(x=>x.at(name,default:"")!="")
     let names = a.map(x=>x.at(name))
-    let units = a.map(x=>x.at(address,default:"")).filter(x=>x!="").dedup()
+    let units = a.map(x=>x.at("affiliation_list",default:()).map(u=>u.at(if en{"name_en"}else{"name"},default:""))).flatten().filter(x=>x!="").dedup()
     if names.len()>0 {align(center,group(names.join(if en {", "}else{"，"})))}
     if units.len()>0 {align(center,group(units.join(if en {"; "}else{"；"})))}
   }

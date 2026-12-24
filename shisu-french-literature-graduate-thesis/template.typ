@@ -1,8 +1,11 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+
+  // Put the lower rule on the header row so it repeats with the header.
   let g(k,d:"")=meta.at(k,default:d)
   let blind=meta.is_blind
   let private(k)=if blind{""}else{g(k)}
@@ -118,16 +121,23 @@
       let intl=entries.filter(e=>e.lang!="zh" and e.type not in digital)
       let web=entries.filter(e=>e.type in digital)
       set text(size:12pt,font:faces)
+      {set par(first-line-indent:0pt,leading:9pt,spacing:9pt);slots.at("bib_manual", default: none)}
       oni-bib-default(mode:"plain",entries:intl+cn+web,leading:9pt,entry-spacing:9pt)
     }
   }
   if "appendix" in slots{
     let doc=slots.appendix
     let els=if doc.func()==[].func(){doc.children}else{(doc,)}
-    let is-head(x)=x.func()==heading and x.depth==1
+    let is-head(x)=x.func()==heading and x.at("depth",default:1)==1
     let ap(i,label)={pagebreak(weak:true);title([Annexe #numbering("I",i)#if label!=[]{[ — #label]}])}
     let i=0
-    if not els.any(is-head){i+=1;ap(i,[])}
+    let first=els.position(is-head)
+    if first==none{i+=1;ap(i,[])}
+    else{
+      let prefix=els.slice(0,first)
+      if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+      els=(els.at(first),)+prefix+els.slice(first+1)
+    }
     for x in els{if is-head(x){i+=1;ap(i,x.body)}else{x}}
   }
 }

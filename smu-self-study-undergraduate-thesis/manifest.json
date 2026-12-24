@@ -20,60 +20,98 @@
     "exam_id": {
       "type": "string",
       "label": {
-        "zh": "自学考试准考证号",
-        "en": "Self-study examination candidate number"
-      }
+        "zh": "准考证号",
+        "en": "Candidate number"
+      },
+      "setup": true,
+      "description": "自学考试准考证号。"
     },
     "major": {
       "type": "string",
       "label": {
-        "zh": "自学考试专业名称",
-        "en": "Self-study examination major"
-      }
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true,
+      "description": "自学考试专业名称。"
     },
     "mobile": {
       "type": "string",
       "label": {
-        "zh": "封面手机号码",
-        "en": "Mobile phone number for the cover"
-      }
+        "zh": "手机号",
+        "en": "Mobile phone"
+      },
+      "setup": true,
+      "description": "封面手机号码。"
     },
     "center": {
       "type": "string",
       "label": {
-        "zh": "封面教学点",
+        "zh": "教学点",
         "en": "Teaching center"
-      }
+      },
+      "setup": true
     },
     "year": {
       "type": "string",
       "label": {
-        "zh": "正文页眉年份，只填四位数字",
-        "en": "Year for the running head, four digits only"
-      }
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true,
+      "description": "正文页眉年份，只填四位数字。"
     },
     "level": {
       "type": "string",
       "label": {
-        "zh": "原创保证书的层次",
-        "en": "Programme level on the originality declaration"
-      }
+        "zh": "层次",
+        "en": "Programme level"
+      },
+      "setup": true,
+      "description": "原创保证书的层次。"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "手写签名后扫描的原创保证书（单页 PDF）",
-        "en": "Single scanned PDF page of the handwritten originality declaration"
+        "zh": "签署保证书",
+        "en": "Signed declaration PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "手写签名后扫描的原创保证书（单页 PDF）。"
     },
     "numbering_scheme": {
-      "type": "number",
+      "type": "string",
       "label": {
-        "zh": "标题编号体例：1 一、；2 第一章/一、；3 第一章/第一节；4 1/1.1（默认）",
-        "en": "Heading style: 1 Chinese lists; 2 chapter/Chinese list; 3 chapter/section; 4 decimal (default)"
+        "zh": "标题编号",
+        "en": "Heading numbering"
       },
-      "default": 4
+      "default": "4",
+      "setup": true,
+      "description": "标题编号体例：1 一、；2 第一章/一、；3 第一章/第一节；4 1/1.1（默认）",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "一、",
+          "en": "Chinese lists"
+        },
+        "2": {
+          "zh": "第一章 / 一、",
+          "en": "Chapter / Chinese list"
+        },
+        "3": {
+          "zh": "第一章 / 第一节",
+          "en": "Chapter / Section"
+        },
+        "4": {
+          "zh": "1 / 1.1",
+          "en": "Decimal"
+        }
+      }
     }
   },
   "review": {

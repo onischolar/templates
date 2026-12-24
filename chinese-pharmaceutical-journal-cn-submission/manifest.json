@@ -1,0 +1,113 @@
+{
+  "id": "chinese-pharmaceutical-journal-cn-submission",
+  "name": {
+    "zh": "《中国药学杂志》投稿稿",
+    "en": "Chinese Pharmaceutical Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《中国药学杂志》的中文论著及综述投稿稿，含双语题名摘要与图表附页。",
+    "en": "For Chinese Pharmaceutical Journal research and review submissions, with bilingual abstracts and optional final figure and table pages."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《中国药学杂志》官网2024年第1期稿约、2026年第10期实际刊样",
+    "url": "https://journal11.magtechjournal.com/Jwk_zgyxzz/CN/item/downloadFile.do?id=4"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "figures-tables"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "英文题名实词首字母大写，中文题名通常20字以内。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "真实基金名称及项目编号。"
+    },
+    "bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "第一作者简介及实际研究方向，研究方向限20字。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "通信作者简介、研究方向及实际联系方式。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "实际联系地址、邮编、电话及邮箱。"
+    },
+    "front_mode": {
+      "type": "string",
+      "label": {
+        "zh": "摘要布局",
+        "en": "Abstract layout"
+      },
+      "description": "普通双语摘要用通栏；篇幅较长者可先单栏排摘要，正文另起双栏。",
+      "default": "inline",
+      "options": [
+        "inline",
+        "separate"
+      ],
+      "optionLabels": {
+        "inline": {
+          "zh": "通栏",
+          "en": "Full width"
+        },
+        "separate": {
+          "zh": "摘要另页",
+          "en": "Separate front matter"
+        }
+      },
+      "setup": true
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC classification"
+      },
+      "description": "有实际分类号时填写。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "bio",
+      "corresponding",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

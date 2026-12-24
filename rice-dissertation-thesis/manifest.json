@@ -1,16 +1,127 @@
 {
-  "id":"rice-dissertation-thesis",
-  "class":"thesis","category":"thesis","lang":"en-US","citationStyle":"chicago-author-date",
-  "name":{"zh":"莱斯大学博士／硕士学位论文","en":"Rice University Dissertation & Thesis"},
-  "description":{"zh":"适用于莱斯大学博士和硕士学位论文。OniScholar 非官方模板。","en":"For Rice University doctoral dissertations and master’s theses. An unofficial template by OniScholar."},
-  "reference":{"label":"Rice University Thesis Format Guidelines (Updated August 2026)","url":"https://graduate.rice.edu/academics/candidacy-defense-thesis-submission/thesisformat"},
-  "params":{
-    "degree":{"type":"string","label":{"zh":"学位","en":"Degree"},"default":"Doctor of Philosophy","options":["Doctor of Philosophy","Master of Arts","Master of Science","Master of Music","Master of Architecture"],"optionLabels":{"Doctor of Philosophy":{"zh":"哲学博士","en":"Doctor of Philosophy"},"Master of Arts":{"zh":"文学硕士","en":"Master of Arts"},"Master of Science":{"zh":"理学硕士","en":"Master of Science"},"Master of Music":{"zh":"音乐硕士","en":"Master of Music"},"Master of Architecture":{"zh":"建筑硕士","en":"Master of Architecture"}},"setup":true},
-    "submission_date":{"type":"string","label":{"zh":"年月","en":"Month and year"},"description":"Enter the final submission month and year, or the degree conferral month and year (May, August, or December).","setup":true},
-    "committee":{"type":"string","label":{"zh":"委员会","en":"Committee"},"description":"Enter one actual member per line: name and academic title|department, with Chair or Director after the title as appropriate. Replace this unsigned draft page with the genuine Adobe Sign page for final submission.","setup":true},
-    "line_spacing":{"type":"string","label":{"zh":"行距","en":"Line spacing"},"default":"double","options":["double","one-half"],"optionLabels":{"double":{"zh":"双倍","en":"Double"},"one-half":{"zh":"1.5 倍","en":"1.5 lines"}},"setup":true},
-    "copyright_year":{"type":"string","label":{"zh":"版权年份","en":"Copyright year"},"description":"Optional. Leave blank to omit the copyright page."}
+  "id": "rice-dissertation-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "莱斯大学博士／硕士学位论文",
+    "en": "Rice University Dissertation & Thesis"
   },
-  "slotOrder":["abstract","acknowledgements","preface","body","endnotes","bibliography","appendix"],
-  "review":{"privateFields":["committee"],"privateSlots":["acknowledgements","author-bio","funding"]}
+  "description": {
+    "zh": "适用于莱斯大学博士和硕士学位论文。OniScholar 非官方模板。",
+    "en": "For Rice University doctoral dissertations and master’s theses. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Rice University Thesis Format Guidelines (Updated August 2026)",
+    "url": "https://graduate.rice.edu/academics/candidacy-defense-thesis-submission/thesisformat"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "Doctor of Philosophy",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Music",
+        "Master of Architecture"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Music": {
+          "zh": "音乐硕士",
+          "en": "Master of Music"
+        },
+        "Master of Architecture": {
+          "zh": "建筑硕士",
+          "en": "Master of Architecture"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Enter the final submission month and year, or the degree conferral month and year (May, August, or December).",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "One member per line: name and title|department; add Chair or Director to title. Replace draft page with genuine Adobe Sign page.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "double",
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        }
+      },
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional. Leave blank to omit the copyright page."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "preface",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-bio",
+      "funding"
+    ]
+  }
 }

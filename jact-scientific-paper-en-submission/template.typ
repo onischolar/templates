@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif, latin-sans
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -5,7 +6,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: 2 * step, below: step, breakable: false, it)
+      block(above: 2 * step, below: step, it)
     } else {
       set place(clearance: calc.max((2 * step).to-absolute(), place.clearance.to-absolute()))
       it
@@ -29,7 +30,7 @@
   let kw=meta.at("keywords_list",default:())
   let contacts=names.filter(is-corr)
   let line-gap=2pt
-  set page(paper:"a4",margin:(top:25mm,left:25mm,right:25mm,bottom:25mm + 7pt),header-ascent:17.07pt,footer-descent:.43pt,
+  set page(paper:"a4",margin:(top:25mm,left:25mm,right:25mm,bottom:25mm + 7pt),header-ascent:17.07pt,footer-descent:40%,
     header: {
       align(center,text(font:latin-sans,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt,[Japan Concrete Institute]))
     },
@@ -58,7 +59,7 @@
     set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
     align(left,[#fmt([*#it.supplement #it.counter.display(it.numbering)*])#linebreak()#fmt(it.body)])
   })
-  set table(stroke:(_,y)=>(top:if y in (0,1) {.5pt}),inset:(x:4pt,y:3pt))
+  set table(stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}),inset:(x:4pt,y:3pt))
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
   show table:set par.line(numbering:none)
   show table:it=>block(breakable:true,stroke:(bottom:.5pt),it)
@@ -109,10 +110,10 @@
   slots.body
   if not blind and "acknowledgements" in slots {rule([Acknowledgments],level:2);slots.acknowledgements}
   if "appendix" in slots {rule([Appendix]);slots.appendix}
-  if slots.bib_entries.len()>0 {
+  if (slots.bibliography not in (none,[])) {
     rule([References],level:2)
     set par(first-line-indent:0pt)
     set text(size:8.5pt,top-edge:8.5pt,bottom-edge:0pt)
-    oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:7.1pt,leading:3pt,entry-spacing:3pt)
+    render-bib(slots.at("bib_manual", default: none), leading: 3pt, entry-spacing: 3pt, hanging-indent: 7.1pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:7.1pt,leading:3pt,entry-spacing:3pt)}
   }
 }

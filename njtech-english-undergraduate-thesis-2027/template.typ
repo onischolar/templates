@@ -24,7 +24,7 @@
   set par(first-line-indent:2em,justify:true,leading:6pt,spacing:6pt)
   if not blind{
     set page(paper:"a4",margin:(x:23mm,top:49mm,bottom:22mm))
-    align(center,image("wordmark.jpg",width:71mm))
+    align(center,image("wordmark.jpg",width:71mm,alt:"Nanjing Tech University"))
     v(1fr)
     let cohort=g("cohort_year")
     middle(if cohort==""{[毕业设计（论文）]}else{[#cohort 届毕业设计（论文）]},s:24pt,face:sans,w:"bold")
@@ -121,7 +121,7 @@
   counter(page).update(1)
   [#metadata(none)<njtech-body-marker>]
   show figure.where(kind:image):set figure(supplement:[Figure])
-  show figure.where(kind:image):f=>block(breakable:false,above:8pt,below:8pt,{
+  show figure.where(kind:image):f=>block(above:8pt,below:8pt,{
     f
   })
   show figure.where(kind:table):set figure(supplement:[Table])
@@ -134,19 +134,36 @@
   show table:set text(font:song,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt)
   show figure.where(kind:table):f=>context{
-    let title-no=if f.caption==none or f.numbering==none{[]}else{counter(figure.where(kind:table)).at(f.location())}
-    let mark=if title-no==[]{[]}else if title-no==(){[]}else{numbering(f.numbering,..title-no)}
-    show table:t=>{
-      let head=t.children.at(0,default:none)
-      if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let width=head.children.len()
-        let continuation=table.cell(colspan:width,inset:0pt,context if here().page()>f.location().page(){align(right,[Table #mark (continued)])})
-        block(breakable:true,table(columns:t.columns,align:t.align,
-          table.header(continuation,table.hline(stroke:.8pt),..head.children,table.hline(stroke:.4pt)),
-          ..t.children.slice(1),table.hline(stroke:.8pt)))
-      }else{t}
+    let token=("njtech-table-start",f.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
+    let t=f.body.fields().at("children",default:(f.body,)).first()
+    let hd=t.fields().at("children",default:()).first(default:none)
+    if f.caption==none or hd==none or hd.func()!=table.header or t.children.any(x=>x.func()==table.hline){f}
+    else{
+      let n=t.columns.len()
+      let available=210mm - uniform.left - uniform.right
+      let equal=t.columns.all(x=>x==auto)
+      let tw=if equal{available}else{measure(t,width:available).width}
+      let mark=numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))
+      let last=calc.ceil((t.children.len()-1)/n)
+      set table(stroke:(_,y)=>(bottom:if y==0{.4pt}else if y==last{.8pt}else{none}))
+      show table.cell:cell=>context{
+        let first=query(metadata).find(x=>x.value==token)
+        let header=cell.y==0
+        let continued=header and first!=none and here().page()>first.location().page()
+        let cap=if continued{block(width:tw,above:0pt,below:0pt,align(right,[Table #mark (continued)]))}else{[]}
+        let gap=if continued{measure(cap,width:tw).height+4pt}else{0pt}
+        block(width:if equal{tw*cell.colspan/n}else{auto},above:0pt,below:0pt,{
+          if header and cell.x==0{
+            if continued{place(top+left,pdf.artifact(cap))}
+            place(top+left,dy:gap,line(length:tw,stroke:.8pt))
+          }
+          if continued{v(gap,weak:false)}
+          cell
+        })
+      }
+      block(breakable:true,above:7pt,below:7pt,f)
     }
-    block(breakable:true,above:7pt,below:7pt,f)
   }
   set math.equation(supplement:[Equation],numbering:"(1)",number-align:right)
   let notes=<njtech-endnote>

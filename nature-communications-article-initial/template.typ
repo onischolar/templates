@@ -31,13 +31,13 @@
   set figure.caption(separator: [ | ])
   set table(inset: (x: 2pt, y: 3pt))
   show table: set text(size: 10pt)
-  show figure.where(kind: image): f => block(breakable: false, f)
+  show figure.where(kind: image): f => block(f)
   show regex("[!-~]{50,}"): s => s.text.clusters().chunks(9).map(x => x.join("")).join(sym.zws)
   block(sticky: true, below: 14pt, text(font: latin-sans, size: 17pt, weight: "bold", meta.title))
   if authors.len() > 0 {
-    let unit(a) = a.at("affiliation", default: "")
-    for u in authors.map(unit).dedup() {
-      let members = authors.filter(a => unit(a) == u)
+    let membership(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
+    for u in authors.map(a=>if membership(a).len()==0{("",)}else{membership(a)}).flatten().dedup() {
+      let members = authors.filter(a=>if u==""{membership(a).len()==0}else{u in membership(a)})
       let names = members.map(a => [#a.name#if a in contacts { super("*") }]).join(", ")
       block(sticky: u != "", below: if u == "" { 3pt } else { 0pt }, names)
       if u != "" { block(below: 5pt, text(size: 10pt, u)) }
@@ -62,7 +62,7 @@
   section("methods", [Methods])
   section("data-availability", [Data Availability])
   section("code-availability", [Code Availability])
-  if slots.bib_entries.len() > 0 {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     heading(outlined: false)[References]
     render-bib(slots.bibliography, size: 10pt, leading: 4pt, entry-spacing: 3pt)
   }

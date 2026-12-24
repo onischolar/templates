@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -154,10 +155,11 @@
       layout(bs.slice(i,ix.at(a+1,default:bs.len())),prefix:if g("chapter_numbers")==true{str(a+1)}else{""})
     }
   }
-  if slots.at("bib_entries",default:()).len()>0{
+  if slots.bibliography not in (none,[]){
     new();sec([参考文献])
     set text(size:10.5pt);set par(first-line-indent:0pt,leading:2.6pt,spacing:2.6pt)
-    oni-bib-default(entries:slots.bib_entries,leading:2.6pt,entry-spacing:2.6pt)
+    render-bib(slots.at("bib_manual", default: none),leading:2.6pt,entry-spacing:2.6pt)
+    if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries,leading:2.6pt,entry-spacing:2.6pt)}
   }
   if not blind and slots.at("acknowledgements",default:none) not in (none,[]){
     new();sec([致　谢]);slots.acknowledgements
@@ -168,7 +170,13 @@
     else{
       for (a,i) in ai.enumerate(){
         let prefix=numbering("A",a+1)
-        new();sec([附录 #prefix#h(.5em)#cs.at(i).body])
+        new()
+        let intro=if a==0 and i>0{cs.slice(0,i)}else{()}
+        let anchor=intro.last(default:none)
+        let anchored=anchor!=none and anchor.func()==(context {}).func()
+        if anchored{anchor}
+        sec([附录 #prefix#h(.5em)#cs.at(i).body])
+        for q in (if anchored{intro.slice(0,-1)}else{intro}){q}
         counter(heading).update((a+1,0))
         set heading(numbering:(..ns)=>numbering("A.1",..ns.pos()))
         layout(cs.slice(i+1,ai.at(a+1,default:cs.len())),prefix:prefix,app:true)

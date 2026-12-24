@@ -5,7 +5,7 @@
   let g(k,d:"")=meta.at(k,default:d)
   let q(k)=k in slots
   let blind=meta.is_blind
-  let family=latin-serif+zh-kai
+  let family=latin-text.slice(0,2)+cjk-faces.at("zh-TW").emph+latin-text.slice(2)+zh-kai
   let phd=g("degree")=="doctoral"
   let degree=if phd{"博士論文"}else{"碩士論文"}
   let degree-en=if phd{"Doctoral Dissertation"}else{"Master’s Thesis"}

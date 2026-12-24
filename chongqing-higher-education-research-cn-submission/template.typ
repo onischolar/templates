@@ -40,7 +40,7 @@
  show footnote.entry:set par(first-line-indent:0pt,leading:7.5pt,spacing:7.5pt)
  set page(paper:"a4",margin:(left:56.7pt,right:70.9pt,top:72pt,bottom:59.5pt),
    header:none,footer-descent:0pt,
-   footer:context {place(top+center,dy:-1pt,txt(counter(page).display("1"),s:9pt,f:latin-serif))})
+   footer:context {place(top+center,dy:11pt,txt(counter(page).display("1"),s:9pt,f:latin-serif))})
  set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt,hyphenate:false)
  set par(first-line-indent:(amount:21pt,all:true),leading:4.5pt,spacing:4.5pt,justify:true)
  set heading(numbering:(..ns)=>{
@@ -84,10 +84,10 @@
  }
  v(9pt)
  slots.body
- if slots.bib_entries.len()>0 {
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
   set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt,justify:false)
   row(txt([参考文献：],w:"bold"),above:12pt,below:7.5pt,sticky:true)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+  slots.at("bib_manual",default:none);oni-bib-default(mode:"hanging",entries:slots.bib_entries)
  }
  if has(val("title_en")) or has(val("subtitle_en")) or "abstract-en" in slots or meta.keywords_en_list.len()>0 {
    pagebreak(weak:true)

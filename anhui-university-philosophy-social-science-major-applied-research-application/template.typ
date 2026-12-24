@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let subjects=("马克思主义理论","中共党史党建学","纪检监察学","公安学","哲学","理论经济学","应用经济学","法学","政治学","社会学","民族学","教育学","心理学","体育学","中国语言文学","外国语言文学","新闻传播学","考古学","中国史","世界史","艺术学","管理科学与工程","工商管理学","农林经济管理","公共管理学","信息资源管理","国家安全学","设计学","区域国别学")
@@ -5,7 +6,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -147,7 +148,7 @@
  h2([二、课题设计论证（详细填写，可以附页，5000字左右）])
  writing({
    if have(s("body")){s("body")}
-   if slots.bib_entries.len()>0 {oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+   if (slots.bibliography not in (none,[])) {render-bib((slots.at("bib_manual", default: none)));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}
  },255pt,prompt:[1. 本课题研究所涉及的研究背景、研究现状分析。])
  writing(s("outline"),338pt,prompt:[2. 本课题的研究大纲和基本内容，分析阐述主要思想或主要观点，研究重点、难点和预期对策建议创新点。])
  br()

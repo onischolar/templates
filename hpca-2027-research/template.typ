@@ -81,12 +81,17 @@
     set par(justify:false,first-line-indent:0pt,leading:2pt,spacing:2pt)
     text(size:11pt,a.name)
     for key in ("department","affiliation","location","email","orcid"){
-      let v=a.at(key,default:"")
-      if v!=""{
-        linebreak()
-        if key=="department" or key=="affiliation"{v}
-        else if key=="email"{link("mailto:"+v,v)}
-        else{v}
+      if key=="affiliation"{
+        for u in a.affiliation_list{
+          let v=if u.at("name_en",default:"")!=""{u.name_en}else{u.name}
+          if v!=""{linebreak();v}
+        }
+      }else{
+        let v=a.at(key,default:"")
+        if v!=""{
+          linebreak()
+          if key=="email"{link("mailto:"+v,v)}else{v}
+        }
       }
     }
   }))

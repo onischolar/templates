@@ -1,0 +1,189 @@
+{
+  "id": "university-of-iowa-graduate-thesis",
+  "name": {
+    "zh": "爱荷华大学硕博学位论文",
+    "en": "University of Iowa Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于爱荷华大学研究生院的硕士及博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for University of Iowa Graduate College theses and dissertations."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Iowa Graduate College Readability Standards, fall 2026; official August 2026 Word templates",
+    "url": "https://grad.uiowa.edu/academics/thesis-and-dissertation/readability-standards-thesis-and-dissertation"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "public_abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "Doctor of Philosophy",
+      "description": "Choose the graduate degree; MFA and DMA include a public abstract but omit the scholarly abstract.",
+      "setup": true,
+      "options": [
+        "Master of Science",
+        "Master of Arts",
+        "Master of Fine Arts",
+        "Doctor of Philosophy",
+        "Doctor of Musical Arts"
+      ],
+      "optionLabels": {
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Doctor of Musical Arts": {
+          "zh": "音乐艺术博士",
+          "en": "Doctor of Musical Arts"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "default": "",
+      "description": "Use the official graduate program name.",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Graduation month"
+      },
+      "default": "",
+      "description": "Use the official graduation month.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Graduation year"
+      },
+      "default": "",
+      "description": "Enter the four-digit graduation year.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Thesis supervisor"
+      },
+      "default": "",
+      "description": "Use the supervisor’s full name without appending the role.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "default": "",
+      "description": "Enter one full name per line; omit the supervisor."
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false,
+      "description": "The copyright year matches the graduation year."
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "double",
+      "description": "Use the same line spacing throughout the thesis.",
+      "setup": true,
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        }
+      }
+    },
+    "number_subheads": {
+      "type": "boolean",
+      "label": {
+        "zh": "小节编号",
+        "en": "Subheading numbers"
+      },
+      "default": false,
+      "description": "Enable decimal subheading numbers to follow the optional University Word template."
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "书目标题",
+        "en": "References title"
+      },
+      "default": "References",
+      "description": "Use your discipline’s bibliography title and approved citation style; the software default is APA."
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "主题",
+        "en": "Subject"
+      },
+      "default": "",
+      "description": "Enter a brief subject description for the PDF metadata."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

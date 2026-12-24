@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -32,7 +33,7 @@
   block(width:100%,above:0pt,below:15.6pt - s,breakable:true,tx(s,[#tx(s,label,font:if english {latin-serif}else{zh-sans},weight:if english {"bold"}else{"regular"})#x],font:if english {latin-serif}else{zh-serif}))
  }
  set document(title:meta.title,author:people.map(a=>a.name))
- set page(paper:"a4",margin:(x:42.55pt,y:62.35pt),header:none,footer:none,numbering:none)
+ set page(paper:"a4",columns:2,margin:(x:42.55pt,y:62.35pt),header:none,footer:none,numbering:none)
  set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt,hyphenate:false)
  set par(justify:true,first-line-indent:(amount:21pt,all:true),leading:5.4pt,spacing:5.4pt)
  set heading(numbering:"1.1")
@@ -63,12 +64,21 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table): f=>context {
+    if f.placement==none and measure(f.body,width:300pt).height>210pt{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        {show block:set block(breakable:true);f.body}
+      })
+    }else{f}
+  }
  show figure.where(kind:table):set text(font:zh-serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
  set figure.caption(separator:h(.5em))
  show figure.caption:set text(font:zh-serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
  show figure.caption:set par(first-line-indent:0pt,justify:false)
  let mark(x)=block(sticky:true,above:7pt,below:0pt,tx(10.5pt,x,font:zh-sans))
- {
+ set columns(gutter:44pt)
+ place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,{
   set par(first-line-indent:0pt,leading:3.6pt,spacing:3.6pt)
   centered(tx(18pt,meta.title,font:zh-sans,weight:"bold"),below:7.6pt)
   byline()
@@ -77,7 +87,7 @@
    if meta.keywords_list.len()>0 {row([关键词：],meta.keywords_list.join("；"))}
    if has(val("classification_code")) or has(val("document_code")) {row([], [#if has(val("classification_code")) {[#tx(9pt,[中图分类号：],font:zh-sans)#val("classification_code")]}#if has(val("classification_code")) and has(val("document_code")) {h(1.5em)}#if has(val("document_code")) {[#tx(9pt,[文献标识码：],font:zh-sans)#val("document_code")]}])}
   })
- }
+ }))
  let place-private(body)={
   let bio=if has(val("author_biography")) {val("author_biography")}else{slots.at("biography",default:none)}
   let notes=if named {((label:[基金项目：],value:val("funding")),(label:[作者简介：],value:bio),(label:[通讯作者：],value:val("corresponding_details"))).filter(x=>has(x.value))}else{()}
@@ -99,18 +109,20 @@
    parts.slice(stop).join()
   }
  }
- columns(2,gutter:44pt)[
+ [
   #place-private(slots.body)
   #if "appendix" in slots {mark[附录];slots.appendix}
   #if named and "acknowledgements" in slots {mark[致谢];slots.acknowledgements}
-  #if slots.bib_entries.len()>0 {mark[参考文献：];oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.1pt,entry-spacing:5.1pt)}
+  #if (slots.at("bibliography",default:none) not in (none,[],[ ])) {mark[参考文献：];({render-bib(slots.at("bib_manual", default: none), leading:5.1pt, entry-spacing:5.1pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.1pt,entry-spacing:5.1pt)}})}
  ]
  if has(val("title_en")) or "abstract-en" in slots or meta.keywords_en_list.len()>0 {
+  place(bottom,scope:"parent",float:true,clearance:0pt,block(width:100%,{
   set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt)
   set text(font:latin-serif,lang:"en",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   if has(val("title_en")) {centered(tx(16pt,val("title_en"),font:latin-serif,weight:"bold"),above:10pt,below:7pt)}
   byline(english:true)
   row([Abstract: ],slots.at("abstract-en",default:none),english:true)
   if meta.keywords_en_list.len()>0 {row([Key words: ],meta.keywords_en_list.join("; "),english:true)}
+  }))
  }
 }

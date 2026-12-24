@@ -17,98 +17,220 @@
   "featured": true,
   "updatedAt": "2026-08-08",
   "reference": {
-    "label": "GB/T 7714—2015",
-    "url": "https://openstd.samr.gov.cn/"
+    "label": "GB/T 7714—2025 信息与文献 参考文献著录规则",
+    "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=C6CE52E55AC09B9C79A20AEA77CEDD14"
   },
-  "slotOrder": ["abstract", "abstract-en", "body", "bibliography", "appendix", "acknowledgements", "publications"],
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "publications"
+  ],
   "review": {
-    "privateFields": ["author", "authors", "affiliation", "affiliations", "email", "student_id", "university", "school", "major", "degree", "supervisor", "cover_pdf", "cover_pages", "statement_pdf", "statement_pages"],
-    "privateSlots": ["acknowledgements", "publications", "declaration"]
+    "privateFields": [
+      "author",
+      "authors",
+      "affiliation",
+      "affiliations",
+      "email",
+      "student_id",
+      "university",
+      "school",
+      "major",
+      "degree",
+      "supervisor",
+      "cover_pdf",
+      "cover_pages",
+      "statement_pdf",
+      "statement_pages"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications",
+      "declaration"
+    ]
   },
   "params": {
     "title_en": {
       "type": "string",
-      "label": { "en": "English title", "zh": "英文标题" },
-      "setup": true,
+      "label": {
+        "en": "English title",
+        "zh": "英文标题"
+      },
       "description": "English title on the cover."
     },
     "author": {
       "type": "string",
-      "label": { "en": "Author", "zh": "姓名" },
+      "label": {
+        "en": "Author",
+        "zh": "姓名"
+      },
       "setup": true,
       "description": "姓名"
     },
     "student_id": {
       "type": "string",
-      "label": { "en": "Student ID", "zh": "学号" },
+      "label": {
+        "en": "Student ID",
+        "zh": "学号"
+      },
       "setup": true,
       "description": "学号"
     },
     "university": {
       "type": "string",
-      "label": { "en": "University", "zh": "学校" },
+      "label": {
+        "en": "University",
+        "zh": "学校"
+      },
       "setup": true,
       "description": "学校名称（封面顶部）"
     },
     "school": {
       "type": "string",
-      "label": { "en": "School", "zh": "学院" },
+      "label": {
+        "en": "School",
+        "zh": "学院"
+      },
       "setup": true,
       "description": "学院"
     },
     "major": {
       "type": "string",
-      "label": { "en": "Major", "zh": "专业" },
+      "label": {
+        "en": "Major",
+        "zh": "专业"
+      },
       "setup": true,
       "description": "专业"
     },
     "degree": {
       "type": "string",
-      "options": ["学士", "硕士", "博士"],
-      "label": { "en": "Degree", "zh": "学位" },
+      "options": [
+        "学士",
+        "硕士",
+        "博士"
+      ],
+      "label": {
+        "en": "Degree",
+        "zh": "学位"
+      },
       "setup": true,
-      "description": "学位，例如「硕士」「博士」"
+      "description": "学位，例如「硕士」「博士」",
+      "optionLabels": {
+        "学士": {
+          "zh": "学士",
+          "en": "Bachelor"
+        },
+        "硕士": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "博士": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
     },
     "supervisor": {
       "type": "string",
-      "label": { "en": "Supervisor", "zh": "指导教师" },
+      "label": {
+        "en": "Supervisor",
+        "zh": "指导教师"
+      },
       "setup": true,
       "description": "指导教师"
     },
     "date": {
       "type": "string",
-      "label": { "en": "Date", "zh": "日期" },
+      "label": {
+        "en": "Date",
+        "zh": "日期"
+      },
       "setup": true,
       "description": "封面日期"
     },
     "abstract": {
       "type": "string",
-      "label": { "en": "Chinese abstract", "zh": "中文摘要" },
+      "label": {
+        "en": "Chinese abstract",
+        "zh": "中文摘要"
+      },
       "description": "中文摘要"
     },
     "keywords": {
       "type": "string",
-      "label": { "en": "Chinese keywords", "zh": "中文关键词" },
+      "label": {
+        "en": "Chinese keywords",
+        "zh": "中文关键词"
+      },
       "description": "中文关键词"
     },
     "abstract_en": {
       "type": "string",
-      "label": { "en": "English abstract", "zh": "英文摘要" },
+      "label": {
+        "en": "English abstract",
+        "zh": "英文摘要"
+      },
       "description": "English abstract"
     },
     "keywords_en": {
       "type": "string",
-      "label": { "en": "English keywords", "zh": "英文关键词" },
+      "label": {
+        "en": "English keywords",
+        "zh": "英文关键词"
+      },
       "description": "English keywords"
     },
-    "cover_pdf": { "type": "string", "kind": "asset-pdf", "label": { "en": "Cover PDF", "zh": "封面 PDF" } },
-    "statement_pdf": { "type": "string", "kind": "asset-pdf", "label": { "en": "Statement PDF", "zh": "声明页 PDF" } },
-    "twoside": { "type": "boolean", "default": false, "label": { "en": "Two-sided printing", "zh": "双面打印" } },
-    "list_of_figures": { "type": "boolean", "default": false, "label": { "en": "List of figures", "zh": "插图目录" } },
-    "list_of_tables": { "type": "boolean", "default": false, "label": { "en": "List of tables", "zh": "表格目录" } },
+    "cover_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "en": "Cover PDF",
+        "zh": "封面 PDF"
+      }
+    },
+    "statement_pdf": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "label": {
+        "en": "Statement PDF",
+        "zh": "声明页 PDF"
+      }
+    },
+    "twoside": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "Two-sided printing",
+        "zh": "双面打印"
+      }
+    },
+    "list_of_figures": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "List of figures",
+        "zh": "插图目录"
+      }
+    },
+    "list_of_tables": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "en": "List of tables",
+        "zh": "表格目录"
+      }
+    },
     "toc": {
       "type": "boolean",
-      "label": { "en": "Table of contents", "zh": "生成目录" },
+      "label": {
+        "en": "Table of contents",
+        "zh": "生成目录"
+      },
       "default": true,
       "description": "目录页"
     }

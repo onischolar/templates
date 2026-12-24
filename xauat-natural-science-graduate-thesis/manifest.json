@@ -29,21 +29,24 @@
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "school": {
       "type": "string",
       "label": {
         "zh": "所在学院",
         "en": "School"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "学科专业或专业学位类别",
         "en": "Discipline or professional field"
-      }
+      },
+      "setup": true
     },
     "major_en": {
       "type": "string",
@@ -55,23 +58,27 @@
     "degree_en": {
       "type": "string",
       "label": {
-        "zh": "英文正式学位名称（如 Master of Engineering）",
-        "en": "Official English degree title"
-      }
+        "zh": "英文学位",
+        "en": "English degree"
+      },
+      "description": "英文正式学位名称（如 Master of Engineering）"
     },
     "author_en": {
       "type": "string",
       "label": {
         "zh": "作者英文姓名（名在前，姓在后）",
         "en": "Author’s name in English, given name first"
-      }
+      },
+      "setup": true
     },
     "supervisor": {
       "type": "string",
       "label": {
-        "zh": "指导教师、合作导师或导师团队（含职称）",
+        "zh": "指导教师",
         "en": "Supervisor, co-supervisor or team with titles"
-      }
+      },
+      "setup": true,
+      "description": "指导教师、合作导师或导师团队（含职称）"
     },
     "supervisor_en": {
       "type": "string",
@@ -85,7 +92,8 @@
       "label": {
         "zh": "答辩日期",
         "en": "Defense date"
-      }
+      },
+      "setup": true
     },
     "defense_date_en": {
       "type": "string",
@@ -97,9 +105,10 @@
     "thesis_type": {
       "type": "string",
       "label": {
-        "zh": "论文类型（如应用基础）",
+        "zh": "论文类型",
         "en": "Research category in Chinese"
-      }
+      },
+      "description": "论文类型（如应用基础）"
     },
     "thesis_type_en": {
       "type": "string",
@@ -125,86 +134,100 @@
     "committee": {
       "type": "string",
       "label": {
-        "zh": "答辩主席与成员：每行 姓名｜职称｜单位，首行为主席",
-        "en": "Committee: one Name｜Title｜Affiliation per line, chair first"
-      }
+        "zh": "答辩主席与成员",
+        "en": "Defense committee"
+      },
+      "description": "答辩主席与成员：每行 姓名｜职称｜单位，首行为主席"
     },
     "adviser_team": {
       "type": "string",
       "label": {
-        "zh": "指导教师团队：每行 姓名｜职称｜单位，首行为负责人",
-        "en": "Advisory team: one Name｜Title｜Affiliation per line, lead first"
-      }
+        "zh": "指导教师团队",
+        "en": "Supervisor team"
+      },
+      "description": "指导教师团队：每行 姓名｜职称｜单位，首行为负责人"
     },
     "release": {
       "type": "string",
       "label": {
-        "zh": "公开延迟年限（1、2、3或留空即时公开）",
-        "en": "Delay public release by 1, 2 or 3 years; leave blank for immediate release"
-      }
+        "zh": "公开延迟年限",
+        "en": "Release delay"
+      },
+      "description": "公开延迟年限（1、2、3或留空即时公开）"
     },
     "publications_blind": {
       "type": "string",
       "label": {
-        "zh": "盲审成果：只写成果及刊物名，每行一条",
-        "en": "Blind results: list title and journal only, one per line"
-      }
+        "zh": "盲审成果",
+        "en": "Blind-review publications"
+      },
+      "description": "盲审成果：只写成果及刊物名，每行一条"
     },
     "innovation_pdf": {
       "type": "string",
       "label": {
-        "zh": "博士盲审已匿名的创新点自评表 PDF",
+        "zh": "创新点自评表PDF",
         "en": "Anonymized doctoral innovation self-assessment PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "博士盲审已匿名的创新点自评表 PDF"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校版已签署声明 PDF（可选，替换生成页）",
+        "zh": "原创性声明PDF",
         "en": "Signed institutional statements PDF, optional"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校版已签署声明 PDF（可选，替换生成页）"
     },
     "outer_cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校终稿外封面 PDF（替换生成外封）",
+        "zh": "外封面PDF",
         "en": "Official final outer cover PDF, optional"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校终稿外封面 PDF（替换生成外封）"
     },
     "doctorate": {
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "博士学位论文（不选为硕士）",
-        "en": "Doctoral thesis; off for master’s"
-      }
+        "zh": "博士学位论文",
+        "en": "Doctoral dissertation"
+      },
+      "setup": true,
+      "description": "博士学位论文（不选为硕士）"
     },
     "professional": {
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "专业学位（不选为学术学位）",
-        "en": "Professional degree; off for academic degree"
-      }
+        "zh": "专业学位",
+        "en": "Professional degree"
+      },
+      "setup": true,
+      "description": "专业学位（不选为学术学位）"
     },
     "press": {
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "双面打印版（电子归档和盲审不选）",
-        "en": "Duplex print edition; off for electronic submission"
-      }
+        "zh": "双面打印版",
+        "en": "Print edition"
+      },
+      "setup": true,
+      "description": "双面打印版（电子归档和盲审不选）"
     },
     "spine_mm": {
       "type": "number",
       "default": 0,
       "label": {
-        "zh": "双面印刷外封书脊厚度（毫米；小于 5 仅出正封面）",
+        "zh": "书脊厚度",
         "en": "Spine thickness in mm for duplex wrap cover; below 5, front cover only"
-      }
+      },
+      "description": "双面印刷外封书脊厚度（毫米；小于 5 仅出正封面）"
     }
   },
   "review": {

@@ -116,9 +116,10 @@
   let header=context{
     let p=here()
     let old=query(heading.where(level:1)).filter(x=>x.location().page()<=p.page()).at(-1,default:none)
-    if in-main(p){
+    let start=query(<upc-body>).first(default:none)
+    if start!=none and p.page()>=start.location().page(){
       set par(first-line-indent:0pt,leading:0pt,spacing:0pt,justify:false)
-      align(center,fmt(if calc.odd(p.page() - query(<upc-body>).first().location().page() + 1){[中国石油大学（华东）#(if pro{"专业"}else{"学术"})#title]}else if old!=none{
+      align(center,fmt(if calc.odd(p.page() - start.location().page() + 1){[中国石油大学（华东）#(if pro{"专业"}else{"学术"})#title]}else if old!=none{
         if old.numbering==none{old.body}else{[#numbering(old.numbering,..counter(heading).at(old.location())) #old.body]}
       }else{[]},n:9pt))
       v(2pt);line(length:100%,stroke:.55pt)
@@ -209,9 +210,11 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let cont=table.cell(colspan:n,inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
+          block(inset:(bottom:5pt),{
           centered([表#nu #fg.caption.body（续）],n:10.5pt,f:face)
           let english=query(<upc-table-english>).find(x=>x.value.loc==fg.location())
           if english!=none{centered([Table #nu #english.value.body (continued)],n:10.5pt,f:latin-serif)}
+          })
         })
         table(columns:(1fr,)*n,table.header(cont,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -244,10 +247,12 @@
     else{
       for (v,k) in i.enumerate(){
         new();let n=numbering("A",v + 1)
+        let intro=if v==0{s.slice(0,k)}else{()}
+        if intro.len()>0 and repr(intro.last().func())=="context"{let anchor=intro.pop();anchor}
         sec([附录#n#h(1em)#s.at(k).body])
         counter(heading).update((v + 1,0))
         set heading(numbering:(..z)=>numbering("A.1",..z.pos()))
-        group(s.slice(k + 1,i.at(v + 1,default:s.len())),n)
+        group(intro+s.slice(k + 1,i.at(v + 1,default:s.len())),n)
       }
     }
   }

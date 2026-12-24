@@ -97,10 +97,11 @@
     }
   }
   style(slots.body,indent:21pt,just:true)
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     align(center,block(sticky:true,above:11pt,below:6pt,text(font:zh-sans,size:10.5pt,[\[参考文献\]])))
     show:style.with(sz:7.5pt,pitch:12pt)
     let xs=slots.bib_entries.filter(e=>e.lang=="zh")+slots.bib_entries.filter(e=>e.lang!="zh")
+    {slots.at("bib_manual", default: none)}
     for (i,e) in xs.enumerate() {
       block(width:100%,breakable:true,below:4.5pt,inset:(left:17pt),{
         set par(first-line-indent:(amount:-17pt,all:true))

@@ -29,7 +29,8 @@
       "label": {
         "zh": "指导教师姓名",
         "en": "Supervisor"
-      }
+      },
+      "setup": true
     },
     "advisor_rank": {
       "type": "string",
@@ -43,36 +44,41 @@
       "label": {
         "zh": "学科专业、专业领域或本科专业",
         "en": "Major, field, or undergraduate program"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student ID"
-      }
+      },
+      "setup": true
     },
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校确认的具名封面 PDF（第一页）",
-        "en": "Official named cover PDF (first page)"
+        "zh": "封面PDF",
+        "en": "Cover PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校确认的具名封面 PDF（第一页）"
     },
     "department": {
       "type": "string",
       "label": {
         "zh": "培养单位全称",
         "en": "School or college"
-      }
+      },
+      "setup": true
     },
     "co_advisor": {
       "type": "string",
       "label": {
-        "zh": "副导师或第二导师姓名：专业学位填写校外导师",
-        "en": "Co-supervisor; enter the external supervisor for a professional degree"
-      }
+        "zh": "副导师",
+        "en": "Co-supervisor"
+      },
+      "description": "或第二导师姓名：专业学位填写校外导师"
     },
     "co_advisor_rank": {
       "type": "string",
@@ -86,7 +92,8 @@
       "label": {
         "zh": "论文成文日期或起讫日期",
         "en": "Thesis date or date range"
-      }
+      },
+      "setup": true
     },
     "defense_date": {
       "type": "string",
@@ -98,16 +105,19 @@
     "degree_name": {
       "type": "string",
       "label": {
-        "zh": "学术学位填写学科门类；专业学位填写学位种类",
-        "en": "Academic category or professional degree type"
-      }
+        "zh": "学位类别",
+        "en": "Degree category"
+      },
+      "setup": true,
+      "description": "学术学位填写学科门类；专业学位填写学位种类。"
     },
     "major_code": {
       "type": "string",
       "label": {
         "zh": "盲审封面学科或专业代码",
         "en": "Discipline or program code on the blind-review cover"
-      }
+      },
+      "setup": true
     },
     "review_category": {
       "type": "string",
@@ -133,10 +143,11 @@
     "declaration_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签字的独创性声明和版权使用授权书 PDF（第一页）",
-        "en": "Signed originality and copyright form PDF (first page)"
+        "zh": "声明PDF",
+        "en": "Declaration PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签字的独创性声明和版权使用授权书 PDF（第一页）"
     },
     "confidentiality": {
       "type": "string",
@@ -185,14 +196,16 @@
       "label": {
         "zh": "博士学位（不选为硕士）",
         "en": "Doctoral degree (otherwise master’s)"
-      }
+      },
+      "setup": true
     },
     "professional": {
       "type": "boolean",
       "label": {
         "zh": "专业学位（不选为学术学位）",
         "en": "Professional degree (otherwise academic)"
-      }
+      },
+      "setup": true
     },
     "spine": {
       "type": "boolean",

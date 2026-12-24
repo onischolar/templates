@@ -59,7 +59,7 @@
     block([　　2. 指导老师对每份实验报告都要批阅，并于学期结束前将实验报告装订后交学院（实验室）保管。])
     block([　　3. 不同类型的实验课对实验报告可有不同要求，各个学科的实验报告可以根据自己的学科特点做适当的调整。])
   })
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and slots.bibliography not in (none,[],[ ]){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:7.5pt,entry-spacing:7.5pt)
   }
   if has("appendix"){pagebreak(weak:true);heading([附页],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

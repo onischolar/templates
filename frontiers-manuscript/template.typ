@@ -8,7 +8,7 @@
   let authors-head=if authors.len()==0 {""} else {authors.first().name.split(" ").last() + if authors.len()>1 {" et al."} else {""}}
   let running=if named {meta.at("running_head",default:"")} else {""}
   let names=authors.map(a=>a.name)
-  let affiliates(a)=a.affiliation.split("; ").filter(s=>s!="")
+  let affiliates(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="")
   let affs=authors.map(affiliates).flatten().dedup()
   let paper-title=if supp {"Supplementary Material"} else {meta.title}
   let compact(t,w,bold:true,italic:false)=context {
@@ -79,10 +79,11 @@
     let prefix=if it.numbering==none {[]} else {strong([#it.supplement #it.counter.display(it.numbering). ])}
     align(left,block(sticky:it.kind == table,width:100%,[#prefix#it.body]))
   }
-  set table(stroke:(_,y)=>(top:if y<=1 {0.5pt}),inset:(x:4pt,y:3pt))
+  set table(stroke:(_,y)=>(top:if y==0{0.5pt},bottom:if y==0{0.5pt}),inset:(x:4pt,y:3pt))
   show table: set text(size:10pt)
   show table: set par(first-line-indent:0pt,leading:3pt)
   show table: it=>align(center,block(breakable:true,stroke:(bottom:.5pt),it))
+
   let notenum(loc)=context str(counter(footnote).at(loc).first() - query(selector(<frontiers-inline-note>).before(loc)).len())
   show footnote: f=>context {
     let loc=f.location(); let dest=query(<frontiers-print-note>).find(a=>a.value==loc)

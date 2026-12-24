@@ -98,7 +98,7 @@
   counter(page).update(1)
   slots.body
   if "appendix" in slots { sect(primary("附錄", "Appendices"), slots.appendix) }
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots { sect(primary("參考文獻", "Bibliography"), {
+  if slots.at("bibliography",default:none) not in (none,[]) and "bibliography" in slots { sect(primary("參考文獻", "Bibliography"), {
     set par(leading: 0pt)
     render-bib(slots.bibliography)
   }) }

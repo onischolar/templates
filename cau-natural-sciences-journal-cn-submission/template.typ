@@ -3,7 +3,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -130,10 +130,11 @@
  slots.body
  if present(slot("appendix")){H[附录];slot("appendix")}
  if named and present(slot("acknowledgements")){field("致谢: ",slot("acknowledgements"))}
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   H[参考文献:]
   set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
   set par(leading:6.6pt,spacing:6.6pt,first-line-indent:0pt,hanging-indent:1em)
+  slots.at("bib_manual",default:none)
   let translations=if present(f("translated_refs")){f("translated_refs").split("\n")}else{()}
   for e in slots.bib_entries{
    block(width:100%,breakable:true,below:4pt,{

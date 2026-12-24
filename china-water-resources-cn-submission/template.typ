@@ -7,14 +7,16 @@
   let pv(k)=if blind{""}else{g(k)}
   let aa=if blind{()}else{meta.authors}
   let zh=(..latin-serif,..zh-serif)
-  let fangsong=(..latin-serif,..zh-fangsong)
+  let fangsong=zh-fangsong
   let ens=latin-serif
   let unit-rows=pv("author_units").split("\n")
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    if v!=""{v.split("｜").filter(s=>s!="")}else{a.affiliation_list.map(u=>u.name).filter(x=>x!="").dedup()}
   })
   let units=rows.flatten().dedup()
+  let orgs=aa.map(a=>a.affiliation_list).flatten()
+  let english-unit(u)={let a=orgs.find(x=>x.name==u and x.at("name_en",default:"")!="");if a==none{""}else{a.name_en}}
   let en-auth=pv("authors_en").split("\n")
   let en-units=pv("units_en").split("\n")
   let people(en:false)=aa.enumerate().map(((i,a))=>{
@@ -24,7 +26,8 @@
   }).filter(x=>x!=[]).join(if en{[, ]}else{[，]})
   let affiliations(en:false)={
     let data=units.enumerate().map(((i,u))=>{
-      let v=if en{en-units.at(i,default:"")}else{u}
+      let supplied=en-units.at(i,default:"")
+      let v=if en{if supplied!=""{supplied}else{english-unit(u)}}else{u}
       if v==""{[]}else if units.len()>1{[#(i + 1). #v]}else{[#v]}
     }).filter(x=>x!=[])
     if data.len()>0{[(#data.join(if en{[; ]}else{[；]}))]}else{[]}
@@ -51,7 +54,7 @@
   if meta.keywords_list.len()>0{field([关键词：],meta.keywords_list.join("；"),size:12pt,step:28pt)}
   if g("title_en")!=""{row(g("title_en"),size:16pt,step:21pt,font:ens,w:"bold",centred:true)}
   if pv("authors_en")!=""{row(people(en:true),size:14pt,step:18pt,font:ens,centred:true)}
-  if pv("units_en")!=""{row(affiliations(en:true),size:12pt,step:16pt,font:ens,centred:true)}
+  if pv("units_en")!="" or units.any(u=>english-unit(u)!=""){row(affiliations(en:true),size:12pt,step:16pt,font:ens,centred:true)}
   if has("abstract-en"){field([Abstract: ],slots.at("abstract-en"),size:12pt,step:16pt,font:ens,head:ens)}
   if meta.keywords_en_list.len()>0{field([Keywords: ],meta.keywords_en_list.join("; "),size:12pt,step:16pt,font:ens,head:ens)}
   let tags=(("classification",[中图分类号：]),("document_code",[文献标识码：]),("manuscript_no",[文章编号：])).filter(((k,t))=>g(k)!="" and (not blind or k!="manuscript_no"))

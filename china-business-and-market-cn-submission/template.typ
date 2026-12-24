@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -93,7 +94,7 @@
     }
    }
   }
-  if slots.bib_entries.len()>0{section[参考文献];oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+  if (slots.bibliography not in (none,[])){section[参考文献];render-bib(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}
   if ok(m("title_en")){align(center,block(sticky:true,above:8pt,below:6pt,text(font:latin-serif,size:14pt,top-edge:14pt,bottom-edge:0pt,weight:"bold",m("title_en"))))}
   profiles(en:true)
   field("Abstract: ",s("abstract-en"))

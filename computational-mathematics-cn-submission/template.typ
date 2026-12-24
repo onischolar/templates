@@ -15,11 +15,10 @@
   })
   let folks(en:false)={
     let key=if en{"name_en"}else{"name"}
-    let unit=if en{"affiliation_en"}else{"affiliation"}
     let rows=authors.filter(a=>a.at(key,default:"")!="")
     if rows.len()>0{
       align(center,frame(rows.map(a=>a.at(key)).join(if en{", "}else{"，"}),s:12pt,font:if en{serif}else{kai}))
-      for u in rows.map(a=>a.at(unit,default:"")).filter(v=>v!="").dedup(){
+      for u in rows.map(a=>a.at("affiliation_list",default:()).map(u=>u.at(if en{"name_en"}else{"name"},default:""))).flatten().filter(v=>v!="").dedup(){
         align(center,frame(u,s:9.5pt))
       }
     }
@@ -81,7 +80,7 @@
   if not blind{
     part("acknowledgements",[致谢]);part("funding",[基金项目]);part("author-contributions",[作者贡献])
   }
-  if slots.bib_entries.len()>0{heading(numbering:none)[参考文献];render-bib(slots.bibliography,size:9pt,leading:4pt,entry-spacing:4pt)}
+  if slots.bibliography not in (none,[]){heading(numbering:none)[参考文献];render-bib(slots.bibliography,size:9pt,leading:4pt,entry-spacing:4pt)}
   if "appendix" in slots{pagebreak(weak:true);part("appendix",[附录])}
   if not blind{slots.at("author-notes",default:[])}
 }

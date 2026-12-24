@@ -8,7 +8,7 @@
   let who=if meta.is_blind{()}else{meta.authors.map(a=>a.name)}
   let only(k)=if meta.is_blind{""}else{g(k)}
   let sf=(..latin-serif,..zh-serif)
-  let hf=(..latin-serif,..zh-sans)
+  let hf=zh-strong
   set document(title:meta.title,author:who)
   set page(paper:"a4",margin:(x:31.75mm,y:25.4mm),header:none,footer:none)
   set text(size:12pt,font:sf,top-edge:1em,bottom-edge:0pt)
@@ -42,7 +42,7 @@
   block(width:100%,stroke:.5pt,inset:6pt,breakable:true,{
   lead([第一部分：文献综述])
   piece("background",[(一) 课题背景与意义]);piece("related-work",[(二) 相关研究现状]);piece("implications",[(三) 对本研究课题的启发])
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     minor([参考文献：]);render-bib(s("bibliography"),size:12pt,leading:12pt,entry-spacing:12pt)
   }
   lead([第二部分：课题研究内容、问题分析与方案设计])

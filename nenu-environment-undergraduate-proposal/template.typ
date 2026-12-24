@@ -42,7 +42,7 @@
   }
   area([一、选题依据、研究目标与内容、研究意义，研究方法和手段],research,100pt)
   area([二、论文提纲、进度安排],s("planned-outline"),160pt)
-  let bib=if slots.at("bib_entries",default:()).len()>0 {
+  let bib=if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt)
   } else {none}
   area([三、参考文献],bib,100pt)

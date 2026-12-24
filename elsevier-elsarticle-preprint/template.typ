@@ -10,7 +10,7 @@
   show: oni-academic-defaults
   let named = not meta.is_blind
   let people = if named { meta.authors } else { () }
-  let affiliations(a) = a.affiliation.split("; ").filter(s => s != "")
+  let affiliations(a) = a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(v=>v!="").dedup()
   let leg = people.map(affiliations).flatten().dedup()
   let notes = people.filter(a => a.at("corresponding", default: false))
   let anonymous-space = 24pt
@@ -88,7 +88,7 @@
     if not named { v(anonymous-space) }
     if people.len() > 0 {
       let author-line = people.map(a => {
-        let aff = if use-aff-label { affiliations(a).map(s => numbering("a", leg.position(t => t == s) + 1)).join(",") } else { "" }
+        let aff = if use-aff-label and affiliations(a).len()>0 { affiliations(a).map(s => numbering("a", leg.position(t => t == s) + 1)).join(",") } else { "" }
         let n = notes.position(b => b == a)
         [#a.name#if aff != "" { super(aff + if n == none { "" } else { "," }) }#if n != none { footnote(numbering: _ => mark(n), [Corresponding author]) }]
       }).join([, ])

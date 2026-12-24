@@ -1,17 +1,105 @@
 {
-  "id":"sdust-undergraduate-electronic-lab-report",
-  "name":{"zh":"山东科技大学本科电子实验报告","en":"Shandong University of Science and Technology Electronic Laboratory Report"},
-  "description":{"zh":"适用于山东科技大学允许电子提交或打印的本科课程实验报告。","en":"For undergraduate laboratory reports permitted to be submitted electronically or printed at Shandong University of Science and Technology."},
-  "reference":{"label":"山东科技大学《实验室工作文件汇编》实践教学环节课程考核资料（一）","url":"https://aqjxzx.sdust.edu.cn/__local/C/CC/1A/2704456D76FC83891B8C97A1BA5_3B12397A_52F546.pdf#page=25"},
-  "class":"article","category":"coursework","lang":"zh-CN","citationStyle":"gb-t-7714-2015-numeric",
-  "slotOrder":["body","bibliography","appendix","raw-records"],
-  "params":{
-    "paper_size":{"type":"string","setup":true,"default":"B5","options":["B5","16开"],"label":{"zh":"纸张规格（按开课单位要求选B5或16开）","en":"Paper required by the course (B5 or 16-kai)"}},
-    "course":{"type":"string","setup":true,"label":{"zh":"实验课程名称","en":"Laboratory course"}},
-    "student_no":{"type":"string","setup":true,"label":{"zh":"学号（匿名稿不印）","en":"Student ID (omitted when anonymous)"}},
-    "date":{"type":"string","setup":true,"label":{"zh":"实验日期","en":"Experiment date"}},
-    "raw_records_pdf":{"type":"string","setup":true,"label":{"zh":"上传教师已签字的原始记录 PDF（匿名稿不使用）","en":"Upload the instructor-approved raw records PDF (not used when anonymous)"}},
-    "raw_records_pages":{"type":"number","default":1,"label":{"zh":"原始记录PDF页数","en":"Raw-record PDF page count"}}
+  "id": "sdust-undergraduate-electronic-lab-report",
+  "name": {
+    "zh": "山东科技大学本科电子实验报告",
+    "en": "Shandong University of Science and Technology Electronic Laboratory Report"
   },
-  "review":{"privateFields":["student_no","raw_records_pdf","raw_records_pages"],"privateSlots":["acknowledgements","raw-records"]}
+  "description": {
+    "zh": "适用于山东科技大学允许电子提交或打印的本科课程实验报告。",
+    "en": "For undergraduate laboratory reports permitted to be submitted electronically or printed at Shandong University of Science and Technology."
+  },
+  "reference": {
+    "label": "山东科技大学《实验室工作文件汇编》实践教学环节课程考核资料（一）",
+    "url": "https://aqjxzx.sdust.edu.cn/__local/C/CC/1A/2704456D76FC83891B8C97A1BA5_3B12397A_52F546.pdf#page=25"
+  },
+  "class": "article",
+  "category": "coursework",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "slotOrder": [
+    "body",
+    "bibliography",
+    "appendix",
+    "raw-records"
+  ],
+  "params": {
+    "paper_size": {
+      "type": "string",
+      "setup": true,
+      "default": "B5",
+      "options": [
+        "B5",
+        "16开"
+      ],
+      "label": {
+        "zh": "纸张规格",
+        "en": "Paper size"
+      },
+      "description": "按开课单位要求选B5或16开",
+      "optionLabels": {
+        "B5": {
+          "zh": "B5",
+          "en": "B5"
+        },
+        "16开": {
+          "zh": "16开",
+          "en": "16-kai"
+        }
+      }
+    },
+    "course": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "实验课程名称",
+        "en": "Laboratory course"
+      }
+    },
+    "student_no": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "匿名稿不印"
+    },
+    "date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "实验日期",
+        "en": "Experiment date"
+      }
+    },
+    "raw_records_pdf": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "原始记录 PDF",
+        "en": "Raw records PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "上传教师已签字的原始记录 PDF（匿名稿不使用）"
+    },
+    "raw_records_pages": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "原始记录PDF页数",
+        "en": "Raw-record PDF page count"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_no",
+      "raw_records_pdf",
+      "raw_records_pages"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "raw-records"
+    ]
+  }
 }

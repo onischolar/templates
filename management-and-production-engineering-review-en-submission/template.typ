@@ -106,10 +106,10 @@
    if yes(get("acknowledgements")){get("acknowledgements")}
    if yes(get("funding")){get("funding")}
   }
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
    head([References])
    set text(size:9pt,top-edge:9pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:17pt,leading:2.5pt,entry-spacing:2.5pt)
+   { {set par(first-line-indent:0pt,leading:2.5pt,spacing:2.5pt,hanging-indent:17pt);slots.at("bib_manual",default:none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:17pt,leading:2.5pt,entry-spacing:2.5pt)}}
   }
   if yes(get("appendix")){
    if get("appendix_labels_provided")!=true{head([Appendix])}

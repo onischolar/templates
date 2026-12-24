@@ -19,7 +19,7 @@
   })
   let new()=pagebreak(weak:true)
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
   let chapter(..p)=if p.pos().len()==1{[第#p.pos().first()章]}else{numbering("1.1",..p.pos())}
   let col=if pro and g("degree_type")=="教育"{rgb("#dcecf8")}else{rgb("#e9d5c6")}
   show:oni-academic-defaults
@@ -138,7 +138,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt,f:face)
+          block(width:100%,inset:(bottom:5pt),cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt,f:face))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..h.children.map(x=>strong(x)),
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -166,7 +166,15 @@
   }
   let series(xs,appendix:false)={
     let j=0
-    if appendix and not xs.any(root){new();reset();j=1;heading(ap-title("A",[]),numbering:none)}
+    let k=xs.position(root)
+    let xs=if appendix{
+      if k==none{(heading([]),)+xs}
+      else if k>0{
+        let pre=xs.slice(0,k)
+        let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+        anchor+(xs.at(k),)+pre+xs.slice(k+1)
+      }else{xs}
+    }else{xs}
     for x in xs{
       if root(x){
         new();reset();j+=1

@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -114,11 +114,11 @@
    }
   }
  }
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   heading-end([参考文献：])
   {
    set text(font:zh-serif,size:8.5pt,top-edge:8.5pt,bottom-edge:0pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries.map(e=>e+(label:none,)),hanging-indent:17pt,leading:5.5pt,entry-spacing:5.5pt)
+   { {set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt,hanging-indent:17pt);(slots.at("bib_manual", default: none))};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries.map(e=>e+(label:none,)),hanging-indent:17pt,leading:5.5pt,entry-spacing:5.5pt)}}
   }
  }
  let en={

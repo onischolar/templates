@@ -34,12 +34,18 @@
     else if abs!=none and loc.page()>=abs.location().page(){"i"}
     else{"I"}
   }
-  let header={
+  let blank-page(p)=(not single and
+    query(<nudt-recto-tail>).any(e=>e.location().page()==p - 1) and
+    query(<nudt-recto-start>).any(e=>e.location().page()==p + 1) and
+    not query(<nudt-recto-start>).any(e=>e.location().page()==p))
+  let header=context{
+    if blank-page(here().page()){return}
     set par(spacing:0pt)
     if not blind{cen(school+deg+"学位论文",n:10.5pt)}else{box(height:10.5pt)}
     v(2.1pt);line(length:100%,stroke:1.5pt);v(3.4pt);line(length:100%,stroke:1.5pt)
   }
   let folio=context {
+    if blank-page(here().page()){return}
     set par(spacing:0pt)
     line(length:100%,stroke:1pt);v(2.3pt)
     cen([第 #counter(page).display(stamp(here())) 页],n:10.5pt)
@@ -95,7 +101,11 @@
     align(if l<=2{center}else{left},block(inset:(left:if l>2{2em}else{0pt}),
       above:(5pt,8pt,7pt,6pt).at(l - 1,default:6pt),below:(22pt,8pt,7pt,6pt).at(l - 1,default:6pt),sticky:true,it))
   }
-  let recto()=if single{pagebreak(weak:true)}else{pagebreak(weak:true,to:"odd")}
+  let recto()=if single{pagebreak(weak:true)}else{
+    [#metadata(none)<nudt-recto-tail>]
+    pagebreak(weak:true,to:"odd")
+    [#metadata(none)<nudt-recto-start>]
+  }
   let section(t,c,listed:true)={recto();heading(t,numbering:none,outlined:listed);c}
   let kw(t,x,sep)=if x.len()>0{
     v(2em);block({set par(first-line-indent:2em);text([#t#x.join(sep)],font:sans)})
@@ -134,9 +144,9 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
+        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt)
-        })
+        })})
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
@@ -189,7 +199,13 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if not xs.any(root){series((heading([]),)+xs,appendix:true)}
-    else{series(xs,appendix:true)}
+    let k=xs.position(root)
+    if k==none{series((heading(depth:1,[]),)+xs,appendix:true)}
+    else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      let adjusted=xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1)
+      series(adjusted,appendix:true)
+    }
   }
 }

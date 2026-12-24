@@ -1,3 +1,5 @@
+
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -39,10 +41,11 @@
   {set heading(numbering:"1.1");slots.body}
   sec([Ⅳ],[Outline])
   s("proposal-outline")
-  if slots.bibliography!=none {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     pagebreak(weak:true)
     sec([Ⅴ],[Bibliography])
     let refs=slots.bib_entries
+    render-bib(slots.at("bib_manual", default: none),leading:9pt,entry-spacing:9pt)
     oni-bib-default(mode:"hanging",entries:refs.filter(e=>e.lang!="zh"),leading:9pt,entry-spacing:9pt)
     oni-bib-default(mode:"hanging",entries:refs.filter(e=>e.lang=="zh"),leading:9pt,entry-spacing:9pt)
   }

@@ -29,56 +29,66 @@
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "一级学科或专业学位名称",
         "en": "Primary discipline or professional degree"
-      }
+      },
+      "setup": true
     },
     "field": {
       "type": "string",
       "label": {
-        "zh": "二级学科/方向或专业学位领域（可换行）",
+        "zh": "学科方向",
         "en": "Secondary discipline or professional field (line breaks permitted)"
-      }
+      },
+      "setup": true,
+      "description": "二级学科/方向或专业学位领域（可换行）"
     },
     "review_field": {
       "type": "string",
       "label": {
-        "zh": "匿名封面研究方向（不得含作者或导师信息）",
+        "zh": "匿名研究方向",
         "en": "Research direction for review cover, anonymized"
-      }
+      },
+      "setup": true,
+      "description": "匿名封面研究方向（不得含作者或导师信息）"
     },
     "supervisor": {
       "type": "string",
       "label": {
         "zh": "导师姓名及职称",
         "en": "Supervisor name and title"
-      }
+      },
+      "setup": true
     },
     "year": {
       "type": "string",
       "label": {
         "zh": "中文学位年份（如二〇二六）",
         "en": "Chinese degree year, e.g. 二〇二六"
-      }
+      },
+      "setup": true
     },
     "month": {
       "type": "string",
       "label": {
         "zh": "中文学位月份（如五月）",
         "en": "Chinese degree month, e.g. 五月"
-      }
+      },
+      "setup": true
     },
     "review_title": {
       "type": "string",
       "label": {
-        "zh": "综述题目（在一级标题「综述」下写综述正文，「综述参考文献」下放独立文献表）",
-        "en": "Review title; use the level-one headings 综述 for its text and 综述参考文献 for its separate references"
-      }
+        "zh": "综述题目",
+        "en": "Review title"
+      },
+      "description": "综述题目（在一级标题「综述」下写综述正文，「综述参考文献」下放独立文献表）"
     },
     "gender": {
       "type": "string",
@@ -104,34 +114,41 @@
     "signed_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的原创性声明及授权书 PDF",
+        "zh": "原创性与授权声明PDF",
         "en": "Signed research and copyright declarations PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的原创性声明及授权书 PDF"
     },
     "doctorate": {
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "博士学位论文（不选为硕士）",
-        "en": "Doctoral thesis; off for master’s"
-      }
+        "zh": "博士学位论文",
+        "en": "Doctoral dissertation"
+      },
+      "setup": true,
+      "description": "博士学位论文（不选为硕士）"
     },
     "professional": {
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "专业学位（不选为学术学位）",
-        "en": "Professional degree; off for academic degree"
-      }
+        "zh": "专业学位",
+        "en": "Professional degree"
+      },
+      "setup": true,
+      "description": "专业学位（不选为学术学位）"
     },
     "equivalent": {
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "同等学力（不选为全日制）",
-        "en": "Equivalent academic standing; off for full-time"
-      }
+        "zh": "同等学力",
+        "en": "Equivalent qualification"
+      },
+      "setup": true,
+      "description": "同等学力（不选为全日制）"
     },
     "single": {
       "type": "boolean",
@@ -145,17 +162,19 @@
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "不公开论文（不选为公开）",
-        "en": "Non-public thesis; off for public"
-      }
+        "zh": "不公开论文",
+        "en": "Confidential thesis"
+      },
+      "description": "不公开论文（不选为公开）"
     },
     "press": {
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "打印采用官方彩色整张外封（电子归档不选）",
-        "en": "Use official color wrap cover for printing; off for electronic archive"
-      }
+        "zh": "彩色打印外封",
+        "en": "Print edition"
+      },
+      "description": "打印采用官方彩色整张外封（电子归档不选）"
     },
     "signed_pages": {
       "type": "number",

@@ -10,7 +10,7 @@
   let department = if named { meta.at("department", default: "") } else { "" }
   let year = meta.at("convocation_year", default: "")
   let institution = "University of Toronto"
-  let sans = latin-sans + zh-serif
+  let sans = latin-sans.slice(0, 3) + zh-serif
   let front(h, body, listed: true) = {
     pagebreak(weak: true)
     heading(numbering: none, outlined: listed)[#h]
@@ -24,8 +24,8 @@
     }
   }
   set document(title: meta.title, author: names)
-  set page(paper: "us-letter", margin: (left: 1.25in, right: .75in, top: 1in, bottom: .75in),
-    numbering: none, footer-descent: 0pt)
+  set page(paper: "us-letter", margin: (left: 1.25in, right: .75in, top: 1in, bottom: 61.5pt),
+    numbering: none, footer-descent: 15pt)
   set text(font: latin-serif + zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
   set par(leading: 8.7pt, spacing: 20.7pt, first-line-indent: 0pt)
   show quote.where(block: true): set par(leading: 0pt)
@@ -96,8 +96,7 @@
     slots.at("abstract", default: [])
   }
   if named and "acknowledgements" in slots { front("Acknowledgments", slots.acknowledgements) }
-  pagebreak(weak: true)
-  outline(title: [Table of Contents])
+  context if query(heading.where(outlined:true)).len()>0 {pagebreak(weak:true);outline(title:[Table of Contents])}
   index("List of Tables", figure.where(kind: table))
   index("List of Plates", figure.where(kind: "plate"))
   index("List of Figures", figure.where(kind: image))
@@ -117,7 +116,7 @@
     }
     slots.body
   }
-  if slots.bibliography != none { front("References", render-bib(slots.bibliography, leading: 6pt, entry-spacing: 6pt)) }
+  if slots.bibliography not in (none,[],[ ]) { front("References", render-bib(slots.bibliography, leading: 6pt, entry-spacing: 6pt)) }
   if "appendix" in slots {
     pagebreak(weak: true)
     heading(numbering: none)[Appendices]

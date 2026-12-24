@@ -1,15 +1,76 @@
 {
-  "id":"oxford-mathematics-dphil",
-  "name":{"zh":"牛津大学数学研究所 DPhil 学位论文","en":"Oxford Mathematical Institute DPhil Thesis"},
-  "description":{"zh":"适用于牛津大学数学研究所的数学博士学位论文。","en":"For DPhil theses at the Mathematical Institute, University of Oxford."},
-  "reference":{"label":"University of Oxford Mathematical Institute, A Thesis Class (ociamthesis)","url":"https://www.maths.ox.ac.uk/members/it/faqs/latex/thesis-class"},
-  "class":"thesis","category":"thesis","lang":"en-GB","citationStyle":"springer-lecture-notes-in-computer-science-alphabetical",
-  "params":{
-    "college":{"type":"string","setup":true,"label":{"zh":"所属学院（匿名稿不印）","en":"Oxford college (omitted in the anonymous copy)"}},
-    "submission_date":{"type":"string","setup":true,"label":{"zh":"提交学期与年份","en":"Submission term and year"}},
-    "logo":{"type":"string","setup":true,"label":{"zh":"学校授权的正方形校标文件（PDF 或 SVG）","en":"Authorised square Oxford logo (PDF or SVG)"}},
-    "lists":{"type":"boolean","default":true,"label":{"zh":"生成图表目录","en":"Include lists of figures and tables"}},
-    "bound_twoside":{"type":"boolean","default":false,"label":{"zh":"双面装订时使用内侧装订边，不自动插入空白页","en":"Mirror margins for duplex binding without inserting blank pages"}}
+  "id": "oxford-mathematics-dphil",
+  "name": {
+    "zh": "牛津大学数学研究所 DPhil 学位论文",
+    "en": "Oxford Mathematical Institute DPhil Thesis"
   },
-  "review":{"privateFields":["college"],"privateSlots":["acknowledgements","dedication","statement-of-originality"]}
+  "description": {
+    "zh": "适用于牛津大学数学研究所的数学博士学位论文。",
+    "en": "For DPhil theses at the Mathematical Institute, University of Oxford."
+  },
+  "reference": {
+    "label": "University of Oxford Mathematical Institute, A Thesis Class (ociamthesis)",
+    "url": "https://www.maths.ox.ac.uk/members/it/faqs/latex/thesis-class"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "springer-lecture-notes-in-computer-science-alphabetical",
+  "params": {
+    "college": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Omitted in the anonymous copy."
+    },
+    "submission_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "提交学期与年份",
+        "en": "Submission term and year"
+      }
+    },
+    "logo": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "校标",
+        "en": "University logo"
+      },
+      "description": "Optional authorised square Oxford logo file (PDF or SVG)."
+    },
+    "lists": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "生成图表目录",
+        "en": "Include lists of figures and tables"
+      },
+      "setup": true
+    },
+    "bound_twoside": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "双面装订",
+        "en": "Duplex binding"
+      },
+      "description": "Mirror margins for duplex binding without inserting blank pages.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "college"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "statement-of-originality"
+    ]
+  }
 }

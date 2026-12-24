@@ -200,7 +200,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let c=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none and f.numbering!=none{
-          centered([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular")
+          block(above:0pt,below:0pt,inset:(bottom:6pt),centered([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular"))
         })
         table(columns:(1fr,)*n,table.header(c,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -233,14 +233,19 @@
     let extra=nodes(slots.appendix)
     if extra.any(ch1){
       let ix=0
-      for e in extra{
+      let first=extra.position(ch1)
+      for (idx,e) in extra.enumerate(){
+        if idx < first{continue}
         if ch1(e){
           new();ix+=1
           counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)
+          let prefix=if idx==first{extra.slice(0,idx)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           let h=heading([附录 #numbering("A",ix)#h(.5em)#e.body],numbering:none)
           let tag=e.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((ix,0))
+          {set heading(numbering:(..n)=>numbering("A.1",..n.pos()));let nr=n=>numbering("A",ix)+"-"+str(n);show figure.where(kind:image):set figure(numbering:nr);show figure.where(kind:table):set figure(numbering:nr);prefix.join()}
         }else{
           let i=calc.max(1,ix);set heading(numbering:(..n)=>numbering("A.1",..n.pos()))
           let nr=n=>numbering("A",i)+"-"+str(n)

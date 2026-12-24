@@ -115,7 +115,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          align(right,text([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:10.5pt))
+          block(width:100%,inset:(bottom:5pt),align(right,text([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:10.5pt)))
         })
         table(columns:(1fr,)*n,
           table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),

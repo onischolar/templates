@@ -36,24 +36,19 @@
   show figure.where(kind:table):set figure(supplement:[表],gap:5pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:image):set figure(supplement:[图],gap:5pt)
-  let registry=meta.at("affiliations",default:()).filter(x=>not repr(x).starts-with("\"")).map(x=>x.name)
-  let us(x)={
-    if x==""{()}else if x in registry{(x,)}else{
-      let first=registry.sorted(key:u=>-u.len()).find(u=>x.starts-with(u+", "))
-      if first==none{x.split(regex("[;；]")).filter(u=>u!="")}else{(first,)+us(x.slice(first.len()+2))}
-    }
-  }
-  let units=a.map(x=>us(x.at("affiliation",default:""))).flatten().dedup()
+  let us(a)=a.at("affiliation_list",default:()).map(x=>x.at("name",default:"")).filter(x=>x!="").dedup()
+  let units=a.map(us).flatten().dedup()
+  let english-unit(u)=a.map(x=>x.at("affiliation_list",default:())).flatten().filter(x=>x.at("name",default:"")==u).map(x=>x.at("name_en",default:"")).filter(x=>x!=none and x!="").at(0,default:"")
   let authors(english:false)={
     let live=if english{a.filter(x=>x.at("name_en",default:"")!="")}else{a}
     if live.len()>0{
       align(center,live.map(x=>{
-        let ids=us(x.at("affiliation",default:"")).dedup().map(u=>str(units.position(k=>k==u)+1))
+        let ids=us(x).map(u=>str(units.position(k=>k==u)+1))
         [#if english{x.name_en}else{x.name}#if ids.len()>0{super(ids.join(","))}]
       }).join("　"))
     }
-    let listed=if english and a.len()>0{g("affiliations_en").split(regex("[;；]")).filter(x=>x!="")}else if english{()}else{units}
-    if listed.len()>0{align(center,text(size:10.5pt,listed.enumerate().map(((i,u))=>[#super(str(i+1))#u]).join("；")))}
+    let listed=if english and a.len()>0{let manual=g("affiliations_en");if manual!=""{manual.split(regex("[;；]"))}else{units.map(english-unit)}}else if english{()}else{units}
+    if listed.len()>0{align(center,text(size:10.5pt,listed.enumerate().map(((i,u))=>if u!=""{[#super(str(i+1))#u]}).filter(x=>x!=none).join("；")))}
   }
   title(meta.title)
   if a.len()>0{
@@ -89,8 +84,10 @@
   if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
   if not meta.is_blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
   let refs=slots.at("bib_entries",default:())
-  if refs.len()>0{
+  let manual=slots.at("bib_manual",default:none)
+  if refs.len()>0 or manual not in (none,[],[ ]){
     heading(numbering:none)[参考文献]
+    if manual not in (none,[],[ ]){set par(first-line-indent:0pt,hanging-indent:24pt,justify:false);manual}
     for e in refs{
       block(width:100%,breakable:true,{
         set par(first-line-indent:0pt,hanging-indent:2em,justify:false)

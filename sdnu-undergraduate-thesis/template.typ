@@ -168,7 +168,7 @@
         let loc=f.location()
         let row=table.cell(x:0,colspan:it.columns.len(),inset:0pt,context if here().page()>loc.page(){
           let n=local(counter(figure.where(kind:table)).at(loc).first(),loc)
-          align(center,text([表 #n（续）#h(1em)#f.caption.body],font:song,size:10.5pt))
+          block(width:100%,inset:(bottom:5pt),align(center,text([表 #n（续）#h(1em)#f.caption.body],font:song,size:10.5pt)))
         })
         table(columns:it.columns,align:center+horizon,inset:(x:5pt,y:4pt),stroke:none,
           table.header(row,table.hline(stroke:1.25pt),..head.children,table.hline(stroke:.75pt)),
@@ -194,7 +194,7 @@
     heading(t,numbering:none)
     c
   }
-  if slots.bib_entries.len()>0{section([参考文献],render-bib(oni-bib-default(entries:slots.bib_entries),size:10.5pt,leading:6pt,entry-spacing:7pt))}
+  if slots.bibliography not in (none,[],[ ]){section([参考文献],render-bib({slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries)}},size:10.5pt,leading:6pt,entry-spacing:7pt))}
   if "appendix" in slots{
     section([附录],{
       for it in kids(slots.appendix){

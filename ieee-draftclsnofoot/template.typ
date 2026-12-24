@@ -3,6 +3,8 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+
+  // Put the lower rule on the header row so it repeats with the header.
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let a4=meta.at("a4",default:false)==true
@@ -92,11 +94,12 @@
       v(18.25*bp)
       align(center,block(sticky:true,text(size:14*bp,authors.map(a=>a.name).join(", ",last:if authors.len()==2{" and "}else{", and "})) ))
       let split(u)=u.split(regex(";\\\\s*")).filter(x=>x!="")
-      let units=authors.map(a=>split(a.at("affiliation",default:""))).flatten().dedup()
+      let membership(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
+      let units=authors.map(membership).flatten().dedup()
       let fund=meta.at("funding",default:"")
       let note=(
         ..units.map(u=>{
-          let names=authors.filter(a=>u in split(a.at("affiliation",default:""))).map(a=>a.name)
+          let names=authors.filter(a=>u in membership(a)).map(a=>a.name)
           [#names.join(", ",last:" and ") #if names.len()==1{[is]}else{[are]} with #u.]
         }),
         ..authors.filter(a=>a.at("email",default:"")!="").map(a=>{

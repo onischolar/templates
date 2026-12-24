@@ -40,15 +40,16 @@
     v(24pt)
     if authors.len() > 0 {
       let sz = if authors.len() > 9 { 9pt } else { 10pt }
-      let affiliations = authors.map(a => a.at("affiliation", default: "")).filter(x => x != "")
+      let units(a)=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.at("name",default:"")}).filter(x=>x!="").dedup()
+      let affiliations = authors.map(units).flatten()
       let shared = affiliations.dedup().filter(x => affiliations.filter(y => y == x).len() > 1)
       let author-box(a) = align(center, {
         set text(size: sz)
-        let aff = a.at("affiliation", default: "")
-        let i = shared.position(x => x == aff)
+        let affs=units(a)
+        let indices=affs.map(aff=>shared.position(x=>x==aff)).filter(i=>i!=none)
         let email = a.at("email", default: "")
-        block([#a.name#if i != none { super(str(i + 1)) }])
-        if aff != "" and i == none { block(aff) }
+        block([#a.name#if indices.len()>0 { super(indices.map(i=>str(i+1)).join(",")) }])
+        for aff in affs.filter(x=>not shared.contains(x)){block(aff)}
         if email != "" { block(underline(email)) }
       })
       let cols = calc.min(3, authors.len())

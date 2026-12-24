@@ -52,7 +52,8 @@
   }
  }
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(paper:"a4",margin:(x:23mm,top:24mm,bottom:20mm),header:none,footer:none,numbering:none)
+ set columns(gutter:21.2pt)
+ set page(columns:2,paper:"a4",margin:(x:23mm,top:24mm,bottom:20mm),header:none,footer:none,numbering:none)
  set text(font:song,lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
  set par(first-line-indent:(amount:21pt,all:true),leading:5.5pt,spacing:5.5pt,justify:true)
  let hc=(counter("hfut-h1"),counter("hfut-h2"),counter("hfut-h3"),counter("hfut-h4"))
@@ -112,6 +113,7 @@
    footnote(numbering:_=>[],linebox(data.join(linebreak()),7.5pt,g:4.5pt));counter(footnote).update(0)
   }
  }
+ let front={
  v(8pt)
  linebox(meta.title,22pt,w:"bold",g:5pt,ctr:true,sticky:true)
  byline()
@@ -132,19 +134,28 @@
  data([Abstract: ],s("abstract-en"),enmode:true,b:5.5pt)
  if meta.keywords_en_list.len()>0{data([Key words: ],meta.keywords_en_list.join("; "),enmode:true,b:5.5pt)}
  v(8pt)
- columns(2,gutter:21.2pt,{
+ }
+ context{
+  if measure(front,width:464.91pt).height+16pt>717.17pt{
+   set page(columns:1)
+   front
+   set page(columns:2)
+  }else{place(top,scope:"parent",float:true,clearance:0pt,front)}
+ }
+ {
   if not meta.is_blind{private-matter()}
   s("body")
   if p(s("appendix")){linebox([附录],10.5pt,ft:black,a:7pt,sticky:true);s("appendix")}
   if not meta.is_blind and p(s("acknowledgements")){linebox([致谢],10.5pt,ft:black,a:7pt,sticky:true);s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[],[ ]){
    linebox([\[参 考 文 献\]],10.5pt,ft:black,w:"bold",a:9pt,b:7pt,ctr:true,sticky:true)
    set text(size:7.5pt,font:song,top-edge:7.5pt,bottom-edge:0pt)
    set par(first-line-indent:0pt,leading:6.5pt,spacing:6.5pt,justify:false)
+   {slots.at("bib_manual", default: none)}
    for e in slots.bib_entries{
     if e.target!=none{[#metadata(none)#label(e.target)]}
     pad(left:15pt,par({h(-15pt);if e.label!=none{e.label;h(.35em)};e.body}))
    }
   }
- })
+ }
 }

@@ -91,7 +91,6 @@
   show heading.where(level: 3): set text(weight: "regular")
   show heading.where(level: 3): set block(inset: (left: 24pt), above: 18pt, below: 18pt, sticky: true)
   show figure.where(kind: table): set figure.caption(position: top)
-  show figure.where(kind: image): set block(breakable: false)
   show figure.caption: set align(center)
   show figure.caption: set text(size: 10.5pt)
   show figure.caption: set par(justify: false, first-line-indent: 0pt, leading: 7.35pt)
@@ -175,7 +174,7 @@
   if slots.bib_entries.len() > 0 {
     let rows = slots.bib_entries.sorted(key: e => e.at("order", default: e.index))
     let labeled = rows.enumerate().map(((j, e)) => e + (label: [\[#(j + 1)\]],))
-    section([参考文献], oni-bib-default(mode: "grid", entries: labeled))
+    section([参考文献], {slots.at("bib_manual", default: none);oni-bib-default(mode: "grid", entries: labeled)})
   } else if slots.bibliography != none and slots.bibliography != [] { section([参考文献], render-bib(slots.bibliography)) }
   if "appendix" in slots { reset(); section([附录], oni-chapter-numbering(appendix: true, slots.appendix)) }
   if not meta.is_blind and "publications" in slots { section([攻读学位期间与学位论文有关的科研成果], slots.publications) }

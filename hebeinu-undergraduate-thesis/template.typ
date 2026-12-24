@@ -95,7 +95,7 @@
     header:align(center,{ text(font:cn,size:10.5pt)[河北北方学院学士学位论文]; v(0pt); line(length:100%,stroke:.45pt) }))
   counter(page).update(1)
   slots.body
-  if slots.at("bib_entries",default:()).len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     pagebreak(weak:true)
     heading(numbering:none)[参考文献]
     render-bib(slots.bibliography,size:11pt,leading:7pt,entry-spacing:7pt)

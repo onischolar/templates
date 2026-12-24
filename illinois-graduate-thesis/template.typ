@@ -151,19 +151,29 @@
     })
   }
   opt("Endnotes", "endnotes")
-  if slots.bibliography != none {
+  if slots.bibliography not in (none, [], [ ]) {
     part(if "bibliography-heading" in slots { "Bibliography" } else { "References" },
       render-bib(slots.bibliography, leading: 2pt))
   }
   if "appendix" in slots {
+    let body = s("appendix")
+    let xs = body.fields().at("children", default: (body,))
+    let root(x) = x.func() == heading and x.fields().at("depth", default: 1) == 1
+    let first = xs.position(root)
+    let count = xs.filter(root).len()
     next()
     counter(heading).update(0)
     set heading(numbering: (..ns) => {
       let n = ns.pos().filter(x => x > 0)
-      if n.len() == 1 { [Appendix #numbering("A", n.first()):] }
+      if n.len() == 1 { if count > 1 { [Appendix #numbering("A", n.first()):] } else { [Appendix:] } }
       else { numbering("A.1", ..n) }
     })
     show heading.where(level: 1): h => { next(); h }
-    s("appendix")
+    if first == none { heading([Appendix], level: 1, numbering: none); body }
+    else {
+      let intro = xs.slice(0, first)
+      if intro.len() > 0 and repr(intro.last().func()) == "context" { intro.pop() }
+      xs.at(first); intro.join(); xs.slice(first + 1).join()
+    }
   }
 }

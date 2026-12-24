@@ -16,7 +16,7 @@
   let d2=if pro{[专业领域]}else{[二级学科]}
   let face=latin-serif+zh-serif
   let hei=latin-sans+zh-sans
-  let kai=latin-serif+zh-kai
+  let kai=zh-kai
   let geo=(paper:"a4",margin:(x:32mm,y:25.4mm))
   let new()=pagebreak(weak:true)
   let odd()={ [#metadata(none)<csu-before>];pagebreak(weak:true,to:"odd");[#metadata(none)<csu-after>] }
@@ -28,15 +28,15 @@
     set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
     text(x,font:font,size:n,weight:weight)
   }))
-  let fields(x,bold:false)=block(width:100%,inset:(x:21pt),{
+  let fields(x,bold:false,tight:false)=block(width:100%,inset:(x:if tight{8pt}else{21pt}),{
     set text(size:16pt,weight:if bold{"bold"}else{"regular"})
     set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
-    grid(columns:(7.7em,1fr),row-gutter:10pt,column-gutter:8pt,align:left+horizon,..x.flatten())
+    grid(columns:(if tight{6.7em}else{7.7em},1fr),row-gutter:if tight{5pt}else{10pt},column-gutter:8pt,align:left+horizon,..x.flatten())
   })
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
-  let title-sheet(inner:false)={
+  let title-sheet(inner:false,tight:false)={
     if inner{
       set par(first-line-indent:0pt,justify:false)
       grid(columns:(1fr,auto),row-gutter:6pt,
@@ -44,32 +44,38 @@
     }else if not b and p("access")!=""{
       align(right,[密级：#p("access")　定密日期：#p("access_date")])
     }
-    v(if inner{48pt}else{128pt})
+    v(if inner{if tight{18pt}else{48pt}}else{if tight{85pt}else{128pt}})
     c([#(lev)学位论文],n:18pt,font:hei,weight:"bold")
-    v(38pt);c(meta.title,n:22pt,font:hei,weight:"bold")
+    v(if tight{18pt}else{38pt});c(meta.title,n:22pt,font:hei,weight:"bold")
     if inner and g("subtitle")!=""{v(7pt);c([——#g("subtitle")],n:16pt,font:hei)}
     if g("title_en")!=""{v(12pt);c(g("title_en"),n:18pt,font:latin-serif,weight:"bold")}
-    v(if inner{42pt}else{67pt})
+    v(if inner{if tight{14pt}else{42pt}}else{if tight{24pt}else{67pt}})
     let majors=((d1,g("discipline")),(d2,g("field")))
-    if b{fields(majors,bold:true)}
+    if b{fields(majors,bold:true,tight:tight)}
     else if inner{
       fields((([作者姓名],author),)+majors+(([研究方向],g("direction")),([二级培养单位],p("college")),([指导教师],p("supervisor")))+
-        (if p("co_supervisor")==""{()}else{(([副指导教师],p("co_supervisor")),)}))
-      v(18pt);grid(columns:(1fr,1fr),row-gutter:6pt,align:center,
+        (if p("co_supervisor")==""{()}else{(([副指导教师],p("co_supervisor")),)}),tight:tight)
+      v(if tight{8pt}else{18pt});grid(columns:(1fr,1fr),row-gutter:6pt,align:center,
         [论文答辩日期],[答辩委员会主席],p("defense_date"),p("chair"))
-      v(16pt);c([中　南　大　学],n:15pt)
-    }else{fields(majors+(([作者姓名],author),([指导教师],p("supervisor"))),bold:true)}
-    if not b and p("date")!=""{v(17pt);c(p("date"),n:15pt)}
+      v(if tight{7pt}else{16pt});c([中　南　大　学],n:15pt)
+    }else{fields(majors+(([作者姓名],author),([指导教师],p("supervisor"))),bold:true,tight:tight)}
+    if not b and p("date")!=""{v(if tight{7pt}else{17pt});c(p("date"),n:15pt)}
+  }
+  let fit-title(inner:false)=context{
+    let regular=title-sheet(inner:inner)
+    if measure(regular,width:210mm - 64mm).height>297mm - 50.8mm - 5pt{
+      title-sheet(inner:inner,tight:true)
+    }else{regular}
   }
   if not b and p("cover_pdf")!=""{oni-embed-pdf-pages(p("cover_pdf"),pages:(1,))}
-  else if b{clean(title-sheet())}
+  else if b{clean(fit-title())}
   else{
     page(..geo,header:none,footer:none,numbering:none,
       background:image(if phd{"cover-doctor.jpg"}else{"cover-master.jpg"},width:210mm,height:297mm),
-      text(fill:rgb("#ffe0a2"),title-sheet()))
+      text(fill:rgb("#ffe0a2"),fit-title()))
   }
   if not b{
-    clean([]);clean(title-sheet(inner:true));clean([])
+    clean([]);clean(fit-title(inner:true));clean([])
     if p("statement_pdf")!=""{oni-embed-pdf-pages(p("statement_pdf"),pages:(1,))}
     else{clean({
       v(8pt);c([学位论文原创性声明],n:16pt,font:hei,weight:"bold");v(12pt)
@@ -184,9 +190,9 @@
       let headr=it.children.at(0,default:none)
       if headr==none or headr.func()!=table.header or it.children.any(x=>x.func()==table.hline){it}
       else{
-        let cont=table.cell(colspan:headr.children.len(),inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
+        let cont=table.cell(colspan:headr.children.len(),inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           c([表 #numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))（续）],n:10.5pt,font:kai)
-        })
+        })})
         table(columns:it.columns,align:it.align,inset:it.inset,
           table.header(cont,table.hline(stroke:1.5pt),..headr.children,table.hline(stroke:.75pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -212,7 +218,7 @@
     }
   }
   let sec(t,x)={new();v(20pt);heading(t,numbering:none);v(20pt);x}
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.at("bibliography",default:none) not in (none,[]){
     sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:8pt,entry-spacing:8pt))
   }
   if med and "review" in slots{sec([综述],slots.review)}

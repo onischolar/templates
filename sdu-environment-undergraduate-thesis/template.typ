@@ -29,19 +29,18 @@
     v(24pt)
     align(center,image("assets/sdu-wordmark.jpeg",width:247pt))
     v(26pt)
-    p([毕 业 论 文（设 计）],size:62pt,font:sans,weight:"bold",place:center)
-    v(1fr)
+    align(center,scale(x:68%,y:100%,reflow:true,box(text([毕 业 论 文（设 计）],size:62pt,font:sans,weight:"bold",tracking:-1pt))))
+    v(if blind{1fr}else{34pt})
     p([论文（设计）题目：#meta.title],size:18pt,font:sans,weight:"bold",place:center,below:12pt)
     if g("title_en")!=""{p([Title: #g("title_en")],size:16pt,font:latin-serif,weight:"bold",place:center)}
-    v(34pt)
-  })
-  if not blind{page(paper:"a4",margin:margins,header:none,footer:none,{
+    if not blind{
     set text(size:14pt)
     v(26pt)
     columns((([姓　名],name),([学　号],g("student_id")),([学　院],[环境科学与工程学院]),([专　业],g("major")),([年　级],g("cohort")),([指导教师],g("adviser"))),field-font:kai)
     v(30pt)
     p(g("submitted"),size:14pt,place:center)
-  })}
+    }else{v(34pt)}
+  })
 
   let label-head(c,len:16pt,font:sans,listed:true)={
     show heading:it=>p(it.body,size:len,font:font,weight:"bold",place:center,below:6pt,keep:true)
@@ -150,7 +149,7 @@
   fold(slots.body)
   if has("conclusions"){label-head([研究结论与展望]);fold(slots.conclusions)}
   if has("notes"){label-head([注释]);slots.notes}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
     pagebreak(weak:true)
     label-head([参考文献],len:18pt)
     render-bib(slots.bibliography,size:10.5pt,leading:5.1pt,entry-spacing:5.1pt)

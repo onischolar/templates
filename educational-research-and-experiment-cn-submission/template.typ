@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  show: oni-academic-defaults
  let a=if meta.is_blind{()}else{meta.authors}
@@ -14,7 +19,8 @@
   block(width:100%,sticky:true,above:above,below:below,align(center,text(font:face,size:sz,top-edge:sz,bottom-edge:0pt,weight:if bold{"bold"}else{"regular"},t)))
  }
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(width:210mm,height:285mm,margin:(left:66.7pt,right:65pt,top:74pt,bottom:55pt),header:none,footer:none,numbering:none)
+ set page(width:210mm,height:285mm,margin:(left:66.7pt,right:65pt,top:74pt,bottom:55pt),header:none,footer:none,numbering:none,columns:2)
+ set columns(gutter:18pt)
  set text(font:zh-serif,size:10.77pt,top-edge:10.77pt,bottom-edge:0pt,lang:"zh")
  set par(first-line-indent:(amount:23pt,all:true),leading:6.43pt,spacing:6.43pt,justify:true)
  let lab(x)=text(font:zh-sans,weight:"bold",x)
@@ -53,8 +59,9 @@
   let fund=m("funding")
   (if ok(fund){([#lab([基金项目：])#fund],)}else{()} )
  }
+ let front = {
  v(64pt)
- centerline([#meta.title#if tn.len()>0{footnote(numbering:"*",tn.join(linebreak()))}],19.7pt,zh-sans,below:24pt,bold:true)
+ centerline([#meta.title#if tn.len()>0{super("*")}],19.7pt,zh-sans,below:24pt,bold:true)
  if ok(m("subtitle")){
   block(width:100%,sticky:true,below:22pt,align(right,text(font:zh-kai,size:13pt,top-edge:13pt,bottom-edge:0pt,[——#m("subtitle")])))
  }
@@ -74,12 +81,24 @@
   })
  }
  v(12pt)
- columns(2,gutter:18pt,{
+ }
+ place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,front))
+ if tn.len()>0{place(bottom,scope:"parent",float:true,clearance:8pt,block(width:100%,{
+  set text(font:zh-serif,size:8.5pt,top-edge:8.5pt,bottom-edge:0pt)
+  set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
+  line(length:26%,stroke:.42pt);v(4pt);par([#"*"#h(.6em)#tn.join(linebreak())])
+ }))}
+
+ set footnote(numbering:"①")
+ show figure.where(scope:"parent"): f=>{
+  show footnote:v=>[#metadata(v.location()) <yjsy-float-note>#v]
+  f
+ }
  let end-c=counter("yjsy-end")
  {
   show footnote:v=>{
    end-c.step()
-   context [#metadata((end-c.get().first(),v.body)) <yjsy-endnote>#super(numbering("①",end-c.get().first()))]
+   context [#metadata((end-c.get().first(),v.body,v.location())) <yjsy-endnote>#super(numbering("①",end-c.get().first()))]
   }
   slots.body
   if ok(s("appendix")){centerline([附录],10.77pt,zh-sans,above:9pt,below:6.43pt,bold:true);s("appendix")}
@@ -89,25 +108,26 @@
   text(font:zh-sans,size:sz,weight:"bold",x)
  })
  context {
-  let notes=query(<yjsy-endnote>)
+  let floats=query(<yjsy-float-note>).map(x=>x.value)
+  let notes=query(<yjsy-endnote>).filter(x=>x.value.at(2) not in floats)
   if notes.len()>0{
    heading-end([注释：],sz:10pt)
    set text(font:zh-serif,size:8.5pt,top-edge:8.5pt,bottom-edge:0pt)
    set par(first-line-indent:0pt,hanging-indent:17pt,leading:5.5pt,spacing:5.5pt)
    for nt in notes{
-    let (j,b)=nt.value
+    let (j,b,_)=nt.value
     par([#numbering("①",j)#h(.4em)#b])
    }
   }
  }
- if slots.bib_entries.len()>0{
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])){
   heading-end([参考文献：])
   {
    set text(font:zh-serif,size:8.5pt,top-edge:8.5pt,bottom-edge:0pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:13pt,leading:5.5pt,entry-spacing:5.5pt)
+   manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries,hanging-indent:13pt,leading:5.5pt,entry-spacing:5.5pt)
   }
  }
- })
+ let tail = {
  if not meta.is_blind{
   set text(font:zh-kai,size:10.29pt,top-edge:10.29pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:19.5pt,all:true),leading:6.11pt,spacing:6.11pt)
@@ -135,4 +155,6 @@
   })
  }
  if ok(en){block(width:100%,above:17pt,en)}
+ }
+ if tail not in (none,[],[ ]) {place(bottom,scope:"parent",float:true,clearance:12pt,block(width:100%,tail))}
 }

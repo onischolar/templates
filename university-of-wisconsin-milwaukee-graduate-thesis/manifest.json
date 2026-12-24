@@ -1,0 +1,132 @@
+{
+  "id": "university-of-wisconsin-milwaukee-graduate-thesis",
+  "name": {
+    "zh": "威斯康星大学密尔沃基分校学位论文",
+    "en": "University of Wisconsin–Milwaukee Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于威斯康星大学密尔沃基分校的硕士学位论文和博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "For graduate theses and dissertations at the University of Wisconsin–Milwaukee. Unofficial template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Master's Thesis and Doctoral Dissertation Format Requirements, December 2026",
+    "url": "https://uwm.edu/graduateschool/wp-content/uploads/sites/646/2024/12/Thesis-Dissertation-Formatting-Booklet-12.2026.docx"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "default": "doctoral",
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master's"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "学位项目",
+        "en": "Program"
+      },
+      "description": "Official degree program name, not concentration.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "setup": true
+    },
+    "degree-date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Degree date"
+      },
+      "setup": true
+    },
+    "degree-year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "setup": true
+    },
+    "copyright-page": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false,
+      "setup": true
+    },
+    "dedication-in-acknowledgements": {
+      "type": "boolean",
+      "label": {
+        "zh": "献辞并入致谢",
+        "en": "Dedication in acknowledgments"
+      },
+      "default": false
+    },
+    "contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "目录",
+        "en": "Table of contents"
+      },
+      "description": "Disable only when permitted for a creative thesis.",
+      "default": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "abbreviations",
+    "acknowledgements",
+    "ai-disclosure",
+    "foreword",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "ai-disclosure"
+    ]
+  }
+}

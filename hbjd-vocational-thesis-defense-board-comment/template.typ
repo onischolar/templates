@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -22,7 +22,8 @@
   set page(paper:"a4",margin:(left:87.5pt,right:81.5pt,top:112.5pt,bottom:59pt),header:none,footer:none)
   set text(font:zh-serif+latin-serif,size:12pt,lang:"zh",top-edge:0.9em,bottom-edge:-0.1em)
   set par(leading:6pt,spacing:6pt,first-line-indent:0pt,justify:false)
-  show raw.where(block:true):oni-raw-block
+  show raw.where(block:true):it=>block(above:6pt,below:6pt,oni-raw-block(it))
+  show figure.where(kind:"algorithm"):set block(above:6pt,below:6pt)
   show figure:set align(center)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
   let row(cols,h,values,positions,top:true)=table(

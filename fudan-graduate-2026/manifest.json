@@ -22,32 +22,60 @@
       "label": {
         "zh": "英文论文题目",
         "en": "English title"
-      },
-      "setup": true
+      }
     },
     "degree_level": {
       "type": "string",
       "label": {
-        "zh": "学位层次（硕士／博士）",
-        "en": "Degree level in Chinese"
+        "zh": "学位层次",
+        "en": "Degree level"
       },
-      "setup": true
+      "setup": true,
+      "default": "硕士",
+      "options": [
+        "硕士",
+        "博士"
+      ],
+      "optionLabels": {
+        "硕士": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "博士": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
     },
     "degree_track": {
       "type": "string",
       "label": {
-        "zh": "学位类型（学术学位／专业学位）",
-        "en": "Degree type in Chinese"
+        "zh": "学位类型",
+        "en": "Degree type"
       },
-      "setup": true
+      "setup": true,
+      "default": "学术学位",
+      "options": [
+        "学术学位",
+        "专业学位"
+      ],
+      "optionLabels": {
+        "学术学位": {
+          "zh": "学术学位",
+          "en": "Academic degree"
+        },
+        "专业学位": {
+          "zh": "专业学位",
+          "en": "Professional degree"
+        }
+      }
     },
     "classification": {
       "type": "string",
       "label": {
         "zh": "中图分类号",
         "en": "Chinese library classification"
-      },
-      "setup": true
+      }
     },
     "program_label": {
       "type": "string",
@@ -62,8 +90,7 @@
       "label": {
         "zh": "密级及保密年限（仅涉密论文）",
         "en": "Classification and embargo for confidential theses"
-      },
-      "setup": true
+      }
     },
     "student_id": {
       "type": "string",

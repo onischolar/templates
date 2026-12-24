@@ -151,9 +151,9 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
+        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face,w:"regular")
-        })
+        })})
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1pt),..h.children.map(x=>strong(x)),
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1pt))
       }else{it}
@@ -194,7 +194,14 @@
   if slots.bibliography!=none and slots.bibliography!=[]{
     section([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:9pt,entry-spacing:8pt))
   }
-  if "appendix" in slots{series(nodes(slots.appendix),ap:true)}
+  if "appendix" in slots{
+    let xs=nodes(slots.appendix);let k=xs.position(root)
+    if k==none{series(xs,ap:true)}else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      series(xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1),ap:true)
+    }
+  }
   if not blind{
     if "acknowledgements" in slots{section([致谢],text(font:zh-fangsong,slots.acknowledgements))}
     if "biography" in slots{section([个人简历],text(size:10.5pt,slots.biography))}

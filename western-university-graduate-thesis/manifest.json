@@ -1,0 +1,161 @@
+{
+  "id": "western-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "西安大略大学博士／硕士学位论文",
+    "en": "Western University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于加拿大西安大略大学博士及硕士学位论文。OniScholar 非官方模板。",
+    "en": "For doctoral and master’s theses at Western University. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Western University Senate — Procedure for Thesis Formats and Content, effective June 5, 2026",
+    "url": "https://www.uwo.ca/univsec/pdf/academic_policies/grad_postdoc/thesis_procedures_format.pdf"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral",
+      "setup": true,
+      "description": "The abstract limit is 350 words for a doctorate and 150 words for a master’s thesis."
+    },
+    "cover": {
+      "type": "string",
+      "label": {
+        "zh": "扉页",
+        "en": "Title page"
+      },
+      "options": [
+        "preview",
+        "deposit"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "审阅稿扉页",
+          "en": "Include preview title page"
+        },
+        "deposit": {
+          "zh": "由校库生成",
+          "en": "Repository-generated title page"
+        }
+      },
+      "default": "preview",
+      "setup": true,
+      "description": "Use repository mode for the final upload when Scholarship@Western supplies the title page."
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "one-half",
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "keywords",
+    "lay-summary",
+    "co-authorship",
+    "epigraph",
+    "dedication",
+    "acknowledgements",
+    "ai-disclosure",
+    "abbreviations",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix",
+    "author-bio"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor"
+    ],
+    "privateSlots": [
+      "co-authorship",
+      "epigraph",
+      "dedication",
+      "acknowledgements",
+      "ai-disclosure",
+      "preface",
+      "author-bio"
+    ]
+  }
+}

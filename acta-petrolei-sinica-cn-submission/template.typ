@@ -9,21 +9,10 @@
   let g(k)=meta.at(k,default:"")
   let has(k)=k in slots
   let split(s)=s.split(regex("\s*[；;]\s*")).filter(v=>v!="")
-  let affmap=meta.at("affiliations",default:()).map(a=>if repr(a).starts-with("\""){a}else{a.name})
-  let units-of(s)={
-    if s==""{()}
-    else if s in affmap{(s,)}
-    else{
-      let lead=affmap.sorted(key:x=>0-x.len()).find(x=>s.starts-with(x+", "))
-      if lead==none{split(s)}else{(lead,)+units-of(s.slice(lead.len()+2))}
-    }
-  }
-  let units=authors.map(a=>units-of(a.at("affiliation",default:""))).flatten().dedup()
-  let fallback-units=authors.map(a=>split(a.at("affiliation_en",default:""))).flatten().dedup()
-  let english-unit(u)=authors.map(a=>{
-    let i=units-of(a.at("affiliation",default:"")).position(v=>v==u)
-    if i==none{""}else{split(a.at("affiliation_en",default:"")).at(i,default:"")}
-  }).find(x=>x!="")
+  let raw=authors.map(a=>a.at("affiliation_list",default:())).flatten()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>{let k=u.at("name",default:"");if k in ("",none){u.at("name_en",default:"")}else{k}}).filter(v=>v not in ("",none)).dedup()
+  let units=authors.map(units-of).flatten().dedup()
+  let english-unit(u)={let n=raw.find(x=> (x.at("name",default:"")==u or (x.at("name",default:"") in ("",none) and x.at("name_en",default:"")==u)) and x.at("name_en",default:"") not in ("",none));if n!=none{n.name_en}else{""}}
   let frame(c,s:10.5pt,lang:"zh")=block(breakable:true,{
     set text(font:serif,size:s,lang:lang)
     set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
@@ -31,11 +20,11 @@
   })
   let group(en:false)={
     let key=if en{"name_en"}else{"name"}
-    let listed=if en and units.len()==0{fallback-units}else{units}
+    let listed=units
     let enabled=authors.filter(a=>a.at(key,default:"")!="")
     if enabled.len()>0{
       align(center,frame(enabled.map(a=>{
-        let connected=if en and units.len()==0{split(a.at("affiliation_en",default:""))}else{units-of(a.at("affiliation",default:""))}
+        let connected=units-of(a)
         let marks=connected.dedup().map(u=>str(listed.position(v=>v==u)+1)).join(",")
         [#a.at(key)#if listed.len()>1 and marks!=""{super(marks)}]
       }).join(if en{", "}else{"，"}),s:11.5pt,lang:if en{"en"}else{"zh"}))
@@ -93,7 +82,7 @@
   }
   slots.body
   if not blind{part("acknowledgements",[致谢]);part("author-contributions",[作者贡献])}
-  if slots.bib_entries.len()>0{heading(numbering:none)[参考文献];render-bib(slots.bibliography,size:9pt,leading:4pt,entry-spacing:4pt)}
+  if slots.bibliography not in (none,[]){heading(numbering:none)[参考文献];render-bib(slots.bibliography,size:9pt,leading:4pt,entry-spacing:4pt)}
   part("nomenclature",[符号说明])
   part("appendix",[附录])
 }

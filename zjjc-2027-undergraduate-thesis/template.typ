@@ -91,7 +91,16 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   let numbered(c,app:false)={
-    let a=nodes(c);let starts=a.enumerate().filter(((_,x))=>chapter(x)).map(((i,_))=>i)
+    let a=nodes(c)
+    if app{
+      let k=a.position(chapter)
+      if k!=none{
+        let last=a.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+        let at=if last!=none and a.at(last).func()==(context []).func(){last}else{k}
+        a=a.slice(at,k)+(a.at(k),)+a.slice(0,at)+a.slice(k+1)
+      }
+    }
+    let starts=a.enumerate().filter(((_,x))=>chapter(x)).map(((i,_))=>i)
     if starts.len()==0{c;return}
     if starts.first()>0{a.slice(0,starts.first()).join()}
     for (i,j) in starts.enumerate(){
@@ -106,7 +115,7 @@
   let start(c)={pb();heading(c,numbering:none)}
   numbered(s("body"))
   if has("conclusion"){start([结论]);s("conclusion")}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and s("bibliography") not in (none,[]){
     start([参考文献]);render-bib(s("bibliography"),size:12pt,leading:3pt,entry-spacing:3pt)
   }
   if has("appendix"){

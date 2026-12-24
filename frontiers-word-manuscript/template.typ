@@ -6,7 +6,7 @@
   let named=not meta.is_blind and not supp
   let authors=if named {meta.authors} else {()}
   let names=authors.map(a=>a.name)
-  let affiliates(a)=a.affiliation.split("; ").filter(s=>s!="")
+  let affiliates(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(v=>v!="").dedup()
   let affs=authors.map(affiliates).flatten().dedup()
   let paper-title=if supp {"Supplementary Material"} else {meta.title}
   set document(title:paper-title,author:names)
@@ -52,7 +52,7 @@
     let prefix=if it.numbering==none {[]} else {strong([#it.supplement #it.counter.display(it.numbering). ])}
     align(left,block(sticky:it.kind == table,width:100%,[#prefix#it.body]))
   }
-  set table(stroke:(_,y)=>(top:if y<=1 {0.5pt}),inset:(x:4pt,y:3pt))
+  set table(stroke:(_,y)=>(top:if y==0 {0.5pt},bottom:if y==0 {0.5pt}),inset:(x:4pt,y:3pt))
   show table: set text(size:12pt)
   show table: set par(first-line-indent:0pt,leading:3pt)
   show table: it=>align(center,block(breakable:true,stroke:(bottom:.5pt),it))

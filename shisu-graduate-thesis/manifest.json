@@ -20,9 +20,11 @@
     "doctoral": {
       "type": "boolean",
       "label": {
-        "zh": "博士论文（不选则为硕士）",
+        "zh": "博士论文",
         "en": "Doctoral dissertation (otherwise master’s thesis)"
-      }
+      },
+      "setup": true,
+      "description": "博士论文（不选则为硕士）"
     },
     "subtitle": {
       "type": "string",
@@ -36,70 +38,83 @@
       "label": {
         "zh": "院系全称",
         "en": "School or department in Chinese"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "学科专业全称",
         "en": "Full discipline name"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
-        "zh": "指导教师姓名（先写第一导师；多位均须填写）",
+        "zh": "指导教师",
         "en": "Supervisor names, first supervisor first"
-      }
+      },
+      "setup": true,
+      "description": "指导教师姓名（先写第一导师；多位均须填写）"
     },
     "date": {
       "type": "string",
       "label": {
-        "zh": "中文题名页年月（阿拉伯数字，如 2027 年 5 月）",
+        "zh": "中文题名页年月",
         "en": "Month and year for the Chinese title page"
-      }
+      },
+      "setup": true,
+      "description": "中文题名页年月（阿拉伯数字，如 2027 年 5 月）"
     },
     "title_en": {
       "type": "string",
       "label": {
         "zh": "专业语种论文题目",
         "en": "Thesis title in the language of the discipline"
-      }
+      },
+      "setup": true
     },
     "school_foreign": {
       "type": "string",
       "label": {
-        "zh": "非英语论文填写外文校名；英语论文留空",
+        "zh": "校名外文",
         "en": "University name for non-English title pages; leave blank for English"
-      }
+      },
+      "description": "非英语论文填写外文校名；英语论文留空"
     },
     "college_en": {
       "type": "string",
       "label": {
         "zh": "外文院系全称",
         "en": "School or department in the foreign language"
-      }
+      },
+      "setup": true
     },
     "author_en": {
       "type": "string",
       "label": {
-        "zh": "专业语种作者姓名；留学生用护照姓名",
+        "zh": "作者外文姓名",
         "en": "Author in the foreign language; international students use passport name"
-      }
+      },
+      "setup": true,
+      "description": "专业语种作者姓名；留学生用护照姓名"
     },
     "advisor_en": {
       "type": "string",
       "label": {
         "zh": "专业语种导师姓名及职称",
         "en": "Supervisors and titles in the foreign language"
-      }
+      },
+      "setup": true
     },
     "degree_en": {
       "type": "string",
       "label": {
         "zh": "专业语种授予学位全称",
         "en": "Full degree title in the foreign language"
-      }
+      },
+      "setup": true
     },
     "date_en": {
       "type": "string",
@@ -111,23 +126,26 @@
     "abstract_label": {
       "type": "string",
       "label": {
-        "zh": "非英语摘要的对应标题；英语留空",
+        "zh": "摘要标题",
         "en": "Abstract heading for non-English language; leave blank for English"
-      }
+      },
+      "description": "非英语摘要的对应标题；英语留空"
     },
     "keywords_label": {
       "type": "string",
       "label": {
-        "zh": "非英语关键词标签（含标点）；英语留空",
+        "zh": "关键词标签",
         "en": "Non-English keyword label, with punctuation; leave blank for English"
-      }
+      },
+      "description": "非英语关键词标签（含标点）；英语留空"
     },
     "bibliography_label": {
       "type": "string",
       "label": {
-        "zh": "外文正文的参考文献标题（中文可留空）",
+        "zh": "参考文献标题",
         "en": "Bibliography heading for foreign-language body text"
-      }
+      },
+      "description": "外文正文的参考文献标题（中文可留空）"
     },
     "catalogs": {
       "type": "boolean",
@@ -139,18 +157,20 @@
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校统一封面（已填妥的原页 PDF）",
+        "zh": "封面PDF",
         "en": "Completed official university cover PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校统一封面（已填妥的原页 PDF）"
     },
     "declaration_pdf": {
       "type": "string",
       "label": {
-        "zh": "署名和签字齐全的原创声明与授权原页 PDF",
+        "zh": "原创声明与授权PDF",
         "en": "Signed original declaration and authorization PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "署名和签字齐全的原创声明与授权原页 PDF"
     },
     "defense_pdf": {
       "type": "string",
@@ -171,23 +191,26 @@
     "declaration_pdf_count": {
       "type": "string",
       "label": {
-        "zh": "签署声明原页 PDF 页数（单页可留空）",
+        "zh": "声明PDF页数",
         "en": "Signed declaration PDF page count (blank for one page)"
-      }
+      },
+      "description": "签署声明原页 PDF 页数（单页可留空）"
     },
     "defense_pdf_count": {
       "type": "string",
       "label": {
-        "zh": "答辩评语原页 PDF 页数（单页可留空）",
+        "zh": "答辩评语PDF页数",
         "en": "Defense remarks PDF page count (blank for one page)"
-      }
+      },
+      "description": "答辩评语原页 PDF 页数（单页可留空）"
     },
     "quality_pdf_count": {
       "type": "string",
       "label": {
-        "zh": "质量合格标准原页 PDF 页数（单页可留空）",
+        "zh": "质量标准PDF页数",
         "en": "Quality criteria PDF page count (blank for one page)"
-      }
+      },
+      "description": "质量合格标准原页 PDF 页数（单页可留空）"
     },
     "additional_notes": {
       "type": "string",

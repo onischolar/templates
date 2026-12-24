@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
@@ -76,6 +77,12 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table): f => {
+   if f.caption != none { block(width:100%,sticky:true,below:f.gap,align(center,f.caption)) }
+   set align(center)
+   show block:set block(breakable:true)
+   f.body
+ }
  show figure.caption:x=>context{
   let t=x.kind==table
   let n=str(x.counter.get().first())
@@ -128,10 +135,11 @@
  if p(s("appendix")){textline([附录],12pt,w:"bold",above:8pt,sticky:true);s("appendix")}
  if not meta.is_blind and p(s("acknowledgements")){textline([致谢],12pt,w:"bold",above:8pt,sticky:true);s("acknowledgements")}
  {
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
    textline([参考文献],12pt,w:"bold",above:12pt,below:7pt,sticky:true)
    set text(font:serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
    set par(first-line-indent:0pt,justify:false,leading:6.5pt,spacing:6.5pt)
+   slots.at("bib_manual", default: none)
    for e in slots.bib_entries{
     let tr=if e.lang=="zh"{translations.at(e.key,default:none)}
     if e.target!=none{[#metadata(none)#label(e.target)]}

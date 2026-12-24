@@ -12,13 +12,16 @@
   let unit-rows=pv("author_units").split("\n")
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    let listed=a.at("affiliation_list",default:()).map(x=>x.at("name",default:"")).filter(x=>x!="")
+    if listed.len()>0{listed}else if v!=""{v.split("｜").filter(s=>s!="")}else{()}
   })
   let units=rows.flatten().dedup()
   let en-auth=pv("authors_en").split("\n")
-  let en-units=pv("units_en").split("\n")
+  let unit-info=aa.map(a=>a.at("affiliation_list",default:())).flatten()
+  let old-en=pv("units_en").split("\n")
+  let en-units=units.enumerate().map(((i,u))=>{let name=unit-info.filter(x=>x.at("name",default:"")==u).map(x=>x.at("name_en",default:"")).filter(x=>x!="").at(0,default:"");if name!=""{name}else{old-en.at(i,default:"")}})
   let people(en:false)=aa.enumerate().map(((i,a))=>{
-    let n=if en{en-auth.at(i,default:"")}else{a.name}
+    let n=if en{a.at("name_en",default:en-auth.at(i,default:""))}else{a.name}
     let ids=rows.at(i).map(r=>str(units.position(x=>x==r)+1)).join(",")
     let mark=if str(i + 1)==pv("corresponding_author_no"){[\*]}else{[]}
     if n!=""{[#n#if ids!="" and units.len()>1{super(ids)}#super(mark)]}else{[]}
@@ -31,7 +34,7 @@
     if data.len()>0{[(#data.join(if en{[; ]}else{[；]}))]}else{[]}
   }
   let has(k)=k in slots and slots.at(k)!=[]
-  let row(c,size:12pt,step:18pt,font:zh,w:"regular",centred:false,justify:false,after:0pt)=block(width:100%,below:after,{
+  let row(c,size:12pt,step:18pt,font:zh,w:"regular",centred:false,justify:false,after:auto)=block(width:100%,below:if after==auto{step - size}else{after},{
     set text(font:font,size:size,weight:w,top-edge:1em,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:step - size,spacing:step - size,justify:justify)
     if centred{align(center,c)}else{c}
@@ -52,8 +55,8 @@
     let tags=(("classification",[中图分类号：]),("document_code",[文献标志码：])).filter(((k,t))=>g(k)!="" and (not blind or k!="manuscript_no"))
     if tags.len()>0{row(tags.map(((k,t))=>[#t#g(k)]).join(h(1.5em)),size:12pt,step:22.1pt)}
     if g("title_en")!=""{v(6pt);row(g("title_en"),size:14pt,step:21pt,font:ens,w:"bold",centred:true)}
-    if pv("authors_en")!=""{row(people(en:true),size:12pt,step:22.1pt,font:ens,centred:true)}
-    if pv("units_en")!=""{row(affiliations(en:true),size:12pt,step:22.1pt,font:ens,centred:true)}
+    if aa.any(a=>a.at("name_en",default:"")!="") or pv("authors_en")!=""{row(people(en:true),size:12pt,step:22.1pt,font:ens,centred:true)}
+    if en-units.any(x=>x!=""){row(affiliations(en:true),size:12pt,step:22.1pt,font:ens,centred:true)}
     if has("abstract-en"){field([Abstract: ],slots.at("abstract-en"),size:12pt,step:22.1pt,font:ens,head:ens)}
     if meta.keywords_en_list.len()>0{field([Key words: ],meta.keywords_en_list.join("; "),size:12pt,step:22.1pt,font:ens,head:ens)}
     v(7pt)
@@ -88,6 +91,11 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table):f=>block(width:100%,breakable:true,{
+    if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+    show block:set block(breakable:true)
+    f.body
+  })
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
   show table:t=>{
     set text(size:7.5pt)

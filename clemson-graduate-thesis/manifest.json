@@ -1,0 +1,127 @@
+{
+  "id": "clemson-graduate-thesis",
+  "name": {
+    "zh": "克莱姆森大学硕博学位论文",
+    "en": "Clemson University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于克莱姆森大学硕士及博士学位论文，由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for Clemson University theses and dissertations."
+  },
+  "lang": "en-US",
+  "category": "thesis",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Clemson Graduate School ETD Formatting Requirements and March 2026 Example Manuscript",
+    "url": "https://www.clemson.edu/graduate/academics/theses-dissertations/formatting-requirements.html"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Thesis"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "pagination": {
+      "type": "string",
+      "label": {
+        "zh": "页码",
+        "en": "Pagination"
+      },
+      "options": [
+        "continuous",
+        "traditional"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续阿拉伯数字",
+          "en": "Continuous Arabic"
+        },
+        "traditional": {
+          "zh": "罗马数字前置",
+          "en": "Roman front matter"
+        }
+      },
+      "default": "continuous",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Use the official graduation month and year, not the defense date.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "One member name per line, excluding the chair."
+    }
+  },
+  "slotOrder": [
+    "lay-summary",
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "endnotes",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

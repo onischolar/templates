@@ -8,7 +8,10 @@
     "zh": "爱丁堡大学研究型学位论文",
     "en": "University of Edinburgh Postgraduate Research Thesis"
   },
-  "description": {"zh": "适用于爱丁堡大学采用研究型学位通用格式的 PhD 和 MPhil 学位论文。","en": "For PhD and MPhil theses that follow the University of Edinburgh’s standard postgraduate research format."},
+  "description": {
+    "zh": "适用于爱丁堡大学采用研究型学位通用格式的 PhD 和 MPhil 学位论文。",
+    "en": "For PhD and MPhil theses that follow the University of Edinburgh’s standard postgraduate research format."
+  },
   "reference": {
     "label": "University of Edinburgh Postgraduate Research Thesis Guidance, effective 1 August 2026",
     "url": "https://registryservices.ed.ac.uk/sites/default/files/2026-08/Postgraduate%20Research%20Thesis%20Guidance.pdf"
@@ -17,24 +20,29 @@
     "degree": {
       "type": "string",
       "label": {
-        "zh": "正式学位名称",
-        "en": "Official degree"
-      }
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "description": "Enter the official degree name, e.g. Doctor of Philosophy or Master of Philosophy."
     },
     "presentation_year": {
       "type": "string",
       "label": {
-        "zh": "（重）提交审查年份",
-        "en": "Presentation or resubmission year"
-      }
+        "zh": "送审年份",
+        "en": "Submission year"
+      },
+      "setup": true,
+      "description": "Enter the year of submission or resubmission for examination."
     },
     "final_copy": {
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "馆藏终稿：去声明，保留通俗摘要",
-        "en": "Final deposit copy: omit declaration and retain lay summary"
-      }
+        "zh": "馆藏终稿",
+        "en": "Final deposit copy"
+      },
+      "description": "The final deposit copy omits the declaration but retains the lay summary."
     }
   },
   "review": {

@@ -181,6 +181,6 @@
   }
   if "index" in slots{explicit([索　引],slots.index)}
   if not blind and "acknowledgements" in slots{
-    explicit([致　　谢],text(font:latin-serif+zh-fangsong,slots.acknowledgements))
+    explicit([致　　谢],text(font:zh-fangsong,slots.acknowledgements))
   }
 }

@@ -22,8 +22,8 @@
       "type": "string",
       "default": "manuscript",
       "label": {
-        "en": "Export the manuscript (switch on anonymity for submission); if signed, this is a combined local proof",
-        "zh": "导出主稿（投稿请开启匿名；关闭匿名为合并校阅稿），或独立题名页及文后声明"
+        "zh": "稿件部分",
+        "en": "Document part"
       },
       "options": [
         "manuscript",
@@ -39,21 +39,24 @@
           "zh": "独立题名页及文后声明"
         }
       },
-      "setup": true
+      "setup": true,
+      "description": "Export the manuscript (switch on anonymity for submission); if signed, this is a combined local proof"
     },
     "running_title": {
       "type": "string",
       "label": {
         "en": "Non-identifying running title (50 characters maximum)",
-        "zh": "不含身份的短题名（至多 50 字符）"
-      }
+        "zh": "不含身份的短题名"
+      },
+      "description": "Non-identifying running title (50 characters maximum)"
     },
     "equal_authors": {
       "type": "string",
       "label": {
         "en": "Exact author names with equal contribution, separated by semicolons",
-        "zh": "等贡献作者的完整姓名，以半角分号分隔"
-      }
+        "zh": "等贡献作者的完整姓名"
+      },
+      "description": "Exact author names with equal contribution, separated by semicolons"
     },
     "funding_statement": {
       "type": "string",
@@ -80,8 +83,9 @@
       "type": "string",
       "label": {
         "en": "Actual ethics approval and participation consent (title file)",
-        "zh": "真实伦理审批和参与同意声明（题名文件）"
-      }
+        "zh": "伦理审批和参与同意声明"
+      },
+      "description": "Actual ethics approval and participation consent (title file)"
     },
     "consent_statement": {
       "type": "string",

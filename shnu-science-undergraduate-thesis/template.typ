@@ -139,11 +139,12 @@
   })
   body.join()
   if slots.bibliography!=none and slots.bibliography!=[]{
-    new();heading([参考文献],numbering:none)
-    {set text(font:zh-fangsong);render-bib(slots.bibliography,size:10.5pt,leading:5.25pt,entry-spacing:0pt,hanging-indent:7.4mm)}
+    new();heading([参考文献],numbering:none);v(17.65pt)
+    {set text(font:zh-fangsong);render-bib(slots.bibliography,size:10.5pt,leading:5.25pt,entry-spacing:5.25pt,hanging-indent:7.4mm)}
   }
   if "appendix" in slots{
     title([附录],{
+      v(12.15pt)
       set text(font:zh-fangsong,size:10.5pt)
       set par(leading:5.25pt)
       slots.appendix

@@ -34,8 +34,8 @@
       block({
         set text(size:11pt,font:latin-sans)
         a.name
-        let u=a.at("affiliation",default:"")
-        if u!=""{[, #u]}
+        let u=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")
+        if u not in ("",none){[, #u]}
       })
     }
   }
@@ -89,7 +89,7 @@
   }
   run(slots.body)
   if not b and "acknowledgements" in slots{section([Acknowledgments],slots.acknowledgements)}
-  if slots.bib_entries.len()>0{section([References],render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
+  if slots.bibliography not in (none,[],[ ]){section([References],render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
   if "appendix" in slots{
     set heading(numbering:"A.1");counter(heading).update(0)
     slots.appendix

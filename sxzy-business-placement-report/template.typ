@@ -54,7 +54,7 @@
     show heading.where(level: 1): h => { pagebreak(weak: true); h }
     slots.body
   }
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) and "bibliography" in slots {
     pagebreak(weak: true)
     heading(numbering: none)[参考文献]
     render-bib(slots.bibliography)

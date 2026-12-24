@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  // Put the lower rule on the header row so it repeats with the header.
   let named=not meta.is_blind
   let get(k)=meta.at(k,default:"")
   let pr(k)=if named {get(k)} else {""}

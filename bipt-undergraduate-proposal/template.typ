@@ -19,12 +19,7 @@
  set par(first-line-indent:(amount:24pt,all:true),leading:11.4pt,spacing:11.4pt,justify:true)
  {
   set par(first-line-indent:0pt,leading:9pt,spacing:9pt,justify:false)
-  v(97pt)
-  align(center,kai([北京石油化工学院],s:22pt))
-  v(31pt)
-  align(center,kai([本科毕业设计（论文）开题报告],s:22pt))
-  v(92pt)
-  pad(left:42pt,right:26pt,grid(columns:(103pt,1fr),row-gutter:15pt,
+  let details(gap:15pt)=pad(left:42pt,right:26pt,grid(columns:(103pt,1fr),row-gutter:gap,
    ..field([题目名称：],meta.title),
    ..field([题目类型：],get("topic_type")),
    ..field([学生姓名：],names.join("、")),
@@ -32,8 +27,17 @@
    ..field([学　　院：],get("school",private:true)),
    ..field([年　　级：],get("cohort",private:true)),
    ..field([指导教师：],get("supervisor",private:true))))
-  v(59pt)
-  align(center,tx(if get("proposal_date",private:true)!="" {get("proposal_date",private:true)}else{"____ 年　____ 月　____ 日"},s:14pt))
+  context{
+   let excess=calc.max(0pt,measure(details(),width:415pt).height - 245pt)
+   v(calc.max(24pt,97pt - excess*.35))
+   align(center,kai([北京石油化工学院],s:22pt))
+   v(31pt)
+   align(center,kai([本科毕业设计（论文）开题报告],s:22pt))
+   v(calc.max(20pt,92pt - excess*.35))
+   details(gap:calc.max(7pt,15pt - calc.max(0pt,excess - 90pt)/6))
+   v(calc.max(12pt,59pt - excess*.30))
+   align(center,tx(if get("proposal_date",private:true)!="" {get("proposal_date",private:true)}else{"____ 年　____ 月　____ 日"},s:14pt))
+  }
  }
  pagebreak(weak:true)
  counter(page).update(1)
@@ -62,7 +66,7 @@
  show figure.where(kind:image):set figure(supplement:[图],numbering:"1")
  show figure.caption:set text(font:song,size:10.5pt,weight:"bold",top-edge:10.5pt,bottom-edge:0pt)
  show figure.caption:set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
- show figure.caption:it=>align(center,[#it.supplement #if it.numbering!=none {counter(figure.where(kind:it.kind)).display(it.numbering)} #it.body])
+ show figure.caption:it=>block(width:100%,sticky:it.kind==table,align(center,[#it.supplement #if it.numbering!=none {counter(figure.where(kind:it.kind)).display(it.numbering)} #it.body]))
  show table.cell:set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)
  let clean=(x,y)=>none
@@ -79,7 +83,7 @@
      if nums.len()>0 {
       let target=nums.last()
       let n=numbering(target.numbering,..counter(figure.where(kind:table)).at(target.location()))
-      align(right,tx([续表#n],s:10.5pt,w:"bold"))
+      block(width:100%,inset:(bottom:5pt),align(right,tx([续表#n],s:10.5pt,w:"bold")))
      }
     }
    }
@@ -90,10 +94,10 @@
  set math.equation(numbering:"(1)")
  v(15.6pt)
  slots.body
- if slots.bib_entries.len()>0 {
+ if slots.at("bibliography",default:none) not in (none,[]) {
   heading(numbering:none,level:1,[五、主要参考文献])
   set text(font:song,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:10.5pt,entry-spacing:10.5pt)
+  { {set par(first-line-indent:0pt,leading:10.5pt,spacing:10.5pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:10.5pt,entry-spacing:10.5pt)}}
  }
  context {
   let opinion=get("assessment",private:true).split("\n").map(x=>[#x]).join(parbreak())

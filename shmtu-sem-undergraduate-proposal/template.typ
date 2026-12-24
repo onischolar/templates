@@ -39,8 +39,9 @@
       let values=(names.join("、"),g("student_id"),g("college"),g("major"),g("student_class"),g("advisor"))
       set text(font:zh-sans,size:16pt)
       let labelrows=labels.zip(values).map(((label,value))=>(label,block(width:100%,stroke:(bottom:.5pt),inset:(bottom:2pt),value))).flatten()
-      align(center,grid(columns:(92pt,126pt),align:left+horizon,inset:(top:6.5pt,bottom:6.5pt),..labelrows))
-      v(86pt);align(center,[#ymd("date") 填])
+      let wide=values.any(v=>v!=none and str(v).len()>16)
+      align(center,grid(columns:(92pt,if wide{220pt}else{126pt}),align:(right+horizon,left+horizon),inset:(top:6.5pt,bottom:6.5pt),..labelrows))
+      v(if wide{40pt}else{86pt});align(center,[#ymd("date") 填])
     })
   }
   page-title([开题报告]);v(8pt)

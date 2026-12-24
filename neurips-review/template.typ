@@ -28,7 +28,9 @@
       columns: calc.min(3, authors.len()), column-gutter: 2em, row-gutter: 0.9em, align: center + top,
       ..authors.map(a => [
         #strong(a.name)
-        #if a.at("affiliation", default: "") != "" { linebreak(); a.affiliation }
+        #if (a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")).len()>0 {
+           linebreak();
+           (a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")).join("; ") }
       ]),
     ))
   }

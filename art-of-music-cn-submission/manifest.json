@@ -1,0 +1,112 @@
+{
+  "id": "art-of-music-cn-submission",
+  "name": {
+    "zh": "《音乐艺术》（上海音乐学院学报）投稿稿",
+    "en": "Art of Music (Journal of the Shanghai Conservatory of Music)"
+  },
+  "description": {
+    "zh": "适用于《音乐艺术》（上海音乐学院学报）中文学术论文投稿，采用内容提要、双语关键词和全文连续页下脚注。",
+    "en": "Chinese manuscript for Art of Music (Journal of the Shanghai Conservatory of Music), with bilingual abstracts, keywords and continuously numbered footnotes."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "《音乐艺术》2026年版著录规范（转载）与上海音乐学院官方刊物信息",
+    "url": "https://www.yeyulingfeng.com/a/1459522.html"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名，与中文题名对应。"
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "description": "按征稿启示选择小四号或五号宋体，正文固定行距20磅。",
+      "options": [
+        "small-four",
+        "five"
+      ],
+      "optionLabels": {
+        "small-four": {
+          "zh": "小四",
+          "en": "12 pt"
+        },
+        "five": {
+          "zh": "五号",
+          "en": "10.5 pt"
+        }
+      },
+      "default": "small-four",
+      "setup": true
+    },
+    "author_info": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author information"
+      },
+      "description": "按署名顺序填写各作者出生年份、性别、职称或职务等资料。"
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Mailing address"
+      },
+      "description": "填写详细通信地址与邮政编码，多位作者注明对应姓名。"
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "填写实际联系电话。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及批准号。"
+    },
+    "note_text": {
+      "type": "string",
+      "label": {
+        "zh": "引文注释",
+        "en": "Citation note text"
+      },
+      "description": "每行 脚注序号｜完整真实著录；外文标题*星号*斜体，按具体页码分别填写。勿虚构文献。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "long-abstract",
+    "body",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "author_info",
+      "contact_address",
+      "contact_phone",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

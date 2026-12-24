@@ -1,0 +1,155 @@
+{
+  "id": "university-of-nevada-reno-graduate-thesis",
+  "name": {
+    "zh": "内华达大学里诺分校硕博学位论文",
+    "en": "University of Nevada, Reno Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于内华达大学里诺分校硕士及博士学位论文，由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for master’s theses and doctoral dissertations at the University of Nevada, Reno."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Nevada, Reno Graduate School Thesis and Doctoral Filing Guidelines",
+    "url": "https://www.unr.edu/grad/current-students/filing-guidelines"
+  },
+  "params": {
+    "degree_level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "default": "doctoral",
+      "options": [
+        "masters",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Use the official conferral month and year: May, August, or December.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-advisor"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Names and degree suffixes as approved, one line per member or separated with semicolons.",
+      "setup": true
+    },
+    "representative": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院代表",
+        "en": "Graduate School representative"
+      },
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年",
+        "en": "Copyright year"
+      }
+    },
+    "copyright_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false
+    },
+    "approval_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "审批页",
+        "en": "Committee acknowledgment page"
+      },
+      "default": true,
+      "description": "Omit this unsigned page if inserting a separately completed official Word approval form."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "committee",
+      "representative",
+      "dean"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

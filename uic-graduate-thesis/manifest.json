@@ -1,0 +1,170 @@
+{
+  "id": "uic-graduate-thesis",
+  "name": {
+    "zh": "伊利诺伊大学芝加哥分校硕博学位论文",
+    "en": "University of Illinois Chicago Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于伊利诺伊大学芝加哥分校硕士及博士传统学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for UIC traditional master's theses and doctoral theses or dissertations."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "url": "https://grad.uic.edu/academic-support/thesis/thesis-manual/",
+    "label": "UIC Graduate College current online Thesis Manual and Electronic Thesis and Dissertation Format, checked 2026-12-22; official title-page samples A–D"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "symbols",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "default": "masters-thesis",
+      "label": {
+        "zh": "论文类型",
+        "en": "Degree and manuscript type"
+      },
+      "options": [
+        "masters-thesis",
+        "doctoral-thesis",
+        "doctoral-dissertation"
+      ],
+      "optionLabels": {
+        "masters-thesis": {
+          "zh": "硕士 Thesis",
+          "en": "Master's Thesis"
+        },
+        "doctoral-thesis": {
+          "zh": "博士 Thesis",
+          "en": "Doctoral Thesis"
+        },
+        "doctoral-dissertation": {
+          "zh": "博士 Dissertation",
+          "en": "Doctoral Dissertation"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "concentration": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      }
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "title-line-2": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "标题第二行",
+        "en": "Second title line"
+      }
+    },
+    "previous-degrees": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已有学位",
+        "en": "Previous degrees"
+      },
+      "description": "Enter the degrees actually earned, separated by newlines or semicolons."
+    },
+    "committee": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "答辩委员会",
+        "en": "Defense committee"
+      },
+      "description": "Enter names, appointments and affiliations in official order; separate with newlines or semicolons."
+    },
+    "dedication": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "献词",
+        "en": "Dedication"
+      }
+    },
+    "contributions": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Contribution of authors"
+      }
+    },
+    "ai-disclosure": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "AI披露",
+        "en": "Generative AI disclosure"
+      },
+      "description": "Describe only actual use and the permitted scope."
+    },
+    "vita": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者简介",
+        "en": "Vita"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "previous-degrees",
+      "committee",
+      "dedication",
+      "contributions",
+      "ai-disclosure",
+      "vita"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "preface",
+      "biography"
+    ]
+  }
+}

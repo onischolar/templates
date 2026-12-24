@@ -25,9 +25,10 @@
   set math.equation(numbering:"(1)")
   let body={
     s("body")
-    if s("bib_entries").len()>0{
+    if slots.bibliography not in (none,[]){
       block(sticky:true,tx([参考文献],b:true))
-      oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:7pt,entry-spacing:7pt)
+      {set par(first-line-indent:0pt,leading:7pt,spacing:7pt);slots.at("bib_manual",default:none)}
+      if s("bib_entries").len()>0{oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:7pt,entry-spacing:7pt)}
     }
     s("appendix")
   }

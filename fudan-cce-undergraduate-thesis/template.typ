@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -120,12 +121,12 @@
   show figure.caption.where(position:top):set block(sticky:true)
   if has(data("body")) {data("body")}
   let bib=data("bib_entries")
-  if bib!=none and bib.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     heading(numbering:none,[参考文献])
     {
       set text(size:10.5pt,top-edge:10.5pt)
       set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-      oni-bib-default(entries:bib)
+      {render-bib(slots.at("bib_manual",default:none),leading:4pt,entry-spacing:4pt);if bib!=none and bib.len()>0{oni-bib-default(entries:bib)}}
     }
   }
   let app=data("appendix")

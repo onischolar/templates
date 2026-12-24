@@ -99,7 +99,7 @@
  field("文献标识码：",f("doc_code"))
  field("文章编号：",f("article_code"))
  slots.body
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   H[参考文献：]
   slots.bibliography
  }

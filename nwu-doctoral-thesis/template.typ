@@ -6,7 +6,7 @@
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
   let priv(k)=if blind{""}else{g(k)}
   let bodyface=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   let geo=(paper:"a4",margin:(left:30mm,right:20mm,top:25mm,bottom:25mm))
   let hard()=pagebreak(weak:true)
   let cover(c)=page(..geo,header:none,footer:none,numbering:none,c)
@@ -112,7 +112,7 @@
         let n=hdr.children.len()
         let continued=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){
           let i=counter(figure.where(kind:table)).at(f.location()).first()
-          align(center,text(size:10.5pt,weight:"bold",[表#i （续）]))
+          align(center,text(size:10.5pt,weight:"bold",[表#i （续）]));v(5pt,weak:false)
         })
         table(columns:it.columns,rows:it.rows,inset:it.inset,align:it.align,stroke:none,
           table.header(continued,table.hline(stroke:.85pt),..hdr.children,table.hline(stroke:.55pt)),..it.children.slice(1),table.hline(stroke:.85pt))
@@ -144,8 +144,11 @@
     let items=parts(slots.appendix)
     if not items.any(chapter){app.update(1);counter(math.equation).update(0);section([附录 A],items.join())}
     else{
+      let k=items.position(chapter)
+      let prefix=items.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
       let i=0
-      for x in items{
+      for x in anchor+(items.at(k),)+prefix+items.slice(k+1){
         if chapter(x){i+=1;hard();app.update(i);counter(math.equation).update(0);counter(heading).update((i,0));heading([附录 #numbering("A",i) #x.body],numbering:none)}
         else if x.func()==heading{heading(x.body,level:x.depth,numbering:"A.1")}
         else{x}

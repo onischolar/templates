@@ -3,7 +3,8 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
-  let units = authors.map(a => a.at("affiliation", default: "")).filter(u => u != "").dedup()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup()
+  let units=authors.map(units-of).flatten().dedup()
   let contacts = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
   let copyright = if meta.is_blind { "" } else { meta.at("copyright_holder", default: "") }
   let content-width = 481.89pt
@@ -45,8 +46,8 @@
       block(sticky: true, below: 11pt, text(size: 14.4pt, weight: "bold", upper(meta.title)))
       if authors.len() > 0 {
         text(size: 12pt, authors.map(a => {
-          let u = a.at("affiliation", default: "")
-          [#a.name#if units.len() > 1 and u != "" { super(str(units.position(x => x == u) + 1)) }]
+          let u=units-of(a).map(v=>str(units.position(x=>x==v)+1)).join(",")
+          [#a.name#if units.len() > 1 and u != "" { super(u) }]
         }).join([, ]))
         v(8pt)
       }
@@ -94,11 +95,11 @@
       align(center, text(size: 9pt, [#strong[#label #numbering(f.numbering, ..f.caption.counter.at(f.location())):] #f.caption.body]))
     } }
     if f.kind == table { pagebreak(weak: true) }
-    place(if f.kind == table { top } else { bottom }, scope: "parent", float: true, clearance: 8pt, block(width: 100%, {
+    place(if f.kind == table { top } else { bottom }, scope: "parent", float: true, clearance: 8pt, {
       if f.kind == table { cap; v(5pt) }
       align(center, f.body)
       if f.kind != table { v(5pt); cap }
-    }))
+    })
     place.flush()
     if f.kind != table { pagebreak(weak: true) }
   }

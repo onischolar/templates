@@ -27,38 +27,57 @@
     "figure_sources": {
       "type": "string",
       "label": {
-        "zh": "图的资料来源，按图号一行一条，空行保留占位",
-        "en": "Figure sources, one line per figure in order; leave a blank line to skip a number"
-      }
+        "zh": "图来源",
+        "en": "Figure sources"
+      },
+      "description": "图的资料来源，按图号一行一条，空行保留占位"
     },
     "table_sources": {
       "type": "string",
       "label": {
-        "zh": "表的资料来源，按表号一行一条，空行保留占位",
-        "en": "Table sources, one line per table in order; leave a blank line to skip a number"
-      }
+        "zh": "表来源",
+        "en": "Table sources"
+      },
+      "description": "表的资料来源，按表号一行一条，空行保留占位。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目及批准号",
+        "en": "Funding and grant numbers"
+      },
+      "description": "只在具名核对时显示。"
+    },
+    "biography": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介与通信作者",
+        "en": "Author and correspondence"
+      },
+      "description": "只在具名核对时显示。"
     },
     "mode": {
       "type": "string",
       "default": "review",
       "label": {
-        "zh": "投稿保持 review（匿名），个人核对可填 final（具名）",
-        "en": "Use review for anonymous submission; final is a named preview only"
-      }
-    },
-    "funding": {
-      "type": "string",
-      "label": {
-        "zh": "基金项目及批准号（只在具名核对时显示）",
-        "en": "Funding and grant numbers (named preview only)"
-      }
-    },
-    "biography": {
-      "type": "string",
-      "label": {
-        "zh": "作者简介与通信作者（只在具名核对时显示）",
-        "en": "Author biographies and corresponding author (named preview only)"
-      }
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named draft"
+        }
+      },
+      "description": "兼容旧稿件设置；软件的匿名评审开关优先。"
     }
   },
   "review": {

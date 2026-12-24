@@ -1,16 +1,85 @@
 {
-  "id":"kcl-informatics-phd-thesis",
-  "name":{"zh":"伦敦国王学院信息学系博士学位论文","en":"King’s College London Informatics PhD Thesis"},
-  "description":{"zh":"适用于伦敦国王学院信息学系的博士学位论文。","en":"For PhD theses in the Department of Informatics at King’s College London."},
-  "reference":{"label":"Humphrey Curtis, King's College London PhD Thesis Template (2026)","url":"https://github.com/HumphreyCurtis/KCL-PhD-Thesis-Template"},
-  "class":"thesis","category":"thesis","lang":"en-GB","citationStyle":"apa",
-  "params":{
-    "supervisor":{"type":"string","setup":true,"label":{"zh":"导师姓名（匿名稿不印）","en":"Supervisor (omitted in the anonymous copy)"}},
-    "submission_date":{"type":"string","setup":true,"label":{"zh":"提交日期","en":"Submission date"}},
-    "logo":{"type":"string","setup":true,"label":{"zh":"学校授权校标文件（PDF、PNG 或 SVG）","en":"Authorised King’s logo (PDF, PNG or SVG)"}},
-    "first_part":{"type":"string","setup":true,"label":{"zh":"卷首篇名（无分篇则留空）","en":"Title of the opening part (leave blank for an undivided thesis)"}},
-    "next_part":{"type":"string","setup":true,"label":{"zh":"后续篇名（从第几章开始由下项指定）","en":"Title of the second part (choose the starting chapter below)"}},
-    "next_part_chapter":{"type":"number","default":4,"label":{"zh":"第二篇开始的章号","en":"First chapter in the second part"}}
+  "id": "kcl-informatics-phd-thesis",
+  "name": {
+    "zh": "伦敦国王学院信息学系博士学位论文",
+    "en": "King’s College London Informatics PhD Thesis"
   },
-  "review":{"privateFields":["supervisor"],"privateSlots":["declaration","dedication","acknowledgements","publications"]}
+  "description": {
+    "zh": "适用于伦敦国王学院信息学系的博士学位论文。",
+    "en": "For PhD theses in the Department of Informatics at King’s College London."
+  },
+  "reference": {
+    "label": "Humphrey Curtis, King's College London PhD Thesis Template (2026)",
+    "url": "https://github.com/HumphreyCurtis/KCL-PhD-Thesis-Template"
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "apa",
+  "params": {
+    "supervisor": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Omitted in the anonymous copy."
+    },
+    "submission_date": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      }
+    },
+    "logo": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "校标",
+        "en": "University logo"
+      },
+      "description": "Optional authorised King’s logo file (PDF, PNG or SVG)."
+    },
+    "first_part": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "首篇篇名",
+        "en": "Opening part title"
+      },
+      "description": "Leave blank for a thesis without parts."
+    },
+    "next_part": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "第二篇篇名",
+        "en": "Second part title"
+      },
+      "description": "Choose the starting chapter below."
+    },
+    "next_part_chapter": {
+      "type": "number",
+      "default": 4,
+      "label": {
+        "zh": "第二篇开始的章号",
+        "en": "First chapter in the second part"
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisor"
+    ],
+    "privateSlots": [
+      "declaration",
+      "dedication",
+      "acknowledgements",
+      "publications"
+    ]
+  }
 }

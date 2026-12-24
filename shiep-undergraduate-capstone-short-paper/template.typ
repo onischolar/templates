@@ -62,6 +62,6 @@
   slots.body
   if slots.bibliography not in (none,[]) {
     heading([参考文献],numbering:none)
-    oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.8pt,entry-spacing:3.8pt)
+    {set par(first-line-indent:0pt,leading:3.8pt,spacing:3.8pt);(slots.at("bib_manual", default: none))};if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.8pt,entry-spacing:3.8pt)}
   }
 }

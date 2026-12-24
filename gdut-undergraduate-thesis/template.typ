@@ -171,8 +171,13 @@
   }
   if "appendix" in slots{
     br();let xs=nodes(slots.appendix)
-    if not xs.any(root){heading([附录 A],numbering:none)}
-    layout(xs,appendix:true)
+    let first=xs.position(root)
+    if first==none{heading([附录 A],numbering:none);reset();layout(xs,appendix:true)}
+    else{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      layout((xs.at(first),)+intro+xs.slice(first+1),appendix:true)
+    }
   }
   if not b and g("spine")==true{
     br()

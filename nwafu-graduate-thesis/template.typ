@@ -8,7 +8,7 @@
   let phd=g("doctoral")==true
   let prof=g("professional")==true
   let degree=if phd{"博士"}else{"硕士"}
-  let face=latin-serif+zh-serif;let bold=latin-serif+zh-sans
+  let face=latin-serif+zh-serif;let bold=zh-strong
   let geo=(paper:"a4",margin:(x:26mm,top:30mm,bottom:25mm))
   let leaf(c,fill:white)=page(..geo,header:none,footer:none,numbering:none,fill:fill,c)
   let next()=pagebreak(weak:true)
@@ -17,10 +17,9 @@
     pagebreak(weak:true,to:"odd")
     [#metadata(none)<nwafu-after-recto>]
   }
-  let blank(physical)=query(<nwafu-before-recto>).zip(query(<nwafu-after-recto>)).any(((a,b))=>
-    a.location().page() < physical and physical < b.location().page())
   let kids(c)=if c.func()==[].func(){c.children}else{(c,)}
-  let chapter(c)=c.func()==heading and c.depth==1
+  let chapter(c)=c.func()==heading and c.at("depth",default:c.at("level",default:1))==1
+  let blank(physical)=query(<nwafu-before-recto>).zip(query(<nwafu-after-recto>)).any(((a,b))=>a.location().page() < physical and physical < b.location().page()) or (not ("abstract" in slots or "abstract-en" in slots or "symbols" in slots or kids(slots.body).any(chapter)) and query(<nwafu-before-recto>).first(default:none)!=none and query(<nwafu-before-recto>).first().location().page()==physical)
   let t(c,n:12pt,f:face,w:"regular")=text(c,size:n,font:f,weight:w,top-edge:1em,bottom-edge:0pt)
   let centered(c,n:16pt,f:bold,w:"bold",lead:4pt)=block(width:100%,{
     set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
@@ -227,7 +226,7 @@
       if hdr!=none and hdr.func()==table.header and not t.children.any(q=>q.func()==table.hline){
         let cols=hdr.children.len()
         let cont=table.cell(colspan:cols,inset:0pt,context if here().page()>f.location().page(){
-          centered([表 #numbering(f.numbering,..counter(tc).at(f.location()))（续）],n:10.5pt,f:face,w:"regular")
+          block(width:100%,inset:(bottom:5pt),centered([表 #numbering(f.numbering,..counter(tc).at(f.location()))（续）],n:10.5pt,f:face,w:"regular"))
         })
         table(columns:(1fr,)*cols,align:t.align,inset:t.inset,stroke:none,
           table.header(cont,table.hline(stroke:1.5pt),..hdr.children,table.hline(stroke:1pt)),..t.children.slice(1),table.hline(stroke:1.5pt))
@@ -246,12 +245,12 @@
   }
   let part(h,c)={next();v(40pt);heading(h,numbering:none);c}
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     let group= ("zh","en","ja")
     let entries=group.map(k=>bib.filter(r=>r.lang==k)).flatten()+bib.filter(r=>not group.contains(r.lang))
     part([参考文献],{
       set text(size:10.5pt)
-      oni-bib-default(mode:"hanging",entries:entries,leading:5.5pt,entry-spacing:8.5pt,hanging-indent:2em)
+      slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:entries,leading:5.5pt,entry-spacing:8.5pt,hanging-indent:2em)
     })
   }
   if "appendix" in slots{
@@ -259,9 +258,15 @@
     if not xs.any(chapter){app.update(1);zero();part([附录A],xs.join())}
     else {
       let i=0
+      let k=xs.position(chapter)
+      let xs=if k>0{
+        let pre=xs.slice(0,k)
+        let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+        anchor+(xs.at(k),)+pre+xs.slice(k+1)
+      }else{xs}
       for x in xs{
         if chapter(x){i+=1;next();v(40pt);app.update(i);zero();counter(heading).update((i,0));heading([附录#numbering("A",i)#h(1em)#x.body],numbering:none)}
-        else if x.func()==heading{heading(x.body,level:x.depth,numbering:"A.1")}
+        else if x.func()==heading{heading(x.body,level:x.at("depth",default:x.at("level",default:1)),numbering:"A.1")}
         else{x}
       }
     }

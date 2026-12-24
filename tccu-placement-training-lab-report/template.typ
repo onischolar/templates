@@ -56,6 +56,6 @@
   section([实习实训成果],s("results"))
   section([实习实训总结与反思],s("reflection"))
   slots.body
-  if slots.at("bib_entries",default:()).len()>0 { section([参考文献],render-bib(slots.bibliography,size:14pt,leading:4pt,entry-spacing:4pt)) }
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) { section([参考文献],render-bib(slots.bibliography,size:14pt,leading:4pt,entry-spacing:4pt)) }
   section([附录],s("appendix"))
 }

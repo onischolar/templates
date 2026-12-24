@@ -186,9 +186,9 @@
     str(i)
   })
   slots.body
-  if slots.bibliography!=none{new();title([Bibliografía]);v(8pt)
+  if slots.bibliography not in (none,[],[ ]){new();title([Bibliografía]);v(8pt)
     let rows=slots.at("bib_entries",default:())
-    let refs=if rows.len()==0{slots.bibliography}else{oni-bib-default(entries:rows.enumerate().map(pair=>{
+    let refs=(slots.at("bib_manual", default: none))+if rows.len()==0{[]}else{oni-bib-default(entries:rows.enumerate().map(pair=>{
       let e=pair.last()
       e.label=[\[#(pair.first()+1)\]]
       e
@@ -198,7 +198,14 @@
   if not meta.is_blind and "acknowledgements" in slots{new();title([Agradecimientos]);slots.acknowledgements}
   if "appendix" in slots{
     new()
-    let a=slots.appendix;let groups=kids(a).filter(x=>x.func()==heading and x.depth==1)
+    let a=slots.appendix;let nodes=kids(a);let root(x)=x.func()==heading and x.at("depth",default:1)==1
+    let first=nodes.position(root)
+    if first!=none and first>0{
+      let intro=nodes.slice(0,first)
+      let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()}
+      nodes=anchor+(nodes.at(first),)+intro+nodes.slice(first+1);a=nodes.join()
+    }
+    let groups=nodes.filter(root)
     if groups.len()==0{[#metadata("1")<cczu-app>];title([Apéndice 1]);a}
     else{
       counter(heading).update(0)

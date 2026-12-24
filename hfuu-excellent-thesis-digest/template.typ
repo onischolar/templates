@@ -43,7 +43,7 @@
   if has("introduction"){heading([引言],numbering:none);s("introduction")}
   s("body")
   if has("conclusion"){heading([结语],numbering:none);s("conclusion")}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading([参考文献：],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:9.5pt,entry-spacing:9.5pt)
   }
   if has("appendix"){heading([附录],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

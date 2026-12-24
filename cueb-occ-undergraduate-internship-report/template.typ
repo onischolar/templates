@@ -100,7 +100,7 @@
   row(t([实习（社会调查）计划],[Internship/Investigation Plan]),s("internship-plan"),min:120pt)
   row(t([实习（社会调查）总结],[Internship (Investigation) Report]),{
     slots.body
-    if slots.at("bib_entries",default:()).len()>0 {
+    if slots.bibliography not in (none,[]) {
       parbreak();strong[References]
       render-bib(slots.bibliography,size:10.5pt,leading:8pt,entry-spacing:8pt)
     }

@@ -10,7 +10,7 @@
   let ns=if blind{()}else{meta.authors.map(a=>a.name)}
   let named(k)=if blind{""}else{g(k)}
   let new()=pagebreak(weak:true)
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and (x.fields().at("level",default:auto)==1 or (x.fields().at("level",default:auto)==auto and x.fields().at("depth",default:1)==1))
   let nodes(x)=if x.func()==[].func(){x.children}else{(x,)}
   let chapter(..xs)={
     let a=xs.pos()
@@ -107,7 +107,7 @@
   new();set page(header:head,header-ascent:7mm)
   counter(page).update(1);[#metadata(none)<suda-ug-body>]
   counter(heading).update(0)
-  show figure.where(kind:image):it=>block(inset:(bottom:32pt),breakable:false,it)
+  show figure.where(kind:image):set block(inset:(bottom:32pt))
   set figure.caption(separator:h(1em))
   show figure.caption:set align(center)
   show figure.caption:set text(font:sans,size:10.5pt)
@@ -121,7 +121,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt)
+          block(inset:(bottom:5pt),cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -172,7 +172,13 @@
   if not blind and "acknowledgements" in slots{section([致　谢],slots.acknowledgements)}
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},appendix:true)
+    let first=xs.position(root)
+    if first==none{series((heading([]),)+xs,appendix:true)}
+    else{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      series((xs.at(first),)+intro+xs.slice(first+1),appendix:true)
+    }
   }
   for (key,title) in (("assignment",[任务书]),("translation",[外文文献资料及中文译稿]),("literature-review",[文献综述]),
     ("reading-report",[读书报告]),("midterm",[中期检查表]),("defense-record",[答辩记录表]),

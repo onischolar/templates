@@ -34,7 +34,7 @@
   show table: set text(size:7.5pt)
   show table: set align(center)
   show table: set par(first-line-indent:0pt,leading:4.5pt,spacing:5pt,justify:false)
-  set table(inset:(x:4pt,y:4pt),stroke:(x,y)=>(top:if y < 2 { .5pt },bottom:none))
+  set table(inset:(x:4pt,y:4pt),stroke:(x,y)=>(top:if y == 0 { .5pt },bottom:if y == 0 { .5pt }))
   show table: t=>block(breakable:true,stroke:(bottom:.5pt),t)
   show raw: set text(font:mono-stack,size:8pt)
   show raw.where(block:true): oni-raw-block
@@ -82,8 +82,11 @@
   }
   align(center,block(above:22pt,below:12pt,sticky:true,text(size:22pt,weight:"bold",meta.title)))
   if aa.len() > 0 {
-    align(center,block(above:8pt,below:2pt,text(size:11pt,aa.map(a=>a.name).join("，"))))
-    for a in aa {if a.affiliation!="" {align(center,block(text(size:9pt,a.affiliation)))}}
+    let affiliation(a)=a.at("affiliation_list",default:()).map(x=>x.at("name",default:"")).filter(x=>x!="").dedup()
+    let units=aa.map(affiliation).flatten().dedup()
+    let author-label(a)={a.name;if units.len()>1 and affiliation(a).len()>0{super(affiliation(a).map(u=>str(units.position(x=>x==u)+1)).join(","))}}
+    align(center,block(above:8pt,below:2pt,text(size:11pt,aa.map(author-label).join([，]))))
+    for (i,u) in units.enumerate(){align(center,block(text(size:9pt,[#if units.len()>1{[#(i+1). ]}#u])))}
   }
   labelled("abstract",[摘 要：])
   tags([关键词：],meta.keywords_list)

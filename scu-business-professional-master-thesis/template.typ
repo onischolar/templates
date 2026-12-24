@@ -2,6 +2,8 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+
+  // Put the lower rule on the header row so it repeats with the header.
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let p(k)=if b{""}else{g(k)}
@@ -12,7 +14,7 @@
   let major=if acct{"会计"}else{"工程管理"}
   let major-en=if acct{"Accounting"}else{"Engineering Management"}
   let face=latin-serif+zh-serif
-  let kai=latin-serif+zh-kai
+  let kai=zh-kai
   let hei=latin-sans+zh-sans
   let geo=(paper:"a4",margin:(top:25mm,bottom:25mm,left:28mm,right:26mm))
   let new()=pagebreak(weak:true)
@@ -129,7 +131,7 @@
     for (i,k) in start.enumerate(){if i>0{new()};render(body.slice(k,start.at(i+1,default:body.len())),i+1)}
   }
   let section(t,x)={new();show heading:set align(center);heading(t,numbering:none);v(12pt);x}
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     section([参考文献],render-bib(slots.bibliography,size:12pt,leading:8pt,entry-spacing:8pt))
   }
   if "appendix" in slots{

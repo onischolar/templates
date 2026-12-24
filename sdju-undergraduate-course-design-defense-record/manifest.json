@@ -1,21 +1,77 @@
 {
   "id": "sdju-undergraduate-course-design-defense-record",
-  "name": {"zh":"上海电机学院本科课程设计答辩记录表","en":"Shanghai Dianji University Undergraduate Course Design Defense Record"},
-  "description": {"zh":"适用于上海电机学院本科课程设计教学中的答辩记录。"},
+  "name": {
+    "zh": "上海电机学院本科课程设计答辩记录表",
+    "en": "Shanghai Dianji University Undergraduate Course Design Defense Record"
+  },
+  "description": {
+    "zh": "适用于上海电机学院本科课程设计教学中的答辩记录。",
+    "en": "For recording undergraduate course design defenses at Shanghai Dianji University."
+  },
   "class": "article",
   "category": "coursework",
   "lang": "zh-CN",
   "version": "1.0.0",
   "status": "draft",
   "citationStyle": "gb-t-7714-2015-numeric",
-  "reference":{"label":"上海电机学院教务处实践类课程规范 §2.2.3 及附件12（印刷第55页）","url":"https://jwc.sdju.edu.cn/_upload/article/files/50/ea/fed8de844d1f9358fb4f310c63ec/9af791e2-90ae-42fa-b243-96001d182629.pdf#page=61"},
-  "slotOrder":["body","appendix"],
-  "review":{"privateFields":["authors","author","class_name","supervisor","defense_date"],"privateSlots":["funding","acknowledgements","declaration"]},
+  "reference": {
+    "label": "上海电机学院教务处实践类课程规范 §2.2.3 及附件12（印刷第55页）",
+    "url": "https://jwc.sdju.edu.cn/_upload/article/files/50/ea/fed8de844d1f9358fb4f310c63ec/9af791e2-90ae-42fa-b243-96001d182629.pdf#page=61"
+  },
+  "slotOrder": [
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "author",
+      "class_name",
+      "supervisor",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements",
+      "declaration"
+    ]
+  },
   "params": {
-    "course_code":{"type":"string","label":{"zh":"实际课程代码"}},
-    "course_name":{"type":"string","label":{"zh":"实际课程名称"}},
-    "class_name":{"type":"string","label":{"zh":"实际班级"}},
-    "supervisor":{"type":"string","label":{"zh":"实际指导老师姓名"}},
-    "defense_date":{"type":"string","label":{"zh":"实际答辩日期"}}
+    "course_code": {
+      "type": "string",
+      "label": {
+        "zh": "实际课程代码"
+      },
+      "setup": true
+    },
+    "course_name": {
+      "type": "string",
+      "label": {
+        "zh": "实际课程名称"
+      },
+      "setup": true
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "实际班级"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "实际指导老师姓名"
+      },
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "实际答辩日期"
+      },
+      "setup": true
+    }
   }
 }

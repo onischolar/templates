@@ -65,11 +65,11 @@
  v(9pt)
  slots.body
 
- if slots.bib_entries.len()>0 {
+ if slots.at("bibliography",default:none) not in (none,[]) {
    set par(first-line-indent:0pt,justify:false,leading:3.6pt,spacing:3.6pt)
    set text(size:12pt,top-edge:12pt,bottom-edge:0pt)
    line(txt([参考文献],s:12pt,f:zh-serif),above:10pt,below:5pt,sticky:true)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+   { {set par(first-line-indent:0pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}
  }
 
  if named {row("致谢：",slots.at("acknowledgements",default:none))}
@@ -79,7 +79,7 @@
    set par(first-line-indent:0pt,justify:false,leading:3.6pt,spacing:3.6pt)
    set text(font:latin-serif,size:12pt,lang:"en",top-edge:12pt,bottom-edge:0pt)
    if has(en-title) {line(txt(en-title,s:12pt,f:latin-serif),above:14pt,below:3.6pt,sticky:true)}
-   if has(names(eng:true)) {line(names(eng:true),below:0pt,sticky:true)}
+   if has(names(eng:true)) {line(names(eng:true),above:if has(en-title){0pt}else{14pt},below:0pt,sticky:true)}
    if has(addresses(eng:true)) {line(addresses(eng:true),below:0pt,sticky:true)}
    if has(ae) {line([#strong[Abstract: ]#ae])}
    if meta.keywords_en_list.len()>0 {line([#strong[Keywords: ]#meta.keywords_en_list.join("; ")],above:3pt)}

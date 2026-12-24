@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -70,11 +70,13 @@
   if ok(x){sec(l);x}
  }
  let bib=slots.at("bib_entries",default:())
- if bib.len()>0{
+ let manual=slots.at("bib_manual",default:none)
+ if bib.len()>0 or ok(manual){
   sec([REFERENCES])
   set text(size:11pt,top-edge:11pt)
+  if ok(manual){manual}
   let display=bib.enumerate().map(((i,e))=>{e.insert("label",str(i+1)+".");e})
-  oni-bib-default(mode:"grid",entries:display,hanging-indent:18pt,leading:1.65pt,entry-spacing:1.65pt)
+  if display.len()>0{oni-bib-default(mode:"grid",entries:display,hanging-indent:18pt,leading:1.65pt,entry-spacing:1.65pt)}
  }
  if ok(s("appendix")){sec([APPENDIX]);s("appendix")}
 }

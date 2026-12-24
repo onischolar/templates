@@ -1,0 +1,137 @@
+{
+  "id": "radiologic-practice-cn-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "放射学实践投稿论文",
+    "en": "Radiologic Practice Submission"
+  },
+  "description": {
+    "zh": "适用于《放射学实践》论著、综述、图文讲座、病例报道及短文投稿。",
+    "en": "For research articles, reviews, illustrated lectures, case reports and short submissions to Radiologic Practice."
+  },
+  "reference": {
+    "label": "《放射学实践》编辑部投稿须知（官网现行页面；2026年第12期论文对照）",
+    "url": "https://fsxsj.tjh.com.cn/ch/view_wei_xin_menu.aspx?flag=1&menu_id=for_authors"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A.csl",
+  "params": {
+    "article_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "case",
+        "short"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述／图文讲座",
+          "en": "Review / illustrated lecture"
+        },
+        "case": {
+          "zh": "病例报道",
+          "en": "Case report"
+        },
+        "short": {
+          "zh": "短文",
+          "en": "Short report"
+        }
+      },
+      "setup": true,
+      "description": "论著用居中一级标题及中英文结构式摘要；综述、讲座用靠左标题及中文摘要；病例报道至少填写关键词；短文可不写摘要。"
+    },
+    "postal_code": {
+      "type": "string",
+      "label": {
+        "zh": "邮政编码",
+        "en": "Postal code"
+      }
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      }
+    },
+    "first_author_email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱",
+        "en": "Email"
+      }
+    },
+    "unit_contacts": {
+      "type": "string",
+      "label": {
+        "zh": "单位联系信息",
+        "en": "Institution contacts"
+      },
+      "description": "多单位时，每行填写单位名称及各自电话、电子邮箱与邮政编码。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "写明项目名称和基金编号。"
+    },
+    "patent": {
+      "type": "string",
+      "label": {
+        "zh": "专利",
+        "en": "Patent"
+      }
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、性别、出生年月、籍贯、学历及职称、研究方向。"
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "postal_code",
+      "telephone",
+      "first_author_email",
+      "unit_contacts",
+      "funding",
+      "patent",
+      "author_bio",
+      "corresponding_info"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

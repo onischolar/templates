@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -98,9 +99,10 @@
   }
   v(15.6pt)
   slots.body
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     section([参考文献：])
     show:flow(sz:7.5pt,pitch:12pt,indent:15pt,just:false)
+    render-bib(slots.at("bib_manual", default: none))
     for e in slots.bib_entries.filter(e=>e.lang!="zh")+slots.bib_entries.filter(e=>e.lang=="zh") {
       block(width:100%,breakable:true,below:4.5pt,{
         if e.target!=none {[#metadata(none)#label(e.target)]}

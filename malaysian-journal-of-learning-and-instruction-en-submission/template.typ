@@ -143,9 +143,9 @@
     hb([Declaration of Generative AI Use])
     block(width:100%,ai)
   }
-  if slots.bib_entries.len()>0 {
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
     hb([References])
-    oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:lead,entry-spacing:lead,hanging-indent:.5in)
+    slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:lead,entry-spacing:lead,hanging-indent:.5in)
   }
   if "appendix" in slots {stitch(slots.appendix)}
 }

@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -5,7 +6,10 @@
   let g(k)=meta.at(k,default:"")
   let p(k)=if b{""}else{g(k)}
   let authors=if b{()}else{meta.authors}
-  let uni=authors.map(a=>a.at("affiliation",default:"")).filter(a=>a!="").dedup()
+  let unit-list(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="")
+  let uni=authors.map(unit-list).flatten().dedup()
+  let registry=authors.map(a=>a.affiliation_list).flatten()
+  let en-unit(u,fallback)={let a=registry.find(x=>x.name==u and x.at("name_en",default:"")!="");if a==none{fallback}else{a.name_en}}
   let latin=latin-serif
   let cn=latin+zh-serif
   let hei=latin-sans+zh-sans
@@ -23,15 +27,15 @@
   let first=if proposed.len()==2{proposed}else{()}
   let names-en=p("authors_en").split("\n");let units-en=p("affiliations_en").split("\n")
   let people(en:false)=authors.enumerate().map(((i,a))=>{
-    let who=if en{names-en.at(i,default:"")}else{a.name}
-    let af=a.at("affiliation",default:"")
-    let n=if uni.len()>1 and af!=""{str(uni.position(x=>x==af) + 1)}else{""}
+    let who=if en{if a.at("name_en",default:"")!=""{a.name_en}else{names-en.at(i,default:"")}}else{a.name}
+    let af=unit-list(a)
+    let n=if uni.len()>1{af.dedup().map(x=>str(uni.position(u=>u==x)+1)).join(",")}else{""}
     let mark=n+(if str(i + 1) in resp{"*"}else{""})+(if str(i + 1) in first{"#"}else{""})
     if who==""{[]}else{[#who#if mark!=""{super(mark)}]}
   }).filter(a=>a!=[]).join([, ])
   let places(en:false)={
     for (i,u) in uni.enumerate(){
-      let a=if en{units-en.at(i,default:"")}else{u}
+      let a=if en{en-unit(u,units-en.at(i,default:""))}else{u}
       if a!=""{row([#if uni.len()>1{[#(i + 1)#h(.5em)]}#a],n:10pt,step:12.65pt,face:if en{latin}else{cn})}
     }
   }
@@ -130,16 +134,16 @@
   if p("conflict")!=""{declaration([作者利益冲突公开声明],row(p("conflict"),indent:22pt,just:true))}
   let bib=slots.at("bib_entries",default:())
   let pairs=records("reference_translation")
-  if bib.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     v(8pt);block(sticky:true,row([REFERENCES],n:11pt,step:13.2pt,face:latin,bold:true));v(4pt)
     set text(size:9pt)
-    oni-bib-default(entries:bib.map(e=>{
+    {render-bib(slots.at("bib_manual", default: none),leading:3.2pt,entry-spacing:3.2pt);if bib.len()>0{oni-bib-default(entries:bib.map(e=>{
       let x=pairs.find(q=>q.first()==e.key)
       if e.lang=="zh" and x!=none and x.last()!=""{
         e.insert("body",[#e.body#linebreak()#text(x.last(),font:latin)])
       }
       e
-    }),leading:1pt,entry-spacing:1pt)
+    }),leading:1pt,entry-spacing:1pt)}}
   }
   if "appendix" in slots{heading([附录],numbering:none);slots.appendix}
 }

@@ -3,9 +3,9 @@
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
   let get(k)=meta.at(k,default:"")
-  let has(k)=slots.at(k,default:[])!=[]
+  let has(k)=slots.at(k,default:[]) not in ([],none)
   let names=if meta.is_blind {()} else {meta.authors.map(a=>a.name)}
-  let units=if meta.is_blind {()} else {meta.authors.map(a=>a.affiliation).filter(a=>a not in (none,"")).dedup()}
+  let units=if meta.is_blind {()} else {meta.authors.map(a=>a.at("affiliation_list",default:()).map(x=>x.at("name",default:"")).filter(x=>x!="")).flatten().dedup()}
   let zh=(..zh-serif,..latin-serif)
   let en=(..latin-sans,..zh-serif)
   let header-font=(..latin-sans,..zh-serif)
@@ -24,6 +24,11 @@
   show math.equation.where(block:true): set align(left)
   show math.equation.where(block:true): set block(inset:(left:4em))
   set math.equation(numbering:"(1)",number-align:right+horizon)
+  show figure.where(kind:table): f=>block(width:100%,breakable:true,{
+    if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+    show block:set block(breakable:true)
+    f.body
+  })
   show table.cell: set text(font:zh,size:7.5pt)
   show table.cell: set par(first-line-indent:0pt,leading:2.5pt,spacing:2.5pt,justify:false)
   show figure.caption: set align(center)

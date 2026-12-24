@@ -1,0 +1,194 @@
+{
+  "id": "umass-dartmouth-graduate-thesis",
+  "name": {
+    "zh": "马萨诸塞大学达特茅斯分校学位论文",
+    "en": "University of Massachusetts Dartmouth Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于马萨诸塞大学达特茅斯分校硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at the University of Massachusetts Dartmouth."
+  },
+  "lang": "en-US",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "UMass Dartmouth Graduate Studies Electronic Thesis Submission and Word Templates",
+    "url": "https://www.umassd.edu/graduate/student-resources/research/submission/"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "master"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "line-spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 spacing"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double spacing"
+        }
+      },
+      "default": "one-half",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "degree-date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral month and year"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "setup": true
+    },
+    "advisor-title": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Advisor title"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Separate members with semicolons. Use name | title for each member.",
+      "setup": true
+    },
+    "program-director": {
+      "type": "string",
+      "label": {
+        "zh": "项目主任",
+        "en": "Graduate program director"
+      }
+    },
+    "department-chair": {
+      "type": "string",
+      "label": {
+        "zh": "院系主任",
+        "en": "Department chair"
+      }
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      }
+    },
+    "associate-provost": {
+      "type": "string",
+      "label": {
+        "zh": "副教务长",
+        "en": "Associate provost"
+      }
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "缩写",
+        "en": "Abbreviations"
+      }
+    },
+    "preface": {
+      "type": "string",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor-title",
+      "committee",
+      "program-director",
+      "department-chair",
+      "dean",
+      "associate-provost"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "category": "thesis"
+}

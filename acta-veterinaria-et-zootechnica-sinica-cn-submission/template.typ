@@ -6,7 +6,7 @@
   let get(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let cn=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   let body-size=10.5pt
   let pitch=12.6pt
   let bands=meta.at("affiliations",default:())
@@ -138,18 +138,16 @@
   show figure.caption:set text(size:9pt,font:cn)
   show figure.caption:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   set figure.caption(separator:h(.5em))
-  show figure.where(kind:image):f=>{
+  show figure.where(kind:image):set block(breakable:true)
+  show figure.where(kind:image):f=>context{
+    let extra=lookup("figure_notes",fig-no(f)); let notes=if extra!=none{row(extra.last(),n:9pt,step:12pt,align-to:center)}
     show figure.caption.where(position:bottom):c=>{
       show block.where(above:.35em):t=>if t.body.func()==align{t}else{
         context {
           row([Fig. #fig-no(f)#h(.5em)#t.body],n:9pt,step:12pt,font:latin-serif,align-to:center)
         }
       }
-      context{
-        let extra=lookup("figure_notes",fig-no(f))
-        if extra!=none{row(extra.last(),n:9pt,step:12pt,align-to:center)}
-      }
-      c
+      block(width:100%,breakable:true,{notes;c})
     }
     align(center,block(width:160mm,f))
   }
@@ -189,15 +187,16 @@
   if not b and s("acknowledgements")!=[]{v(5pt);row([致谢],bold:true,font:hei);s("acknowledgements")}
   if s("appendix")!=[]{v(6pt);row([附录],bold:true,font:hei);s("appendix")}
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
     v(7.8pt);block(sticky:true,row([参考文献：],bold:true));v(3pt)
     set text(size:9pt)
-    oni-bib-default(entries:bib.map(e=>{
+    {set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt);slots.at("bib_manual", default: none)}
+    if bib.len()>0{oni-bib-default(entries:bib.map(e=>{
       let t=lookup("reference_translation",e.key)
       if e.lang=="zh" and t!=none{
         e.insert("body",[#e.body#linebreak()#text(t.last(),font:latin-serif)])
       }
       e
-    }),leading:4.5pt,entry-spacing:4.5pt)
+    }),leading:4.5pt,entry-spacing:4.5pt)}
   }
 }

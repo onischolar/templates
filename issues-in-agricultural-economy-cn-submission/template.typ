@@ -34,7 +34,7 @@
   if mark.value.last(){numbering("①",n)}else{"*"*n}
  }
  set document(title:meta.title,author:a.map(q=>q.name))
- set page(width:493pt,height:726pt,margin:(left:10.2pt,right:10.2pt,top:55pt,bottom:23pt),header:none,footer:none,numbering:none)
+ set page(columns:2,width:493pt,height:726pt,margin:(left:10.2pt,right:10.2pt,top:55pt,bottom:23pt),header:none,footer:none,numbering:none)
  set text(font:(..latin-serif,..zh-serif),size:sz,top-edge:sz,bottom-edge:0pt,lang:"zh")
  set par(first-line-indent:(amount:2em,all:true),leading:gap,spacing:gap,justify:true)
  let run=state("iae-run",false)
@@ -61,6 +61,14 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table):f=>context{
+  if f.scope=="parent" and f.placement!=none{
+   let native-marks=(:)
+   for m in query(<iae-note>){native-marks.insert(str(m.value.at(1)),rec(m))}
+   set footnote(numbering:n=>native-marks.at(str(n),default:"*"))
+   f
+  }else{f}
+ }
  set figure.caption(separator:[#h(.8em)])
  show figure.caption:set align(center)
  show figure.caption:set text(font:zh-sans,size:9pt,weight:"bold",top-edge:9pt,bottom-edge:0pt)
@@ -95,11 +103,13 @@
   }
   face([#face(if mark!=none{rec(mark)}else{"*"},6.5pt,zh-serif)#h(.65em)#if mark!=none{clean(body)}else{body}],7.5pt,zh-serif)
  }
- v(39pt)
+ set columns(gutter:21pt)
  let front=()
  if p(f("funding")){front.push([项目来源：#f("funding")])}
  if corr!=none{front.push([#corr.name 为本文通讯作者])}
- pa([#face(meta.title,24pt,zh-kai)#if not meta.is_blind and front.len() > 0{footnote(numbering:_=>text("*"),front.join([；]))}])
+ place(top,scope:"parent",float:true,clearance:0pt,{
+ v(39pt)
+ pa([#face(meta.title,24pt,zh-kai)#if not meta.is_blind and front.len()>0{super("*")}])
  if p(f("subtitle")){v(7pt);pa(face(f("subtitle"),14pt,zh-fangsong))}
  if a.len()>0{
   v(16pt)
@@ -115,7 +125,14 @@
   if meta.keywords_list.len()>0{par([#black[关键词：]#meta.keywords_list.join("；")])}
  }
  v(8pt)
- columns(2,gutter:21pt,{
+ })
+ if not meta.is_blind and front.len()>0{place(bottom,scope:"parent",float:true,clearance:5pt,block(width:100%,{
+   set text(font:zh-serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
+   set par(first-line-indent:0pt,leading:3.8pt,spacing:3.8pt,justify:false)
+   line(length:34%,stroke:.36pt);v(2.4pt)
+   [#text("*",size:6.5pt)#h(.65em)#front.join([；])]
+  }))}
+ {
   {
    show parbreak:q=>context {
     if run.get(){run.update(false);h(.65em)}else{q}
@@ -124,7 +141,7 @@
     nt.step()
     context {
      let data=str(nt.get().first()) in source-numbers
-     [#metadata((q.location(),data)) <iae-note>]
+     [#metadata((q.location(),counter(footnote).at(q.location()).first(),data)) <iae-note>]
      context {
       let mark=query(<iae-note>).find(m=>m.value.first()==q.location())
       if mark!=none{[#text("\u{2060}")#super(rec(mark))]}
@@ -135,14 +152,16 @@
    if p(s("appendix")){block(sticky:true,above:8pt,black[附录]);s("appendix")}
   }
   if not meta.is_blind and p(s("acknowledgements")){block(sticky:true,above:8pt,black[致谢]);s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
    block(sticky:true,above:8pt,below:4pt,face([参考文献],9pt,zh-sans,weight:"bold"))
    set text(size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
+   {set par(first-line-indent:0pt);(slots.at("bib_manual", default: none))}
    let vv=slots.bib_entries
    let zh=vv.filter(y=>y.lang=="zh")
    oni-bib-default(mode:"hanging",entries:vv.filter(y=>y.lang!="zh")+zh,hanging-indent:15pt,leading:4pt,entry-spacing:4pt)
   }
- })
+ }
+ let endmatter={
  if p(f("title_en")) or p(s("abstract-en")) or meta.keywords_en_list.len()>0{
   v(13pt)
   set text(font:latin-serif,lang:"en")
@@ -151,5 +170,10 @@
   if en.len() > 0{pa(face(en.map(x=>x.name_en).join(", "),12pt,latin-serif));v(5pt)}
   if p(s("abstract-en")){par([#strong[Abstract:] #s("abstract-en")])}
   if meta.keywords_en_list.len()>0{par([#strong[Keywords:] #meta.keywords_en_list.join("; ")])}
+ }
+ }
+ context{
+  if measure(endmatter,width:472.6pt).height > 648pt {set page(columns:1);endmatter}
+  else if endmatter!=[]{place(bottom,scope:"parent",float:true,clearance:0pt,endmatter)}
  }
 }

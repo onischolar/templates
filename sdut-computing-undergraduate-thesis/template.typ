@@ -81,7 +81,7 @@
       v(.55fr)
     })
   }
-  let toc() = {
+  let toc() = context if query(heading).any(h=>h.outlined and h.level<=3) {
     pagebreak(weak: true)
     align(center, heading(numbering: none, outlined: false)[目　录])
     { set par(first-line-indent: 0pt); outline(title: none, depth: 3, indent: 1em) }
@@ -125,7 +125,7 @@
   slots.body
   sec([结　论], use("conclusion"))
   sec([注　释], use("endnotes"))
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     sec([参考文献], {
       render-bib(slots.bibliography, size: 10.5pt, leading: 6.75pt,
         entry-spacing: 6.75pt + 3pt)

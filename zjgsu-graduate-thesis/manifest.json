@@ -73,7 +73,6 @@
         "zh": "专业学位硕士的学习形式",
         "en": "Mode of study for professional master"
       },
-      "setup": true,
       "options": [
         "blank",
         "fulltime",
@@ -121,10 +120,9 @@
     "ai_state": {
       "type": "string",
       "label": {
-        "zh": "2027年春季起授予学位须签AI声明（据实选择，签署PDF也可直接上传）",
-        "en": "AI disclosure is required for awards from spring 2027; choose the truthful form or upload it signed"
+        "zh": "AI声明",
+        "en": "AI declaration"
       },
-      "setup": true,
       "options": [
         "blank",
         "used",
@@ -144,23 +142,22 @@
           "zh": "未使用工具",
           "en": "Did not use AI tools"
         }
-      }
+      },
+      "description": "2027年春季起授予学位须签AI声明（据实选择，签署PDF也可直接上传）"
     },
     "classification": {
       "type": "string",
       "label": {
         "zh": "中图分类号",
         "en": "Chinese classification"
-      },
-      "setup": true
+      }
     },
     "secrecy": {
       "type": "string",
       "label": {
         "zh": "密级（公开或内部）",
         "en": "Confidentiality"
-      },
-      "setup": true
+      }
     },
     "subtitle": {
       "type": "string",
@@ -183,8 +180,7 @@
       "label": {
         "zh": "学位英文名称",
         "en": "Degree name in English"
-      },
-      "setup": true
+      }
     },
     "author_en": {
       "type": "string",
@@ -207,16 +203,16 @@
       "label": {
         "zh": "指导教师英文名及职称",
         "en": "Supervisor and title in English"
-      },
-      "setup": true
+      }
     },
     "major": {
       "type": "string",
       "label": {
-        "zh": "学科专业；专业硕士则填专业学位类别",
+        "zh": "学科专业",
         "en": "Discipline or professional degree category"
       },
-      "setup": true
+      "setup": true,
+      "description": "专业硕士则填专业学位类别"
     },
     "subject": {
       "type": "string",
@@ -229,26 +225,25 @@
     "major_en": {
       "type": "string",
       "label": {
-        "zh": "学科专业英文；专业硕士则填类别英文",
+        "zh": "学科专业英文",
         "en": "Discipline or professional degree category in English"
       },
-      "setup": true
+      "description": "专业硕士则填类别英文"
     },
     "subject_en": {
       "type": "string",
       "label": {
         "zh": "专业学位领域英文名",
         "en": "Professional degree field in English"
-      },
-      "setup": true
+      }
     },
     "school_en": {
       "type": "string",
       "label": {
-        "zh": "所在学院英文名（含 School of）",
+        "zh": "所在学院英文名",
         "en": "School in English"
       },
-      "setup": true
+      "description": "含 School of"
     },
     "research": {
       "type": "string",
@@ -261,69 +256,68 @@
     "code": {
       "type": "string",
       "label": {
-        "zh": "盲审封面学科专业代码或专业类别代码",
+        "zh": "专业代码",
         "en": "Discipline or professional category code for review cover"
       },
-      "setup": true
+      "description": "盲审封面学科专业代码或专业类别代码"
     },
     "date": {
       "type": "string",
       "label": {
-        "zh": "提交年月（初稿当前，终稿授予学位年月）",
+        "zh": "提交年月",
         "en": "Month and year of submission or award"
       },
-      "setup": true
+      "setup": true,
+      "description": "初稿当前，终稿授予学位年月"
     },
     "date_en": {
       "type": "string",
       "label": {
-        "zh": "提交年月英文（如 Dec. 2027）",
+        "zh": "提交年月英文",
         "en": "Month and year in English"
       },
-      "setup": true
+      "description": "如 Dec. 2027"
     },
     "ai_tool": {
       "type": "string",
       "label": {
         "zh": "使用的生成式人工智能工具名称",
         "en": "Generative AI tool names"
-      },
-      "setup": true
+      }
     },
     "ai_purpose": {
       "type": "string",
       "label": {
         "zh": "使用生成式人工智能工具的具体用途",
         "en": "Specific AI uses"
-      },
-      "setup": true
+      }
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "作者和导师亲笔签署的独创声明及授权书（一页PDF）",
+        "zh": "声明及授权PDF",
         "en": "Signed originality and authorization form (one PDF page)"
       },
-      "setup": true,
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "作者和导师亲笔签署的独创声明及授权书（一页PDF）"
     },
     "ai_pdf": {
       "type": "string",
       "label": {
-        "zh": "作者亲笔签署的AI工具声明（一页PDF）",
+        "zh": "作者亲笔签署的AI工具声明",
         "en": "Signed AI disclosure (one PDF page)"
       },
-      "setup": true,
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "一页PDF"
     },
     "show_cover_color": {
       "type": "boolean",
       "label": {
-        "zh": "电子稿显示中文封面纸色（纸本采用指定彩纸时不选）",
+        "zh": "电子稿显示中文封面纸色",
         "en": "Show cover paper tint in electronic copy"
       },
-      "setup": true,
-      "default": false
+      "default": false,
+      "description": "纸本采用指定彩纸时不选"
     },
     "show_header": {
       "type": "boolean",
@@ -331,7 +325,6 @@
         "zh": "显示仅含论文题目的页眉",
         "en": "Show page header with thesis title only"
       },
-      "setup": true,
       "default": false
     },
     "lof": {
@@ -340,7 +333,6 @@
         "zh": "插图清单",
         "en": "List of figures"
       },
-      "setup": true,
       "default": false
     },
     "lot": {
@@ -349,7 +341,6 @@
         "zh": "附表清单",
         "en": "List of tables"
       },
-      "setup": true,
       "default": false
     },
     "chapter_word": {
@@ -358,7 +349,6 @@
         "zh": "数字制一级标题加「第…章」",
         "en": "Prefix decimal chapter titles with chapter word"
       },
-      "setup": true,
       "default": false
     },
     "center_chapter": {
@@ -367,7 +357,6 @@
         "zh": "数字制一级标题居中",
         "en": "Centre decimal chapter headings"
       },
-      "setup": true,
       "default": false
     }
   }

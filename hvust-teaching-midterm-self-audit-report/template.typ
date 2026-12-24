@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -41,7 +42,7 @@
  v(9pt)
  shell([自查小结（不少于600字）附在后面。])
  shell([填写“教师自查报告”以课程为单位，一门课程填写一张“教师自查报告”。自查总结正文统一用宋体四号字，单倍行距。])
- if slots.body != [] or slots.bib_entries.len()>0 or "appendix" in slots {
+ if slots.body != [] or (slots.at("bibliography",default:none) not in (none,[])) or "appendix" in slots {
   pagebreak(weak:true)
   set text(font:f,size:14pt,top-edge:14pt,bottom-edge:0pt)
   set par(first-line-indent:(amount:28pt,all:true),justify:true,leading:4pt,spacing:4pt)
@@ -49,8 +50,9 @@
   show table:set par(first-line-indent:0pt)
   show figure.caption:set par(first-line-indent:0pt)
   slots.body
-  if slots.bib_entries.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]){
    block(sticky:true,above:8pt,below:5pt,text(weight:"bold",[参考文献]))
+   {set par(first-line-indent:0pt,leading:4pt,spacing:4pt);slots.at("bib_manual", default: none)}
    oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4pt,entry-spacing:4pt)
   }
   if "appendix" in slots {slots.appendix}

@@ -46,7 +46,7 @@
    hc(60.5pt,[项目经费\（单位：\元）]),wrap(p("fund"),110pt),[主要成员],
    table.cell(colspan:2,wrap(names.map(n).join("、"),172pt)))
  }
- F({H[一、项目进展情况：];room(211pt,442pt,s("body"));if slots.bib_entries.len()>0{render-bib(slots.bibliography)}})
+ F({H[一、项目进展情况：];room(211pt,442pt,s("body"));if slots.bibliography not in (none,[],[ ]){render-bib(slots.bibliography)}})
  pagebreak(weak:true)
  B([二、已取得的成果情况：],"results",213pt)
  B([三、经费开支情况：],"expenses",85pt)

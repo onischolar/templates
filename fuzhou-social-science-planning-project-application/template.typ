@@ -119,13 +119,17 @@
           show heading: set text(font:zh-sans)
           content
         }
+        let start=here()
         c;let k=measure(block(width:474pt,c)).height
-        if k < n {v(n - k)}
-        text(size:10.5pt)[（正文请用 11–12 号宋体、行距 20 磅排版，各级标题请用黑体字）]
+        context {
+          let note-present=query(selector(footnote).after(start).before(here())).len()>0
+          if k < n and not note-present {v(n - k)}
+          text(size:10.5pt)[（正文请用 11–12 号宋体、行距 20 磅排版，各级标题请用黑体字）]
+        }
       })
     })
   }
-  let z={slots.at("body",default:[]);if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}}
+  let z={slots.at("body",default:[]);if (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}}
   area([二、项目设计论证],(
     [本表参照以下提纲撰写，要求逻辑清晰，主题突出，层次分明，突出重点，排版清晰，总字数不超过1500字。以“研究内容”“思路方法”为重点。“参考文献”限10条，以核心文献为主。除“研究基础”填在表三外，本表内容与《活页》内容一致。],
     [1.[选题依据] 国内外相关研究的学术史梳理及研究动态；本项目相对于已有研究的独到学术价值和应用价值等。],

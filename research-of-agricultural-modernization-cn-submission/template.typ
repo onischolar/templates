@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -83,6 +84,12 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table): f => {
+   if f.caption != none { block(width:100%,sticky:true,below:f.gap,align(center,f.caption)) }
+   set align(center)
+   show block:set block(breakable:true)
+   f.body
+ }
  show figure.where(kind:table):set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
  set figure.caption(separator:h(.6em))
  show figure.caption:set text(font:zh-sans,weight:"bold",size:9pt,top-edge:9pt,bottom-edge:0pt)
@@ -109,10 +116,10 @@
  {
   run-in(slots.body)
   if named and has(slots.at("acknowledgements",default:none)) {slots.acknowledgements}
-  if slots.bib_entries.len()>0 {
+  if (slots.bibliography not in (none,[])) {
    block(sticky:true,above:8pt,below:5.1pt,tx(10.5pt,[参考文献：],font:zh-sans))
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6.6pt,entry-spacing:6.6pt,hanging-indent:18pt)
+   render-bib(slots.at("bib_manual", default: none), leading: 6.6pt, entry-spacing: 6.6pt, hanging-indent: 18pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6.6pt,entry-spacing:6.6pt,hanging-indent:18pt)}
   }
   if "appendix" in slots {slots.appendix}
  }

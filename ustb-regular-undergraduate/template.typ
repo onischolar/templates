@@ -32,7 +32,9 @@
     start!=none and loc.page()>=start.location().page()
   }
   let fmt(loc)=if on-body(loc){"1"}else{"I"}
-  let folio=context cen(counter(page).display(fmt(here())),n:10.5pt)
+  let blank-page(loc)=query(<ustb-before>).zip(query(<ustb-after>)).any(((a,b))=>
+    a.location().page() < loc.page() and loc.page() < b.location().page())
+  let folio=context if not blank-page(here()){cen(counter(page).display(fmt(here())),n:10.5pt)}
   show: oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
@@ -77,7 +79,11 @@
     set par(first-line-indent:0pt,leading:5pt,spacing:0pt,justify:false)
     align(if l==1{center}else{left},block(above:if l==1{18.4pt}else{11.5pt},below:11.5pt,sticky:true,it))
   }
-  let recto()=pagebreak(weak:true,to:"odd")
+  let recto()={
+    [#metadata(none)<ustb-before>]
+    pagebreak(weak:true,to:"odd")
+    [#metadata(none)<ustb-after>]
+  }
   let title(t,c,listed:true)={
     recto();heading(t,numbering:none,outlined:listed);c
   }
@@ -168,8 +174,13 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if not xs.any(root){title([附　录],[]);reset()}
-    series(xs,appendix:true)
+    let k=xs.position(root)
+    if k==none{title([附　录],[]);reset();series(xs,appendix:true)}
+    else{
+      let prefix=xs.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      series(anchor+(xs.at(k),)+prefix+xs.slice(k+1),appendix:true)
+    }
   }
   if not anonymous and "publications" in slots{title([在学取得成果],slots.publications)}
   if not anonymous and "acknowledgements" in slots{title([致　谢],slots.acknowledgements)}

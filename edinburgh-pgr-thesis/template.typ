@@ -21,15 +21,16 @@
   let index(h, target) = context {
     if query(target).any(x => x.outlined) { front(h, outline(title: none, target: target)) }
   }
+  let has(k)=slots.at(k,default:none) not in (none,[],[ ])
   let declaration-title(h, key) = {
-    if key in slots {
+    if has(key) {
       heading(level: 2, numbering: none, outlined: false)[#h]
       slots.at(key)
     }
   }
   set document(title: meta.title, author: names)
-  set page(paper: "a4", margin: 25mm, numbering: none, footer-descent: 0pt)
-  set text(font: latin-sans + zh-serif, lang: meta.lang_code, size: 12pt, hyphenate: false,
+  set page(paper: "a4", margin: 25mm, numbering: none, footer-descent: 20pt)
+  set text(font: latin-sans.slice(0, 3) + zh-serif, lang: meta.lang_code, size: 12pt, hyphenate: false,
     top-edge: 1em, bottom-edge: 0pt)
   set par(leading: 6pt, spacing: 9pt, justify: false)
   show footnote.entry: set text(size: 10pt)
@@ -54,12 +55,12 @@
   counter(page).update(1)
   if named and not final {
     front("Declaration", {
-      if "declaration" in slots { slots.declaration }
+      if has("declaration") { slots.declaration }
       declaration-title("Collaborative Contribution", "collaborative-contribution")
       declaration-title("Previous Degree or Qualification", "degree-exception")
       declaration-title("Published Work and Author Contributions", "published-work")
       declaration-title("Use of Generative AI", "genai-disclosure")
-      if "candidate-signature" in slots {
+      if has("candidate-signature") {
         block(above: 8pt, {
           show image: set image(width: auto, height: 9mm, fit: "contain")
           unwrap(slots.at("candidate-signature"))
@@ -69,13 +70,13 @@
   }
   front("Abstract", slots.at("abstract", default: []))
   front("Lay Summary", slots.at("lay-summary", default: []))
-  if named and "acknowledgements" in slots { front("Acknowledgements", slots.acknowledgements) }
-  front("Table of Contents", outline(title: none))
+  if named and has("acknowledgements") { front("Acknowledgements", slots.acknowledgements) }
+  pagebreak(weak:true);heading(numbering:none,outlined:false)[Table of Contents];outline(title:none)
   index("List of Tables", figure.where(kind: table))
   index("List of Figures", figure.where(kind: image))
   index("List of Photographs", figure.where(kind: "photograph"))
-  if "materials" in slots { front("List of Other Materials", slots.materials) }
-  if "abbreviations" in slots { front("List of Abbreviations", slots.abbreviations) }
+  if has("materials") { front("List of Other Materials", slots.materials) }
+  if has("abbreviations") { front("List of Abbreviations", slots.abbreviations) }
 
   pagebreak(weak: true)
   set page(numbering: "1")
@@ -85,10 +86,10 @@
     show heading.where(level: 1): h => { pagebreak(weak: true); h }
     slots.body
   }
-  if "endnotes" in slots { front("Endnotes", slots.endnotes) }
-  if slots.bibliography != none { front("Bibliography", render-bib(slots.bibliography)) }
-  if "appendix" in slots { front("Appendices", slots.appendix) }
-  if final and "exhibit-record" in slots {
+  if has("endnotes") { front("Endnotes", slots.endnotes) }
+  if slots.bibliography not in (none,[],[ ]) { front("Bibliography", render-bib(slots.bibliography)) }
+  if has("appendix") { front("Appendices", slots.appendix) }
+  if final and has("exhibit-record") {
     front("Permanent Exhibit Record", {
       show image: set image(width: 100%, height: 175mm, fit: "contain")
       unwrap(slots.at("exhibit-record"))

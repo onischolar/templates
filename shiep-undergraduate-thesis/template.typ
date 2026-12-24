@@ -143,7 +143,7 @@
     skip()
     heading([参考文献],numbering:none)
     set text(size:10.5pt)
-    oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)
+    slots.at("bib_manual",default:none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)
   }
   if take("appendix")!=[] {
     skip()

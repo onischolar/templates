@@ -1,5 +1,16 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  if manual != none {
+    set par(first-line-indent: 0pt)
+    set par(hanging-indent: hanging-indent) if mode == "hanging"
+    set par(leading: leading) if leading != auto
+    set par(spacing: entry-spacing) if entry-spacing != auto
+    manual
+  }
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
 #let oni-template(meta:(:),slots:(:))={
  show: oni-academic-defaults
  let ok(v)=v!=none and v!="" and v!=[]
@@ -123,7 +134,7 @@
   if ok(s("appendix")){mid(black[附录],above:8pt,below:5pt);s("appendix")}
  }
  if not meta.is_blind and ok(s("acknowledgements")){par([#black[致谢：]#s("acknowledgements")])}
- if slots.bib_entries.len()>0{
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])){
   block(width:100%,sticky:true,above:10pt,below:4pt,{
    set par(first-line-indent:0pt)
    face([参考文献],9pt,font:zh-sans,bold:true)
@@ -133,7 +144,7 @@
   let order(e)=e.at("order",default:e.index)
   let eng=xs.filter(x=>x.lang!="zh").sorted(key:order)
   let han=xs.filter(x=>x.lang=="zh").sorted(key:order)
-  oni-bib-default(mode:"hanging",entries:eng+han,hanging-indent:15pt,leading:6pt,entry-spacing:6pt)
+  manual-and-structured-bib(slots,mode:"hanging",entries:eng+han,hanging-indent:15pt,leading:6pt,entry-spacing:6pt)
  }
  if ok(m("title_en")) or ok(s("abstract-en")) or meta.keywords_en_list.len()>0{
   v(15pt)

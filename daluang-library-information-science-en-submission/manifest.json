@@ -1,0 +1,123 @@
+{
+  "id": "daluang-library-information-science-en-submission",
+  "name": {
+    "zh": "Daluang 图书馆与信息科学期刊投稿稿件",
+    "en": "Daluang: Journal of Library and Information Science Submission"
+  },
+  "description": {
+    "zh": "适用于《Daluang: Journal of Library and Information Science》的英文投稿。",
+    "en": "For English-language submissions to Daluang: Journal of Library and Information Science."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Daluang Author Guidelines and Article Template",
+    "url": "https://journal.walisongo.ac.id/index.php/daluang/author-guideline"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "setup": true,
+      "default": "Research Article",
+      "options": [
+        "Research Article",
+        "Review Article",
+        "Best Practice"
+      ],
+      "optionLabels": {
+        "Research Article": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "Review Article": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "Best Practice": {
+          "zh": "最佳实践",
+          "en": "Best Practice"
+        }
+      }
+    },
+    "author_emails": {
+      "type": "string",
+      "label": {
+        "zh": "作者邮箱",
+        "en": "Author emails"
+      },
+      "description": "One author per line in name | email format."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      }
+    },
+    "abstract_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "研究目的",
+        "en": "Purpose"
+      }
+    },
+    "abstract_methods": {
+      "type": "string",
+      "label": {
+        "zh": "研究方法",
+        "en": "Methods"
+      }
+    },
+    "abstract_findings": {
+      "type": "string",
+      "label": {
+        "zh": "研究发现",
+        "en": "Findings"
+      }
+    },
+    "abstract_implications": {
+      "type": "string",
+      "label": {
+        "zh": "研究启示",
+        "en": "Implications"
+      }
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI声明",
+        "en": "AI disclosure"
+      }
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_emails",
+      "corresponding_author",
+      "contributions"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

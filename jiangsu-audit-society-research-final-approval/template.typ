@@ -160,5 +160,5 @@
     v(15pt)
   }
   hd([六、备 注])
-  frame({slot("remarks");if slots.bib_entries.len()>0 {render-bib(slots.bibliography)};slot("appendix")},460.2pt,246.5pt,x:-13.4pt)
+  frame({slot("remarks");if slots.at("bibliography",default:none) not in (none,[],[ ]) {render-bib(slots.bibliography)};slot("appendix")},460.2pt,246.5pt,x:-13.4pt)
 }

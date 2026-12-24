@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -66,12 +67,13 @@
       })
       slots.body
     }
-    if slots.bibliography!=none {
+    if slots.bibliography not in (none,[],[ ]) {
       sect([四、主要参考文献])
       let entries=slots.bib_entries
       let grouped=entries.filter(e=>e.lang!="zh")+entries.filter(e=>e.lang=="zh")
       let numbered=grouped.enumerate().map(((i,e))=>e+ (label: [\[#(i + 1)\]]))
-      oni-bib-default(entries:numbered,leading:9pt,entry-spacing:9pt)
+      {set par(first-line-indent:0pt,leading:9pt,spacing:9pt);slots.at("bib_manual", default: none)}
+      if numbered.len()>0{oni-bib-default(entries:numbered,leading:9pt,entry-spacing:9pt)}
     }
   })
   next()

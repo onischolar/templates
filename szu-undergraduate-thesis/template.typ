@@ -72,9 +72,10 @@
   show heading.where(level:4):set text(size:12pt)
   show outline.entry:set text(size:12pt,font:title-face)
   show outline.entry:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:true)
-  align(center,heading([目　录],numbering:none,outlined:false))
-  outline(title:none,indent:1em)
-  pagebreak(weak:true)
+  let parts=if slots.body.func()==[].func(){slots.body.children}else{(slots.body,)}
+  if parts.any(x=>x.func()==heading and x.at("outlined",default:true)) or slots.at("appendix",default:none) not in (none,[],[ ]){
+    align(center,heading([目　录],numbering:none,outlined:false));outline(title:none,indent:1em);pagebreak(weak:true)
+  }
   set page(footer:context align(center,text(size:10.5pt,counter(page).display("1"))))
   counter(page).update(1)
   block(above:0pt,below:14pt,align(center,text(meta.title,font:title-face,size:18pt,weight:"bold")))
@@ -114,7 +115,7 @@
   }
   let ref-head(t)=block(above:10pt,below:7pt,sticky:true,text(t,font:kai,size:10.5pt,weight:"bold"))
   to-end(slots.body)
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     ref-head([参考文献])
     set text(font:kai,size:9pt,top-edge:1em,bottom-edge:0pt)
     render-bib(slots.bibliography,size:9pt,leading:3pt,entry-spacing:9pt,hanging-indent:0pt)

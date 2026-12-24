@@ -37,7 +37,7 @@
   show ref: it=>if it.form=="normal" and it.element!=none and it.element.func()==heading {
     link(it.element.location(),it.element.body)
   } else {it}
-  set table(stroke:(_,y)=>(top:if y<=1 {.5pt}),inset:(x:4pt,y:2pt))
+  set table(stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}),inset:(x:4pt,y:2pt))
   show table: t=>block(breakable:true,stroke:(bottom:.5pt),t)
   show table: set par.line(numbering:none)
   show figure.where(kind:table):set figure(supplement:[Table])
@@ -45,6 +45,12 @@
   show figure.where(kind:table):set figure.caption(position:top)
   set figure(gap:5pt)
   show figure.caption:it=>align(left,block-line([#it.supplement #it.counter.display(it.numbering): #it.body],sticky:it.kind==table))
+  show figure.where(kind:table):f=>{
+    if f.caption!=none {block(width:100%,sticky:true,below:f.gap,align(left,f.caption))}
+    set align(center)
+    show block:set block(breakable:true)
+    f.body
+  }
   set footnote.entry(separator:none,clearance:0pt,gap:0pt,indent:0pt)
   show footnote.entry: it=>[]
   let note-kind=<nzjfs-endnote>
@@ -98,9 +104,10 @@
     if not blind and "acknowledgements" in slots {section([Acknowledgements]);slots.acknowledgements}
   }
   endnotes()
-  if slots.bib_entries.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     section([References])
-    oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:.3in,leading:pitch - 10pt,entry-spacing:pitch - 10pt)
+    { {set par(first-line-indent:0pt,leading:pitch - 10pt,spacing:pitch - 10pt,hanging-indent:.3in);
+slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:.3in,leading:pitch - 10pt,entry-spacing:pitch - 10pt)}}
   }
   if "appendix" in slots {slots.appendix}
 }

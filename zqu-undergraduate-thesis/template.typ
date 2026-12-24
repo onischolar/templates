@@ -69,7 +69,7 @@
     }
   }
   
-  if body.any(is-root){new();cen([目　录],n:18pt,f:zh-sans,w:"bold");v(1em);outline(title:none,depth:3,indent:1em)}
+  if body.any(is-root) or q("appendix"){new();cen([目　录],n:18pt,f:zh-sans,w:"bold");v(1em);outline(title:none,depth:3,indent:1em)}
   new()
   set page(..sheet,header:none,footer:context cen(counter(page).display("1"),n:10.5pt,f:latin-serif),header-ascent:10mm,footer-descent:7.5mm)
   counter(page).update(1)
@@ -96,7 +96,7 @@
       if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
         table(columns:it.columns,align:it.align,stroke:none,inset:(x:3pt,y:4pt),
           table.header(table.cell(colspan:it.columns.len(),inset:0pt,context if here().page()>f.location().page(){
-            align(right,paint([续表#numbering(f.numbering,..counter(tabs).at(f.location()))],n:10.5pt,f:zh-sans+latin-serif))
+            align(right,paint([续表#numbering(f.numbering,..counter(tabs).at(f.location()))],n:10.5pt,f:zh-sans+latin-serif));v(5pt)
           }),table.hline(stroke:1.35pt),..h.children,table.hline(stroke:.65pt)),
           ..it.children.slice(1),table.hline(stroke:1.35pt))
       }else{it}
@@ -126,7 +126,9 @@
   if q("appendix"){
     let a=0
     let content=nodes(slots.appendix)
-    if not content.any(is-root){headline([附录 A]);a+=1;reset()}
+    let first=content.position(is-root)
+    if first==none{headline([附录 A]);a+=1;reset()}
+    else if first>0{let intro=content.slice(0,first);let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()};content=anchor+(content.at(first),)+intro+content.slice(first + 1)}
     for t in content{
       if is-root(t){a+=1;headline([附录 #numbering("A",a)#h(.6em)#t.body]);reset()}
       else{

@@ -64,7 +64,7 @@
  {
   set par(first-line-indent:0pt,justify:false)
   if named and ok(s("acknowledgements")){section[致谢];s("acknowledgements")}
-  if slots.bib_entries.len()>0{section[参考文献];oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+  if slots.at("bibliography",default:none) not in (none,[]){section[参考文献];{ {set par(first-line-indent:0pt);(slots.at("bib_manual", default: none))};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}}
   if ok(m("title_en")){align(center,block(sticky:true,above:8pt,below:6pt,text(font:latin-serif,size:14pt,top-edge:14pt,bottom-edge:0pt,weight:"bold",m("title_en"))))}
   let en-people=people.filter(a=>ok(a.at("name_en",default:none)))
   if en-people.len()>0{

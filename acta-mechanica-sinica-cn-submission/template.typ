@@ -7,15 +7,7 @@
   let aa=if named{meta.authors}else{()}
   let entries=if named{g("affiliation_lines").split("\n").filter(x=>x!="").map(x=>x.split("|"))}else{()}
   let known=entries.map(x=>x.first()).filter(x=>x!="").dedup()
-  let blocks(a)={
-    let parse(u)=if u in ("",none){()}
-    else if u in known{(u,)}
-    else{
-      let match=known.sorted(key:x=>0-x.len()).find(x=>u.starts-with(x+", "))
-      if match==none{(u,)}else{(match,)+parse(u.slice(match.len()+2))}
-    }
-    parse(a.at("affiliation",default:"")).dedup()
-  }
+  let blocks(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup()
   let units=aa.map(blocks).flatten().dedup()
   let symbol(i)=("*","+","†","‡","§","¶").at(calc.rem(i,6))* (calc.floor(i/6)+1)
   let marks(a)=blocks(a).map(u=>symbol(units.position(x=>x==u))).join(", ")
@@ -56,8 +48,8 @@
     if names.len()>0{C(tf(names.join(h(1.3em)),face:if en{latin-serif}else{zh-kai}))}
     for (i,u) in units.enumerate(){
       let item=entries.find(x=>x.first()==u)
-      let a=aa.find(a=>blocks(a)==(u,) and a.at("affiliation_en",default:"")!="")
-      let v=if not en{u}else if item!=none{item.at(1,default:"")}else if a!=none{a.affiliation_en}else{""}
+      let native=aa.map(a=>a.at("affiliation_list",default:())).flatten().filter(x=>x.at("name",default:"")==u).map(x=>x.at("name_en",default:"")).filter(x=>x!=none and x!="").at(0,default:"")
+      let v=if not en{u}else if item!=none{item.at(1,default:"")}else{native}
       if v!=""{C(tf([#super(symbol(i)) (#v)],face:if en{latin-serif}else{zh-kai},size:if en{9pt}else{10.5pt}))}
     }
   }
@@ -132,7 +124,7 @@
     show figure.caption:c=>block(sticky:true,[#c#translation(f,"tables_en","Table")])
     f
   }
-  set table(stroke:(_,y)=>if y==0{(top:.75pt)}else if y==1{(top:.5pt)}else{none},inset:(x:2.8pt,y:2.5pt))
+  set table(stroke:(_,y)=>if y==0{(top:.75pt,bottom:.5pt)}else{none},inset:(x:2.8pt,y:2.5pt))
   show table:t=>block(breakable:t.children.len()>24,stroke:(bottom:.75pt),t)
   show table:set text(size:9pt)
   show table:set par(first-line-indent:0pt,leading:2pt)
@@ -150,7 +142,7 @@
   if "appendix" in slots{heading(numbering:none)[附录];slots.appendix}
   if named and "acknowledgements" in slots{heading(numbering:none)[致谢];slots.acknowledgements}
   if "data-availability" in slots{heading(depth:2,numbering:none)[数据可用性声明];slots.at("data-availability")}
-  if slots.bib_entries.len()>0{heading(depth:2,numbering:none)[参考文献];render-bib(slots.bibliography,size:7.5pt,leading:2.3pt,entry-spacing:0pt)}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){heading(depth:2,numbering:none)[参考文献];render-bib(slots.bibliography,size:7.5pt,leading:2.3pt,entry-spacing:0pt)}
   if named and "contact" in slots{slots.contact}
   }
 }

@@ -12,11 +12,14 @@
   let unit-rows=pv("author_units").split("\n")
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    let listed=a.at("affiliation_list",default:()).map(x=>x.at("name",default:"")).filter(x=>x!="")
+    if listed.len()>0{listed}else if v!=""{v.split("｜").filter(s=>s!="")}else{()}
   })
   let units=rows.flatten().dedup()
   let en-auth=pv("authors_en").split("\n")
-  let en-units=pv("units_en").split("\n")
+  let unit-info=aa.map(a=>a.at("affiliation_list",default:())).flatten()
+  let old-en=pv("units_en").split("\n")
+  let en-units=units.enumerate().map(((i,u))=>{let item=unit-info.find(x=>x.at("name",default:"")==u);let name=if item==none{""}else{item.at("name_en",default:"")};if name!=""{name}else{old-en.at(i,default:"")}})
   let people(en:false)=aa.enumerate().map(((i,a))=>{
     let n=if en{en-auth.at(i,default:"")}else{a.name}
     let ids=rows.at(i).map(r=>str(units.position(x=>x==r)+1)).join(",")
@@ -51,7 +54,7 @@
   if meta.keywords_list.len()>0{field([关键词：],meta.keywords_list.join("；"),size:9pt,step:15.4pt,head:zh)}
   if g("title_en")!=""{row(g("title_en"),size:15.5pt,step:27.5pt,font:ens,w:"bold",centred:true,after:7pt)}
   if pv("authors_en")!=""{row(people(en:true),size:15.5pt,step:23pt,font:ens,centred:true)}
-  if pv("units_en")!=""{row(emph(affiliations(en:true)),size:9pt,step:17pt,font:ens,centred:true,after:6pt)}
+  if en-units.any(x=>x!=""){row(emph(affiliations(en:true)),size:9pt,step:17pt,font:ens,centred:true,after:6pt)}
   if has("abstract-en"){field([Abstract: ],slots.at("abstract-en"),size:10pt,step:23pt,font:ens,head:ens)}
   if meta.keywords_en_list.len()>0{field([Key words: ],meta.keywords_en_list.join("; "),size:10pt,step:23pt,font:ens,head:ens)}
   set heading(numbering:(..ns)=>{
@@ -92,17 +95,12 @@
     let tr=g("reference_translation").split("\n").map(x=>x.split("｜")).filter(x=>x.len()==2)
     let body=slots.bibliography
     if tr.len()>0 and bb.len()>0{
-      let ps=if body.func()==[].func(){body.children}else{(body,)}
-      let mode=("plain","grid","hanging").find(m=>ps.contains(oni-bib-default(mode:m,entries:bb)))
-      if mode!=none{
-        let i=ps.position(x=>x==oni-bib-default(mode:mode,entries:bb))
-        let translated=bb.map(e=>{
+      let translated=bb.map(e=>{
           let pair=tr.find(k=>k.first()==e.key)
           if e.lang=="zh" and pair!=none{e.insert("body",[#e.body#linebreak()#text(pair.last(),font:ens)])}
           e
         })
-        body=ps.slice(0,i).join()+oni-bib-default(mode:mode,entries:translated)+ps.slice(i+1).join()
-      }
+      body=(slots.at("bib_manual", default: []) + oni-bib-default(mode:"grid",entries:translated))
     }
     render-bib(body,size:10pt,leading:6.2pt,entry-spacing:6.2pt)
   }

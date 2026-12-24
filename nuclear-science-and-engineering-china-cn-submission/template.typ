@@ -10,22 +10,25 @@
   let fangsong=(..latin-serif,..zh-fangsong)
   let ens=latin-serif
   let unit-rows=pv("author_units").split("\n")
+  let all-units=aa.map(a=>a.affiliation_list).flatten()
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    let actual=a.affiliation_list.map(u=>u.name).filter(n=>n!="").dedup()
+    if actual.len()>0{actual}else if v!=""{v.split("｜").filter(s=>s!="")}else{()}
   })
   let units=rows.flatten().dedup()
   let correspond=pv("corresponding_author")
   let en-auth=pv("authors_en").split("\n")
   let en-units=pv("units_en").split("\n")
   let people(en:false)=aa.enumerate().map(((i,a))=>{
-    let n=if en{en-auth.at(i,default:"")}else{a.name}
+    let n=if en{if a.at("name_en",default:"")!=""{a.name_en}else{en-auth.at(i,default:"")}}else{a.name}
     let ids=rows.at(i).map(r=>str(units.position(x=>x==r)+1)).join(",")
     if n!=""{[ #n#if ids!="" and units.len()>1 or a.name==correspond{super((if units.len()>1{ids}else{""}) + (if a.name==correspond{if ids!="" and units.len()>1{",*"}else{"*"}}else{""}))} ]}else{[]}
   }).filter(x=>x!=[]).join(if en{[, ]}else{[，]})
   let affiliations(en:false)={
     let data=units.enumerate().map(((i,u))=>{
-      let v=if en{en-units.at(i,default:"")}else{u}
+      let eu=all-units.find(x=>x.name==u and x.at("name_en",default:"")!="")
+      let v=if en{if eu!=none{eu.name_en}else{en-units.at(i,default:"")}}else{u}
       if v==""{[]}else if units.len()>1{[#(i + 1). #v]}else{[#v]}
     }).filter(x=>x!=[])
     if data.len()>0{[(#data.join(if en{[; ]}else{[；]}))]}else{[]}
@@ -53,8 +56,8 @@
     if tags.len()>0{row(tags.map(((k,t))=>[#t#g(k)]).join(h(.6em)),size:9pt,step:13.5pt)}
     field([DOI: ],pv("doi"),size:9pt,step:14.5pt,head:ens)
     if g("title_en")!=""{v(6pt);row(g("title_en"),size:12pt,step:18pt,font:ens,w:"bold",centred:true)}
-    if pv("authors_en")!=""{row(people(en:true),size:12pt,step:17pt,font:ens,centred:true)}
-    if pv("units_en")!=""{row(affiliations(en:true),size:9pt,step:15.5pt,font:ens,centred:true)}
+    if people(en:true)!=[]{row(people(en:true),size:12pt,step:17pt,font:ens,centred:true)}
+    if affiliations(en:true)!=[]{row(affiliations(en:true),size:9pt,step:15.5pt,font:ens,centred:true)}
     if has("abstract-en"){field([Abstract: ],slots.at("abstract-en"),size:9pt,step:13.5pt,font:ens,head:ens)}
     if meta.keywords_en_list.len()>0{field([Key words: ],meta.keywords_en_list.join("; "),size:9pt,step:13.5pt,font:ens,head:ens)}
     v(7pt)
@@ -112,6 +115,14 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table): f=>context {
+    if f.placement==none and measure(f.body,width:300pt).height>210pt{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        {show block:set block(breakable:true);f.body}
+      })
+    }else{f}
+  }
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
   show table:t=>{
     set text(size:7.5pt)
@@ -143,17 +154,12 @@
     let tr=g("reference_translation").split("\n").map(x=>x.split("｜")).filter(x=>x.len()==2)
     let body=slots.bibliography
     if tr.len()>0 and bb.len()>0{
-      let ps=if body.func()==[].func(){body.children}else{(body,)}
-      let mode=("plain","grid","hanging").find(m=>ps.contains(oni-bib-default(mode:m,entries:bb)))
-      if mode!=none{
-        let i=ps.position(x=>x==oni-bib-default(mode:mode,entries:bb))
-        let translated=bb.map(e=>{
+      let translated=bb.map(e=>{
           let pair=tr.find(k=>k.first()==e.key)
           if e.lang=="zh" and pair!=none{e.insert("body",[#e.body [#text(pair.last(),font:ens)]])}
           e
         })
-        body=ps.slice(0,i).join()+oni-bib-default(mode:mode,entries:translated)+ps.slice(i+1).join()
-      }
+      body=slots.at("bib_manual", default: none)+oni-bib-default(mode:"grid",entries:translated)
     }
     render-bib(body,size:9pt,leading:4.5pt,entry-spacing:4.5pt)
   }

@@ -126,10 +126,10 @@
     show table:t=>{
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and f.numbering!=none and not t.children.any(c=>c.func()==table.hline){
-        let continued=context if here().page()>f.location().page(){
+        let continued=context if here().page()>f.location().page(){block(width:100%,inset:(bottom:5pt),{
           let n=counter(figure.where(kind:table)).at(f.location()).first()
           align(right,[表#numbering(f.numbering,n)（续表）])
-        }
+        })}
         table(columns:t.columns,align:t.align,stroke:none,
           table.header(table.cell(colspan:t.columns.len(),inset:0pt,continued),table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
           ..t.children.slice(1),table.hline(stroke:1.2pt))

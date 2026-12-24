@@ -132,7 +132,9 @@
     if not nrs and "symbols" in slots{front([中英文缩略语对照表],slots.symbols)}
     next()
   }
-  set page(..sheet,header:running(),header-ascent:7mm,footer:folio("1"),footer-descent:if nrs{1mm}else{0mm},numbering:none)
+  let has-note(x)=if x==none{false}else if x.func()==footnote{true}else if x.has("children"){x.children.any(has-note)}else if x.has("body") and x.func() not in (text,raw){has-note(x.body)}else{false}
+  let reserve=if has-note(slots.body) or has-note(slots.at("appendix",default:none)){12pt}else{0pt}
+  set page(..sheet,margin:sheet.margin+(bottom:23mm+reserve),header:running(),header-ascent:7mm,footer:folio("1"),footer-descent:(if nrs{1mm}else{0mm})+reserve,numbering:none)
   counter(page).update(1);mark(none);counter(heading).update(0)
   set figure.caption(separator:h(.6em))
   show figure.caption:set align(center)
@@ -165,7 +167,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt)
+          block(width:100%,inset:(bottom:5pt),cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt))
         })
         table(columns:(1fr,)*n,
           table.header(repeat,table.hline(stroke:1pt),..h.children,table.hline(stroke:.6pt)),

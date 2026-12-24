@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -125,10 +125,9 @@
     }
     slots.body
     let rr=slots.at("bib_entries",default:())
-    if rr.len()>0 or "bibliography" in slots{
+    if rr.len()>0 or has(slots.at("bibliography",default:none)){
       heading(level:1)[References]
-      if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:10mm,leading:line-gap,entry-spacing:line-gap)}
-      else{slots.bibliography}
+      slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:rr,hanging-indent:10mm,leading:line-gap,entry-spacing:line-gap)
     }
     if has(slots.at("appendix",default:none)){slots.appendix}
   }

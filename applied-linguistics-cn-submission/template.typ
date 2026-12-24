@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -76,10 +77,10 @@
      }
    }
  }
- if slots.bib_entries.len()>0 {
+ if (slots.bibliography not in (none,[])) {
    set par(first-line-indent:0pt,justify:false)
    line(txt([参考文献],s:11pt,f:zh-sans),above:11pt,below:6pt,sticky:true)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+   render-bib(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
  }
  let info=("author_biography","correspondence_address","contact_postal_code","contact_phone","contact_email")
  if named and (authors.len()>0 or info.any(k=>has(val(k)))) {

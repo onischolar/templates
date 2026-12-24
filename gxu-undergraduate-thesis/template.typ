@@ -186,8 +186,15 @@
     let rows=kids(slots.appendix)
     let has-heading=rows.any(x=>x.func()==heading and x.depth==1)
     if not has-heading{new();[#metadata(none)<gxu-app-mark>];title([附　录])}
-    for x in rows{
-      if x.func()==heading and x.depth==1{new();[#metadata(none)<gxu-app-mark>];title([附录 #x.body])}else{x}
+    let first=rows.position(x=>x.func()==heading and x.depth==1)
+    for (idx,x) in rows.enumerate(){
+      if first!=none and idx < first{continue}
+      if x.func()==heading and x.depth==1{
+        new();[#metadata(none)<gxu-app-mark>]
+        let prefix=if idx==first{rows.slice(0,idx)}else{()}
+        if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+        title([附录 #x.body]);prefix.join()
+      }else{x}
     }
   }
   if not blind and "acknowledgements" in slots{new();title([致　谢]);slots.acknowledgements}

@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -117,11 +118,11 @@
     if named and present(funding) {flow(funding,s:11pt,p:19pt,above:6pt)}
     let data=slots.at("data_availability",default:none)
     if present(data) {flow(data,s:11pt,p:19pt,above:6pt)}
-    if slots.bib_entries.len()>0 {
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
        flow(strong[References],above:12pt,below:3pt)
        set par(leading:8.7pt,spacing:8.7pt)
        set block(spacing:6pt)
-       oni-bib-default(mode:"hanging",hanging-indent:36pt,entries:slots.bib_entries)
+       ({render-bib(slots.at("bib_manual", default: none), hanging-indent:36pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",hanging-indent:36pt,entries:slots.bib_entries)}})
     }
     if present(append) {append}
     if present(items) {pagebreak(weak:true);items}

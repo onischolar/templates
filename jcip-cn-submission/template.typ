@@ -49,7 +49,7 @@
       v(2pt);line(length:100%,stroke:.45pt)
     }
   }
-  let unit-list(a,key)=a.at(key,default:"").split(regex("[;；]")).filter(x=>x!="")
+  let unit-list(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if k=="affiliation_en"{"name_en"}else{"name"},default:""))
   let units=people.map(a=>unit-list(a,"affiliation")).flatten().dedup()
   let author-lines(english:false)={
     let fields=if english{"name_en"}else{"name"}

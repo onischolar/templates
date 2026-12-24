@@ -4,7 +4,10 @@
     "zh": "IEEE/CVF 计算机视觉会议 论文",
     "en": "IEEE/CVF Computer Vision Paper"
   },
-  "description": {"zh": "适用于采用 IEEE/CVF 共用双栏格式的 CVPR、ICCV 和 WACV 会议论文。","en": "For CVPR, ICCV, and WACV papers that use the shared IEEE/CVF two-column format."},
+  "description": {
+    "zh": "适用于采用 IEEE/CVF 共用双栏格式的 CVPR、ICCV 和 WACV 会议论文。",
+    "en": "For CVPR, ICCV, and WACV papers that use the shared IEEE/CVF two-column format."
+  },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
@@ -17,26 +20,29 @@
     "cvf_venue": {
       "type": "string",
       "label": {
-        "zh": "会议版（cvpr-2027 / wacv-2027 / iccv-2025）",
-        "en": "Venue: cvpr-2027, wacv-2027 or iccv-2025"
+        "zh": "会议名称",
+        "en": "Conference"
       },
-      "default": "cvpr-2027"
+      "default": "cvpr-2027",
+      "description": "Venue: cvpr-2027, wacv-2027 or iccv-2025"
     },
     "paper_id": {
       "type": "string",
       "label": {
-        "zh": "稿号（仅 WACV / ICCV）",
+        "zh": "稿号",
         "en": "Paper ID (WACV / ICCV only)"
       },
-      "default": ""
+      "default": "",
+      "description": "Enter Paper ID (WACV / ICCV only)."
     },
     "wacv_track": {
       "type": "string",
       "label": {
-        "zh": "WACV 赛道（algorithms / applications / datasets）",
-        "en": "WACV track: algorithms, applications or datasets"
+        "zh": "WACV方向",
+        "en": "WACV track"
       },
-      "default": ""
+      "default": "",
+      "description": "WACV track: algorithms, applications or datasets"
     },
     "cvf_supplement": {
       "type": "boolean",

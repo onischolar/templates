@@ -62,10 +62,16 @@
   let labs=n=>g("project_name_"+str(n),d:if n==1{meta.title}else{""})
   let report(n,c)={
     let anchor=label("experiment-first-"+str(n))
-    page(..sheet,margin:(top:90mm,bottom:25mm,x:23mm),header-ascent:0pt,header:context {
+    page(..sheet,margin:(top:40mm,bottom:25.4mm,x:31.75mm),header-ascent:12pt,header:context {
       let first-page=locate(anchor).page()
-      if here().page()==first-page{
-        v(15pt)
+      if here().page()!=first-page{
+        rule(ctr([实　验　报　告　附　页],size:20pt,w:"bold"))
+      }
+    },{
+      [#metadata(none) #anchor]
+      // The official Word header is ordinary first-page content; reserve only the continuation heading on later pages.
+      v(-30pt)
+      block(breakable:false,{
         grid(columns:(1fr,1.65fr,1fr),align:horizon,
           text([实验编号： #n],size:12pt),
           rule(ctr([四川师大　实验报告],size:18pt,w:"bold")),
@@ -79,11 +85,7 @@
           rule([同组人：#private("partners")]),rule([指导老师：#private("instructor")])
         )
         v(2pt);line(length:100%,stroke:.9pt)
-      }else{
-        rule(ctr([实　验　报　告　附　页],size:20pt,w:"bold"));v(46pt)
-      }
-    },{
-      [#metadata(none) #anchor]
+      })
       c
       if n==1 and slots.bibliography not in (none,[]){render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:5.5pt)}
     })

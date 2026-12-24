@@ -26,6 +26,9 @@
   show footnote.entry:set text(size:10.5pt)
   page(..sheet,{
     set par(first-line-indent:0pt)
+    if field("student_id")!="" {
+      place(top+left,dx:0pt,dy:0pt,[#text(font:zh-sans,size:14pt,weight:"bold")[学号：]#text(font:zh-serif,size:12pt,field("student_id"))])
+    }
     v(113pt)
     align(center,grid(columns:(90pt,153pt),align:center+horizon,image("crest.png",width:90pt),image("wordmark.png",width:153pt)))
     v(37pt);align(center,text([#get("cohort") 届本科毕业论文（设计）],size:27pt,weight:"bold"))

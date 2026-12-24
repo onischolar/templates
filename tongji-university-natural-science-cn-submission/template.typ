@@ -10,7 +10,7 @@
   let hei=latin-sans.slice(0,-2)+zh-sans
   let kai=zh-kai
   let wide=481.88pt
-  let units(a,k)=a.at(k,default:"").split(regex("[;；]")).filter(x=>x!="")
+  let units(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if k=="affiliation"{"name"}else{"name_en"},default:""))
   let uni=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let middle(c,font:face,fs:9pt,weight:"regular",lead:7pt)=block(width:100%,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -106,6 +106,9 @@
   show table:set text(font:face,size:7.5pt)
   show table:set par(first-line-indent:0pt,leading:6.5pt,justify:false)
   show figure.where(kind:table):f=>{
+    let start=("oni-table-start",f.location())
+    show figure.caption:c=>{metadata(start);c}
+    let first-page()={let mark=query(metadata.where(value:start)).first(default:none);if mark==none{f.location().page()}else{mark.location().page()}}
     let parts=if f.body.func()==[].func(){f.body.children}else{()}
     let bil=f.caption!=none and parts.len()==2 and parts.first().func()==table
     show block.where(above:.35em):it=>if not bil or it.body.func()==align{it}
@@ -113,14 +116,16 @@
 
       let hd=t.children.at(0,default:none)
       if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let cont=table.cell(colspan:hd.children.len(),inset:0pt,context if f.caption!=none and here().page()>f.location().page(){
+        let cont=table.cell(colspan:hd.children.len(),inset:0pt,context if f.caption!=none and here().page()>first-page(){
           middle([表 #f.caption.counter.display(f.caption.numbering)（续） #f.caption.body],font:hei)
+          v(5pt)
         })
-        let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()==f.location().page(){
+        let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()==first-page(){
           show block.where(above:.35em):it=>if it.body.func()!=align{
             context middle([Tab. #f.caption.counter.display(f.caption.numbering) #it.body],font:serif,fs:9pt,lead:5pt)
           }
           parts.last()
+          v(5pt)
         })}else{table.cell(colspan:hd.children.len(),inset:0pt,[])}
         table(columns:t.columns,table.header(trans,cont,table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
       }else{t}
@@ -145,8 +150,9 @@
   show heading.where(level:1):it=>if it.body in ([绪论],[引言],[Introduction]){counter(heading).update(0)}else{it}
   slots.body
   if not blind and s("acknowledgements")!=[]{middle([致谢],font:hei,fs:14pt,weight:"bold");s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     heading([参考文献],numbering:none)
+    {set text(font:face,size:9pt,top-edge:1em,bottom-edge:0pt);set par(first-line-indent:0pt,hanging-indent:6.3mm,leading:5pt,spacing:5pt,justify:false);slots.at("bib_manual",default:none)}
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:5pt,{
         set text(font:face,size:9pt,top-edge:1em,bottom-edge:0pt)

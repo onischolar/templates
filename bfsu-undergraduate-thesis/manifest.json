@@ -22,65 +22,75 @@
       "label": {
         "zh": "外文题目",
         "en": "Title in the thesis foreign language"
-      }
+      },
+      "setup": true
     },
     "title_zh": {
       "type": "string",
       "label": {
-        "zh": "中文译题（外文正文时）",
-        "en": "Chinese title for a foreign-language thesis"
-      }
+        "zh": "中文译题",
+        "en": "Chinese title"
+      },
+      "description": "外文正文时填写中文译题，显示在中文摘要页。",
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "导师",
         "en": "Supervisor"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业",
         "en": "Program"
-      }
+      },
+      "setup": true
     },
     "department": {
       "type": "string",
       "label": {
         "zh": "系别",
         "en": "Department"
-      }
+      },
+      "setup": true
     },
     "submitted": {
       "type": "string",
       "label": {
         "zh": "年月日",
         "en": "Date on cover"
-      }
+      },
+      "setup": true
     },
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校统一制作的黄色中文封面 PDF",
+        "zh": "中文封面 PDF",
         "en": "University-supplied yellow Chinese front cover PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校统一格式封面 PDF 单页；不填写则自动排封面。"
     },
     "foreign_cover_pdf": {
       "type": "string",
       "kind": "asset-pdf",
       "label": {
-        "zh": "本专业语种的白纸 A4 外文封面 PDF",
+        "zh": "外文封面 PDF",
         "en": "White A4 foreign-language cover PDF"
-      }
+      },
+      "description": "本专业语种的白纸 A4 外文封面 PDF"
     },
     "back_pdf": {
       "type": "string",
@@ -94,16 +104,18 @@
       "type": "string",
       "kind": "asset-pdf",
       "label": {
-        "zh": "本人的毕业论文指导手册 PDF（填写另栏页数）",
+        "zh": "指导手册 PDF",
         "en": "Completed thesis supervision booklet PDF (enter its page count below)"
-      }
+      },
+      "description": "本人的毕业论文指导手册 PDF（填写另栏页数）"
     },
     "guide_pages": {
       "type": "number",
       "label": {
-        "zh": "指导手册 PDF 页数（未填则为 1）",
+        "zh": "指导手册 PDF 页数",
         "en": "Number of supervision booklet PDF pages (defaults to 1)"
-      }
+      },
+      "description": "指导手册 PDF 页数（未填则为 1）"
     }
   },
   "review": {

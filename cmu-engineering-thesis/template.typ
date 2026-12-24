@@ -46,7 +46,8 @@
     if date != "" { v(.55fr); block[#date] }
     v(.4fr)
   })
-  if named and not meta.at("no_copyright_page", default: false) and names.len() > 0 {
+  let copyright=named and not meta.at("no_copyright_page", default: false) and names.len()>0
+  if copyright {
     pagebreak(weak: true)
     align(center, {
       v(1fr)
@@ -58,7 +59,7 @@
   pagebreak(weak: true)
   set page(numbering: "i", number-align: center + bottom)
   set par(spacing: 12pt)
-  counter(page).update(3)
+  counter(page).update(if copyright{3}else{2})
   if named {
     front("ACKNOWLEDGEMENTS", {
       if "acknowledgements" in slots { slots.acknowledgements }

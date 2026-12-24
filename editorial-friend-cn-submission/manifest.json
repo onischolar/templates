@@ -1,0 +1,94 @@
+{
+  "id": "editorial-friend-cn-submission",
+  "name": {
+    "zh": "编辑之友 投稿论文",
+    "en": "Editorial Friend Submission"
+  },
+  "description": {
+    "zh": "适用于《编辑之友》中文学术论文投稿，支持匿名和具名稿。",
+    "en": "For Chinese research manuscripts submitted to Editorial Friend, with blind and named review modes."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "《编辑之友》2026年12月11日稿件格式基本规范及2026年第11期原刊",
+    "url": "https://www.yeyulingfeng.com/a/1715694.html"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名对应。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "按《中国图书馆分类法》填写。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按编辑部要求填写。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "由编辑部确定后填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "由编辑部确定后填写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "写明项目名称及编号，多项用分号分隔。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "姓名、出生年、籍贯、单位、职称及主要研究方向；仅具名稿显示。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

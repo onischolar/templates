@@ -85,7 +85,7 @@
       size:(15pt,14pt,12pt).at(lv - 1,default:12pt),weight:if lv>=4{"regular"}else{"bold"})
     block(width:100%,above:20pt,below:20pt,sticky:true,if lv==1 and k.numbering==none{align(center,h)}else{h})
   }
-  set page(..sheet,header:head(),header-ascent:4mm,footer:foot(),footer-descent:2mm,numbering:none)
+  set page(..sheet,header:head(),header-ascent:4mm,footer:foot(),footer-descent:4mm,numbering:none)
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   counter(page).update(1)
   if "abstract" in slots{
@@ -174,9 +174,9 @@
     show table:t=>{
       let row=t.children.at(0,default:none)
       if row!=none and row.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let r=table.cell(colspan:row.children.len(),inset:0pt,context if here().page() > f.location().page() and f.caption!=none{
+        let r=table.cell(colspan:row.children.len(),inset:0pt,context if here().page() > f.location().page() and f.caption!=none{block(width:100%,inset:(bottom:5pt),{
           cen([表 #number(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:10.5pt,f:face,w:"regular")
-        })
+        })})
         table(columns:t.columns,table.header(r,table.hline(stroke:1.5pt),..row.children,table.hline(stroke:.6pt)),
           ..t.children.slice(1),table.hline(stroke:1.5pt))
       }else{t}

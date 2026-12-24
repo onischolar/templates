@@ -88,7 +88,7 @@
     [1.课题研究的背景意义；];parbreak()
     [2.课题研究的主要内容、基本思路方法及主要观点；];parbreak()
     [3.调研计划及实施方案（要点）。];parbreak()
-    let contents={slots.at("body",default:[]);if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}}
+    let contents={slots.at("body",default:[]);if slots.bibliography not in (none,[],[ ]) {render-bib(slots.bibliography)}}
     let h=measure(block(width:424pt,contents)).height;contents
     if h < 504pt {v(504pt - h)}
   });v(9pt)

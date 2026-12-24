@@ -1,0 +1,249 @@
+{
+  "id": "north-dakota-state-graduate-disquisition",
+  "name": {
+    "zh": "北达科他州立大学学位论文",
+    "en": "North Dakota State University Graduate Disquisition"
+  },
+  "description": {
+    "zh": "适用于北达科他州立大学博士论文、硕士论文和学位研究报告。",
+    "en": "For doctoral dissertations, master’s theses, and graduate papers at North Dakota State University."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NDSU Publication Guidelines and Disquisition Templates",
+    "url": "https://www.ndsu.edu/cfwriters/disquisitions/templates-forms"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "文种",
+        "en": "Document type"
+      },
+      "options": [
+        "doctoral",
+        "thesis",
+        "paper"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "paper": {
+          "zh": "学位研究报告",
+          "en": "Paper"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "major-type": {
+      "type": "string",
+      "label": {
+        "zh": "专业类别",
+        "en": "Major type"
+      },
+      "options": [
+        "department",
+        "program"
+      ],
+      "optionLabels": {
+        "department": {
+          "zh": "院系",
+          "en": "Department"
+        },
+        "program": {
+          "zh": "项目",
+          "en": "Program"
+        }
+      },
+      "default": "department",
+      "setup": true
+    },
+    "heading-style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "options": [
+        "decimal",
+        "plain"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "数字编号",
+          "en": "Numbered"
+        },
+        "plain": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "decimal",
+      "setup": true
+    },
+    "references-title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "Reference heading"
+      },
+      "options": [
+        "references",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        }
+      },
+      "default": "references"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "option": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Transcript option"
+      }
+    },
+    "defense-date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩月份",
+        "en": "Defense month and year"
+      },
+      "setup": true
+    },
+    "committee-chairs": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chairs"
+      },
+      "description": "Separate two co-chairs with semicolons.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Separate names with semicolons.",
+      "setup": true
+    },
+    "approval-date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "setup": true
+    },
+    "department-chair": {
+      "type": "string",
+      "label": {
+        "zh": "院系负责人",
+        "en": "Department chair"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "缩写清单",
+        "en": "List of abbreviations"
+      }
+    },
+    "symbols": {
+      "type": "string",
+      "label": {
+        "zh": "符号清单",
+        "en": "List of symbols"
+      }
+    },
+    "preface": {
+      "type": "string",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      }
+    },
+    "other-items": {
+      "type": "string",
+      "label": {
+        "zh": "其他项目",
+        "en": "Other items"
+      }
+    },
+    "appendix-other": {
+      "type": "string",
+      "label": {
+        "zh": "附录其他项目",
+        "en": "Other appendix items"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "label": {
+        "zh": "尾注",
+        "en": "Notes"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee-chairs",
+      "committee",
+      "approval-date",
+      "department-chair",
+      "dedication"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "category": "thesis"
+}

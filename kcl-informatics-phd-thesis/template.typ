@@ -50,8 +50,7 @@
     v(29mm)
     align(center, {
       block(text(weight: "regular", [#h.supplement #context counter(heading).display(h.numbering)]))
-      v(12mm)
-      block(text(size: 25pt, weight: "regular", h.body))
+      if h.body!=[]{v(12mm);block(text(size:25pt,weight:"regular",h.body))}
     })
     v(17mm)
   }
@@ -80,7 +79,7 @@
   set text(font: latin-serif.slice(2, 4) + latin-serif + zh-serif, lang: "en", region: "GB",
     size: 12pt, top-edge: 1em, bottom-edge: 0pt)
   set par(leading: 9.6pt, spacing: 9.6pt, justify: true, first-line-indent: 0pt)
-  let by-chapter(n) = context numbering("1.1", calc.max(1, counter(heading).get().first()), n)
+  let by-chapter(n) = numbering("1.1", calc.max(1, counter(heading).get().first()), n)
   set figure(numbering: by-chapter)
   show figure.where(kind: table): set figure.caption(position: top)
   show footnote.entry: set par(leading: 2pt, spacing: 2pt)
@@ -114,9 +113,9 @@
   add("Acknowledgements", "acknowledgements", personal: true)
   add("Acronyms", "symbols")
   add("List of Publications", "publications", personal: true)
-  pagebreak(weak: true)
-  front-title("Contents", listed: false)
-  outline(title: none)
+  context if query(heading.where(outlined:true)).len()>0 {
+    pagebreak(weak:true);front-title("Contents",listed:false);outline(title:none)
+  }
   index("List of Figures", image)
   index("List of Tables", table)
   pagebreak(weak: true)
@@ -137,16 +136,25 @@
     slots.body
   }
   set page(header: none)
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     front("BIBLIOGRAPHY", render-bib(slots.bibliography, leading: 9.6pt, entry-spacing: 9.6pt))
   }
   if use("appendix") != none {
     pagebreak(weak: true)
     [#metadata(none) <thesis-appendix>]
     counter(heading).update(0)
-    set heading(numbering: "A.1", supplement: [Chapter])
-    set figure(numbering: n => context numbering("A.1", calc.max(1, counter(heading).get().first()), n))
+    set heading(numbering: "A.1", supplement: [Appendix])
+    set figure(numbering: n => numbering("A.1", calc.max(1, counter(heading).get().first()), n))
     show heading.where(level: 1): chapter
-    use("appendix")
+    let app=use("appendix")
+    let xs=if app.func()==[].func(){app.children}else{(app,)}
+    let first=xs.position(x=>x.func()==heading and x.depth==1)
+    if first==none{heading(level:1,[]);app}
+    else if first==0{app}
+    else{
+      let prefix=xs.slice(0,first)
+      if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+      xs.at(first);prefix.join();xs.slice(first + 1).join()
+    }
   }
 }

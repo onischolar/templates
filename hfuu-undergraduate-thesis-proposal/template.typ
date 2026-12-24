@@ -31,7 +31,7 @@
   show figure.caption:set par(leading:5pt,spacing:5pt)
   let body={
     if has("body"){s("body")}
-    if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+    if has("bibliography") and slots.bibliography not in (none,[],[ ]){
       heading([参考文献],numbering:none)
       render-bib(s("bibliography"),size:10.5pt,leading:5pt,entry-spacing:5pt)
     }

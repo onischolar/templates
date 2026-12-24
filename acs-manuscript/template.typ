@@ -8,7 +8,7 @@
   let dbl=meta.at("double_spacing",default:false)
   let corr=authors.filter(a=>a.at("corresponding",default:false))
   let c-mail=corr.filter(a=>a.at("email",default:"")!="")
-  let affine(a)=a.affiliation.split("; ").filter(s=>s!="")
+  let affine(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(t=>t!="").dedup()
   let places=authors.map(affine).flatten().dedup()
   let cm=latin-serif.at(4)
   let lead=if dbl {12pt} else {4pt}
@@ -40,6 +40,16 @@
   }
   set figure.caption(separator:[: ])
   show figure.where(kind:table): set figure.caption(position:top)
+  show figure.where(kind:table):f=>{
+   let t=if f.body.func()==table{f.body}else if f.body.func()==[].func(){f.body.children.find(x=>x.func()==table)}else{none}
+   if f.placement!=none or (t!=none and t.children.len()<=1+t.columns.len()*3){f}else{
+     block(width:100%,breakable:true,{
+       if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+       show block:set block(breakable:true)
+       f.body
+     })
+   }
+ }
   show figure.caption: set text(size:10pt)
   show figure.caption: set par(first-line-indent:0pt,justify:false,leading:4pt)
   show figure.caption: it=>context {
@@ -48,7 +58,7 @@
     let one=measure(box(row)).width < 468pt
     align(if one {center} else {left},block(width:100%,sticky:it.kind==table,row))
   }
-  set table(inset:(x:4pt,y:3pt),stroke:(_,y)=>(top:if y<=1 {0.5pt}))
+  set table(inset:(x:4pt,y:3pt),stroke:(_,y)=>(top:if y==0 {0.5pt}else{none},bottom:if y==0{.5pt}else{none}))
   show table: set text(size:9pt)
   show table: set par(first-line-indent:0pt,leading:4pt,spacing:3pt)
   show table: it=>context {

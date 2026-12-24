@@ -28,13 +28,17 @@
     page[
       #let field(k,y)=grid(columns:(auto,1fr),column-gutter:3pt,align:(left+top,left+top),
         tx(k,z:16pt,b:true,f:cn),block(inset:(bottom:3pt),stroke:(bottom:.5pt),flat(tx(y,z:16pt,f:cn))))
-      #v(137pt)
+      #v(if authors.len()>1{80pt}else{137pt})
       #mid(tx([中国矿业大学外文学院],z:26pt,f:cn))
       #v(31pt)
       #mid(tx([#if yes(m("cohort")){[#m("cohort") ]}级学年论文],z:26pt,f:cn))
       #v(1fr)
       #pad(left:11pt,right:8pt)[
-        #grid(columns:(1fr,1fr),column-gutter:11pt,field([姓　名：],authors.join("、")),field([学　号：],m("student_id")))
+        #if authors.len()>1{
+          field([姓　名：],authors.join("、"))
+          v(9pt)
+          field([学　号：],m("student_id"))
+        }else{grid(columns:(1fr,1fr),column-gutter:11pt,field([姓　名：],authors.join("、")),field([学　号：],m("student_id")))}
         #v(23pt)
         #grid(columns:(1fr,1fr),column-gutter:11pt,field([专　业：],[英语]),field([班　级：],m("class_name")))
         #v(23pt)
@@ -44,9 +48,9 @@
         #v(25pt)
         #grid(columns:(1.25fr,1fr),column-gutter:11pt,field([指导教师：],m("advisor")),field([职　称：],m("advisor_rank")))
       ]
-      #v(50pt)
+      #v(if authors.len()>1{22pt}else{50pt})
       #mid(tx([#m("completion_month")　　徐州],z:16pt,b:true,f:cn))
-      #v(39pt)
+      #v(if authors.len()>1{20pt}else{39pt})
     ]
   }
   let pg(p)={
@@ -54,7 +58,7 @@
     let b=query(main).first().location().page()
     if p < b {numbering("i",p - a + 1)}else{numbering("1",p - b + 1)}
   }
-  set page(footer:context mid(tx(pg(here().page()),z:9pt)),footer-descent:0pt)
+  set page(footer:context mid(tx(pg(here().page()),z:9pt)),footer-descent:24pt)
   [#metadata(none)<cumt-paper-front>]
   let front-title(a,f)=block(width:100%,above:15pt,below:69pt,sticky:true,mid(tx(a,z:16pt,b:true,f:f)))
   let zh-abs=s("abstract")

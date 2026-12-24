@@ -100,7 +100,7 @@
   let kw(t,x,sep)=if x.len()>0{v(6pt);block({set par(first-line-indent:0pt);strong(t);x.join(sep)})}
   let ap-title(letter,c)=if c==[]{[附录]}else{[附录 #letter　#c]}
   let chapters=nodes(slots.body)
-  set page(..paper,footer:foot,footer-descent:.15mm,numbering:none)
+  set page(..paper,footer:foot,footer-descent:2.5mm,numbering:none)
   counter(page).update(1)
   if "abstract" in slots{section(if phd{[中文摘要]}else{[摘要]},{
     slots.abstract;kw([关键词：],meta.keywords_list,"，")
@@ -119,7 +119,7 @@
   }
   if "symbols" in slots{section([符号和缩略词注释表],slots.symbols)}
   new()
-  set page(..paper,header:if chapters.any(root){hdr}else{none},header-ascent:6.3mm,footer:foot,footer-descent:.15mm,numbering:none)
+  set page(..paper,header:if chapters.any(root){hdr}else{none},header-ascent:6.3mm,footer:foot,footer-descent:2.5mm,numbering:none)
   counter(page).update(1)
   counter(heading).update(0)
   set figure.caption(separator:h(1em))
@@ -135,7 +135,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face)
+          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face);v(5pt,weak:false)
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..h.children.map(x=>strong(x)),
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.5pt))

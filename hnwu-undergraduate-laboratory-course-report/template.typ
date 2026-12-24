@@ -24,7 +24,8 @@
  block(width:100%,above:0pt,below:0pt,align(center,text(font:zh-sans,size:18pt,weight:"bold",top-edge:18pt,bottom-edge:0pt,[湖南女子学院实验实训课程报告])))
  v(18pt)
  block(width:100%,above:0pt,below:0pt,pad(x:22.6pt,grid(columns:(220pt,1fr),row-gutter:15.3pt,align:left+top,
-  t([#if d("academic_year_start")=="" {[20#linefield("",15pt)]}else{linefield(d("academic_year_start"),23pt)}－#if d("academic_year_end")=="" {[20#linefield("",15pt)]}else{linefield(d("academic_year_end"),23pt)}学年第#linefield(d("term"),15pt)学期],s:11pt),
+  t([#(if d("academic_year_start")=="" {[20#linefield("",15pt)]} else {linefield(d("academic_year_start"),23pt)})－
+    #(if d("academic_year_end")=="" {[20#linefield("",15pt)]} else {linefield(d("academic_year_end"),23pt)})学年第#linefield(d("term"),15pt)学期],s:11pt),
   t([#linefield(d("month"),15pt)月#linefield(d("day"),15pt)日　星期#linefield(d("weekday"),18pt)第#linefield(d("period"),18pt)大节课],s:11pt),
   t([#linefield(d("major",private:true),54pt)专业#linefield(d("cohort",private:true),18pt)级#linefield(d("class_no",private:true),31pt)班],s:11pt),
   t([姓名#linefield(names.join("、"),47pt)　学号#linefield(d("student_id",private:true),33pt)],s:11pt),
@@ -50,7 +51,7 @@
     table.cell(align:center+top,breakable:true,block(width:100%,height:374.5pt,breakable:true,place(top+center,dy:171pt,t([课程报告])))),
     table.cell(breakable:true,pad(x:5.1pt,top:10.5pt,block(width:100%,breakable:true)[
      #slots.body
-     #if slots.bib_entries.len()>0 {block(sticky:true,[参考文献]);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:8.8pt,entry-spacing:8.8pt)}
+     #if slots.bibliography not in (none,[],[ ]) {block(sticky:true,[参考文献]);{(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:8.8pt,entry-spacing:8.8pt)}}}
      #if "appendix" in slots {slots.appendix}
     ])),
    ))

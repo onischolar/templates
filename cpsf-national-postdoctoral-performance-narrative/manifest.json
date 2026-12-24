@@ -1,0 +1,80 @@
+{
+  "id": "cpsf-national-postdoctoral-performance-narrative",
+  "name": {
+    "zh": "国家资助博士后科研业绩评估考核资助申报书正文",
+    "en": "National Postdoctoral Research Performance Assessment Application Narrative"
+  },
+  "description": {
+    "zh": "适用于国家资助博士后科研业绩评估考核资助的计划调整说明和科研业绩工作总结。",
+    "en": "For drafting the adjustment statement and research performance summary for national postdoctoral performance assessment funding."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "博管办〔2026〕3号附件3-1（长安大学博士后工作站转载）",
+    "url": "https://postdoctor.chd.edu.cn/info/1008/1071.htm"
+  },
+  "params": {
+    "section": {
+      "type": "string",
+      "setup": true,
+      "default": "summary",
+      "label": {
+        "zh": "申报文段",
+        "en": "Application section"
+      },
+      "options": [
+        "summary",
+        "adjustment"
+      ],
+      "optionLabels": {
+        "summary": {
+          "zh": "科研业绩工作总结",
+          "en": "Research performance summary"
+        },
+        "adjustment": {
+          "zh": "研究计划调整说明",
+          "en": "Research plan adjustment statement"
+        }
+      }
+    },
+    "adjusted": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "研究计划是否调整",
+        "en": "Research plan adjusted"
+      },
+      "description": "仅适用于研究计划调整说明；无调整时无需填写调整正文。",
+      "options": [
+        "unset",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "留空",
+          "en": "Leave blank"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "body",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [],
+    "privateSlots": []
+  }
+}

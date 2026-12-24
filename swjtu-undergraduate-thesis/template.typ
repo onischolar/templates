@@ -189,7 +189,11 @@
   let series(xs,appendix:false)={
     let n=0
     let join=false
-    for (idx,a) in xs.enumerate(){
+    let k=if appendix{xs.position(root)}else{none}
+    let prefix=if k!=none and k>0{xs.slice(0,k)}else{()};let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    let seq=if k!=none{(if anchored{(anchor,)}else{()})+(xs.at(k),)+(if anchored{prefix.slice(0,-1)}else{prefix})+xs.slice(k+1)}else{xs}
+    for (idx,a) in seq.enumerate(){
       if root(a){
         join=false
         new();n+=1
@@ -205,7 +209,7 @@
         set figure(numbering:k=>numbering("1-1",i,k))
         set math.equation(numbering:k=>[(#numbering("1-1",i,k))])
         if a.func()==heading and a.depth>=4{
-          let next=xs.slice(idx+1).find(x=>x.func() not in (parbreak,[ ].func(),(context none).func()))
+          let next=seq.slice(idx+1).find(x=>x.func() not in (parbreak,[ ].func(),(context none).func()))
           join=next!=none and next.func() in (text,emph,strong,link)
           if join{
             counter(heading).step(level:a.depth)
@@ -235,6 +239,6 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},appendix:true)
+    series(if xs.any(root){xs}else{(heading(depth:1,[]),)+xs},appendix:true)
   }
 }

@@ -55,9 +55,11 @@
   set page(numbering: "1", number-align: center + bottom)
   counter(page).update(1)
   slots.body
-  if slots.at("bib_entries", default: ()).len() > 0 {
+  if slots.bibliography not in (none,[],[ ]) {
     heading[参考文献]
-    oni-bib-default(mode: "hanging", entries: slots.bib_entries.sorted(key: e => e.at("order", default: e.index)).enumerate().map(((i,e)) => (..e, label: text("[" + str(i + 1) + "]"))))
+    {(slots.at("bib_manual", default: none));
+      if slots.bib_entries.len()>0{oni-bib-default(mode: "hanging", 
+        entries: slots.bib_entries.sorted(key: e => e.at("order", default: e.index)).enumerate().map(((i,e)) => (..e, label: text("[" + str(i + 1) + "]"))))}}
   }
   if "appendix" in slots { heading(numbering: none)[附录]; slots.appendix }
   if named {

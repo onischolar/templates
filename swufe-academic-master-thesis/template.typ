@@ -188,13 +188,16 @@
   }
   if is-there("appendix"){
     br();let xs=nodes(slots.appendix);let n=0
-    if not xs.any(root){sect([附录 A])}
-    for x in xs{
+    let k=xs.position(root);let prefix=if k!=none and k>0{xs.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none);let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor};if k==none{sect([附录 A])}
+    for x in (if k!=none{xs.slice(k)}else{xs}){
       if root(x){
         n+=1;if n>1{br()}
         let a=heading([附录 #numbering("A",n)　#x.body],numbering:none)
         let l=x.at("label",default:none)
         if l==none{a}else{[#a#l]}
+        if n==1{(if anchored{prefix.slice(0,-1)}else{prefix}).join()}
       }else{x}
     }
   }

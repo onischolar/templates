@@ -56,6 +56,9 @@
     slots.body
     if slots.bibliography not in (none,[]){v(6pt);cell(s-title([参考文献]));render-bib(slots.bibliography,size:10.5pt,leading:5.25pt,entry-spacing:5.25pt)}
   })
-  framed([主要收获与心得：],if x("reflections")==[]{v(12mm)}else{x("reflections")})
-  framed([备注：],if x("remarks")==[]{v(8mm)}else{x("remarks")})
+  let closing={
+    framed([主要收获与心得：],if x("reflections")==[]{v(12mm)}else{x("reflections")})
+    framed([备注：],if x("remarks")==[]{v(8mm)}else{x("remarks")})
+  }
+  if x("reflections")==[] and x("remarks")==[]{block(width:100%,breakable:false,closing)}else{closing}
 }

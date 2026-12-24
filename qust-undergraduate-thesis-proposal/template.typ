@@ -41,7 +41,7 @@
   field([毕业设计（论文）的设计方案及思路：],s("methods"),fill:34mm,reserve:structured)
   field([毕业设计（论文）工作计划安排：],s("schedule"),fill:35mm,reserve:structured)
   if structured and s("body")!=none {s("body")}
-  if slots.at("bib_entries",default:()).len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     field([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:4pt,entry-spacing:4pt))
   }
   if s("appendix")!=none {s("appendix")}

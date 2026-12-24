@@ -1,0 +1,24 @@
+{
+  "id": "biology-teaching-cn-submission",
+  "name": {"zh": "生物学教学投稿", "en": "Biology Teaching Submission"},
+  "description": {
+    "zh": "适用于《生物学教学》中文论文投稿，提供中英双语题名、摘要及作者单位。",
+    "en": "Chinese manuscript submissions to Biology Teaching, with bilingual title, abstract and affiliations."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《生物学教学》杂志2026年征稿简则",
+    "url": "https://swxjx.ecnu.edu.cn/CN/column/column3.shtml"
+  },
+  "params": {
+    "title_en": {"type":"string","label":{"zh":"英文题名","en":"English title"}},
+    "funding": {"type":"string","label":{"zh":"基金项目","en":"Funding"},"description":"填写课题来源、名称及编号。"},
+    "first_bio": {"type":"string","label":{"zh":"第一作者简介","en":"First author bio"},"description":"出生年月、性别、职称、学位、电子信箱、电话及手机号。"},
+    "corresponding_bio": {"type":"string","label":{"zh":"通信作者简介","en":"Corresponding author bio"},"description":"出生年月、性别、职称、学位、电子信箱、电话及手机号。"}
+  },
+  "slotOrder": ["abstract","abstract-en","body","appendix","acknowledgements","bibliography"],
+  "review": {"privateFields":["funding","first_bio","corresponding_bio"],"privateSlots":["acknowledgements"]}
+}

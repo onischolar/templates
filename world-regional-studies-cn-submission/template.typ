@@ -1,3 +1,5 @@
+
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -18,7 +20,7 @@
  let unit-names=units.map(u=>get(u,"name")).filter(has).dedup()
  let indices(a)=a.at("affiliation_list",default:()).map(u=>get(u,"name")).filter(k=>k in unit-names).dedup().map(k=>unit-names.position(x=>x==k)+1)
  let tag(i)=str(i)
- let mark(a)=if unit-names.len()>1 and indices(a).len()>0 {super(indices(a).map(tag).join(","))}
+ let mark(a)=if unit-names.len()>1 and indices(a).len()>0 {super(size:.65em,typographic:false,indices(a).map(tag).join(","))}
  let author-en=authors.filter(a=>has(get(a,"name_en")))
  let units-cn=unit-names.enumerate().map(((i,n))=>if unit-names.len()>1 {[#tag(i + 1).#n]}else{n})
  let units-eng=unit-names.enumerate().map(((i,n))=>{
@@ -55,6 +57,12 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table): f => {
+   if f.caption != none { block(width:100%,sticky:true,below:f.gap,align(center,f.caption)) }
+   set align(center)
+   show block:set block(breakable:true)
+   f.body
+ }
  set figure.caption(separator:h(.5em))
  show figure.caption:set par(first-line-indent:0pt,justify:false)
  show figure.caption:set align(center)
@@ -76,17 +84,17 @@
    line(txt([附录],s:12pt,f:zh-sans),above:10pt,below:5pt,sticky:true)
    slots.appendix
  }
- if slots.bib_entries.len()>0 {
+ if (slots.bibliography not in (none,[])) {
    set par(first-line-indent:0pt,justify:false,leading:6.6pt,spacing:6.6pt)
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
    line(txt([参考文献（Reference）],s:10.5pt,w:"bold"),above:11pt,below:6pt,sticky:true)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+   render-bib(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
  }
  {
      set par(first-line-indent:0pt,justify:false)
      set text(font:latin-serif,lang:"en")
      if has(val("title_en")) {line(txt(val("title_en"),s:16pt,f:latin-serif,w:"bold"),above:14pt,below:7pt,centered:true)}
-     if author-en.len()>0 {line(txt(author-en.map(a=>[#a.name_en#mark(a)]).join(", "),s:12pt,f:latin-serif),below:7pt,centered:true)}
+     if author-en.len()>0 {line(txt(author-en.map(a=>[#a.name_en#mark(a)]).join(", "),s:12pt,f:latin-serif),above:if has(val("title_en")){0pt}else{6pt},below:7pt,centered:true)}
      if units-eng.len()>0 {line(txt([(#units-eng.join("; "))],s:9pt,f:latin-serif),below:7pt,centered:true)}
      if has(slots.at("abstract-en",default:none)) {line([#txt([Abstract: ],s:12pt,f:latin-serif,w:"bold")#slots.at("abstract-en")])}
      if meta.keywords_en_list.len()>0 {line([#txt([Key words: ],s:12pt,f:latin-serif,w:"bold")#meta.keywords_en_list.join("; ")],above:15.75pt)}

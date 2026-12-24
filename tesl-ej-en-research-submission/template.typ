@@ -86,10 +86,10 @@
     }
   }
   let entries=slots.at("bib_entries",default:())
-  if entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
     head1("References")
-    if entries.len()>0{oni-bib-default(mode:"hanging",entries:entries,hanging-indent:.5in,leading:lead,entry-spacing:lead+6pt)}
-    else{slots.bibliography}
+    (slots.at("bib_manual", default: none))
+      if entries.len()>0{oni-bib-default(mode:"hanging",entries:entries,hanging-indent:.5in,leading:lead,entry-spacing:lead+6pt)}
   }
   if has(slots.at("appendix",default:none)){convert(slots.appendix)}
 }

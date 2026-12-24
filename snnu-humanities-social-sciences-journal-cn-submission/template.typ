@@ -72,9 +72,9 @@
  {
   set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:6pt)
   if named and ok(s("acknowledgements")){section[致谢];s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
    section[\[参考文献\]]
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+   slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:slots.bib_entries)
   }
   if ok(m("title_en")) or ok(s("abstract-en")) or meta.keywords_en_list.len()>0{
    v(8pt)

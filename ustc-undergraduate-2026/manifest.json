@@ -4,7 +4,10 @@
     "zh": "中国科学技术大学本科毕业论文（设计）",
     "en": "University of Science and Technology of China undergraduate thesis"
   },
-  "description": {"zh": "适用于中国科学技术大学本科毕业论文和毕业设计。","en": "For undergraduate theses and graduation projects at the University of Science and Technology of China."},
+  "description": {
+    "zh": "适用于中国科学技术大学本科毕业论文和毕业设计。",
+    "en": "For undergraduate theses and graduation projects at the University of Science and Technology of China."
+  },
   "class": "thesis",
   "category": "thesis",
   "lang": "zh-CN",
@@ -49,26 +52,29 @@
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "正式统一内封 PDF（可选）",
+        "zh": "正式统一内封 PDF",
         "en": "Official inner cover PDF (optional)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "可选"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签原件成组 PDF（用 statement_pages 选择实际声明页）",
-        "en": "Signed official forms PDF (select the relevant pages with statement_pages)"
+        "zh": "签署声明PDF",
+        "en": "Signed declaration PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签原件成组 PDF（用 statement_pages 选择实际声明页）"
     },
     "heading_style": {
       "type": "string",
       "setup": true,
       "label": {
-        "zh": "标题编号：chinese、arabic、decimal",
+        "zh": "标题编号",
         "en": "Heading numbering: chinese, arabic or decimal"
-      }
+      },
+      "description": "chinese、arabic、decimal"
     },
     "serial_numbering": {
       "type": "boolean",
@@ -90,9 +96,10 @@
       "type": "string",
       "kind": "asset-pdf",
       "label": {
-        "zh": "纸本统一外封 PDF（电子存档一般不附）",
+        "zh": "纸本统一外封 PDF",
         "en": "Official outer cover PDF (normally omitted from electronic archive)"
-      }
+      },
+      "description": "电子存档一般不附"
     }
   },
   "review": {

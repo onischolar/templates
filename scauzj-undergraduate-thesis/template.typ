@@ -103,17 +103,25 @@
   show pics:set figure(supplement:[图])
   show tabs:set figure(supplement:[表])
   show tabs:set figure.caption(position:top)
-  show figure.caption:set text(size:10.5pt,font:latin-serif+zh-sans)
+  show figure.caption:set text(size:10.5pt,font:zh-strong)
   show figure.caption:set align(center)
   show figure.caption:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   show table:set text(size:10.5pt,font:face)
   show table:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   show tabs: f=>{
+    let token=("table-start",f.location())
+    show figure.caption: c=>{[#metadata(token)];c}
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
+        let repeat=table.cell(colspan:it.columns.len(),inset:0pt,context{
+          let start=query(metadata).find(x=>x.value==token)
+          if start!=none and here().page()>start.location().page() and f.numbering!=none{
+            align(right, [续表 #numbering(f.numbering,..counter(tabs).at(f.location()))]);v(4pt)
+          }
+        })
         table(columns:it.columns,align:it.align,stroke:none,inset:(x:3pt,y:4pt),
-          table.header(table.hline(stroke:1.35pt),..h.children,table.hline(stroke:.65pt)),
+          table.header(repeat,table.hline(stroke:1.35pt),..h.children,table.hline(stroke:.65pt)),
           ..it.children.slice(1),table.hline(stroke:1.35pt))
       }else{it}
     }
@@ -142,7 +150,14 @@
   
   if q("appendix"){
     let a=0
-    let content=nodes(slots.appendix)
+    let original=nodes(slots.appendix)
+    let first=original.position(is-root)
+    let content=if first==none{original}else{
+      let prefix=original.slice(0,first)
+      let anchor=prefix.last(default:none)
+      let anchored=anchor!=none and anchor.func()==(context {}).func()
+      (if anchored{(anchor,)}else{()})+(original.at(first),)+(if anchored{prefix.slice(0,-1)}else{prefix})+original.slice(first+1)
+    }
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
       if is-root(t){a+=1;headline([附#numbering("A",a)#h(.6em)#t.body]);reset()}

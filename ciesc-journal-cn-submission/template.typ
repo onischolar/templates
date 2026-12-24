@@ -6,13 +6,13 @@
   let s(k)=slots.at(k,default:[])
   let m(k)=meta.at(k,default:"")
   let song=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
-  let fang=latin-serif+zh-fangsong
+  let hei=zh-strong
+  let fang=zh-fangsong
   set document(title:meta.title,author:people.map(a=>a.name),keywords:meta.keywords_list)
   set page(paper:"a4",margin:(x:59.55pt,y:85.05pt),header:none,footer:none,numbering:none)
   set text(font:song,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   set par(leading:8.8pt,spacing:8.8pt,first-line-indent:(amount:22pt,all:true),justify:true)
-  let units(a,key)=a.at(key,default:"").split(regex("\\s*[;；]\\s*")).filter(x=>x!="")
+  let units(a,key)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>if key=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let all=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let corr=people.find(a=>a.at("corresponding",default:false)==true)
   let revised=not blind and m("revised_manuscript")==true
@@ -147,14 +147,14 @@
     nodes.slice(0,i).join()
     let introductory=nodes.at(i)
     if introductory.at("label",default:none)!=none{[#metadata(none)#introductory.label]}
-    block(sticky:true,above:3pt,below:3pt,text([引　言],font:fang,size:14pt,top-edge:14pt))
+    heading(depth:1,numbering:none,outlined:false)[引　言]
     let rest=nodes.slice(i+1)
     let edge=rest.position(x=>x.func()==heading and x.depth==1)
     let split=if edge==none{rest.len()}else{edge}
     for q in rest.slice(0,split){
       if q.func()==heading{
         if q.at("label",default:none)!=none{[#metadata(none)#q.label]}
-        block(sticky:true,above:3pt,below:3pt,text(q.body,weight:"bold"))
+        heading(depth:q.depth,numbering:none,outlined:false,text(q.body,weight:"bold"))
       }else{q}
     }
     rest.slice(split).join()
@@ -168,8 +168,9 @@
       s("notation")
     })
   }
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
     block(sticky:true,above:3pt,below:3pt,text(font:hei,weight:"bold",size:10.5pt)[参考文献])
+    {set text(size:9pt,top-edge:9pt);set par(first-line-indent:0pt,leading:8pt,spacing:8pt,justify:false);(slots.at("bib_manual", default: none))}
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:4pt,{
         set text(size:9pt,top-edge:9pt)

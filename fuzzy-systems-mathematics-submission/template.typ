@@ -85,25 +85,23 @@
       if parent==none {r}else{link(target.location(),[图 #counter(figure.where(kind:image)).at(parent.location()).first()#(target.numbering)(0)])}
     }else{r}
   }
-  show figure.where(kind:table):set figure(supplement:[表])
-  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table):set figure(supplement:[表]);show figure.where(kind:table):set figure.caption(position:top)
   set figure.caption(separator:h(1em))
   show figure.caption:set align(center);show figure.caption:set text(size:10pt)
-  show figure.caption.where(position:top):set block(sticky:true)
-  show figure.caption:set par(first-line-indent:0pt,leading:5pt)
+  show figure.caption.where(position:top):set block(sticky:true);show figure.caption:set par(first-line-indent:0pt,leading:5pt)
   show table:set text(size:10pt);show table:set par(first-line-indent:0pt,leading:5pt)
   set table(stroke:.5pt,align:center+horizon,inset:(x:4pt,y:3pt))
   show figure.where(kind:table):f=>{
+    let token=("fuzzy-first-caption",f.location());show figure.caption.where(position:top):c=>{metadata(token);c}
     show block.where(above:.35em):b=>if b.body.func()==align and b.body.alignment==left {
       align(left,[注：#b.body.body])
     }else{b}
     show table:t=>{
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let count=t.columns.len()
-        let repeat=context {
+        let count=t.columns.len();let repeat=context {
           let n=counter(figure.where(kind:table)).at(f.location()).first()
-          if here().page()>f.location().page() {align(right,[（续）])}
+          if query(metadata).find(m=>m.value==token)!=none and here().page()>query(metadata).find(m=>m.value==token).location().page() {align(right,[（续）])}
           else {
             let unit=meta.at("table_units",default:(:)).at(str(n),default:"")
             if unit!="" {align(right,[（#unit）])}
@@ -116,7 +114,7 @@
           else{x}
         })
         table(columns:(1fr,)*count,align:t.align,
-          table.header(table.cell(colspan:count,stroke:none,inset:0pt,repeat),..h.children),..body,table.hline(stroke:.5pt))
+          table.header(table.cell(colspan:count,stroke:none,inset:(x:0pt,top:0pt,bottom:5pt),repeat),..h.children),..body,table.hline(stroke:.5pt))
       }else{t}
     }
     f
@@ -136,20 +134,21 @@
       }
     }else{f}
   }
-  let units=authors.map(a=>val(a,"affiliation")).filter(s=>s!="").dedup()
+  let aff(a)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="")
+  let units=authors.map(a=>aff(a).map(u=>u.name)).flatten().dedup()
   let people(en:false) = {
     let n=if en {"name_en"}else{"name"}
     let u=if en {"affiliation_en"}else{"affiliation"}
     let p=authors.filter(a=>val(a,n)!="")
     if p.len()>0 {
       centered(p.map(a=>{
-        let i=units.position(s=>s==val(a,"affiliation"));let nm=val(a,n)
-        let q=[#nm#if i!=none {super(str(i+1))}]
+        let ids=aff(a).map(u=>units.position(s=>s==u.name)).dedup().filter(i=>i!=none).map(i=>str(i+1));let nm=val(a,n)
+        let q=[#nm#if ids.len()>0 {super(ids.join(","))}]
         if nm.clusters().len()<=35 {box(q)}else{q}
       }).join(if en {", "}else{"，"}))
       let seq=units.enumerate().map(((i,unit))=>{
-        let a=authors.find(a=>val(a,"affiliation")==unit and val(a,u)!="")
-        if a!=none {[#(i+1). #val(a,u)]}
+        let label=if not en{unit}else{authors.map(aff).flatten().filter(x=>x.name==unit).map(x=>x.at("name_en",default:"")).filter(x=>x!="").at(0,default:"")}
+        if label!="" {[#(i+1). #label]}
       }).filter(x=>x!=none)
       if seq.len()>0 {centered(text(size:10pt,seq.join(if en {"; "}else{"；"})))}
     }

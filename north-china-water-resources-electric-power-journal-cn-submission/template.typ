@@ -12,7 +12,7 @@
   let unit-rows=pv("author_units").split("\n")
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    if v!=""{v.split("｜").filter(s=>s!="")}else{a.affiliation_list.map(u=>u.name).filter(x=>x!="")}
   })
   let units=rows.flatten().dedup()
   let en-auth=pv("authors_en").split("\n")
@@ -113,21 +113,16 @@
     set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
     let bb=slots.bib_entries
     let tr=g("reference_translation").split("\n").map(x=>x.split("｜")).filter(x=>x.len()==2)
-    let body=slots.bibliography
     if tr.len()>0 and bb.len()>0{
-      let ps=if body.func()==[].func(){body.children}else{(body,)}
-      let mode=("plain","grid","hanging").find(m=>ps.contains(oni-bib-default(mode:m,entries:bb)))
-      if mode!=none{
-        let i=ps.position(x=>x==oni-bib-default(mode:mode,entries:bb))
-        let translated=bb.map(e=>{
-          let pair=tr.find(k=>k.first()==e.key)
-          if e.lang=="zh" and pair!=none{e.insert("body",[#e.body [#text(pair.last(),font:ens)]])}
-          e
-        })
-        body=ps.slice(0,i).join()+oni-bib-default(mode:mode,entries:translated)+ps.slice(i+1).join()
-      }
-    }
-    render-bib(body,size:9pt,leading:4.5pt,entry-spacing:4.5pt)
+      let manual=slots.at("bib_manual",default:none)
+      if manual!=none{render-bib(manual,size:9pt,leading:4.5pt,entry-spacing:4.5pt)}
+      let translated=bb.map(e=>{
+        let pair=tr.find(k=>k.first()==e.key)
+        if e.lang=="zh" and pair!=none{e.insert("body",[#e.body [#text(pair.last(),font:ens)]])}
+        e
+      })
+      render-bib(oni-bib-default(mode:"hanging",entries:translated),size:9pt,leading:4.5pt,entry-spacing:4.5pt)
+    }else{render-bib(slots.bibliography,size:9pt,leading:4.5pt,entry-spacing:4.5pt)}
   }
   set page(..base,columns:1)
     if g("title_en")!=""{v(6pt);row(g("title_en"),size:16pt,step:21pt,font:latin-sans,w:"bold",centred:true)}

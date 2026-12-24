@@ -208,7 +208,7 @@
   chunks(slots.body)
   let sec(title,v)={br();heading(title,numbering:none);v}
   if not b and "acknowledgements" in slots{sec([致谢],slots.acknowledgements)}
-  if slots.bib_entries.len()>0{sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:5pt,entry-spacing:5pt,hanging-indent:20pt))}
+  if slots.at("bibliography",default:none) not in (none,[]){sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:5pt,entry-spacing:5pt,hanging-indent:20pt))}
   if "appendix" in slots{
     sec([附录],{
       counter(heading).update(0);set heading(numbering:"A.1")

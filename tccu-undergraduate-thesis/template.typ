@@ -105,7 +105,7 @@
   }
   fmt([结　论],s("conclusion"))
   if named {fmt([致　谢],s("acknowledgements"))}
-  if slots.at("bib_entries",default:()).len()>0{fmt([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt))}
+  if slots.at("bibliography",default:none) not in (none,[]){fmt([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt))}
   fmt([注　释],s("endnotes"))
   fmt([附　录],s("appendix"))
   [#metadata(none)<tccu-main-end>]

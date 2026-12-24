@@ -8,9 +8,9 @@
   let has(k)=s(k) not in ([],none)
   let safe(k)=if meta.is_blind{""}else{g(k)}
   let sf=(..latin-serif,..zh-serif)
-  let hf=(..latin-serif,..zh-sans)
-  let fang=(..latin-serif,..zh-fangsong)
-  let kf=(..latin-serif,..zh-kai)
+  let hf=zh-strong
+  let fang=zh-fangsong
+  let kf=zh-kai
   let p=(paper:"a4",margin:(x:77pt,y:59pt),header:none,footer:none)
   let cover=(paper:"a4",margin:(x:72pt,y:68pt),header:none,footer:none)
   let t(c,size:12pt,font:sf,b:false)=text(c,font:font,size:size,weight:if b{"bold"}else{"regular"})
@@ -58,7 +58,7 @@
     span(field([二、目前存在的或预期可能出现的问题，拟采用的解决方案],s("problems"),87pt)),
     span(field([三、后续研究工作及工作进度安排],s("schedule"),87pt)),
     span(field([四、论文按时完成的可能性],s("completion"),85pt)))
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography"){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:7pt,entry-spacing:7pt)
   }
   if not meta.is_blind{

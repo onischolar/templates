@@ -14,7 +14,7 @@
       if first==none{semi(s)}else{(first,)+decompose(s.slice(first.len()+2))}
     }
   }
-  let memberships(a)=decompose(a.at("affiliation",default:""))
+  let memberships(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()
   let units=authors.map(memberships).flatten().dedup()
   let field(c,size:10.5pt,font:cn,weight:"regular",indent:0pt,leading:9pt,sticky:false,align-with:left)=block(width:100%,sticky:sticky,{
     set text(font:font,size:size,weight:weight,top-edge:1em,bottom-edge:0pt)
@@ -37,7 +37,7 @@
         let match=r.find(x=>x.at("name",default:"")==u and x.at("name_en",default:"")!="")
         let vals=visible.map(a=>{
           let p=memberships(a).position(x=>x==u)
-          if p==none{""}else{semi(a.at("affiliation_en",default:"")).at(p,default:"")}
+          if p==none{""}else{a.at("affiliation_list",default:()).find(x=>x.name==u).at("name_en",default:"")}
         }).filter(x=>x!="")
         let t=if not en{u}else if match!=none{match.name_en}else{vals.at(0,default:"")}
         if t!=""{

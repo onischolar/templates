@@ -41,23 +41,26 @@
     "firm": {
       "type": "string",
       "label": {
-        "zh": "实习单位（仅实习报告）",
+        "zh": "实习单位",
         "en": "Internship organization (internship report only)"
-      }
+      },
+      "description": "实习单位（仅实习报告）"
     },
     "placement": {
       "type": "string",
       "label": {
-        "zh": "实习岗位（仅实习报告）",
+        "zh": "实习岗位",
         "en": "Internship role (internship report only)"
-      }
+      },
+      "description": "实习岗位（仅实习报告）"
     },
     "term": {
       "type": "string",
       "label": {
-        "zh": "实习时间（仅实习报告）",
+        "zh": "实习时间",
         "en": "Internship dates (internship report only)"
-      }
+      },
+      "description": "实习时间（仅实习报告）"
     },
     "date": {
       "type": "string",
@@ -69,20 +72,22 @@
     "assessment": {
       "type": "string",
       "label": {
-        "zh": "上传与报告类别对应的成绩评议表 PDF",
-        "en": "Upload the signed review form PDF for the selected report type"
+        "zh": "成绩评议表",
+        "en": "Assessment sheet PDF"
       },
       "kind": "asset-pdf",
-      "setup": true
+      "setup": true,
+      "description": "上传与报告类别对应的成绩评议表 PDF"
     },
     "support": {
       "type": "string",
       "label": {
-        "zh": "上传单位评议表或经教师确认的调研计划 PDF",
-        "en": "Upload the employer review or adviser-approved survey plan PDF"
+        "zh": "单位评议表或调研计划",
+        "en": "Institution assessment or survey plan PDF"
       },
       "kind": "asset-pdf",
-      "setup": true
+      "setup": true,
+      "description": "上传单位评议表或经教师确认的调研计划 PDF"
     },
     "report_type": {
       "type": "string",
@@ -94,7 +99,17 @@
         "毕业实习报告",
         "毕业调研报告"
       ],
-      "default": "毕业实习报告"
+      "default": "毕业实习报告",
+      "optionLabels": {
+        "毕业实习报告": {
+          "zh": "毕业实习报告",
+          "en": "Graduation internship report"
+        },
+        "毕业调研报告": {
+          "zh": "毕业调研报告",
+          "en": "Graduation survey report"
+        }
+      }
     }
   },
   "review": {

@@ -1,10 +1,15 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -38,9 +43,9 @@
   [实习小结（实习基本情况、收获与体会，字数不少于500字）]
   parbreak()
   slots.body
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
    block(above:6pt,below:3pt,[参考文献])
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)
+   manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)
   }
   if "appendix" in slots {slots.appendix}
  })
@@ -60,9 +65,8 @@
   [实习#linebreak()内容],table.cell(colspan:5,align:left+horizon,breakable:true,
    block(above:0pt,below:0pt,{work; if work==[] {v(30.7pt)}})),
  )
- set block(above:0pt,below:0pt)
- block(width:100%,stroke:(left:table-rule,right:table-rule,bottom:table-rule),inset:(x:5pt,y:3pt),breakable:true,
+ block(width:100%,above:0pt,below:0pt,stroke:(left:table-rule,right:table-rule,bottom:table-rule),inset:(x:5pt,y:3pt),breakable:true,
   minimum(385.6pt,report))
- block(width:100%,stroke:(left:table-rule,right:table-rule,bottom:table-rule),inset:(x:5pt,y:3pt),breakable:true,
+ block(width:100%,above:0pt,below:0pt,stroke:(left:table-rule,right:table-rule,bottom:table-rule),inset:(x:5pt,y:3pt),breakable:true,
   minimum(99.5pt,suggestions))
 }

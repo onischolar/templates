@@ -33,7 +33,8 @@
  }
  let field(label,v)=if present(v){block(above:4pt,below:3pt,[#strong(label)#v])}
  let H(x)=block(sticky:true,above:8pt,below:4pt,text(font:zh-sans,size:11pt,weight:"bold",x))
- set page(paper:"a4",margin:(x:25.4mm,y:25.4mm),header:none,footer:none,numbering:none)
+ set columns(gutter:6mm)
+ set page(columns:2,paper:"a4",margin:(x:25.4mm,y:25.4mm),header:none,footer:none,numbering:none)
  set document(title:meta.title,author:a.map(x=>x.name))
  set text(font:(latin-serif,zh-serif).flatten(),size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt)
  set par(leading:4pt,spacing:4pt,justify:true,first-line-indent:(amount:2em,all:true))
@@ -67,6 +68,7 @@
   set par(leading:6pt,spacing:6pt,first-line-indent:0pt,justify:false)
   align(center,block(sticky:true,below:9pt,t))
  }
+ let front={
  {
   set par(leading:3.5pt,spacing:3.5pt,first-line-indent:0pt,justify:false)
   full-title(meta.title)
@@ -82,9 +84,17 @@
   field("Abstract: ",slot("abstract-en"))
   if meta.keywords_en_list.len()>0{set text(size:10pt);field("Keywords: ",meta.keywords_en_list.join("; "))}
  }
+ }
+ context{
+  if measure(front,width:451.3pt).height+16pt>697.9pt{
+   set page(columns:1)
+   front
+   set page(columns:2)
+  }else{place(top,scope:"parent",float:true,clearance:8pt,front)}
+ }
  let nt=<fef-note>
  let nota(i)=if i<=20{str.from-unicode(0x245f+i)}else{"("+str(i)+")"}
- columns(2,gutter:6mm,{
+ {
   {
   show footnote:it=>{
    [#metadata(it.body)#nt]
@@ -92,6 +102,12 @@
     let p=query(nt).map(n=>n.value).dedup().position(n=>n==it.body)
     if p!=none{super(nota(p+1))}
    }
+  }
+  show figure.where(kind:table): t=>{
+    if t.scope=="parent" and t.placement!=none{
+      show footnote: n=>context super(numbering(n.numbering,..counter(footnote).at(n.location())))
+      t
+    }else{t}
   }
   slots.body
   if present(slot("appendix")){H[附录];slot("appendix")}
@@ -106,7 +122,7 @@
    let n=query(nt).map(x=>x.value).dedup()
    if n.len()>0{H[注释];for (j,v) in n.enumerate(){block(above:4pt,below:4pt,[#nota(j+1) #v])}}
   }
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
    H[参考文献]
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
    render-bib(slots.bibliography)
@@ -121,5 +137,5 @@
   field("基金项目：",f("funding"))
   field("作者简介：",f("bio"))
  }
-})
+}
 }

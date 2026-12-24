@@ -54,10 +54,10 @@
  }
  current-pane([1. 文献综述与调研报告（阐述课题研究的现状及发展趋势、本课题研究的意义和价值、参考文献）],500pt,{
   slots.body
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
    v(10pt)
    block(sticky:true,title([参考文献]))
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:7.5pt,entry-spacing:7.5pt)
+   {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:7.5pt,entry-spacing:7.5pt)}}
   }
  })
  current-pane([2. 本课题的基本内容，预计解决的难题],236pt,prose("scope"))

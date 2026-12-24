@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -86,11 +87,12 @@
   v(12pt)
   slots.body
   if named and "acknowledgements" in slots {section([致谢]);slots.acknowledgements}
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     section([参考文献：])
     {
       show:flow(indent:0pt,just:false)
       set par(hanging-indent:20pt)
+      render-bib((slots.at("bib_manual", default: none)))
       for e in slots.bib_entries {
         block(width:100%,breakable:true,below:8.4pt,{
           if e.target!=none {[#metadata(none)#label(e.target)]}

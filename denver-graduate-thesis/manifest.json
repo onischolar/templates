@@ -1,0 +1,153 @@
+{
+  "id": "denver-graduate-thesis",
+  "name": {
+    "zh": "丹佛大学硕士及博士学位论文",
+    "en": "University of Denver Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于丹佛大学传统格式硕士和博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for traditional University of Denver theses and dissertations."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Denver Graduate Education Formatting Guidelines and 2026 Template",
+    "url": "https://www.du.edu/graduate-education/current-student-resources/dissertation-thesis-information/formatting-dissertation-or-thesis"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "dissertation",
+        "thesis",
+        "dissertation-in-practice"
+      ],
+      "optionLabels": {
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation-in-practice": {
+          "zh": "实践博士论文",
+          "en": "Dissertation in Practice"
+        }
+      },
+      "default": "dissertation"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "setup": true,
+      "options": [
+        "arts",
+        "science",
+        "engineering",
+        "theology",
+        "social-work",
+        "education",
+        "global",
+        "business"
+      ],
+      "optionLabels": {
+        "arts": {
+          "zh": "艺术人文与社会科学",
+          "en": "Arts, Humanities and Social Sciences"
+        },
+        "science": {
+          "zh": "自然科学与数学",
+          "en": "Natural Sciences and Mathematics"
+        },
+        "engineering": {
+          "zh": "工程与计算机科学",
+          "en": "Engineering and Computer Science"
+        },
+        "theology": {
+          "zh": "联合神学博士",
+          "en": "Denver–Iliff Joint PhD"
+        },
+        "social-work": {
+          "zh": "社会工作",
+          "en": "Social Work"
+        },
+        "education": {
+          "zh": "教育",
+          "en": "Education"
+        },
+        "global": {
+          "zh": "全球与公共事务",
+          "en": "Global and Public Affairs"
+        },
+        "business": {
+          "zh": "商学",
+          "en": "Business"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "description": "Use the full official degree name, without your department, major or concentration."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "setup": true,
+      "description": "Use the university’s degree month: November, March, June or August, followed by the year."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Leave blank to omit the optional unnumbered copyright page."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

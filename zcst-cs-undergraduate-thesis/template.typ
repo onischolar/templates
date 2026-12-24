@@ -127,7 +127,7 @@
   show figure.caption:set text(font:latin-serif+zh-serif,size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
   set math.equation(numbering:n=>[(#n-at(eq,n,here().position()))],number-align:right+horizon)
-  set table(stroke:(x,y)=>(top:if y==0{1pt}else if y==1{.6pt}else{none}),align:center+horizon)
+  set table(stroke:(x,y)=>(top:if y==0{1pt},bottom:if y==0{.6pt}),align:center+horizon)
   let done=(x,y)=>none
   show table:t=>if t.stroke==done{t}else{context{
     let first=here().position()

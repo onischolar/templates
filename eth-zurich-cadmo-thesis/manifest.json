@@ -1,14 +1,76 @@
 {
   "id": "eth-zurich-cadmo-thesis",
-  "class": "thesis", "category": "thesis", "lang": "en-GB", "citationStyle": "springer-lecture-notes-in-computer-science-alphabetical",
-  "name": {"zh":"苏黎世联邦理工学院 CADMO 学位论文","en":"ETH Zürich CADMO Thesis"},
-  "description": {"zh":"适用于苏黎世联邦理工学院 CADMO 指导的本科和硕士学位论文。","en":"For bachelor’s and master’s theses supervised by CADMO at ETH Zürich."},
-  "reference": {"label":"ETH Zürich CADMO: Thesis Template","url":"https://cadmo.ethz.ch/education/thesis/template.html"},
-  "params": {
-    "degree_type":{"type":"string","default":"master","options":["bachelor","master"],"optionLabels":{"bachelor":{"zh":"本科","en":"Bachelor"},"master":{"zh":"硕士","en":"Master"}},"label":{"zh":"学位类别","en":"Degree type"}},
-    "submission_date":{"type":"string","label":{"zh":"封面提交日期（如 19 January 2027）","en":"Submission date for the cover (e.g. 19 January 2027)"}},
-    "advisors":{"type":"string","label":{"zh":"封面导师姓名和头衔","en":"Advisors’ names and titles for the cover"}},
-    "department":{"type":"string","label":{"zh":"封面院系（留空为 Department of Computer Science）","en":"Department for the cover (defaults to Department of Computer Science)"}}
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "citationStyle": "springer-lecture-notes-in-computer-science-alphabetical",
+  "name": {
+    "zh": "苏黎世联邦理工学院 CADMO 学位论文",
+    "en": "ETH Zürich CADMO Thesis"
   },
-  "review":{"privateSlots":["acknowledgements","declaration-originality"]}
+  "description": {
+    "zh": "适用于苏黎世联邦理工学院 CADMO 指导的本科和硕士学位论文。",
+    "en": "For bachelor’s and master’s theses supervised by CADMO at ETH Zürich."
+  },
+  "reference": {
+    "label": "ETH Zürich CADMO: Thesis Template",
+    "url": "https://cadmo.ethz.ch/education/thesis/template.html"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "default": "master",
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        }
+      },
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree type"
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date for the cover (e.g. 19 January 2027)"
+      },
+      "setup": true,
+      "description": "Submission date for the cover (e.g. 19 January 2027)"
+    },
+    "advisors": {
+      "type": "string",
+      "label": {
+        "zh": "封面导师姓名和头衔",
+        "en": "Advisors’ names and titles for the cover"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true,
+      "description": "Department for the cover (defaults to Department of Computer Science)"
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "declaration-originality"
+    ]
+  }
 }

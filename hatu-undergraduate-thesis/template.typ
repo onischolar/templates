@@ -83,17 +83,19 @@
       align(right,[　　　年　　月　　日])
     }
   }
-  next()
-  set page(numbering:"I",footer:roman)
-  counter(page).update(1)
-  v(1em)
-  ht([目　　录])
-  v(2em)
-  {
-    set par(first-line-indent:0pt)
-    show outline.entry:set block(above:6pt,below:6pt)
-    show outline.entry:set text(font:face,size:12pt,weight:"regular")
-    outline(title:none,depth:2,indent:2em)
+  context if query(heading.where(outlined:true)).len()>0 {
+    next()
+    set page(numbering:"I",footer:roman)
+    counter(page).update(1)
+    v(1em)
+    ht([目　　录])
+    v(2em)
+    {
+      set par(first-line-indent:0pt)
+      show outline.entry:set block(above:6pt,below:6pt)
+      show outline.entry:set text(font:face,size:12pt,weight:"regular")
+      outline(title:none,depth:2,indent:2em)
+    }
   }
   next()
   set page(numbering:"1",header:header,footer:arabic)

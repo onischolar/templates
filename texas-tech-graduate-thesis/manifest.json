@@ -1,0 +1,216 @@
+{
+  "id": "texas-tech-graduate-thesis",
+  "name": {
+    "zh": "得克萨斯理工大学硕博学位论文",
+    "en": "Texas Tech University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于得克萨斯理工大学硕士及博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at Texas Tech University."
+  },
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master",
+      "setup": true
+    },
+    "line-spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body spacing"
+      },
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "double",
+      "setup": true
+    },
+    "left-margin": {
+      "type": "string",
+      "label": {
+        "zh": "左边距",
+        "en": "Left margin"
+      },
+      "options": [
+        "wide",
+        "standard"
+      ],
+      "optionLabels": {
+        "wide": {
+          "zh": "1.5英寸",
+          "en": "1.5 inches"
+        },
+        "standard": {
+          "zh": "1英寸",
+          "en": "1 inch"
+        }
+      },
+      "default": "wide",
+      "setup": true
+    },
+    "figure-caption": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption position"
+      },
+      "options": [
+        "below",
+        "above"
+      ],
+      "optionLabels": {
+        "below": {
+          "zh": "下方",
+          "en": "Below image"
+        },
+        "above": {
+          "zh": "上方",
+          "en": "Above image"
+        }
+      },
+      "default": "below",
+      "setup": true
+    },
+    "decimal-subheads": {
+      "type": "boolean",
+      "label": {
+        "zh": "小节编号",
+        "en": "Number subsections"
+      },
+      "default": true
+    },
+    "previous-degree": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Prior degree"
+      },
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      }
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院长",
+        "en": "Graduate dean"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Enter one member per line."
+    },
+    "graduation-year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "setup": true
+    },
+    "graduation-date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "symbols-title": {
+      "type": "string",
+      "label": {
+        "zh": "缩写表标题",
+        "en": "Abbreviations heading"
+      }
+    },
+    "reference-title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "References heading"
+      }
+    }
+  },
+  "lang": "en-US",
+  "category": "thesis",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Texas Tech University Thesis and Dissertation formatting guidelines",
+    "url": "https://www.depts.ttu.edu/gradschool/academic/thesis_diss/defend_format_submit/formatting/FormattingGuidelines.php"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "previous-degree",
+      "chair",
+      "dean",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

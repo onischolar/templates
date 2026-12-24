@@ -1,0 +1,124 @@
+{
+  "id": "memorial-graduate-thesis",
+  "name": {
+    "zh": "纽芬兰纪念大学硕博学位论文",
+    "en": "Memorial University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于纽芬兰纪念大学传统章式硕博学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for Memorial University graduate theses and dissertations in monograph format."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Memorial University Theses and Reports",
+    "url": "https://mun.ca/sgs/faculty-and-staff/theses-and-reports/"
+  },
+  "slotOrder": [
+    "abstract",
+    "declaration",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "setup": true,
+      "default": "master",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "bound-copy": {
+      "type": "boolean",
+      "setup": true,
+      "default": false,
+      "label": {
+        "zh": "装订版",
+        "en": "Bound copy"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "campus-city": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "校区城市",
+        "en": "Campus city"
+      },
+      "setup": true
+    },
+    "general-summary": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通俗摘要",
+        "en": "General summary"
+      },
+      "setup": true,
+      "description": "Write a distinct general summary, up to 150 words for master’s or 350 for doctoral."
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

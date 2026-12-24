@@ -1,0 +1,202 @@
+{
+  "id": "ut-san-antonio-graduate-thesis",
+  "name": {
+    "zh": "德克萨斯大学圣安东尼奥分校硕博学位论文",
+    "en": "UT San Antonio Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于德克萨斯大学圣安东尼奥分校传统章式硕博学位论文，OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for traditional graduate theses and dissertations at UT San Antonio."
+  },
+  "params": {
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Enter one committee member per line."
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      }
+    },
+    "prior-degree": {
+      "type": "string",
+      "label": {
+        "zh": "既往学历",
+        "en": "Prior degree"
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "degree-name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "caption-align": {
+      "type": "string",
+      "label": {
+        "zh": "图表题对齐",
+        "en": "Caption alignment"
+      },
+      "default": "left",
+      "setup": true,
+      "options": [
+        "left",
+        "center"
+      ],
+      "optionLabels": {
+        "left": {
+          "zh": "左对齐",
+          "en": "Left"
+        },
+        "center": {
+          "zh": "居中",
+          "en": "Center"
+        }
+      }
+    },
+    "caption-size": {
+      "type": "string",
+      "label": {
+        "zh": "题注字号",
+        "en": "Caption size"
+      },
+      "default": "12",
+      "setup": true,
+      "options": [
+        "12",
+        "10"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        }
+      }
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false
+    },
+    "conferral-year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年",
+        "en": "Graduation year"
+      },
+      "setup": true
+    },
+    "conferral-month": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月",
+        "en": "Graduation month"
+      },
+      "setup": true
+    },
+    "degree-abbreviation": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      }
+    },
+    "references-title": {
+      "type": "string",
+      "default": "References",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "References title"
+      }
+    }
+  },
+  "lang": "en-US",
+  "category": "thesis",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Texas at San Antonio Thesis and Dissertation formatting guidelines",
+    "url": "https://graduateschool.utsa.edu/gps/formatting-requirements.html"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "chair",
+      "prior-degree",
+      "dedication"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

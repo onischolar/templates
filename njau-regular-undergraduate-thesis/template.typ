@@ -135,7 +135,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,font:zh-sans,w:"bold")
+          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,font:zh-sans,w:"bold");v(5pt,weak:false)
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -184,8 +184,13 @@
   }
   if "appendix" in slots{
     new();let xs=nodes(slots.appendix)
-    if not xs.any(root){heading([附录],numbering:none)}
-    series(xs,app:true)
+    let k=xs.position(root)
+    if k==none{heading([附录],numbering:none);series(xs,app:true)}
+    else{
+      let prefix=xs.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      series(anchor+(xs.at(k),)+prefix+xs.slice(k+1),app:true)
+    }
   }
   if not anonymous{
     if "publications" in slots{title([相关的学术成果目录],slots.publications)}

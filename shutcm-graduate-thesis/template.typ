@@ -36,7 +36,7 @@
   } else {
     page(..layout, header: none, footer: none, {
       set par(first-line-indent: 0pt, justify: false, leading: 6pt, spacing: 6pt)
-      set text(font: latin-serif + zh-fangsong, size: 16pt)
+      set text(font: zh-fangsong, size: 16pt)
       v(12mm)
       if not blind { centred([上海中医药大学], size: 22pt, family: zh-sans) }
       v(9mm); centred(cover-title, size: 22pt, family: zh-sans); v(14mm)
@@ -170,7 +170,9 @@
   let n=0
   if "appendix" in slots {
     let xs=nodes(slots.appendix)
-    if not xs.any(levelone){n+=1;app(n,[])}
+    let first=xs.position(levelone)
+    if first==none{n+=1;app(n,[])}
+    else if first>0{let intro=xs.slice(0,first);let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()};xs=anchor+(xs.at(first),)+intro+xs.slice(first + 1)}
     for x in xs { if levelone(x) { n+=1;app(n,x.body) } else { x } }
   }
   if "literature-review" in slots { n+=1;app(n,[文献综述]);slots.at("literature-review") }

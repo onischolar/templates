@@ -160,11 +160,10 @@
       if h==none or h.func()!=table.header or added{t}else{
         let cont=table.cell(colspan:n,inset:0pt,context{
           if here().page()>f.location().page() and f.caption!=none{
-            align(center,text(font:face,size:10.5pt,weight:"bold",[表#numbering(f.numbering,..f.caption.counter.at(f.location()))（续）]))
-            v(4pt)
+            block(inset:(bottom:5pt),align(center,text(font:face,size:10.5pt,weight:"bold",[表#numbering(f.numbering,..f.caption.counter.at(f.location()))（续）])))
           }
         })
-        table(columns:t.columns,table.header(cont,..h.children),..t.children.slice(1))
+        table(columns:t.columns,rows:t.rows,inset:t.inset,align:t.align,stroke:none,table.header(cont,table.hline(stroke:.9pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.9pt))
       }
     }
     f

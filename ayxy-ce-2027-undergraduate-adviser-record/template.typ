@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
  let names=if meta.is_blind {()}else{meta.authors.map(a=>a.name)}
@@ -28,9 +33,9 @@
   show table:set par(first-line-indent:0pt)
   show figure.caption:set par(first-line-indent:0pt)
   slots.body
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
    block(sticky:true,above:5pt,below:3pt,[参考文献])
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt)
+   manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt)
   }
   if "appendix" in slots {slots.appendix}
  })

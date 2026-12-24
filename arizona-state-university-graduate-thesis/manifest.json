@@ -1,0 +1,150 @@
+{
+  "id": "arizona-state-university-graduate-thesis",
+  "name": {
+    "zh": "亚利桑那州立大学硕博学位论文",
+    "en": "Arizona State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于亚利桑那州立大学传统硕士学位论文和博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for traditional Arizona State University theses and dissertations."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ASU Graduate College Format Manual, February 2022 (current public guide)",
+    "url": "https://graduate.asu.edu/current-students/completing-your-degree/formatting-your-thesis-or-dissertation/asu-graduate-college"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "options": [
+        "dissertation",
+        "thesis"
+      ],
+      "optionLabels": {
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      },
+      "default": "dissertation",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Official degree name only, not program or concentration.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Defense month and year"
+      },
+      "description": "Use the actual defense month and year without punctuation.",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month and year"
+      },
+      "description": "May, August or December with year.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      }
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "联合主席",
+        "en": "Co-chair"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One name per line without titles."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional. Leaves out the copyright page when blank."
+    },
+    "contents_style": {
+      "type": "string",
+      "label": {
+        "zh": "目录样式",
+        "en": "Contents style"
+      },
+      "options": [
+        "chapter",
+        "section"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "编号章节",
+          "en": "Numbered chapters"
+        },
+        "section": {
+          "zh": "无编号章节",
+          "en": "Unnumbered sections"
+        }
+      },
+      "default": "chapter",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "preface",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "defense_date",
+      "chair",
+      "cochair",
+      "committee",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

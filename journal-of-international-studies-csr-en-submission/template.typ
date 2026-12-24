@@ -117,10 +117,10 @@
       if has(fu){fu;parbreak()}
     }
     let rr=slots.at("bib_entries",default:())
-    if rr.len()>0 or "bibliography" in slots{
+    if slots.at("bibliography",default:none) not in (none,[]){
       block(width:100%,above:18pt,below:3pt,sticky:true,ft("REFERENCES",p:12pt,w:"bold"))
+      slots.at("bib_manual", default: none)
       if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:21.25pt,leading:lead,entry-spacing:lead)}
-      else{slots.bibliography}
     }
     if has(slots.at("appendix",default:none)){slots.appendix}
   }

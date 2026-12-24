@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  let named=not meta.is_blind
  let aa=if named{meta.authors}else{()}
@@ -8,13 +13,7 @@
  let yes(x)=x!=none and x!="" and x!=[]
  let main=not named or field("output_mode",d:"preview")!="cover-only"
  let use(a)=a.at("affiliation_list",default:()).filter(u=>yes(u.at("name",default:"")))
- let org(a)={
-  let u=use(a).first(default:none)
-  if u!=none{
-   let en=u.at("name_en",default:"")
-   if yes(en){en}else{u.name}
-  }
- }
+ let org(a)=use(a).map(u=>{let en=u.at("name_en",default:"");if yes(en){en}else{u.name}}).dedup()
  let kw=meta.at("keywords_list",default:())
  set document(title:meta.title,author:aa.map(a=>a.name))
  set page(paper:"a4",margin:1in)
@@ -22,12 +21,11 @@
  set par(first-line-indent:0pt,leading:15.6pt,spacing:15.6pt)
  let p(x,sticky:false)=block(above:15.6pt,below:15.6pt,sticky:sticky,x)
  let centered(x,sticky:false)=p(block(width:100%,align(center,x)),sticky:sticky)
- if named{
+ if named and (not main or aa.len()>0 or yes(get("acknowledgements")) or yes(field("submission_declaration"))){
   centered(meta.title,sticky:true)
   for a in aa{
    centered(a.name,sticky:true)
-   let unit=org(a)
-   if yes(unit){centered(unit)}
+   for unit in org(a){centered(unit)}
    let e=a.at("email",default:"")
    if a.at("corresponding",default:false) and yes(e){
     centered([Email: #link("mailto:"+e,e)])
@@ -69,13 +67,16 @@
    #strong([#it.supplement #if it.numbering!=none{it.counter.display(it.numbering)}]): #it.body
   ]),sticky:true)
   slots.body
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
    centered(strong[References],sticky:true)
-   oni-bib-default(mode:"hanging",hanging-indent:12.7mm,entries:slots.bib_entries)
+   manual-and-structured-bib(slots,mode:"hanging",hanging-indent:12.7mm,entries:slots.bib_entries)
   }
   if yes(get("appendix")){
-   if get("appendix_labels_provided")!=true{centered(strong[Appendix],sticky:true)}
-   get("appendix")
+   let a={
+     if get("appendix_labels_provided")!=true{centered(strong[Appendix],sticky:true)}
+     get("appendix")
+   }
+   context if measure(a,width:210mm - 2in).height < 140mm{block(breakable:false,a)}else{a}
   }
  }
 }

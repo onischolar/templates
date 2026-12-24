@@ -48,7 +48,7 @@
   if not blind{
     if g("signed_pdf")!=""{
       page(..sheet,footer:folio("i"),footer-descent:13mm,
-        background:image("/"+g("signed_pdf"),page:1,width:210mm,height:297mm),{
+        background:image("/"+g("signed_pdf"),page:1,width:210mm,height:297mm,alt:"Signed statement supplied by the author"),{
           counter(page).update(2)
           [#metadata(none)<nus-signed>]
         })
@@ -116,7 +116,13 @@
   if q("other-works"){front([Other Works Consulted]);slots.at("other-works")}
   if q("appendix"){
     let i=0
-    let xs=nodes(slots.appendix)
+    let original=nodes(slots.appendix)
+    let k=original.position(root)
+    let xs=if k==none{original}else{
+      let prefix=original.slice(0,k);let anchor=prefix.last(default:none)
+      let anchored=anchor!=none and anchor.func()==(context {}).func()
+      (if anchored{(anchor,)}else{()})+(original.at(k),)+(if anchored{prefix.slice(0,-1)}else{prefix})+original.slice(k+1)
+    }
     if not xs.any(root){front([Appendix A]);i+=1}
     for x in xs{
       if root(x){i+=1;front([Appendix #numbering("A",i)#h(.5em)#x.body])}else{x}

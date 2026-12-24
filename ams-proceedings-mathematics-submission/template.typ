@@ -62,14 +62,14 @@
     }
   }
   if "appendix" in slots { heading(numbering:none)[Appendix]; slots.appendix }
-  if slots.bib_entries.len() > 0 { heading(numbering: none)[References]; render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt) }
+  if slots.bibliography not in (none,[],[ ]) { heading(numbering: none)[References]; render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt) }
   if authors.len() > 0 {
     for a in authors {
-      let unit = a.at("affiliation", default: "")
+      let unit = a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")
       let address = a.at("address", default: "")
       let mail = a.at("email", default: "")
-      if unit != "" or address != "" or mail != "" {
-        block(text(size: 8pt)[#smallcaps(a.name) #if unit != "" { [, #smallcaps(unit)] }#if address != "" { [, #address] }#if mail != "" { linebreak(); [#emph[Email address:] #link("mailto:" + mail, mail)] }])
+      if unit not in ("",none) or address != "" or mail != "" {
+        block(text(size: 8pt)[#smallcaps(a.name) #if unit not in ("",none) { [, #smallcaps(unit)] }#if address != "" { [, #address] }#if mail != "" { linebreak(); [#emph[Email address:] #link("mailto:" + mail, mail)] }])
       }
     }
     slots.at("author-notes",default:[])

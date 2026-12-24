@@ -52,14 +52,14 @@
  show figure.caption:set par(first-line-indent:0pt,justify:false)
  slots.body
  if ok(s("appendix")){centerline([附录],bold:true);s("appendix")}
- if slots.bib_entries.len()>0{
+ if slots.bibliography not in (none,[],[ ]){
   block(above:10pt,below:5pt,width:100%,sticky:true,{
    set par(first-line-indent:0pt,justify:false)
    [参考文献：]
   })
   {
    set par(first-line-indent:0pt)
-   oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:7pt,entry-spacing:7pt)
+   {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:7pt,entry-spacing:7pt)}}
   }
  }
  centerline(m("title_en"),size:14pt,bold:true,face:latin-serif)

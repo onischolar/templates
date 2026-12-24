@@ -20,8 +20,8 @@
     "degree_type": {
       "type": "string",
       "label": {
-        "zh": "学位类型：选学术硕士、专业硕士、学术博士、专业博士",
-        "en": "学位类型：选学术硕士、专业硕士、学术博士、专业博士"
+        "zh": "学位类型",
+        "en": "Degree type"
       },
       "default": "学术硕士",
       "options": [
@@ -30,14 +30,34 @@
         "学术博士",
         "专业博士"
       ],
-      "setup": true
+      "setup": true,
+      "optionLabels": {
+        "学术硕士": {
+          "zh": "学术硕士",
+          "en": "Academic master’s"
+        },
+        "专业硕士": {
+          "zh": "专业硕士",
+          "en": "Professional master’s"
+        },
+        "学术博士": {
+          "zh": "学术博士",
+          "en": "Academic doctorate"
+        },
+        "专业博士": {
+          "zh": "专业博士",
+          "en": "Professional doctorate"
+        }
+      }
     },
     "degree_name": {
       "type": "string",
       "label": {
-        "zh": "申请的完整学位类别，例如工学硕士；专业学位同时用于内封",
+        "zh": "学位名称",
         "en": "申请的完整学位类别，例如工学硕士；专业学位同时用于内封"
-      }
+      },
+      "setup": true,
+      "description": "申请的完整学位类别，例如工学硕士；专业学位同时用于内封"
     },
     "title_en": {
       "type": "string",
@@ -56,30 +76,34 @@
     "degree_field_en": {
       "type": "string",
       "label": {
-        "zh": "英文学科或专业，例如 Engineering",
+        "zh": "英文学科专业",
         "en": "英文学科或专业，例如 Engineering"
-      }
+      },
+      "description": "英文学科或专业，例如 Engineering"
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业名称（二级学科或专业领域）",
         "en": "专业名称（二级学科或专业领域）"
-      }
+      },
+      "setup": true
     },
     "discipline": {
       "type": "string",
       "label": {
         "zh": "一级学科",
         "en": "一级学科"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "仅具名：完整学号",
         "en": "仅具名：完整学号"
-      }
+      },
+      "setup": true
     },
     "classification": {
       "type": "string",
@@ -107,7 +131,8 @@
       "label": {
         "zh": "仅具名：主导师姓名",
         "en": "仅具名：主导师姓名"
-      }
+      },
+      "setup": true
     },
     "supervisor_rank": {
       "type": "string",
@@ -126,9 +151,10 @@
     "author_en": {
       "type": "string",
       "label": {
-        "zh": "仅具名：英文作者名（姓在前、全大写）",
+        "zh": "英文作者姓名",
         "en": "仅具名：英文作者名（姓在前、全大写）"
-      }
+      },
+      "description": "仅具名：英文作者名（姓在前、全大写）"
     },
     "supervisor_en": {
       "type": "string",
@@ -170,14 +196,16 @@
       "label": {
         "zh": "论文答辩日期",
         "en": "论文答辩日期"
-      }
+      },
+      "setup": true
     },
     "award_date": {
       "type": "string",
       "label": {
         "zh": "学位授予日期",
         "en": "学位授予日期"
-      }
+      },
+      "setup": true
     },
     "chair": {
       "type": "string",
@@ -210,31 +238,38 @@
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "仅具名：学校正式填写的外封 PDF，选填",
-        "en": "仅具名：学校正式填写的外封 PDF，选填"
-      }
+        "zh": "封面PDF",
+        "en": "Cover PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "仅具名：学校正式填写的外封 PDF，选填"
     },
     "signed_declarations_pdf": {
       "type": "string",
       "label": {
-        "zh": "仅具名：本人及导师已签署的校方声明 PDF；未填保留学校空白原表",
-        "en": "仅具名：本人及导师已签署的校方声明 PDF；未填保留学校空白原表"
-      }
+        "zh": "签署声明PDF",
+        "en": "Signed declarations PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "仅具名：本人及导师已签署的校方声明 PDF；未填保留学校空白原表"
     },
     "committee_pdf": {
       "type": "string",
       "label": {
-        "zh": "仅具名：已填写的学校答辩委员会名单 PDF，放到末页",
-        "en": "仅具名：已填写的学校答辩委员会名单 PDF，放到末页"
-      }
+        "zh": "答辩委员会PDF",
+        "en": "Committee PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "仅具名：已填写的学校答辩委员会名单 PDF，放到末页"
     },
     "binding_margin": {
       "type": "boolean",
       "label": {
-        "zh": "版心左右使用25mm装订边（默认20mm）",
+        "zh": "装订边距",
         "en": "版心左右使用25mm装订边（默认20mm）"
       },
-      "default": false
+      "default": false,
+      "description": "版心左右使用25mm装订边（默认20mm）"
     },
     "humanities": {
       "type": "boolean",
@@ -242,15 +277,17 @@
         "zh": "文科节标题使用“第几节”",
         "en": "文科节标题使用“第几节”"
       },
-      "default": false
+      "default": false,
+      "setup": true
     },
     "small_tables": {
       "type": "boolean",
       "label": {
-        "zh": "表中文字用小五9磅（默认正文12磅）",
+        "zh": "表格小字号",
         "en": "表中文字用小五9磅（默认正文12磅）"
       },
-      "default": false
+      "default": false,
+      "description": "表中文字用小五9磅（默认正文12磅）"
     },
     "global_figures": {
       "type": "boolean",
@@ -263,24 +300,27 @@
     "chapter_equations": {
       "type": "boolean",
       "label": {
-        "zh": "正文公式采用按章点号编号，如（2.1）；关闭则全文连续",
-        "en": "Chapter-based dotted equation numbering, e.g. (2.1); turn off for continuous numbering"
+        "zh": "公式按章编号",
+        "en": "Chapter equation numbering"
       },
-      "default": true
+      "default": true,
+      "description": "正文公式采用按章点号编号，如（2.1）；关闭则全文连续"
     },
     "committee_members": {
       "type": "string",
       "label": {
-        "zh": "仅具名：每行一位委员，填「姓名|职称|学科专业|工作单位|主席或秘书（可不填）」；若有正式PDF优先导入",
-        "en": "仅具名：每行一位委员，填「姓名|职称|学科专业|工作单位|主席或秘书（可不填）」；若有正式PDF优先导入"
-      }
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "仅具名：每行一位委员，填「姓名|职称|学科专业|工作单位|主席或秘书（可不填）」；若有正式PDF优先导入"
     },
     "research_direction": {
       "type": "string",
       "label": {
         "zh": "仅具名：答辩委员会末页的研究方向",
         "en": "仅具名：答辩委员会末页的研究方向"
-      }
+      },
+      "setup": true
     }
   },
   "slotOrder": [

@@ -3,11 +3,12 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let authors=if meta.is_blind{()}else{meta.authors}
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(a=>a!="").dedup()
+  let author-units(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
+  let units=authors.map(author-units).flatten().dedup()
   let star(i)=if i==none{""}else{"*"*(i+1)}
   let names=authors.map(a=>{
-    let i=units.position(u=>u==a.at("affiliation",default:""))
-    [#a.name#if i!=none{super(star(i))}]
+    let marks=author-units(a).map(u=>star(units.position(x=>x==u)))
+    [#a.name#if marks.len()>0{super(marks.join(","))}]
   })
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",columns:2,margin:(x:15mm,y:25mm),header:none,footer:none,numbering:none)
@@ -27,7 +28,7 @@
       if names.len()>0{
         centered(names.join([, ]),10pt,2pt,16pt,bold:true)
         for (i,u) in units.enumerate(){
-          let es=authors.filter(a=>a.at("affiliation",default:"")==u and a.at("email",default:"")!="").map(a=>link("mailto:"+a.email,a.email))
+          let es=authors.filter(a=>u in author-units(a) and a.at("email",default:"")!="").map(a=>link("mailto:"+a.email,a.email))
           centered([#super(star(i))#u#if es.len()>0{[ (#es.join([; ]))]}],10pt,2pt,3pt,italic:true)
         }
       }

@@ -42,65 +42,74 @@
       "label": {
         "zh": "指导教师职称和姓名的英文写法",
         "en": "Supervisor’s English title and name"
-      }
+      },
+      "setup": true
     },
     "advisor_rank": {
       "type": "string",
       "label": {
         "zh": "指导教师职称",
         "en": "Supervisor’s Chinese academic title"
-      }
+      },
+      "setup": true
     },
     "department": {
       "type": "string",
       "label": {
         "zh": "学院全称",
         "en": "School or college"
-      }
+      },
+      "setup": true
     },
     "department_en": {
       "type": "string",
       "label": {
         "zh": "学院正式英文名",
         "en": "School or college in English"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "本科专业、一级学科或专业学位类别",
         "en": "Major, primary discipline, or professional degree category"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "中文封面的提交日期",
         "en": "Submission date on Chinese cover"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student ID"
-      }
+      },
+      "setup": true
     },
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校确定的中文封面 PDF（第一页）",
+        "zh": "学校确定的中文封面 PDF",
         "en": "Official Chinese cover PDF (first page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校确定的中文封面 PDF（第一页）"
     },
     "declaration_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签字的承诺书或声明及授权页 PDF（第一页）",
+        "zh": "承诺书或声明及授权页 PDF",
         "en": "Signed declaration and authorization PDF (first page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签字的承诺书或声明及授权页 PDF（第一页）"
     },
     "lists": {
       "type": "boolean",
@@ -112,9 +121,10 @@
     "co_advisor": {
       "type": "string",
       "label": {
-        "zh": "第二导师或合作导师姓名（无则留空）",
-        "en": "Second or co-supervisor (if applicable)"
-      }
+        "zh": "第二导师或合作导师",
+        "en": "Co-supervisor"
+      },
+      "description": "第二导师或合作导师姓名（无则留空）"
     },
     "co_advisor_rank": {
       "type": "string",
@@ -133,53 +143,60 @@
     "major_second": {
       "type": "string",
       "label": {
-        "zh": "二级学科或专业学位领域（无则留空）",
-        "en": "Secondary discipline or professional degree field"
-      }
+        "zh": "二级学科或专业学位领域",
+        "en": "Secondary discipline or field"
+      },
+      "description": "二级学科或专业学位领域（无则留空）"
     },
     "training": {
       "type": "string",
       "label": {
-        "zh": "培养类别（按学位和学习形式填写）",
-        "en": "Degree-program and attendance category"
-      }
+        "zh": "培养类别",
+        "en": "Training category"
+      },
+      "description": "培养类别（按学位和学习形式填写）"
     },
     "date_en": {
       "type": "string",
       "label": {
         "zh": "英文封面日期（月、年）",
         "en": "English cover date (month and year)"
-      }
+      },
+      "setup": true
     },
     "defense_date": {
       "type": "string",
       "label": {
         "zh": "答辩日期（年、月、日）",
         "en": "Defense date"
-      }
+      },
+      "setup": true
     },
     "degree_en": {
       "type": "string",
       "label": {
         "zh": "英文授予学位名称",
         "en": "Official degree name in English"
-      }
+      },
+      "setup": true
     },
     "cover_en_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校确定的英文封面 PDF（第一页）",
+        "zh": "学校确定的英文封面 PDF",
         "en": "Official English cover PDF (first page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校确定的英文封面 PDF（第一页）"
     },
     "title_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校确定的题名页 PDF（第一页）",
+        "zh": "学校确定的题名页 PDF",
         "en": "Official title-page PDF (first page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校确定的题名页 PDF（第一页）"
     },
     "classification": {
       "type": "string",
@@ -310,30 +327,34 @@
     "doctoral": {
       "type": "boolean",
       "label": {
-        "zh": "博士学位（不选则为硕士）",
-        "en": "Doctoral degree (otherwise master’s)"
-      }
+        "zh": "博士学位",
+        "en": "Doctoral degree"
+      },
+      "description": "博士学位（不选则为硕士）"
     },
     "professional": {
       "type": "boolean",
       "label": {
-        "zh": "专业学位（不选则为学术学位）",
-        "en": "Professional degree (otherwise academic)"
-      }
+        "zh": "专业学位",
+        "en": "Professional degree"
+      },
+      "description": "专业学位（不选则为学术学位）"
     },
     "spine": {
       "type": "boolean",
       "label": {
-        "zh": "附论文书脊（仅具名稿）",
+        "zh": "附论文书脊",
         "en": "Append a thesis spine (named copies only)"
-      }
+      },
+      "description": "仅具名稿"
     },
     "bilingual_contents": {
       "type": "boolean",
       "label": {
-        "zh": "生成中英文目录；正文标题用全角竖线分隔中英文",
+        "zh": "生成中英文目录",
         "en": "Generate bilingual contents; separate Chinese and English headings with ｜"
-      }
+      },
+      "description": "生成中英文目录；正文标题用全角竖线分隔中英文"
     }
   },
   "review": {

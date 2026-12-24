@@ -4,7 +4,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let named = not meta.is_blind
-  let names = if named { meta.authors.map(a => a.name).join(", ") } else { "" }
+  let names = if named and meta.authors.len() > 0 { meta.authors.map(a => a.name).join(", ") } else { "" }
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: [])
   let degree = g("degree_name")
@@ -43,6 +43,49 @@
   show table: it => one(it)
   show figure.caption: it => one(it)
   show figure.where(kind: table): set figure.caption(position: top)
+  show figure.where(kind: table): f => context {
+    let token = ("cornell-first-table-caption", f.location())
+    show figure.caption.where(position: top): c => { metadata(token); one(c) }
+    let t = f.body.fields().at("children",default:(f.body,)).first()
+    let head = t.fields().at("children",default:()).first(default:none)
+    if f.caption==none or head==none or head.func()!=table.header { f }
+    else {
+      let w=measure(t,width:417.6pt).width
+      let cols=t.columns
+      let hs=head.children.filter(x=>x.func() not in (table.hline,table.vline)).map(x=>{
+        let c=x.fields()
+        let b=if x.func()==table.cell {c.at("body",default:[])}else{x}
+        grid.cell(colspan:c.at("colspan",default:1),one(b))
+      })
+      let hh=measure(grid(columns:cols,inset:(x:0.7em,y:0pt),..hs),width:w).height
+      let cell-body(x)=if x.func()==table.cell{x.body}else{x}
+      let column0=head.children.filter(x=>x.func() not in (table.hline,table.vline)).first()
+      let rowcells=t.children.slice(1).filter(x=>x.func() not in (table.hline,table.vline))
+      let first-width=measure(one(cell-body(column0))).width
+      let widest=if cols.all(x=>x==auto) and not rowcells.any(x=>x.func()==table.cell and (x.fields().at("colspan",default:1)!=1 or x.fields().at("rowspan",default:1)!=1)) {
+        calc.max(first-width,..rowcells.enumerate().filter(((i,x))=>calc.rem(i,cols.len())==0).map(((i,x))=>measure(one(cell-body(x))).width))
+      }else{first-width}
+      let dx=-calc.max(8.4pt,(widest - first-width)/2)
+      set table(stroke:none,align:left+top)
+      show table.cell: cell=>context {
+        let h=cell.y==0
+        let first=query(metadata).find(x=>x.value==token)
+        let continuation=h and first!=none and here().page()>first.location().page()
+        let caption=if continuation {block(width:w,above:0pt,below:0pt,one(align(center,[Table #numbering(f.caption.numbering,..f.caption.counter.at(f.location())) (Continued)])))}else{[]}
+        let gap=if continuation {measure(caption,width:w).height+8pt}else{0pt}
+        block(above:0pt,below:0pt,{
+          if h and cell.x==0 {
+            if continuation {place(top+left,dx:dx,pdf.artifact(caption))}
+            place(top+left,dx:dx,dy:gap,line(length:w,stroke:.9pt))
+            place(top+left,dx:dx,dy:gap+hh+8.4pt,line(length:w,stroke:.5pt))
+          }
+          if continuation {v(gap,weak:false)}
+          align(center,one(cell))
+        })
+      }
+      f
+    }
+  }
   show figure.where(kind: "illustration"): set figure(supplement: [Illustration])
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 2pt)
@@ -67,7 +110,7 @@
       align(center, {
         v(.1in)
         stack(dir: ttb, spacing: 3pt, upper(meta.title),
-          ..if named { ([#names, #suffix],) } else { () }, [Cornell University #g("conferral_year")])
+          ..if named and names != "" { ([#names, #suffix],) } else { () }, [Cornell University #g("conferral_year")])
       })
     } else { head("Abstract", listed: false) }
     {

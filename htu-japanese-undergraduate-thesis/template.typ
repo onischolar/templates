@@ -8,11 +8,14 @@
   let priv(k)=if signed {get(k)} else {""}
   let skip()=pagebreak(weak:true)
   let face=zh-serif+latin-serif
+  // Fixed Chinese front matter retains the Chinese faces in the shared stack.
+  let cn-face=face.filter(f=>f not in cjk-faces.ja.serif)
+  let cn-sans=zh-sans.filter(f=>f not in cjk-faces.ja.sans)
   let m=(x:90pt,top:96pt,bottom:53pt)
   let centered(t,z:16pt,f:face)=align(center,text(font:f,size:z,weight:"bold",t))
-  let field(k,v)=grid(columns:(104pt,1fr),align:left+bottom,[#k],block(width:100%,stroke:(bottom:.5pt),inset:(bottom:2pt),[#v]))
+  let field(k,v)=grid(columns:(104pt,1fr),align:left+bottom,[#k],block(width:100%,stroke:(bottom:.5pt),inset:(bottom:2pt),align(center,[#v])))
   let numbered(fmt,how)=context align(how,text(font:latin-serif,size:10.5pt,numbering(fmt,counter(page).get().first())))
-  let band=align(center,{text(font:face,lang:"zh",size:9pt,[河南师范大学本科毕业论文]);v(3pt);line(length:100%,stroke:.5pt)})
+  let band=align(center,{text(font:cn-face,lang:"zh",size:9pt,[河南师范大学本科毕业论文]);v(3pt);line(length:100%,stroke:.5pt)})
   let section(t,face:face,listed:true)={
     show heading:set align(center)
     show heading:set text(font:face,size:16pt,weight:"bold")
@@ -41,12 +44,12 @@
   show figure.where(kind:image):set figure(supplement:[图],numbering:fig-num)
   show figure.caption:set text(font:zh-sans,size:10.5pt,lang:"zh")
   {
-    set text(font:zh-sans,size:15pt,lang:"zh")
+    set text(font:cn-sans,size:15pt,lang:"zh")
     set par(first-line-indent:0pt,justify:false)
     grid(columns:(140pt,1fr),gutter:54pt,align:left+horizon,labelbox([河南师范大学#linebreak()本科毕业论文]),
       [学号：#priv("student_code")])
     v(121pt)
-    centered(if get("title_zh")=="" {meta.title} else {get("title_zh")},z:20pt)
+    centered(if get("title_zh")=="" {meta.title} else {get("title_zh")},z:20pt,f:cn-face)
     v(1fr)
     align(center,block(width:348pt,{
       for (k,val) in (([学院名称：],[外国语学院]),([专业名称：],[日语]),([年级班别：],get("grade")),([姓　　名：],names.join("、")),([指导教师：],priv("advisor"))) {
@@ -57,9 +60,9 @@
   }
   if signed {
     skip()
-    set text(lang:"zh")
+    set text(font:cn-face,lang:"zh")
     set par(first-line-indent:(amount:2em,all:true))
-    centered([声　明],f:zh-sans)
+    centered([声　明],f:cn-sans)
     v(67pt)
     if "declaration" in slots {slots.declaration} else {
       [本论文所含内容是在指导教师的指导下，由学生本人通过科学的研究方法获得的。论文所使用数据等无抄袭他人成果情况，学生本人对论文的内容和方法的真实性负全部责任。
@@ -96,11 +99,11 @@
   counter(page).update(1)
   if "abstract-zh" in slots {
     {
-      set text(lang:"zh")
+      set text(font:cn-face,lang:"zh")
       set par(first-line-indent:(amount:2em,all:true))
-      section([摘　要],face:zh-sans,listed:false)
+      section([摘　要],face:cn-sans,listed:false)
       slots.at("abstract-zh")
-      if get("keywords_zh")!="" {v(14pt);text(font:zh-sans,weight:"bold",[关键词：])+get("keywords_zh")}
+      if get("keywords_zh")!="" {v(14pt);text(font:cn-sans,weight:"bold",[关键词：])+get("keywords_zh")}
     }
     skip()
   }

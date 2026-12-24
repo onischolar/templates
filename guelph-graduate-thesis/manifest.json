@@ -1,0 +1,187 @@
+{
+  "id": "guelph-graduate-thesis",
+  "name": {
+    "zh": "圭尔夫大学硕博学位论文",
+    "en": "University of Guelph Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于圭尔夫大学传统章式硕博学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for traditional graduate theses and dissertations at the University of Guelph."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Guelph Preparation of Your Thesis",
+    "url": "https://graduatestudies.uoguelph.ca/current-students/preparation-your-thesis"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "declaration",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "setup": true,
+      "default": "master",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "line-spacing": {
+      "type": "string",
+      "setup": true,
+      "default": "double",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "single",
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "one-half": {
+          "zh": "一倍半",
+          "en": "One-half"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "program-field": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "研究方向",
+        "en": "Program field"
+      }
+    },
+    "collaborative-specialization": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "联合方向",
+        "en": "Collaborative specialization"
+      }
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "setup": true
+    },
+    "license": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "许可",
+        "en": "License"
+      },
+      "setup": true
+    },
+    "advisors": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "导师",
+        "en": "Advisors"
+      },
+      "description": "Separate advisor names with semicolons.",
+      "setup": true
+    },
+    "dedication": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "献词",
+        "en": "Dedication"
+      }
+    },
+    "copyright-acknowledgements": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "版权致谢",
+        "en": "Copyright acknowledgements"
+      }
+    },
+    "media-list": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "媒体目录",
+        "en": "Media list"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisors",
+      "dedication",
+      "copyright-acknowledgements"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  }
+}

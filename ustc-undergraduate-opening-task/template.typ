@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -45,7 +46,7 @@
     cw(6,[课题研究方法]),tx(6,row-prompt(m,[拟采用的设计方法，技术路线，实践方案的可行性分析。])),
     cw(7,[文献综述]),tx(6,{
       row-prompt(review,[结合文献总结选题背景、国内外研究现状与研究意义、附上国内外主要参考文献（列出作者、论文名称、期刊名称、出版年月）。])
-      if plain and refs.len()>0 {parbreak();oni-bib-default(entries:refs)}
+      if plain and (refs.len()>0 or slots.at("bib_manual", default: none) not in (none,[])) {parbreak();slots.at("bib_manual", default: none);if refs.len()>0{oni-bib-default(entries:refs)}}
     }),
     table.cell(rowspan:5,align:center+horizon,[工作计划与时间安排]),
     span(3,box(height:ht.at(8),align(center+horizon,[起讫时间]))),span(3,[计划完成内容]),
@@ -65,7 +66,7 @@
     if has(zh) {heading(numbering:none,[摘要]);zh}
     if has(en) {heading(numbering:none,[Abstract]);en}
     if not plain and has(body) {body}
-    if not plain and refs.len()>0 {heading(numbering:none,[参考文献]);oni-bib-default(entries:refs)}
+    if not plain and (refs.len()>0 or slots.at("bib_manual", default: none) not in (none,[])) {heading(numbering:none,[参考文献]);slots.at("bib_manual", default: none);if refs.len()>0{oni-bib-default(entries:refs)}}
     if has(data("appendix")) {data("appendix")}
     if not blind and has(data("acknowledgements")) {data("acknowledgements")}
   }

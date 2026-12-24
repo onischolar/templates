@@ -111,7 +111,7 @@
    }
   }
  }
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   term([参考文献])
   set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:5.45pt,spacing:5.45pt)

@@ -47,7 +47,7 @@
       if short > 0mm {v(short,weak:true)}
     })
   }
-  let bib=if slots.at("bib_entries",default:()).len()>0 {render-bib(slots.bibliography,size:10.5pt,leading:7pt,entry-spacing:7pt)} else {none}
+  let bib=if (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography,size:10.5pt,leading:7pt,entry-spacing:7pt)} else {none}
   let is-structured=("rationale","literature","research","methods","schedule").any(k=>s(k)!=none)
   form([一、选题依据],if is-structured {s("rationale")} else {s("body")},if s("rationale")!=none {98mm} else {0mm})
   form([二、文献综述],if s("literature")!=none {[#s("literature") #parbreak() #if bib!=none {bib}]} else {bib},if s("literature")!=none {77mm} else {0mm})

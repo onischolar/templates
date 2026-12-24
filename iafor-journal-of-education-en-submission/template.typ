@@ -63,8 +63,14 @@
     else {
       let a=it.fields()
       let _=a.remove("children")
-      if has-header {table(..a,table.hline(y:0,stroke:.5pt),..cs,table.hline(stroke:.5pt))}
-      else if simple and cs.len()>=n {table(..a,table.hline(y:0,stroke:.5pt),table.header(..cs.slice(0,n)),table.hline(y:1,stroke:.5pt),..cs.slice(n),table.hline(stroke:.5pt))}
+      if has-header {
+        let _=a.insert("stroke",(_,y)=>(bottom:if y==0{.5pt}))
+        table(..a,table.hline(y:0,stroke:.5pt),..cs,table.hline(stroke:.5pt))
+      }
+      else if simple and cs.len()>=n {
+        let _=a.insert("stroke",(_,y)=>(bottom:if y==0{.5pt}))
+        table(..a,table.hline(y:0,stroke:.5pt),table.header(..cs.slice(0,n)),..cs.slice(n),table.hline(stroke:.5pt))
+      }
       else {table(..a,table.hline(y:0,stroke:.5pt),..cs,table.hline(stroke:.5pt))}
     }
   }
@@ -98,26 +104,44 @@
     block-head([Acknowledgements])
     slots.acknowledgements
   }
-  if slots.bib_entries.len()>0 {
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
     pagebreak(weak:true)
     block-head([References])
     {
       set par(justify:false,first-line-indent:0pt)
-      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:sing,entry-spacing:sing+6pt,hanging-indent:1.27cm)
+      slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:sing,entry-spacing:sing+6pt,hanging-indent:1.27cm)
     }
   }
   if "appendix" in slots {
     let count=counter("iafor-appendix")
+    let appendix-number(n)=numbering("A1",calc.max(1,count.get().first()),n)
+    let restart()={
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+    }
+    restart()
+    set figure(numbering:appendix-number)
+    set math.equation(numbering:n=>[(#appendix-number(n))])
     let f=[].func()
     let children=if slots.appendix.func()==f {slots.appendix.children} else {(slots.appendix,)}
     let how-many=children.filter(c=>c.func()==heading and c.fields().at("level",default:c.fields().at("depth",default:1))==1).len()
     if how-many==0 {block-head([Appendix])}
     show heading.where(level:1): h=>{
       count.step()
+      context if count.get().first()>1 {restart()}
       let label=if how-many>1 {[Appendix #context count.display("A")]} else {[Appendix]}
       block-head(if sett(h.body)=="appendix" {label} else {[#label #linebreak() #h.body]})
     }
-    slots.appendix
+    let first=children.position(c=>c.func()==heading and c.fields().at("level",default:c.fields().at("depth",default:1))==1)
+    if first==none {slots.appendix}
+    else {
+      let prefix=children.slice(0,first)
+
+      children.at(first)
+      prefix.join()
+      children.slice(first+1).join()
+    }
   }
   if cor.len()>0 {
     for a in cor {

@@ -22,14 +22,16 @@
       "label": {
         "zh": "博士学位论文",
         "en": "Doctoral thesis"
-      }
+      },
+      "setup": true
     },
     "professional": {
       "type": "boolean",
       "label": {
         "zh": "专业学位论文",
         "en": "Professional degree thesis"
-      }
+      },
+      "setup": true
     },
     "classification": {
       "type": "string",
@@ -50,28 +52,34 @@
       "label": {
         "zh": "具名稿学号",
         "en": "Student number for named manuscript"
-      }
+      },
+      "setup": true
     },
     "review_student_id": {
       "type": "string",
       "label": {
-        "zh": "送审专用学号（按学校通知填写）",
-        "en": "Student number for review, as required by the university"
-      }
+        "zh": "送审学号",
+        "en": "Review student ID"
+      },
+      "description": "按学校通知填写。"
     },
     "college": {
       "type": "string",
       "label": {
-        "zh": "学院全称（专业学位填培养单位）",
+        "zh": "学院",
         "en": "Full college name or training unit for professional degrees"
-      }
+      },
+      "setup": true,
+      "description": "学院全称（专业学位填培养单位）"
     },
     "major": {
       "type": "string",
       "label": {
-        "zh": "专业名称（专业学位填专业领域）",
+        "zh": "专业",
         "en": "Major or professional field"
-      }
+      },
+      "setup": true,
+      "description": "专业名称（专业学位填专业领域）"
     },
     "research_area": {
       "type": "string",
@@ -85,35 +93,40 @@
       "label": {
         "zh": "申请学位全称",
         "en": "Full degree designation"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "指导教师姓名和职称",
         "en": "Advisor name and title"
-      }
+      },
+      "setup": true
     },
     "coadvisor": {
       "type": "string",
       "label": {
-        "zh": "合作导师姓名和职称（可留空）",
-        "en": "Co-advisor name and title, if applicable"
-      }
+        "zh": "合作导师及职称",
+        "en": "Co-supervisor and title"
+      },
+      "description": "可留空。"
     },
     "title_en": {
       "type": "string",
       "label": {
         "zh": "英文题名",
         "en": "English thesis title"
-      }
+      },
+      "setup": true
     },
     "author_en": {
       "type": "string",
       "label": {
         "zh": "英文页作者姓名（拼音）",
         "en": "Author name in Latin script"
-      }
+      },
+      "setup": true
     },
     "advisor_en": {
       "type": "string",
@@ -125,23 +138,27 @@
     "college_en": {
       "type": "string",
       "label": {
-        "zh": "学院英文名，不含 School of 时也按全称填写",
-        "en": "Full English school name, including School of where applicable"
-      }
+        "zh": "学院英文名",
+        "en": "English college name"
+      },
+      "description": "不含 School of 时也按全称填写。"
     },
     "date": {
       "type": "string",
       "label": {
-        "zh": "中文封面年月（如2026年6月）",
-        "en": "Cover date in year and month"
-      }
+        "zh": "中文封面年月",
+        "en": "Chinese cover date"
+      },
+      "setup": true,
+      "description": "如2026年6月。"
     },
     "date_en": {
       "type": "string",
       "label": {
-        "zh": "英文封面年月（如June 2026）",
+        "zh": "英文日期",
         "en": "Cover date in English"
-      }
+      },
+      "description": "英文封面年月（如June 2026）"
     },
     "cover_pdf": {
       "type": "string",
@@ -162,10 +179,11 @@
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "亲笔签署原创声明及版权授权 PDF 第一页",
+        "zh": "原创性声明PDF",
         "en": "Signed declaration and authorization PDF (first page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "亲笔签署原创声明及版权授权 PDF 第一页"
     },
     "spine": {
       "type": "boolean",
@@ -177,9 +195,10 @@
     "symbols": {
       "type": "string",
       "label": {
-        "zh": "主要符号表，每行一项",
-        "en": "Optional list of symbols, one per line"
-      }
+        "zh": "主要符号表",
+        "en": "List of symbols"
+      },
+      "description": "每行一项。"
     },
     "illustration_lists": {
       "type": "boolean",
@@ -191,44 +210,50 @@
     "figures_en": {
       "type": "string",
       "label": {
-        "zh": "英文图题，按图序逐行填写（文稿已有中英图题时留空）",
-        "en": "English figure captions, one per line (leave blank if supplied in manuscript)"
-      }
+        "zh": "英文图题",
+        "en": "English figure captions"
+      },
+      "description": "按图序逐行填写，文稿已有中英图题时留空。"
     },
     "tables_en": {
       "type": "string",
       "label": {
-        "zh": "英文表题，按表序逐行填写（文稿已有中英表题时留空）",
-        "en": "English table captions, one per line (leave blank if supplied in manuscript)"
-      }
+        "zh": "英文表题",
+        "en": "English table captions"
+      },
+      "description": "按表序逐行填写，文稿已有中英表题时留空。"
     },
     "figure_notes": {
       "type": "string",
       "label": {
-        "zh": "图注，按图序逐行填写",
-        "en": "Figure notes, one per figure"
-      }
+        "zh": "图注",
+        "en": "Figure notes"
+      },
+      "description": "按图序逐行填写。"
     },
     "table_notes": {
       "type": "string",
       "label": {
-        "zh": "表注，按表序逐行填写",
-        "en": "Table notes, one per table"
-      }
+        "zh": "表注",
+        "en": "Table notes"
+      },
+      "description": "按表序逐行填写。"
     },
     "figure_sources": {
       "type": "string",
       "label": {
-        "zh": "图的资料来源，按图序逐行填写",
-        "en": "Figure sources, one line per figure"
-      }
+        "zh": "图的资料来源",
+        "en": "Figure sources"
+      },
+      "description": "按图序逐行填写。"
     },
     "table_sources": {
       "type": "string",
       "label": {
-        "zh": "表的资料来源，按表序逐行填写",
-        "en": "Table sources, one line per table"
-      }
+        "zh": "表的资料来源",
+        "en": "Table sources"
+      },
+      "description": "按表序逐行填写。"
     }
   },
   "slotOrder": [

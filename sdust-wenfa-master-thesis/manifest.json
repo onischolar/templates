@@ -61,23 +61,27 @@
     "degree": {
       "type": "string",
       "label": {
-        "zh": "填写法学硕士、法律硕士或公共管理硕士（默认法学硕士）",
-        "en": "Enter Master of Law, Juris Master or Master of Public Administration in Chinese; default: 法学硕士"
-      }
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "description": "填写法学硕士、法律硕士或公共管理硕士（默认法学硕士）"
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "论文提交日期",
         "en": "Submission date"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "导师姓名",
         "en": "Supervisor"
-      }
+      },
+      "setup": true
     },
     "advisor_rank": {
       "type": "string",
@@ -89,9 +93,10 @@
     "coadvisor": {
       "type": "string",
       "label": {
-        "zh": "副导师姓名（如有）",
+        "zh": "副导师姓名",
         "en": "Co-supervisor, if any"
-      }
+      },
+      "description": "如有"
     },
     "coadvisor_rank": {
       "type": "string",
@@ -133,28 +138,32 @@
       "label": {
         "zh": "所在学院",
         "en": "Faculty"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "学科或专业类别",
         "en": "Discipline"
-      }
+      },
+      "setup": true
     },
     "direction": {
       "type": "string",
       "label": {
         "zh": "研究方向或领域",
         "en": "Research area"
-      }
+      },
+      "setup": true
     },
     "defense_date": {
       "type": "string",
       "label": {
         "zh": "答辩日期",
         "en": "Defense date"
-      }
+      },
+      "setup": true
     },
     "chair": {
       "type": "string",
@@ -173,10 +182,11 @@
     "authorization_pdf": {
       "type": "string",
       "label": {
-        "zh": "本人和导师手签的使用授权声明 PDF",
+        "zh": "授权声明PDF",
         "en": "Signed authorization PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "本人和导师手签的使用授权声明 PDF"
     },
     "declaration_pdf": {
       "type": "string",
@@ -197,9 +207,10 @@
     "toc_en": {
       "type": "string",
       "label": {
-        "zh": "正文各级标题英译，按出现顺序用 | 分隔",
+        "zh": "目录英译",
         "en": "English headings in manuscript order, separated by |"
-      }
+      },
+      "description": "正文各级标题英译，按出现顺序用 | 分隔"
     },
     "lists": {
       "type": "boolean",
@@ -220,7 +231,8 @@
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "academy_code": {
       "type": "string",
@@ -309,9 +321,10 @@
     "exclude_bib_keys": {
       "type": "string",
       "label": {
-        "zh": "不得入书目的政策文件、纯网址等文献引用键，用英文逗号分隔、不加空格；正文法条用普通文字注明",
-        "en": "Comma-separated citation keys for policy documents or bare URLs excluded from the bibliography"
-      }
+        "zh": "排除的引文键",
+        "en": "Excluded citation keys"
+      },
+      "description": "不得入书目的政策文件、纯网址等文献引用键，用英文逗号分隔、不加空格；正文法条用普通文字注明"
     }
   }
 }

@@ -23,7 +23,7 @@
   set par(leading:6pt,spacing:6pt)
   let finance-folio=state("finance-folio",false)
   set page(paper:"a4",margin:(left:79.2pt,right:73.7pt,top:101pt,bottom:92pt),
-    footer:context {let f=finance-folio.get();pad(right:if f {31pt} else {13pt},align(right,move(dy:if f {-1pt} else {-29pt},text(font:latin-serif,size:11pt)[— #counter(page).display("1") —])))})
+    footer:context {let f=finance-folio.get();pad(right:if f {31pt} else {13pt},align(right,move(dy:if f {-1pt} else {0pt},text(font:latin-serif,size:11pt)[— #counter(page).display("1") —])))})
   let w(s,width)=context {
     for q in (if s==none {""} else {str(s)}).matches(regex("[!-~]+|[^!-~]+")) {
       let t=q.text
@@ -96,7 +96,7 @@
       if sz < n {v(n - sz)}
     })
   }
-  let impl={slot("body"); if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}}
+  let impl={slot("body"); if (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}}
   area([二、项目实施情况],[　　本项目实施整体情况，包括项目具体方案、实施过程、实施对象等。具体可填写以下几个方向：#linebreak()　　1.具体方案。#linebreak()　　2.实施过程。#linebreak()　　3.实施对象。#linebreak()　　......],impl,599pt)
   area([三、项目成效],[　　项目在解决问题、提升人才培养质量等方面取得的成效，取得的教学实践成果和理论成果，在实践和理论方面的特色及创新点，项目成果实际推广应用情况及校内外评价等。具体可填写以下几个方向：#linebreak()　　1.取得的主要成效。#linebreak()　　2.成果主要内容。#linebreak()　　3.实践效果。#linebreak()　　4.特色及创新点。#linebreak()　　5.应用推广情况。#linebreak()　　6.校内外评价。#linebreak()　　.......],slot("effects"),584pt)
   br();caption([四、成果清单])

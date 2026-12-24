@@ -9,7 +9,7 @@
   let serif=latin-serif
   let hei=latin-serif.slice(0,-2)+zh-sans
   let mw=415.3pt
-  let units(a,k)=a.at(k,default:"").split(regex("[;；]")).filter(x=>x!="")
+  let units(a,k)=a.affiliation_list.filter(u=>u.name!="").map(u=>if k=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let unique=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let address(a,i)=units(a,"affiliation_en").at(i,default:"")
   let marks(a)={
@@ -93,6 +93,7 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table):set block(breakable:true)
   set figure(gap:4pt)
   set figure.caption(separator:h(.5em))
   show figure.caption:set align(center)
@@ -118,26 +119,37 @@
 
       let hd=t.children.at(0,default:none)
       if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let cont=table.cell(colspan:hd.children.len(),inset:0pt,context if f.caption!=none and here().page()>f.location().page(){
-          middle([表 #f.caption.counter.display(f.caption.numbering)（续） #f.caption.body],font:hei)
+        let token=("ahs-table",f.location())
+        let first-page()={let hit=query(metadata).find(x=>x.value==token);if hit==none{here().page()}else{hit.location().page()}}
+        let cont=table.cell(colspan:hd.children.len(),inset:0pt,context {
+          metadata(token)
+          let anchor=query(metadata).find(x=>x.value==token)
+          if f.caption!=none and anchor!=none and here().page()>anchor.location().page(){
+            block(inset:(bottom:5pt),middle([表 #numbering(f.caption.numbering,..f.caption.counter.at(f.location()))（续） #f.caption.body],font:hei))
+          }
         })
-        let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()==f.location().page(){
+        let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()==first-page(){
           show block.where(above:.35em):it=>if it.body.func()!=align{
-            context middle([Table #f.caption.counter.display(f.caption.numbering) #it.body],font:serif,fs:7.5pt,weight:"bold",lead:4.5pt)
+            context middle([Table #numbering(f.caption.numbering,..f.caption.counter.at(f.location())) #it.body],font:serif,fs:7.5pt,weight:"bold",lead:4.5pt)
           }
           parts.last()
         })}else{table.cell(colspan:hd.children.len(),inset:0pt,[])}
         table(columns:t.columns,table.header(trans,cont,table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
       }else{t}
     }
-    f
+    context if f.placement==none and measure(f.body,width:300pt).height>210pt{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        {show block:set block(breakable:true);f.body}
+      })
+    }else{f}
   }
   set math.equation(numbering:"(1)",supplement:[式],number-align:right)
   show footnote.entry:set text(size:7.5pt,font:face)
   show footnote.entry:set par(first-line-indent:0pt,leading:7.5pt)
   slots.body
   if not blind and s("acknowledgements")!=[]{block(sticky:true,above:16pt,below:8pt,ink[致谢]);s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     block(sticky:true,above:17pt,below:8pt,text("References",font:serif,size:10.5pt,weight:"bold"))
     render-bib(slots.bibliography,size:7.5pt,leading:7.5pt,entry-spacing:7.5pt,hanging-indent:21pt)
   }

@@ -200,12 +200,15 @@
     }
     f
   }
-  let chart(f)={
+  let chart(f)=context{
+    let token=("kmust-table-start",f.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table:t=>{
       let row=t.children.at(0,default:none)
       if row!=none and row.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let r=table.cell(colspan:row.children.len(),inset:0pt,context if here().page() > f.location().page() and f.caption!=none{
-          cen([表 #number(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:12pt,f:face,w:"regular")
+        let r=table.cell(colspan:row.children.len(),inset:0pt,context{
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page() and f.caption!=none{cen([表 #number(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:12pt,f:face,w:"regular");v(4pt)}
         })
         table(columns:t.columns,table.header(r,table.hline(stroke:1.5pt),..row.children,table.hline(stroke:.6pt)),
           ..t.children.slice(1),table.hline(stroke:1.5pt))
@@ -235,7 +238,25 @@
   if slots.bibliography!=none{
     new();title([参考文献],listed:false);render-bib(slots.bibliography,size:10.5pt,leading:9.5pt)
   }
-  if "appendix" in slots{new();[#metadata(none)<kmust-app>];title([附录]);slots.appendix}
+  if "appendix" in slots{
+    let xs=kids(slots.appendix)
+    let h1(x)=x.func()==heading and x.depth==1
+    let k=xs.position(h1)
+    if k==none{new();[#metadata(none)<kmust-app>];title([附录]);slots.appendix}
+    else{
+      let prefix=xs.slice(0,k);let a=prefix.last(default:none);let anchored=a!=none and a.func()==(context {}).func()
+      if anchored{a}
+      let j=0
+      for x in xs.slice(k){
+        if h1(x){
+          new();j+=1;[#metadata(none)<kmust-app>]
+          let h=heading([附录 #numbering("A",j)　#x.body],numbering:none)
+          let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]}
+          if j==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){q}}
+        }else{ x }
+      }
+    }
+  }
   if not blind and "publications" in slots{
     new();title([附录 #(if doctorate{[博士]}else{[硕士]})在读期间主要研究成果]);slots.publications
   }

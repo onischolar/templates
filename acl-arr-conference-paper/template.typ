@@ -5,7 +5,7 @@
   let blind=meta.is_blind
   let au=if blind{()}else{meta.authors}
   let s(k)=slots.at(k,default:none)
-  let groups=au.map(a=>a.at("affiliation",default:"")).dedup()
+  let groups=au.map(a=>a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")).dedup()
   set document(title:meta.title,author:au.map(a=>a.name))
   set page(paper:"a4",columns:2,margin:25mm,numbering:if blind{"1"}else{none},header:none)
   set columns(gutter:6mm)
@@ -37,9 +37,9 @@
     }else{block(breakable:true,width:100%,above:7pt,below:7pt,contents)}
   }
   show figure.where(kind:image,scope:"parent"):f=>{
-    place(top,scope:"parent",float:true,clearance:8pt,block(width:100%,{
+    place(top,scope:"parent",float:true,clearance:8pt,{
       align(center,f.body);v(5pt);cap(f,[Figure])
-    }))
+    })
     place.flush()
   }
   show figure.caption:set text(size:10pt)
@@ -55,7 +55,7 @@
     else if au.len()>0{
       align(center,grid(columns:calc.min(2,groups.len()),align:center+top,column-gutter:20pt,row-gutter:10pt,
         ..groups.map(unit=>{
-          let authors=au.filter(a=>a.at("affiliation",default:"")==unit)
+          let authors=au.filter(a=>a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")==unit)
           [#strong(authors.map(a=>a.name).join([ and ]))
            #if unit!=""{linebreak();unit}
            #let emails=authors.map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()

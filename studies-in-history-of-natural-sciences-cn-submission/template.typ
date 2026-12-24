@@ -78,7 +78,14 @@
  show figure.where(kind:table):set figure.caption(position:top)
  show figure.where(kind:table):it=>{
   set text(size:8.82pt)
-  it
+  let t=if it.body.func()==table{it.body}else if it.body.func()==[].func(){it.body.children.find(x=>x.func()==table)}else{none}
+  if t!=none and t.children.len()<=1+t.columns.len()*3{it}else{
+    block(width:100%,breakable:true,{
+      if it.caption!=none{block(sticky:true,above:0pt,below:it.gap,it.caption)}
+      show block:set block(breakable:true)
+      it.body
+    })
+  }
  }
  set figure.caption(separator:h(1em))
  show figure.caption:set align(center)

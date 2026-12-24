@@ -25,11 +25,13 @@
     v(6mm)
     pad(left:10mm,ct([岗位实习报告],26pt,weight:"bold"))
     v(56mm)
-    align(center,block(width:66mm,{
+    let long(x,n)=x!=none and str(x).len()>n
+    let wide=(long(names.join("、"),12) or long(m("department"),10) or long(m("cohort"),10))
+    align(center,block(width:if wide {100mm} else {66mm},{
       set text(size:16pt)
       set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
       let row(x)=block(width:100%,inset:(bottom:1pt),stroke:(bottom:.5pt),x)
-      grid(columns:(29mm,1fr),row-gutter:4mm,
+      grid(columns:(29mm,1fr),row-gutter:4mm,align:(right,left),
         [学　　号：],row(m("student_id")),
         [姓　　名：],row(names.join([、])),
         [班　　级：],row(m("cohort")),

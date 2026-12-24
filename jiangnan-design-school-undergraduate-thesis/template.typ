@@ -14,9 +14,10 @@
   })
   let leaf(c)=page(..cover,header:none,footer:none,numbering:none,c)
   let new()=pagebreak(weak:true)
-  let odd()=pagebreak(weak:true,to:"odd")
+  let odd()={ [#metadata(none)<jn-before-recto>];pagebreak(weak:true,to:"odd");[#metadata(none)<jn-after-recto>] }
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
+  let blank(p)=query(<jn-before-recto>).zip(query(<jn-after-recto>)).any(((a,b))=>a.location().page() < p and p < b.location().page()) or (not ("abstract" in slots or "abstract-en" in slots or "symbols" in slots or nodes(slots.body).any(root)) and query(<jn-before-recto>).at(0,default:none)!=none and query(<jn-before-recto>).first().location().page()==p)
   let chapter(..ps)=if ps.pos().len()==1{[第#ps.pos().first()章]}else{numbering("1.1",..ps.pos())}
   let design=g("design")==true
   show:oni-academic-defaults
@@ -41,8 +42,8 @@
   if not blind and g("declaration_pdf")!=""{oni-embed-pdf-pages(g("declaration_pdf"),pages:(1,))}
   let started(loc)=query(<jn-body>).any(x=>x.location().page()<=loc.page())
   let fmt(loc)=numbering(if started(loc){"1"}else{"I"},..counter(page).at(loc))
-  let foot=context cen(fmt(here()),n:10.5pt,w:"regular")
-  let running=context {
+  let foot=context if not blank(here().page()){cen(fmt(here()),n:10.5pt,w:"regular")}
+  let running=context if not blank(here().page()){
     let marks=query(<jn-running>).filter(x=>x.location().page()<=here().page())
     let mark=marks.at(-1,default:none)
     if mark!=none and (not started(here()) or mark.value==[附录]){
@@ -98,7 +99,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face)
+          block(width:100%,inset:(bottom:5pt),cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..h.children.map(x=>strong(x)),
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -126,7 +127,15 @@
   }
   let series(xs,appendix:false,start:0)={
     let j=start
-    if appendix and not xs.any(root){new();reset();j=start+1;heading(ap-title(numbering("A",j),[]),numbering:none)}
+    let k=xs.position(root)
+    let xs=if appendix {
+      if k==none{(heading([]),)+xs}
+      else if k>0{
+        let pre=xs.slice(0,k)
+        let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+        anchor+(xs.at(k),)+pre+xs.slice(k+1)
+      }else{xs}
+    }else{xs}
     for x in xs{
       if root(x){
         (if appendix{new()}else{odd()});reset();j+=1

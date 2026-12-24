@@ -1,0 +1,208 @@
+{
+  "id": "zjgsu-mba-masters-thesis",
+  "name": {
+    "zh": "浙江工商大学工商管理硕士（MBA）学位论文",
+    "en": "Zhejiang Gongshang University MBA Thesis"
+  },
+  "description": {
+    "zh": "适用于浙江工商大学MBA学院工商管理硕士学位论文终稿和匿名评审稿。",
+    "en": "For the final and blind-review MBA thesis of Zhejiang Gongshang University’s MBA School."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "浙江工商大学MBA学院论文规范、统一封面及2027人工智能声明",
+    "url": "https://mbaxy.zjgsu.edu.cn/2026/1124/c216a235462/pagem.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      },
+      "description": "英文封面与中文题意保持一致。"
+    },
+    "study_mode": {
+      "type": "string",
+      "label": {
+        "zh": "学习方式",
+        "en": "Mode of study"
+      },
+      "setup": true,
+      "options": [
+        "unset",
+        "full_time",
+        "part_time"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "full_time": {
+          "zh": "全日制",
+          "en": "Full-time"
+        },
+        "part_time": {
+          "zh": "非全日制",
+          "en": "Part-time"
+        }
+      },
+      "default": "unset"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      }
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Confidentiality"
+      },
+      "options": [
+        "unset",
+        "public",
+        "internal",
+        "secret",
+        "confidential"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未填写",
+          "en": "Not specified"
+        },
+        "public": {
+          "zh": "公开",
+          "en": "Public"
+        },
+        "internal": {
+          "zh": "内部",
+          "en": "Internal"
+        },
+        "secret": {
+          "zh": "秘密",
+          "en": "Secret"
+        },
+        "confidential": {
+          "zh": "机密",
+          "en": "Confidential"
+        }
+      },
+      "default": "unset"
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      },
+      "setup": true
+    },
+    "supervisor_zh": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "导师英文名",
+        "en": "Supervisor in English"
+      }
+    },
+    "date_zh": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "终稿使用授予学位日期，中文。"
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文提交日期",
+        "en": "English submission date"
+      },
+      "description": "终稿使用授予学位日期，英文。"
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具声明",
+        "en": "AI statement"
+      },
+      "description": "自2027年春季授予学位起，终稿按实际情况选一份声明；匿名稿不显示。须由作者审核后亲笔签署，不自动签名或判断是否使用。",
+      "options": [
+        "unset",
+        "used",
+        "unused"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "used": {
+          "zh": "使用",
+          "en": "Used"
+        },
+        "unused": {
+          "zh": "未使用",
+          "en": "Not used"
+        }
+      },
+      "default": "unset"
+    },
+    "ai_tools": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具名称",
+        "en": "AI tools"
+      },
+      "description": "仅在选择「使用」时排入。按实际情况填写。"
+    },
+    "ai_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具用途",
+        "en": "AI uses"
+      },
+      "description": "仅在选择「使用」时排入。按实际情况填写。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "classification",
+      "confidentiality",
+      "supervisor_zh",
+      "supervisor_en",
+      "date_zh",
+      "date_en",
+      "ai_statement",
+      "ai_tools",
+      "ai_purpose"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

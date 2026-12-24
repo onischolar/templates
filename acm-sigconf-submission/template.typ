@@ -10,7 +10,7 @@
   let pts=if g("body_10pt")==true{10pt}else{9pt}
   let authors=if b{()}else{meta.authors}
   let names=authors.map(a=>a.name)
-  let units=authors.map(a=>a.at("affiliation",default:"")).dedup()
+  let units=authors.map(a=>a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")).dedup()
   let aif=if b{[Anonymous Author(s)]}else if g("running_authors")!=""{g("running_authors")}else if names.len()>2{[#names.first() et al.]}else{names.join(", ")}
   let tif=if g("running_title")==""{meta.title}else{g("running_title")}
   let hline=context if here().page()>1{
@@ -39,7 +39,7 @@
     else if units.len()>0{
       let cards=units.map(u=>align(center,block({
         set text(size:10pt)
-        let people=authors.filter(a=>a.at("affiliation",default:"")==u)
+        let people=authors.filter(a=>a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")==u)
         for a in people{text(a.name,size:12pt);linebreak()}
         if u!=""{u}
         for a in people{
@@ -100,7 +100,7 @@
   }
   run(slots.body)
   if not b and "acknowledgements" in slots{section([Acknowledgments],slots.acknowledgements)}
-  if slots.bib_entries.len()>0{section([References],render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
+  if slots.bibliography not in (none,[],[ ]){section([References],render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
   if "appendix" in slots{
     set heading(numbering:"A.1");counter(heading).update(0)
     slots.appendix

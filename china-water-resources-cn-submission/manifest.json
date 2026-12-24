@@ -33,16 +33,18 @@
     "author_units": {
       "type": "string",
       "label": {
-        "zh": "作者的完整单位（含省、市、邮编）；每行一作者，一人有多个单位用竖线｜分隔",
-        "en": "Full affiliations with location and postal code. One author per line; split multiple affiliations with ｜"
-      }
+        "zh": "作者单位",
+        "en": "Author affiliations"
+      },
+      "description": "作者的完整单位（含省、市、邮编）；每行一作者，一人有多个单位用竖线｜分隔"
     },
     "units_en": {
       "type": "string",
       "label": {
-        "zh": "英文单位（含城市、邮编、国家），按照中文单位去重编号每行对应一个",
-        "en": "English affiliations with city, postal code and country, one per numbered Chinese affiliation"
-      }
+        "zh": "英文单位",
+        "en": "English affiliations"
+      },
+      "description": "英文单位（含城市、邮编、国家），按照中文单位去重编号每行对应一个"
     },
     "funding": {
       "type": "string",
@@ -82,28 +84,45 @@
     "manuscript_no": {
       "type": "string",
       "label": {
-        "zh": "编辑部已分配的文章编号（未分配时留空）",
+        "zh": "稿件编号",
         "en": "Article number assigned by the editor, if available"
-      }
+      },
+      "description": "编辑部已分配的文章编号（未分配时留空）"
     },
     "contact": {
       "type": "string",
       "label": {
-        "zh": "第一作者或通信作者手机号、详细邮寄地址及邮编",
+        "zh": "联系人信息",
         "en": "Telephone and postal address of the first or corresponding author"
-      }
+      },
+      "description": "第一作者或通信作者手机号、详细邮寄地址及邮编"
     },
     "ai_use": {
       "type": "string",
       "label": {
-        "zh": "据实选择生成式人工智能工具使用声明（不要替作者选择）",
+        "zh": "AI 使用声明",
         "en": "Select the AI disclosure that accurately reflects the author’s use"
       },
       "options": [
         "未使用",
         "仅语言辅助",
         "辅助部分非核心文本"
-      ]
+      ],
+      "optionLabels": {
+        "未使用": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "仅语言辅助": {
+          "zh": "仅语言辅助",
+          "en": "Language assistance only"
+        },
+        "辅助部分非核心文本": {
+          "zh": "辅助部分非核心文本",
+          "en": "Assistance with some non-core text"
+        }
+      },
+      "description": "据实选择生成式人工智能工具使用声明（不要替作者选择）"
     }
   },
   "class": "article",

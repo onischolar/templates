@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -89,10 +90,10 @@
     }
     if has(get("data_availability")){band("Data Availability Statement");get("data_availability");parbreak()}
     let rr=slots.at("bib_entries",default:())
-    if rr.len()>0 or has(slots.at("bibliography",default:none)){
+    if slots.at("bibliography",default:none) not in (none,[]){
       band("References")
+      slots.at("bib_manual", default: none)
       if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:28pt,leading:lead,entry-spacing:lead)}
-      else{slots.bibliography}
     }
     context{
       let nn=query(<cwe-comment>)

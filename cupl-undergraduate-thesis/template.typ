@@ -1,4 +1,5 @@
 #import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
@@ -151,7 +152,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt)
+          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt);v(5pt,weak:false)
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1pt))
@@ -183,6 +184,7 @@
     new();heading([参考文献],numbering:none)
     set text(size:10.5pt)
     set par(first-line-indent:0pt,leading:5.5pt,spacing:3pt)
+    render-bib(slots.at("bib_manual", default: none),size:10.5pt,leading:5.5pt,entry-spacing:3pt)
     let es=slots.bib_entries
     let groups=if g("category_bib")==true{
       (("著作类",("book",)),("期刊论文类",("article-journal",)),("文集论文类",("chapter","paper-conference")),
@@ -198,12 +200,12 @@
         if e.target==none{row}else{[#row#label(e.target)]}
       }
     }
-  }
+  }else if slots.at("bibliography",default:none) not in (none,[],[ ]){new();heading([参考文献],numbering:none);render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:3pt)}
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
     new()
     heading([附　　录],numbering:none)
-    let ap=if xs.any(is-main-heading){xs}else{(heading([]),)+xs}
+    let ap=if xs.any(is-main-heading){xs}else{(heading(depth:1,[]),)+xs}
     let no=0
     for el in ap{
       if is-main-heading(el){

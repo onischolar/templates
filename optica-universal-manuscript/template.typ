@@ -4,14 +4,14 @@
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
   let authors=if meta.is_blind{()}else{meta.authors}
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(u=>u!="").dedup()
+  let au(a)={let raw=authors.map(b=>b.at("affiliation_list",default:())).flatten();a.at("affiliation_list",default:()).map(u=>{let key=u.at("name",default:"");let v=raw.find(x=>x.at("name",default:"")==key and x.at("name_en",default:"") not in ("",none));if v!=none{v.name_en}else{key}}).filter(v=>v not in ("",none)).dedup()}
+  let units=authors.map(au).flatten().dedup()
   let corresponding=authors.find(a=>a.name==get("corresponding_author"))
-  let rank(a)=units.position(u=>u==a.at("affiliation",default:""))
+  let ranks(a)=au(a).map(u=>str(units.position(v=>v==u)+1)).join(",")
   let color=rgb("#696969")
   let link-color=rgb("#2e2eb1")
   let name-list=authors.map(a=>{
-    let i=rank(a)
-    let n=if i!=none{str(i+1)}else{""}
+    let n=ranks(a)
     let s=if corresponding!=none and a.name==corresponding.name{text("*")}else{[]}
     [#smallcaps(a.name)#super([#n#if n!="" and s!=[]{[,]}#s])]
   })
@@ -41,8 +41,7 @@
     }
     for a in authors.filter(a=>a.at("email",default:"")!=""){
       let chosen=corresponding!=none and a.name==corresponding.name
-      let i=rank(a)
-      let marker=if chosen{"*"}else if i!=none{str(i+1)}else{""}
+      let marker=if chosen{"*"}else{ranks(a)}
       np(latin-serif,8pt,2pt,[#super(marker)#link("mailto:"+a.email,a.email)],style:"italic",fill:link-color)
     }
     if get("author_note")!=""{np(latin-serif,8pt,2pt,get("author_note"),style:"italic")}

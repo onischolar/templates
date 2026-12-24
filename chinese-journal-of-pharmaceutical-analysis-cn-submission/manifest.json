@@ -1,0 +1,136 @@
+{
+  "id": "chinese-journal-of-pharmaceutical-analysis-cn-submission",
+  "name": {
+    "zh": "《药物分析杂志》投稿稿",
+    "en": "Chinese Journal of Pharmaceutical Analysis Submission"
+  },
+  "description": {
+    "zh": "适用于《药物分析杂志》研究类和综述类中文论文投稿。",
+    "en": "For Chinese-language research and review submissions to Chinese Journal of Pharmaceutical Analysis."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A.csl",
+  "reference": {
+    "label": "《药物分析杂志》2026年官方研究类、综述类论文模板",
+    "url": "https://ywfx.nidc.org.cn/CN/column/column6.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "article_type": {
+      "type": "string",
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      },
+      "label": {
+        "zh": "论文类型",
+        "en": "Article type"
+      },
+      "description": "研究类采用结构式摘要，综述可采用描述性摘要。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名对应。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "如编辑部提供则填写。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "如编辑部提供则填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "如已分配则填写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "实际项目名称及编号。匿名稿隐藏。"
+    },
+    "author_contact": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者联系方式",
+        "en": "First author contact"
+      },
+      "description": "姓名、电话和电子邮箱。匿名稿隐藏。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者联系方式",
+        "en": "Corresponding author contact"
+      },
+      "description": "姓名、电话和电子邮箱，可填多人。匿名稿隐藏。"
+    },
+    "corresponding_indices": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者序号",
+        "en": "Corresponding author indices"
+      },
+      "description": "按作者列表顺序填写序号，多项用逗号分隔，例如1,3。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_contact",
+      "corresponding_bio",
+      "corresponding_indices"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

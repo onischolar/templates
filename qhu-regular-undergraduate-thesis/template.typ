@@ -121,9 +121,9 @@
       if head==none or head.func()!=table.header or t.children.any(h=>h.func()==table.hline){t}
       else{
         let n=head.children.len()
-        let cont=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){
+        let cont=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){block(width:100%,inset:(bottom:5pt),{
           align(right,[续表 #tag])
-        })
+        })})
         table(columns:t.columns,align:t.align,table.header(cont,table.hline(stroke:1.2pt),..head.children,
           table.hline(stroke:.6pt)),..t.children.slice(1),table.hline(stroke:1.2pt))
       }
@@ -146,7 +146,7 @@
     }
   }
   slots.body
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.at("bibliography",default:none) not in (none,[]){
     new();section([参考文献]);render-bib(slots.bibliography,size:12pt,leading:8pt,entry-spacing:8pt)
   }
   if not blind and "acknowledgements" in slots{new();section([致　谢]);slots.acknowledgements}

@@ -1,10 +1,11 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -52,10 +53,10 @@
   table.cell(colspan:2,align:left+horizon,fixed-row([拟变更题目],26.05pt)),table.cell(colspan:4,align:left+horizon,t(if pull("new_title")!="" {pull("new_title")}else{meta.title})),
   table.cell(colspan:6,breakable:true,block(width:100%,breakable:true)[
    #v(1pt)#t([申请变更题目理由：])
-   #parbreak()#slots.body
-   #if slots.bib_entries.len()>0 {block(sticky:true,[参考文献]);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt)}
-   #if "appendix" in slots {slots.appendix}
-   #v(97pt)#sig([学生（签字）：],223.6pt,288.9pt,11.4pt)#v(34.7pt)
+   #parbreak()#let reason={slots.body;
+   if (slots.bibliography not in (none,[])) {block(sticky:true,[参考文献]);render-bib(slots.at("bib_manual", default: none), leading: 6pt, entry-spacing: 6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt)}}
+   if "appendix" in slots {slots.appendix}}
+   #context{let used=measure(reason,width:434pt).height;reason;v(calc.max(8pt,97pt-used))}#sig([学生（签字）：],223.6pt,288.9pt,11.4pt)#v(34.7pt)
   ]),
   table.cell(colspan:6,breakable:true,opinion([指导教师意见：],"advisor_opinion",[指导教师（签字：）],244.6pt,7pt,15.3pt)),
   table.cell(colspan:6,breakable:true,opinion([教学系意见：],"department_opinion",[系主任（签字：）],259.6pt,3pt,8.0pt,step:14.0pt)),

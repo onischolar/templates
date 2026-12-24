@@ -27,7 +27,7 @@
     if query(target).any(x => x.outlined) { front(h, outline(title: none, target: target)) }
   }
   set document(title: meta.title, author: names)
-  set page(paper: "a4", margin: 28mm, numbering: "1", number-align: center + bottom, footer-descent: 0pt)
+  set page(paper: "a4", margin: 28mm, numbering: "1", number-align: center + bottom, footer-descent: 18pt)
   set text(font: latin-serif + zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
   set par(leading: if meta.at("double_spacing", default: false) { 12pt } else { 6pt }, spacing: 10pt)
   show quote.where(block: true): set par(leading: 0pt)

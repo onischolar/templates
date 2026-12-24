@@ -232,17 +232,22 @@
     }else{it}
   }
   let finish(t,c)={new();heading(t,numbering:none);c}
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{finish([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:8.5pt))}
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){finish([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:8.5pt))}
   if not blind and "acknowledgements" in slots{finish([致谢],slots.acknowledgements)}
   if "appendix" in slots{
     let a=0
     let sec=children(slots.appendix)
-    if not sec.any(x=>x.func()==heading and x.depth==1){
+    let root(x)=x.func()==heading and x.depth==1
+    let k=sec.position(root)
+    let prefix=if k==none{()}else{sec.slice(0,k)}
+    if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+    if k==none{
       new();a=1;app.update(a);reset();counter(heading).update((a,));heading([附录 A],numbering:none)
     }
-    for x in sec{
-      if x.func()==heading and x.depth==1{
+    for x in sec.slice(if k==none{0}else{k}){
+      if root(x){
         a+=1;new();app.update(a);reset();counter(heading).update((a,));heading([附录 #numbering("A",a)　#x.body],numbering:none)
+        if a==1{prefix.join()}
       }else if x.func()==heading{heading(x.body,level:x.depth,numbering:(..ns)=>numbering("A.1",..ns.pos()))}else{x}
     }
   }

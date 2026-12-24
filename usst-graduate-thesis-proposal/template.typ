@@ -71,7 +71,7 @@
     table(columns:(39mm,1fr),stroke:.5pt,inset:5pt,[起止日期],[课 题 阶 段 工 作 进 度],table.cell(colspan:2,boxtext("schedule")))
     v(11pt)
     label([六、主要参考文献（要求10篇以上，其中至少2篇国外资料）])
-    if has("bibliography") and slots.at("bib_entries",default:()).len()>0{render-bib(s("bibliography"),size:12pt,leading:6pt,entry-spacing:6pt)}
+    if slots.bibliography not in (none,[]){render-bib(s("bibliography"),size:12pt,leading:6pt,entry-spacing:6pt)}
     else{table(columns:(23mm,1fr),stroke:.5pt,inset:5pt,[序号],[参 考 文 献 名 称],table.cell(colspan:2,v(11mm)))}
   })
   if has("appendix"){pb();heading([附页],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

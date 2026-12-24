@@ -6,15 +6,15 @@
   let s(k)=slots.at(k,default:[])
   let m(k)=meta.at(k,default:"")
   let song=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
-  let kai=latin-serif+zh-kai
+  let hei=zh-strong
+  let kai=zh-kai
   let width=470.2pt
   set document(title:meta.title,author:people.map(a=>a.name),keywords:meta.keywords_list)
   set page(paper:"us-letter",margin:70.9pt,columns:2,header:none,footer:none,numbering:none)
   set columns(gutter:36pt)
   set text(font:song,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   set par(leading:5.1pt,spacing:5.1pt,first-line-indent:(amount:21pt,all:true),justify:true)
-  let units(a,key)=a.at(key,default:"").split(regex("\\s*[;；]\\s*")).filter(x=>x!="")
+  let units(a,key)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if key=="affiliation"{"name"}else{"name_en"},default:""))
   let all=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let corr=people.find(a=>a.at("corresponding",default:false)==true)
   let marked=corr!=none and corr!=people.first()
@@ -149,8 +149,9 @@
   slots.body
   if s("appendix")!=[]{s("appendix")}
   if not blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     block(sticky:true,above:9pt,below:4pt,text(font:hei,weight:"regular")[参考文献：#linebreak()#text(font:latin-serif,weight:"bold")[References:]])
+    {set text(size:9pt,top-edge:9pt);set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false);slots.at("bib_manual", default: none)}
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:4pt,{
         set text(size:9pt,top-edge:9pt)

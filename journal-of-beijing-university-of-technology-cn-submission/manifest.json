@@ -1,19 +1,102 @@
 {
- "id":"journal-of-beijing-university-of-technology-cn-submission",
- "name":{"zh":"《北京工业大学学报》中文投稿稿","en":"Journal of Beijing University of Technology Chinese Submission"},
- "description":{"zh":"适用于《北京工业大学学报》的中文论文投稿。","en":"For Chinese-language submissions to Journal of Beijing University of Technology."},
- "category":"journal","class":"article","lang":"zh-CN","citationStyle":"gb-t-7714-2025-numeric",
- "reference":{"label":"《北京工业大学学报》现行作者模板与征稿简则","url":"https://journal.bjut.edu.cn/bjgydxxb/xiazaizhongxin"},
- "slotOrder":["abstract","abstract-en","body","acknowledgements","bibliography","appendix"],
- "params":{
-  "title_en":{"type":"string","label":{"zh":"实际英文题名","en":"Actual English title"}},
-  "clc":{"type":"string","label":{"zh":"实际中图分类号","en":"Actual Chinese Library Classification code"}},
-  "document_code":{"type":"string","label":{"zh":"编辑部确认的文献标识码，未分配留空","en":"Actual document code assigned by the editor"}},
-  "article_id":{"type":"string","label":{"zh":"实际文章编号，未分配留空","en":"Actual article number assigned by the editor"}},
-  "received_date":{"type":"string","label":{"zh":"系统记录的实际收稿日期","en":"Actual date received as recorded by the submission system"}},
-  "funding":{"type":"string","label":{"zh":"实际基金项目名称及编号","en":"Actual project names and grant numbers"}},
-  "author_biography":{"type":"string","label":{"zh":"所有作者的真实简介，含姓名、出生年、性别、职称、学历、研究领域与邮箱","en":"Actual biographies of all authors with name, year of birth, gender, title, degree, research areas and email"}},
-  "ai_use":{"type":"string","label":{"zh":"如使用AI工具，填实际用途及介入程度","en":"Actual purpose and extent of AI assistance, if used"}}
- },
- "review":{"privateFields":["article_id","received_date","funding","author_biography"],"privateSlots":["acknowledgements","biography","declaration"]}
+  "id": "journal-of-beijing-university-of-technology-cn-submission",
+  "name": {
+    "zh": "《北京工业大学学报》中文投稿稿",
+    "en": "Journal of Beijing University of Technology Chinese Submission"
+  },
+  "description": {
+    "zh": "适用于《北京工业大学学报》的中文论文投稿。",
+    "en": "For Chinese-language submissions to Journal of Beijing University of Technology."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "《北京工业大学学报》现行作者模板与征稿简则",
+    "url": "https://journal.bjut.edu.cn/bjgydxxb/xiazaizhongxin"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "Actual English title"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Actual Chinese Library Classification code"
+      }
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "编辑部确认的文献标识码，未分配留空"
+    },
+    "article_id": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "实际文章编号，未分配留空"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "系统记录的实际收稿日期",
+        "en": "Actual date received as recorded by the submission system"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目名称及编号",
+        "en": "Actual project names and grant numbers"
+      }
+    },
+    "author_biography": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "所有作者的真实简介，含姓名、出生年、性别、职称、学历、研究领域与邮箱"
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用声明",
+        "en": "Actual purpose and extent of AI assistance, if used"
+      },
+      "description": "如使用AI工具，填实际用途及介入程度"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "article_id",
+      "received_date",
+      "funding",
+      "author_biography"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "declaration"
+    ]
+  }
 }

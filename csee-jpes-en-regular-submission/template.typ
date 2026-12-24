@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -125,12 +126,12 @@
     heading(level:1,numbering:none,[Acknowledgment])
     slots.acknowledgements
   }
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(level:1,numbering:none,[References])
     {
       set text(size:8pt,top-edge:8pt)
       set par(first-line-indent:0pt,justify:true,leading:1.2pt,spacing:1.2pt)
-      oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.8pt,entry-spacing:1.8pt)
+      ({render-bib((slots.at("bib_manual", default: none)), leading:1.8pt, entry-spacing:1.8pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.8pt,entry-spacing:1.8pt)}})
     }
   }
   if not blind and "biography" in slots {

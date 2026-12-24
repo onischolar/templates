@@ -20,16 +20,20 @@
     "doctoral": {
       "type": "boolean",
       "label": {
-        "zh": "博士学位论文（默认硕士）",
+        "zh": "博士学位论文",
         "en": "Doctoral dissertation (default: master’s thesis)"
-      }
+      },
+      "setup": true,
+      "description": "博士学位论文（默认硕士）"
     },
     "professional": {
       "type": "boolean",
       "label": {
-        "zh": "专业学位（默认学术学位）",
+        "zh": "专业学位封面",
         "en": "Professional degree (default: academic degree)"
-      }
+      },
+      "setup": true,
+      "description": "专业学位（默认学术学位）"
     },
     "same_level": {
       "type": "boolean",
@@ -43,7 +47,8 @@
       "label": {
         "zh": "英文论文题目",
         "en": "English thesis title"
-      }
+      },
+      "setup": true
     },
     "subtitle": {
       "type": "string",
@@ -71,7 +76,8 @@
       "label": {
         "zh": "研究生学号",
         "en": "Graduate student number"
-      }
+      },
+      "setup": true
     },
     "secret": {
       "type": "string",
@@ -85,7 +91,8 @@
       "label": {
         "zh": "指导教师姓名及专业技术职务",
         "en": "Supervisor name and academic title"
-      }
+      },
+      "setup": true
     },
     "coadvisor": {
       "type": "string",
@@ -99,28 +106,32 @@
       "label": {
         "zh": "专业名称",
         "en": "Discipline or professional field"
-      }
+      },
+      "setup": true
     },
     "research": {
       "type": "string",
       "label": {
         "zh": "研究方向",
         "en": "Research field"
-      }
+      },
+      "setup": true
     },
     "completed": {
       "type": "string",
       "label": {
         "zh": "论文完成年月",
         "en": "Completion year and month"
-      }
+      },
+      "setup": true
     },
     "defense_date": {
       "type": "string",
       "label": {
         "zh": "答辩日期",
         "en": "Defense date"
-      }
+      },
+      "setup": true
     },
     "defense_place": {
       "type": "string",
@@ -132,23 +143,28 @@
     "committee_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的答辩委员会页 PDF",
-        "en": "Signed defense committee page as PDF"
-      }
+        "zh": "答辩委员会页PDF",
+        "en": "Committee page PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "已签署的答辩委员会页 PDF。"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的独创声明与版权使用授权书 PDF",
-        "en": "Signed originality and copyright authorization page as PDF"
-      }
+        "zh": "声明PDF",
+        "en": "Declaration PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "已签署的独创声明与版权使用授权书 PDF。"
     },
     "toc_en": {
       "type": "string",
       "label": {
-        "zh": "英文目录：按正文和附录标题顺序填写英文译名，用竖线分隔",
-        "en": "English contents: enter heading translations in body and appendix order, separated by |"
-      }
+        "zh": "英文目录",
+        "en": "English contents"
+      },
+      "description": "英文目录：按正文和附录标题顺序填写英文译名，用竖线分隔"
     },
     "make_catalogs": {
       "type": "boolean",
@@ -167,16 +183,19 @@
     "committee": {
       "type": "string",
       "label": {
-        "zh": "答辩委员会：按主席、委员顺序，每人填姓名|职务|单位，各人用分号分开",
-        "en": "Defense committee: chair first, then members; enter Name|Title|Organization for each, separated by semicolons"
-      }
+        "zh": "委员会名单",
+        "en": "Committee"
+      },
+      "description": "答辩委员会：按主席、委员顺序，每人填姓名|职务|单位，各人用分号分开"
     },
     "english_manuscript": {
       "type": "boolean",
       "label": {
-        "zh": "用 Chapter、Fig.、Tab. 编排英文正文",
+        "zh": "英文正文编号",
         "en": "Number English text with Chapter, Fig., and Tab."
-      }
+      },
+      "setup": true,
+      "description": "用 Chapter、Fig.、Tab. 编排英文正文"
     }
   }
 }

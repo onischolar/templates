@@ -54,7 +54,7 @@
     frame({hd(lab);if has(k){s(k)}else if k=="research-plan"{s("body")}else{v(22mm)}})
     if k=="research-plan" and has(k){s("body")}
   }
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     hd([参考文献]);render-bib(s("bibliography"),size:12pt,leading:14pt,entry-spacing:14pt)
   }
   if has("appendix"){heading([附页],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

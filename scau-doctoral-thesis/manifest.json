@@ -22,35 +22,40 @@
       "label": {
         "zh": "学院全称",
         "en": "Full college name"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业全称",
         "en": "Full major name"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "指导教师姓名",
         "en": "Supervisor name"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "提交日期（年月日）",
         "en": "Submission date"
-      }
+      },
+      "setup": true
     },
     "author_en": {
       "type": "string",
@@ -62,32 +67,36 @@
     "affiliation_en": {
       "type": "string",
       "label": {
-        "zh": "英文单位（学院、学校、广州、邮编、中国）",
-        "en": "English affiliation with college, university, Guangzhou, postcode and China"
-      }
+        "zh": "英文单位",
+        "en": "Affiliation en"
+      },
+      "description": "（学院、学校、广州、邮编、中国）"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署原创性声明和使用授权声明 PDF",
-        "en": "Signed originality and authorization form PDF"
+        "zh": "独创声明和授权PDF",
+        "en": "Statement PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署原创性声明和使用授权声明 PDF"
     },
     "statement_pages": {
       "type": "number",
       "label": {
-        "zh": "已签署原创性声明和使用授权声明 PDF 页数",
-        "en": "Signed originality and authorization form PDF page count"
+        "zh": "声明PDF页数",
+        "en": "Statement pages"
       },
-      "default": 1
+      "default": 1,
+      "description": "已签署原创性声明和使用授权声明 PDF 页数"
     },
     "professional": {
       "type": "boolean",
       "label": {
         "zh": "使用专业学位封面的栏目",
         "en": "Use professional degree cover fields"
-      }
+      },
+      "setup": true
     },
     "spine": {
       "type": "boolean",
@@ -106,16 +115,18 @@
     "confidential": {
       "type": "string",
       "label": {
-        "zh": "已批准的密级（非涉密不填）",
-        "en": "Approved confidentiality level; leave empty for public theses"
-      }
+        "zh": "密级",
+        "en": "Classification"
+      },
+      "description": "已批准的密级，非涉密不填。"
     },
     "second_advisor": {
       "type": "string",
       "label": {
-        "zh": "第二指导教师姓名及职称（专业学位）",
+        "zh": "第二导师",
         "en": "Second supervisor name and title"
-      }
+      },
+      "description": "第二指导教师姓名及职称（专业学位）"
     },
     "chair": {
       "type": "string",
@@ -129,14 +140,16 @@
       "label": {
         "zh": "专业学位领域，无领域填无",
         "en": "Professional degree field, or none"
-      }
+      },
+      "setup": true
     },
     "review_subject": {
       "type": "string",
       "label": {
-        "zh": "匿名评阅封面的专业或学位类别，不含姓名单位",
-        "en": "Field or degree category for anonymous review, no names or affiliations"
-      }
+        "zh": "匿名专业或学位类别",
+        "en": "Review subject"
+      },
+      "description": "匿名评阅封面的专业或学位类别，不含姓名单位"
     },
     "review_field": {
       "type": "string",
@@ -148,9 +161,10 @@
     "review_research": {
       "type": "string",
       "label": {
-        "zh": "匿名评阅封面的研究方向，不含姓名单位",
-        "en": "Research area for anonymous review, no names or affiliations"
-      }
+        "zh": "匿名研究方向",
+        "en": "Review research"
+      },
+      "description": "匿名评阅封面的研究方向，不含姓名单位"
     },
     "review_number": {
       "type": "string",
@@ -169,10 +183,11 @@
     "doctoral_summary_pdf": {
       "type": "string",
       "label": {
-        "zh": "匿名博士简况表 PDF（已完成脱敏）",
-        "en": "Doctoral summary PDF with identifying data removed"
+        "zh": "匿名博士简况PDF",
+        "en": "Doctoral summary PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "匿名博士简况表 PDF（已完成脱敏）"
     },
     "doctoral_summary_pages": {
       "type": "number",

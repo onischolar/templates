@@ -159,7 +159,16 @@
       set math.equation(numbering: n => [(#seq(n))], supplement: [式])
       items.join()
     }
-    for node in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
+    let nodes=if doc.func()==[].func(){doc.children}else{(doc,)}
+    if appendix{
+      let first=nodes.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.at("outlined",default:true))
+      if first!=none and first>0{
+        let intro=nodes.slice(0,first)
+        let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()}
+        nodes=anchor+(nodes.at(first),)+intro+nodes.slice(first+1)
+      }
+    }
+    for node in nodes {
       if node.func() == heading and node.at("depth", default: 1) == 1 and node.at("outlined", default: true) {
         render(pending, ch)
         pending = ()

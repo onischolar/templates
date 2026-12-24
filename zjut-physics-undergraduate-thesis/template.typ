@@ -18,7 +18,7 @@
   let margin=if ug{(top:30mm,bottom:25mm,left:25mm,right:20mm)}else{(top:25.4mm,bottom:25.4mm,x:31.7mm)}
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let body=nodes(slots.body)
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
   let chapter(..xs)={
     let q=xs.pos();let i=q.last()
     if q.len()==1{[第#numbering("一",i)章]}else if q.len()==4{("" ,"⑴","⑵","⑶","⑷","⑸","⑹","⑺","⑻","⑼","⑽").at(i,default:[（#i）])}
@@ -211,7 +211,7 @@
           let q=numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))
           let (a,b)=split-text(f.caption.body)
           cen([表#q#h(2em)#a（续表）],n:10.5pt,w:"bold")
-          if b!=none{let (btext,unit)=split-text(b);cen([Table #q#h(2em)#btext (continued)],n:10.5pt,w:"bold");if unit!=none{align(right,text(unit,font:face,size:10.5pt))}}
+          if b!=none{let (btext,unit)=split-text(b);cen([Table #q#h(2em)#btext (continued)],n:10.5pt,w:"bold");if unit!=none{align(right,text(unit,font:face,size:10.5pt))}};v(5pt,weak:false)
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..first.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
@@ -226,6 +226,12 @@
   show footnote.entry:set par(first-line-indent:0pt)
   let reset()={counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
   let series(items,app:false)={
+    let i=if app{items.position(root)}else{none}
+    if i!=none and i>0{
+      let pre=items.slice(0,i)
+      let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+      items=anchor+(items.at(i),)+pre+items.slice(i+1)
+    }
     let n=0
     for x in items{
       if root(x){
@@ -241,9 +247,12 @@
       }
     }
   }
+  let has-note(x)=if x==none{false}else if x.func()==footnote{true}else if x.has("children"){x.children.any(has-note)}else if x.has("body") and x.func() not in (text,raw){has-note(x.body)}else{false}
+  let reserve=if has-note(slots.body) or has-note(slots.at("appendix",default:none)){12pt}else{0pt}
+  set page(margin:margin+(bottom:margin.bottom+reserve),footer-descent:(if ug{0mm}else{4mm})+reserve)
   series(body)
-  if slots.bib_entries.len()>0{title([参考文献],{
-    set text(size:10.5pt);oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:2em,leading:(10.5pt / 4),entry-spacing:0pt)
+  if slots.bibliography not in (none,[],[ ]){title([参考文献],{
+    set text(size:10.5pt);{slots.at("bib_manual",default:none);if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:2em,leading:(10.5pt / 4),entry-spacing:0pt)}}
   })}
   if "appendix" in slots{
     let r=nodes(slots.appendix);series(if r.any(root){r}else{(heading([]),)+r},app:true)
@@ -256,7 +265,40 @@
     title([学位论文数据集],{
       if "dataset" in slots{slots.dataset}else{
         set text(size:10.5pt)
-        let pairs=(("密级",g("confidentiality")),("中图分类号",g("classification")),("UDC",g("udc")),("论文资助",g("funding")),("学位授予单位名称",school),("学位授予单位代码","10337"),("学位类型",dtype),("学位级别",degree),("论文题名",meta.title),("关键词",meta.keywords_list.join("，")),("论文语种",g("thesis_language")),("并列题名",g("title_en")),("作者姓名",name),("学号",p("student_id")),("培养单位名称",department),("培养单位代码",g("department_code")),("培养单位地址",g("department_address")),("邮政编码",g("postcode")),("学科专业",major),("研究方向",g("research")),("学制",g("program_length")),("学位授予年",g("year")),("论文提交日期",g("date")),("导师姓名",p("advisor")),("职称",p("advisor_rank")),("评阅人",g("reviewers")),("答辩委员会主席",g("chair")),("答辩委员会成员",g("members")),("电子版论文提交格式",g("submission_media")),("电子版论文出版（发布）者",g("publisher")),("电子版论文出版（发布）地",g("publisher_place")),("版权声明",g("copyright")),("论文总页数",context {let end=query(<zjut-end>).at(0,default:none);str(if end==none{here().page()}else{end.location().page()})}))
+        let pairs=(
+          ("密级",g("confidentiality")),
+          ("中图分类号",g("classification")),
+          ("UDC",g("udc")),
+          ("论文资助",g("funding")),
+          ("学位授予单位名称",school),
+          ("学位授予单位代码","10337"),
+          ("学位类型",dtype),
+          ("学位级别",degree),
+          ("论文题名",meta.title),
+          ("关键词",meta.keywords_list.join("，")),
+          ("论文语种",g("thesis_language")),
+          ("并列题名",g("title_en")),
+          ("作者姓名",name),
+          ("学号",p("student_id")),
+          ("培养单位名称",department),
+          ("培养单位代码",g("department_code")),
+          ("培养单位地址",g("department_address")),
+          ("邮政编码",g("postcode")),
+          ("学科专业",major),
+          ("研究方向",g("research")),
+          ("学制",g("program_length")),
+          ("学位授予年",g("year")),
+          ("论文提交日期",g("date")),
+          ("导师姓名",p("advisor")),
+          ("职称",p("advisor_rank")),
+          ("评阅人",g("reviewers")),
+          ("答辩委员会主席",g("chair")),
+          ("答辩委员会成员",g("members")),
+          ("电子版论文提交格式",g("submission_media")),
+          ("电子版论文出版（发布）者",g("publisher")),
+          ("电子版论文出版（发布）地",g("publisher_place")),
+          ("版权声明",g("copyright")),
+          ("论文总页数",context {let end=query(<zjut-end>).at(0,default:none);str(if end==none{here().page()}else{end.location().page()})}))
         table(columns:(1.08fr,1.42fr,1.08fr,1.42fr),rows:auto,stroke:.5pt,align:left+horizon,..pairs.map(((k,v))=>([#k],[#v])).flatten())
       }
     })

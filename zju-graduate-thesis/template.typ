@@ -1,5 +1,5 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
-
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let professional = meta.at("professional",default:false)==true
@@ -15,11 +15,10 @@
   let margins = (x: 2.5cm, top: 3cm, bottom: 2.5cm)
   let double-sided = meta.at("double_sided", default: true)
   let serif=latin-serif+zh-serif
-  let fangsong=latin-serif+zh-fangsong
+  let fangsong=zh-fangsong
   let s(k)=slots.at(k,default:[])
   let g(k)=meta.at(k,default:"")
   let field(label, value) = if value != "" { block(width: 100%)[#label：#value] }
-
   set document(title: meta.title, author: names)
   set text(font: fangsong, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
   set par(justify: true, leading: 9.6pt, spacing: 9.6pt, first-line-indent: (amount: 2em, all: true))
@@ -73,7 +72,6 @@
       #v(0.55fr)
     ]
   }
-
   let section(title, content, outlined: true) = {
     pagebreak(weak: true)
     heading(numbering: none, outlined: outlined, title)
@@ -104,18 +102,16 @@
         let cont=table.cell(colspan:n,inset:0pt,context{
           if here().page()>f.location().page() and f.caption!=none{
             set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
-            align(center,text(font:serif,size:10.5pt,[表 #numbering(f.numbering,..f.caption.counter.at(f.location()))（续） #f.caption.body]))
-            v(4pt)
+            block(inset:(bottom:5pt),align(center,text(font:serif,size:10.5pt,[表 #numbering(f.numbering,..f.caption.counter.at(f.location()))（续） #f.caption.body])))
           }
         })
-        table(columns:t.columns,table.header(cont,..h.children),..t.children.slice(1))
+        table(columns:t.columns,rows:t.rows,inset:t.inset,align:t.align,stroke:none,table.header(cont,table.hline(stroke:.9pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.9pt))
       }
     }
     f
   }
   show footnote.entry: set text(size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 0.25em)
-
   let head(fixed: none,last:none) = context {
     let page-no = here().page()
     let headers = query(heading.where(level: 1)).filter(h => h.location().page() <= page-no)
@@ -139,7 +135,6 @@
       align(edge,text(font:serif,size:9pt,counter(page).display(num)))
     }
   }
-
   let bare(x)=page(paper:"a4",margin:margins,header:none,footer:none,numbering:none,x)
   let underline()=box(width:6em,stroke:(bottom:.5pt))[ ]
   let cn-title=meta.title
@@ -232,7 +227,6 @@
   set page(header: head(), footer: foot("1"))
   counter(page).update(1);[#metadata(none)<zju-main>]
   counter(heading).update(0)
-
   let chap(doc, appendix: false) = {
     set heading(numbering: (..v) => {
       let ns = v.pos()
@@ -248,7 +242,13 @@
       set math.equation(numbering: n => [(#seq(n))], supplement: [式])
       items.join()
     }
-    for node in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
+    let nodes=if doc.func()==[].func(){doc.children}else{(doc,)}
+    if appendix{
+      let first=nodes.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.at("outlined",default:true))
+      if first==none{pagebreak(weak:true);heading([附录 A],numbering:none);chapter=1}
+      else if first>0{let intro=nodes.slice(0,first);let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()};nodes=anchor+(nodes.at(first),)+intro+nodes.slice(first+1)}
+    }
+    for node in nodes {
       if node.func() == heading and node.at("depth", default: 1) == 1 and node.at("outlined", default: true) {
         render(pending, chapter)
         pending = ()
@@ -263,10 +263,11 @@
     render(pending, chapter)
   }
   chap(slots.body)
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     section([参考文献],{
       set text(size:10.5pt)
       set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
+      render-bib((slots.at("bib_manual", default: none)))
       for e in slots.bib_entries{block(width:100%,breakable:true,below:6pt,{
         if e.target!=none{[#metadata(none)#label(e.target)]}
         if e.label==none{e.body}else{grid(columns:(auto,1fr),column-gutter:.5em,e.label,e.body)}

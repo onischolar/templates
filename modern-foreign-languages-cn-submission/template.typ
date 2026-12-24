@@ -131,7 +131,7 @@
   }
  }
  if present(slot("appendix")){H[附录];slot("appendix")}
- if slots.bib_entries.len()>0{
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])){
   H[参考文献]
   set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
   set par(leading:6pt,spacing:6pt,first-line-indent:0pt,hanging-indent:2em)

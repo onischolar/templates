@@ -24,16 +24,26 @@
   set page(..p)
   set text(font:f,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(leading:11pt,spacing:11pt,justify:true,first-line-indent:0pt)
-  page(..p,margin:(x:90pt,top:72pt,bottom:33pt),{
+  page(..p,margin:(x:90pt,top:72pt,bottom:33pt),context{
     set par(leading:7pt,spacing:7pt,justify:false)
-    v(46pt);align(center,image("official-wordmark.png",width:324.1pt))
-    v(106pt);ctr([本科生毕业实习报告],size:36pt)
-    v(114pt)
-    align(center,block(width:308pt,grid(columns:(1fr,),row-gutter:13pt,
+    let info(w)=align(center,block(width:w,grid(columns:(1fr,),row-gutter:13pt,
       field([院　　系：],g("department")),field([专　　业：],g("major")),
       field([年　　级：],g("grade")),field([学　　号：],safe("student_id")),field([姓　　名：],n.join("、")),
-      field([实习单位（盖章）：],safe("placement")),field([实习时间：],if safe("intern_period")==""{[年　月　日至　年　月　日]}else{safe("intern_period")}))))
-    v(14pt);align(center,t(date,size:14pt))
+      field([实习单位（盖章）：],safe("placement")),field([实习时间：],if safe("intern_period")==""{[年 月 日至 年 月 日]}else{safe("intern_period")}))))
+    let cover(w,factor)={
+      v(46pt*factor);align(center,image("official-wordmark.png",width:324.1pt))
+      v(106pt*factor);ctr([本科生毕业实习报告],size:36pt)
+      v(114pt*factor);info(w)
+      v(14pt*factor);align(center,t(date,size:14pt))
+    }
+    let width=415.27pt
+    let available=736.89pt
+    let normal=measure(block(width:width,cover(308pt,1))).height
+    let w=if normal>available{width}else{308pt}
+    let current=measure(block(width:width,cover(w,1))).height
+    let fixed=measure(block(width:width,cover(w,0))).height
+    let factor=if current>available and current>fixed{calc.clamp((available-fixed)/(current-fixed),0,1)}else{1}
+    cover(w,factor)
   })
   if not meta.is_blind{
     blocktitle([毕业实习报告评分细则])
@@ -91,7 +101,7 @@
   part([四、实习感悟和收获],"reflection");part([五、总结],"conclusion")
   })
   if not meta.is_blind{v(26pt);sig([实习学生])}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography"){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:10pt,entry-spacing:10pt)
   }
   if has("appendix"){heading([附页],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

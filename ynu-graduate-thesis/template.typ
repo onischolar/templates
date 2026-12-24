@@ -190,15 +190,14 @@
   show table:set text(font:face,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,justify:false)
   show figure.where(kind:table):f=>context{
+    let token=("ynu-table-start",f.location())
     let i=query(figure.where(kind:table)).position(x=>x.location()==f.location()) + 1
-    show figure.caption:c=>{c; if extra("table_units",i)!=""{align(right,fmt([单位：#extra("table_units",i)],n:9pt,w:"regular"))}}
+    show figure.caption:c=>block(width:100%,sticky:true,{metadata(token);c; if extra("table_units",i)!=""{align(right,fmt([单位：#extra("table_units",i)],n:9pt,w:"regular"))}})
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let c=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none and f.numbering!=none{
-          centered([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular")
-        })
+        let c=table.cell(colspan:n,inset:0pt,context{let anchor=query(metadata).find(x=>x.value==token);if anchor!=none and here().page()>anchor.location().page() and f.caption!=none and f.numbering!=none{centered([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular");v(4pt)}})
         table(columns:(1fr,)*n,table.header(c,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
@@ -244,9 +243,11 @@
   if ug{tailnotes}
   let app()=if "appendix" in slots{
     let values=nodes(slots.appendix)
-    let i=0
-    if not values.any(ch1){new();sec([附录])}
-    for x in values{
+    let i=0;let k=values.position(ch1)
+    let prefix=if k!=none and k>0{values.slice(0,k)}else{()};let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func();if anchored{anchor}
+    if k==none{new();sec([附录])}
+    for x in (if k!=none{values.slice(k)}else{values}){
       if ch1(x){
         new();i+=1
         let h=sec([附录 #numbering("A",i)#h(.5em)#x.body])
@@ -254,6 +255,7 @@
         if tag==none{h}else{[#h#tag]}
         counter(heading).update((i,0))
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+        if i==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set figure(numbering:n=>"A-"+str(n));set math.equation(numbering:n=>"（A-"+str(n)+"）");q}}
       }else{
         let a=calc.max(i,1)
         if i>0{

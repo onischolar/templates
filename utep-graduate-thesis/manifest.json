@@ -1,0 +1,220 @@
+{
+  "id": "utep-graduate-thesis",
+  "name": {
+    "zh": "得克萨斯大学埃尔帕索分校硕博学位论文",
+    "en": "University of Texas at El Paso Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于得克萨斯大学埃尔帕索分校硕士及博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at the University of Texas at El Paso."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Texas at El Paso 2026 Thesis and Dissertation Guide",
+    "url": "https://www.utep.edu/graduate/future-students/td%20format_2026.pdf"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "major-heading-case": {
+      "type": "string",
+      "label": {
+        "zh": "章标题大小写",
+        "en": "Chapter heading case"
+      },
+      "options": [
+        "title-case",
+        "upper-case"
+      ],
+      "optionLabels": {
+        "title-case": {
+          "zh": "标题式",
+          "en": "Title case"
+        },
+        "upper-case": {
+          "zh": "全大写",
+          "en": "Uppercase"
+        }
+      },
+      "default": "title-case"
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false
+    },
+    "short-lists": {
+      "type": "boolean",
+      "label": {
+        "zh": "少量图表目录",
+        "en": "Short lists"
+      },
+      "default": false
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "prior-credentials": {
+      "type": "string",
+      "label": {
+        "zh": "既往学历",
+        "en": "Prior credentials"
+      },
+      "setup": true
+    },
+    "degree-month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Graduation month"
+      },
+      "description": "Use May, August, or December.",
+      "setup": true
+    },
+    "degree-year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Graduation year"
+      },
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Chair"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Separate committee names with semicolons.",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院长",
+        "en": "Dean"
+      },
+      "setup": true
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "preface": {
+      "type": "string",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      }
+    },
+    "references-title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "References title"
+      }
+    },
+    "glossary": {
+      "type": "string",
+      "label": {
+        "zh": "术语表",
+        "en": "Glossary"
+      }
+    },
+    "vita": {
+      "type": "string",
+      "label": {
+        "zh": "个人简历",
+        "en": "Vita"
+      }
+    },
+    "vita-email": {
+      "type": "string",
+      "label": {
+        "zh": "联系邮箱",
+        "en": "Contact email"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "prior-credentials",
+      "chair",
+      "committee",
+      "dean",
+      "dedication",
+      "preface",
+      "vita",
+      "vita-email"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -62,8 +62,7 @@
     }
     if refs.len()>0 or has(slots.at("bibliography",default:none)){
       band("References")
-      if refs.len()>0{oni-bib-default(mode:"hanging",entries:refs,hanging-indent:24pt,leading:lead,entry-spacing:lead)}
-      else{slots.bibliography}
+      (slots.at("bib_manual", default: none));if refs.len()>0{oni-bib-default(mode:"hanging",entries:refs,hanging-indent:24pt,leading:lead,entry-spacing:lead)}
     }
     context{
       let ns=query(<ice-exhibit>).filter(e=>has(e.value.caption))
@@ -81,7 +80,9 @@
   if part in ("figures","tables"){
     let b=slots.body
     let nn=if b.has("children"){b.children}else{(b,)}
-    show figure:f=>if (part=="tables")== ((f.kind==table or f.body.func()==table)){f}else{[]}
+    show figure:f=>if (part=="tables")== ((f.kind==table or f.body.func()==table)){
+      if part=="figures" { show grid:g=>block(breakable:false,sticky:true,g); f } else {f}
+    }else{[]}
     for x in nn{
       if x.has("child") or x.func()==figure{x;parbreak()}
       if x.func()==table and part=="tables"{x;parbreak()}
@@ -98,8 +99,13 @@
             let x=e.value
             let cap=if group{[Table #x.num. #x.caption]}else{[Figure #x.num. #x.caption]}
             if group and has(x.caption){block(width:100%,sticky:true,cap)}
-            x.body
-            if not group and has(x.caption){block(width:100%,cap)}
+            if group { set figure.caption(position:top);x.body } else {
+              show grid:g=>block(breakable:false,sticky:true,g)
+              let pieces=x.body.fields().at("children",default:(x.body,))
+              pieces.first()
+              if has(x.caption){block(width:100%,cap)}
+              if pieces.len()>1{set figure.caption(position:top);pieces.slice(1).join()}
+            }
             parbreak()
           }
         }

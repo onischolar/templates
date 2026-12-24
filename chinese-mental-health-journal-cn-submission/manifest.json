@@ -1,0 +1,147 @@
+{
+  "id": "chinese-mental-health-journal-cn-submission",
+  "name": {
+    "zh": "中国心理卫生杂志投稿论文",
+    "en": "Chinese Mental Health Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《中国心理卫生杂志》论著投稿，初稿和退修改稿可切换，含中英文结构式摘要。",
+    "en": "For Chinese Mental Health Journal research submissions, with initial and revised manuscript modes and bilingual structured abstracts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://www.zotero.org/styles/china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《中国心理卫生杂志》2026年12月1日官方稿约及投稿须知",
+    "url": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/zxws/media/web/2026/12/01/%E3%80%8A%E4%B8%AD%E5%9B%BD%E5%BF%83%E7%90%86%E5%8D%AB%E7%94%9F%E6%9D%82%E5%BF%97%E3%80%8B%E7%A8%BF%E7%BA%A6.pdf"
+  },
+  "params": {
+    "submission_stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Submission stage"
+      },
+      "description": "初稿独立作者信息页；退修改稿按正式发表体例排署名。",
+      "options": [
+        "initial",
+        "revised"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初稿",
+          "en": "Initial submission"
+        },
+        "revised": {
+          "zh": "退修改稿",
+          "en": "Revised manuscript"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写实际中图分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助项目、主要或首席研究者姓名和编号。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference override"
+      },
+      "description": "补录必要的网址或精确题录，每行引用键=完整条目，不含编号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及有效邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写联系作者姓名、通信地址、电话、手机及邮箱。"
+    },
+    "author_note": {
+      "type": "string",
+      "label": {
+        "zh": "作者附注",
+        "en": "Author note"
+      },
+      "description": "填写真实论文来源、会议或学位论文情况、作者其他信息、共同第一作者等。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "填写真实利益冲突声明。"
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理说明",
+        "en": "Ethics statement"
+      },
+      "description": "填写实际知情同意、伦理审批情况；匿名初稿勿包含识别身份的单位信息。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "contact",
+      "author_note",
+      "conflict"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-zh-objective",
+    "abstract-zh-methods",
+    "abstract-zh-results",
+    "abstract-zh-conclusions",
+    "abstract-en",
+    "abstract-en-objective",
+    "abstract-en-methods",
+    "abstract-en-results",
+    "abstract-en-conclusions",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures"
+  ]
+}

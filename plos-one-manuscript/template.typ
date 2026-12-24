@@ -6,7 +6,7 @@
   let sub=meta.at("plos_submission",default:false)
   let authors=if named {meta.authors} else {()}
   let names=authors.map(a=>a.name)
-  let places(a)=a.affiliation.split("; ").filter(x=>x!="")
+  let places(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(v=>v!="").dedup()
   let affs=authors.map(places).flatten().dedup()
   let dates=meta.at("revision_date",default:"")
   let abr=meta.at("short_title",default:"")

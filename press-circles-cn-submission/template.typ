@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -45,6 +46,12 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table): f => {
+   if f.caption != none { block(width:100%,sticky:true,below:f.gap,align(center,f.caption)) }
+   set align(center)
+   show block:set block(breakable:true)
+   f.body
+ }
  set figure.caption(separator:h(.5em))
  show figure.caption:set par(first-line-indent:0pt,justify:false)
  show figure.caption:set align(center)
@@ -91,11 +98,11 @@
      }
    }
  }
- if slots.bib_entries.len()>0 {
+ if (slots.bibliography not in (none,[])) {
    set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
    line(txt([参考文献],s:12pt,f:zh-sans),above:10pt,below:5pt,sticky:true)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+   render-bib((slots.at("bib_manual", default: none)));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
  }
 
  {

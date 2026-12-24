@@ -1,0 +1,141 @@
+{
+  "id": "american-university-graduate-thesis",
+  "name": {
+    "zh": "美国大学硕博学位论文",
+    "en": "American University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于华盛顿特区美国大学的硕士论文和博士论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for master's theses and doctoral dissertations at American University, Washington, D.C."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "American University Electronic Theses and Dissertations Style Guide and November 2023 Appendix A official samples",
+    "url": "https://www.american.edu/provost/ogps/graduate-studies/etd/etd-style-guide.cfm"
+  },
+  "slotOrder": [
+    "dedication",
+    "abstract",
+    "preface",
+    "foreword",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "default": "Dissertation",
+      "options": [
+        "Dissertation",
+        "Thesis"
+      ],
+      "optionLabels": {
+        "Dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "Thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "",
+      "description": "Official degree name as it appears on your diploma; e.g., Master of Arts or Doctor of Philosophy.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School or college"
+      },
+      "default": "",
+      "description": "Official title of your AU school or college, without the article the.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "default": "",
+      "description": "Exact discipline shown on your degree information.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "default": "",
+      "description": "Use the four-digit degree year, without month or day.",
+      "setup": true
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "default": "",
+      "description": "Enter the official name and title. Leave signature lines blank; replace with the genuinely signed page when required."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "default": "",
+      "description": "Enter one per line, in alphabetical order by surname; omit the chair and include each person's official title."
+    },
+    "copyright_page": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "setup": true,
+      "description": "Include if registering copyright through ProQuest; otherwise optional."
+    },
+    "bibliography_title": {
+      "type": "string",
+      "label": {
+        "zh": "书目标题",
+        "en": "Bibliography title"
+      },
+      "default": "References",
+      "description": "Use the label required by the approved discipline style. The preset is APA References; select your discipline's citation style in the app."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "committee_chair",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "id":"upc-east-masters-proposal-review",
+ "name":{"zh":"中国石油大学（华东）硕士学位论文开题报告与文献总结","en":"China University of Petroleum (East China) Master’s Thesis Proposal and Literature Review"},
+ "description":{"zh":"适用于中国石油大学（华东）学术、专业硕士学位论文开题报告与文献总结，不含开题评议表。","en":"For the academic and professional master’s thesis proposal and literature review at China University of Petroleum (East China), excluding the examiner appraisal form."},
+ "class":"article","category":"report","lang":"zh-CN","citationStyle":"gb-t-7714-2015-numeric",
+ "reference":{"label":"中国石油大学（华东）2026年研究生学位论文开题通知及学校原表","url":"https://computer.upc.edu.cn/_t1903/2026/1021/c21968a503731/page.htm"},
+ "params":{
+   "student_number":{"type":"string","label":{"zh":"学号","en":"Student number"}},
+   "subject":{"type":"string","label":{"zh":"学科专业","en":"Discipline"}},
+   "cohort":{"type":"string","label":{"zh":"年级","en":"Cohort"}},
+   "advisor":{"type":"string","label":{"zh":"指导教师","en":"Supervisor"}},
+   "report_date":{"type":"string","label":{"zh":"开题日期","en":"Proposal date"}},
+   "topic_type":{"type":"string","label":{"zh":"论文类型","en":"Thesis type"},"options":["applied","basic","comprehensive","academic-other","design","technical","development","management","survey","professional-other"],"optionLabels":{"applied":{"zh":"应用研究","en":"Applied research"},"basic":{"zh":"基础研究","en":"Basic research"},"comprehensive":{"zh":"综合研究","en":"Comprehensive research"},"academic-other":{"zh":"学术学位：其他","en":"Academic: Other"},"design":{"zh":"工程设计","en":"Engineering design"},"technical":{"zh":"技术研究","en":"Technical research"},"development":{"zh":"产品研发","en":"Product development"},"management":{"zh":"工程与项目管理","en":"Engineering and project management"},"survey":{"zh":"调研报告","en":"Survey report"},"professional-other":{"zh":"专业学位：其他","en":"Professional: Other"}}},
+   "topic_source":{"type":"string","label":{"zh":"题目来源","en":"Topic source"},"options":["enterprise","provincial","national","self"],"optionLabels":{"enterprise":{"zh":"企业项目","en":"Enterprise project"},"provincial":{"zh":"部（省）项目","en":"Ministry or provincial project"},"national":{"zh":"国家项目","en":"National project"},"self":{"zh":"自拟项目","en":"Self-proposed project"}}},
+   "body_spacing":{"type":"number","label":{"zh":"正文行距","en":"Body line spacing"},"description":"小四号宋体正文，按学校允许的1.25～1.5倍行距选择。","default":1.25,"min":1.25,"max":1.5,"step":0.25}
+ },
+ "review":{"privateFields":["student_number","subject","cohort","advisor","report_date"],"privateSlots":["acknowledgements"]},
+ "slotOrder":["body","literature-review","bibliography"]
+}

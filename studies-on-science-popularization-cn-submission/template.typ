@@ -1,5 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
 #let oni-template(meta:(:),slots:(:))={
  let named=not meta.is_blind
  let authors=if named {meta.authors}else{()}
@@ -88,9 +94,9 @@
  pagebreak(weak:true)
  slots.body
  if "appendix" in slots {line(txt([附录],s:14pt,f:zh-sans),sticky:true);slots.appendix}
- if slots.bib_entries.len()>0 {
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
    set par(first-line-indent:0pt,justify:false,leading:7.5pt,spacing:7.5pt)
    line(txt([参考文献],s:14pt,f:zh-sans),above:11pt,below:6pt,sticky:true)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+   manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries)
  }
 }

@@ -1,3 +1,5 @@
+#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #let oni-template(meta:(:),slots:(:))={
   let get(k,d:"")=meta.at(k,default:d)
@@ -70,6 +72,7 @@
     show figure.caption:c=>block(sticky:c.kind == table,width:100%,strong([#if c.numbering!=none{[#c.supplement #c.counter.display(c.numbering). ]}#c.body]))
     set table(stroke:(x:none,y:.45pt),inset:(x:5pt,y:3pt))
     set math.equation(numbering:"(1)",number-align:right)
+    let is-art(x)=(x.func()==figure and x.kind in (image,table)) or repr(x).starts-with("styled(child: context()")
     let comments=counter("author-comments")
     set footnote(numbering:"1")
     {
@@ -82,16 +85,17 @@
     }
     let rest=slots.body
     let nodes=if rest.has("children"){rest.children}else{(rest,)}
-    for x in nodes{if x.func()!=figure{x}}
+    for x in nodes{if not is-art(x){x}}
     }
     let rr=slots.at("bib_entries",default:())
-    if rr.len()>0 or has(slots.at("bibliography",default:none)){
+    if slots.bibliography not in (none,[]){
       band("References")
       let extras=(:)
       for item in get("reference_originals").split("\n"){
         let line=item.split("|")
         if line.len()>1 and has(line.first()){extras.insert(line.first(),line.slice(1).join("|"))}
       }
+      {set par(hanging-indent:.5in);slots.at("bib_manual", default: none)}
       if rr.len()>0{
         set par(hanging-indent:.5in)
         for e in rr{
@@ -102,7 +106,7 @@
             if has(tr){linebreak();tr}
           })
         }
-      }else{slots.bibliography}
+      }
     }
     context{
       let nn=query(<cwe-comment>)
@@ -114,11 +118,11 @@
         }
       }
     }
+    let rest=slots.body
+    let tail=(if rest.has("children"){rest.children}else{(rest,)}).filter(is-art)
+    if tail.len()>0{pagebreak(weak:true);for x in tail{x}}
     if has(slots.at("appendix",default:none)){slots.appendix}
     let dai=get("ai_declaration")
     if has(dai){band("Declaration on the Use of Artificial Intelligence");dai;parbreak()}
-    let rest=slots.body
-    let tail=(if rest.has("children"){rest.children}else{(rest,)}).filter(x=>x.func()==figure)
-    if tail.len()>0{pagebreak(weak:true);for x in tail{x}}
   }
 }

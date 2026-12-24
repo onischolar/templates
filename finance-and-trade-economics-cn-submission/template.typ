@@ -26,11 +26,12 @@
     title()
     v(pitch)
     set par(first-line-indent: 0pt, justify: false, leading: 4pt, spacing: 4pt)
-    let affiliations = authors.map(a => a.at("affiliation", default: "")).filter(u => u != "").dedup()
+    let au(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(v=>v not in ("",none)).dedup()
+    let affiliations=authors.map(au).flatten().dedup()
     if affiliations.len() > 1 {
       let names = authors.map(a => {
-        let unit = a.at("affiliation", default: "")
-        [#a.name#if unit != "" { super(str(affiliations.position(x => x == unit) + 1)) }]
+        let ids=au(a).map(u=>str(affiliations.position(x=>x==u)+1))
+        [#a.name#if ids.len()>0{super(ids.join(","))}]
       })
       print-field([作者：], names.join([，]))
     } else { print-field([作者：], authors.map(a => a.name).join("，")) }
@@ -118,7 +119,7 @@
   show figure.where(kind: image): set block(above: pitch, below: pitch)
   show figure.where(kind: table): set block(above: pitch, below: pitch, breakable: true)
   run(slots.body)
-  if slots.bib_entries.len() > 0 {
+  if slots.bibliography not in (none,[]){
     block(above: 2 * pitch, sticky: true, text(font: hei, size: 7.5pt)[参考文献])
     set par(justify: false)
     render-bib(slots.bibliography, size: 7.5pt, leading: 2pt, entry-spacing: 2pt, hanging-indent: 0pt)

@@ -1,0 +1,110 @@
+{
+  "id": "journal-of-historical-science-cn-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "《史学月刊》投稿稿",
+    "en": "Journal of Historical Science Submission"
+  },
+  "description": {
+    "zh": "适用于《史学月刊》中文专题研究及史学评论投稿。",
+    "en": "For Chinese research and historical review manuscripts submitted to Journal of Historical Science."
+  },
+  "reference": {
+    "label": "河南大学《史学月刊》官网2018年第7期注释规范与现挂敬告作者、2025年第5期正式样刊",
+    "url": "https://sxyk.henu.edu.cn/info/1017/1904.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%96%E7%95%8C%E5%8E%86%E5%8F%B2/%E4%B8%96%E7%95%8C%E5%8E%86%E5%8F%B2.csl",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写正式基金项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者姓名、学位职称及单位、城市和邮编，匿名稿隐藏。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact information"
+      },
+      "description": "填写通讯地址、邮编、电话和电子邮件，匿名稿隐藏。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名审稿",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "专题论文、史学评论使用本页下注体例；匿名稿不含作者身份。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      }
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ]
+}

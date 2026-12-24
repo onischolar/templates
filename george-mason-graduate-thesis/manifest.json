@@ -1,0 +1,146 @@
+{
+  "id": "george-mason-graduate-thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "乔治梅森大学硕博学位论文",
+    "en": "George Mason University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于乔治梅森大学传统章节式硕士与博士学位论文，由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for traditional chapter-based theses and dissertations at George Mason University."
+  },
+  "reference": {
+    "label": "George Mason UDTS All New Accessible Traditional Word Template, December 2026",
+    "url": "https://udts.gmu.edu/udts-templates/"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Thesis"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业季和年份",
+        "en": "Graduation semester and year"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既有学位",
+        "en": "Previous degrees"
+      },
+      "description": "Enter degree and school/year lines as shown in the university title-page template."
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Director"
+      },
+      "setup": true
+    },
+    "director_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "导师所属机构",
+        "en": "Director affiliation"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "签字页委员会",
+        "en": "Committee"
+      },
+      "description": "Enter the correct signature-sheet committee details, one row per person. Use the signed official sheet when required.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Leave blank to omit the copyright page."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "disclaimer",
+    "ai-disclosure",
+    "prior-publications",
+    "equations",
+    "abbreviations",
+    "symbols",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "previous_degrees",
+      "director",
+      "director_affiliation",
+      "committee",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

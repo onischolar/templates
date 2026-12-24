@@ -28,10 +28,11 @@
     "degree": {
       "type": "string",
       "label": {
-        "zh": "学士学位全称（如工学学士）",
-        "en": "Full Bachelor’s degree name"
+        "zh": "申请学位",
+        "en": "Degree"
       },
-      "setup": true
+      "setup": true,
+      "description": "填写学士学位全称，如工学学士。"
     },
     "discipline": {
       "type": "string",
@@ -60,10 +61,11 @@
     "supervisor": {
       "type": "string",
       "label": {
-        "zh": "指导教师姓名及职称（含校外导师）",
-        "en": "Supervisor name and title, including external supervisor"
+        "zh": "指导教师",
+        "en": "Supervisor"
       },
-      "setup": true
+      "setup": true,
+      "description": "填写姓名及职称，含校外导师。"
     },
     "supervisor_org": {
       "type": "string",
@@ -103,12 +105,49 @@
         "en": "Discipline layout"
       },
       "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "setup": true
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位（英文）",
+        "en": "School (English)"
+      }
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师（英文）",
+        "en": "Supervisor (English)"
+      }
+    },
+    "supervisor_org_en": {
+      "type": "string",
+      "label": {
+        "zh": "教师单位（英文）",
+        "en": "Supervisor affiliation (English)"
+      }
     }
   },
   "review": {
     "privateSlots": [
       "acknowledgements",
       "declaration"
+    ],
+    "privateFields": [
+      "college_en",
+      "supervisor_en",
+      "supervisor_org_en",
+      "student_code",
+      "college",
+      "supervisor_org"
     ]
   },
   "slotOrder": [

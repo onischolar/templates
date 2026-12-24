@@ -223,7 +223,12 @@
   })
   let series(xs,app:false)={
     let i=0
-    for x in xs{
+    let k=if app{xs.position(root)}else{none}
+    let prefix=if k!=none and k>0{xs.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
+    for x in (if k!=none{xs.slice(k)}else{xs}){
       if root(x){
         if not app{new()}
         i+=1
@@ -232,6 +237,7 @@
           let h=heading([附录#numbering("A",i)　#x.body],level:1,numbering:none)
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
+          if i==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set figure(numbering:k=>numbering("A.1",1,k));set math.equation(numbering:k=>[（#numbering("A.1",1,k)）]);q}}
         }else{x}
       }else{
         let j=calc.max(i,1)

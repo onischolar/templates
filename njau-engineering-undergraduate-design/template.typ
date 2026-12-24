@@ -10,7 +10,7 @@
   let author=ns.join("、")
   let eng=true
   let chapter(..xs)=if xs.pos().len()==1{[第#numbering("一",xs.pos().first())章]}else{numbering("1.1",..xs.pos())}
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let split-caption(c)={
     let before=[];let after=none
@@ -32,7 +32,8 @@
     let start=query(<njau-body>).at(0,default:none)
     if start!=none and loc.page()>=start.location().page(){"1"}else{"I"}
   }
-  let folio=context cen(counter(page).display(stamp(here())),n:9pt)
+  let blank(p)=query(<njau-before-recto>).zip(query(<njau-after-recto>)).any(((a,b))=>a.location().page() < p and p < b.location().page())
+  let folio=context if not blank(here().page()){cen(counter(page).display(stamp(here())),n:9pt)}
   show:oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
@@ -67,7 +68,7 @@
     align(if l==1{center}else{left},block(above:6pt,below:8pt,sticky:true,it))
   }
   let new()=pagebreak(weak:true)
-  let recto()=pagebreak(weak:true,to:"odd")
+  let recto()={[#metadata(none)<njau-before-recto>];pagebreak(weak:true,to:"odd");[#metadata(none)<njau-after-recto>]}
   let title(t,c,listed:true)={new();heading(t,numbering:none,outlined:listed);c}
   let kw(tag,x,sep,f,gap)=if x.len()>0{
     v(gap);block({set par(first-line-indent:0pt,justify:false);text(tag,font:f,size:14pt,weight:"bold");x.join(sep)})
@@ -81,7 +82,7 @@
         #it.body()#h(.35em)#box(width:1fr,it.fill)#h(.35em)#context numbering(stamp(it.element.location()),..counter(page).at(it.element.location()))
       ]))
       outline(title:none,depth:3,indent:2em)
-      new()
+      if not eng{new()}
     }
   }
   let cn-abstract()={
@@ -135,7 +136,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,font:zh-sans,w:"bold")
+          block(width:100%,inset:(bottom:5pt),cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,font:zh-sans,w:"bold"))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -184,8 +185,16 @@
   }
   if "appendix" in slots{
     new();let xs=nodes(slots.appendix)
-    if not xs.any(root){heading([附录],numbering:none)}
-    series(xs,app:true)
+    let k=xs.position(root)
+    if k==none{heading([附录],numbering:none);series(xs,app:true)}
+    else{
+      let xs=if k>0{
+        let pre=xs.slice(0,k)
+        let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+        anchor+(xs.at(k),)+pre+xs.slice(k+1)
+      }else{xs}
+      series(xs,app:true)
+    }
   }
   if not anonymous{
     if "publications" in slots{title([相关的学术成果目录],slots.publications)}

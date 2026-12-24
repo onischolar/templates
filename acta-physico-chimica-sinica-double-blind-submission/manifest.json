@@ -20,25 +20,63 @@
     "mode": {
       "type": "string",
       "label": {
-        "zh": "review 导出匿名正文；final 导出具名核对稿",
-        "en": "review for anonymous manuscript; final for a named preview"
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
       },
-      "default": "review"
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名核对",
+          "en": "Named preview"
+        }
+      },
+      "description": "软件匿名开关优先；具名核对或独立作者信息页须关闭匿名。",
+      "setup": true
     },
     "output_part": {
       "type": "string",
       "label": {
-        "zh": "article 为正文，author 为独立作者信息页（请同时选具名），supporting 为独立辅助材料",
-        "en": "article for the manuscript; author for the standalone title page (use named mode); supporting for supporting material"
+        "zh": "导出部分",
+        "en": "Export part"
       },
-      "default": "article"
+      "default": "article",
+      "description": "选择导出正文、独立作者信息页或辅助材料。作者信息页须关闭匿名；匿名时只导出不含身份的标题页。",
+      "options": [
+        "article",
+        "author",
+        "supporting"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "正文",
+          "en": "Manuscript"
+        },
+        "author": {
+          "zh": "作者信息页",
+          "en": "Author information page"
+        },
+        "supporting": {
+          "zh": "辅助材料",
+          "en": "Supporting information"
+        }
+      },
+      "setup": true
     },
     "title_zh": {
       "type": "string",
       "label": {
-        "zh": "正文为英文时填中文题名；中文正文使用文稿标题",
-        "en": "Chinese title for an English-language manuscript"
-      }
+        "zh": "中文题名",
+        "en": "Chinese title"
+      },
+      "description": "正文为英文时填中文题名；中文正文使用文稿标题"
     },
     "corresponding": {
       "type": "string",
@@ -57,9 +95,10 @@
     "affiliations_en": {
       "type": "string",
       "label": {
-        "zh": "英文单位全称，按中文单位首次出现顺序用分号分隔",
-        "en": "Official English affiliations in first-appearance order, separated by semicolons"
-      }
+        "zh": "英文单位",
+        "en": "Affiliations en"
+      },
+      "description": "全称，按中文单位首次出现顺序用分号分隔"
     },
     "funding": {
       "type": "string",
@@ -78,9 +117,10 @@
     "keywords_zh": {
       "type": "string",
       "label": {
-        "zh": "英文正文配套中文关键词，用分号分隔",
-        "en": "Chinese keywords for an English-language manuscript, separated by semicolons"
-      }
+        "zh": "中文关键词",
+        "en": "Keywords zh"
+      },
+      "description": "英文正文配套中文关键词，用分号分隔"
     }
   },
   "review": {

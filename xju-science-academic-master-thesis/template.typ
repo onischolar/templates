@@ -110,9 +110,9 @@
     show table:t=>{
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let row=table.cell(colspan:h.children.len(),inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none{
+        let row=table.cell(colspan:h.children.len(),inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none{block(width:100%,inset:(bottom:5pt),{
           align(center,text([表 #numbering(fg.numbering,..counter(own(table)).at(fg.location()))（续）　#fg.caption.body],size:11pt))
-        })
+        })})
         table(columns:t.columns,table.header(row,table.hline(stroke:1pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1pt))
       }else{t}
     }
@@ -130,11 +130,16 @@
       for x in body.slice(k,parts.at(i + 1,default:body.len())){x}
     }
   }
-  if slots.bib_entries.len()>0{next();end([参考文献]);render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:5.5pt)}
+  if slots.bibliography not in (none,[]){next();end([参考文献]);render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:5.5pt)}
   if "appendix" in slots{
     let a=kids(slots.appendix);let i=0
-    let multi=a.any(ch)
-    if not multi{next();app-index.step();reset();end([附录 A]);counter(heading).update((1,))}
+    let pos=a.position(ch)
+    if pos!=none{
+      let last=a.slice(0,pos).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and a.at(last).func()==(context []).func(){last}else{pos}
+      a=a.slice(at,pos)+(a.at(pos),)+a.slice(0,at)+a.slice(pos+1)
+    }
+    if pos==none{next();app-index.step();reset();end([附录 A]);counter(heading).update((1,))}
     for k in a{
       if ch(k){i+=1;next();app-index.step();reset();end([附录 #numbering("A",i)　#k.body]);counter(heading).update((i,))}
       else{set heading(numbering:"A.1");k}

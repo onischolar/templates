@@ -13,7 +13,7 @@
   let sheet=(paper:"a4",margin:(left:30mm,right:28mm,top:33mm,bottom:33mm))
   let cn(n)=numbering("一",n)
   let chapter(..xs)=if xs.pos().len()==1{[第#cn(xs.pos().first())章]}else{numbering("1.1",..xs.pos())}
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let new()=pagebreak(weak:true)
   let cen(body,n:12pt,font:face,w:"regular")=align(center,{
@@ -48,9 +48,8 @@
       ("指导教师",named("advisor")),
       ..(if named("coadvisor")!=""{(("联合指导教师",named("coadvisor")),)}else{()}),
       ..(if prof and named("industry_advisor")!=""{(("行业导师",named("industry_advisor")),)}else{()}))
-    align(center,grid(columns:(28mm,80mm),row-gutter:8pt,align:left+horizon,
-      ..rows.map(((a,b))=>(text(a,size:16pt),
-        block(width:100%,inset:(bottom:3pt),stroke:(bottom:.45pt),cen(b,n:16pt)))).flatten()))
+    pad(left:81pt,grid(columns:(126pt,1fr),row-gutter:8pt,align:left+top,
+      ..rows.map(((a,b))=>(text(a,size:16pt),text(b,size:16pt))).flatten()))
     v(1fr)
     if not blind{cen(school,n:22pt,font:zh-kai,w:"bold");v(9pt);cen([研究生院　#g("college")],n:14pt)}
     v(9pt);cen(g("date"),n:14pt)
@@ -138,7 +137,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt)
+          block(width:100%,inset:(bottom:5pt),cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -158,6 +157,15 @@
   }
   let series(items,appendix:false)={
     let n=0
+    let k=items.position(root)
+    let items=if appendix{
+      if k==none{(heading([]),)+items}
+      else if k>0{
+        let pre=items.slice(0,k)
+        let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+        anchor+(items.at(k),)+pre+items.slice(k+1)
+      }else{items}
+    }else{items}
     for x in items{
       if root(x){
         new();reset();n+=1
@@ -187,6 +195,6 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},appendix:true)
+    series(xs,appendix:true)
   }
 }

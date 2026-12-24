@@ -46,7 +46,7 @@
     align(left,{
       set par(first-line-indent:0pt)
       for a in authors {
-        let u=a.at("affiliation",default:"")
+        let u=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup().join("; ")
         let m=a.at("email",default:"")
         block(below:5pt)[#a.name#if u!="" {linebreak();text(size:10pt,u)}#if m!="" {linebreak();text(size:9pt,link("mailto:"+m,m))}]
       }
@@ -67,7 +67,7 @@
     part("funding",[Funding])
     part("competing-interests",[Competing Interests])
   }
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:10pt,leading:5pt,entry-spacing:5pt)
   }

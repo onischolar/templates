@@ -45,49 +45,57 @@
       "label": {
         "zh": "封面的提交月份及年份（英文）",
         "en": "Submission month and year for the title page"
-      }
+      },
+      "setup": true
     },
     "programme": {
       "type": "string",
       "label": {
         "zh": "学位课程名称（英文）",
         "en": "Official programme name"
-      }
+      },
+      "setup": true
     },
     "department": {
       "type": "string",
       "label": {
         "zh": "院系或学位课程办公室名称（英文）",
         "en": "Department, division or programme office"
-      }
+      },
+      "setup": true
     },
     "authorization_date": {
       "type": "string",
       "label": {
-        "zh": "授权页日期（如 18 December 2026）",
-        "en": "Date on the authorization page (e.g. 18 December 2026)"
-      }
+        "zh": "授权页日期",
+        "en": "Authorization date"
+      },
+      "description": "Date on the authorization page (e.g. 18 December 2026)"
     },
     "signature_date": {
       "type": "string",
       "label": {
-        "zh": "签字页日期（如 18 December 2026）",
-        "en": "Date on the signature page (e.g. 18 December 2026)"
-      }
+        "zh": "签字页日期",
+        "en": "Signature date"
+      },
+      "description": "Date on the signature page (e.g. 18 December 2026)"
     },
     "supervisors": {
       "type": "string",
       "label": {
-        "zh": "每行填写一位导师姓名；签名留空由本人签署",
-        "en": "One supervisor name per line; signatures must be added by the signatories"
-      }
+        "zh": "导师姓名",
+        "en": "Supervisors"
+      },
+      "setup": true,
+      "description": "One supervisor name per line; signatures must be added by the signatories"
     },
     "department_head": {
       "type": "string",
       "label": {
         "zh": "系主任或课程主任的姓名",
         "en": "Department head or programme director name"
-      }
+      },
+      "setup": true
     },
     "list_figures": {
       "type": "boolean",
@@ -125,14 +133,16 @@
           "zh": "30毫米",
           "en": "30 mm"
         }
-      }
+      },
+      "setup": true
     },
     "major_section_pages": {
       "type": "boolean",
       "label": {
-        "zh": "用 Section 标示正文最高层级（默认标为 Chapter）",
-        "en": "Label top-level divisions as sections rather than chapters"
-      }
+        "zh": "正文最高层级",
+        "en": "Main heading level"
+      },
+      "description": "Label top-level divisions as sections rather than chapters"
     }
   },
   "review": {

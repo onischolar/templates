@@ -9,11 +9,9 @@
   let cnmt=if corresponding!=none {corresponding.at("email",default:"")} else {""}
   let get(k) = meta.at(k, default: "")
   let authorval(a, k) = a.at(k, default: "")
-  let institutions = authors.map(a => authorval(a,"affiliation")).filter(a=>a!="").dedup()
-  let affiliation(a) = {
-    let value = authorval(a,"affiliation")
-    if value != "" { institutions.position(x=>x==value) }
-  }
+  let units(a)=a.at("affiliation_list",default:())
+  let institutions=authors.map(a=>units(a).map(u=>u.name)).flatten().dedup()
+  let affiliation(a)=units(a).map(u=>institutions.position(x=>x==u.name)).filter(i=>i!=none).map(i=>str(i+1)).join(",")
   let people(en: false) = {
     let namekey=if en {"name_en"} else {"name"}
     let affkey=if en {"affiliation_en"} else {"affiliation"}
@@ -22,12 +20,13 @@
       align(center,text(size:11pt,parts.map(a => {
         let n=affiliation(a)
         let name=a.at(namekey)
-        let author=[#name#super(if n!=none and institutions.len()>1 {str(n+1)})]
+        let author=[#name#super(if n!="" and institutions.len()>1 {n})]
         if name.clusters().len()<=32 {box(author)} else {author}
       }).join(if en {", "} else {"，"})))
       let addresses=institutions.enumerate().map(((i,inst))=>{
-        let a=authors.find(a=>authorval(a,"affiliation")==inst and authorval(a,affkey)!="")
-        if a!=none { if institutions.len()>1 {[#(i+1). #a.at(affkey)]}else{a.at(affkey)} }
+        let u=authors.map(a=>units(a)).flatten().find(u=>u.name==inst)
+        let n=if en{let v=u.at("name_en",default:"");if v in (none,""){inst}else{v}}else{inst}
+        if institutions.len()>1 {[#(i+1). #n]}else{n}
       }).filter(x=>x!=none)
       if addresses.len()>0 {align(center,text(size:8pt,[(#addresses.join(if en {"; "} else {"；"}))]))}
     }
@@ -69,7 +68,7 @@
     let parts=if f.body.func()==[].func(){f.body.children}else{()}
     if f.caption!=none and parts.len()==2 and parts.first().func()==table {
       let n=context f.caption.counter.display(f.caption.numbering)
-      block(breakable:true,{
+      let rendered=block(breakable:true,{
         f.caption
         // The standard figure contributes its translation and note separately.
         {show align: _=>[];show block: it=>if it.body.func()!=align {
@@ -82,6 +81,7 @@
         parts.first()
         {show block: it=>if it.body.func()==align {it};parts.last()}
       })
+      if f.scope=="parent" and f.placement!=none{place(top,scope:"parent",float:true,clearance:6pt,rendered)}else{rendered}
     }else{f}
   }
   show figure.caption: set text(size:9pt,weight:"bold")

@@ -163,7 +163,7 @@
       let row=t.children.at(0,default:none)
       if row!=none and row.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let r=table.cell(colspan:row.children.len(),inset:0pt,context if here().page() > f.location().page() and f.caption!=none{
-          cen([表 #number(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:10.5pt,f:face,w:"regular")
+          block(above:0pt,below:0pt,inset:(bottom:6pt),cen([表 #number(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:10.5pt,f:face,w:"regular"))
         })
         table(columns:t.columns,table.header(r,table.hline(stroke:1.5pt),..row.children,table.hline(stroke:.6pt)),
           ..t.children.slice(1),table.hline(stroke:1.5pt))
@@ -202,7 +202,7 @@
   if slots.bibliography!=none{
     new();title([参考文献])
     let b=slots.at("bib_entries",default:())
-    let refs=if b.len()==0{slots.bibliography}else{oni-bib-default(entries:b.map(e=>{
+    let refs=(slots.at("bib_manual", default: none))+if b.len()==0{[]}else{oni-bib-default(entries:b.map(e=>{
       if e.label!=none{e.label=[［#e.label］]};e
     }))}
     render-bib(refs,size:10.5pt,leading:5.25pt)

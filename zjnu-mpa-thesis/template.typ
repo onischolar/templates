@@ -174,15 +174,23 @@
   }
   if "appendix" in slots {
     let xs=nodes(slots.appendix)
-    let n=0
-    if not xs.any(is-root){n+=1;app(n,[])}
-    for x in xs { if is-root(x){n+=1;app(n,x.body)}else{x} }
+    let starts=xs.enumerate().filter(p=>is-root(p.last())).map(p=>p.first())
+    if starts.len()==0{app(1,[]);xs.join()}
+    else{
+      for (i,k) in starts.enumerate(){
+        let prefix=if i==0{xs.slice(0,k)}else{()}
+        let last=prefix.last(default:none)
+        let anchored=last!=none and last.func()==(context {}).func()
+        if anchored{last}
+        app(i+1,xs.at(k).body)
+        (if anchored{prefix.slice(0,-1)}else{prefix}).join()
+        xs.slice(k+1,starts.at(i+1,default:xs.len())).join()
+      }
+    }
   }
   if not blind {
-    if "publications" in slots or "abstract" in slots {
-      pagebreak(weak:true);chapter([攻读学位期间取得的研究成果])
-      if "publications" in slots{slots.publications}
-    }
+    pagebreak(weak:true);chapter([攻读学位期间取得的研究成果])
+    if "publications" in slots{slots.publications}
     if "acknowledgements" in slots {pagebreak(weak:true);chapter([致谢]);slots.acknowledgements}
     if g("signed_forms")!=""{
       for (i,name) in ([浙江师范大学学位论文诚信承诺书],[浙江师范大学学位论文独创性声明]).enumerate(){

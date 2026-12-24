@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -33,7 +34,7 @@
   let d=x.at("depth",default:1)
   panel([#if x.numbering!=none {counter(heading).display(x.numbering);h(.45em)}#x.body],s:if d==1 {14pt}else{12pt},f:if d<=2 {zh-sans}else{zh-serif},w:if d<=2 {"bold"}else{"regular"},above:8pt,below:5pt,sticky:true)
  }
- set table(stroke:none,inset:(x:4pt,y:3pt))
+ set table(stroke:(_,y)=>(top:if y==0{.9pt},bottom:if y==0{.5pt}),inset:(x:4pt,y:3pt))
  show table:set text(font:zh-serif,size:10.5pt,top-edge:10.5pt)
  show table:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
  show figure.where(kind:image):set figure(supplement:[图])
@@ -57,11 +58,11 @@
  if meta.keywords_list.len()>0 {row([关键词：],meta.keywords_list.join("；"),f:zh-kai)}
  v(6pt)
  slots.body
- if slots.bib_entries.len()>0 {
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
   set text(font:zh-serif,size:10.5pt,top-edge:10.5pt)
   set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   panel([参考文献],s:12pt,f:zh-sans,w:"bold",above:9pt,below:5pt,sticky:true)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+  ({render-bib(slots.at("bib_manual",default:none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}})
  }
  let et=val("title_en")
  let ae=slots.at("abstract-en",default:none)

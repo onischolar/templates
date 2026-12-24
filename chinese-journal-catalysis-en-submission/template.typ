@@ -9,23 +9,31 @@
   let has(k)=k in slots
   let bar(s,c)=block(below:4pt,breakable:true,{strong(s);h(.4em);c})
   let names(zh:false,affiliations:true)={
-    let name-key=if zh{"name_zh"}else{"name"}
-    let unit-key=if zh{"affiliation_zh"}else{"affiliation"}
-    let rows=authors.filter(a=>a.at(name-key,default:"")!="")
-    let units=rows.map(a=>a.at(unit-key,default:"")).filter(u=>u!="").dedup()
+    let display-name(a)=if zh{
+      let v=a.at("name_zh",default:"")
+      if v!=""{v}else if a.name.match(regex("[\\p{Han}]"))!=none{a.name}else{""}
+    }else{if a.at("name_en",default:"")!=""{a.name_en}else{a.name}}
+    let au-units(a)=a.affiliation_list.map(u=>u.name).filter(u=>u!="").dedup()
+    let units=authors.map(au-units).flatten().dedup()
+    let registry=authors.map(a=>a.affiliation_list).flatten()
+    let shown(u)=if zh{u}else{
+      let v=registry.find(a=>a.name==u and a.at("name_en",default:"")!="")
+      if v==none{u}else{v.name_en}
+    }
+    let rows=authors.filter(a=>display-name(a)!="")
     if rows.len()>0{
       block(below:5pt,rows.map(a=>{
-        let unit=a.at(unit-key,default:"")
+        let marks=au-units(a).map(u=>str(units.position(x=>x==u)+1)).join(",")
         let contact=get(if zh{"corresponding_author_zh"}else{"corresponding_author"})
-        a.at(name-key)
-        if affiliations and unit!="" and units.len()>1{super(str(units.position(u=>u==unit)+1))}
-        if affiliations and contact!="" and a.at(name-key)==contact{super("*")}
+        display-name(a)
+        if affiliations and marks!="" and units.len()>1{super(marks)}
+        if affiliations and contact!="" and display-name(a)==contact{super("*")}
       }).join(if zh{[，]}else{[, ]}))
       if affiliations{
         for (i,u) in units.enumerate(){
           block(below:3pt,text(style:"italic",{
             if units.len()>1{super(str(i+1));h(.45em)}
-            u
+            shown(u)
           }))
         }
       }
@@ -77,7 +85,7 @@
   for (key,label) in (("conclusions","Conclusions"),("nomenclature","Nomenclature"),("acknowledgements","Acknowledgments")){
     if has(key) and (key!="acknowledgements" or not blind){heading(numbering:none,label);slots.at(key)}
   }
-  if slots.bib_entries.len()>0{heading(numbering:none)[References];render-bib(slots.bibliography)}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){heading(numbering:none)[References];render-bib(slots.bibliography)}
   if has("graphical-abstract"){
     heading(numbering:none)[Graphical Abstract]
     block(sticky:true,strong(meta.title))

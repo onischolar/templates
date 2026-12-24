@@ -48,7 +48,7 @@
   for (k,a) in (("introduction",[序言]),("company",[实习单位介绍]),("internship-period",[实习时间]),("location",[实习地点]),("body",if ("introduction","company","internship-period","location","reflection").any(has){[实习内容与过程]}else{none}),("reflection",[心得体会与收获])){
     if has(k){if a!=none{heading(a)};s(k)}
   }
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:8pt,entry-spacing:8pt)
   }
   if has("appendix"){heading([附录],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

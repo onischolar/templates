@@ -8,10 +8,10 @@
   let has(k) = slots.at(k,default:[]) != []
   let serif = (..latin-serif,..zh-serif)
   let sans = (..latin-sans,..zh-sans)
-  let fs = (..latin-serif,..zh-fangsong)
+  let fs = zh-fangsong
   let plain(c) = if c.has("text") { c.text } else if c.has("children") { c.children.map(plain).join() } else if c.has("body") { plain(c.body) } else { "" }
   let split(v) = if v == "" or v == none { () } else { v.split(regex("\\s*[；;]\\s*")).filter(x => x!="") }
-  let au(a,k) = split(a.at(k,default:""))
+  let au(a,k) = a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>if k=="affiliation_en" and u.at("name_en",default:"")!=""{u.name_en}else{u.name})
   let units = authors.map(a => au(a,"affiliation")).flatten().dedup()
   let first = authors.first(default:(:)).at("name",default:"")
   let raw-title = if get("running_title") != "" { get("running_title") } else { meta.title }
@@ -196,7 +196,7 @@
     slots.body
   }
   if not blind and has("acknowledgements"){labeled([致谢],slots.acknowledgements,10.5pt,font:fs,ind:21pt)}
-  if has("bibliography") {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     heading(numbering:none,[References])
     show link:it=>it.body
     show block:b=>[#linebreak()#b.body]

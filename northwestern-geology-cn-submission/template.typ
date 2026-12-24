@@ -3,7 +3,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -85,6 +85,12 @@
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table): f => {
+   if f.caption != none { block(width:100%,sticky:true,below:f.gap,align(center,f.caption)) }
+   set align(center)
+   show block:set block(breakable:true)
+   f.body
+ }
  show figure.caption:x=>context {
   let idx=x.counter.get().at(0,default:1)
   let tab=x.kind==table
@@ -139,7 +145,7 @@
  if not meta.is_blind and p(s("acknowledgements")){
   block(above:9pt,{set text(font:zh-kai);[致谢：#s("acknowledgements")]})
  }
- if slots.bib_entries.len()>0{
+ if slots.bibliography not in (none,[]){
   block(sticky:true,above:8pt,below:6pt,gtext([参考文献（References）：],14pt,zh-sans,weight:"bold"))
   set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:g,spacing:g,justify:false)
@@ -150,6 +156,7 @@
     if x.len()>1 and p(x.first()){refs.insert(x.first(),x.slice(1).join("="))}
    }
   }
+  (slots.at("bib_manual", default: none))
   for e in slots.bib_entries{
    let tr=if e.lang=="zh" and e.key!=""{refs.at(e.key,default:none)}
    block(width:100%,below:g,{

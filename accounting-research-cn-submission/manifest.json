@@ -1,17 +1,83 @@
 {
   "id": "accounting-research-cn-submission",
-  "name":{"zh":"《会计研究》投稿稿","en":"Accounting Research Submission"},
-  "description":{"zh":"适用于《会计研究》的中文论文投稿。","en":"For Chinese-language submissions to Accounting Research."},
-  "class":"article",
-  "category":"journal",
-  "lang":"zh-CN",
-  "reference":{"label":"中国会计学会《会计研究》投稿须知","url":"https://www.asc.net.cn/AccountingResearch/MagazineProfile.aspx?type=tgzn"},
-  "citationStyle":"https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%BC%9A%E8%AE%A1%E7%A0%94%E7%A9%B6/%E4%BC%9A%E8%AE%A1%E7%A0%94%E7%A9%B6.csl",
-  "params":{
-    "mode":{"type":"string","default":"review","label":{"zh":"投稿保持 review（匿名），个人核对可填 final（具名）","en":"Use review for anonymous submission; final is a named preview only"}},
-    "subtitle":{"type":"string","label":{"zh":"中文副标题（选填，无需加破折号）","en":"Optional Chinese subtitle without a leading dash"}},
-    "subtitle_en":{"type":"string","label":{"zh":"英文副标题（选填，无需加破折号）","en":"Optional English subtitle without a leading dash"}}
+  "name": {
+    "zh": "《会计研究》投稿稿",
+    "en": "Accounting Research Submission"
   },
-  "review":{"privateFields":["funding","funding_en"],"privateSlots":["acknowledgements","biography","author-note","author-contact","declaration","publications"]},
-  "slotOrder":["abstract","body","appendix","acknowledgements","bibliography","abstract-en"]
+  "description": {
+    "zh": "适用于《会计研究》的中文论文投稿。",
+    "en": "For Chinese-language submissions to Accounting Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "中国会计学会《会计研究》投稿须知",
+    "url": "https://www.asc.net.cn/AccountingResearch/MagazineProfile.aspx?type=tgzn"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%BC%9A%E8%AE%A1%E7%A0%94%E7%A9%B6/%E4%BC%9A%E8%AE%A1%E7%A0%94%E7%A9%B6.csl",
+  "params": {
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "label": {
+        "zh": "投稿模式",
+        "en": "Submission mode"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名核对稿",
+          "en": "Named preview"
+        }
+      },
+      "description": "默认匿名投稿；匿名审稿开关显式设置时优先于本选项。",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Optional Chinese subtitle without a leading dash"
+      },
+      "description": "选填，无需加破折号"
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "Optional English subtitle without a leading dash"
+      },
+      "description": "选填，无需加破折号"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-note",
+      "author-contact",
+      "declaration",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ]
 }

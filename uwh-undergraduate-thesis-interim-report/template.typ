@@ -8,7 +8,7 @@
   let n=if meta.is_blind{()}else{meta.authors.map(a=>a.name)}
   let safe(k)=if meta.is_blind{""}else{g(k)}
   let sf=(..latin-serif,..zh-serif)
-  let hf=(..latin-serif,..zh-sans)
+  let hf=zh-strong
   let paper=(paper:"a4",margin:(x:77pt,y:72pt),header:none,footer:none)
   let tx(x,size:14pt,font:sf,b:false)=text(x,size:size,font:font,weight:if b{"bold"}else{"regular"})
   let label(c)=block(sticky:true,above:0pt,below:4pt,tx(c))
@@ -39,15 +39,15 @@
     span(job([一、毕业设计（论文）选题情况],"topic-status",61pt)),
     span(job([二、开题以来所做的具体工作和取得的进展或成果],"body",70pt)),
     span(job([三、下一步主要任务及进度安排],"schedule",73pt)),
-    ..(if not meta.is_blind{(span({
-      job([四、指导教师意见],"supervisor-opinion",86pt)
+    ..(if not meta.is_blind{(span(block(width:100%,breakable:has("supervisor-opinion"),{
+      job([四、指导教师意见],"supervisor-opinion",if has("supervisor-opinion"){86pt}else{54pt})
       block(width:100%,breakable:false,[
         #align(right,[指导教师签字：　　　　　])
         #v(4pt)
         #align(right,[年　 月　 日　])
       ])
-    }),)}else{()}))
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+    })),)}else{()}))
+  if slots.bibliography not in (none,[]){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:11pt,leading:6pt,entry-spacing:6pt)
   }
   if has("appendix"){heading([附页],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

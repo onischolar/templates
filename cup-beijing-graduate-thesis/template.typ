@@ -14,7 +14,7 @@
   let degree=if doc{"博士"}else{"硕士"}
   let thesis-type=if grad{degree+(if pro{"专业"}else{""})+"学位论文"}else if g("design",default:false){"本科生毕业设计"}else{"本科生毕业论文"}
   let geo=(paper:"a4",margin:30mm)
-  let face=if grad{latin-serif+zh-serif}else{latin-sans+zh-serif}
+  let face=if grad{latin-serif+zh-serif}else{latin-sans.slice(0, 3) + zh-serif}
   let mid(c,n:15pt,f:zh-sans,w:"bold")=align(center,{
     set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
     text(font:f,size:n,top-edge:n,weight:w,c)
@@ -147,7 +147,7 @@
       if f.numbering!=none and h!=none and h.func()==table.header and not t.children.any(c=>c.func()==table.hline){
         let cc=context if here().page()>f.location().page(){
           let n=counter(figure.where(kind:table)).at(f.location()).first()
-          mid([表 #numbering(f.numbering,n)（续）],n:10.5pt,f:face,w:"regular")
+          block(width:100%,inset:(bottom:5pt),mid([表 #numbering(f.numbering,n)（续）],n:10.5pt,f:face,w:"regular"))
         }
         table(columns:t.columns,align:t.align,stroke:none,
           table.header(table.cell(colspan:t.columns.len(),inset:0pt,cc),table.hline(stroke:1pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1pt))

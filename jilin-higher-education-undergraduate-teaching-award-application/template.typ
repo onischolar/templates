@@ -150,7 +150,7 @@
    c([成果起止时间],h:33pt),c([起始：#m("started")　实践检验期：#m("practice") 年#linebreak()完成：#m("finished")],n:4,h:33pt,a:left))
  marginbox([1. 成果简介及主要解决的教学问题（对成果内容概述并阐明其主要解决的教学问题，不超过1000字）],{
    if has(s("body")){s("body")}
-   if slots.bib_entries.len()>0 {oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+   if slots.at("bibliography",default:none) not in (none,[],[ ]) {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0 {oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}
  },385pt)
  br()
  marginbox([2. 成果解决教学问题的方法（具体指出成果解决问题所采用的方法，思路要清晰，不超过1000字）],s("solution"),616pt)

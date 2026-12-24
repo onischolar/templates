@@ -1,28 +1,30 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let blind=meta.is_blind
   let aa=if blind{()}else{meta.authors}
-  let uu=aa.map(a=>a.at("affiliation",default:"")).filter(a=>a!="").dedup()
+  let membership(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup()
+  let uu=aa.map(membership).flatten().dedup()
+  let english-unit(u)=aa.map(a=>a.at("affiliation_list",default:())).flatten().filter(v=>v.at("name",default:"")==u).map(v=>v.at("name_en",default:"")).find(v=>v!="")
   let en-names=meta.at("authors_en",default:"").split("\n")
   let en-units=meta.at("affiliations_en",default:"").split("\n")
   let cn=latin-serif+zh-serif
-  let heading-face=latin-serif+zh-sans
-  let mid(x,n:10.5pt,w:"regular")=block(width:100%,{
+  let heading-face=zh-strong
+  let mid(x,n:10.5pt,w:"regular",sticky:false)=block(width:100%,sticky:sticky,{
     set par(first-line-indent:0pt,justify:false,leading:n*.5,spacing:n*.5)
     align(center,text(x,font:cn,size:n,weight:w,top-edge:1em,bottom-edge:0pt))
   })
   let names(en:false)=aa.enumerate().map(((i,a))=>{
-    let name=if en{en-names.at(i,default:"")}else{a.name}
-    let aff=a.at("affiliation",default:"")
-    let n=if uu.len()>1 and aff!=""{str(uu.position(x=>x==aff)+1)}else{""}
+    let explicit=en-names.at(i,default:"");let name=if en{if explicit!=""{explicit}else{a.at("name_en",default:"")}}else{a.name}
+    let n=if uu.len()>1{membership(a).map(v=>str(uu.position(x=>x==v)+1)).join(",")}else{""}
     let mark=n+(if a.at("corresponding",default:false){"*"}else{""})
     if name==""{[]}else{[#name#if mark!=""{super(mark)}]}
   }).filter(x=>x!=[]).join([, ])
   let units(en:false)={for (i,u) in uu.enumerate(){
-    let s=if en{en-units.at(i,default:"")}else{u}
-    if s!=""{mid([#if uu.len()>1{[#(i+1). ]}#s])}
+    let e=en-units.at(i,default:"");let alt=english-unit(u);let s=if en{if e!=""{e}else if alt!=none{alt}else{""}}else{u}
+    if s!=""{mid([#if uu.len()>1{[#(i+1). ]}#s],sticky:en)}
   }}
   let abstract(c,keys,eng:false)={ 
     set par(justify:true,first-line-indent:0pt)
@@ -79,10 +81,11 @@
   slots.body
   if not blind and "acknowledgements" in slots{heading([致谢],numbering:none);slots.acknowledgements}
   let bibliography=slots.at("bib_entries",default:())
-  if bibliography.len()>0{
+  if bibliography.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
     heading([参考文献],numbering:none)
     let pairs=meta.at("reference_translation",default:"").split("\n").map(x=>x.split("｜")).filter(x=>x.len()==2)
     set text(size:9pt)
+    {set par(first-line-indent:0pt,leading:2.5pt,spacing:2.5pt);slots.at("bib_manual", default: none)}
     oni-bib-default(entries:bibliography.map(e=>{
       let x=pairs.find(q=>q.first()==e.key)
       if e.lang=="zh" and x!=none and x.last()!=""{e.insert("body",[#e.body#linebreak()#text(x.last(),font:latin-serif)])}
@@ -102,8 +105,8 @@
     ("Results and Discussions","abstract_results"),("Conclusions","abstract_conclusions"))
   if en!="" or "abstract-en" in slots or meta.keywords_en_list.len()>0 or parts.any(x=>meta.at(x.last(),default:"")!=""){
     v(10pt)
-    if en!=""{mid(en,n:14pt,w:"bold")}
-    if names(en:true)!=[]{mid(names(en:true));units(en:true)}
+    if en!=""{mid(en,n:14pt,w:"bold",sticky:true)}
+    if names(en:true)!=[]{mid(names(en:true),sticky:true);units(en:true)}
     if "abstract-en" in slots{abstract(slots.at("abstract-en"),meta.keywords_en_list,eng:true)}
     else{
       set par(first-line-indent:0pt)

@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -93,13 +94,11 @@
  slots.body
  if has(s("appendix")) {s("appendix")}
  if named and has(s("acknowledgements")) {field("致谢：",s("acknowledgements"))}
- if slots-bib.len()>0 {
+ if slots.bibliography not in (none,[]) {
   set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
-  block(breakable:false,above:8pt,{
-   block(below:6pt,tx([参考文献],face:zh-sans,bold:true))
-   oni-bib-default(mode:"hanging",entries:slots-bib.slice(0,1),leading:5pt,entry-spacing:5pt,hanging-indent:20pt)
-  })
-  if slots-bib.len()>1 {oni-bib-default(mode:"hanging",entries:slots-bib.slice(1),leading:5pt,entry-spacing:5pt,hanging-indent:20pt)}
+  block(sticky:true,above:8pt,below:6pt,tx([参考文献],face:zh-sans,bold:true))
+  {set par(first-line-indent:0pt);slots.at("bib_manual",default:none)}
+  if slots-bib.len()>0 {oni-bib-default(mode:"hanging",entries:slots-bib,leading:5pt,entry-spacing:5pt,hanging-indent:20pt)}
  }
  if has(f("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0 {
   v(10pt)

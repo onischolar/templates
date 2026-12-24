@@ -59,7 +59,7 @@
       [4.与预期计划和目标比较，说明完成情况及存在的问题。];parbreak()
       slots.body
       context {let used=measure(block(width:410pt,slots.body)).height;if used < 380pt {v(380pt-used)}}
-      if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+      if (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}
       if not blind {block(breakable:false,{v(32pt);pad(left:174pt,[项目负责人（签章）：#linebreak()#u])})}
     })
   })

@@ -7,7 +7,7 @@
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
   let bodyfont=(..zh-serif,..latin-serif)
-  let sheet=(paper:"a4",margin:(top:28mm,bottom:16mm,left:34mm,right:20mm))
+  let sheet=(paper:"a4",margin:(top:28mm,bottom:17mm,left:34mm,right:20mm))
   let tx(x,n:12pt,f:bodyfont,b:false)=text(x,font:f,size:n,weight:if b{"bold"}else{"regular"})
   let head(x,f:zh-sans)=align(center,block(width:100%,above:0pt,below:18pt,sticky:true,tx(x,n:16pt,f:f,b:true)))
   let end()=pagebreak(weak:true)
@@ -52,7 +52,9 @@
       else{tx(line,n:if n==1{14pt}else{12pt},b:true)})
   }
   let short=if g("short_title")==""{meta.title}else{g("short_title")}
-  set page(..sheet,header-ascent:4mm,footer-descent:0pt,header:context {
+  let has-note(x)=if x==none{false}else if x.func()==footnote{true}else if x.has("children"){x.children.any(has-note)}else if x.has("body") and x.func() not in (text,raw){has-note(x.body)}else{false}
+  let reserve=if has-note(slots.body) or has-note(slots.at("appendix",default:none)){24pt}else{0pt}
+  set page(..sheet,margin:sheet.margin+(bottom:17mm+reserve),header-ascent:4mm,footer-descent:-8.05pt+reserve,header:context {
     set par(first-line-indent:0pt)
     let stem=[上海工程技术大学毕业设计（论文）]
     block(width:100%,inset:(bottom:2pt),stroke:(bottom:1.5pt),grid(columns:(230pt,1fr),align:(left+bottom,right+bottom),tx(stem,n:14pt),tx(short,n:9pt)))

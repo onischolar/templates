@@ -12,9 +12,11 @@
   let unit-rows=pv("author_units").split("\n")
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    if v!=""{v.split("｜").filter(s=>s!="")}else{a.affiliation_list.map(u=>u.name).filter(x=>x!="").dedup()}
   })
   let units=rows.flatten().dedup()
+  let orgs=aa.map(a=>a.affiliation_list).flatten()
+  let english-unit(u)={let a=orgs.find(x=>x.name==u and x.at("name_en",default:"")!="");if a==none{""}else{a.name_en}}
   let en-auth=pv("authors_en").split("\n")
   let en-units=pv("units_en").split("\n")
   let people(en:false)=aa.enumerate().map(((i,a))=>{
@@ -24,7 +26,8 @@
   }).filter(x=>x!=[]).join(if en{[, ]}else{[，]})
   let affiliations(en:false)={
     let data=units.enumerate().map(((i,u))=>{
-      let v=if en{en-units.at(i,default:"")}else{u}
+      let supplied=en-units.at(i,default:"")
+      let v=if en{if supplied!=""{supplied}else{english-unit(u)}}else{u}
       if v==""{[]}else if units.len()>1{[#(i + 1). #v]}else{[#v]}
     }).filter(x=>x!=[])
     if data.len()>0{[(#data.join(if en{[; ]}else{[；]}))]}else{[]}
@@ -56,7 +59,7 @@
     if tags.len()>0{row(tags.map(((k,t))=>[#t#g(k)]).join(h(.6em)),size:9pt,step:13.5pt)}
     if g("title_en")!=""{v(6pt);row(g("title_en"),size:14pt,step:20pt,font:ens,w:"bold",centred:true)}
     if pv("authors_en")!=""{row(people(en:true),size:10.5pt,step:14.5pt,font:ens,centred:true)}
-    if pv("units_en")!=""{row(affiliations(en:true),size:10.5pt,step:16.5pt,font:ens,centred:true)}
+    if pv("units_en")!="" or units.any(u=>english-unit(u)!=""){row(affiliations(en:true),size:10.5pt,step:16.5pt,font:ens,centred:true)}
     if has("abstract-en"){field([Abstract: ],slots.at("abstract-en"),size:9pt,step:13.5pt,font:ens,head:ens)}
     if meta.keywords_en_list.len()>0{field([Key words: ],meta.keywords_en_list.join("; "),size:9pt,step:13.5pt,font:ens,head:ens)}
     v(7pt)

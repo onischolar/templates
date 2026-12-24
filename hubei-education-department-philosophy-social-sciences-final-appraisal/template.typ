@@ -95,7 +95,7 @@
   br();hd([二、项目完成总体情况])
   let contents={
     [预期计划执行情况；成果内容以及研究方法的突出特色、主要建树及创新；学术价值和应用价值；不足和问题；尚需深入研究的问题。]
-    parbreak();slots.at("body",default:[]);if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+    parbreak();slots.at("body",default:[]);if slots.at("bibliography",default:none) not in (none,[],[ ]) {render-bib(slots.bibliography)}
   }
   bx(340pt,contents,tail:if blind {[]} else {block(breakable:false,{sg([项目负责人签字：],x:194pt);v(18pt);sg([年　月　日],x:219pt)})})
   v(27pt)

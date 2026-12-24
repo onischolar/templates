@@ -165,7 +165,7 @@
     outline(title:none,depth:3,indent:d=>if d==1{0pt}else if d==2{24pt}else{40pt})
   }
   mb()
-  set page(..sheet,header:running,header-ascent:20%,footer:context align(center,text(counter(page).display("1"),size:9pt,font:latin-serif)),footer-descent:2%)
+  set page(..sheet,header:running,header-ascent:20%,footer:context align(center,text(counter(page).display("1"),size:9pt,font:latin-serif)),footer-descent:23pt)
   counter(page).update(1)
   [#metadata(none) <paper-open>]
   let reset()={counter(pp).update(0);counter(tt).update(0);counter(math.equation).update(0)}

@@ -42,7 +42,7 @@
     item([对进度的具体安排],s("timing"))
     if s("body") != none {slots.body}
   } else {slots.body}
-  if slots.at("bib_entries",default:()).len()>0 {
+  if slots.bibliography not in (none,[]) {
     item([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt))
   }
   if s("appendix") != none {heading(numbering:none,outlined:false)[附录];slots.appendix}

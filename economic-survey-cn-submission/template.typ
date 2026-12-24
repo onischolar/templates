@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set text(font:zh-serif,lang:"zh")
   let named=not meta.is_blind
   let authors=if named {meta.authors}else{()}
   let value(k)=meta.at(k,default:none)
@@ -77,9 +78,10 @@
     record("基金项目：",value("funding"))
   }
   styles(slots.body)
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[]){
     section([参考文献])
     show:styles.with(sz:10.5pt,pitch:17pt,indent:0pt,just:false)
+    slots.at("bib_manual",default:none)
     for e in slots.bib_entries {
       block(width:100%,inset:(left:1.4em),below:3pt,{
         set par(first-line-indent:(amount:-1.4em,all:true))

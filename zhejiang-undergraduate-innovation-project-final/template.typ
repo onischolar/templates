@@ -2,8 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
-  let blind=meta.is_blind
-  let raw(k)=meta.at(k,default:"")
+  let blind=meta.is_blind;let raw(k)=meta.at(k,default:"")
   let get(k)={let s=raw(k);if s==none {""} else {s}}
   let pvt(k)=if blind {""} else {get(k)}
   let slot(k)=slots.at(k,default:[])
@@ -213,7 +212,7 @@
     [1、提供论文或论著的封面、目录页。];parbreak()
     [2、提供研究成果证明材料的复印件，如：照片、证明书、奖励证书、专利证书等。装订顺序须与研究成果目录中的排序一致。];parbreak()
     [3、研究者认为有必要提供的其它证明材料。];parbreak()
-    if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+    if slots.at("bibliography",default:none) not in (none,[],[ ]) {render-bib(slots.bibliography)}
     slot("appendix")
   },w:426.1pt,h:622.5pt)
 }

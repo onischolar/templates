@@ -1,0 +1,25 @@
+{
+ "id":"hutb-graduate-course-paper",
+ "name":{"zh":"湖南工商大学硕士研究生课程论文","en":"Hunan University of Technology and Business Graduate Course Paper"},
+ "description":{"zh":"适用于湖南工商大学硕士研究生课程论文及其评定页。","en":"For master’s graduate course papers at Hunan University of Technology and Business."},
+ "class":"article","category":"coursework","lang":"zh-CN","citationStyle":"gb-t-7714-2015-numeric",
+ "reference":{"label":"湖南工商大学研究生课程期末考核通知及附件8","url":"https://gra.hutb.edu.cn/tzgg/content_102304"},
+ "params":{
+ "course":{"type":"string","label":{"zh":"课程","en":"Course"},"setup":true},
+ "number":{"type":"string","label":{"zh":"编号","en":"Number"}},
+ "school":{"type":"string","label":{"zh":"学院","en":"School"},"setup":true},
+ "major":{"type":"string","label":{"zh":"专业","en":"Major"},"setup":true},
+ "student_id":{"type":"string","label":{"zh":"学号","en":"Student ID"},"setup":true},
+ "teacher":{"type":"string","label":{"zh":"任课教师","en":"Instructor"},"setup":true},
+ "submission_date":{"type":"string","label":{"zh":"提交日期","en":"Submission date"}},
+ "score_topic":{"type":"string","label":{"zh":"选题得分","en":"Topic score"}},
+ "score_content":{"type":"string","label":{"zh":"内容论证得分","en":"Argument score"}},
+ "score_lit":{"type":"string","label":{"zh":"文献得分","en":"Literature score"}},
+ "score_standard":{"type":"string","label":{"zh":"规范得分","en":"Format score"}},
+ "score_ability":{"type":"string","label":{"zh":"能力得分","en":"Ability score"}},
+ "score_total":{"type":"string","label":{"zh":"成绩","en":"Grade"}},
+ "review_date":{"type":"string","label":{"zh":"评阅时间","en":"Review date"}}
+ },
+ "slotOrder":["abstract","body","bibliography","teacher-comment"],
+ "review":{"privateFields":["number","school","major","student_id","teacher","submission_date","score_topic","score_content","score_lit","score_standard","score_ability","score_total","review_date"],"privateSlots":["teacher-comment","author-bio","acknowledgements","funding"]}
+}

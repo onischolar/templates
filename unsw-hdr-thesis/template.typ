@@ -30,7 +30,7 @@
   show footnote.entry: set text(size: 10pt)
   align(center, {
     v(.38fr)
-    image("unsw-logo.png", width: 54mm)
+    image("unsw-logo.png", width: 54mm, alt: "UNSW Sydney logo and wordmark")
     if named and "partner-logo" in slots {
       v(7pt)
       block({
@@ -98,6 +98,6 @@
   counter(page).update(1)
   slots.body
   if "examined-supplement" in slots { sect("Examined supplementary material", slots.at("examined-supplement")) }
-  if "bibliography" in slots { sect("References", render-bib(slots.bibliography)) }
+  if slots.bibliography not in (none,[]) { sect("References", render-bib(slots.bibliography)) }
   if "appendix" in slots { sect("Appendices", slots.appendix) }
 }

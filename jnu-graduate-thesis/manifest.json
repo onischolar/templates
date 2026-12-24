@@ -22,15 +22,17 @@
       "label": {
         "zh": "英文题名",
         "en": "English thesis title"
-      }
+      },
+      "setup": true
     },
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校封面 PDF（可留空）",
+        "zh": "学校封面 PDF",
         "en": "University cover PDF (optional)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "可留空"
     },
     "statement_pdf": {
       "type": "string",
@@ -43,73 +45,83 @@
     "back_cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校封底 PDF（可留空）",
+        "zh": "学校封底 PDF",
         "en": "University back cover PDF (optional)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "可留空"
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业全称",
         "en": "Full name of major"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "导师姓名和职称",
         "en": "Advisor name and title"
-      }
+      },
+      "setup": true
     },
     "chinese_numbering": {
       "type": "boolean",
       "label": {
-        "zh": "采用中文层级序号（如“一、”“（一）”）",
+        "zh": "采用中文层级序号",
         "en": "Use Chinese-style section numbering"
-      }
+      },
+      "description": "采用中文层级序号（如“一、”“（一）”）"
     },
     "lists": {
       "type": "boolean",
       "label": {
         "zh": "附图表清单",
         "en": "Include separate lists of figures and tables"
-      }
+      },
+      "setup": true
     },
     "doctoral": {
       "type": "boolean",
       "label": {
         "zh": "博士学位（未选为硕士）",
         "en": "Doctoral dissertation instead of master’s thesis"
-      }
+      },
+      "setup": true
     },
     "applicant_kind": {
       "type": "string",
       "label": {
-        "zh": "作者资格或生源地（例如「同等学力申请」；可不填）",
+        "zh": "作者资格或生源地",
         "en": "Applicant category or origin (optional)"
-      }
+      },
+      "description": "作者资格或生源地（例如「同等学力申请」；可不填）"
     },
     "degree_category": {
       "type": "string",
       "label": {
         "zh": "学位类型（学术学位或专业学位）",
         "en": "Academic or professional degree"
-      }
+      },
+      "setup": true
     },
     "submit_date": {
       "type": "string",
       "label": {
         "zh": "论文提交日期（年月日）",
         "en": "Submission date"
-      }
+      },
+      "setup": true
     },
     "defense_date": {
       "type": "string",
       "label": {
         "zh": "答辩日期（年月日）",
         "en": "Defense date"
-      }
+      },
+      "setup": true
     },
     "chair": {
       "type": "string",
@@ -123,21 +135,25 @@
       "label": {
         "zh": "学位论文评阅人姓名",
         "en": "Thesis reviewers"
-      }
+      },
+      "setup": true
     },
     "degree_date": {
       "type": "string",
       "label": {
-        "zh": "学位授予单位和年月（博士填年月日）",
+        "zh": "学位授予单位和年月",
         "en": "Degree-granting institution and date"
-      }
+      },
+      "setup": true,
+      "description": "学位授予单位和年月（博士填年月日）"
     },
     "disclose_date": {
       "type": "string",
       "label": {
-        "zh": "涉及内部事项的获批公开日期（年月）",
+        "zh": "涉及内部事项的获批公开日期",
         "en": "Approved disclosure year and month, if applicable"
-      }
+      },
+      "description": "涉及内部事项的获批公开日期（年月）"
     }
   },
   "slotOrder": [

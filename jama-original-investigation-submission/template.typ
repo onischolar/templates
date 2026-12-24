@@ -48,7 +48,7 @@
   show table: set text(size: 10.5pt)
   show table: set par(leading: 10.5pt, first-line-indent: 0pt)
   set math.equation(numbering: "(1)")
-  show figure.where(kind: image): f => block(breakable: false, f)
+  show figure.where(kind: image): f => f
   show regex("[!-~]{56,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
   block(sticky: true, below: 12pt, text(size: 15pt, weight: "bold", meta.title))
   if authors.len() > 0 {
@@ -91,7 +91,7 @@
     show-part("acknowledgements", [Acknowledgments])
     show-part("competing-interests", [Disclosure])
   }
-  if slots.bib_entries.len() > 0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     pagebreak(weak: true)
     heading(outlined: false)[References]
     render-bib(slots.bibliography, size: 12pt, leading: 12pt, entry-spacing: 7pt)

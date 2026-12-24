@@ -1,24 +1,147 @@
 {
- "id":"hereditas-beijing-cn-submission",
- "name":{"zh":"《遗传》中文投稿稿","en":"Hereditas (Beijing) Chinese submission"},
- "description":{"zh":"适用于《遗传》的中文投稿稿。","en":"For Chinese-language manuscripts prepared for Hereditas (Beijing)."},
- "class":"article","category":"journal","lang":"zh-CN","citationStyle":"elsevier-vancouver",
- "reference":{"label":"《遗传》编辑部论文模板","url":"https://www.chinagene.cn/CN/column/column81.shtml"},
- "params":{
-  "title_en":{"type":"string","label":{"zh":"与中文文题一致的英文标题","en":"English title matching the Chinese title"}},
-  "authors_en":{"type":"string","label":{"zh":"作者英文名，名在前、姓在后，每行一人，依中文署名排序","en":"English names given-name first, one per line in author order"}},
-  "affiliations_en":{"type":"string","label":{"zh":"每行一条英文单位，对应去重后的中文单位编号","en":"English affiliations, one per unique Chinese affiliation number"}},
-  "funding":{"type":"string","label":{"zh":"真实中文基金项目及编号","en":"Chinese funding names and grant numbers"}},
-  "funding_en":{"type":"string","label":{"zh":"英文基金项目及编号，不含“Supported by”","en":"English names and grant numbers, without “Supported by”"}},
-  "author_bio":{"type":"string","label":{"zh":"作者简介（姓名、学历、职称、研究方向及邮箱），每行一人","en":"Author biographies: name, education, title, research and email, one per line"}},
-  "correspondence":{"type":"string","label":{"zh":"通讯作者简介及邮箱，每行一人","en":"Corresponding author biographies and emails, one per line"}},
-  "co_first":{"type":"string","label":{"zh":"并列第一作者说明，按实际情况填写","en":"Statement of co-first authorship, if applicable"}},
-  "figures_en":{"type":"string","label":{"zh":"已有英文图题，每行「图号｜英文图题」","en":"Existing English figure captions as number｜caption, one per line"}},
-  "tables_en":{"type":"string","label":{"zh":"已有英文表题，每行「表号｜英文表题」","en":"Existing English table captions as number｜caption, one per line"}},
-  "figure_notes":{"type":"string","label":{"zh":"中文图注，每行「图号｜图注」","en":"Chinese figure notes as number｜note, one per line"}},
-  "table_notes":{"type":"string","label":{"zh":"中文表注，每行「表号｜表注」","en":"Chinese table notes as number｜note, one per line"}},
-  "reference_pairs":{"type":"string","label":{"zh":"中文文献已有的两种完整著录，每行「引用键｜英文著录｜中文著录」，不写文献号","en":"Existing bilingual records for Chinese sources as citation key｜English record｜Chinese record, no number"}}
- },
- "slotOrder":["abstract","abstract-en","body","acknowledgements","appendix","bibliography"],
- "review":{"privateFields":["authors_en","affiliations_en","funding","funding_en","author_bio","correspondence","co_first"],"privateSlots":["acknowledgements","biography","publications"]}
+  "id": "hereditas-beijing-cn-submission",
+  "name": {
+    "zh": "《遗传》中文投稿稿",
+    "en": "Hereditas (Beijing) Chinese submission"
+  },
+  "description": {
+    "zh": "适用于《遗传》的中文投稿稿。",
+    "en": "For Chinese-language manuscripts prepared for Hereditas (Beijing)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "elsevier-vancouver",
+  "reference": {
+    "label": "《遗传》编辑部论文模板",
+    "url": "https://www.chinagene.cn/CN/column/column81.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "与中文文题一致的英文标题",
+        "en": "English title matching the Chinese title"
+      }
+    },
+    "authors_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文名",
+        "en": "English author names"
+      },
+      "description": "作者英文名，名在前、姓在后，每行一人，依中文署名排序"
+    },
+    "affiliations_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文单位",
+        "en": "English affiliations"
+      },
+      "description": "每行一条英文单位，对应去重后的中文单位编号"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "中文基金项目及编号",
+        "en": "Chinese funding names and grant numbers"
+      }
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目及编号",
+        "en": "English names and grant numbers, without “Supported by”"
+      },
+      "description": "不含“Supported by”"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "作者简介（姓名、学历、职称、研究方向及邮箱），每行一人"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者简介",
+        "en": "Corresponding author biographies"
+      },
+      "description": "通讯作者简介及邮箱，每行一人"
+    },
+    "co_first": {
+      "type": "string",
+      "label": {
+        "zh": "并列第一作者",
+        "en": "Joint first authors"
+      },
+      "description": "并列第一作者说明，据实填写"
+    },
+    "figures_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文图题",
+        "en": "English figure captions"
+      },
+      "description": "已有英文图题，每行「图号｜英文图题」"
+    },
+    "tables_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文表题",
+        "en": "English table captions"
+      },
+      "description": "已有英文表题，每行「表号｜英文表题」"
+    },
+    "figure_notes": {
+      "type": "string",
+      "label": {
+        "zh": "中文图注",
+        "en": "Figure notes"
+      },
+      "description": "中文图注，每行「图号｜图注」"
+    },
+    "table_notes": {
+      "type": "string",
+      "label": {
+        "zh": "中文表注",
+        "en": "Table notes"
+      },
+      "description": "中文表注，每行「表号｜表注」"
+    },
+    "reference_pairs": {
+      "type": "string",
+      "label": {
+        "zh": "双语文献",
+        "en": "Bilingual references"
+      },
+      "description": "中文文献已有的两种完整著录，每行「引用键｜英文著录｜中文著录」，不写文献号"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "authors_en",
+      "affiliations_en",
+      "funding",
+      "funding_en",
+      "author_bio",
+      "correspondence",
+      "co_first"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  }
 }

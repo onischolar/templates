@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
  let m(k,d:"")={let v=meta.at(k,default:d);if v==none{d}else{v}}
  let s(k)=slots.at(k,default:[])
@@ -30,7 +30,7 @@
     let list=authors.map(a=>{
      let units=a.at("affiliation_list",default:()).map(x=>x.at("name",default:"")).filter(x=>x!="").dedup().join("、")
      let n=a.at("name")
-     if units!=""{[#n（#units）]}else{n}
+     if units not in ("",none){[#n（#units）]}else{n}
     })
     align(center,list.join("；"))
    }
@@ -46,9 +46,10 @@
  let kw=m("keywords_list",d:())
  if kw.len() > 0{block(width:100%,above:0pt,below:12pt)[关键词：#kw.join("；")]}
  s("body")
- if s("bib_entries")!=[] and s("bib_entries").len() > 0{
+ if s("bibliography") not in (none,[]){
   heading(numbering:none,[参考文献])
-  oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:12pt,entry-spacing:12pt)
+  render-bib(slots.at("bib_manual", default: none),leading:12pt,entry-spacing:12pt)
+  if s("bib_entries").len()>0{oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:12pt,entry-spacing:12pt)}
  }
  let ap=s("appendix")
  if ap!=[]{heading(numbering:none,[附录]);ap}

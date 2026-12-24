@@ -38,7 +38,7 @@
     table.cell(colspan:4,label([进度安排（注明毕业设计（论文）各工作阶段步骤、起止日期）：],s("schedule"),99pt)),
     table.cell(colspan:4,label([需要收集、阅读、整理、归纳的文献资料（建议不少于20篇，外文不少于三分之一）：],{
       if has("reading"){s("reading")}
-      if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+      if has("bibliography") and slots.bibliography not in (none,[],[ ]){
         if has("reading"){parbreak()}
         render-bib(s("bibliography"),size:10.5pt,leading:6pt,entry-spacing:6pt)
       }

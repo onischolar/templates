@@ -7,14 +7,16 @@
   let pv(k)=if blind{""}else{g(k)}
   let aa=if blind{()}else{meta.authors}
   let zh=(..latin-serif,..zh-serif)
-  let fangsong=(..latin-serif,..zh-fangsong)
+  let fangsong=zh-fangsong
   let ens=latin-serif
   let unit-rows=pv("author_units").split("\n")
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    if v!=""{v.split("｜").filter(s=>s!="")}else{a.affiliation_list.map(u=>u.name).filter(x=>x!="").dedup()}
   })
   let units=rows.flatten().dedup()
+  let orgs=aa.map(a=>a.affiliation_list).flatten()
+  let english-unit(u)={let a=orgs.find(x=>x.name==u and x.at("name_en",default:"")!="");if a==none{""}else{a.name_en}}
   let en-auth=pv("authors_en").split("\n")
   let en-units=pv("units_en").split("\n")
   let people(en:false)=aa.enumerate().map(((i,a))=>{
@@ -24,7 +26,8 @@
   }).filter(x=>x!=[]).join(if en{[, ]}else{[，]})
   let affiliations(en:false)={
     let data=units.enumerate().map(((i,u))=>{
-      let v=if en{en-units.at(i,default:"")}else{u}
+      let supplied=en-units.at(i,default:"")
+      let v=if en{if supplied!=""{supplied}else{english-unit(u)}}else{u}
       if v==""{[]}else if units.len()>1{[#(i + 1). #v]}else{[#v]}
     }).filter(x=>x!=[])
     if data.len()>0{[(#data.join(if en{[; ]}else{[；]}))]}else{[]}
@@ -62,7 +65,7 @@
     }
     if g("title_en")!=""{v(6pt);row(g("title_en"),size:16pt,step:21pt,font:latin-sans,w:"bold",centred:true)}
     if pv("authors_en")!=""{row(emph(people(en:true)),size:10.5pt,step:20.5pt,font:ens,centred:true)}
-    if pv("units_en")!=""{row(affiliations(en:true),size:10.5pt,step:20pt,font:ens,centred:true)}
+    if pv("units_en")!="" or units.any(u=>english-unit(u)!=""){row(affiliations(en:true),size:10.5pt,step:20pt,font:ens,centred:true)}
     if has("abstract-en"){field([Abstract: ],slots.at("abstract-en"),size:10.5pt,step:23.4pt,font:ens,head:ens)}
     if meta.keywords_en_list.len()>0{field([Key words: ],meta.keywords_en_list.join("; "),size:10.5pt,step:23.4pt,font:ens,head:ens)}
     v(7pt)
@@ -79,7 +82,7 @@
   show heading:set block(above:8pt,below:6pt,sticky:true)
   show heading.where(level:1):set text(size:14pt,font:zh-sans,weight:"bold")
   show heading.where(level:2):set text(size:12pt,font:zh-sans)
-  show heading.where(level:3):set text(size:10.5pt,font:(..latin-serif,..zh-kai))
+  show heading.where(level:3):set text(size:10.5pt,font:zh-kai)
   set figure.caption(separator:h(.45em))
   show figure.caption:set text(size:10.5pt,font:zh)
   show figure.caption:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
@@ -87,6 +90,17 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.caption.where(position:top):set block(sticky:true)
+  show figure.where(kind:table):f=>{
+   let t=if f.body.func()==table{f.body}else if f.body.func()==[].func(){f.body.children.find(x=>x.func()==table)}else{none}
+   if f.placement!=none or (t!=none and t.children.len()<=1+t.columns.len()*3){f}else{
+     block(width:100%,breakable:true,{
+       if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+       show block:set block(breakable:true)
+       f.body
+     })
+   }
+ }
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
   show table:t=>{
     set text(size:7.5pt)

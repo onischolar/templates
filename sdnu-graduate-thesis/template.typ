@@ -122,7 +122,7 @@
       if field("video_code")!=""{parbreak();[提取码：#field("video_code")]}
     })
   }
-  if slots.bib_entries.len()>0{part([参考文献],render-bib(slots.bibliography,size:12pt,leading:16pt,entry-spacing:16pt,hanging-indent:2em))}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){part([参考文献],render-bib(slots.bibliography,size:12pt,leading:16pt,entry-spacing:16pt,hanging-indent:2em))}
   if "appendix" in slots{part([附录],slots.appendix)}
   if not blind{
     if "publications" in slots{

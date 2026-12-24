@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -67,7 +68,7 @@
       block(width:100%,above:9pt,{
         set text(size:9.5pt)
         set par(first-line-indent:0pt,leading:8.5pt,spacing:8.5pt)
-        let items=authors.map(a=>[ #a.name#if a.at("affiliation",default:"")!=""{[，#a.affiliation]}#if a.at("email",default:"")!=""{[，电子邮箱：#a.email]}])
+        let items=authors.map(a=>[ #a.name#if a.affiliation_list.len()>0{[，#a.affiliation_list.map(u=>u.name).dedup().join("；")]}#if a.at("email",default:"")!=""{[，电子邮箱：#a.email]}])
         [［作者信息］#items.join([；])。]
       })
     }
@@ -140,12 +141,13 @@
   if "appendix" in slots{heading(numbering:none)[附录];run-in(slots.appendix)}
   if not meta.is_blind and "acknowledgements" in slots{heading(numbering:none)[致谢];slots.acknowledgements}
   let entries=slots.at("bib_entries",default:())
-  if entries.len()>0{
+  if entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
     block(width:100%,above:18pt,{
       set text(size:9.5pt,top-edge:1em,bottom-edge:0pt)
       set par(first-line-indent:0pt,leading:8.5pt,spacing:8.5pt)
       [#h(2em)#text(font:hei,weight:"bold")[参考文献]]
       parbreak()
+    {set par(first-line-indent:(amount:2em,all:true),leading:8.5pt,spacing:8.5pt);slots.at("bib_manual", default: none)}
       let prefs=("zh","ja","en","ru")
       for e in entries.sorted(key:e=>{let rank=prefs.position(l=>l==e.lang);if rank==none{4}else{rank}}){
         h(2em)
@@ -159,11 +161,14 @@
     pagebreak(weak:true)
     if get("title_en")!=""{mid(strong(get("title_en")),latin-serif,14pt,18pt)}
     if not meta.is_blind{
-      let units=authors.map(a=>a.at("affiliation",default:"")).filter(a=>a!="").dedup()
-      let en-units=get("affiliations_en").split(regex("[;；]")).filter(x=>x!="")
+      let membership(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup()
+      let units=authors.map(membership).flatten().dedup()
+      let english-unit(u)=authors.map(a=>a.at("affiliation_list",default:())).flatten().filter(v=>v.at("name",default:"")==u).map(v=>v.at("name_en",default:"")).find(v=>v!="")
+      let explicit=get("affiliations_en").split(regex("[;；]")).filter(x=>x!="")
+      let en-units=if explicit.len()==units.len(){explicit}else{units.map(u=>{let en=english-unit(u);if en==none{u}else{en}})}
       let an=authors.filter(a=>a.at("name_en",default:"")!="").map(a=>{
-        let i=units.position(u=>u==a.at("affiliation",default:""))
-        [#a.name_en#if i!=none and en-units.len()==units.len(){super(str(i+1))}]
+        let i=membership(a).map(v=>str(units.position(u=>u==v)+1)).join(",")
+        [#a.name_en#if i!="" and en-units.len()==units.len(){super(i)}]
       })
       if an.len()>0{
         v(10.5pt);mid(an.join("　"),latin-serif,12pt,18pt)

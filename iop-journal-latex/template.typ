@@ -9,7 +9,7 @@
   let gray=rgb("#808080")
   let rule(w:100%,s:.5pt)=line(length:w,stroke:s+gray)
   let divider()=rule(s:.4pt)
-  let aff(a)=a.affiliation.split("; ").filter(s=>s!="")
+  let aff(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(t=>t!="").dedup()
   let places=aa.map(aff).flatten().dedup()
   let corr(a)=a.at("corresponding",default:false)
   let mails=aa.filter(a=>a.at("email",default:"")!="")
@@ -61,11 +61,21 @@
     if e!=none and e.func()==math.equation {link(e.location(),numbering(e.numbering,..counter(math.equation).at(e.location())))}
     else {it}
   }
-  set table(stroke:(_,y)=>(top:if y<=1 {.45pt}),inset:(x:4.5pt,y:2.6pt))
+  set table(stroke:(_,y)=>(top:if y==0 {.45pt}else{none},bottom:if y==0 {.45pt}else{none}),inset:(x:4.5pt,y:2.6pt))
   show table: it=>align(center,block(breakable:true,stroke:(bottom:.45pt),it))
   show table: set text(size:8pt)
   show table: set par(first-line-indent:0pt,leading:3.6pt)
   show figure.where(kind:table): set figure.caption(position:top)
+  show figure.where(kind:table):f=>{
+   let t=if f.body.func()==table{f.body}else if f.body.func()==[].func(){f.body.children.find(x=>x.func()==table)}else{none}
+   if f.placement!=none or (t!=none and t.children.len()<=1+t.columns.len()*3){f}else{
+     block(width:100%,breakable:true,{
+       if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+       show block:set block(breakable:true)
+       f.body
+     })
+   }
+ }
   show figure.caption: set text(size:8pt)
   show figure.caption: set par(first-line-indent:0pt,leading:3.6pt,justify:false)
   show figure.caption: it=>context {

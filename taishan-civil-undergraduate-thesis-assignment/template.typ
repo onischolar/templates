@@ -22,35 +22,41 @@
   show raw.where(block:true):oni-raw-block
   if not blind{
     page(margin:(left:89.85pt,right:89.85pt,y:72pt))[
+      #context{
+      let cover-body(reduction:0pt,flex:false) = [
       #v(10pt)
       #flat(tx([表 3],z:10.5pt))
       #v(21pt)
       #mid(tx([泰 山 学 院],z:26pt,f:zh-sans))
-      #v(39pt)
+      #v(39pt - 0.12 * reduction)
       #mid(tx([毕业论文（设计）任务书],z:26pt,f:zh-sans))
       #context{
         let topic=block(width:233pt,mid(tx(title,z:16pt)))
         let shrink=calc.max(0pt,measure(topic).height - 26pt)
-        v(calc.max(42pt,141pt - 1.5 * shrink))
+        v(calc.max(18pt,141pt - 1.5 * shrink - .58 * reduction))
         pad(left:35.45pt)[
           #first([题　　目],linefield(title,w:184pt))
           #if shrink==0pt{
             v(8pt)
             first([],linefield([#v(12pt)],w:184pt))
           }
-          #v(66pt)
+          #v(66pt - .3 * reduction)
           #for (k,x) in (([学　　院],m("college")),([年　　级],m("cohort")),([专　　业],m("major")),([姓　　名],authors.join("、")),([学　　号],m("student_id"))){
             first(k,linefield(x,w:184pt));v(12pt)
           }
         ]
       }
-      #v(1fr)
+      #if flex{v(1fr)}
       #align(right,flat([
         #tx([指导教师签字],z:16pt)#h(4pt)#box(width:42pt,line(length:100%,stroke:.7pt))#linebreak()
         #tx([学生签字],z:16pt)#h(4pt)#box(width:42pt,line(length:100%,stroke:.7pt))#linebreak()
         #tx(date("signed_date"),z:16pt)
       ]))
       #v(8pt)
+      ]
+      let h=measure(block(width:415.58pt,above:0pt,below:0pt,cover-body())).height
+      cover-body(reduction:calc.min(125pt,calc.max(0pt,h - 695pt + 2pt)),flex:true)
+      }
     ]
   }
   let section-k(k)=mid({set par(leading:16pt,spacing:16pt);tx(k)})

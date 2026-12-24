@@ -1,0 +1,137 @@
+{
+  "id": "penn-state-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "宾夕法尼亚州立大学硕博学位论文",
+    "en": "Penn State Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于宾夕法尼亚州立大学的硕士学位论文和博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for master’s theses and doctoral dissertations at Penn State."
+  },
+  "reference": {
+    "label": "Penn State Fox Graduate School Thesis and Dissertation Handbook, August 2026",
+    "url": "https://gradschool.psu.edu/assets/uploads/documents/Thesis-and-Dissertation-Handbook08272026.pdf"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "setup": true,
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Graduate major"
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "conferral": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "description": "Use May, August, or December plus the conferral year, not the defense date.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional. Leave blank to omit the copyright notice."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "One member per line: name | professorial title | role(s). Include advisor and program approver. No committee chair for master’s."
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "setup": true,
+      "default": "double",
+      "options": [
+        "double",
+        "one-half",
+        "single"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abbreviations",
+    "acknowledgements",
+    "preface",
+    "epigraph",
+    "dedication",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "epigraph",
+      "dedication",
+      "biography"
+    ]
+  }
+}

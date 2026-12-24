@@ -1,15 +1,12 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
-  show figure.where(kind: image): it => context {
-    let step = text.size + par.leading
-    if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
-    } else {
-      set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
-      it
-    }
-  }
+  show figure.where(kind: image): set block(above:15pt,below:15pt)
  show: oni-academic-defaults
  let a=if meta.is_blind{()}else{meta.authors}
  let p(x)=x!=none and x!="" and x!=[]
@@ -34,7 +31,8 @@
   field(tag,v)
  }
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(paper:"a4",margin:(x:14mm,y:22mm),header:none,footer:none,numbering:none)
+ set page(paper:"a4",columns:2,margin:(x:14mm,y:22mm),header:none,footer:none,numbering:none)
+ set columns(gutter:21.25pt)
  set text(font:zh-serif,lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
  set par(first-line-indent:(amount:2em,all:true),leading:4.5pt,spacing:4.5pt,justify:true)
  set heading(numbering:"1.1")
@@ -60,15 +58,20 @@
  show table:t=>context {
   let h=t.children.at(0,default:none)
   if h!=none and h.func()==table.header and not t.children.any(x=>x.func() in (table.hline,table.vline)){
-   let start=here().page()
    let current=counter(figure.where(kind:table)).get()
    let count=current.at(0,default:1)
-   let more=table.cell(colspan:h.children.len(),inset:0pt,align:right,context {
-    if here().page()!=start{text(font:zh-sans,[续表 #count])}
+   let start=label("mp-table-head-"+str(count))
+   let more=table.cell(colspan:h.children.len(),inset:0pt,align:right,{
+    [#metadata(none)#start]
+    context {
+     let first=query(start).at(0,default:none)
+     if first!=none and here().page()>first.location().page(){text(font:zh-sans,[续表 #count])}
+    }
    })
    table(columns:t.columns,align:t.align,inset:t.inset,table.header(repeat:true,more,table.hline(stroke:.7pt),..h.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.7pt))
   }else{t}
  }
+ let front={
  {
   set par(first-line-indent:0pt,justify:false,leading:5.5pt,spacing:5.5pt)
   align(center,block(sticky:true,below:17pt,text(font:zh-serif,size:22pt,top-edge:22pt,bottom-edge:0pt,weight:"bold",[#meta.title#if not meta.is_blind and p(f("funding")){super("*")}])))
@@ -104,19 +107,21 @@
   if meta.keywords_en_list.len()>0{field(strong("Key Words: "),meta.keywords_en_list.join(", "))}
  })
  v(15pt)
- columns(2,gutter:21.25pt,{
+ }
+ place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,front))
+ {
   slots.body
   if p(s("appendix")){block(sticky:true,text(font:zh-sans,[附录]));s("appendix")}
   if not meta.is_blind and p(s("acknowledgements")){s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
    block(sticky:true,above:4.5pt,below:4.5pt,align(center,text(font:zh-sans,weight:"bold",size:9pt,top-edge:9pt,bottom-edge:0pt,[参 考 文 献])))
    set text(font:zh-serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
    set par(first-line-indent:0pt,justify:false,leading:4.5pt,spacing:4.5pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:14pt,leading:4.5pt,entry-spacing:4.5pt)
+   manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries,hanging-indent:14pt,leading:4.5pt,entry-spacing:4.5pt)
   }
   if not meta.is_blind{
    let info=(if p(f("contact")){[通信地址：#f("contact")]},if p(f("postal")){[邮编：#f("postal")]},if p(f("phone")){[电话：#f("phone")]},if p(f("email")){[电子信箱：#f("email")]}).filter(p)
    if info.len()>0{note("",info.join([；]))}
   }
- })
+ }
 }

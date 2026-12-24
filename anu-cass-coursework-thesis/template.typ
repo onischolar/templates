@@ -60,8 +60,7 @@
       if use("human-research-ethics") != none { parbreak(); use("human-research-ethics") }
     }
   }
-  pagebreak(weak: true)
-  outline(title: [Table of Contents])
+  context if query(heading.where(outlined:true)).len()>0 {pagebreak(weak:true);outline(title:[Table of Contents])}
   context {
     let figures = query(figure.where(kind: image)).any(f => f.outlined)
     let tables = query(figure.where(kind: table)).any(f => f.outlined)
@@ -74,7 +73,7 @@
   if abstract != none { start("Abstract"); abstract }
   pagebreak(weak: true)
   slots.body
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     start("References")
     render-bib(slots.bibliography, leading: 12pt, entry-spacing: 12pt)
   }

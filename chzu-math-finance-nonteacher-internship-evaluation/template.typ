@@ -76,11 +76,11 @@
   let b=slots.at("body",default:none)
   let ap=slots.at("appendix",default:none)
   let bib=slots.at("bib_entries",default:())
-  if b!=none or ap!=none or bib.len()>0 {
+  if b!=none or ap!=none or bib.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
     set page(margin:(left:65.5pt,right:65.5pt,top:68.3pt,bottom:80pt),footer-descent:28%)
     set text(font:zh-serif)
     b
-    if bib.len()>0 {oni-bib-default(entries:bib)}
+    slots.at("bib_manual", default: none);if bib.len()>0 {oni-bib-default(entries:bib)}
     ap
   }
 }

@@ -67,10 +67,9 @@
   let ai=get(if blind{"anonymous_ai_disclosure"}else{"ai_disclosure"})
   if has(ai){end("AI-Use Disclosure");ai;parbreak()}
   let rr=slots.at("bib_entries",default:())
-  if rr.len()>0 or "bibliography" in slots{
+  if rr.len()>0 or slots.at("bibliography",default:none) not in (none,[],[ ]){
     end("References")
-    if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:.5in,leading:lead,entry-spacing:lead)}
-    else{slots.bibliography}
+    slots.at("bib_manual", default: none);if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:.5in,leading:lead,entry-spacing:lead)}
   }
   if has(slots.at("appendix",default:none)){slots.appendix}
 }

@@ -138,10 +138,11 @@
     slots.body
   }
   if "conclusion" in slots {skip();section([Заключение]);slots.conclusion}
-  if slots.bibliography!=none {
+  if slots.bibliography not in (none,[]) {
     skip()
     section([Список литературы])
     set text(size:10.5pt)
+    {set par(first-line-indent:0pt,leading:7pt,spacing:7pt);slots.at("bib_manual",default:none)}
     let es=slots.bib_entries
     let sort-key=e=>e.at("order",default:e.index)
     let by-language=es.filter(e=>e.lang!="zh").sorted(key:sort-key)+es.filter(e=>e.lang=="zh").sorted(key:sort-key)

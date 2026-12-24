@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -190,7 +191,7 @@
       if r!=none and r.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let sel=figure.where(kind:table)
         let repeat=table.cell(colspan:r.children.len(),inset:0pt,context if here().page() > f.location().page() and f.caption!=none{
-          cen([表 #id(sel,counter(sel).at(f.location()).first()) #f.caption.body（续）],n:10.5pt)
+          block(inset:(bottom:5pt),cen([表 #id(sel,counter(sel).at(f.location()).first()) #f.caption.body（续）],n:10.5pt))
         })
         table(columns:t.columns,table.header(repeat,table.hline(stroke:1pt),..r.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1pt))
       }else{t}
@@ -201,19 +202,26 @@
   slots.body
   if not blind and "acknowledgements" in slots{new();title([致谢],listed:false);slots.acknowledgements}
   let bib=slots.bib_entries
-  if bib.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     new();title([参考文献])
     let groups=("zh","ja","en","ru")
     let entries=groups.map(lang=>bib.filter(e=>e.lang==lang)).flatten()+bib.filter(e=>e.lang not in groups)
     set text(size:12pt)
-    oni-bib-default(mode:"hanging",entries:entries,leading:7pt,entry-spacing:7pt)
+    render-bib(slots.at("bib_manual",default:none),size:12pt,leading:7pt,entry-spacing:7pt)
+    if bib.len()>0{oni-bib-default(mode:"hanging",entries:entries,leading:7pt,entry-spacing:7pt)}
   }
   if not blind and "publications" in slots{new();title([攻读学位期间取得学术成果]);slots.publications}
   if "appendix" in slots{
     let a=kids(slots.appendix)
-    let headings=a.any(x=>x.func()==heading and x.depth==1)
+    let root(x)=x.func()==heading and x.fields().at("depth",default:x.fields().at("level",default:1))==1
+    let first=a.position(root)
     let idx=0
-    if not headings{new();[#metadata(none)<cdut-app>];title([附录 A]);counter(heading).update((1,))}
+    if first==none{new();[#metadata(none)<cdut-app>];title([附录 A]);counter(heading).update((1,))}
+    else{
+      let intro=a.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      a=(a.at(first),)+intro+a.slice(first+1)
+    }
     for x in a{
       if x.func()==heading and x.depth==1{idx+=1;new();[#metadata(none)<cdut-app>];title([附录 #numbering("A",idx) #x.body]);counter(heading).update((idx,))}
       else{set heading(numbering:"A.1");x}

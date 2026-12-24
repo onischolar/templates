@@ -174,16 +174,20 @@
     let a=slots.appendix
     let contents=if a.func()==[].func(){a.children}else{(a,)}
     let n=0
-    let start(i,body,tag:none)={
+    let start(i,body,tag:none,prefix:())={
       new()
       reset-series()
+      if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
       let letter=numbering("A",i)
       let h=heading(if body==none{[附录 #letter]}else{[附录 #letter　#body]},numbering:none)
       if tag==none{h}else{[#h#tag]}
+      {set figure(numbering:k=>numbering("A-1",i,k));set math.equation(numbering:k=>[(#numbering("A-1",i,k))],supplement:[式]);prefix.join()}
     }
     if not contents.any(root){n=1;start(n,none)}
-    for x in contents{
-      if root(x){n+=1;start(n,x.body,tag:x.at("label",default:none))}else{
+    let first=contents.position(root)
+    for (idx,x) in contents.enumerate(){
+      if first!=none and idx < first{continue}
+      if root(x){n+=1;start(n,x.body,tag:x.at("label",default:none),prefix:if idx==first{contents.slice(0,idx)}else{()})}else{
         let number=calc.max(1,n)
         set figure(numbering:k=>numbering("A-1",number,k))
         set math.equation(numbering:k=>[(#numbering("A-1",number,k))],supplement:[式])

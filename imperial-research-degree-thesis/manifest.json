@@ -4,7 +4,10 @@
     "zh": "帝国理工学院研究型学位论文",
     "en": "Imperial College London Research Degree Thesis"
   },
-  "description": {"zh": "适用于帝国理工学院 PhD、MPhil、MD(Res) 和 EngD 学位论文送审稿。","en": "For PhD, MPhil, MD(Res), and EngD theses submitted for examination at Imperial College London."},
+  "description": {
+    "zh": "适用于帝国理工学院 PhD、MPhil、MD(Res) 和 EngD 学位论文送审稿。",
+    "en": "For PhD, MPhil, MD(Res), and EngD theses submitted for examination at Imperial College London."
+  },
   "class": "thesis",
   "category": "thesis",
   "lang": "en-GB",
@@ -17,16 +20,19 @@
     "degree": {
       "type": "string",
       "label": {
-        "zh": "申请学位（PhD／MPhil／MD(Res)／EngD）",
+        "zh": "申请学位",
         "en": "Degree (PhD, MPhil, MD(Res) or EngD)"
-      }
+      },
+      "setup": true,
+      "description": "Enter Degree (PhD, MPhil, MD(Res) or EngD)."
     },
     "department": {
       "type": "string",
       "label": {
         "zh": "帝国理工学院院系名称",
         "en": "Imperial department name"
-      }
+      },
+      "setup": true
     },
     "double_spacing": {
       "type": "boolean",
@@ -34,22 +40,25 @@
         "zh": "双倍行距",
         "en": "Double line spacing"
       },
-      "default": false
+      "default": false,
+      "setup": true
     },
     "cc_license": {
       "type": "string",
       "label": {
-        "zh": "CC 版本标识（默认 by-nc）",
+        "zh": "CC 版本标识",
         "en": "CC licence code (defaults to by-nc)"
-      }
+      },
+      "description": "Enter CC licence code (defaults to by-nc)."
     },
     "archive_layout": {
       "type": "boolean",
       "label": {
-        "zh": "馆藏版式：去除疫情说明；PDF/A 须另行转换",
+        "zh": "馆藏版式",
         "en": "Archive layout: removes COVID statement; convert PDF/A separately"
       },
-      "default": false
+      "default": false,
+      "description": "Enter Archive layout: removes COVID statement; convert PDF/A separately."
     }
   },
   "review": {

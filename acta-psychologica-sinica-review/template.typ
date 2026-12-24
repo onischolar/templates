@@ -31,7 +31,7 @@
   show figure.where(kind:table):set block(breakable:true)
   show table:set text(size:9pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:4.5pt)
-  set table(inset:(x:4pt,y:4pt),stroke:(x,y)=>(top:if y < 2 {.5pt}))
+  set table(inset:(x:4pt,y:4pt),stroke:(x,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}))
   show table:t=>block(breakable:true,stroke:(bottom:.5pt),t)
   set footnote.entry(clearance:9pt,gap:3pt,separator:line(length:36mm,stroke:.4pt))
   show footnote.entry:set text(size:8pt)
@@ -44,17 +44,22 @@
     block(below:9pt,block-text([*快速评审说明*\ #slots.at("expedited-note")],justify:true))
   }
   align(center,block(below:8pt,sticky:true,block-text([#meta.title#if track=="快速评审" {[（#track）]}],size:22pt,font:latin-serif.slice(0,5)+zh-sans)))
-  if aa.len()>0 {
-    let affiliations=aa.map(a=>a.at("affiliation",default:"")).filter(x=>x!="").dedup()
-    let numbered=aa.len()>1
+  let units(a)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="")
+  let all-units=aa.map(units).flatten()
+  let affiliations=all-units.map(u=>u.name).dedup()
+  let numbered=affiliations.len()>1
+  let ids(a)=units(a).map(u=>str(affiliations.position(x=>x==u.name)+1)).dedup().join(",")
+  let english-unit(name)={let u=all-units.find(u=>u.name==name and u.at("name_en",default:"")!="");if u==none{name}else{u.name_en}}
+  let author-block(en:false)=if aa.len()>0 {
     align(center,block(below:5pt,block-text(aa.map(a=>{
-      let aff=a.at("affiliation",default:"")
-      [#a.name#if numbered and aff!="" {super(str(affiliations.position(x=>x==aff)+1))}]
-    }).join([　]))))
+      let name=if en{a.at("name_en",default:a.name)}else{a.name}
+      [#name#if numbered and ids(a)!="" {super(ids(a))}]
+    }).join(if en{[, ]}else{[　]}),size:if en{10.5pt}else{14pt},font:if en{latin-serif}else{zh-fangsong},lang:if en{"en"}else{"zh"})))
     for (i, aff) in affiliations.enumerate() {
-      align(center,block(block-text([#if numbered {super(str(i+1)); h(.35em)}#aff],size:9pt)))
+      align(center,block(block-text([#if numbered {super(str(i+1)); h(.35em)}#if en{english-unit(aff)}else{aff}],size:if en{7.5pt}else{9pt},font:if en{latin-serif}else{zh-serif},lang:if en{"en"}else{"zh"})))
     }
   }
+  author-block()
   if "abstract" in slots {block(block-text([*摘　要*　#slots.abstract],justify:true))}
   if meta.keywords_list.len()>0 {block(block-text([*关键词*　#meta.keywords_list.join("，")]))}
   let clc=meta.at("clc",default:"")
@@ -62,7 +67,7 @@
   v(7pt)
   slots.body
   if not blind and "acknowledgements" in slots {block(block-text([*致谢*　#slots.acknowledgements],justify:true))}
-  if slots.bibliography!=none {
+  if slots.bibliography not in (none,[]) {
     block(above:10pt,below:6pt,sticky:true,block-text([参考文献],size:10.5pt,font:zh-sans))
     let keys=meta.at("meta_analysis_studies",default:"").split(regex("[,，;；\\s]+"))
     let marked=slots.bib_entries.any(e=>keys.contains(e.key) or keys.contains(e.id))
@@ -73,17 +78,18 @@
         body
       } else {body}
     }
-    let refs=if slots.bib_entries.len() > 0 {
+    let refs=slots.at("bib_manual", default: none)+if slots.bib_entries.len() > 0 {
       oni-bib-default(mode:"hanging",entries:slots.bib_entries.map(e=>{
         let mark=keys.contains(e.key) or keys.contains(e.id)
         (..e,body:[#if mark {[#text("*") ]}#paired(e,e.body)])
       }))
-    } else {slots.bibliography}
+    } else {[]}
     render-bib(refs,size:9pt,leading:4.5pt,entry-spacing:4.5pt,hanging-indent:14pt)
   }
   let en=meta.at("title_en",default:"")
   if en!="" or "abstract-en" in slots {
-    block(above:14pt,below:7pt,sticky:true,align(center,block-text(en,size:14pt,font:latin-serif,lang:"en")))
+    if en!=""{block(above:14pt,below:7pt,sticky:true,align(center,block-text(en,size:14pt,font:latin-serif,lang:"en")))}
+    author-block(en:true)
   }
   if "abstract-en" in slots {
     block(below:6pt,sticky:true,align(center,block-text([*Abstract*],font:latin-serif,lang:"en")))

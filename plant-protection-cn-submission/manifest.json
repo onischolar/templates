@@ -1,0 +1,181 @@
+{
+  "id": "plant-protection-cn-submission",
+  "name": {
+    "zh": "植物保护投稿",
+    "en": "Plant Protection Submission"
+  },
+  "description": {
+    "zh": "适用于《植物保护》投稿。",
+    "en": "For manuscripts submitted to Plant Protection."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "《植物保护》投稿格式规范（2023-09-25，现行2026-09-28官网下载）及2025-12征稿简约与官方论文模板",
+    "url": "https://zwbh.ijournals.cn/zwbh/site/menus/20260907135631001"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      }
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部实际分配后填写，未分配留空。"
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      }
+    },
+    "issue": {
+      "type": "string",
+      "label": {
+        "zh": "期号",
+        "en": "Issue"
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年",
+        "en": "Year"
+      }
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      }
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "栏目",
+        "en": "Article category"
+      },
+      "options": [
+        "none",
+        "专论与综述",
+        "研究报告",
+        "实验方法与技术",
+        "研究简报",
+        "调查研究",
+        "技术与应用"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "不显示",
+          "en": "Not shown"
+        },
+        "专论与综述": {
+          "zh": "专论与综述",
+          "en": "Review"
+        },
+        "研究报告": {
+          "zh": "研究报告",
+          "en": "Research Article"
+        },
+        "实验方法与技术": {
+          "zh": "实验方法与技术",
+          "en": "Experimental Methods"
+        },
+        "研究简报": {
+          "zh": "研究简报",
+          "en": "Research Notes"
+        },
+        "调查研究": {
+          "zh": "调查研究",
+          "en": "Investigation"
+        },
+        "技术与应用": {
+          "zh": "技术与应用",
+          "en": "Technology and Application"
+        }
+      },
+      "default": "none",
+      "setup": true
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      }
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者联系方式",
+        "en": "Correspondence"
+      }
+    },
+    "first_contact": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者联系方式",
+        "en": "First author contact"
+      }
+    },
+    "page_start": {
+      "type": "number",
+      "label": {
+        "zh": "起始页码",
+        "en": "First page"
+      },
+      "default": 1
+    },
+    "page_range": {
+      "type": "string",
+      "label": {
+        "zh": "页码范围",
+        "en": "Page range"
+      },
+      "description": "编辑部分配后填写，未分配留空。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "contact",
+      "first_contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

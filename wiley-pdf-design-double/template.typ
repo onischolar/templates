@@ -20,10 +20,10 @@
   let sep=[#h(.28em)|#h(.28em)]
   let field(lbl,v)={ if v!=none and v!=[] and v!="" {block([*#lbl:* #v])} }
   let fields(lbl,k,who: true)={ if who and k in slots {field(lbl,slots.at(k))} }
-  let tidy(a)=a.affiliation.split("; ").filter(x=>x!="")
-  let affs=authors.map(tidy).flatten().dedup()
-  let gray=rgb("#e6e6e6"); let rule=rgb("#a6a6a6")
-  set document(title:meta.title,author:authors.map(a=>a.name))
+  let author-name(a)=if a.at("name_en",default:"") not in ("",none){a.name_en}else{a.name}
+  let tidy(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(t=>t!="").dedup()
+  let affs=authors.map(tidy).flatten().dedup(); let gray=rgb("#e6e6e6"); let rule=rgb("#a6a6a6")
+  set document(title:meta.title,author:authors.map(author-name))
   set text(font:latin-serif,size:size,lang:meta.lang_code,hyphenate:true,top-edge:.8em,bottom-edge:0pt)
   set par(leading:pitch - 0.8 * size,spacing:pitch - 0.8 * size,justify:true,first-line-indent:1em)
   show regex("\\S{34,}"): token=>token.text.clusters().chunks(7).map(cs=>cs.join("")).join(sym.zws)
@@ -81,19 +81,22 @@
     }
     align(left,block(sticky:it.kind == table,width:100%,above:3pt,below:4pt,[#lead #it.body]))
   }
-  set table(inset:(x:4pt,y:3pt),stroke:(_,y)=>(top:if y<=1 {0.5pt} else {0.25pt+luma(205)}))
+  set table(inset:(x:4pt,y:3pt),stroke:(_,y)=>(top:if y==0 {.5pt}else if y>1 {.25pt+luma(205)}else{none},bottom:if y==0{.5pt}else{none}))
   let marks=meta.at("table_note_markers",default:"").clusters()
-  show table: it=>context {
+  let wiley-table(it,floating:false)=context {
     let start=here(); let b=counter("wiley-table-notes")
+    let initial=counter(footnote).at(start).first()
     block(breakable:true,stroke:(bottom:.5pt),{
+      set footnote(numbering:if floating {n=>marks.at(calc.max(0,n - initial - 1),default:numbering("a",calc.max(1,n - initial)))} else {"1"})
       show footnote: f=>context { b.step(); context {
         let n=b.get().first() - b.at(start).first(); let m=marks.at(n - 1,default:numbering("a",n))
         [#super(m)#metadata((table:start, loc:f.location(), symbol:m, body:f.body)) <wiley-table-note>]
       }}
       it
     })
-    for hit in query(<wiley-table-note>).filter(q=>q.value.table==start) {align(left,text(size:if dbl {7pt} else {8pt})[#super(hit.value.symbol)#h(.3em)#hit.value.body])}
+    if not floating {for hit in query(<wiley-table-note>).filter(q=>q.value.table==start) {align(left,text(size:if dbl {7pt} else {8pt})[#super(hit.value.symbol)#h(.3em)#hit.value.body])}}
   }
+  show figure.where(kind:table): f=>{show table: it=>wiley-table(it,floating:f.scope=="parent" and f.placement!=none);f}
   show table: set text(size:if dbl {8.5pt} else {9.5pt})
   show table: set par(first-line-indent:0pt,leading:3pt)
   let bnum(loc)=context str(counter(footnote).at(loc).first() - query(selector(<wiley-table-note>).before(loc)).len())
@@ -123,7 +126,7 @@
       block(text(size:size,authors.map(a=>{
         let ids=tidy(a).map(t=>str(affs.position(q=>q==t)+1)).join(",")
         let orcid=a.at("orcid",default:"")
-        [#a.name#if ids!="" {super(ids)}#if orcid!="" {
+        [#author-name(a)#if ids!="" {super(ids)}#if orcid!="" {
           h(2pt)
           link("https://orcid.org/"+orcid,text(fill:rgb("#598518"),weight:"bold",size:7pt,[iD]))
         }]
@@ -135,7 +138,7 @@
       let corr=authors.filter(a=>a.at("corresponding",default:false))
       if corr.len()>0 {field("Correspondence",corr.map(a=>{
         let e=a.at("email",default:"")
-        [#a.name#if e!="" {[(#link("mailto:"+e,e))]}]
+        [#author-name(a)#if e!="" {[(#link("mailto:"+e,e))]}]
       }).join(sep))}
       fields("Present address","present-address"); fields("Equal contribution","equal-contribution")
       fields("Author note","author-note")
@@ -170,6 +173,7 @@
       }
     }
   }
+  set par.line(numbering:"1") if meta.at("line_numbers",default:false)
   let parts(d)=if d.func() == [].func() {d.children} else {(d,)}
   let inline(h)=h.func()==heading and h.at("depth",default:1) in (4,5)
   let body=parts(slots.body); let i=0

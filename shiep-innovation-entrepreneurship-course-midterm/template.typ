@@ -51,7 +51,7 @@
    if k=="next_steps" {context {if locate(<shiep-next>).position().y>=665pt {pagebreak(weak:true)}}}
    block(width:100%,inset:(x:5.4pt,y:4pt),above:0pt,below:0pt,stroke:stroke,breakable:true,{
     context {
-     let data={if not private or not b {s(k)};if last and slots.bib_entries.len()>0 {render-bib(slots.bibliography)}}
+     let data={if not private or not b {s(k)};if last and (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}}
      let content={block(above:0pt,below:0pt,text(font:zh-kai,hint));data}
      let h=measure(block(width:431.4pt,content)).height
      content

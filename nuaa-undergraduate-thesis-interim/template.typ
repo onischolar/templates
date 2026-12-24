@@ -52,7 +52,7 @@
         sgn([指导教师])
       }))
     )})
-  if s("bibliography") not in (none,[]) and slots.at("bib_entries",default:()).len()>0{
+  if slots.bibliography not in (none,[]){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:7.5pt,entry-spacing:7.5pt)
   }
   if s("appendix") not in (none,[]){heading([附页],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

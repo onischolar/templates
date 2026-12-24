@@ -74,6 +74,16 @@
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
  show figure.where(kind:table):set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
+ show figure.where(kind:table):g=>{
+  let t=if g.body.func()==table{g.body}else if g.body.func()==[].func(){g.body.children.find(x=>x.func()==table)}else{none}
+  if t!=none and t.children.len()<=1+t.columns.len()*3{g}else{
+   block(width:100%,breakable:true,{
+    if g.caption!=none{block(sticky:true,above:0pt,below:g.gap,g.caption)}
+    show block:set block(breakable:true)
+    g.body
+   })
+  }
+ }
  set figure.caption(separator:h(.6em))
  show figure.caption:set text(font:zh-sans,weight:"bold",size:9pt,top-edge:9pt,bottom-edge:0pt)
  show figure.caption:set par(first-line-indent:0pt,justify:false)
@@ -95,10 +105,10 @@
  {
   slots.body
   if named and has(slots.at("acknowledgements",default:none)) {slots.acknowledgements}
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
    block(sticky:true,above:8pt,below:5.1pt,tx(10.5pt,[参考文献：],font:zh-sans))
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6.6pt,entry-spacing:6.6pt,hanging-indent:18pt)
+   {slots.at("bib_manual",default:none);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6.6pt,entry-spacing:6.6pt,hanging-indent:18pt)}}
   }
   {
    set par(first-line-indent:0pt)

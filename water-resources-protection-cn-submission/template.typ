@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -108,6 +108,6 @@
  }
  slots.body
  if named and "acknowledgements" in slots {section[致谢]; slots.acknowledgements}
- if slots.bib_entries.len()>0 {section[参考文献];set text(size:9pt,top-edge:9pt,bottom-edge:0pt);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)}
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {section[参考文献];set text(size:9pt,top-edge:9pt,bottom-edge:0pt);(slots.at("bib_manual", default: none));oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)}
  if "appendix" in slots {section[附录]; slots.appendix}
 }

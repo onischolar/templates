@@ -1,0 +1,106 @@
+{
+  "id": "journal-of-beijing-forestry-university-cn-submission",
+  "name": {
+    "zh": "《北京林业大学学报》投稿稿",
+    "en": "Journal of Beijing Forestry University Submission"
+  },
+  "description": {
+    "zh": "适用于《北京林业大学学报》中文研究论文和综述投稿。",
+    "en": "For Chinese-language research articles and reviews submitted to the Journal of Beijing Forestry University."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%89.csl",
+  "reference": {
+    "label": "《北京林业大学学报》论文写作规范（官网现行，2025年11月修订）",
+    "url": "https://j.bjfu.edu.cn/fileBJLYDXXB/news/bjlydxxb/59fb1a2c-79f3-4f5a-b458-a5d8a17d5239.doc"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名一致；除首词和专有名词外首字母小写。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写实际中图分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及编号。匿名稿隐藏。"
+    },
+    "first_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、学位或职称、研究方向、Email及通信地址。匿名稿隐藏。"
+    },
+    "corresponding_author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "责任作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "姓名、职称、研究方向、Email、通信地址。匿名稿隐藏。"
+    },
+    "current_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "现工作单位",
+        "en": "Current affiliation"
+      },
+      "description": "研究在原单位完成、现已调离时选填；匿名稿隐藏。"
+    },
+    "references_en": {
+      "type": "string",
+      "label": {
+        "zh": "中文文献英译",
+        "en": "English reference entries"
+      },
+      "description": "每行“引文键｜英文著录”。补填真实英文对译，不另编号。英文文献请在引文资料中标记真实语种。"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "投稿规范建议开启行号便于评审。",
+      "default": true,
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_author_bio",
+      "corresponding_author_bio",
+      "current_affiliation"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

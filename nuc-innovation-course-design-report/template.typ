@@ -80,7 +80,7 @@
   })
   counter(page).update(1)
   { show heading.where(level: 1): reset; slots.body }
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots {
+  if slots.bibliography not in (none,[],[ ]) and "bibliography" in slots {
     heading(numbering: none)[参考文献]
     render-bib(slots.bibliography)
   }

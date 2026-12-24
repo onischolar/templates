@@ -1,0 +1,226 @@
+{
+  "id": "uregina-graduate-thesis",
+  "name": {
+    "zh": "里贾纳大学硕博学位论文",
+    "en": "University of Regina Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于里贾纳大学硕博学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for the University of Regina Graduate Thesis, traditional thesis format."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Regina current thesis writing guidelines, official Word sample and title pages",
+    "url": "https://www.uregina.ca/graduate-studies-research/thesis-project-prac/writing.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "symbols",
+    "declaration",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "default": "master",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "master"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "doctoral"
+        }
+      },
+      "setup": true
+    },
+    "ai-use": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "AI使用",
+        "en": "AI use"
+      },
+      "options": [
+        "unspecified",
+        "used",
+        "not-used"
+      ],
+      "optionLabels": {
+        "used": {
+          "zh": "使用",
+          "en": "used"
+        },
+        "not-used": {
+          "zh": "未使用",
+          "en": "not-used"
+        },
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        }
+      },
+      "setup": true
+    },
+    "stage": {
+      "type": "string",
+      "default": "pre-defense",
+      "label": {
+        "zh": "论文阶段",
+        "en": "Submission stage"
+      },
+      "options": [
+        "pre-defense",
+        "post-defense"
+      ],
+      "optionLabels": {
+        "pre-defense": {
+          "zh": "答辩前",
+          "en": "pre-defense"
+        },
+        "post-defense": {
+          "zh": "答辩后",
+          "en": "post-defense"
+        }
+      },
+      "setup": true
+    },
+    "bound-copy": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "装订版",
+        "en": "Bound copy"
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "copyright-name": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "版权署名",
+        "en": "Copyright name"
+      }
+    },
+    "running-title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "页眉题名",
+        "en": "Running title"
+      }
+    },
+    "running-author": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Running author"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "献词",
+        "en": "Dedication"
+      }
+    },
+    "post-defense-acknowledgements": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "答辩后致谢",
+        "en": "Post-defense acknowledgements"
+      }
+    },
+    "abbreviations": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "缩略语",
+        "en": "Abbreviations"
+      }
+    },
+    "nomenclature": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "术语",
+        "en": "Nomenclature"
+      }
+    },
+    "contributions": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "贡献说明",
+        "en": "Contributions"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "copyright-name",
+      "running-author",
+      "dedication",
+      "post-defense-acknowledgements",
+      "contributions"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  }
+}

@@ -28,25 +28,27 @@
       #set par(first-line-indent:0pt,justify:false,leading:7pt,spacing:7pt)
       #center-line(tx([北京农业职业学院],size:22pt,bold:true))
       #v(3pt)
-      #center-line(tx([#box(rule(50pt,[#m("graduation_cohort")]))届毕业论文],size:22pt,bold:true))
+      #context center-line(tx([#box(rule(calc.min(150pt,calc.max(50pt,measure(tx(m("graduation_cohort"),size:22pt,bold:true)).width + 2pt)),[#m("graduation_cohort")]))届毕业论文],size:22pt,bold:true))
       #v(40pt)
       #pad(left:56pt,right:28pt)[
         #grid(columns:(78pt,1fr),align:top,
           black([论文题目：],size:16pt),
           black([#title#if has(sub){linebreak();[——#sub]}],size:16pt))
       ]
-      #v(67pt)
-      #pad(left:138pt,right:10pt)[
-        #for (i,(lbl,val)) in (([教学单位：],m("department")),([专　　业：],m("major")),([班　　级：],m("class_group")),([学生姓名(学号)：],[#names.join("、") (#m("student_id"))]),([指导教师：],m("supervisor")),([完成日期：],if has(m("completion_date")){m("completion_date")}else{[　年　月　日]})).enumerate(){
-          let n=if i==3{129pt}else{80pt}
-          let nominal=if i==3{130pt}else if i>3{105pt}else{114pt}
-          context{
-            let target=if i in (3,5){calc.min(174pt,calc.max(nominal,measure(cover-field(val)).width + 0.5pt))}else{nominal}
+      #context {
+        let fields=(([教学单位：],m("department")),([专　　业：],m("major")),([班　　级：],m("class_group")),([学生姓名(学号)：],[#names.join("、") (#m("student_id"))]),([指导教师：],m("supervisor")),([完成日期：],if has(m("completion_date")){m("completion_date")}else{[　年　月　日]}))
+        let nominal(i)=if i==3{130pt}else if i>3{105pt}else{114pt}
+        let wide=fields.enumerate().any(pair=>measure(cover-field(pair.last().last())).width > nominal(pair.first())+2pt)
+        v(if wide{45pt}else{67pt})
+        pad(left:if wide{72pt}else{138pt},right:10pt,{
+          for (i,(lbl,val)) in fields.enumerate(){
+            let n=if i==3{129pt}else{80pt}
+            let target=if wide{calc.min(225pt,calc.max(nominal(i),measure(cover-field(val)).width + .5pt))} else if i in (3,5){calc.min(174pt,calc.max(nominal(i),measure(cover-field(val)).width + .5pt))}else{nominal(i)}
             grid(columns:(n,target),align:(left+top,center+top),cover-field(lbl),rule(100%,cover-field(val)))
+            if i < 5 {v(5pt)}
           }
-          if i < 5{v(5pt)}
-        }
-      ]
+        })
+      }
     ]
   }
   if has(s("abstract")){

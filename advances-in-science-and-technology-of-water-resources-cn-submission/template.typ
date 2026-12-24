@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -107,12 +107,10 @@
  slots.body
  if has(s("appendix")) {s("appendix")}
  if named and has(s("acknowledgements")) {field("致谢：",s("acknowledgements"),z:9pt)}
- if slots-bib.len()>0 {
+ if slots.bibliography not in (none,[]) {
   set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
-  block(breakable:false,above:8pt,{
-   block(below:6pt,tx([参考文献：],z:10.5pt,face:zh-sans,bold:true))
-   oni-bib-default(mode:"hanging",entries:slots-bib.slice(0,1),leading:5pt,entry-spacing:5pt,hanging-indent:20pt)
-  })
-  if slots-bib.len()>1 {oni-bib-default(mode:"hanging",entries:slots-bib.slice(1),leading:5pt,entry-spacing:5pt,hanging-indent:20pt)}
+  block(sticky:true,above:8pt,below:6pt,tx([参考文献：],z:10.5pt,face:zh-sans,bold:true))
+  {set par(first-line-indent:0pt,leading:5pt,spacing:5pt);slots.at("bib_manual", default: none)}
+  if slots-bib.len()>0 {oni-bib-default(mode:"hanging",entries:slots-bib,leading:5pt,entry-spacing:5pt,hanging-indent:20pt)}
  }
 }

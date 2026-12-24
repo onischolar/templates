@@ -74,7 +74,7 @@
   show heading.where(level: 2): set block(inset: (left: 24pt), above: 18pt, below: 18pt, sticky: true)
   show heading.where(level: 3): set block(inset: (left: 24pt), above: 18pt, below: 18pt, sticky: true)
   show figure.where(kind: table): set figure.caption(position: top)
-  show figure.where(kind: image): set block(breakable: false)
+
   show figure.caption: set align(center)
   show figure.caption: set text(size: 10.5pt)
   show figure.caption: set par(justify: false, first-line-indent: 0pt, leading: 7.35pt)
@@ -142,7 +142,10 @@
       let n = ref-chapters.at(e.key, default: 0)
       n <= 0 or n > pieces(slots.body).filter(x => x.func() == heading and x.depth == 1).len()
     })
-    if rest.len() > 0 { section([参考文献], oni-bib-default(mode: "grid", entries: rest)) }
+    let manual=slots.at("bib_manual", default: none)
+    if rest.len() > 0 or manual not in ([],[ ]) {
+      section([参考文献], {manual; if rest.len()>0 {oni-bib-default(mode:"grid",entries:rest)}})
+    }
   } else if slots.bibliography != none and slots.bibliography != [] { section([参考文献], render-bib(slots.bibliography)) }
   if "appendix" in slots { reset(); section([附录], oni-chapter-numbering(appendix: true, slots.appendix)) }
   if not meta.is_blind and "publications" in slots { section([攻读学位期间与学位论文有关的科研成果], slots.publications) }

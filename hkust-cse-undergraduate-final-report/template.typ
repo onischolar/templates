@@ -119,7 +119,15 @@
           block(width:100%,sticky:true,above:14pt,below:10pt,plain(tx(e.body,z:12pt,b:true)))
         }
       }
-      s("appendix")
+      let raw=s("appendix")
+      let original=raw.at("children",default:(raw,))
+      let k=original.position(x=>x.func()==heading and x.at("depth",default:1)==1)
+      let items=if k==none{original}else{
+        let prefix=original.slice(0,k);let anchor=prefix.last(default:none)
+        let anchored=anchor!=none and anchor.func()==(context {}).func()
+        (if anchored{(anchor,)}else{()})+(original.at(k),)+(if anchored{prefix.slice(0,-1)}else{prefix})+original.slice(k+1)
+      }
+      items.join()
     }
   }
 }

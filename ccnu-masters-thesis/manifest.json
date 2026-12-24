@@ -34,16 +34,20 @@
     "candidate_type": {
       "type": "string",
       "label": {
-        "zh": "申请学位学生类别；专业学位填写具体类别",
+        "zh": "申请学位学生类别",
         "en": "Degree candidate category; enter the full degree name if professional"
-      }
+      },
+      "setup": true,
+      "description": "申请学位学生类别；专业学位填写具体类别"
     },
     "major": {
       "type": "string",
       "label": {
-        "zh": "学科专业或专业学位领域全称；无领域可留空",
+        "zh": "学科专业或专业学位领域全称",
         "en": "Full discipline or specialization; leave blank if not applicable"
-      }
+      },
+      "setup": true,
+      "description": "学科专业或专业学位领域全称；无领域可留空"
     },
     "major_en": {
       "type": "string",
@@ -57,7 +61,8 @@
       "label": {
         "zh": "导师姓名及职称",
         "en": "Supervisor’s name and title"
-      }
+      },
+      "setup": true
     },
     "advisor_en": {
       "type": "string",
@@ -85,7 +90,8 @@
       "label": {
         "zh": "研究方向",
         "en": "Research area"
-      }
+      },
+      "setup": true
     },
     "research_en": {
       "type": "string",
@@ -99,7 +105,8 @@
       "label": {
         "zh": "作者所在院系全称",
         "en": "School or department in Chinese"
-      }
+      },
+      "setup": true
     },
     "college_en": {
       "type": "string",
@@ -111,23 +118,27 @@
     "degree_en": {
       "type": "string",
       "label": {
-        "zh": "英文授予学位全称中 Degree 之前的部分，如 Master of Arts",
-        "en": "English degree name before Degree, e.g. Master of Arts"
-      }
+        "zh": "英文授予学位",
+        "en": "Degree name in English"
+      },
+      "description": "填写英文授予学位全称中 Degree 之前的部分，如 Master of Arts。"
     },
     "date": {
       "type": "string",
       "label": {
-        "zh": "论文提交年月，如 2027 年 5 月",
+        "zh": "日期",
         "en": "Month and year of submission"
-      }
+      },
+      "setup": true,
+      "description": "论文提交年月，如 2027 年 5 月"
     },
     "date_en": {
       "type": "string",
       "label": {
-        "zh": "论文提交年月英文，如 May 2027",
+        "zh": "英文日期",
         "en": "Submission month and year in English"
-      }
+      },
+      "description": "论文提交年月英文，如 May 2027"
     },
     "year": {
       "type": "string",
@@ -147,38 +158,44 @@
       "type": "string",
       "kind": "asset-pdf",
       "label": {
-        "zh": "签署的原创性声明和版权授权书官方原页 PDF",
+        "zh": "声明PDF",
         "en": "Signed original declaration and copyright authorization original PDF"
-      }
+      },
+      "description": "签署的原创性声明和版权授权书官方原页 PDF"
     },
     "declaration_pdf_count": {
       "type": "string",
       "label": {
-        "zh": "签署的原创性声明和版权授权书 PDF 页数（单页留空）",
-        "en": "Signed original declaration and copyright authorization PDF page count (blank for one page)"
-      }
+        "zh": "声明 PDF 页数",
+        "en": "Declaration PDF page count"
+      },
+      "description": "签署的原创性声明和版权授权书 PDF 页数；单页留空。"
     },
     "ai_pdf": {
       "type": "string",
       "kind": "asset-pdf",
       "label": {
-        "zh": "签署的人工智能工具声明官方原页 PDF",
+        "zh": "AI声明PDF",
         "en": "Signed artificial intelligence use disclosure original PDF"
-      }
+      },
+      "description": "签署的人工智能工具声明官方原页 PDF"
     },
     "ai_pdf_count": {
       "type": "string",
       "label": {
-        "zh": "签署的人工智能工具声明 PDF 页数（单页留空）",
-        "en": "Signed artificial intelligence use disclosure PDF page count (blank for one page)"
-      }
+        "zh": "AI 声明 PDF 页数",
+        "en": "AI declaration PDF page count"
+      },
+      "description": "签署的人工智能工具声明 PDF 页数；单页留空。"
     },
     "humanities": {
       "type": "boolean",
       "label": {
-        "zh": "人文学科：一级标题编号采用第一章、第二章",
+        "zh": "人文学科",
         "en": "Humanities: use Chinese chapter numbers at level 1"
-      }
+      },
+      "setup": true,
+      "description": "人文学科：一级标题编号采用第一章、第二章"
     },
     "spine": {
       "type": "boolean",

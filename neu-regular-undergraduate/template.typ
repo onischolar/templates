@@ -36,7 +36,8 @@
     start!=none and loc.page()>=start.location().page()
   }
   let fmt(loc)=if on-body(loc){"1"}else{"I"}
-  let folio=context cen(counter(page).display(fmt(here())),n:10.5pt)
+  let blank-verso(loc)=calc.even(loc.page()) and query(<neu-recto>).any(x=>x.location().page()+1==loc.page())
+  let folio=context if not blank-verso(here()){cen(counter(page).display(fmt(here())),n:10.5pt)}
   show: oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
@@ -87,8 +88,7 @@
     let title=if here-title==none{[]}else if here-title.numbering==none{here-title.body}else{
       [#numbering(here-title.numbering,..counter(heading).at(here-title.location()))　#here-title.body]
     }
-    let verso=calc.even(here().page()) and query(<neu-recto>).any(x=>x.location().page()+1==here().page())
-    running(if verso{[]}else{title})
+    if not blank-verso(here()){running(title)}
   }
   let recto()={ [#metadata(none)<neu-recto>]; pagebreak(weak:true,to:"odd") }
   let title(t,c,listed:true)={
@@ -149,7 +149,12 @@
   }
   let series(items,appendix:false)={
     let n=0
-    for x in items{
+    let k=if appendix{items.position(root)}else{none}
+    let prefix=if k!=none and k>0{items.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
+    for x in (if k!=none{items.slice(k)}else{items}){
       if root(x){
         recto();reset();n+=1
         if appendix{
@@ -157,6 +162,7 @@
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))
+          if n==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set figure(numbering:k=>numbering("A1",1,k));set math.equation(numbering:k=>[(#numbering("A1",1,k))]);q}}
         }else{x}
       }else{
         let i=calc.max(1,n)

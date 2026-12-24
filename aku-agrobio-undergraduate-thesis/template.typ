@@ -151,7 +151,12 @@
   
   if q("appendix"){
     let a=0
-    let content=nodes(slots.appendix)
+    let content=nodes(slots.appendix);let first=content.position(is-root)
+    if first!=none and first>0{
+      let intro=content.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      content=(content.at(first),)+intro+content.slice(first+1)
+    }
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
       if is-root(t){a+=1;headline([附#numbering("A",a)#h(.6em)#t.body]);reset()}

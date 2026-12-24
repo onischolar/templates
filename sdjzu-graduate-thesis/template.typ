@@ -179,7 +179,7 @@
     slots.body
   }
   section([结　论], s("conclusion"))
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots {
+  if slots.bibliography not in (none,[]) {
     section([参考文献], render-bib(slots.bibliography, size: 10.5pt, leading: 5.25pt, entry-spacing: 5.25pt))
   }
   if "appendix" in slots {

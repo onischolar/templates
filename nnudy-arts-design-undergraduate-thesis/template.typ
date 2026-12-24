@@ -110,6 +110,6 @@
   if has("introduction"){heading([绪论],numbering:none);s("introduction")}
   s("body")
   if not blind and has("acknowledgements"){pb();heading([致　　谢],numbering:none);s("acknowledgements")}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{pb();heading([参 考 文 献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:8pt,entry-spacing:8pt)}
+  if has("bibliography") and slots.at("bibliography",default:none) not in (none,[]){pb();heading([参 考 文 献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:8pt,entry-spacing:8pt)}
   if has("appendix"){pb();heading([附　　录],numbering:none);counter(heading).update(0);set heading(numbering:"A.1");s("appendix")}
 }

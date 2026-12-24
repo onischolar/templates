@@ -23,7 +23,7 @@
   let folio=context cen(counter(page).display(fmt(here())),n:9pt)
   let running=align(right,{
     set par(first-line-indent:0pt,justify:false,spacing:3pt,leading:3pt)
-    text(meta.title,font:latin-serif+zh-sans,size:9pt)
+    text(meta.title,font:zh-strong,size:9pt)
   })
   show: oni-academic-defaults
   set document(title:meta.title,author:ns)
@@ -68,7 +68,7 @@
   set heading(numbering:chapter)
   show heading: it=>{
     let l=it.level
-    set text(font:latin-serif+zh-sans,weight:"bold",size:if l==1{16pt}else{14pt})
+    set text(font:zh-strong,weight:"bold",size:if l==1{16pt}else{14pt})
     set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
     align(if l==1{center}else{left},block(above:if l==1{15pt}else{7pt},below:if l==1{15pt}else{6pt},sticky:true,[
       #if l>=3{h(2em)}#it
@@ -161,7 +161,12 @@
   if not anonymous and p("grade_pdf")!=""{new();oni-embed-pdf-pages(p("grade_pdf"),pages:range(1,calc.max(1,meta.at("grade_pages",default:1))+1))}
   if "appendix" in slots{
     new()
-    let xs=nodes(slots.appendix)
+    let xs=nodes(slots.appendix);let first=xs.position(root)
+    if first!=none and first>0{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      xs=(xs.at(first),)+intro+xs.slice(first+1)
+    }
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)
     if not xs.any(root){heading([附录],numbering:none)}
     series(xs,app:true)

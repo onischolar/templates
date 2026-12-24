@@ -195,7 +195,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let c=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none and f.numbering!=none{
-          centered([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular")
+          block(inset:(bottom:5pt),centered([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular"))
         })
         table(columns:(1fr,)*n,table.header(c,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -241,7 +241,12 @@
   }
   if ug{tailnotes}
   let app()=if "appendix" in slots{
-    let values=nodes(slots.appendix)
+    let values=nodes(slots.appendix);let first=values.position(ch1)
+    if first!=none and first>0{
+      let intro=values.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      values=(values.at(first),)+intro+values.slice(first+1)
+    }
     let i=0
     if not values.any(ch1){new();sec([附录])}
     for x in values{

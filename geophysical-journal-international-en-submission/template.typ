@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -88,7 +89,7 @@
     set par(first-line-indent:0pt,justify:false)
     block(width:100%,sticky:it.kind==table,align(left,[#strong[#if it.supplement==[Fig.] {[Figure]} else {it.supplement} #it.counter.display(it.numbering).] #it.body]))
   }
-  set table(stroke:(_,y)=>(top:if y in (0,1) { .5pt }),inset:(x:4pt,y:3pt))
+  set table(stroke:(_,y)=>(top:if y==0 { .5pt },bottom:if y==0 { .5pt }),inset:(x:4pt,y:3pt))
   show table:set text(size:small,top-edge:small,bottom-edge:0pt)
   show table.cell:it=>{
     let b=it.body
@@ -145,9 +146,9 @@
   slots.body
   if not blind and "acknowledgements" in slots {head([Acknowledgements]);slots.acknowledgements}
   if filled(get("data_availability")) {head([Data Availability]);get("data_availability")}
-  if slots.bib_entries.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     head([References])
-    oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:1em,leading:leading,entry-spacing:leading)
+    { {set par(first-line-indent:0pt,leading:leading,spacing:leading,hanging-indent:1em);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:1em,leading:leading,entry-spacing:leading)}}
   }
   if "appendix" in slots {
     let count=counter("gji-appendix-heading")

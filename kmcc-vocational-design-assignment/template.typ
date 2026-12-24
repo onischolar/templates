@@ -65,7 +65,7 @@
   ]),
   table.cell(breakable:true,block(width:100%,breakable:true)[
    #heading-row([四、主要参考文献：])#v(3pt)
-   #if slots.bib_entries.len()>0 {set text(size:10.5pt,top-edge:10.5pt);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.7pt,entry-spacing:5.7pt)}
+   #if slots.at("bibliography",default:none) not in (none,[]) {set text(size:10.5pt,top-edge:10.5pt);{ {set par(first-line-indent:0pt,leading:5.7pt,spacing:5.7pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.7pt,entry-spacing:5.7pt)}}}
    #if "appendix" in slots {slots.appendix}
    #v(1fr)
   ]),

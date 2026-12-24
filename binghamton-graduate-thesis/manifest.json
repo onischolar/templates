@@ -1,0 +1,169 @@
+{
+  "id": "binghamton-graduate-thesis",
+  "name": {
+    "zh": "宾厄姆顿大学硕博学位论文",
+    "en": "Binghamton University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于宾厄姆顿大学硕士和博士学位论文。由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for master’s theses and doctoral dissertations at Binghamton University."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Binghamton University Graduate School: thesis and dissertation requirements",
+    "url": "https://www.binghamton.edu/grad-school/academic-support/submit-thesis-dissertation.html"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree level"
+      },
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "setup": true
+    },
+    "ai_usage": {
+      "type": "string",
+      "label": {
+        "zh": "生成式 AI 使用",
+        "en": "Generative AI use"
+      },
+      "default": "unconfirmed",
+      "options": [
+        "unconfirmed",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unconfirmed": {
+          "zh": "尚未确认",
+          "en": "Unconfirmed"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "used": {
+          "zh": "已使用",
+          "en": "Used"
+        }
+      },
+      "description": "Required for submission. Choose the factual option; when used, provide details in the AI Usage Statement section."
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "References title"
+      },
+      "default": "bibliography",
+      "options": [
+        "bibliography",
+        "works-cited",
+        "references"
+      ],
+      "optionLabels": {
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "works-cited": {
+          "zh": "引文书目",
+          "en": "Works Cited"
+        },
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位及专业",
+        "en": "Degree and major"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "setup": true
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学历",
+        "en": "Previous degrees"
+      },
+      "description": "One degree per line: abbreviation, institution, year, oldest first."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "One member per line: Name, Role | Department and institution. Order: Chair, Faculty Advisor, Member, Outside Examiner (PhD only)."
+    },
+    "acceptance": {
+      "type": "string",
+      "label": {
+        "zh": "通过日期",
+        "en": "Acceptance date"
+      }
+    },
+    "copyright_name": {
+      "type": "string",
+      "label": {
+        "zh": "版权姓名",
+        "en": "Copyright holder"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "ai-usage",
+    "abbreviations",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "previous_degrees",
+      "committee",
+      "acceptance",
+      "copyright_name"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

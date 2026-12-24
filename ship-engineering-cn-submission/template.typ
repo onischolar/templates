@@ -1,9 +1,10 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -126,9 +127,10 @@
  s("body")
  if not meta.is_blind and p(s("acknowledgements")){fixed([致谢],10.5pt,ft:hei,w:"bold",a:8pt,sticky:true);s("acknowledgements")}
  if p(s("appendix")){fixed([附录],10.5pt,ft:hei,w:"bold",a:8pt,sticky:true);s("appendix")}
- if slots.bib_entries.len()>0{
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])){
   fixed([参考文献：],10pt,ft:hei,w:"bold",a:12pt,b:7pt,sticky:true)
   set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
+  render-bib(slots.at("bib_manual", default: none))
   for e in slots.bib_entries{
    let x=if e.lang=="zh"{translations.at(e.key,default:none)}
    block(width:100%,above:0pt,below:5pt,{

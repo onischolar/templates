@@ -1,0 +1,106 @@
+{
+  "id": "gzmu-adult-undergraduate-thesis",
+  "name": {
+    "zh": "贵州民族大学继续教育本科毕业论文",
+    "en": "Guizhou Minzu University Continuing Education Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于贵州民族大学高等学历继续教育本科的毕业论文。",
+    "en": "For undergraduate theses in continuing education at Guizhou Minzu University."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "贵州民族大学2026秋季论文评审通知附件1：毕业论文规范化要求",
+    "url": "https://gzxy.gzmu.edu.cn/xljy/jxgl/content_87596"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "params": {
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "所在学院"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true,
+      "description": "学号（同时用于封面编号）"
+    },
+    "grade": {
+      "type": "string",
+      "label": {
+        "zh": "年级"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名"
+      },
+      "setup": true
+    },
+    "title_rank": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师职称"
+      },
+      "setup": true
+    },
+    "finished": {
+      "type": "string",
+      "label": {
+        "zh": "完成时间"
+      },
+      "setup": true
+    },
+    "english_title": {
+      "type": "string",
+      "label": {
+        "zh": "论文英文题目"
+      },
+      "setup": true
+    },
+    "appendix_number": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "附录序号",
+        "en": "Appendix number"
+      },
+      "description": "附录序号（从 1 开始）"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "title_rank"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

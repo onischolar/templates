@@ -28,13 +28,13 @@
   align(center, block(sticky: true, below: 14pt, text(size: 16pt, weight: "bold", meta.title)))
   for a in authors {
     let email = a.at("email", default: "")
-    let unit = a.at("affiliation", default: "")
+    let unit = a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")
     let address = a.at("address", default: "")
     block(sticky: true, below: 6pt, {
       set par(first-line-indent: 0pt)
       grid(columns: (1fr, auto), column-gutter: 8pt,
         strong(a.name), if email == "" { [] } else { smallcaps(link("mailto:" + email, text(size: 9pt, email))) })
-      if unit != "" { block(text(size: 10pt, style: "italic", unit)) }
+      if unit not in ("",none) { block(text(size: 10pt, style: "italic", unit)) }
       if address != "" { block(text(size: 10pt, style: "italic", address)) }
     })
   }
@@ -55,9 +55,10 @@
   if "appendix" in slots {
     set heading(numbering: "A.1.")
     heading(numbering:none)[Appendix]
+    counter(heading).update(0)
     slots.appendix
   }
-  if slots.bib_entries.len() > 0 {
+  if slots.bibliography not in (none,[],[ ]) {
     heading(numbering: none)[References]
     render-bib(slots.bibliography, size: 11pt, leading: 2.6pt, entry-spacing: 5pt)
   }

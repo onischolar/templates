@@ -170,7 +170,7 @@
       let row=t.children.at(0,default:none)
       if row!=none and row.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let r=table.cell(colspan:row.children.len(),inset:0pt,context if here().page() > f.location().page() and f.caption!=none{
-          cen([表 #number(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:10.5pt,f:face,w:"regular")
+          block(above:0pt,below:0pt,inset:(bottom:6pt),cen([表 #number(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:10.5pt,f:face,w:"regular"))
         })
         table(columns:t.columns,table.header(r,table.hline(stroke:1.5pt),..row.children,table.hline(stroke:.6pt)),
           ..t.children.slice(1),table.hline(stroke:1.5pt))
@@ -222,7 +222,10 @@
           cen(pre(k));cen(k.body,n:14pt)
         }
       }
-      a
+      let xs=kids(a);let first=xs.position(x=>x.func()==heading and x.depth==1)
+      let prefix=xs.slice(0,first)
+      if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+      (xs.at(first),).join()+prefix.join()+xs.slice(first+1).join()
     }
   }
   [#metadata(none)<cczu-end>]

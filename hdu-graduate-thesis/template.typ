@@ -196,8 +196,12 @@
     new()
     let xs=nodes(slots.appendix)
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)
-    if not xs.any(root){heading([附录],numbering:none)}
-    series(xs,app:true)
+    let k=xs.position(root)
+    if k==none{heading([附录],numbering:none);series(xs,app:true)}else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      series(xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1),app:true)
+    }
   }
   if "symbols" in slots{title([符号说明],slots.symbols)}
   if not anonymous and "publications" in slots{title([作者在读期间发表的学术论文及参加的科研项目],slots.publications)}

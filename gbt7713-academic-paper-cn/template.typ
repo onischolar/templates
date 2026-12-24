@@ -6,7 +6,9 @@
   let val(k) = meta.at(k, default: "")
   let lead = 5.2pt
   let authors = if meta.is_blind { () } else { meta.authors }
-  let units = authors.map(a => a.at("affiliation", default: "")).filter(u => u != "").dedup()
+  let blocks(a)=a.at("affiliation_list",default:())
+  let author-units(a)=blocks(a).map(u=>u.name).filter(u=>u!="").dedup()
+  let units=authors.map(author-units).flatten().dedup()
   let named(key, label) = {
     let v = val(key)
     if not meta.is_blind and v != "" {
@@ -28,8 +30,8 @@
       block(sticky: true, below: 8pt, text(font: zh-sans, size: 18pt, weight: "bold", meta.title))
       if authors.len() > 0 {
         let names = authors.map(a => {
-          let i = units.position(u => u == a.at("affiliation", default: ""))
-          [#a.name#if units.len() > 1 and i != none { super(str(i + 1)) }]
+          let ns=author-units(a).map(u=>str(units.position(x=>x==u)+1))
+          [#a.name#if units.len()>1 and ns.len()>0{super(ns.join(","))}]
         })
         block(below: 4pt, text(font: zh-kai, size: 12pt, names.join([、])))
       }
@@ -46,11 +48,23 @@
     if val("title_en") != "" {
       align(center, block(above: 12pt, text(font: zh-sans, size: 14pt, weight: "bold", val("title_en"))))
     }
-    if not meta.is_blind and val("author_line_en") != "" {
-      align(center, block(text(size: 10.5pt, val("author_line_en"))))
+    if not meta.is_blind{
+      if val("author_line_en")!=""{align(center,block(text(size:10.5pt,val("author_line_en"))))}
+      else{
+        let en-authors=authors.filter(a=>a.at("name_en",default:"")!="").map(a=>{
+          let ns=author-units(a).map(u=>str(units.position(x=>x==u)+1))
+          [#a.name_en#if units.len()>1 and ns.len()>0{super(ns.join(","))}]
+        })
+        if en-authors.len()>0{align(center,block(text(size:10.5pt,en-authors.join([, ]))))}
+      }
     }
-    if not meta.is_blind and val("affiliation_line_en") != "" {
-      align(center, block(text(size: 9pt, val("affiliation_line_en"))))
+    if not meta.is_blind {
+      let translated=units.enumerate().map(((i,u))=>{
+        let name=authors.map(blocks).flatten().filter(x=>x.name==u).map(x=>x.at("name_en",default:"")).find(x=>x!="")
+        if name!=none{[#if units.len()>1{str(i+1)+". "}#name]}
+      }).filter(x=>x!=none)
+      if val("affiliation_line_en")!=""{align(center,block(text(size:9pt,val("affiliation_line_en"))))}
+      else if translated.len()>0{align(center,block(text(size:9pt,translated.join([; ]))))}
     }
     if "abstract-en" in slots { summary([Abstract: ], slots.at("abstract-en")) }
     if val("keywords_en") != "" { summary([Keywords: ], val("keywords_en")) }

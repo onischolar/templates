@@ -59,7 +59,6 @@
   show heading.where(level: 4): set text(font: zh-serif)
   show heading.where(level: 3): set block(inset: (left: 24pt))
   show heading.where(level: 4): set block(inset: (left: 24pt))
-  show figure.where(kind: image): set block(breakable: false)
   let strings(value) = {
     if value.func() == text { value.text }
     else if value.func() == [].func() { value.children.map(strings).join() }
@@ -177,7 +176,14 @@
   if "publications" in slots and not meta.is_blind { section([相关科研成果目录], slots.publications) }
   if "appendix" in slots {
     let doc = pieces(slots.appendix)
-    let heads = doc.filter(it => it.func() == heading and it.depth == 1).len()
+    let root(it)=it.func()==heading and it.depth==1
+    let heads=doc.filter(root).len()
+    let first=doc.position(root)
+    if first!=none and first>0{
+      let intro=doc.slice(0,first)
+      let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()}
+      doc=anchor+(doc.at(first),)+intro+doc.slice(first + 1)
+    }
     let app(content, letter) = {
       set heading(numbering: (..ns) => {
         let a = ns.pos().slice(1)

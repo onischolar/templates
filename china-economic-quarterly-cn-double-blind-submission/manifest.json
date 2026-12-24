@@ -29,9 +29,10 @@
       "type": "string",
       "default": "",
       "label": {
-        "zh": "填写三个实际 JEL 分类号",
-        "en": "Three actual JEL classification codes"
-      }
+        "zh": "JEL分类号",
+        "en": "JEL classification"
+      },
+      "description": "填写三个实际 JEL 分类号"
     },
     "contact_address": {
       "type": "string",
@@ -45,41 +46,47 @@
       "type": "string",
       "default": "",
       "label": {
-        "zh": "仅用于封面，每行“作者序号｜真实电话号码”",
+        "zh": "作者电话",
         "en": "Cover only: one author number｜actual telephone number per line"
-      }
+      },
+      "description": "仅用于封面，每行“作者序号｜真实电话号码”"
     },
     "author_emails": {
       "type": "string",
       "default": "",
       "label": {
-        "zh": "仅用于封面，每行“作者序号｜真实电子邮件”",
+        "zh": "作者邮箱",
         "en": "Cover only: one author number｜actual email address per line"
-      }
+      },
+      "description": "仅用于封面，每行“作者序号｜真实电子邮件”"
     },
     "cover_only": {
       "type": "string",
       "default": "",
       "label": {
-        "zh": "填写 yes 仅导出单独提交的作者封面；正文另用匿名模式导出",
-        "en": "Enter yes to export only the separate cover; export the body in anonymous mode"
-      }
+        "zh": "仅封面",
+        "en": "Cover only"
+      },
+      "description": "填写 yes 仅导出单独提交的作者封面；正文另用匿名模式导出"
     },
     "ai_disclosure_pdf": {
       "type": "string",
       "default": "",
       "label": {
-        "zh": "真实填写且不含身份的编辑部官方AI说明表PDF；上传后填文件名，将附在正文之前",
-        "en": "Upload the actually completed, identity-free official AI disclosure PDF and enter its filename to attach before the body"
-      }
+        "zh": "AI声明PDF",
+        "en": "AI disclosure PDF"
+      },
+      "description": "真实填写且不含身份的编辑部官方AI说明表PDF；直接上传PDF，将附在正文之前",
+      "kind": "asset-pdf"
     },
     "ai_disclosure_count": {
       "type": "string",
       "default": "1",
       "label": {
-        "zh": "上传的正式AI说明表PDF共有几页（默认1）；按实际页数填写，整份依序附入",
-        "en": "Number of pages in the actual completed official AI disclosure PDF (default one); all are appended in order"
-      }
+        "zh": "AI声明页数",
+        "en": "AI disclosure pages"
+      },
+      "description": "上传的正式AI说明表PDF共有几页（默认1）；按实际页数填写，整份依序附入"
     }
   }
 }

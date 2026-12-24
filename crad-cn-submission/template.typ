@@ -9,7 +9,7 @@
   let cn=(..roman,..zh-serif)
   let hei=(..roman,..zh-sans)
   let kai=(..roman,..zh-kai)
-  let units-of(a,k)=a.at(k,default:"").split(regex("\\s*[；;]\\s*")).filter(t=>t!="")
+  let units-of(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if k=="affiliation_en"{"name_en"}else{"name"},default:""))
   let units=aa.map(a=>units-of(a,"affiliation")).flatten().dedup()
   let lines(c,font:cn,n:10.5pt,bold:false,gap:0pt,justify:false)=block(width:100%,{
     set text(font:font,size:n,weight:if bold{"bold"}else{"regular"},top-edge:1em,bottom-edge:0pt)
@@ -168,7 +168,7 @@
   slots.body
   if not blind and has("author-contributions"){lines([#strong[作者贡献声明：]#slots.at("author-contributions")],gap:5pt,justify:true)}
   if not blind and has("acknowledgements"){lines([#strong[致谢：]#slots.acknowledgements],gap:5pt,justify:true)}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and slots.bibliography not in (none,[],[ ]){
     v(8pt);align(center,lines([参 考 文 献],n:10.5pt,bold:true,gap:0pt))
     show block:it=>[#it.body]
     render-bib(slots.bibliography,size:7.5pt,leading:8.1pt,entry-spacing:8.1pt,hanging-indent:12pt)

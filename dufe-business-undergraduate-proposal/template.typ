@@ -54,7 +54,7 @@
   let entries=slots.at("bib_entries",default:())
   zone([四、主要参考文献],{
     if s("reference-grid")!=none {s("reference-grid")}
-    else if entries.len()>0 {render-bib(slots.bibliography,size:10.5pt,leading:7pt,entry-spacing:7pt)}
+    else if slots.at("bibliography",default:none) not in (none,[],[ ]) {render-bib(slots.bibliography,size:10.5pt,leading:7pt,entry-spacing:7pt)}
     else {
       set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
       table(columns:(16mm,1fr,1fr,22mm,25mm),stroke:.4pt,inset:4pt,

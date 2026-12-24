@@ -24,6 +24,15 @@
   set text(font: latin-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
   set par(justify: false, leading: 12pt, spacing: 12pt, first-line-indent: (amount: 0.5in, all: true))
   set heading(numbering: none)
+  set math.equation(numbering:"(1)")
+  show ref: it=>{
+    if it.element!=none and it.element.func()==heading and it.element.numbering==none{link(it.target,it.element.body)}
+    else if it.element!=none and it.element.func()==figure and it.element.supplement==[Appendix]{
+      let e=it.element
+      let tag=numbering(e.numbering,..counter(figure.where(kind:e.kind)).at(e.location()))
+      link(it.target,if tag in ([],[ ]){[Appendix]}else{[Appendix #tag]})
+    }else{it}
+  }
   show heading.where(level: 1): set block(above: 12pt, below: 12pt, sticky: true)
   show heading.where(level: 2): set block(above: 12pt, below: 12pt, sticky: true)
   show heading.where(level: 3): set block(above: 12pt, below: 12pt, sticky: true)
@@ -70,7 +79,7 @@
     *#meta.title*
     #if not meta.is_blind and meta.authors.len() > 0 {
       v(24pt)
-      let affs(a) = a.affiliation.split("; ").filter(s => s != "")
+      let affs(a) = a.at("affiliation_list",default:()).map(u=>{let n=u.at("name",default:"");let x=meta.authors.map(a=>a.at("affiliation_list",default:())).flatten().find(v=>v.at("name",default:"")==n and v.at("name_en",default:"") not in ("",none));if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
       let affiliations = meta.authors.map(affs).flatten().dedup()
       let byline = meta.authors.map(a => {
         if affiliations.len() > 1 and affs(a).len() > 0 {
@@ -110,24 +119,41 @@
     heading[References]
     render-bib(slots.bibliography, leading: 12pt, entry-spacing: 12pt, hanging-indent: 0.5in)
   }
-  if "appendix" in slots {
-    let material = slots.appendix
-    let pieces = if material.func() == [].func() { material.children } else { (material,) }
-    let numbered = pieces.filter(x => x.func() == heading and x.depth == 1).len()
-    pagebreak(weak: true)
-    if numbered > 0 {
-      let i = 0
-      for piece in pieces {
-        if piece.func() == heading and piece.depth == 1 {
-          i += 1
-          pagebreak(weak: true)
-          heading[Appendix#if numbered > 1 { [ #numbering("A", i)] }]
-          align(center, strong(piece.body))
-        } else { piece }
+  if slots.at("appendix",default:none) not in (none,[],[ ]){
+    let material=slots.appendix
+    let pieces=if material.func()==[].func(){material.children}else{(material,)}
+    let breaks=range(pieces.len()).filter(k=>pieces.at(k).func()==heading and pieces.at(k).at("depth",default:1)==1)
+    let prefix=if breaks.len()>0{pieces.slice(0,breaks.first())}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    let lead=if anchored{prefix.slice(0,-1)}else{prefix}
+    let n=calc.max(1,breaks.len())
+    for i in range(n){
+      pagebreak(weak:true)
+      if i==0 and anchored{anchor}
+      let letter=numbering("A",i+1)
+      let payload=if breaks.len()>0{pieces.slice(breaks.at(i)+1,breaks.at(i+1,default:pieces.len()))}else{pieces}
+      let combined=if i==0{lead+payload}else{payload}
+      let visible=combined.filter(x=>x not in ([],[ ]) and x.func()!=parbreak and x.func()!=(context {}).func())
+      let lone=visible.len()==1 and (
+        (visible.first().func()==figure and visible.first().kind in (image,table))
+        or repr(visible.first()).starts-with("styled(child: context()")
+      )
+      heading[Appendix#if n>1{[ #letter]}]
+      if breaks.len()>0{align(center,strong(pieces.at(breaks.at(i)).body))}
+      counter(figure.where(kind:image)).update(0)
+      counter(figure.where(kind:table)).update(0)
+      counter(math.equation).update(0)
+      {
+        set figure(numbering:x=>[#letter#x])
+        set math.equation(numbering:x=>[(#letter#x)])
+        if lone{
+          set figure(supplement:[Appendix],numbering:x=>if n>1{letter}else{[]})
+          show figure: set align(center)
+          show figure.caption: cap=>if breaks.len()==0{block(width:100%,align(center,strong(cap.body)))}else{[]}
+          combined.join()
+        }else{combined.join()}
       }
-    } else {
-      heading[Appendix]
-      material
     }
   }
 }

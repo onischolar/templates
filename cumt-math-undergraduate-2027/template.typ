@@ -12,7 +12,7 @@
   let sheet=(paper:"a4",margin:(left:31.7mm,right:31.7mm,top:25.4mm,bottom:25.4mm))
   let cn(n)=numbering("一",n)
   let chapter(..xs)=if xs.pos().len()==1{[第#cn(xs.pos().first())章]}else{numbering("1.1",..xs.pos())}
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let cen(body,n:12pt,font:face,w:"regular")=align(center,{
     set par(first-line-indent:0pt,spacing:0pt,leading:5pt,justify:false)
@@ -127,12 +127,12 @@
     else{
       let (zh,en)=split-caption(it.body)
       if en==none{
-        align(if it.level==1{center}else{left},block(above:if it.level==1{11pt}else{7.5pt},below:if it.level==1{0pt}else{7.5pt},sticky:true,
+        align(if it.level==1{center}else{left},block(above:if it.level==1{11pt}else{7.5pt},below:if it.level==1{8pt}else{7.5pt},sticky:true,
           text(it,font:sans,size:if it.level==1{22pt}else{15pt},weight:if it.level==1{"bold"}else{"regular"})))
       }else{
         let v0=it.numbering
         let tag=context if v0!=none{numbering(v0,..counter(heading).at(it.location()))}
-        align(if it.level==1{center}else{left},block(above:if it.level==1{11pt}else{7.5pt},below:if it.level==1{0pt}else{7.5pt},sticky:true,{
+        align(if it.level==1{center}else{left},block(above:if it.level==1{11pt}else{7.5pt},below:if it.level==1{8pt}else{7.5pt},sticky:true,{
           set par(first-line-indent:0pt,justify:false,leading:if it.level==1{0pt}else{5pt})
           text([#tag #zh],font:sans,size:if it.level==1{22pt}else{15pt},weight:if it.level==1{"bold"}else{"regular"})
           linebreak()
@@ -195,7 +195,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body],n:10.5pt)
+          block(width:100%,inset:(bottom:5pt),cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body],n:10.5pt))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))

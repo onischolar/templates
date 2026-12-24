@@ -29,28 +29,34 @@
       "label": {
         "zh": "院系全称",
         "en": "School or department in Chinese"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "学科专业全称",
         "en": "Full discipline name"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
-        "zh": "指导教师姓名（先写第一导师；多位均须填写）",
+        "zh": "指导教师",
         "en": "Supervisor names, first supervisor first"
-      }
+      },
+      "setup": true,
+      "description": "指导教师姓名（先写第一导师；多位均须填写）"
     },
     "date": {
       "type": "string",
       "label": {
-        "zh": "中文题名页年月（阿拉伯数字，如 2027 年 5 月）",
+        "zh": "封面日期",
         "en": "Month and year for the Chinese title page"
-      }
+      },
+      "setup": true,
+      "description": "中文题名页年月（阿拉伯数字，如 2027 年 5 月）"
     },
     "title_en": {
       "type": "string",
@@ -69,9 +75,10 @@
     "author_en": {
       "type": "string",
       "label": {
-        "zh": "专业语种作者姓名；留学生用护照姓名",
+        "zh": "英文作者姓名",
         "en": "Author in the foreign language; international students use passport name"
-      }
+      },
+      "description": "专业语种作者姓名；留学生用护照姓名"
     },
     "advisor_en": {
       "type": "string",
@@ -104,24 +111,27 @@
     "keywords_label": {
       "type": "string",
       "label": {
-        "zh": "非英语关键词标签（含标点）；英语留空",
+        "zh": "关键词标签",
         "en": "Non-English keyword label, with punctuation; leave blank for English"
-      }
+      },
+      "description": "非英语关键词标签（含标点）；英语留空"
     },
     "bibliography_label": {
       "type": "string",
       "label": {
-        "zh": "外文目录及正文的参考文献标题（默认 References）",
+        "zh": "参考文献标题",
         "en": "Bibliography heading in foreign text (defaults to References)"
-      }
+      },
+      "description": "外文目录及正文的参考文献标题（默认 References）"
     },
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校统一封面（已填妥的原页 PDF）",
+        "zh": "封面PDF",
         "en": "Completed official university cover PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校统一封面（已填妥的原页 PDF）"
     },
     "defense_pdf": {
       "type": "string",
@@ -134,9 +144,10 @@
     "defense_pdf_count": {
       "type": "string",
       "label": {
-        "zh": "论文答辩记录表原页 PDF 页数（单页可留空）",
+        "zh": "答辩记录页数",
         "en": "Thesis defense record PDF page count (blank for one page)"
-      }
+      },
+      "description": "论文答辩记录表原页 PDF 页数（单页可留空）"
     },
     "major_en": {
       "type": "string",
@@ -155,9 +166,10 @@
     "contents_label": {
       "type": "string",
       "label": {
-        "zh": "外文目录标题（默认 Contents）",
+        "zh": "目录标题",
         "en": "Foreign-language contents heading (defaults to Contents)"
-      }
+      },
+      "description": "外文目录标题（默认 Contents）"
     },
     "english_title_page": {
       "type": "boolean",
@@ -169,23 +181,28 @@
     "foreign_body": {
       "type": "boolean",
       "label": {
-        "zh": "正文采用外语；中外文标题以 | 分开，中文在前",
+        "zh": "外语正文",
         "en": "Foreign-language body; enter bilingual headings as Chinese | foreign text"
-      }
+      },
+      "setup": true,
+      "description": "正文采用外语；中外文标题以 | 分开，中文在前"
     },
     "roman_headings": {
       "type": "boolean",
       "label": {
-        "zh": "外文章节使用 I、A、1、1) 和 a",
+        "zh": "罗马数字标题",
         "en": "Use I, A, 1, 1) and a in foreign-language sections"
-      }
+      },
+      "setup": true,
+      "description": "外文章节使用 I、A、1、1) 和 a"
     },
     "endnotes": {
       "type": "boolean",
       "label": {
         "zh": "注释放在正文之后（不选则为脚注）",
         "en": "Use endnotes instead of footnotes"
-      }
+      },
+      "setup": true
     },
     "integrity_pdf": {
       "type": "string",
@@ -198,9 +215,10 @@
     "integrity_pdf_count": {
       "type": "string",
       "label": {
-        "zh": "已签字的诚信声明原页 PDF 页数（单页可留空）",
+        "zh": "诚信声明页数",
         "en": "Signed integrity declaration PDF page count (blank for one page)"
-      }
+      },
+      "description": "已签字的诚信声明原页 PDF 页数（单页可留空）"
     },
     "record_pdf": {
       "type": "string",
@@ -213,9 +231,10 @@
     "record_pdf_count": {
       "type": "string",
       "label": {
-        "zh": "论文指导记录表原页 PDF 页数（单页可留空）",
+        "zh": "指导记录页数",
         "en": "Supervision record PDF page count (blank for one page)"
-      }
+      },
+      "description": "论文指导记录表原页 PDF 页数（单页可留空）"
     },
     "proposal_pdf": {
       "type": "string",
@@ -228,9 +247,10 @@
     "proposal_pdf_count": {
       "type": "string",
       "label": {
-        "zh": "开题报告原页 PDF 页数（单页可留空）",
+        "zh": "开题报告页数",
         "en": "Thesis proposal PDF page count (blank for one page)"
-      }
+      },
+      "description": "开题报告原页 PDF 页数（单页可留空）"
     },
     "opening_pdf": {
       "type": "string",
@@ -243,9 +263,10 @@
     "opening_pdf_count": {
       "type": "string",
       "label": {
-        "zh": "开题答辩记录表原页 PDF 页数（单页可留空）",
+        "zh": "开题答辩页数",
         "en": "Proposal defense record PDF page count (blank for one page)"
-      }
+      },
+      "description": "开题答辩记录表原页 PDF 页数（单页可留空）"
     },
     "review_pdf": {
       "type": "string",
@@ -258,9 +279,10 @@
     "review_pdf_count": {
       "type": "string",
       "label": {
-        "zh": "论文评阅书原页 PDF 页数（单页可留空）",
+        "zh": "评阅书页数",
         "en": "Official evaluation form PDF page count (blank for one page)"
-      }
+      },
+      "description": "论文评阅书原页 PDF 页数（单页可留空）"
     }
   },
   "review": {

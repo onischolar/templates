@@ -223,7 +223,7 @@
       let row=t.children.at(0,default:none)
       if row!=none and row.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let r=table.cell(colspan:row.children.len(),inset:0pt,context if here().page() > f.location().page() and f.caption!=none{
-          cen([表 #number(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:10.5pt,f:face,w:"regular")
+          block(inset:(bottom:5pt),cen([表 #number(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:10.5pt,f:face,w:"regular"))
         })
         table(columns:t.columns,table.header(r,table.hline(stroke:1.5pt),..row.children,table.hline(stroke:1pt)),
           ..t.children.slice(1),table.hline(stroke:1.5pt))
@@ -273,8 +273,14 @@
     new(odd:true);[#metadata(none)<xauat-app>]
     counter(heading).update(0)
     set heading(numbering:(..x)=>if x.pos().len()==1{[附录 #numbering("A",x.pos().first())]}else{numbering("A.1",..x.pos())})
-    if not kids(slots.appendix).any(z=>z.func()==heading and z.fields().at("depth",default:z.fields().at("level",default:1))==1){title([附录]);slots.appendix}
-    else{slots.appendix}
+    let xs=kids(slots.appendix)
+    let first=xs.position(z=>z.func()==heading and z.fields().at("depth",default:z.fields().at("level",default:1))==1)
+    if first==none{title([附录]);slots.appendix}
+    else{
+      let intro=xs.slice(0,first)
+
+      xs.at(first);intro.join();xs.slice(first+1).join()
+    }
   }
   if not b and "publications" in slots{
     new(odd:true);title([攻读#(dn)学位期间取得的研究成果]);{set enum(numbering:"[1]");slots.publications}

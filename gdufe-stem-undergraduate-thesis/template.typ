@@ -111,7 +111,7 @@
       if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
         table(columns:it.columns,align:it.align,stroke:none,inset:(x:3pt,y:4pt),
           table.header(table.cell(colspan:it.columns.len(),inset:0pt,context if here().page() > f.location().page(){
-            align(right,paint([续表#numbering(f.numbering,..counter(tabs).at(f.location()))],n:10.5pt))
+            block(width:100%,inset:(bottom:5pt),align(right,paint([续表#numbering(f.numbering,..counter(tabs).at(f.location()))],n:10.5pt)))
           }),table.hline(stroke:1.35pt),..h.children,table.hline(stroke:.65pt)),
           ..it.children.slice(1),table.hline(stroke:1.35pt))
       }else{it}

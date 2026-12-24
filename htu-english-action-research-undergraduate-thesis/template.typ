@@ -186,11 +186,12 @@
     slots.body
   }
   if "conclusion" in slots {skip();section([Conclusion]);slots.conclusion}
-  if slots.bibliography!=none {
+  if slots.bibliography not in (none,[],[ ]) {
     skip()
     section([References])
     let es=slots.bib_entries
     let order=es.filter(e=>e.lang!="zh")+es.filter(e=>e.lang=="zh")
+    slots.at("bib_manual", default: none)
     oni-bib-default(mode:"hanging",hanging-indent:1.8em,entries:order.enumerate().map(((i,e))=>e+(label:[\[#(i+1)\]])),
       leading:8.7pt,entry-spacing:8.7pt)
   }
@@ -198,17 +199,18 @@
   if signed and "publications" in slots {skip();section([大学本科期间发表的学术成果]);slots.publications}
   if "appendix" in slots {
     skip()
-    context {
-      let first-body = query(heading).filter(it=>it.numbering!=none and it.level==1 and it.location().page()>=here().page())
-      if first-body.len()==0 {section([Appendix])}
-    }
+    let doc=slots.appendix
+    let xs=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let k=xs.position(x=>x.func()==heading and x.at("depth",default:x.at("level",default:1))==1)
+    if k==none{section([Appendix])}
+    else if k>0{let pre=xs.slice(0,k);let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()};xs=anchor+(xs.at(k),)+pre+xs.slice(k+1)}
     {
       counter(heading).update(0)
       set heading(numbering:(..n)=>{
         let a=n.pos()
         if a.len()==1 {[Appendix #numbering("I",a.first()):]} else {numbering("I.1",..a)}
       })
-      slots.appendix
+      xs.join()
     }
   }
 }

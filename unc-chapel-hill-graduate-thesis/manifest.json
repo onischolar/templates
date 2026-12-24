@@ -1,0 +1,126 @@
+{
+  "id": "unc-chapel-hill-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "北卡罗来纳大学教堂山分校硕博学位论文",
+    "en": "UNC Chapel Hill Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于北卡罗来纳大学教堂山分校的硕士学位论文和博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for master’s theses and doctoral dissertations at UNC Chapel Hill."
+  },
+  "reference": {
+    "label": "UNC–Chapel Hill Graduate School Thesis and Dissertation Guide",
+    "url": "https://gradschool.unc.edu/academics/thesis-diss/guide/"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "academic_unit": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department or program"
+      },
+      "description": "Formal department or program and, if relevant, school, e.g. Department of Nutrition, Gillings School of Global Public Health.",
+      "setup": true
+    },
+    "approval_year": {
+      "type": "string",
+      "label": {
+        "zh": "批准年份",
+        "en": "Approval year"
+      },
+      "description": "Use the year your committee approves the manuscript, not necessarily the graduation year.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "If blank, uses the approval year."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One name per line, without honorifics, degrees, or role labels."
+    },
+    "binding": {
+      "type": "boolean",
+      "label": {
+        "zh": "装订页边距",
+        "en": "Binding margin"
+      },
+      "description": "Use a 1.25-inch left margin instead of 1 inch.",
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "symbols",
+    "body",
+    "appendix",
+    "endnotes",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "preface"
+    ]
+  }
+}

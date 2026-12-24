@@ -86,10 +86,10 @@
    要求请参照本专业领域培养方案，可另附页。
   ]
   #s("body")
-  #if s("bib_entries")!=[] and s("bib_entries").len()>0{
+  #if slots.at("bibliography",default:none) not in (none,[]){
    block(sticky:true,bt(14pt,[参考文献]))
    set text(size:10.5pt,top-edge:10.5pt)
-   oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:9.5pt,entry-spacing:9.5pt)
+   { {set par(first-line-indent:0pt,leading:9.5pt,spacing:9.5pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:9.5pt,entry-spacing:9.5pt)}}
   }
   #s("appendix")
  ])

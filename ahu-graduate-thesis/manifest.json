@@ -22,14 +22,16 @@
       "label": {
         "zh": "校内指导教师姓名",
         "en": "Internal supervisor name"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "finish_date": {
       "type": "string",
@@ -41,18 +43,20 @@
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的原创性声明和版权使用授权书（单页 PDF）",
+        "zh": "原创性与授权声明PDF",
         "en": "Signed originality and copyright authorization form (one PDF page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的原创性声明和版权使用授权书（单页 PDF）"
     },
     "print_duplex": {
       "type": "boolean",
       "label": {
-        "zh": "双面装订稿（摘要开始双面，前置封面、题名页和声明单面）",
-        "en": "Duplex binding (double-sided from the abstract, with single-sided cover and declaration leaves)"
+        "zh": "双面打印",
+        "en": "Duplex printing"
       },
-      "default": false
+      "default": false,
+      "description": "双面装订稿（摘要开始双面，前置封面、题名页和声明单面）"
     },
     "secrecy": {
       "type": "string",
@@ -66,37 +70,62 @@
       "label": {
         "zh": "一级学科全称",
         "en": "Primary discipline"
-      }
+      },
+      "setup": true
     },
     "secondary_subject": {
       "type": "string",
       "label": {
         "zh": "二级学科全称",
         "en": "Secondary discipline"
-      }
+      },
+      "setup": true
     },
     "degree": {
       "type": "string",
       "label": {
-        "zh": "论文类别：博士、学术硕士或专业硕士",
+        "zh": "学位类别",
         "en": "Thesis category: 博士, 学术硕士 or 专业硕士"
       },
-      "default": "学术硕士"
+      "default": "学术硕士",
+      "setup": true,
+      "options": [
+        "博士",
+        "学术硕士",
+        "专业硕士"
+      ],
+      "optionLabels": {
+        "博士": {
+          "zh": "博士",
+          "en": "Doctorate"
+        },
+        "学术硕士": {
+          "zh": "学术硕士",
+          "en": "Academic master’s"
+        },
+        "专业硕士": {
+          "zh": "专业硕士",
+          "en": "Professional master’s"
+        }
+      },
+      "description": "论文类别：博士、学术硕士或专业硕士"
     },
     "cover_paper": {
       "type": "boolean",
       "label": {
-        "zh": "另生成装订书脊（在 A4 中线排印）",
+        "zh": "装订封面及书脊",
         "en": "Include a separate binding spine centered on an A4 sheet"
       },
-      "default": false
+      "default": false,
+      "description": "另生成装订书脊（在 A4 中线排印）"
     },
     "degree_field": {
       "type": "string",
       "label": {
         "zh": "申请学位级别全称，如工学硕士",
         "en": "Requested degree, e.g. Master of Engineering"
-      }
+      },
+      "setup": true
     },
     "advisor_rank": {
       "type": "string",
@@ -131,14 +160,17 @@
       "label": {
         "zh": "研究方向（填写一个方向）",
         "en": "Research specialism"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
-        "zh": "学科专业全称；专业学位填写专业名称",
+        "zh": "专业",
         "en": "Full discipline or professional program"
-      }
+      },
+      "setup": true,
+      "description": "学科专业全称；专业学位填写专业名称"
     },
     "clc": {
       "type": "string",
@@ -150,9 +182,10 @@
     "subject_code": {
       "type": "string",
       "label": {
-        "zh": "学科分类号（可由论文保管部门填写）",
+        "zh": "学科分类号",
         "en": "Discipline classification code (optional)"
-      }
+      },
+      "description": "学科分类号（可由论文保管部门填写）"
     },
     "subtitle": {
       "type": "string",
@@ -180,7 +213,8 @@
       "label": {
         "zh": "论文提交日期（年、月、日）",
         "en": "Thesis submission date"
-      }
+      },
+      "setup": true
     },
     "defense_date": {
       "type": "string",
@@ -202,7 +236,8 @@
         "zh": "人文社科类标题编号",
         "en": "Humanities and social science heading numbering"
       },
-      "default": false
+      "default": false,
+      "setup": true
     },
     "lists": {
       "type": "boolean",
@@ -223,10 +258,11 @@
     "secrecy_approval": {
       "type": "string",
       "label": {
-        "zh": "审批通知 PDF（仅在批准密级时附于论文末尾）",
+        "zh": "密级审批PDF",
         "en": "Approved classification notice PDF (appended only for classified theses)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "审批通知 PDF（仅在批准密级时附于论文末尾）"
     }
   },
   "review": {

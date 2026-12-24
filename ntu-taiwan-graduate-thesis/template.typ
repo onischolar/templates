@@ -151,7 +151,7 @@
       })
       set par(first-line-indent:(amount:if english{0pt}else{24pt},all:true))
       slots.body
-      if slots.bib_entries.len()>0{
+      if (slots.at("bibliography",default:none) not in (none,[],[ ])){
         pagebreak(weak:true);name([參考文獻]);render-bib(slots.bibliography,size:12pt,leading:if english{12pt}else{6pt},entry-spacing:if english{12pt}else{6pt})
       }
       if present("appendix"){

@@ -26,8 +26,9 @@
     v(13pt)
     for (idx,a) in authors.enumerate(){
       let i=idx+1
-      let bands=a.at("affiliation",default:"")
-      let en-bands=a.at("affiliation_en",default:"")
+      let bands=a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup().join("；")
+      let en-list=a.at("affiliation_list",default:()).map(u=>u.at("name_en",default:"")).filter(u=>u!="")
+      let en-bands=if en-list.len()>0{en-list.join("; ")}else{a.at("affiliation_en",default:"")}
       let phone=rows("author_phones",i)
       let email=rows("author_emails",i)
       lineblock([#i. #a.name #h(1em)#a.at("name_en",default:"")],font:zh-serif,weight:"bold")
@@ -112,8 +113,9 @@
   bodyflow()
   if slots.bib_entries.len()>0{
     block(sticky:true,lineblock([参考文献],font:zh-kai,n:14pt,p:20pt,edge:center))
+    {set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt);slots.at("bib_manual",default:none)}
     let es=slots.bib_entries.enumerate().map(((i,e))=>{e.insert("label",[[#(i+1)]]);e})
     oni-bib-default(entries:es,leading:5.1pt,entry-spacing:5.1pt)
-  }
+  }else if slots.at("bibliography",default:none) not in (none,[]){block(sticky:true,lineblock([参考文献],font:zh-kai,n:14pt,p:20pt,edge:center));set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt);slots.bibliography}
   if s("appendix")!=[]{heading(numbering:none)[在线附录];s("appendix")}
 }

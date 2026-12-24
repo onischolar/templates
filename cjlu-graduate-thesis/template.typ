@@ -107,7 +107,7 @@
     })
   }
   let fol(n)=context align(center,move(dy:-2pt,text(font:latin-serif,size:10.5pt,counter(page).display(n))))
-  set page(..geo,header:running,header-ascent:0pt,footer:fol("I"),footer-descent:0pt,numbering:"I")
+  set page(..geo,header:running,header-ascent:0pt,footer:fol("I"),footer-descent:8pt,numbering:"I")
   counter(page).update(1)
   let tops(t,en:false)={v(29pt);ctext(t,n:16pt,w:"bold",f:if en{latin-sans}else{strong});v(18pt)}
   let summary(c,en:false)={
@@ -146,7 +146,7 @@
   }
   if "symbols" in slots{next();mark([符号和缩略语说明]);tops([符号和缩略语说明]);slots.symbols}
   next()
-  set page(..geo,header:running,header-ascent:0pt,footer:fol("1"),footer-descent:0pt,numbering:"1")
+  set page(..geo,header:running,header-ascent:0pt,footer:fol("1"),footer-descent:8pt,numbering:"1")
   counter(page).update(1);counter(heading).update(0)
   let note-no(n)=if n<=20{str.from-unicode(9311+n)}else if n<=35{str.from-unicode(12860+n)}else if n<=50{str.from-unicode(12941+n)}else{str(n)}
   set footnote(numbering:note-no)
@@ -186,7 +186,7 @@
         let k=hh.children.len()
         let repeat=table.cell(colspan:k,inset:0pt,context if here().page()>f.location().page(){
           let n=counter(figure.where(kind:table)).at(f.location()).first()
-          v(6pt);align(center,[表 #numbering(f.numbering,n)续#if f.caption!=none{[#h(1em)#f.caption.body]}])
+          v(6pt);align(center,[表 #numbering(f.numbering,n)续#if f.caption!=none{[#h(1em)#f.caption.body]}]);v(5pt,weak:false)
         })
         table(columns:t.columns,rows:t.rows,inset:t.inset,align:t.align,
           table.header(repeat,table.hline(stroke:1.5pt),..hh.children,table.hline(stroke:1pt)),
@@ -217,7 +217,7 @@
     }
   }
   let section(t,c)={next();v(24pt);heading(t,numbering:none);c}
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     section([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:8.5pt,hanging-indent:2em))
   }
   if "appendix" in slots{
@@ -227,8 +227,10 @@
     else{
       for (j,k) in cuts.enumerate(){
         let n=j + 1;reset();counter(heading).update((n,0))
-        section([附录 #numbering("A",n)#h(2em)#ax.at(k).body],
-          bodyrun(ax.slice(k + 1,cuts.at(j + 1,default:ax.len())).map(sub),n,appendix:true))
+        let prefix=if j==0{ax.slice(0,k)}else{()}
+        let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}else{[]}
+        next();v(24pt);anchor;heading([附录 #numbering("A",n)#h(2em)#ax.at(k).body],numbering:none)
+        bodyrun((prefix + ax.slice(k + 1,cuts.at(j + 1,default:ax.len()))).map(sub),n,appendix:true)
       }
     }
   }

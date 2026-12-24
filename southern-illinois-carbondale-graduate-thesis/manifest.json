@@ -1,0 +1,213 @@
+{
+  "id": "southern-illinois-carbondale-graduate-thesis",
+  "name": {
+    "zh": "南伊利诺伊大学卡本代尔分校硕博学位论文",
+    "en": "Southern Illinois University Carbondale Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于南伊利诺伊大学卡本代尔分校硕士及博士学位论文。",
+    "en": "For master’s and doctoral manuscripts at Southern Illinois University Carbondale."
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "setup": true,
+      "default": "doctoral"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Separate committee names with semicolons."
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "degree-date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Graduation"
+      },
+      "setup": true
+    },
+    "copyright-year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      }
+    },
+    "defense-date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "setup": true
+    },
+    "approval-date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Chair"
+      }
+    },
+    "major-professor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Major professor"
+      },
+      "setup": true
+    },
+    "prior-degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学历",
+        "en": "Prior degrees"
+      },
+      "description": "Enter one degree per line.",
+      "setup": true
+    },
+    "preface": {
+      "type": "string",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      }
+    },
+    "references-title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "References heading"
+      }
+    },
+    "vita-education": {
+      "type": "string",
+      "label": {
+        "zh": "简历教育",
+        "en": "Vita education"
+      },
+      "description": "Enter one education entry per line."
+    },
+    "vita-email": {
+      "type": "string",
+      "label": {
+        "zh": "简历邮箱",
+        "en": "Vita email"
+      }
+    },
+    "vita-awards": {
+      "type": "string",
+      "label": {
+        "zh": "简历荣誉",
+        "en": "Vita awards"
+      }
+    },
+    "vita-publications": {
+      "type": "string",
+      "label": {
+        "zh": "简历出版物",
+        "en": "Vita publications"
+      }
+    }
+  },
+  "lang": "en-US",
+  "category": "thesis",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Southern Illinois University Carbondale Graduate Thesis and Dissertation format guidelines",
+    "url": "https://siu.edu/admissions/graduate/academic-support/thesis-dissertation-research/etd/etd-format.php"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "approval-date",
+      "chair",
+      "committee",
+      "dedication",
+      "defense-date",
+      "major-professor",
+      "prior-degrees",
+      "vita-awards",
+      "vita-education",
+      "vita-email",
+      "vita-publications"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

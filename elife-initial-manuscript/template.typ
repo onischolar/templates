@@ -4,7 +4,8 @@
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
   let authors=if meta.is_blind{()}else{meta.authors}
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(u=>u!="").dedup()
+  let author-units(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
+  let units=authors.map(author-units).flatten().dedup()
   let navy=rgb("#273b81")
   let blue=rgb("#0a9dd9")
   let grey=rgb("#6d6e70")
@@ -14,8 +15,8 @@
   }
   let same=get("equal_contributors").split("; ")
   let byline=authors.map(a=>{
-    let i=units.position(u=>u==a.at("affiliation",default:""))
-    let marks=(if i==none{""}else{str(i+1)})+(if a in corresponding{"*"}else{""})+(if a.name in same{"†"}else{""})
+    let ns=author-units(a).map(u=>str(units.position(x=>x==u)+1))
+    let marks=ns.join(",")+(if a in corresponding{"*"}else{""})+(if a.name in same{"†"}else{""})
     [#a.name#if marks!=""{super(marks)}]
   }).join([, ])
   set document(title:meta.title,author:authors.map(a=>a.name))

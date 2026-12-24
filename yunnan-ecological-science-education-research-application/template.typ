@@ -99,7 +99,7 @@
   hd([四、课题设计论证])
   pad(left:15pt,{
     block(width:418pt,above:0pt,below:0pt,stroke:.65pt,inset:7pt,breakable:true,context {
-      let z={slots.at("body",default:[]);if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}}
+      let z={slots.at("body",default:[]);if slots.at("bibliography",default:none) not in (none,[]) {render-bib(slots.bibliography)}}
       let c=if measure(block(width:404pt,z)).height < 1pt {{set text(size:10.5pt);for q in outline {text(q);parbreak()}}} else {z}
       c;let h=measure(block(width:404pt,c)).height;if h < 674pt {let n=calc.floor((674pt - h)/22pt);for i in range(n) {block(width:100%,height:22pt,above:0pt,below:0pt,breakable:false)};v(674pt - h - n*22pt)}
     })

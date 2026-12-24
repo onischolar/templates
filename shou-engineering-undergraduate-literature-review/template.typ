@@ -68,6 +68,7 @@
   if slots.bibliography not in (none,[]) {
     block(sticky:true,above:12pt,below:5pt,text(font:sans,weight:"bold",size:10.5pt)[参考文献：])
     set text(font:ser,size:9pt)
+    {set par(first-line-indent:0pt,leading:5.3pt,spacing:5.3pt);slots.at("bib_manual",default:none)}
     oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5.3pt,entry-spacing:5.3pt)
   }
 }

@@ -46,7 +46,7 @@
     show regex("\\S{30,}"):m=>m.text.clusters().chunks(8).map(cs=>cs.join()).join(sym.zws)
     l
   }
-  let unit(a)=a.at("affiliation",default:"")
+  let unit(a)=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup().join("; ")
   let front={
     set par(justify:false,first-line-indent:0pt,leading:3pt,spacing:3pt)
     line(length:100%,stroke:4pt)
@@ -95,7 +95,7 @@
       slots.at(k)
     }
   }
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[],[ ]){
     heading(depth:3,numbering:none)[References]
     render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:5pt)
   }

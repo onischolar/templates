@@ -72,7 +72,7 @@
   }
   abstract(false);abstract(true)
   v(16pt)
-  set footnote(numbering:i=>[［注#i］])
+  set footnote(numbering:i=>{let ns=query(footnote);let n=ns.at(i - 1,default:none);if n==none{[［注］]}else{let all=ns.filter(x=>x.location().page()==n.location().page());if all.len()==1{[［注］]}else{let j=ns.slice(0,i).filter(x=>x.location().page()==n.location().page()).len();[［注#j］]}}})
   set footnote.entry(separator:line(length:50%,stroke:.5pt))
   let pics=figure.where(kind:image)
   let tabs=figure.where(kind:table)
@@ -80,7 +80,7 @@
   show pics:set figure(supplement:[图])
   show tabs:set figure(supplement:[表])
   show tabs:set figure.caption(position:top)
-  show figure.caption:set text(size:9pt,font:latin-serif+zh-sans,weight:"bold")
+  show figure.caption:set text(size:9pt,font:zh-strong,weight:"bold")
   show figure.caption:set align(center)
   show figure.caption:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   show table:set text(size:10.5pt,font:face)
@@ -119,7 +119,13 @@
   
   if q("appendix"){
     let a=0
-    let content=nodes(slots.appendix)
+    let content=nodes(slots.appendix);
+      let k=content.position(is-root);
+      if k!=none{let p=content.slice(0,k);
+      let j=p.enumerate().filter(((_,v))=>v.func()==(context []).func()).map(v=>v.first()).last(default:none);
+      let a=if j==none{()}else{(p.at(j),)};
+      let intro=if j==none{p}else{p.slice(0,j)+p.slice(j+1)};
+      content=a+(content.at(k),)+intro+content.slice(k+1)}
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
       if is-root(t){a+=1;headline([附#numbering("A",a)#h(.6em)#t.body]);reset()}

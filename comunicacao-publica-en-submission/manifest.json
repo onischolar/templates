@@ -1,0 +1,144 @@
+{
+  "id": "comunicacao-publica-en-submission",
+  "name": {
+    "zh": "Comunicação Pública 英文投稿稿",
+    "en": "Comunicação Pública English Submission"
+  },
+  "description": {
+    "zh": "适用于 Comunicação Pública 的英文投稿稿。",
+    "en": "English submission manuscript for Comunicação Pública."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Comunicação Pública current submission guidelines and official Word manuscript template",
+    "url": "https://journals.ipl.pt/cpublica/pt/about/submissions"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "output": {
+      "type": "string",
+      "default": "preview",
+      "label": {
+        "zh": "输出模式",
+        "en": "Output mode"
+      },
+      "options": [
+        "preview",
+        "manuscript",
+        "author-page"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "合订预览",
+          "en": "Combined preview"
+        },
+        "manuscript": {
+          "zh": "匿名正文",
+          "en": "Manuscript"
+        },
+        "author-page": {
+          "zh": "独立身份页",
+          "en": "Author page"
+        }
+      },
+      "setup": true
+    },
+    "title_pt": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "葡语标题",
+        "en": "Portuguese title"
+      }
+    },
+    "abstract_pt": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "葡语摘要",
+        "en": "Portuguese abstract"
+      }
+    },
+    "keywords_pt": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "葡语关键词",
+        "en": "Portuguese keywords"
+      }
+    },
+    "contributions": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      }
+    },
+    "thesis_note": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "论文来源说明",
+        "en": "Thesis note"
+      }
+    },
+    "author_emails": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者邮箱",
+        "en": "Author emails"
+      },
+      "description": "One author per line: name|content."
+    },
+    "author_orcids": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者ORCID",
+        "en": "Author ORCID"
+      },
+      "description": "One author per line: name|content."
+    },
+    "author_bios": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author bios"
+      },
+      "description": "One author per line: name|content."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "contributions",
+      "funding",
+      "thesis_note",
+      "author_emails",
+      "author_orcids",
+      "author_bios"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

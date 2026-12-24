@@ -1,0 +1,112 @@
+{
+  "id": "journal-of-plant-protection-cn-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "《植物保护学报》投稿稿",
+    "en": "Journal of Plant Protection Submission"
+  },
+  "description": {
+    "zh": "适用于《植物保护学报》植物病害、虫害及综合防治研究论文、文献综述和研究简报投稿。",
+    "en": "For research articles, reviews and research notes submitted to Journal of Plant Protection."
+  },
+  "reference": {
+    "label": "《植物保护学报》官网现行投稿指南及2016-12-26最新参考文献格式",
+    "url": "https://zwbhxb.ijournals.cn/ch/first_menu.aspx?parent_id=20081122190830001"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%A4%8D%E7%89%A9%E4%BF%9D%E6%8A%A4%E5%AD%A6%E6%8A%A5/%E6%A4%8D%E7%89%A9%E4%BF%9D%E6%8A%A4%E5%AD%A6%E6%8A%A5.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "真实基金项目及编号，首页脚注。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "仅填写编辑部告知的真实收稿日期YYYY-MM-DD；首页脚注。"
+    },
+    "corresponding_details": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "通信作者真实邮箱及必要说明，首页脚注。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "仅填写已取得的真实DOI，投稿未分配时留空。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献著录",
+        "en": "Reference text"
+      },
+      "description": "每行 引文键｜真实完整著录（不含序号）；按刊规填双语著录及DOI。"
+    },
+    "article_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "default": "research",
+      "options": [
+        "research",
+        "review",
+        "brief"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "文献综述",
+          "en": "Review"
+        },
+        "brief": {
+          "zh": "研究简报",
+          "en": "Research note"
+        }
+      },
+      "setup": true,
+      "description": "研究简报按官网不排中英文摘要，现刊实例不列关键词；研究论文与综述保留。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "corresponding_details",
+      "received_date",
+      "doi"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-contact",
+      "author-note"
+    ]
+  }
+}

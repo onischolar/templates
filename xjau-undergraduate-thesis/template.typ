@@ -104,9 +104,9 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
         table(columns:it.columns,align:it.align,stroke:none,inset:(x:3pt,y:4pt),
-          table.header(table.cell(colspan:it.columns.len(),inset:0pt,context if here().page() > f.location().page(){
+          table.header(table.cell(colspan:it.columns.len(),inset:0pt,context if here().page() > f.location().page(){block(width:100%,inset:(bottom:5pt),{
             align(right,paint([续表#numbering(f.numbering,..counter(tabs).at(f.location()))],n:10.5pt))
-          }),table.hline(stroke:1.35pt),..h.children,table.hline(stroke:.65pt)),
+          })}),table.hline(stroke:1.35pt),..h.children,table.hline(stroke:.65pt)),
           ..it.children.slice(1),table.hline(stroke:1.35pt))
       }else{it}
     }
@@ -135,7 +135,7 @@
   
   if q("appendix"){
     let a=0
-    let content=nodes(slots.appendix)
+    let content=nodes(slots.appendix);let k=content.position(is-root);if k!=none{let p=content.slice(0,k);let j=p.enumerate().filter(((_,v))=>v.func()==(context []).func()).map(v=>v.first()).last(default:none);let a=if j==none{()}else{(p.at(j),)};let intro=if j==none{p}else{p.slice(0,j)+p.slice(j+1)};content=a+(content.at(k),)+intro+content.slice(k+1)}
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
       if is-root(t){a+=1;headline([附#numbering("A",a)#h(.6em)#t.body]);reset()}

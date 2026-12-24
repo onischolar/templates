@@ -14,7 +14,7 @@
       else { (k,) + expand(u.slice(k.len() + 2)) }
     }
   }
-  let affiliations(a) = expand(a.at("affiliation", default: "")).dedup()
+  let affiliations(a) = a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup()
   let units = authors.map(affiliations).flatten().dedup()
   let n(u) = str(units.position(x => x == u) + 1)
   let contacts = authors.filter(a => a.at("corresponding", default: false))
@@ -44,7 +44,7 @@
   show figure.caption: set text(size: 10.5pt)
   set table(inset: (x: 3pt, y: 3pt))
   show table: set text(size: 10pt)
-  show figure.where(kind: image): f => block(breakable: false, f)
+  show figure.where(kind: image): f => block(f)
   set math.equation(numbering: "(1)")
   show regex("[!-~]{61,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
   block(below: 14pt, text(size: 16pt, weight: "bold", meta.title))
@@ -101,7 +101,7 @@
     section("acknowledgements", [Acknowledgments])
     section("funding", [Funding])
   }
-  if slots.bib_entries.len() > 0 {
+  if slots.bibliography not in (none,[],[ ]) {
     heading(outlined: false)[References]
     render-bib(slots.bibliography, size: 11pt, leading: 4pt, entry-spacing: 5pt)
   }

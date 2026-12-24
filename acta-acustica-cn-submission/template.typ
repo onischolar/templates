@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))=context{
   let blind=meta.is_blind
@@ -8,7 +9,7 @@
   let face=latin-serif.slice(0,-2)+zh-sans
   let serif=latin-serif
   let hei=latin-sans.slice(0,-2)+zh-sans
-  let units(a,k)=a.at(k,default:"").split(regex("[;；]")).filter(x=>x!="")
+  let units(a,k)=a.affiliation_list.filter(u=>u.name!="").map(u=>if k=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let uni=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let middle(c,font:face,fs:9pt,weight:"regular",lead:7pt)=block(width:100%,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -79,6 +80,14 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table): f=>context {
+    if f.placement==none and measure(f.body,width:300pt).height>210pt{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        {show block:set block(breakable:true); f.body}
+      })
+    }else{f}
+  }
   show figure.caption.where(position:top):set block(sticky:true)
   set figure(gap:3pt)
   set figure.caption(separator:h(.5em))
@@ -124,8 +133,9 @@
   }else{it}
   slots.body
   if not blind and s("acknowledgements")!=[]{middle([致谢],font:hei,fs:14pt,weight:"bold");s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading([参考文献],numbering:none)
+    render-bib(slots.at("bib_manual", default: none), size:9pt, leading:5pt, entry-spacing:5pt, hanging-indent:6.3mm)
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:5pt,{
         set text(font:face,size:9pt,top-edge:1em,bottom-edge:0pt)

@@ -1,0 +1,126 @@
+{
+  "id": "nantong-education-masters-thesis-proposal",
+  "name": {
+    "zh": "南通大学教育科学学院硕士学位论文开题报告",
+    "en": "Nantong University School of Education Master’s Thesis Proposal"
+  },
+  "description": {
+    "zh": "适用于南通大学教育科学学院学术、专业硕士学位论文开题报告的学生撰写部分。",
+    "en": "For the student-authored academic and professional master’s thesis proposal in Nantong University’s School of Education."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南通大学教育科学学院2026开题通知附件4及5",
+    "url": "https://jky.ntu.edu.cn/2026/1013/c3798a300298/page.htm"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "按学院原表切换学术和专业学位；校外导师只在专业学位稿显示。",
+      "options": [
+        "academic",
+        "professional"
+      ],
+      "optionLabels": {
+        "academic": {
+          "zh": "学术学位",
+          "en": "Academic"
+        },
+        "professional": {
+          "zh": "专业学位",
+          "en": "Professional"
+        }
+      },
+      "default": "academic",
+      "setup": true
+    },
+    "student_number": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      }
+    },
+    "external_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "校外导师",
+        "en": "External supervisor"
+      },
+      "description": "只用于专业学位硕士报告。"
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "所属学院",
+        "en": "School"
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Discipline"
+      }
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      }
+    },
+    "intake": {
+      "type": "string",
+      "label": {
+        "zh": "入学年月",
+        "en": "Matriculation"
+      }
+    },
+    "form_date": {
+      "type": "string",
+      "label": {
+        "zh": "填表日期",
+        "en": "Date"
+      }
+    }
+  },
+  "slotOrder": [
+    "body",
+    "objectives",
+    "method",
+    "innovation",
+    "schedule",
+    "foundation",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "student_number",
+      "advisor",
+      "external_advisor",
+      "college",
+      "program",
+      "direction",
+      "intake",
+      "form_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

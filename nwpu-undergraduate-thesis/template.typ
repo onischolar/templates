@@ -7,7 +7,7 @@
   let names=if named{meta.authors.map(a=>a.name)}else{()}
   let printmode=g("double_sided",default:false)==true
   let face=latin-serif+zh-serif
-  let head=latin-serif+zh-sans
+  let head=zh-strong
   let geo=(x:31.8mm,y:25.4mm)
   let role=[本科毕业设计（论文）]
   let begin=[#metadata(none)<nwpu-content-start>]

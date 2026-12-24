@@ -126,7 +126,7 @@
   }
   let chapters(c,appendix:false)={
     let n=0
-    for x in pieces(c){
+    for x in c{
       if x.func()==heading and x.depth==1{
         if appendix{next()}
         n+=1;reset();x
@@ -138,7 +138,7 @@
       }
     }
   }
-  chapters(slots.body)
+  chapters(pieces(slots.body))
   if g("ai_tool")!="" or g("ai_version")!="" or g("ai_use")!=""{
     next();heading([人工智能工具使用说明],numbering:none)
     if g("ai_tool")!=""{par([工具名称：#g("ai_tool")])}
@@ -149,8 +149,14 @@
   if has("appendix"){
     next();counter(heading).update(0)
     set heading(numbering:ap)
-    if not pieces(slots.appendix).any(x=>x.func()==heading and x.depth==1){heading([附录],numbering:none)}
-    chapters(slots.appendix,appendix:true)
+    let xs=pieces(slots.appendix)
+    let k=xs.position(x=>x.func()==heading and x.depth==1)
+    if k==none{heading([附录],numbering:none);chapters(xs,appendix:true)}
+    else{
+      let prefix=xs.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      chapters(anchor+(xs.at(k),)+prefix+xs.slice(k+1),appendix:true)
+    }
   }
   if has("acknowledgements") and not meta.is_blind{next();heading([致谢],numbering:none);slots.acknowledgements}
 }

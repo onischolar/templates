@@ -16,8 +16,11 @@
     text(c,font:face,size:n,weight:w)
   })
   let table-field(x)=block(width:100%,inset:(bottom:2pt),stroke:(bottom:.45pt),center-text(x,n:14pt,face:serif,w:"regular"))
-  let fields(rows)=align(center,grid(columns:(23mm,43mm),column-gutter:2mm,row-gutter:12pt,align:left+horizon,
-    ..rows.map(((k,v))=>(text(k,font:zh-kai,size:14pt),table-field(v))).flatten()))
+  let fields(rows)=context{
+    let w=if rows.any(((k,v))=>measure(text(v,font:serif,size:14pt)).width>43mm){90mm}else{43mm}
+    align(center,grid(columns:(23mm,w),column-gutter:2mm,row-gutter:12pt,align:left+horizon,
+      ..rows.map(((k,v))=>(text(k,font:zh-kai,size:14pt),table-field(v))).flatten()))
+  }
   show:oni-academic-defaults
   set document(title:meta.title,author:people)
   set text(font:serif,size:12pt,top-edge:1em,bottom-edge:0pt)
@@ -129,19 +132,21 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):it=>{show figure.caption:set text(font:sans,size:12pt,weight:"bold");it}
-  show figure.where(kind:table):a=>{
+  show figure.where(kind:table):a=>context{
+    let token=("nwu-table-start",a.location())
     show table:t=>{
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>a.location().page() and a.numbering!=none{
-          center-text([表 #numbering(a.numbering,..counter(figure.where(kind:table)).at(a.location()))（续）],n:10.5pt)
+        let repeat=table.cell(colspan:n,inset:0pt,context{
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page() and a.numbering!=none{center-text([表 #numbering(a.numbering,..counter(figure.where(kind:table)).at(a.location()))（续）],n:10.5pt);v(4pt)}
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.3pt),..h.children,table.hline(stroke:.7pt)),
           ..t.children.slice(1),table.hline(stroke:1.3pt))
       }else{t}
     }
-    context if measure(a,width:145mm).height <= 240mm{block(breakable:false,a)}else{a}
+    if a.caption==none{a}else{block(width:100%,sticky:true,below:a.gap,{metadata(token);align(center,a.caption)});set align(center);show block:set block(breakable:true);a.body}
   }
   set table(stroke:none,align:center+horizon,inset:(x:4pt,y:1pt))
   show table:set text(font:serif,size:10.5pt)
@@ -162,7 +167,12 @@
   }
   let render-body(parts, appendix:false)={
     let n=0
-    for x in parts{
+    let k=if appendix{parts.position(chapter)}else{none}
+    let prefix=if k!=none and k>0{parts.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
+    for x in (if k!=none{parts.slice(k)}else{parts}){
       if chapter(x){
         new();reset();n+=1
         if appendix{
@@ -172,6 +182,7 @@
           let id=x.at("label",default:none)
           if id==none{h}else{[#h#id]}
           counter(heading).update((n,0))
+          if n==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set figure(numbering:i=>[A#i]);set math.equation(numbering:i=>[(A#i)]);q}}
         }else{x}
       }else{
         let k=calc.max(1,n)
@@ -193,7 +204,7 @@
   }
   if "appendix" in slots{
     let xs=list(slots.appendix)
-    render-body(if xs.any(chapter){xs}else{(heading([]),)+xs},appendix:true)
+    render-body(if xs.any(chapter){xs}else{(heading(depth:1,[]),)+xs},appendix:true)
   }
   if not blind and "acknowledgements" in slots{section([致谢],slots.acknowledgements,listed:false)}
   if not blind and g("archive_pdf")!=""{oni-embed-pdf-pages(g("archive_pdf"))}

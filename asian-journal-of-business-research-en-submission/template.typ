@@ -1,3 +1,5 @@
+
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -104,12 +106,11 @@
       get("practical_implications")
     }
     let entries=slots.at("bib_entries",default:())
-    if entries.len()>0 {
+    if slots.bibliography not in (none,[]) {
       label1([References])
       set text(size:11pt,top-edge:11pt)
-      if entries.len()>0 {
-        oni-bib-default(mode:"plain",entries:entries,leading:1.65pt,entry-spacing:12.65pt)
-      }else{slots.bibliography}
+      render-bib(slots.at("bib_manual", default: none),leading:1.65pt,entry-spacing:12.65pt)
+      if entries.len()>0 {oni-bib-default(mode:"plain",entries:entries,leading:1.65pt,entry-spacing:12.65pt)}
     }
   }
 }

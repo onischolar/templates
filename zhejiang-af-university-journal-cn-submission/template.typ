@@ -136,10 +136,10 @@
  {
    slots.body
    if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
-   if slots.bib_entries.len()>0 {
+   if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
      context section([#(counter(heading).get().first() + 1) #h(.5em)参考文献])
      set text(font:(..latin-serif,..zh-serif).dedup(),size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
-     oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:9pt,entry-spacing:9pt)
+     slots.at("bib_manual",default:none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:9pt,entry-spacing:9pt)
    }
    if "appendix" in slots {section[附录];slots.appendix}
  }

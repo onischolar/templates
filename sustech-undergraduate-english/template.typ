@@ -32,7 +32,7 @@
     grid(columns:(1fr,1fr),row-gutter:7pt,slot-field([CLC:],g("classification")),align(right,slot-field([Number:],priv("doc_number"))),
       slot-field([UDC:],g("udc")),align(right,if g("available")=="yes"{[Available for reference: Yes]}else if g("available")=="no"{[Available for reference: No]}else{[]}))
     v(.6fr)
-    align(center,image("assets/sustech-mark.png",width:155mm))
+    align(center,image("assets/sustech-mark.png",width:155mm,alt:"Southern University of Science and Technology"))
     v(.5fr)
     centered([Undergraduate Thesis],n:36pt,w:"bold")
     v(.5fr)
@@ -132,11 +132,7 @@
   new()
   counter(heading).update(0)
   set math.equation(numbering:"(1)",supplement:[Eq.])
-  set footnote(numbering:n=>context {
-    let x=query(footnote).filter(f=>f.location().page()==here().page())
-    let initial=if x.len()==0{n}else{counter(footnote).at(x.first().location()).at(0,default:n)}
-    calc.max(1,n - initial + 1)
-  })
+  set footnote(numbering:"1")
   show footnote.entry:set text(size:9pt,font:zh-serif)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
   show figure.caption:set text(size:10.5pt,weight:"bold")
@@ -149,19 +145,26 @@
   set table(stroke:none,align:center+horizon,inset:4pt)
   show table:set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:5pt)
-  show figure.where(kind:table):f=>{
-    show table:t=>{
-      let h=t.children.at(0,default:none)
-      if h!=none and h.func()==table.header and f.numbering!=none and not t.children.any(x=>x.func()==table.hline){
-        let repeat=context if here().page()>f.location().page(){
+  show figure.where(kind:table):f=>context {
+    let bits=if f.body.func()==table{(f.body,)}else if f.body.func()==[].func(){f.body.children}else{(f.body,)}
+    let t=bits.first()
+    let h=if t.func()==table{t.children.at(0,default:none)}else{none}
+    if h!=none and h.func()==table.header and f.caption!=none and f.numbering!=none and not t.children.any(x=>x.func()==table.hline){
+      let token=("sustech-table-head",f.location())
+      let repeat=table.cell(colspan:t.columns.len(),inset:0pt,stroke:none,context {
+        let first=query(metadata).find(x=>x.value==token)
+        if first!=none and here().page()>first.location().page(){
           let n=counter(figure.where(kind:table)).at(f.location()).at(0,default:1)
-          align(right,text([Continued Table #numbering(f.numbering,n)],size:10.5pt))
+          block(width:100%,inset:(bottom:5pt),align(right,text([Continued Table #numbering(f.numbering,n)],size:10.5pt)))
         }
-        table(columns:t.columns,align:t.align,table.header(table.cell(colspan:t.columns.len(),inset:0pt,stroke:none,repeat),table.hline(stroke:1pt),
+      })
+      block(width:100%,breakable:true,{
+        block(sticky:true,below:f.gap,{metadata(token);f.caption})
+        table(columns:t.columns,align:t.at("align",default:auto),table.header(repeat,table.hline(stroke:1pt),
           ..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1pt))
-      }else{t}
-    }
-    f
+        if bits.len()>1{bits.slice(1).join()}
+      })
+    }else{f}
   }
   show ref:it=>{
     let x=it.element
@@ -174,7 +177,13 @@
   if "appendix" in slots {
     let d=slots.appendix
     let parts=if d.func()==[].func(){d.children}else{(d,)}
-    let root(x)=x.func()==heading and x.at("depth",default:1)==1
+    let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
+    let k=parts.position(root)
+    if k!=none and k>0{
+      let pre=parts.slice(0,k)
+      let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+      parts=anchor+(parts.at(k),)+pre+parts.slice(k+1)
+    }
     let start(n,title,tag:none)={
       new()
       counter(figure.where(kind:image)).update(0)

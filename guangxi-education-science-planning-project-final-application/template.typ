@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -97,7 +98,7 @@
  frame([内容提示：课题研究的指导思想、理论基础、研究目标；课题研究的主要内容和研究方法；取得的主要成果和学术价值（主要结论、创新观点、突破性进展）；研究成果推广的范围和取得的社会效益；主要研究成果目录（成果名称、形式、字数、出版单位或发表刊物名称）；研究中存在的问题；今后的研究设想。],{
   if has(s("abstract")) {s("abstract")}
   slots.body
-  if slots.bib_entries.len() > 0 {oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {({render-bib(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}})}
  },min:437pt)
  br()
  v(83pt)

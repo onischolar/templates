@@ -217,7 +217,7 @@
   show figure.caption: set par(first-line-indent:0pt,justify:false)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
-  show figure.where(kind:image):it=>block(breakable:false,above:leading,below:leading,it)
+  show figure.where(kind:image):it=>block(above:leading,below:leading,it)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(above:leading,below:leading)
   set table(stroke:none)
@@ -252,10 +252,10 @@
     heading(level:1,numbering:none,t)
   }
   let refs=slots.at("bib_entries",default:())
-  if refs.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     special([参考文献])
     set par(first-line-indent:0pt,justify:false,leading:leading,spacing:leading)
-    oni-bib-default(entries:refs)
+    slots.at("bib_manual",default:none);if refs.len()>0{oni-bib-default(entries:refs)}
   }
   if named and present(get("acknowledgements")) {
     special([致谢])

@@ -9,7 +9,9 @@
   let sans=latin-sans.slice(1)
   let accent=rgb("#ab4c4c")
   let linkblue=rgb("#0086bf")
-  let aff(a)=a.affiliation.split("; ").filter(s=>s!="")
+  let aff(a)=a.at("affiliation_list",default:()).map(u=>{let n=u.at("name",default:"");
+let x=authors.map(a=>a.at("affiliation_list",default:())).flatten().find(v=>v.at("name",default:"")==n and v.at("name_en",default:"") not in ("",none));
+if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
   let places=authors.map(aff).flatten().dedup()
   let assignees=authors.filter(a=>a.at("lead_contact",default:false))
   let corr=authors.filter(a=>a.at("corresponding",default:false))
@@ -63,7 +65,7 @@
     let prefix=if it.numbering==none {[]} else {strong([#it.supplement #it.counter.display(it.numbering). ])}
     block(width:100%,sticky:it.kind==table,align(left,[#prefix#it.body]))
   }
-  set table(inset:(x:4pt,y:3pt),stroke:(_,y)=>(top:if y<=1 {.5pt}))
+  set table(inset:(x:4pt,y:3pt),stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}))
   show table: set text(size:9pt)
   show table: set par(first-line-indent:0pt,leading:3.2pt,spacing:3.2pt)
   show table: it=>context {

@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": latin-serif, mono-stack
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": latin-serif, mono-stack
 #let oni-template(meta: (:), slots: (:)) = {
   let get(k)=meta.at(k,default:"")
   let has(x)=x not in ("",none,[],())
@@ -71,10 +76,10 @@
   }
   slots.body
   if get("is_blind")!=true and "acknowledgements" in slots {heading(level:1,[Acknowledgments]);slots.acknowledgements}
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(level:1,[References])
     set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
-    oni-bib-default(entries:slots.bib_entries,mode:"grid",leading:2pt,entry-spacing:2pt)
+    manual-and-structured-bib(slots,entries:slots.bib_entries,mode:"grid",leading:2pt,entry-spacing:2pt)
   }
   if aa.len()>0 and has(get("author_biographies")) {
     heading(level:1,[Authors])

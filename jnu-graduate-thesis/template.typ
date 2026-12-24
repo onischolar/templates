@@ -145,9 +145,9 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let c=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none and f.numbering!=none{
+        let c=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular")
-        })
+        })})
         table(columns:(1fr,)*n,table.header(c,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
@@ -175,7 +175,7 @@
   }
   let chapters(items,app:false)={
     let j=0
-    if app and not items.any(h1){j=1;new();heading([附录 A],numbering:none)}
+    if app and not items.any(h1){j=1;new();counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);heading([附录 A],numbering:none)}
     for x in items{
       if h1(x){
         new();j+=1
@@ -188,7 +188,7 @@
         }else{x}
       }else{
         let k=if app{numbering("A",calc.max(1,j))}else{str(calc.max(1,j))}
-        if app{set heading(numbering:(..ns)=>numbering("A.1",..ns.pos()));x}
+        if app{set heading(numbering:(..ns)=>numbering("A.1",..ns.pos()));set figure(numbering:n=>k+"-"+str(n));set math.equation(numbering:n=>"（"+k+"-"+str(n)+"）");x}
         else{
           set figure(numbering:n=>k+"-"+str(n))
           set math.equation(numbering:n=>"（"+k+"-"+str(n)+"）")
@@ -202,7 +202,15 @@
   if slots.bibliography!=none and slots.bibliography!=[]{
     part([参考文献],render-bib(slots.bibliography,size:if ug{12pt}else{10.5pt},leading:if ug{10pt}else{6pt},entry-spacing:0pt))
   }
-  if "appendix" in slots{chapters(nodes(slots.appendix),app:true)}
+  if "appendix" in slots{
+    let xs=nodes(slots.appendix)
+    let k=xs.position(h1)
+    if k==none{chapters(xs,app:true)}else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      chapters(xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1),app:true)
+    }
+  }
   if not ug{part([索引],slots.at("index",default:[]))}
   if not blind and not ug{part([在学期间发表论文清单],slots.at("publications",default:[]))}
   if not blind{part(if ug{[致谢]}else{[后记]},slots.at("acknowledgements",default:[]))}

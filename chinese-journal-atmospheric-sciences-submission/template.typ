@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -8,21 +9,23 @@
   let get(k)=meta.at(k,default:"")
   let plain(c)=block(breakable:true,{set par(first-line-indent:0pt);c})
   let tag(k,c)=plain([#strong(k)#c])
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(x=>x!="").dedup()
+  let raw=authors.map(a=>a.at("affiliation_list",default:())).flatten()
+  let au(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(v=>v not in ("",none)).dedup()
+  let units=authors.map(au).flatten().dedup()
   let people(en:false)={
     let name=if en {"name_en"}else{"name"}
-    let field=if en {"affiliation_en"}else{"affiliation"}
     let group=authors.filter(a=>a.at(name,default:"")!="")
     if group.len()>0{
       align(center,plain(group.map(a=>{
-        let idx=units.position(x=>x==a.at("affiliation",default:""))
-        let shared=if units.len()>1 and idx!=none {super(str(idx+1))}else{[]}
+        let ix=au(a).map(u=>str(units.position(x=>x==u)+1))
+        let shared=if units.len()>1 and ix.len()>0 {super(ix.join(","))}else{[]}
         let mark=if a.at("corresponding",default:false)==true {super(text("*"))}else{[]}
         [#a.at(name)#shared#mark]
       }).join(if en {", "}else{"，"})))
       let lines=units.enumerate().map(((i,u))=>{
-        let a=group.find(at=>at.at("affiliation",default:"")==u and at.at(field,default:"")!="")
-        if a!=none {[#if units.len()>1 {str(i+1)+". "}#a.at(field)]}
+        let a=raw.find(at=>at.at("name",default:"")==u and at.at("name_en",default:"") not in ("",none))
+        let v=if not en{u}else if a!=none{a.name_en}else{""}
+        if v!="" {[#if units.len()>1 {str(i+1)+". "}#v]}
       }).filter(x=>x!=none)
       if lines.len()>0 {align(center,plain(lines.join(if en {"; "}else{"；"})))}
     }
@@ -87,6 +90,7 @@
       if e.lang=="zh" and original!="" {e + (body:[#e.body#linebreak()#text(lang:"en",original)],)}else{e}
     })
     set text(size:10pt)
+    {set par(first-line-indent:0pt,hanging-indent:2em,leading:5pt,spacing:4pt);slots.at("bib_manual", default: none)}
     oni-bib-default(mode:"hanging",entries:prepared,hanging-indent:2em,leading:5pt,entry-spacing:4pt)
   }
 }

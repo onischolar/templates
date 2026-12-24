@@ -4,7 +4,8 @@
   show: oni-academic-defaults
   let names=if meta.is_blind {()} else {meta.authors.map(a=>a.name)}
   let authors=if meta.is_blind {()} else {meta.authors}
-  let units=authors.map(a=>a.affiliation).filter(a=>a not in (none,"")).dedup()
+  let aff(a)=a.at("affiliation_list",default:()).map(x=>x.at("name",default:"")).filter(x=>x!="")
+  let units=authors.map(aff).flatten().dedup()
   let advisers=meta.at("advisers",default:"")
   let song=(..zh-serif,..latin-serif)
   let hei=(..zh-sans,..latin-sans)
@@ -28,7 +29,7 @@
   if authors.len()>0 {
     let tag(a)=box({
       a.name
-      if units.len()>1 and a.affiliation in units {super(str(units.position(x=>x==a.affiliation)+1))}
+      if units.len()>1 and aff(a).len()>0 {super(aff(a).map(u=>str(units.position(x=>x==u)+1)).join(","))}
     })
     centred([设计者：#authors.map(tag).join([，])])
     if advisers!="" {centred([指导教师：#advisers])}

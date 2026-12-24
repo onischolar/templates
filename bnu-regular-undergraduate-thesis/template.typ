@@ -161,7 +161,7 @@
   fold(slots.body)
   if has("conclusions"){label-head([结论和建议]);fold(slots.conclusions)}
   if has("notes"){label-head([注释]);slots.notes}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
     pagebreak(weak:true)
     label-head([参考文献],len:16pt)
     render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:5.5pt)

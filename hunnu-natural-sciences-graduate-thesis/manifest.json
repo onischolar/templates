@@ -20,23 +20,27 @@
     "degree": {
       "type": "string",
       "label": {
-        "zh": "培养类别及学位（例：博士、硕士、教育硕士、同等学力硕士）",
+        "zh": "培养类别及学位",
         "en": "Degree type and level, e.g. 博士 or 教育硕士"
-      }
+      },
+      "setup": true,
+      "description": "培养类别及学位（例：博士、硕士、教育硕士、同等学力硕士）"
     },
     "classification": {
       "type": "string",
       "label": {
-        "zh": "按《中国图书资料分类法》填写分类号",
+        "zh": "分类号",
         "en": "Chinese Library Classification number"
-      }
+      },
+      "description": "按《中国图书资料分类法》填写分类号"
     },
     "secrecy": {
       "type": "string",
       "label": {
-        "zh": "经确认的密级（公开论文留空）",
+        "zh": "经确认的密级",
         "en": "Approved secrecy level (blank for public theses)"
-      }
+      },
+      "description": "公开论文留空"
     },
     "title_en": {
       "type": "string",
@@ -48,23 +52,26 @@
     "subtitle": {
       "type": "string",
       "label": {
-        "zh": "副标题（如有）",
+        "zh": "副标题",
         "en": "Subtitle (if applicable)"
-      }
+      },
+      "description": "如有"
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "备案的指导教师姓名、职称",
         "en": "Registered supervisor name and title"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "归档学号（匿名稿不显示）",
         "en": "Archive student ID (omitted in blind review)"
-      }
+      },
+      "setup": true
     },
     "review_id": {
       "type": "string",
@@ -85,36 +92,42 @@
       "label": {
         "zh": "学科专业",
         "en": "Discipline or field"
-      }
+      },
+      "setup": true
     },
     "research": {
       "type": "string",
       "label": {
         "zh": "研究方向",
         "en": "Research area"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
-        "zh": "提交论文年月，请用中文数字（如二〇二七年六月）",
+        "zh": "日期",
         "en": "Submission year and month in Chinese numerals"
-      }
+      },
+      "setup": true,
+      "description": "提交论文年月，请用中文数字（如二〇二七年六月）"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的原创性声明和版权使用授权书同页 PDF",
+        "zh": "签署声明PDF",
         "en": "Single signed page with the originality and permission declarations"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的原创性声明和版权使用授权书同页 PDF"
     },
     "professional": {
       "type": "boolean",
       "label": {
         "zh": "专业学位（不选为学术学位）",
         "en": "Professional degree (otherwise academic degree)"
-      }
+      },
+      "setup": true
     }
   },
   "review": {

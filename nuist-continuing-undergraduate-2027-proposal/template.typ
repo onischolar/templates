@@ -51,8 +51,8 @@
   box([4．实施方案、进度安排及预期效果],q("timeline"))
   box([5、已查阅文献],if q("bibliography") not in ([],none){render-bib(q("bibliography"),size:11pt,leading:5pt,entry-spacing:5pt)})
   if not blind{
-    box([指导教师意见],{q("advisor-opinion");v(22pt);align(right,[指导教师签名：　　　　　]);v(8pt);align(right,[年　　月　　日])})
-    box([继续教育学院审查意见],{q("college-opinion");v(17pt);[□同意　□不同意　该生开题。];v(14pt);align(right,[学院负责人签名（公章）：　　　　　]);align(right,[年　　月　　日])})
+    box([指导教师意见],{q("advisor-opinion");block(width:100%,above:0pt,below:0pt,breakable:false,{v(22pt);align(right,[指导教师签名：　　　　　]);v(8pt);align(right,[年　　月　　日])})})
+    box([继续教育学院审查意见],{q("college-opinion");block(width:100%,above:0pt,below:0pt,breakable:false,{v(17pt);[□同意　□不同意　该生开题。];v(14pt);align(right,[学院负责人签名（公章）：　　　　　]);align(right,[年　　月　　日])})})
   }
 
 }

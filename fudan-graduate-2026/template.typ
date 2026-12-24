@@ -85,12 +85,18 @@
     ]
   }
 
-  set page(paper: "a4", margin: 1in, numbering: "I", number-align: center + bottom)
+  let front-num=context {
+    let p=here().page()
+    if not (query(<fudan-front-tail>).last().location().page()==p - 1 and
+        query(<fudan-body-start>).any(e=>e.location().page()==p + 1)){align(center,text(font:latin-serif,size:12pt,counter(page).display("I")))}
+  }
+  set page(paper: "a4", margin: 1in, numbering: "I", number-align: center + bottom, footer: front-num)
   counter(page).update(1)
   heading(numbering: none, outlined: false)[目录]
   show outline.entry: set par(first-line-indent: 0pt)
   show outline.entry.where(level: 1): set text(font: zh-sans, size: 12pt)
   outline(title: none, depth: 3, indent: 1em)
+  [#metadata(none)<fudan-front-tail>]
   if "abstract" in slots {
     pagebreak(weak: true)
     align(center, block(above: 18pt, below: 12pt, text(size: 16pt, weight: "bold", meta.title)))
@@ -98,7 +104,7 @@
     heading(numbering: none)[摘要：]
     slots.abstract
     if meta.keywords_list.len() > 0 { parbreak(); [*关键词：*#meta.keywords_list.join("；")] }
-    pagebreak(weak: true)
+    [#metadata(none)<fudan-front-tail>]
   }
   if "abstract-en" in slots {
     pagebreak(weak: true)
@@ -111,26 +117,29 @@
     heading(numbering: none)[Abstract]
     slots.at("abstract-en")
     if meta.keywords_en_list.len() > 0 { parbreak(); [*Keywords:* #meta.keywords_en_list.join("; ")] }
-    pagebreak(weak: true)
+    [#metadata(none)<fudan-front-tail>]
   }
   context {
     for item in ((kind: image, title: [插图清单]), (kind: table, title: [附表清单])) {
       let target = figure.where(kind: item.kind, outlined: true)
       if query(target).len() > 0 {
         section(item.title, outline(title: none, target: target))
+        [#metadata(none)<fudan-front-tail>]
       }
     }
   }
-  if "symbols" in slots { section([符号与缩略语], slots.symbols) }
+  if "symbols" in slots { section([符号与缩略语], slots.symbols); [#metadata(none)<fudan-front-tail>] }
 
+  [#metadata(none)<fudan-front-tail>]
   pagebreak(weak: true, to: "odd")
-  set page(numbering: "1")
+  [#metadata(none)<fudan-body-start>]
+  set page(numbering: "1", footer:auto)
   counter(page).update(1)
   counter(heading).update(0)
   let content(doc, appendix: false) = {
     set heading(numbering: (..v) => {
       let ns = v.pos()
-      if appendix and ns.len() == 1 { [附录 #numbering("A", ns.first())] }
+      if ns.len()==0 { [] } else if appendix and ns.len() == 1 { [附录 #numbering("A", ns.first())] }
       else { numbering(if appendix { "A.1" } else { "1.1" }, ..ns) }
     })
     let pending = ()
@@ -142,7 +151,18 @@
       set math.equation(numbering: n => [(#seq(n))], supplement: [式])
       items.join()
     }
-    for node in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
+    let nodes = if doc.func() == [].func() { doc.children } else { (doc,) }
+    if appendix {
+      let first = nodes.position(node => node.func() == heading and node.at("depth",default:1)==1 and node.at("outlined",default:true))
+      if first == none { nodes.insert(0,heading([])) }
+      else if first > 0 {
+        let prefix = nodes.slice(0, first)
+        let anchor = if prefix.len()>0 and repr(prefix.last().func())=="context" { (prefix.pop(),) } else { () }
+        // Preserve all source content; the chapter heading must precede its introduction.
+        nodes = anchor + (nodes.at(first),) + prefix + nodes.slice(first+1)
+      }
+    }
+    for node in nodes {
       if node.func() == heading and node.at("depth", default: 1) == 1 and node.at("outlined", default: true) {
         render(pending, ch)
         pending = ()

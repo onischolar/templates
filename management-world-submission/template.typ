@@ -83,8 +83,8 @@
   if not blind and aa.len()>0 {
     let phones=field("author_phones").split("\n")
     let author-list=aa.enumerate().map(((i,a))=>{
-      let aff=a.at("affiliation",default:"");let mail=a.at("email",default:"");let phone=phones.at(i,default:"")
-      [#a.name#if aff!="" {[（#aff）]}#if phone!="" and phone!=none {[　#phone]}#if mail!="" and mail!=none {[　#mail]}]
+      let aff=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(x=>x!="").dedup().join("；");let mail=a.at("email",default:"");let phone=phones.at(i,default:"")
+      [#a.name#if aff not in ("",none) {[（#aff）]}#if phone!="" and phone!=none {[　#phone]}#if mail!="" and mail!=none {[　#mail]}]
     })
     no-indent(align(center,block(below:8pt,text(size:10.5pt,author-list.join([；])))))
     if field("mailing_address")!="" {
@@ -122,7 +122,7 @@
       }
     }
   }
-  if slots.bibliography!=none and slots.at("bib_entries",default:()).len()>0 {
+  if slots.bibliography not in (none,[]) {
     heading(numbering:none)[参考文献]
     set par(first-line-indent:0pt)
     render-bib(slots.bibliography,size:10pt,leading:5pt,entry-spacing:5pt)

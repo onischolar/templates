@@ -65,7 +65,7 @@
      三、该封面请用 A4 纸双面打印，将此说明打印于封面背面。
    ]
  }
- if s("body")!=[] or s("appendix")!=[] or (s("bib_entries")!=[] and s("bib_entries").len()>0) {
+ if s("body")!=[] or s("appendix")!=[] or (slots.at("bibliography",default:none) not in (none,[])) {
    set text(font:serif,size:12pt,top-edge:12pt)
    set par(justify:true,leading:6pt,spacing:6pt)
    if title!=""{
@@ -73,9 +73,9 @@
    }
    s("body")
    s("appendix")
-   if s("bib_entries")!=[] and s("bib_entries").len()>0{
+   if slots.at("bibliography",default:none) not in (none,[]){
      block(sticky:true)[参考文献]
-     oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:6pt,entry-spacing:6pt)
+     {set par(first-line-indent:0pt,leading:6pt,spacing:6pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:6pt,entry-spacing:6pt)}
    }
  }
 }

@@ -89,7 +89,7 @@
     }
   }
   show figure.where(kind:image): it=>context {
-    if it.placement==none {block(above:16.4pt,below:16.4pt,breakable:false,it)} else {it}
+    if it.placement==none {block(above:16.4pt,below:16.4pt,it)} else {it}
   }
 
   let crow(c)=block(width:100%,above:0pt,below:0pt,align(center,single(c)))

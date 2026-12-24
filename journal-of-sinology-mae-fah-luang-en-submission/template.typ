@@ -1,3 +1,5 @@
+
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -109,6 +111,6 @@
  if ok(ai){head([Declaration of Generative AI and AI-assisted technologies in the writing process]);block(width:100%,{set par(first-line-indent:(amount:1.15cm,all:true));ai})}
  if not private and ok(s("acknowledgements")){head([Acknowledgment]);s("acknowledgements")}
  let bib=slots.at("bib_entries",default:())
- if bib.len()>0{head([Reference]);oni-bib-default(mode:"grid",entries:bib,hanging-indent:42.55pt,leading:line,entry-spacing:0pt)}
+ if slots.bibliography not in (none,[]){head([Reference]);render-bib(slots.at("bib_manual", default: none),hanging-indent:42.55pt,leading:line,entry-spacing:0pt);if bib.len()>0{oni-bib-default(mode:"grid",entries:bib,hanging-indent:42.55pt,leading:line,entry-spacing:0pt)}}
  if ok(s("appendix")){head([Appendix]);s("appendix")}
 }

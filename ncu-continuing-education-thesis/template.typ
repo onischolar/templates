@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": oni-bib-default, render-bib
 #let oni-template(meta:(:),slots:(:))={
   let kind="sce"
   let grad=kind=="grad";let sce=kind=="sce";let ug=not grad
@@ -173,7 +173,7 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){cen([续表],n:10.5pt)})
+        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){cen([续表],n:10.5pt);v(5pt,weak:false)})
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
@@ -226,11 +226,18 @@
   if grad{thanks()}
   if slots.bib_entries.len()>0{section(h-bib,{
     set text(font:face,size:if grad{10.5pt}else{12pt})
+    render-bib(slots.at("bib_manual",default:none),size:if grad{10.5pt}else{12pt},leading:if grad{5.5pt}else{12pt*.35},entry-spacing:0pt,hanging-indent:if grad{2em}else{1.5em})
     oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:if grad{2em}else{1.5em},leading:if grad{5.5pt}else{12pt*.35},entry-spacing:0pt)
-  })}
+  })}else if slots.at("bibliography",default:none) not in (none,[],[ ]){section(h-bib,render-bib(slots.bibliography,size:if grad{10.5pt}else{12pt},leading:if grad{5.5pt}else{12pt*.35},entry-spacing:0pt,hanging-indent:if grad{2em}else{1.5em}))}
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},app:true)
+    let k=xs.position(root)
+    if k==none{series((heading(depth:1,[]),)+xs,app:true)}
+    else{
+      let prefix=xs.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      series(anchor+(xs.at(k),)+prefix+xs.slice(k+1),app:true)
+    }
   }
   if ug{thanks()}
   if grad and not blind and "publications" in slots{section([攻读学位期间的研究成果],{

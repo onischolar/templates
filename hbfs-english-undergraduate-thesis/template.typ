@@ -138,9 +138,10 @@
     slots.body
   }
   if "conclusion" in slots {next();heading(numbering:none)[Conclusion];slots.conclusion}
-  if slots.bibliography!=none {
+  if slots.bibliography not in (none,[]) {
     next()
     heading(numbering:none)[Bibliography]
+    {set par(first-line-indent:0pt,leading:9pt,spacing:9pt);slots.at("bib_manual", default: none)}
     let es=slots.bib_entries
     let ordered=es.filter(e=>e.lang!="zh")+es.filter(e=>e.lang=="zh")
     oni-bib-default(entries:ordered.enumerate().map(((i,e))=>e+(label:[\[#(i + 1)\]])),leading:9pt,entry-spacing:9pt)

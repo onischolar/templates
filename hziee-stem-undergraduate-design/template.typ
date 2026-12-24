@@ -93,7 +93,7 @@
     s("body")
   }
   if has("conclusion"){pb();heading([结　论],numbering:none);s("conclusion")}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     pb();heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:9.5pt,entry-spacing:9.5pt)
   }
   if not meta.is_blind and has("acknowledgements"){pb();heading([致　谢],numbering:none);s("acknowledgements")}

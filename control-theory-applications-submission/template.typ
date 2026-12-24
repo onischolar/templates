@@ -7,7 +7,7 @@
   let latin=latin-serif; let cn=latin+zh-serif; let sans=zh-sans+latin
   let fang=zh-fangsong+latin; let kai=zh-kai+latin
   let en-body=meta.lang_code.starts-with("en"); let full=171mm
-  let unit-list(a,k)=a.at(k,default:"").split(regex("[;；]\\s*")).filter(x=>x!="")
+  let unit-list(a,k)=a.affiliation_list.filter(u=>u.name!="").map(u=>if k=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let units=aa.map(a=>unit-list(a,"affiliation")).flatten().dedup()
   let plain(c,font:cn,size:10.5pt,weight:"regular",lead:5pt,just:false)=block(width:100%,{
     set text(font:font,size:size,weight:weight,top-edge:1em,bottom-edge:0pt)
@@ -56,7 +56,7 @@
     if facts.len()>0{plain(facts.join[；],size:8pt,lead:2pt)}
     if not blind{
       if emails.len()>0 or get("contact_phone")!="" {
-        plain([#super("†")通信作者. #if emails.len()>0{[E-mail: #emails.map(a=>link("mailto:"+a.email,a.email)).join[；]]}#if get("contact_phone")!=""{[；Tel.: #get("contact_phone")]}.],size:8pt,lead:2pt)
+        plain([#super("†")通信作者. #if emails.len()>0{[E-mail: #emails.map(a=>link("mailto:"+a.email,a.email)).join[；]]}#if get("contact_phone")!=""{[#if emails.len()>0{[；]}Tel.: #get("contact_phone")]}.],size:8pt,lead:2pt)
       }
       if get("editor_assigned")!=""{plain([本文责任编委: #get("editor_assigned").],size:8pt,lead:2pt)}; if get("funding")!=""{plain([#get("funding")资助。],size:8pt,lead:3pt,just:true)}
       if get("funding_en")!=""{plain([Supported by #get("funding_en").],size:8pt,lead:3pt,just:true)}

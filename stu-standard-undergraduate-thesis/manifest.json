@@ -20,69 +20,79 @@
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校封面 PDF（可留空）",
+        "zh": "学校封面 PDF",
         "en": "University cover PDF (optional)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "可留空"
     },
     "back_cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校封底 PDF（可留空）",
+        "zh": "学校封底 PDF",
         "en": "University back cover PDF (optional)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "可留空"
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业和年级",
         "en": "Major and cohort"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "导师姓名和职称",
         "en": "Advisor name and title"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学生学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
-        "zh": "完成时间（例如：2026年12月）",
+        "zh": "完成时间",
         "en": "Completion date (year and month)"
-      }
+      },
+      "setup": true,
+      "description": "完成时间（例如：2026年12月）"
     },
     "declaration_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的诚信承诺书PDF（第一页）",
+        "zh": "声明PDF",
         "en": "Signed integrity declaration PDF (first page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的诚信承诺书PDF（第一页）"
     },
     "authorization_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的使用授权声明PDF（第一页）",
+        "zh": "授权声明PDF",
         "en": "Signed use authorization PDF (first page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的使用授权声明PDF（第一页）"
     },
     "authorization": {
       "type": "boolean",
       "label": {
         "zh": "加入使用授权声明页",
         "en": "Include a use authorization page"
-      }
+      },
+      "setup": true
     },
     "blank_back": {
       "type": "boolean",
@@ -96,14 +106,16 @@
       "label": {
         "zh": "学院全称",
         "en": "Full school name"
-      }
+      },
+      "setup": true
     },
     "department": {
       "type": "string",
       "label": {
         "zh": "系别全称",
         "en": "Full department name"
-      }
+      },
+      "setup": true
     },
     "title_en": {
       "type": "string",

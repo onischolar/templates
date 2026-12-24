@@ -80,10 +80,11 @@
     show regex("\\S{30,}"):x=>x.text.clusters().chunks(8).map(s=>s.join()).join(sym.zws)
     l
   }
-  let groups=authors.map(a=>a.at("affiliation",default:"")).dedup()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.at("name",default:"")}).filter(x=>x!="").dedup().join("; ")
+  let groups=authors.map(units-of).dedup()
   let author-block(u)=align(center,block({
     set par(justify:false,first-line-indent:0pt,leading:2pt,spacing:2pt)
-    let people=authors.filter(a=>a.at("affiliation",default:"")==u)
+    let people=authors.filter(a=>units-of(a)==u)
     text(size:11pt,people.map(a=>a.name).join(", "))
     if u!=""{linebreak();u}
     let mails=people.filter(a=>a.at("email",default:"")!="").map(a=>link("mailto:"+a.email,a.email))

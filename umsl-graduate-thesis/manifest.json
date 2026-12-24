@@ -1,0 +1,167 @@
+{
+  "id": "umsl-graduate-thesis",
+  "name": {
+    "zh": "密苏里大学圣路易斯分校硕士及博士学位论文",
+    "en": "University of Missouri–St. Louis Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于密苏里大学圣路易斯分校的硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at the University of Missouri–St. Louis."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UMSL Graduate School Dissertation Formatting Procedures",
+    "url": "https://www.umsl.edu/gradschool/currentstudents/dissertation.html"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位全称",
+        "en": "Degree name"
+      },
+      "setup": true
+    },
+    "emphasis": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Emphasis"
+      },
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Graduation month"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Graduation year"
+      },
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Separate committee names with semicolons."
+    },
+    "degree-type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "phd",
+        "masters",
+        "dba",
+        "dnp",
+        "edd",
+        "edd-coauthored"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "dba": {
+          "zh": "工商管理博士",
+          "en": "DBA"
+        },
+        "dnp": {
+          "zh": "护理实践博士",
+          "en": "DNP"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "EdD"
+        },
+        "edd-coauthored": {
+          "zh": "合作教育博士",
+          "en": "Co-authored EdD"
+        }
+      },
+      "setup": true,
+      "default": "phd"
+    },
+    "prior-degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学历",
+        "en": "Prior degrees"
+      },
+      "description": "One degree per line. For EdD co-authors, separate each author’s degrees with || and enter authors in surname order."
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body spacing"
+      },
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "double",
+      "setup": true
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright notice"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "prior-degrees",
+      "chair",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

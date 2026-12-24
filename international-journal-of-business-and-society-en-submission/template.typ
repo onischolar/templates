@@ -37,6 +37,7 @@
   show figure.caption: set text(size:10pt,top-edge:10pt)
   show figure.caption: set par(justify:false,first-line-indent:0pt)
   set figure.caption(position:top, separator:[. ])
+  show figure.where(kind:image): it=>{show grid:g=>block(breakable:false,sticky:true,g);it}
   show table.cell: set text(size:10pt,top-edge:10pt)
   set table(stroke:none,inset:(x:4pt,y:2pt))
   set footnote(numbering:"1")
@@ -110,10 +111,11 @@
     get("ai_disclosure")
   }
   let entries=slots.at("bib_entries",default:())
-  if entries.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]){
     label1([References])
-    if entries.len()>0 {
+    slots.at("bib_manual", default: none)
+      if entries.len()>0 {
       oni-bib-default(mode:"hanging",entries:entries,hanging-indent:.2in,leading:1.65pt,entry-spacing:1.65pt)
-    } else {slots.bibliography}
+    }
   }
 }

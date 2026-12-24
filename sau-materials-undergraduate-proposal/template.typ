@@ -48,7 +48,7 @@
   v(10pt)
   slots.body
   if "appendix" in slots { heading(numbering: none)[附录]; slots.appendix }
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     heading[参考文献]
     render-bib(slots.bibliography, size: 10.5pt, leading: 3.15pt, entry-spacing: 3.15pt)
   }

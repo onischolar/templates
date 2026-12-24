@@ -8,21 +8,26 @@
   let get(k)=meta.at(k,default:"")
   let plain(c)=block(breakable:true,{set par(first-line-indent:0pt);c})
   let tag(k,c)=plain([#strong(k)#c])
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(x=>x!="").dedup()
+  let blocks(a)=a.at("affiliation_list",default:())
+  let unit-names(a)=blocks(a).map(u=>u.name).filter(x=>x!="").dedup()
+  let units=authors.map(unit-names).flatten().dedup()
   let people(en:false)={
     let name=if en {"name_en"}else{"name"}
-    let field=if en {"affiliation_en"}else{"affiliation"}
     let group=authors.filter(a=>a.at(name,default:"")!="")
     if group.len()>0{
       align(center,plain(group.map(a=>{
-        let idx=units.position(x=>x==a.at("affiliation",default:""))
-        let shared=if units.len()>1 and idx!=none {super(str(idx+1))}else{[]}
+        let indices=unit-names(a).map(u=>str(units.position(x=>x==u)+1))
+        let shared=if units.len()>1 and indices.len()>0 {super(indices.join(","))}else{[]}
         let mark=if a.at("corresponding",default:false)==true {super(text("*"))}else{[]}
         [#a.at(name)#shared#mark]
       }).join(if en {", "}else{"，"})))
       let lines=units.enumerate().map(((i,u))=>{
-        let a=group.find(at=>at.at("affiliation",default:"")==u and at.at(field,default:"")!="")
-        if a!=none {[#if units.len()>1 {str(i+1)+". "}#a.at(field)]}
+        let connected=group.map(blocks).flatten().filter(x=>x.name==u)
+        if connected.len()>0{
+          let english=connected.map(x=>x.at("name_en",default:"")).find(x=>x!="")
+          let label=if en and english!=none{english}else{u}
+          [#if units.len()>1 {str(i+1)+". "}#label]
+        }
       }).filter(x=>x!=none)
       if lines.len()>0 {align(center,plain(lines.join(if en {"; "}else{"；"})))}
     }
@@ -102,9 +107,10 @@
   slots.body
   if "appendix" in slots {heading(numbering:none)[附录];{set heading(numbering:"A.1");counter(heading).update(0);slots.appendix}}
   if named and "acknowledgements" in slots {heading(numbering:none)[致谢];slots.acknowledgements}
-  if slots.bibliography!=none {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     heading(numbering:none)[参考文献]
     set text(size:10pt)
+    {set par(first-line-indent:0pt,hanging-indent:2em,leading:5pt,spacing:4pt);slots.at("bib_manual", default: none)}
     let cn=slots.bib_entries.filter(e=>e.lang=="zh")
     let other=slots.bib_entries.filter(e=>e.lang!="zh")
     for group in (cn,other).filter(x=>x.len()>0){

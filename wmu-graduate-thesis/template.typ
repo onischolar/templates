@@ -117,7 +117,7 @@
         let n=hdr.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none and fg.numbering!=none{
           let num=numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))
-          ct([表 #num（续） #fg.caption.body],n:10.5pt,font:field-face,weight:"regular")
+          ct([表 #num（续） #fg.caption.body],n:10.5pt,font:field-face,weight:"regular");v(5pt,weak:false)
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..hdr.children,table.hline(stroke:.6pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
@@ -140,7 +140,7 @@
       for x in body.slice(i,ixs.at(j+1,default:body.len())){x}
     }
   }
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.at("bibliography", default: none) not in (none, []){
     next();marker([参考文献]);ct([参考文献],n:10.5pt);v(20pt)
     render-bib(slots.bibliography,size:10.5pt,leading:5.1pt,entry-spacing:5.1pt)
   }

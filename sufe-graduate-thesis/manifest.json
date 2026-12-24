@@ -22,37 +22,43 @@
       "label": {
         "zh": "指导教师姓名及职称",
         "en": "Supervisor name and academic title"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "finish_date": {
       "type": "string",
       "label": {
-        "zh": "定稿日期（如 2027 年 5 月）",
+        "zh": "定稿日期",
         "en": "Finalization date, e.g. May 2027"
-      }
+      },
+      "setup": true,
+      "description": "定稿日期（如 2027 年 5 月）"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的原创性声明和版权使用授权书（单页 PDF）",
+        "zh": "原创性与授权声明PDF",
         "en": "Signed originality and copyright authorization form (one PDF page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的原创性声明和版权使用授权书（单页 PDF）"
     },
     "print_duplex": {
       "type": "boolean",
       "label": {
-        "zh": "打印版（封面和声明单面，正文从右页开始）",
-        "en": "Print version with single-sided cover and declaration and right-hand body opening"
+        "zh": "双面打印",
+        "en": "Duplex printing"
       },
-      "default": false
+      "default": false,
+      "description": "打印版（封面和声明单面，正文从右页开始）"
     },
     "secrecy": {
       "type": "string",
@@ -66,45 +72,53 @@
       "label": {
         "zh": "培养院（系、所）全称",
         "en": "Full name of the graduate school or department"
-      }
+      },
+      "setup": true
     },
     "primary_subject": {
       "type": "string",
       "label": {
         "zh": "一级学科全称",
         "en": "Primary discipline"
-      }
+      },
+      "setup": true
     },
     "secondary_subject": {
       "type": "string",
       "label": {
         "zh": "二级学科全称",
         "en": "Secondary discipline"
-      }
+      },
+      "setup": true
     },
     "degree": {
       "type": "string",
       "label": {
-        "zh": "学位论文类别（专业硕士填写专业学位全称，如工商管理硕士专业学位论文）",
-        "en": "Thesis degree type, including the full professional degree name where applicable"
+        "zh": "学位",
+        "en": "Degree"
       },
-      "default": "硕士学位论文"
+      "default": "硕士学位论文",
+      "setup": true,
+      "description": "学位论文类别（专业硕士填写专业学位全称，如工商管理硕士专业学位论文）"
     },
     "cover_paper": {
       "type": "boolean",
       "label": {
-        "zh": "同时生成打印封面封底和书脊（书脊印在 A4 中线）",
+        "zh": "装订封面及书脊",
         "en": "Include a print back cover and spine (spine centered on A4)"
       },
-      "default": false
+      "default": false,
+      "description": "同时生成打印封面封底和书脊（书脊印在 A4 中线）"
     },
     "chapter_endnotes": {
       "type": "boolean",
       "label": {
-        "zh": "将脚注改为各章尾注，并按章重新编号",
+        "zh": "章末尾注",
         "en": "Use continuously numbered endnotes at the end of each chapter"
       },
-      "default": false
+      "default": false,
+      "setup": true,
+      "description": "将脚注改为各章尾注，并按章重新编号"
     }
   },
   "review": {

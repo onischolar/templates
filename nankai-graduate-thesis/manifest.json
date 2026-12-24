@@ -35,42 +35,50 @@
       "label": {
         "zh": "博士（不选为硕士）",
         "en": "Doctoral (unchecked is master’s)"
-      }
+      },
+      "setup": true
     },
     "professional": {
       "type": "boolean",
       "label": {
         "zh": "专业学位（不选为学术学位）",
         "en": "Professional degree (unchecked is academic)"
-      }
+      },
+      "setup": true
     },
     "chapter_cn": {
       "type": "boolean",
       "label": {
-        "zh": "模式二：第一章、第一节、一、（一）",
+        "zh": "中文章节编号",
         "en": "Chinese hierarchy: 第一章, 第一节, 一、, （一）"
-      }
+      },
+      "description": "模式二：第一章、第一节、一、（一）"
     },
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "校方正式外封 PDF（可替换排版生成的封面）",
-        "en": "Official cover PDF (replaces generated cover)"
-      }
+        "zh": "官方外封PDF",
+        "en": "Official cover PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "上传校方正式外封 PDF 时替代排版生成的封面，匿名稿不载入。"
     },
     "forms_pdf": {
       "type": "string",
       "label": {
-        "zh": "亲签的原创性声明和使用授权书，两页 PDF",
-        "en": "Two-page signed declaration and authorization PDF"
-      }
+        "zh": "声明与授权书PDF",
+        "en": "Declaration and authorization PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "上传亲签的原创性声明和使用授权书，两页 PDF。"
     },
     "spine": {
       "type": "boolean",
       "label": {
-        "zh": "在正文之后另出独立书脊页（供印制）",
+        "zh": "书脊",
         "en": "Append a separate printable spine"
-      }
+      },
+      "description": "在正文之后另出独立书脊页（供印制）"
     },
     "title_en": {
       "type": "string",
@@ -126,42 +134,48 @@
       "label": {
         "zh": "学号",
         "en": "Student ID"
-      }
+      },
+      "setup": true
     },
     "institution": {
       "type": "string",
       "label": {
         "zh": "培养单位",
         "en": "School or department"
-      }
+      },
+      "setup": true
     },
     "discipline": {
       "type": "string",
       "label": {
         "zh": "一级学科",
         "en": "Primary discipline"
-      }
+      },
+      "setup": true
     },
     "field": {
       "type": "string",
       "label": {
         "zh": "二级学科或专业学位领域",
         "en": "Secondary discipline or professional degree field"
-      }
+      },
+      "setup": true
     },
     "research": {
       "type": "string",
       "label": {
         "zh": "研究方向",
         "en": "Research specialty"
-      }
+      },
+      "setup": true
     },
     "supervisor": {
       "type": "string",
       "label": {
         "zh": "校内导师姓名、职称",
         "en": "Internal supervisor and rank"
-      }
+      },
+      "setup": true
     },
     "co_supervisor": {
       "type": "string",
@@ -175,14 +189,16 @@
       "label": {
         "zh": "学位名称",
         "en": "Degree name"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "提交年月",
         "en": "Submission year and month"
-      }
+      },
+      "setup": true
     },
     "defense_date": {
       "type": "string",
@@ -215,9 +231,10 @@
     "chapter_figures": {
       "type": "boolean",
       "label": {
-        "zh": "正文图、表和公式按章编号（适用于项目较多）",
+        "zh": "图表按章编号",
         "en": "Number main figures, tables and equations by chapter"
-      }
+      },
+      "description": "正文图、表和公式按章编号（适用于项目较多）"
     },
     "lists": {
       "type": "boolean",

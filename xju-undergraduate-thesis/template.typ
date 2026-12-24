@@ -135,7 +135,7 @@
       let head=t.children.at(0,default:none)
       if head!=none and head.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let cont=table.cell(colspan:head.children.len(),inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none{
-          center-line([表 #numbering(fg.numbering,..counter(own(table)).at(fg.location()))（续）#fg.caption.body],fs:10.5pt,font:face)
+          center-line([表 #numbering(fg.numbering,..counter(own(table)).at(fg.location()))（续）#fg.caption.body],fs:10.5pt,font:face);v(5pt,weak:false)
         })
         table(columns:t.columns,table.header(cont,table.hline(stroke:1pt),..head.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1pt))
       }else{t}
@@ -153,7 +153,7 @@
       for x in body.slice(k,starts.at(i + 1,default:body.len())){x}
     }
   }
-  if slots.bib_entries.len()>0{next();end([参考文献]);render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:6pt)}
+  if slots.bibliography not in (none,[],[ ]){next();end([参考文献]);render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:6pt)}
   if not blind and "acknowledgements" in slots{next();end([致　　谢]);s("acknowledgements")}
   if ("appendix","translation","review-adviser","review-reader","review-committee").any(k=>k in slots){
     next()
@@ -163,12 +163,13 @@
       let hs=ap.enumerate().filter(((_,x))=>ch(x)).map(((i,_))=>i)
       if hs.len()==0{app-index.step();reset-items();end([附录 1]);slots.appendix}
       else{
-        for x in ap.slice(0,hs.first()){x}
         for (j,k) in hs.enumerate(){
-          if j>0 or k>0{next()}
+          if j>0{next()}
+          let prefix=if j==0{ap.slice(0,k)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           app-index.step();reset-items()
           end([附录 #(j + 1)　#ap.at(k).body])
-          for x in ap.slice(k + 1,hs.at(j + 1,default:ap.len())){x}
+          for x in prefix+ap.slice(k + 1,hs.at(j + 1,default:ap.len())){x}
         }
       }
     }

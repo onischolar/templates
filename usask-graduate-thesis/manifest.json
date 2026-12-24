@@ -1,0 +1,189 @@
+{
+  "id": "usask-graduate-thesis",
+  "name": {
+    "zh": "萨斯喀彻温大学硕博学位论文",
+    "en": "University of Saskatchewan Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于萨斯喀彻温大学采用统一书目的英文硕博学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for University of Saskatchewan English theses and dissertations with a single bibliography."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Saskatchewan Academic Policies and Thesis Requirements",
+    "url": "https://cgps.usask.ca/policy-and-procedure/Academics/program-progression.php"
+  },
+  "slotOrder": [
+    "abstract",
+    "declaration",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "setup": true,
+      "default": "master",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "ai-use": {
+      "type": "string",
+      "setup": true,
+      "default": "unspecified",
+      "label": {
+        "zh": "生成式 AI 使用",
+        "en": "Generative AI use"
+      },
+      "options": [
+        "unspecified",
+        "not-used",
+        "used"
+      ],
+      "optionLabels": {
+        "not-used": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "used": {
+          "zh": "已使用",
+          "en": "Used"
+        },
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        }
+      }
+    },
+    "lay-title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通俗题名",
+        "en": "Lay title"
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "indexed-name": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "正式姓名",
+        "en": "Indexed name"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "defence-date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Use YYYY-MM-DD if supplied.",
+      "setup": true
+    },
+    "permission": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "授权文字",
+        "en": "Permission"
+      },
+      "description": "Enter the actual permission language required by the university."
+    },
+    "license": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "许可",
+        "en": "License"
+      }
+    },
+    "disclaimer": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "免责声明",
+        "en": "Disclaimer"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "献词",
+        "en": "Dedication"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "indexed-name",
+      "permission",
+      "dedication"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration"
+    ]
+  }
+}

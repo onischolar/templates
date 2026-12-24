@@ -1,5 +1,16 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  if manual != none {
+    set par(first-line-indent: 0pt)
+    set par(hanging-indent: hanging-indent) if mode == "hanging"
+    set par(leading: leading) if leading != auto
+    set par(spacing: entry-spacing) if entry-spacing != auto
+    manual
+  }
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
 #let oni-template(meta:(:),slots:(:))={
  let named=not meta.is_blind
  let au=if named {meta.authors}else{()}
@@ -122,10 +133,10 @@
  {
    slots.body
    if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
-   if slots.bib_entries.len()>0 {
+   if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
      section[参考文献（References）]
      set text(font:(..latin-serif,..zh-serif).dedup(),size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
-     oni-bib-default(mode:"flat",entries:slots.bib_entries,leading:5.4pt,entry-spacing:5.4pt)
+     manual-and-structured-bib(slots,mode:"flat",entries:slots.bib_entries,leading:5.4pt,entry-spacing:5.4pt)
    }
    if has(val("title_en")) {centerline(tx(14pt,val("title_en"),font:latin-serif,weight:"bold"),above:23.4pt,below:11pt)}
    byline(english:true)

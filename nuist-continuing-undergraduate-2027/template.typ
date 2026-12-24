@@ -135,7 +135,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          align(right,text([续表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:10.5pt))
+          align(right,text([续表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:10.5pt));v(5pt,weak:false)
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1pt))
@@ -185,6 +185,12 @@
     let xs=nodes(slots.appendix)
     set text(font:kai)
     show heading.where(level:1):set align(center)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},app:true)
+    let k=xs.position(root)
+    if k==none{series((heading(depth:1,[]),)+xs,app:true)}
+    else{
+      let prefix=xs.slice(0,k)
+
+      series((xs.at(k),)+prefix+xs.slice(k+1),app:true)
+    }
   }
 }

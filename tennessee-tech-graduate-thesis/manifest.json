@@ -1,0 +1,124 @@
+{
+  "id": "tennessee-tech-graduate-thesis",
+  "name": {
+    "zh": "田纳西理工大学硕博学位论文",
+    "en": "Tennessee Tech Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于田纳西理工大学传统格式的硕士和博士学位论文。",
+    "en": "For traditional master’s theses and doctoral dissertations at Tennessee Technological University."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Tennessee Tech College of Graduate Studies: General Formatting",
+    "url": "https://www.tntech.edu/graduatestudies/etd/general.php"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctorate",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctorate",
+      "setup": true
+    },
+    "binding": {
+      "type": "boolean",
+      "label": {
+        "zh": "镜像装订页边距",
+        "en": "Mirrored binding margins"
+      },
+      "default": false,
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "completion": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral month and year"
+      },
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Separate members with semicolons; the chair has a separate field.",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee",
+      "dean"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

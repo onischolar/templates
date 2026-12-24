@@ -123,9 +123,9 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
+        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,font:face)
-        })
+        })})
         table(columns:(1fr,)*n,
           table.header(repeat,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:1pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -180,7 +180,14 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},appendix:true)
+    let k=xs.position(root)
+    if k==none{series((heading(depth:1,[]),)+xs,appendix:true)}
+    else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      let adjusted=xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1)
+      series(adjusted,appendix:true)
+    }
   }
   
   if "additional-figures" in slots{title([附图],slots.at("additional-figures"))}

@@ -7,7 +7,7 @@
   let has(k)=slots.at(k,default:[])!=[]
   let get(k)=meta.at(k,default:"")
   let split(v)=if v=="" or v==none{()}else{v.split(regex("\\s*[；;]\\s*")).filter(x=>x!="")}
-  let au(a,k)=split(a.at(k,default:""))
+  let au(a,k)=a.affiliation_list.filter(u=>u.name!="").map(u=>if k=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let serif=(..latin-serif,..zh-serif)
   let sans=(..latin-sans,..zh-sans)
   let kai=(..latin-serif,..zh-kai)
@@ -122,7 +122,7 @@
   slots.body
   if has("appendix"){printed([附录],font:sans,weight:"bold",above:5pt,keep:true);slots.appendix}
   if named and has("acknowledgements"){printed([*致谢：*#slots.acknowledgements],size:9pt,above:5pt)}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     printed([参考文献],font:sans,size:10.5pt,weight:"bold",above:5pt,below:3pt,keep:true)
     let translated=get("reference_translations").split("\n").map(x=>x.split("|")).filter(x=>x.len()>1)
     let refs=slots.bib_entries.map(e=>{
@@ -132,7 +132,7 @@
         if value==""{e}else{e+(body:[#e.body#linebreak()#value#if not value.ends-with("(in Chinese)"){[ (in Chinese)]}],)}
       }
     })
-    render-bib(oni-bib-default(mode:"hanging",entries:refs),size:8.5pt,leading:4pt,entry-spacing:4pt)
+    render-bib(({render-bib(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:refs)}}),size:8.5pt,leading:4pt,entry-spacing:4pt)
   }
   if get("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0 or has("aigc-statement") or get("aigc_statement")!="" {
     set page(columns:1)

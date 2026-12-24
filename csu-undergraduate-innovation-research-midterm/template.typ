@@ -115,7 +115,7 @@
       c;let h=measure(block(width:431pt,c)).height;let target=if start {n} else {calc.min(n,calc.max(0pt,756pt - here().position().y))};if h < target {let k=calc.floor((target - h)/24pt);for i in range(k){block(height:24pt,width:100%,above:0pt,below:0pt,breakable:false)};v(target - h - k*24pt)}
     })
   }
-  let body={slot("body");if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}}
+  let body={slot("body");if slots.bibliography not in (none,[],[ ]) {render-bib(slots.bibliography)}}
   area([二、项目实施情况],[内容提示：（项目执行的进展情况，取得了哪些成绩，是否达到了预期效果，以及在项目的开展过程中还存在哪些问题，附已取得的阶段性成果证明材料复印件）（1500 字左右）。],body,428pt,start:false)
   if not blind {
     br();h([三、经费使用明细情况]);let f=pv("funds")

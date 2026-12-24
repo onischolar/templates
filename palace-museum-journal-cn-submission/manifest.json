@@ -1,0 +1,85 @@
+{
+  "id": "palace-museum-journal-cn-submission",
+  "name": {
+    "zh": "《故宫博物院院刊》中文投稿稿",
+    "en": "Palace Museum Journal — Chinese Manuscript"
+  },
+  "description": {
+    "zh": "适用于《故宫博物院院刊》的中文学术论文投稿。",
+    "en": "For Chinese-language research manuscripts submitted to the Palace Museum Journal."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "《故宫博物院院刊》来稿规范及官方 DOCX",
+    "url": "https://ggbw.cbpt.cnki.net/EditorCN/PromptPageInfo.aspx?c=3&t=v"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "实际英文题名"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "基金项目全称及编号，按实填写"
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者资料",
+        "en": "Author details"
+      },
+      "description": "在独立作者信息页填写作者实际年龄、职称、电话及其他未录的联系信息"
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export content"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "author-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "文稿",
+          "en": "Manuscript"
+        },
+        "author-page": {
+          "zh": "独立作者信息页（仅具名）",
+          "en": "Separate author information sheet (signed mode only)"
+        }
+      },
+      "setup": true,
+      "description": "导出具名文稿或独立作者信息页"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_details"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

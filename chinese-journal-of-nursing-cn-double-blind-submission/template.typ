@@ -6,7 +6,7 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let cn=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   let plain(c,fs:10.5pt,pitch:18pt,font:cn,weight:"regular",style:"normal",edge:left,hang:0pt)=if c not in ([],none,""){
     block(width:100%,{
       set text(font:font,size:fs,weight:weight,style:style,top-edge:1em,bottom-edge:0pt)
@@ -165,12 +165,17 @@
           }
           c
         }
-        f
+        context{
+          let fields=rows("figure_notes",index())
+          if fields.len()==0{f}else{
+            block(width:100%,sticky:true,f)
+            for x in fields{plain(x.last(),fs:9pt,pitch:14.4pt)}
+          }
+        }
       }
-      context{
-        let fields=rows(if t{"table_notes"}else{"figure_notes"},index())
-        for x in fields{plain(x.last(),fs:9pt,pitch:14.4pt)}
-      }
+      if t{context{
+        for x in rows("table_notes",index()){plain(x.last(),fs:9pt,pitch:14.4pt)}
+      }}
     }
   }
   note([伦理审批：],"ethics_blind")
@@ -182,10 +187,11 @@
   }
   disclosure([利益冲突],"conflict_blind")
   disclosure([作者贡献声明],"contributions_blind")
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     block(sticky:true,plain([参考文献],fs:12pt,weight:"bold",edge:center))
     let translations=m("reference_translation").split("\n").map(l=>l.split("｜")).filter(v=>v.len()==2 and v.last()!="")
     set text(size:9pt)
+    {set par(first-line-indent:0pt,leading:14.4pt,spacing:14.4pt);(slots.at("bib_manual", default: none))}
     oni-bib-default(entries:slots.bib_entries.map(e=>{
       let t=translations.find(v=>v.first()==e.key)
       if e.lang=="zh" and t!=none{e.insert("body",[#e.body#linebreak()#text(t.last(),font:latin-serif)])}

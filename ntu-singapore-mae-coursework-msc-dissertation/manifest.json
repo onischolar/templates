@@ -22,14 +22,16 @@
       "label": {
         "zh": "理學碩士課程正式名稱（英文）",
         "en": "Official MSc programme title in English"
-      }
+      },
+      "setup": true
     },
     "year": {
       "type": "string",
       "label": {
         "zh": "封面年份（西元）",
         "en": "Cover year"
-      }
+      },
+      "setup": true
     },
     "line_spacing": {
       "type": "string",
@@ -51,7 +53,8 @@
           "zh": "雙倍",
           "en": "Double"
         }
-      }
+      },
+      "setup": true
     },
     "pagination": {
       "type": "string",
@@ -73,12 +76,13 @@
           "zh": "Appendix B 範例：前置小寫羅馬、正文自 1 起",
           "en": "Appendix B example: Roman front, Arabic body from 1"
         }
-      }
+      },
+      "setup": true
     },
     "ai_use": {
       "type": "string",
       "label": {
-        "zh": "如實選擇 AI 揭露選項（未選不代寫）",
+        "zh": "AI 使用声明",
         "en": "Select the factual AI disclosure (no declaration by default)"
       },
       "default": "unset",
@@ -110,7 +114,8 @@
           "zh": "B 及 C",
           "en": "B and C"
         }
-      }
+      },
+      "description": "Disclose actual AI use, if applicable; do not invent a declaration."
     },
     "ai_tool": {
       "type": "string",
@@ -138,12 +143,13 @@
       "label": {
         "zh": "指導教授正式姓名",
         "en": "Supervisor name"
-      }
+      },
+      "setup": true
     },
     "published_material": {
       "type": "string",
       "label": {
-        "zh": "論文使用本人已發表材料情況（如實選擇）",
+        "zh": "論文使用本人已發表材料情況",
         "en": "Published material declaration"
       },
       "default": "unset",
@@ -165,7 +171,8 @@
           "zh": "使用，請填 Authorship Attribution 區",
           "en": "Included: enter details in the attribution section"
         }
-      }
+      },
+      "description": "Select the actual status of previously published material."
     },
     "attribution_pages": {
       "type": "number",
@@ -178,11 +185,11 @@
     "originality_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的原創及 AI 揭露聲明（PDF）",
+        "zh": "原创及AI声明PDF",
         "en": "Signed Statement of Originality with AI disclosure (PDF)"
       },
       "kind": "asset-pdf",
-      "setup": true
+      "description": "Upload the signed originality and AI disclosure PDF."
     },
     "supervisor_pdf": {
       "type": "string",
@@ -190,8 +197,7 @@
         "zh": "已簽署的指導教授聲明（PDF）",
         "en": "Signed Supervisor Declaration Statement (PDF)"
       },
-      "kind": "asset-pdf",
-      "setup": true
+      "kind": "asset-pdf"
     },
     "attribution_pdf": {
       "type": "string",
@@ -199,8 +205,7 @@
         "zh": "已簽署的作者貢獻聲明（PDF）",
         "en": "Signed Authorship Attribution Statement (PDF)"
       },
-      "kind": "asset-pdf",
-      "setup": true
+      "kind": "asset-pdf"
     }
   }
 }

@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -28,7 +29,8 @@
     title(meta.title,18pt,head)
     if not meta.is_blind and meta.authors.len()>0{
       v(5pt);align(center,text(meta.authors.map(a=>a.name).join("　"),size:11pt))
-      let units=meta.authors.map(a=>a.at("affiliation",default:"")).filter(a=>a!="").dedup()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup()
+      let units=meta.authors.map(units-of).flatten().dedup()
       if units.len()>0{align(center,text(units.join("；"),size:10.5pt))}
       let emails=meta.authors.map(a=>a.at("email",default:"")).filter(a=>a!="").dedup()
       set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
@@ -88,8 +90,10 @@
   positioned(slots.body)
   if "appendix" in slots{heading([附录],numbering:none);positioned(slots.appendix)}
   let refs=slots.at("bib_entries",default:())
-  if refs.len()>0{
+  let manual=slots.at("bib_manual", default: none)
+  if refs.len()>0 or manual not in (none,[],[ ]){
     heading([参考文献],numbering:none)
+    if manual not in (none,[],[ ]){set text(size:10.5pt);set par(first-line-indent:0pt,hanging-indent:2em,leading:5pt,spacing:5pt,justify:false);manual}
     for e in refs.filter(e=>e.lang=="zh") + refs.filter(e=>e.lang!="zh"){
       block(width:100%,above:2pt,below:2pt,{
         set text(size:10.5pt)

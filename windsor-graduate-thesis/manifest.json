@@ -1,0 +1,230 @@
+{
+  "id": "windsor-graduate-thesis",
+  "name": {
+    "zh": "温莎大学硕博学位论文及硕士研究报告",
+    "en": "University of Windsor Graduate Thesis, Dissertation and Major Research Paper"
+  },
+  "description": {
+    "zh": "适用于温莎大学传统格式的硕博学位论文及硕士研究报告。",
+    "en": "For traditional graduate theses, dissertations and major research papers at the University of Windsor. Unofficial template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Windsor thesis formatting instructions",
+    "url": "https://www.uwindsor.ca/graduate-studies/2999/formatting-template-how-prepare"
+  },
+  "params": {
+    "document-type": {
+      "type": "string",
+      "label": {
+        "zh": "文种",
+        "en": "Document type"
+      },
+      "options": [
+        "thesis",
+        "dissertation",
+        "major-paper"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "major-paper": {
+          "zh": "硕士研究报告",
+          "en": "Major research paper"
+        }
+      },
+      "default": "thesis",
+      "setup": true
+    },
+    "department-type": {
+      "type": "string",
+      "label": {
+        "zh": "院系类型",
+        "en": "Unit type"
+      },
+      "options": [
+        "department",
+        "school",
+        "faculty",
+        "program"
+      ],
+      "optionLabels": {
+        "department": {
+          "zh": "系",
+          "en": "Department"
+        },
+        "school": {
+          "zh": "学院",
+          "en": "School"
+        },
+        "faculty": {
+          "zh": "学部",
+          "en": "Faculty"
+        },
+        "program": {
+          "zh": "项目",
+          "en": "Program"
+        }
+      },
+      "default": "department",
+      "setup": true
+    },
+    "declaration-type": {
+      "type": "string",
+      "label": {
+        "zh": "声明类型",
+        "en": "Declaration type"
+      },
+      "options": [
+        "originality",
+        "coauthorship",
+        "publication",
+        "both"
+      ],
+      "optionLabels": {
+        "originality": {
+          "zh": "原创性",
+          "en": "Originality"
+        },
+        "coauthorship": {
+          "zh": "共同作者",
+          "en": "Co-authorship"
+        },
+        "publication": {
+          "zh": "发表",
+          "en": "Publication"
+        },
+        "both": {
+          "zh": "合作与发表",
+          "en": "Co-authorship and publication"
+        }
+      },
+      "default": "originality",
+      "setup": true
+    },
+    "approved": {
+      "type": "boolean",
+      "label": {
+        "zh": "已经批准",
+        "en": "Approved"
+      },
+      "default": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Academic unit"
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位及专业",
+        "en": "Degree and field"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "defence-date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Separate entries with semicolons.",
+      "setup": true
+    },
+    "readers": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Readers"
+      },
+      "description": "Separate entries with semicolons."
+    },
+    "external-examiner": {
+      "type": "string",
+      "label": {
+        "zh": "校外评阅人",
+        "en": "External examiner"
+      },
+      "description": "Separate entries with semicolons."
+    },
+    "outside-reader": {
+      "type": "string",
+      "label": {
+        "zh": "院外评阅人",
+        "en": "Outside reader"
+      },
+      "description": "Separate entries with semicolons."
+    },
+    "additional-members": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Additional members"
+      },
+      "description": "Separate entries with semicolons."
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献词",
+        "en": "Dedication"
+      }
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "approved",
+      "defence-date",
+      "supervisors",
+      "readers",
+      "external-examiner",
+      "outside-reader",
+      "additional-members",
+      "dedication"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

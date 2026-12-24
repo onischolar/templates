@@ -49,17 +49,15 @@
   set figure(gap:5pt)
   show figure:it=>context {
     if it.scope=="parent" and it.placement!=none {
-      pagebreak(weak:true)
       it
     } else if it.kind==image and measure(it.body).width>(179.6mm - 17.6pt)/2 {
-      pagebreak(weak:true)
       place(top+center,scope:"parent",float:true,it)
     } else {it}
   }
   show figure.caption:it=>{
     set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
     if it.kind==table {
-      align(center,vf([#smallcaps[#it.supplement #it.counter.display(it.numbering)]: #it.body],s:8pt))
+      block(width:100%,sticky:true,align(center,vf([#smallcaps[#it.supplement #it.counter.display(it.numbering)]: #it.body],s:8pt)))
     } else {
       align(center,vf([#it.supplement #it.counter.display(it.numbering). #it.body],s:8pt))
     }
@@ -112,8 +110,9 @@
       {
         set text(size:8pt,top-edge:8pt,bottom-edge:0pt)
         set par(first-line-indent:0pt,justify:true,leading:1pt,spacing:1pt)
+        slots.at("bib_manual", default: none)
         oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1pt,entry-spacing:3.5pt)
       }
-    }
+    } else if slots.bibliography not in (none,[]){heads([REFERENCES]);set text(size:8pt,top-edge:8pt,bottom-edge:0pt);set par(first-line-indent:0pt,justify:true,leading:1pt,spacing:1pt);slots.bibliography}
   }
 }

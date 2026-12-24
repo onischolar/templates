@@ -1,4 +1,5 @@
 #import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))=context{
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -186,21 +187,31 @@
   if slots.bib_entries.len()>0{
     br();sec([参考文献])
     set par(first-line-indent:0pt,leading:7pt,spacing:7pt,justify:false)
+    render-bib(slots.at("bib_manual", default: none),size:12pt,leading:7pt,entry-spacing:5pt)
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:5pt,{
         if e.target!=none{[#metadata(none)#label(e.target)]}
         if e.label==none{e.body}else{grid(columns:(auto,1fr),column-gutter:.55em,e.label,e.body)}
       })
     }
+  }else if s("bibliography") not in (none,[],[ ]){
+    br();sec([参考文献]);render-bib(s("bibliography"),size:12pt,leading:7pt,entry-spacing:5pt)
   }
   if not blind and s("acknowledgements")!=[]{br();sec([致谢]);s("acknowledgements")}
   if s("appendix")!=[]{
+    let raw=chunks(s("appendix"))
+    let k=raw.position(x=>x.func()==heading and x.depth==1)
+    let ordered=if k==none{(heading(depth:1,[]),)+raw}else{
+      let prefix=raw.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      anchor+(raw.at(k),)+prefix+raw.slice(k+1)
+    }
     let a=0
-    for x in chunks(s("appendix")){
+    for x in ordered{
       if x.func()==heading and x.depth==1{
         a+=1;br();[#metadata(none)<ybu-appendix>];counter(heading).update((0,))
         let l=x.at("label",default:none)
-        let h=[附录 #letter(a)　#x.body]
+        let h=if x.body==[]{[附录 #letter(a)]}else{[附录 #letter(a)　#x.body]}
         if l==none{sec(h)}else{[#sec(h)#l]}
       }else if x.func()==heading and a>0{
         let ai=a

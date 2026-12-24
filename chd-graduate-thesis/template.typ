@@ -138,7 +138,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let r=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"bold")
+          block(above:0pt,below:0pt,inset:(bottom:6pt),cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"bold"))
         })
         table(columns:(1fr,)*n,table.header(r,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:1pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
@@ -160,14 +160,19 @@
   let spread(items,app:false)={
     let k=0
     if app and not items.any(is-chapter){new();restart();k=1;heading([附录 A],numbering:none)}
-    for x in items{
+    let first=if app{items.position(is-chapter)}else{none}
+    for (idx,x) in items.enumerate(){
+      if first!=none and idx < first{continue}
       if is-chapter(x){
         new-chapter();restart()
         if app{
           k+=1
+          let prefix=if idx==first{items.slice(0,idx)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           let h=heading([附录 #numbering("A",k)　#x.body],numbering:none)
           let a=x.at("label",default:none)
           if a==none{h}else{[#h#a]}
+          {set figure(numbering:n=>numbering("A1",k,n));set math.equation(numbering:n=>[(#numbering("A1",k,n))]);prefix.join()}
         }else if x.body in ([结论],[结论与展望],[结论与建议],[总结与展望]){
           let h=heading(x.body,numbering:none)
           let a=x.at("label",default:none)

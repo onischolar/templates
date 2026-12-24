@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -78,8 +79,8 @@
           ]),
           table.cell(colspan:8,align:left,[二、进度及预期结果]),
           cel([起止日期],w:2),cel([主要内容],w:3),cel([预期结果],w:3),
-          table.cell(colspan:8,align:left,if has(s("proposal-plan")) {s("proposal-plan")}else {vg(42pt)}),
-          cel([完成课题的现有条件],w:2),table.cell(colspan:6,align:left,if has(s("proposal-conditions")) {s("proposal-conditions")}else {vg(35pt)}),
+          table.cell(colspan:8,align:left+top,if has(s("proposal-plan")) {s("proposal-plan")}else {vg(42pt)}),
+          cel([完成课题的现有条件],w:2),table.cell(colspan:6,align:left+top,if has(s("proposal-conditions")) {s("proposal-conditions")}else {vg(35pt)}),
           cel([审查意见],w:2),cel([指导教师：　　　　年　月　日],w:6,h:33pt,a:right),
           cel([学院意见],w:2),cel([主管领导：　　　　年　月　日],w:6,h:33pt,a:right))
       ])
@@ -160,7 +161,7 @@
   let bib=s("bib_entries")
   let ap=s("appendix")
   let ak=s("acknowledgements")
-  let hasbib=bib!=none and bib.len()>0
+  let hasbib=slots.at("bibliography",default:none) not in (none,[],[ ])
   let hasak=not blind and has(ak)
   if full {
     v(27pt);ct(15pt,[目　　录]);v(19.5pt)
@@ -222,7 +223,7 @@
             if fs.len()>0 {
               let f=fs.last();let loc=f.location()
               let n=numbering(f.numbering,..counter(figure.where(kind:table)).at(loc))
-              align(right,tx(10.5pt,[续表 #n]))
+              block(inset:(bottom:5pt),align(right,tx(10.5pt,[续表 #n])))
             }
           }
         }
@@ -265,7 +266,7 @@
     {
       set text(font:sg,size:10.5pt,top-edge:10.5pt)
       set par(first-line-indent:0pt,justify:false,leading:7pt,spacing:7pt)
-      oni-bib-default(entries:bib,leading:7pt,entry-spacing:7pt)
+      {render-bib(slots.at("bib_manual", default: none),leading:7pt,entry-spacing:7pt);if bib!=none and bib.len()>0{oni-bib-default(entries:bib,leading:7pt,entry-spacing:7pt)}}
     }
   }
   if has(ap) {

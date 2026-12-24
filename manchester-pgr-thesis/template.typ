@@ -16,9 +16,9 @@
   }
   set document(title: meta.title, author: names)
   set page(paper: "a4", binding: left, margin: if meta.twoside {
-    (inside: 40mm, outside: 15mm, y: 20mm)
-  } else { (left: 40mm, right: 15mm, y: 20mm) }, numbering: none, footer-descent: 0pt)
-  set text(font: latin-sans + zh-serif, lang: meta.lang_code, size: 12pt, top-edge: 1em, bottom-edge: 0pt)
+    (inside: 40mm, outside: 15mm, top: 20mm, bottom: 20mm + 20pt)
+  } else { (left: 40mm, right: 15mm, top: 20mm, bottom: 20mm + 20pt) }, numbering: none, footer-descent: 20pt)
+  set text(font: latin-sans.slice(0, 3) + zh-serif, lang: meta.lang_code, size: 12pt, top-edge: 1em, bottom-edge: 0pt)
   set par(leading: 0pt, spacing: 9pt, justify: false)
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 0pt)

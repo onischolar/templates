@@ -26,7 +26,7 @@
       linebox([#if vol!=""{[Vol. #vol]}#if issue!=""{[ No. #issue]}],font:en,s:10.5pt))
     v(3pt);line(length:100%,stroke:.55pt)
   }
-  let unit-list(a,key)=a.at(key,default:"").split(regex("[;；]")).filter(x=>x!="")
+  let unit-list(a,key)=a.affiliation_list.filter(u=>u.name!="").map(u=>if key=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let units=people.map(a=>unit-list(a,"affiliation")).flatten().dedup()
   let author-lines(english:false)={
     let fields=if english{"name_en"}else{"name"}
@@ -137,12 +137,13 @@
         table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.75pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
       }else{t}
     }
-    block(breakable:true,above:7pt,below:7pt,if f.caption!=none and cs.len()==2 and cs.first().func()==table{
+    let rendered=block(breakable:true,above:7pt,below:7pt,if f.caption!=none and cs.len()==2 and cs.first().func()==table{
       f.caption
       {show align:_=>[];show block.where(above:.35em):b=>if b.body.func()!=align{block(sticky:true,width:100%,above:2pt,centered([Table #n #b.body],font:en))};cs.last()}
       v(3pt);cs.first()
       {show block:b=>if b.body.func()==align{b};cs.last()}
     }else{f})
+    if f.scope=="parent" and f.placement!=none{place(top,scope:"parent",float:true,clearance:6pt,rendered)}else{rendered}
   }
   slots.body
   if not blind and has("acknowledgements"){

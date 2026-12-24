@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -99,8 +100,9 @@
    if get("appendix_labels_provided")!=true{head([Appendix])}
    get("appendix")
   }
-  if slots.bib_entries.len()>0{
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
    head([References])
+   slots.at("bib_manual", default: none)
    oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:2.5pt,entry-spacing:2.5pt)
   }
   if named and yes(field("author_biography")){head([Biographies]);field("author_biography")}

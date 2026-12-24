@@ -38,16 +38,15 @@
       "label": {
         "zh": "分类号",
         "en": "Chinese library classification"
-      },
-      "setup": true
+      }
     },
     "secrecy": {
       "type": "string",
       "label": {
-        "zh": "密级及保密期限（仅涉密论文）",
+        "zh": "密级及保密期限",
         "en": "Classification and embargo for confidential theses"
       },
-      "setup": true
+      "description": "仅涉密论文"
     },
     "student_id": {
       "type": "string",
@@ -70,8 +69,7 @@
       "label": {
         "zh": "合作导师",
         "en": "Co-supervisor"
-      },
-      "setup": true
+      }
     },
     "school": {
       "type": "string",
@@ -92,18 +90,20 @@
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "官方封面及前置附件 PDF（可选）",
+        "zh": "官方封面及前置附件 PDF",
         "en": "Official cover and any front matter attachments, PDF (optional)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "官方封面及前置附件 PDF（可选）"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "官方声明及授权书 PDF（可选）",
+        "zh": "官方声明及授权书 PDF",
         "en": "Official declaration and authorization, PDF (optional)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "可选"
     },
     "discipline": {
       "type": "string",
@@ -124,51 +124,59 @@
     "professional": {
       "type": "boolean",
       "label": {
-        "zh": "专业学位；不选为学术学位",
+        "zh": "专业学位",
         "en": "Professional degree"
-      }
+      },
+      "description": "专业学位；不选为学术学位"
     },
     "english_title_page": {
       "type": "boolean",
       "label": {
-        "zh": "硕士需要英文题名页时启用；博士英文题名页按规范随稿",
+        "zh": "硕士需要英文题名页时启用",
         "en": "Include the English title page for a master’s thesis when required"
-      }
+      },
+      "description": "硕士需要英文题名页时启用；博士英文题名页按规范随稿"
     },
     "blind_cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校正式隐名封面 PDF 附件文件名，可留空",
-        "en": "Filename of institution-approved blind cover PDF, if available"
-      }
+        "zh": "隐名封面 PDF",
+        "en": "Anonymous cover PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "学校正式隐名封面 PDF 附件文件名，可留空"
     },
     "reviewers": {
       "type": "string",
       "label": {
-        "zh": "评阅人姓名、职称、单位，每行一人，隐名评阅不填",
-        "en": "Reviewers, one full name, title and institution per line"
-      }
+        "zh": "评阅人",
+        "en": "Reviewers"
+      },
+      "description": "评阅人姓名、职称、单位，每行一人，隐名评阅不填"
     },
     "reviewers_en": {
       "type": "string",
       "label": {
-        "zh": "评阅人姓名、职称、单位，每行一人，隐名评阅不填（英文）",
-        "en": "Reviewers, one full name, title and institution per line (English)"
-      }
+        "zh": "英文评阅人",
+        "en": "Reviewers in English"
+      },
+      "description": "评阅人姓名、职称、单位，每行一人，隐名评阅不填（英文）"
     },
     "committee": {
       "type": "string",
       "label": {
-        "zh": "答辩委员会委员姓名、职称、单位，每行一人",
-        "en": "Committee members, one full name, title and institution per line"
-      }
+        "zh": "答辩委员会委员",
+        "en": "Defense committee"
+      },
+      "description": "答辩委员会委员姓名、职称、单位，每行一人"
     },
     "committee_en": {
       "type": "string",
       "label": {
-        "zh": "答辩委员会委员姓名、职称、单位，每行一人（英文）",
-        "en": "Committee members, one full name, title and institution per line (English)"
-      }
+        "zh": "英文答辩委员会委员",
+        "en": "Defense committee in English"
+      },
+      "description": "答辩委员会委员姓名、职称、单位，每行一人（英文）"
     },
     "chair": {
       "type": "string",
@@ -180,9 +188,10 @@
     "chair_en": {
       "type": "string",
       "label": {
-        "zh": "答辩委员会主席姓名、职称、单位（英文）",
+        "zh": "答辩主席英文姓名职称单位",
         "en": "Committee chair name, title and institution (English)"
-      }
+      },
+      "description": "答辩委员会主席姓名、职称、单位（英文）"
     },
     "defense": {
       "type": "string",

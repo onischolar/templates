@@ -36,7 +36,7 @@
     "ai_use_status": {
       "type": "string",
       "label": {
-        "zh": "据实选择 AI 工具使用情况（不默认确认）",
+        "zh": "据实选择 AI 工具使用情况",
         "en": "Select the actual AI use status; unconfirmed by default"
       },
       "default": "unselected",
@@ -59,7 +59,8 @@
           "en": "No AI tools used (5-2)"
         }
       },
-      "setup": true
+      "setup": true,
+      "description": "据实选择 AI 工具使用情况（不默认确认）"
     },
     "student_id": {
       "type": "string",
@@ -85,24 +86,27 @@
     "advisor": {
       "type": "string",
       "label": {
-        "zh": "指导教师姓名（不是签字）",
+        "zh": "指导教师姓名",
         "en": "Supervisor name, not signature"
-      }
+      },
+      "description": "不是签字"
     },
     "tool_entries": {
       "type": "string",
       "label": {
-        "zh": "已使用时逐行填：工具名称及版本 | 使用范围 | 生成内容和所在章节",
-        "en": "If used: one item per line, Tool and version | Scope | Output and location"
-      }
+        "zh": "AI 工具记录",
+        "en": "AI tool records"
+      },
+      "description": "已使用时逐行填：工具名称及版本 | 使用范围 | 生成内容和所在章节"
     },
     "review_verified": {
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "指导教师确已审核（未审核请保留关闭；不代签）",
-        "en": "Supervisor has actually reviewed the form (leave off if unreviewed; does not sign)"
-      }
+        "zh": "导师已审核",
+        "en": "Supervisor review confirmed"
+      },
+      "description": "指导教师确已审核（未审核请保留关闭；不代签）"
     }
   }
 }

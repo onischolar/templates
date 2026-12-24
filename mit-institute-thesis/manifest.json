@@ -8,7 +8,10 @@
     "zh": "麻省理工学院 MIT 学位论文",
     "en": "Massachusetts Institute of Technology Thesis"
   },
-  "description": {"zh": "适用于麻省理工学院采用校级通用格式的学位论文。","en": "For degree theses that follow the Massachusetts Institute of Technology’s institute-wide format."},
+  "description": {
+    "zh": "适用于麻省理工学院采用校级通用格式的学位论文。",
+    "en": "For degree theses that follow the Massachusetts Institute of Technology’s institute-wide format."
+  },
   "reference": {
     "label": "MIT Libraries Specifications for Thesis Preparation and current institutional examples",
     "url": "https://libraries.mit.edu/distinctive-collections/thesis-specs/"
@@ -19,7 +22,8 @@
         "zh": "授予的正式学位",
         "en": "Official degree"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true
     },
     "second_degree": {
       "label": {
@@ -33,7 +37,8 @@
         "zh": "正式院系",
         "en": "Department"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true
     },
     "second_department": {
       "label": {
@@ -44,31 +49,56 @@
     },
     "degree_date": {
       "label": {
-        "zh": "授予年份及月份（五月／六月、九月、二月）",
+        "zh": "学位授予日期",
         "en": "Degree-conferral month/year (May or June, September, February)"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true,
+      "description": "Degree-conferral month/year (May or June, September, February)"
     },
     "submission_date": {
       "label": {
         "zh": "向院系呈交的完整日期",
         "en": "Complete submission date to department"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true
     },
     "cc_license": {
       "label": {
-        "zh": "批准的 CC 代码（留空为保留权利）",
+        "zh": "CC授权代码",
         "en": "Selected CC identifier (empty for All rights reserved)"
       },
-      "type": "string"
+      "type": "string",
+      "description": "Selected CC identifier (empty for All rights reserved)"
     },
     "spacing": {
       "label": {
-        "zh": "正文行距 single／onehalf／double",
+        "zh": "正文行距",
         "en": "Main line spacing: single, onehalf or double"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true,
+      "options": [
+        "single",
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "description": "Main line spacing: single, onehalf or double"
     }
   },
   "review": {

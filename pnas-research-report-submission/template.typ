@@ -3,18 +3,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
-  let units-raw = meta.at("affiliations", default: ()).map(x =>
-    if repr(x).starts-with("\"") { x } else { x.name })
-  let expand(u) = {
-    if u == "" { () }
-    else if u in units-raw { (u,) }
-    else {
-      let k = units-raw.sorted(key: x => 0 - x.len()).find(x => u.starts-with(x + ", "))
-      if k == none { u.split(regex(";\\s*")).filter(x => x != "") }
-      else { (k,) + expand(u.slice(k.len() + 2)) }
-    }
-  }
-  let affiliations(a) = expand(a.at("affiliation", default: "")).dedup()
+  let affiliations(a) = a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
   let units = authors.map(affiliations).flatten().dedup()
   let n(u) = str(units.position(x => x == u) + 1)
   let contacts = authors.filter(a => a.at("corresponding", default: false))
@@ -122,7 +111,7 @@
   statement("data-availability", "Data, Materials, and Software Availability.")
   slots.at("code-availability", default: [])
   if not meta.is_blind { statement("acknowledgements", "ACKNOWLEDGMENTS.") }
-  if slots.bib_entries.len() > 0 {
+  if slots.at("bibliography",default:none) not in (none,[]){
     render-bib(slots.bibliography, size: 7.3pt, leading: 2pt, entry-spacing: 2pt)
   }
   if "appendix" in slots {

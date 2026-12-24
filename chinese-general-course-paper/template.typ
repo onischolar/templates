@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  // Put the lower rule on the header row so it repeats with the header.
   let source-name = [课程论文]
   let value(key) = meta.at(key, default: "")
   let academic-field(key) = if meta.is_blind { "" } else { value(key) }

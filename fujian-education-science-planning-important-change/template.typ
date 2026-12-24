@@ -43,12 +43,12 @@
     cell(bold([课题名称]),42.3pt),table.cell(colspan:5,wrap(meta.title,365pt)),
     cell(bold([立项#linebreak()批准号]),38.6pt),wrap(priv("code"),61.7pt),bold([立项级别]),wrap(get("level"),84.8pt),
     bold([立项#linebreak()年份]),[#wrap(get("year"),45pt)　年]))
-  full(table(columns:(76.2pt,69.7pt,43.1pt,50.1pt,49.3pt,113.1pt,47pt),stroke:edge,inset:3pt,align:center+horizon,
-    table.cell(rowspan:3,bold([课题#linebreak()负责人])),
-    cell([姓名],17pt),[职称],[职务],table.cell(colspan:3,[工作单位]),
-    cell(wrap(name,61pt),27.5pt),wrap(at(head,0),35pt),wrap(at(head,1),42pt),table.cell(colspan:3,wrap(if at(head,2)=="" {unit(owner)} else {at(head,2)},200pt)),
-    table.cell(colspan:2,cell([联系地址#linebreak()#wrap(at(head,3),105pt)],64pt)),
-    table.cell(colspan:4,[联系电话#linebreak()#wrap(at(head,4),283pt)])))
+  full(table(columns:(76.15pt,69.75pt,93.15pt,92.85pt,116.6pt),stroke:edge,inset:3pt,align:center+horizon,
+    table.cell(rowspan:4,bold([课题#linebreak()负责人])),
+    cell([姓名],25.75pt),[职称],[职务],[工作单位],
+    cell(wrap(name,61pt),25.75pt),wrap(at(head,0),85pt),wrap(at(head,1),84pt),table.cell(align:left+top,wrap(if at(head,2)=="" {unit(owner)} else {at(head,2)},108pt)),
+    table.cell(colspan:3,cell([联系地址],26pt)),cell([联系电话],26pt),
+    table.cell(colspan:3,align(left,cell(wrap(at(head,3),246pt),27.5pt,al:left))),cell(wrap(at(head,4),108pt),27.5pt)))
   let old=if blind {()} else {rows("before")}
   let new=if blind {()} else if get("after")!="" {rows("after")} else {authors.map(a=>(a.name,unit(a)))}
   let reasons=if blind {()} else {priv("member_reason").split("\n")}
@@ -71,7 +71,7 @@
     table.cell(colspan:2,cell(text(size:14pt)[二、课题负责人工作单位变更],23.2pt)),
     cell(bold([变更前]),21.2pt),wrap(priv("old_unit"),363pt),
     cell(bold([变更后]),22.6pt),wrap(priv("new_unit"),363pt),
-    cell(bold([变更#linebreak()理由]),43.5pt),pad(right:7pt,wrap(priv("unit_reason"),355pt))))
+    cell(bold([变更#linebreak()理由]),43.5pt),table.cell(align:left+top,pad(right:7pt,wrap(priv("unit_reason"),355pt)))))
   {
     let signature(t,h)=cell({
       if t {align(left)[课题负责人签字：　　　　　];v(27pt)}
@@ -89,6 +89,6 @@
     set text(size:10.5pt);set par(leading:8.8pt,spacing:8.8pt,first-line-indent:18pt)
     [#bold([备注：])1.各推荐单位负责汇总、审核本地区（系统/学校/单位）课题变更申请，在集中受理时间内，统一报送至省教科规划办。2.本表双面打印，纸质一式两份报送；电子版申请表（WORD 版）发送至邮箱：#text("fjjkghb@vip.163.com")。3.联系电话：0591—87834693；地址：福州市鼓楼区五四路 217 号电教大楼 14 层省教科所教育发展研究室。]
   }
-  if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {render-bib(slots.bibliography)}
   slot("appendix")
 }

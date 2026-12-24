@@ -6,9 +6,9 @@
   let s(k)=slots.at(k,default:[])
   let m(k)=meta.at(k,default:"")
   let song=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
-  let fang=latin-serif+zh-fangsong
-  let kai=latin-serif+zh-kai
+  let hei=zh-strong
+  let fang=zh-fangsong
+  let kai=zh-kai
   set document(title:meta.title,author:people.map(a=>a.name),keywords:meta.keywords_list)
   let published=not blind
   set page(paper:"a4",margin:70.9pt,header:none,footer-descent:8pt,footer:context{
@@ -17,7 +17,7 @@
   },numbering:none)
   set text(font:song,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   set par(leading:5.1pt,spacing:5.1pt,first-line-indent:(amount:21pt,all:true),justify:true)
-  let units(a,key)=a.at(key,default:"").split(regex("\\s*[;；]\\s*")).filter(x=>x!="")
+  let units(a,key)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>if key=="affiliation_en" and u.at("name_en",default:"")!=""{u.name_en}else{u.name})
   let all=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let corr=people.find(a=>a.at("corresponding",default:false)==true)
   let centerline(c,font:song,size:10.5pt,leading:3pt,weight:"regular")=block(width:100%,{
@@ -168,8 +168,9 @@
       [#text(font:hei,weight:"bold")[致谢　]#text(font:song,s("acknowledgements"))]
     })
   }
-  if slots.bib_entries.len()>0{
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
     block(sticky:true,above:3pt,below:3pt,text(font:hei,weight:"bold",size:10.5pt)[参考文献 (References)])
+    { set text(size:7.5pt,top-edge:7.5pt); set par(first-line-indent:0pt,leading:8pt,spacing:8pt,justify:false);(slots.at("bib_manual", default: none)) }
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:4pt,{
         set text(size:7.5pt,top-edge:7.5pt)

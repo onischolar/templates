@@ -5,7 +5,7 @@
   let m(k)=meta.at(k,default:"")
   let authors=if meta.is_blind {()} else {meta.authors}
   let names=authors.map(a=>a.name)
-  let units=authors.map(a=>a.affiliation).filter(a=>a!=none and a!="").dedup()
+  let units=authors.map(a=>a.affiliation_list.map(u=>u.name)).flatten().filter(a=>a!="").dedup()
   let song=(..zh-serif,..latin-serif)
   let hei=(..zh-sans,..latin-sans)
   let leading=7.5pt
@@ -29,7 +29,8 @@
     if authors.len()>0 {
       let author-label(a)=box({
         a.name
-        if units.len()>1 and a.affiliation in units {super(str(units.position(x=>x==a.affiliation)+1))}
+        let ids=a.affiliation_list.map(u=>str(units.position(x=>x==u.name)+1)).dedup().join(",")
+        if units.len()>1 and ids!=""{super(ids)}
       })
       align(center,[作者：#authors.map(author-label).join([，])])
       if m("advisers")!="" {align(center,[指导教师：#m("advisers")])}

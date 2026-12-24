@@ -36,7 +36,7 @@
         [专业：], cell(val("discipline")),
         [学院（系）：], cell(if not meta.is_blind { val("school") }),
       )
-      align(center, grid(columns: (5.5em, 1fr), rows: (35pt, 70pt, 35pt, 35pt, 35pt), inset: (y: 2pt),
+      align(center, grid(columns: (90pt, 1fr), rows: (35pt, 70pt, 35pt, 35pt, 35pt), align:(right+horizon,center+horizon), inset: (y: 2pt),
         ..rows.map(c => text(size: 14pt, weight: "bold", c))))
       v(36pt)
       cover-line(val("deposit_date"), bold: true)
@@ -89,19 +89,21 @@
   show figure.caption: set block(above: 6pt, below: 6pt)
   show table: set text(size: 10.5pt)
   show figure.where(kind: table): item => {
-    show table.cell.where(y: 0, x: 0): cell => [
-      #context {
-        let start = item.location()
-        if here().page() > start.page() and item.numbering != none and item.caption != none {
-          let n = counter(figure.where(kind: table)).at(start).first()
-          let extra = text(size: 10.5pt, weight: "bold")[#item.supplement #numbering(item.numbering, n)　#item.caption.body#[]（续表）]
-          let span = page.width - 2 * margins.x
-          let label = box(width: span, align(center, extra))
-          place(top + left, dx: margins.x - here().position().x, dy: -15pt, label)
-        }
+    show table:t=>{
+      let hd=t.children.at(0,default:none)
+      if item.caption==none or item.numbering==none or hd==none or hd.func()!=table.header or t.children.any(x=>x.func()==table.hline){t}
+      else{
+        let data=t.fields()
+        let children=data.remove("children")
+        data.insert("stroke",none)
+        let start=item.location()
+        let cont=table.cell(colspan:t.columns.len(),inset:0pt,context if here().page()>start.page(){
+          let n=counter(figure.where(kind:table)).at(start).first()
+          block(width:100%,inset:(bottom:5pt),align(center,text(size:10.5pt,weight:"bold")[#item.supplement #numbering(item.numbering,n)　#item.caption.body（续表）]))
+        })
+        table(..data,table.header(cont,table.hline(stroke:.9pt),..hd.children,table.hline(stroke:.5pt)),..children.slice(1),table.hline(stroke:.9pt))
       }
-      #cell
-    ]
+    }
     item
   }
   let circles = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()
@@ -131,7 +133,13 @@
       ])
     }
   }
-  let header = context {
+  let recto() = {
+    [#metadata(none)<ucas-before-recto>]
+    pagebreak(weak: true, to: "odd")
+    [#metadata(none)<ucas-after-recto>]
+  }
+  let blank(p) = query(<ucas-before-recto>).zip(query(<ucas-after-recto>)).any(((a,b))=>a.location().page() < p and p < b.location().page())
+  let header = context if not blank(here().page()) {
     let p = here().page()
     let roots = query(heading.where(level: 1)).filter(h => h.location().page() <= p)
     if roots.len() > 0 {
@@ -144,17 +152,17 @@
       line(length: 100%, stroke: 0.4pt)
     }
   }
-  let foot(style, outside: false) = context {
+  let foot(style, outside: false) = context if not blank(here().page()) {
     let pos = if outside { if calc.odd(here().page()) { right } else { left } } else { center }
     align(pos, text(font: latin-serif, size: 9pt, counter(page).display(style)))
   }
   let section(title, body, listed: true) = {
-    pagebreak(weak: true, to: "odd")
+    recto()
     v(24pt)
     heading(numbering: none, outlined: listed, title)
     body
   }
-  pagebreak(weak: true, to: "odd")
+  recto()
   set page(paper: "a4", margin: margins, header: header, footer: foot("I"), header-ascent: 0.54cm, footer-descent: 0.78cm)
   counter(page).update(1)
   if "abstract" in slots {
@@ -168,7 +176,7 @@
     }
   }
   if "abstract-en" in slots {
-    pagebreak(weak: true, to: "odd")
+    recto()
     set text(font: latin-serif, lang: "en")
     show heading: set text(font: latin-serif)
     v(24pt)
@@ -194,7 +202,7 @@
     }
   }
   if "symbols" in slots { section([符号说明], slots.symbols, listed: false) }
-  pagebreak(weak: true, to: "odd")
+  recto()
   set page(footer: foot("1", outside: true))
   counter(page).update(1)
   counter(heading).update(0)
@@ -240,7 +248,7 @@
     section([参考文献], render-bib(slots.bibliography, size: 12pt, leading: 5.4pt, entry-spacing: 5.4pt, hanging-indent: 2em))
   }
   if "appendix" in slots {
-    pagebreak(weak: true, to: "odd")
+    recto()
     counter(heading).update(0)
     content(slots.appendix, appendix: true)
   }

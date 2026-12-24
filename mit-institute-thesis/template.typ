@@ -31,8 +31,8 @@
   let degrees = if field2 != "" { [#upper(field) \ and \ #upper(field2)] } else { [#upper(field)] }
 
   set document(title: meta.title, author: names)
-  set page(paper: "us-letter", margin: 1in, numbering: none, footer-descent: 0pt)
-  set text(font: latin-sans + zh-serif, lang: meta.lang_code, size: 12pt, top-edge: 1em, bottom-edge: 0pt)
+  set page(paper: "us-letter", margin: 1in, numbering: none, footer-descent: 28pt)
+  set text(font: latin-sans.slice(0,3) + zh-serif, lang: meta.lang_code, size: 12pt, top-edge: 1em, bottom-edge: 0pt)
   set par(leading: 0pt, spacing: 8pt)
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 0pt)
@@ -76,7 +76,7 @@
       ..if names.len() <= 6 {
         authors.map(a => ([Authored by:], [
           #a.name
-          #if names.len() > 1 and a.at("affiliation", default: "") != "" [\ #a.affiliation] else if department != "" [\ #department]
+          #if names.len() > 1 and (a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")).len()>0 [\ #(a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")).join("; ")] else if department != "" [\ #department]
           #if submit != "" [\ #submit]
         ])).flatten()
       } else {

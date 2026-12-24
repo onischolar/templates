@@ -233,7 +233,13 @@
     sec([参考文献],render-bib(slots.bibliography,size:size,leading:leading,entry-spacing:0pt))
   }
   if s("appendix")!=[]{
-    let parts=nodes(s("appendix"))
+    let original=nodes(s("appendix"))
+    let first=original.position(root)
+    let parts=if first==none{original}else{
+      let prefix=original.slice(0,first);let anchor=prefix.last(default:none)
+      let anchored=anchor!=none and anchor.func()==(context {}).func()
+      (if anchored{(anchor,)}else{()})+(original.at(first),)+(if anchored{prefix.slice(0,-1)}else{prefix})+original.slice(first+1)
+    }
     if parts.any(root){series(parts,app:true)}else{sec([附　　录],s("appendix"))}
   }
   if s("extended-abstract")!=[]{sec([详细中文摘要],s("extended-abstract"))}

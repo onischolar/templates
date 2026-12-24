@@ -4,14 +4,14 @@
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
   let authors=if meta.is_blind{()}else{meta.authors}
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(u=>u!="").dedup()
+  let membership(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
+  let units=authors.map(membership).flatten().dedup()
   let primary=authors.find(a=>a.name==get("corresponding_author"))
   if primary==none{primary=authors.find(a=>a.at("email",default:"")!="")}
   let dec=get("deceased_authors").split(", ")
   let eq=get("equal_authors").split(", ")
   let names=authors.map(a=>{
-    let i=units.position(u=>u==a.at("affiliation",default:""))
-    let n=if i!=none{str(i+1)}else{""}
+    let n=membership(a).map(u=>str(units.position(x=>x==u)+1)).join(",")
     [#a.name#super(n+if a.name in dec{"†"}else{""}+if a.name in eq{"*"}else{""})]
   })
   set document(title:meta.title,author:authors.map(a=>a.name))
@@ -39,7 +39,10 @@
     }
   }
   if "abstract" in slots{block(width:100%,[ *Abstract.* #slots.abstract])}
-  if "graphical-abstract" in slots{block(width:100%,slots.at("graphical-abstract"))}
+  if "graphical-abstract" in slots{
+    show figure:set figure(numbering:none,outlined:false)
+    block(width:100%,slots.at("graphical-abstract"))
+  }
   set heading(numbering:"1.1")
   show heading:set block(above:12pt,below:12pt,sticky:true)
   show heading.where(level:1):set block(above:24pt)

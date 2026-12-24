@@ -83,18 +83,18 @@
     "thesis_type": {
       "type": "string",
       "label": {
-        "zh": "论文类型（例如研究性论文、文献综述、调查报告）",
-        "en": "Thesis type (research paper, literature review or survey report)"
+        "zh": "论文类型",
+        "en": "Thesis type"
       },
-      "setup": true
+      "setup": true,
+      "description": "（例如研究性论文、文献综述、调查报告）"
     },
     "title_en": {
       "type": "string",
       "label": {
         "zh": "英文论文题目",
         "en": "English thesis title"
-      },
-      "setup": true
+      }
     },
     "completion": {
       "type": "string",
@@ -107,20 +107,20 @@
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "亲笔签署的独创性声明（单页 PDF）",
-        "en": "Signed originality declaration (single PDF page)"
+        "zh": "独创声明和授权PDF",
+        "en": "Statement PDF"
       },
-      "setup": true,
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "亲笔签署的独创性声明（单页 PDF）"
     },
     "archive_pdf": {
       "type": "string",
       "label": {
-        "zh": "按学校顺序合并的开题、审核、中期、答辩、指导、检测存档材料 PDF（不含封面、声明、论文和封底）",
-        "en": "Combined archive forms in the school’s order, without cover, declaration, thesis or back cover"
+        "zh": "存档材料",
+        "en": "Archive PDF"
       },
-      "setup": true,
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "按学校顺序合并的开题、审核、中期、答辩、指导、检测存档材料 PDF（不含封面、声明、论文和封底）"
     },
     "archive_pages": {
       "type": "number",
@@ -128,16 +128,15 @@
         "zh": "存档材料 PDF 的页数",
         "en": "Number of archive PDF pages"
       },
-      "setup": true,
       "default": 1
     },
     "ai_note": {
       "type": "string",
       "label": {
-        "zh": "人工智能工具使用情况；需逐项记录时可在正文一级标题「关于人工智能（AI）工具使用的说明」下填写表格",
-        "en": "AI use disclosure; put detailed entries under a level-one AI disclosure heading"
+        "zh": "AI使用说明",
+        "en": "AI disclosure"
       },
-      "setup": true
+      "description": "人工智能工具使用情况；需逐项记录时可在正文一级标题「关于人工智能（AI）工具使用的说明」下填写表格"
     },
     "ai_table": {
       "type": "boolean",
@@ -145,7 +144,6 @@
         "zh": "没有另填说明表时保留空白记录表",
         "en": "Include a blank AI disclosure table when no separate table is supplied"
       },
-      "setup": true,
       "default": true
     }
   }

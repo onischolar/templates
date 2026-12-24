@@ -26,8 +26,11 @@
       #cent(tx([河海大学],size:30pt,face:zh-sans))
       #v(58pt)
       #cent(tx([课程实践调研报告],size:42pt,face:zh-sans))
-      #v(80pt)
-      #pad(x:31pt)[#cent([#tx([题目],size:24pt,bold:true)#tx([：#title],size:18pt)])]
+      #context{
+        let t=pad(x:31pt)[#cent([#tx([题目],size:24pt,bold:true)#tx([：#title],size:18pt)])]
+        let extra=calc.max(0pt,measure(t,width:415.3pt).height - 24pt)
+        v(calc.max(22pt,80pt-extra));t
+      }
       #context{
         let f=block(width:308pt,[
           #for (k,val) in (([姓    名：],people.join("、")),([准考证号：],m("exam_id")),([专    业：],m("major")),([实践课程：],[电子政务概论（实践）])){

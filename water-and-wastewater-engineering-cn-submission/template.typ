@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -6,7 +7,7 @@
   let s(k)=slots.at(k,default:[])
   let m(k)=meta.at(k,default:"")
   let song=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   set document(title:meta.title,author:people.map(a=>a.name),keywords:meta.keywords_list)
   set page(paper:"a4",margin:(x:53.85pt,y:72pt),header:none,footer-descent:8pt,footer:context{
     set text(font:latin-serif,size:10.5pt)
@@ -15,7 +16,7 @@
   },numbering:none)
   set text(font:song,size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(leading:27pt,spacing:27pt,first-line-indent:(amount:21pt,all:true),justify:true)
-  let units(a,key)=a.at(key,default:"").split(regex("\\s*[;；]\\s*")).filter(x=>x!="")
+  let units(a,key)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if key=="affiliation"{"name"}else{"name_en"},default:""))
   let all=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let corr=people.find(a=>a.at("corresponding",default:false)==true)
 
@@ -128,8 +129,9 @@
   slots.body
   if s("appendix")!=[]{s("appendix")}
   if not blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     block(width:100%,sticky:true,above:9pt,below:7.5pt,align(center,text(font:song,weight:"bold",size:12pt)[参考文献]))
+    {set text(size:9pt,top-edge:9pt);set par(first-line-indent:0pt,leading:8pt,spacing:8pt,justify:false);slots.at("bib_manual", default: none)}
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:4pt,{
         set text(size:9pt,top-edge:9pt)

@@ -67,11 +67,12 @@
   if ok(m("funding")){p([基金项目：],m("funding"))}
   if ok(s("acknowledgements")){p([致谢：],s("acknowledgements"))}
  }
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   block(above:10pt,below:7.5pt,width:100%,sticky:true,{
    set par(first-line-indent:0pt,justify:false)
    [参考文献]
   })
+  {set par(first-line-indent:0pt,hanging-indent:16pt,leading:7.5pt,spacing:7.5pt);slots.at("bib_manual", default: none)}
   let entries=slots.bib_entries
   let rank(e)=e.at("order",default:e.index)
   let ens=entries.filter(e=>e.lang=="en").sorted(key:rank)

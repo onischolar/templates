@@ -1,15 +1,45 @@
 {
   "id": "ieee-conference",
-  "name": {"zh": "IEEEtran 双栏会议论文", "en": "IEEEtran Two-Column Conference Manuscript"},
-  "description": {"zh": "适用于采用 IEEEtran 标准双栏版式的 IEEE 会议投稿稿。", "en": "For manuscripts submitted to IEEE conferences that use the standard two-column IEEEtran layout."},
+  "name": {
+    "zh": "IEEEtran 双栏会议论文",
+    "en": "IEEEtran Two-Column Conference Manuscript"
+  },
+  "description": {
+    "zh": "适用于采用 IEEEtran 标准双栏版式的 IEEE 会议投稿稿。",
+    "en": "For manuscripts submitted to IEEE conferences that use the standard two-column IEEEtran layout."
+  },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
-  "reference": {"label": "IEEE Author Center conference templates and IEEEtran conference class", "url": "https://conferences.ieeeauthorcenter.ieee.org/write-your-paper/authoring-tools-and-templates/"},
+  "reference": {
+    "label": "IEEE Author Center conference templates and IEEEtran conference class",
+    "url": "https://conferences.ieeeauthorcenter.ieee.org/write-your-paper/authoring-tools-and-templates/"
+  },
   "citationStyle": "ieee",
   "params": {
-    "a4": {"type": "boolean", "label": {"zh": "使用 A4（默认 US Letter；按会议要求选择）", "en": "Use A4 (default is US Letter; follow your conference)"}},
-    "funding": {"type": "string", "label": {"zh": "首页脚注中的基金资助及编号", "en": "Funding acknowledgment and grant number for the first-page note"}}
+    "a4": {
+      "type": "boolean",
+      "label": {
+        "zh": "使用 A4",
+        "en": "Use A4 (default is US Letter; follow your conference)"
+      },
+      "description": "Use A4 (default is US Letter; follow your conference)"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "首页脚注中的基金资助及编号",
+        "en": "Funding acknowledgment and grant number for the first-page note"
+      }
+    }
   },
-  "review": {"privateFields": ["funding"], "privateSlots": ["acknowledgements", "author-contact"]}
+  "review": {
+    "privateFields": [
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact"
+    ]
+  }
 }

@@ -146,7 +146,7 @@
         let cols=hd.children.len()
         let continued=table.cell(colspan:cols,inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none and fg.numbering!=none{
           let n=numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))
-          ct([续表 #n #h(.5em)#fg.caption.body],s:10.5pt,font:f,w:"regular")
+          block(width:100%,inset:(bottom:5pt),ct([续表 #n #h(.5em)#fg.caption.body],s:10.5pt,font:f,w:"regular"))
         })
         table(columns:(1fr,)*cols,table.header(continued,table.hline(stroke:.6pt),..hd.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:.6pt))
       }else{it}
@@ -192,7 +192,7 @@
   if "conclusion" in slots{
     next();special([结论与建议]);slots.conclusion
   }
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.bibliography not in (none,[],[ ]) and "bibliography" in slots{
     next();special([参考文献])
     render-bib(slots.bibliography,size:10.5pt,leading:9.9pt,entry-spacing:9.9pt)
   }
@@ -203,7 +203,7 @@
   }
   if not b and "acknowledgements" in slots{
     next();special([致　谢])
-    set text(font:(..latin-serif,..zh-fangsong))
+    set text(font:zh-fangsong)
     slots.acknowledgements
     if names.len()>0 or g("thanks_place_date")!=""{
       v(18pt);align(right,{if names.len()>0{block(names.join("、"))};if g("thanks_place_date")!=""{block(g("thanks_place_date"))}})

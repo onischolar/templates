@@ -4,7 +4,7 @@
   show:oni-academic-defaults
   let blind=meta.is_blind; let get(k)=meta.at(k,default:"")
   let authors=if blind{()}else{meta.authors}
-  let units-in(a,key)=a.at(key,default:"").split(regex("[；;\\n]")).filter(u=>u!="")
+  let units-in(a,key)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>if key=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let blocks(a)=units-in(a,"affiliation").dedup()
   let units=authors.map(blocks).flatten().dedup()
   let face=zh-serif; let fmt(c,s:10.5pt,f:face,w:"regular")=text([#c],size:s,font:f,weight:w)
@@ -132,9 +132,7 @@
   show figure.caption:set text(font:face,size:9pt,weight:"bold")
   show figure.caption:set par(first-line-indent:0pt,leading:3pt)
   show figure.caption:set align(center)
-  show figure.where(kind:image):f=>{
-    if f.placement!=none{f}else{block(below:13pt,f)}
-  }
+  show figure.where(kind:image,placement:none):set block(below:13pt)
   set table(stroke:none,inset:(x:2pt,y:3pt),align:center+horizon)
   show table:set text(font:face,size:8pt)
   show table:set par(first-line-indent:0pt,leading:2pt)
@@ -155,7 +153,7 @@
     }
   }
   slots.body
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
     block(sticky:true,above:10pt,below:5pt,clear(fmt([参考文献],s:10.5pt,f:zh-sans,w:"bold")))
     show block:b=>[#linebreak() (#b.body)];render-bib(slots.bibliography,size:9pt,leading:3pt,entry-spacing:2pt,hanging-indent:16pt)
   }

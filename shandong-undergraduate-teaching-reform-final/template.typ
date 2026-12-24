@@ -134,6 +134,6 @@
   v(19pt);[项目名称：#w(title,363pt)];parbreak()
   [项目类别：#kind　　　　项目编号：#w(pv("code"),185pt)];parbreak()
   [附件目录：（收录能够反映项目研究质量和水平的论文、奖励、报道、应用范围及成效证明等支撑或旁证材料）]
-  if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}
   body("appendix")
 }

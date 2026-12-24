@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -75,9 +76,10 @@
       }
     }
   }
-  if slots.bib_entries.len()>0 {
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
     sec([参考文献])
     show:flow.with(sz:9pt,advance:14pt)
+    slots.at("bib_manual", default: none)
     let sorted=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
     let zh=sorted.filter(e=>e.lang=="zh")
     let external=sorted.filter(e=>e.lang!="zh")

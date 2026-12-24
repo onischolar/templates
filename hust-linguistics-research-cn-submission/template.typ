@@ -1,9 +1,10 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = 4.5pt
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -123,10 +124,11 @@
   slots.body
   if named and "acknowledgements" in slots {section([【附记】]);slots.acknowledgements}
   if "appendix" in slots {section([附录]);slots.appendix}
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     section([参考文献：])
     show:flow(sz:10.5pt,pitch:16pt,indent:0pt,just:false)
     set par(hanging-indent:20pt)
+    render-bib(slots.at("bib_manual", default: none))
     for e in slots.bib_entries {
       block(width:100%,breakable:true,below:5.5pt,{
         if e.target!=none {[#metadata(none)#label(e.target)]}

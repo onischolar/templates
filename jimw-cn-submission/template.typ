@@ -9,7 +9,7 @@
   let serif=latin-serif
   let hei=latin-sans.slice(0,-2)+zh-sans
   let kai=zh-kai
-  let units(a,k)=a.at(k,default:"").split(regex("[;；]")).filter(x=>x!="")
+  let units(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>if k=="affiliation_en" and u.at("name_en",default:"")!=""{u.name_en}else{u.name})
   let uni=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let middle(c,font:face,fs:9pt,weight:"regular",lead:7pt)=block(width:100%,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -102,7 +102,7 @@
       let hd=t.children.at(0,default:none)
       if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let cont=table.cell(colspan:hd.children.len(),inset:0pt,context if f.caption!=none and here().page()>f.location().page(){
-          middle([表 #f.caption.counter.display(f.caption.numbering)（续） #f.caption.body],font:hei)
+          middle([表 #f.caption.counter.display(f.caption.numbering)（续） #f.caption.body],font:hei);v(5pt,weak:false)
         })
         let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()==f.location().page(){
           show block.where(above:.35em):it=>if it.body.func()!=align{
@@ -110,7 +110,12 @@
           }
           parts.last()
         })}else{table.cell(colspan:hd.children.len(),inset:0pt,[])}
-        table(columns:t.columns,table.header(trans,cont,table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
+        context {
+          let minimum=if f.caption!=none{calc.min(128pt,measure(text(font:hei,size:9pt,[表 #f.caption.counter.display(f.caption.numbering)（续） #f.caption.body])).width + 4pt)}else{0pt}
+          let natural=measure(t).width
+          let cols=if minimum > 0pt and natural < minimum { (minimum/hd.children.len(),)*hd.children.len() } else { t.columns }
+          table(columns:cols,table.header(trans,cont,table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
+        }
       }else{t}
     }
     f
@@ -137,8 +142,9 @@
   if meta.keywords_en_list.len()>0{fronttext([#strong[Key words: ]#meta.keywords_en_list.join("; ")],en:true)}
   slots.body
   if not blind and s("acknowledgements")!=[]{middle([致谢],font:hei,fs:14pt,weight:"bold");s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
     heading([参考文献],numbering:none)
+    { set text(font:face,size:9pt,top-edge:1em,bottom-edge:0pt);set par(first-line-indent:0pt,hanging-indent:6.3mm,leading:5pt,spacing:5pt,justify:false);slots.at("bib_manual",default:none) }
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:5pt,{
         set text(font:face,size:9pt,top-edge:1em,bottom-edge:0pt)

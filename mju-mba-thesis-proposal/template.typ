@@ -76,7 +76,7 @@
   })
   frame({
     label([２．国内外主要参考文献])
-    if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+    if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
       render-bib(s("bibliography"),size:12pt,leading:7pt,entry-spacing:7pt)
     }else{v(14mm)}
   })

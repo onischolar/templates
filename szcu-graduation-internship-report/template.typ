@@ -41,6 +41,6 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
   s("body")
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{heading([参考文献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:10pt,entry-spacing:10pt)}
+  if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){heading([参考文献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:10pt,entry-spacing:10pt)}
   if has("appendix"){heading([附录],numbering:none);counter(heading).update(0);set heading(numbering:"A.1");s("appendix")}
 }

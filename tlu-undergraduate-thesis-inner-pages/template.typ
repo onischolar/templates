@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let blind=meta.is_blind
@@ -42,7 +42,7 @@
     if not sci and it.depth>=2 {block(inset:(left:24pt),above:0pt,below:0pt,it)}
     else {it}
   }
-  show figure.where(kind:image): it=>block(above:7pt,below:7pt,breakable:false,it)
+  show figure.where(kind:image): it=>block(above:7pt,below:7pt,it)
   show figure.caption:set align(center)
   show figure.caption:set text(font:zh-serif,size:10.5pt,top-edge:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:7.5pt,spacing:7.5pt)
@@ -148,11 +148,10 @@
     run(pending)
   }
   if has(body) {with-numbers(body)}
-  let items=slots.at("bib_entries",default:())
-  if items.len()>0 {
+  if has(s("bibliography")) {
     heading(level:1,numbering:none,[参考文献])
     set text(size:12pt)
-    oni-bib-default(entries:items)
+    render-bib(s("bibliography"))
   }
   if not blind and has(s("acknowledgements")) {
     heading(level:1,numbering:none,[致谢])

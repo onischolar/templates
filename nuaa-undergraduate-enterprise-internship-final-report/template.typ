@@ -69,7 +69,7 @@
   if has("reflection") or has("future"){
     title([四、总结与展望]);item([1. 实习收获与体会],"reflection",127pt);item([2. 实习项目展望],"future",96pt)
   }
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:7pt,entry-spacing:7pt)
   }
   if has("appendix"){title([五、成果附件]);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

@@ -8,7 +8,7 @@
   let s(k)=slots.at(k,default:none)
   let face=zh-serif+latin-serif
   set document(title:meta.title,author:names)
-  set page(paper:"a4",margin:(x:31.7mm,top:25.4mm,bottom:25mm),header:none,footer-descent:0pt,
+  set page(paper:"a4",margin:(x:31.7mm,top:25.4mm,bottom:25mm),header:none,footer-descent:15pt,
     footer:context align(center,text(font:latin-serif,size:12pt,counter(page).display("1"))))
   set text(font:face,size:10.5pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
   set par(leading:11.5pt,spacing:11.5pt,first-line-indent:(amount:2em,all:true),justify:true)

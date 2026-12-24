@@ -4,7 +4,10 @@
     "zh": "英属哥伦比亚大学奥肯那根校区学位论文",
     "en": "University of British Columbia Okanagan Graduate Thesis"
   },
-  "description": {"zh": "适用于英属哥伦比亚大学奥肯那根校区硕士和博士学位论文。","en": "For master’s theses and doctoral dissertations at the University of British Columbia’s Okanagan campus."},
+  "description": {
+    "zh": "适用于英属哥伦比亚大学奥肯那根校区硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at the University of British Columbia’s Okanagan campus."
+  },
   "class": "thesis",
   "category": "thesis",
   "lang": "en-CA",
@@ -19,14 +22,17 @@
       "label": {
         "zh": "完整学位名称",
         "en": "Full official degree title"
-      }
+      },
+      "setup": true
     },
     "degree_program": {
       "type": "string",
       "label": {
-        "zh": "学生记录课程名称（不用院系字样；可依法省略）",
+        "zh": "学生记录课程名称",
         "en": "Graduate program (omit for eligible degrees)"
-      }
+      },
+      "setup": true,
+      "description": "Graduate program (omit for eligible degrees)"
     },
     "interdisciplinary_disciplines": {
       "type": "string",
@@ -40,7 +46,8 @@
       "label": {
         "zh": "送审或终稿实际提交英文年月",
         "en": "Month and year of examination or final submission"
-      }
+      },
+      "setup": true
     },
     "doctoral": {
       "type": "boolean",
@@ -48,15 +55,17 @@
         "zh": "博士论文委员会格式",
         "en": "Doctoral dissertation committee format"
       },
-      "default": false
+      "default": false,
+      "setup": true
     },
     "no_genai": {
       "type": "boolean",
       "label": {
-        "zh": "作者确认研究和写作均没有刻意使用生成式 AI",
+        "zh": "未使用生成式 AI",
         "en": "Author confirms no deliberate generative AI use"
       },
-      "default": false
+      "default": false,
+      "description": "Author confirms no deliberate generative AI use"
     },
     "binding": {
       "type": "boolean",
@@ -64,7 +73,8 @@
         "zh": "装订用左边距 1.25 英寸",
         "en": "Binding left margin 1.25 inches"
       },
-      "default": false
+      "default": false,
+      "setup": true
     },
     "double_spacing": {
       "type": "boolean",
@@ -72,7 +82,8 @@
       "label": {
         "zh": "正文双倍行距",
         "en": "Double body spacing"
-      }
+      },
+      "setup": true
     }
   },
   "review": {

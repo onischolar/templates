@@ -3,19 +3,8 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
-  let units-raw = meta.at("affiliations", default: ()).map(x =>
-    if repr(x).starts-with("\"") { x } else { x.name })
-  let expand(u) = {
-    if u == "" { () }
-    else if u in units-raw { (u,) }
-    else {
-      let k = units-raw.sorted(key: x => 0 - x.len()).find(x => u.starts-with(x + ", "))
-      if k == none { u.split(regex(";\\s*")).filter(x => x != "") }
-      else { (k,) + expand(u.slice(k.len() + 2)) }
-    }
-  }
-  let affiliations(a) = expand(a.at("affiliation", default: "")).dedup()
-  let units = authors.map(affiliations).flatten().dedup()
+  let affiliations(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup()
+  let units=authors.map(affiliations).flatten().dedup()
   let n(u) = str(units.position(x => x == u) + 1)
   let contacts = authors.filter(a => a.at("corresponding", default: false))
   let calls = if meta.is_blind { [] } else {
@@ -54,7 +43,7 @@
   show table: set text(size: 11pt)
   show figure.where(kind: image): f => {
     show regex("\\([a-z]\\)"): token => upper(token.text)
-    block(breakable: false, f)
+    f
   }
   set table(inset: (x: 3pt, y: 3pt))
   show regex("[!-~]{53,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
@@ -78,7 +67,7 @@
     slots.at("main-figures", default: [])
     slots.at("main-tables", default: [])
   }
-  if slots.bib_entries.len() > 0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     pagebreak(weak: true)
     block(sticky: true, below: 10pt, text(size: 17.2pt, weight: "bold")[References and Notes])
     render-bib(slots.bibliography, size: 12pt, leading: 9.7pt, entry-spacing: 10pt)

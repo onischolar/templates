@@ -30,7 +30,7 @@
   let form(rows)={
     set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
     grid(columns:(40mm,1fr),row-gutter:13pt,align:left+horizon,
-      ..rows.map(((k,b))=>(text(k,font:zh-fangsong,size:16pt),block(width:100%,inset:(bottom:3pt),stroke:(bottom:.45pt),text([#b],font:latin-serif+zh-fangsong,size:16pt)))).flatten())
+      ..rows.map(((k,b))=>(text(k,font:zh-fangsong,size:16pt),block(width:100%,inset:(bottom:3pt),stroke:(bottom:.45pt),text([#b],font:zh-fangsong,size:16pt)))).flatten())
   }
   let contents-cover(inner:false)={
     let margin=(top:26mm,bottom:22mm,x:26mm)
@@ -64,7 +64,7 @@
   set heading(numbering:chapter)
   show heading: it=>{
     let n=it.level
-    set text(font:if eng{latin-serif+zh-sans}else{zh-sans+latin-serif},weight:"bold",size:16pt)
+    set text(font:if eng{zh-strong}else{zh-sans+latin-serif},weight:"bold",size:16pt)
     set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
     align(if n==1 and it.numbering==none{center}else{left},block(above:if n==1{10pt}else{8pt},below:9pt,sticky:true,it))
   }
@@ -96,19 +96,19 @@
   new();counter(heading).update(0)
   set figure.caption(separator:h(1em))
   show figure.caption:set align(center)
-  show figure.caption:set text(font:if ug{latin-serif+zh-sans}else{face},weight:if ug{"bold"}else{"regular"},size:10.5pt)
+  show figure.caption:set text(font:if ug{zh-strong}else{face},weight:if ug{"bold"}else{"regular"},size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table): f=>{
-    show figure.caption:set text(font:latin-serif+zh-sans)
+    show figure.caption:set text(font:zh-strong)
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=it.columns.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([#(if eng{[Table]}else{[表]}) #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt)
+          cen([#(if eng{[Table]}else{[表]}) #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt);v(4pt)
         })
         table(columns:it.columns,align:it.align,table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -164,8 +164,15 @@
  }
   }
   if "appendix" in slots{
- let xs=nodes(slots.appendix)
- if not xs.any(root){series((heading([]),)+xs,appendix:true)}else{series(xs,appendix:true)}
+ let original=nodes(slots.appendix)
+ let first=original.position(root)
+ let xs=if first==none{(heading(depth:1,[]),)+original}else{
+   let prefix=original.slice(0,first)
+   let anchor=prefix.last(default:none)
+   let anchored=anchor!=none and anchor.func()==(context {}).func()
+   (if anchored{(anchor,)}else{()})+(original.at(first),)+(if anchored{prefix.slice(0,-1)}else{prefix})+original.slice(first+1)
+ }
+ series(xs,appendix:true)
   }
   if not anonymous and "acknowledgements" in slots{title(if eng{[Acknowledgements]}else{[致谢]},slots.acknowledgements)}
 }

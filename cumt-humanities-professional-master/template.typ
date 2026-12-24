@@ -12,7 +12,7 @@
   let sheet=(paper:"a4",margin:(left:31.7mm,right:31.7mm,top:25.4mm,bottom:25.4mm))
   let cn(n)=numbering("一",n)
   let chapter(..xs)=if xs.pos().len()==1{[第#cn(xs.pos().first())章]}else{numbering("1.1",..xs.pos())}
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and (x.fields().at("level",default:auto)==1 or (x.fields().at("level",default:auto)==auto and x.fields().at("depth",default:1)==1))
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let cen(body,n:12pt,font:face,w:"regular")=align(center,{
     set par(first-line-indent:0pt,spacing:0pt,leading:5pt,justify:false)
@@ -180,7 +180,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #split-caption(f.caption.body).first()（续）],n:10.5pt)
+          block(inset:(bottom:5pt),cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #split-caption(f.caption.body).first()（续）],n:10.5pt))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -230,7 +230,13 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},appendix:true)
+    let first=xs.position(root)
+    if first==none{series((heading([]),)+xs,appendix:true)}
+    else{
+      let prefix=xs.slice(0,first)
+      if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+      series((xs.at(first),)+prefix+xs.slice(first+1),appendix:true)
+    }
   }
   if blind or "biography" in slots or "publications" in slots{
     section([作者简介],toc-key:"bio",if blind{"*"}else{[#slots.at("biography",default:[])#slots.at("publications",default:[])]})

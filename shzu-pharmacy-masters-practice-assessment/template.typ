@@ -48,10 +48,16 @@
    ([学    号：],p("student_id")),([姓    名：],ns.join("、")),([专业学位名称：],p("degree_name")),([专业学位领域：],p("degree_field")),
    ([校内导师：],p("internal_supervisor")),([校外导师：],p("external_supervisor")),([所在学院：],p("college")),([填表时间：],p("report_date"))
   )
-  for (i,row) in fields.enumerate(){
-   grid(columns:(158pt,200pt),inset:0pt,align:(center+top,left+top),gutter:8pt,tx(16pt,row.first(),bold:true),
-    block(width:100%,inset:(bottom:3pt),stroke:(bottom:0.8pt),above:0pt,below:0pt,tx(16pt,if row.last()==""{[ ]}else{row.last()})))
-   if i < 7{v(10pt)}
+  let info(w,g)={
+    for (i,row) in fields.enumerate(){
+      grid(columns:(if w==200pt{158pt}else{140pt},w),inset:0pt,align:(center+top,left+top),gutter:8pt,tx(16pt,row.first(),bold:true),
+        block(width:100%,inset:(bottom:3pt),stroke:(bottom:0.8pt),above:0pt,below:0pt,tx(16pt,if row.last()==""{[ ]}else{row.last()})))
+      if i < 7{v(g)}
+    }
+  }
+  context{
+    let normal=measure(block(width:415.27pt,info(200pt,10pt))).height
+    if normal<=400pt{info(200pt,10pt)}else{info(267pt,7pt)}
   }
   v(0.6fr)
   align(center,tx(16pt,[石河子大学研究生院制],bold:true))
@@ -86,9 +92,10 @@
   #align(right,dated)
  ],stroke:(left:0.5pt,right:0.5pt,bottom:0.5pt))
  item([学院意见：],opinion("college-opinion"),36pt,signature:sign([负责人签名（公章）：]),stroke:(left:0.5pt,right:0.5pt,bottom:0.5pt))
- if s("bib_entries")!=[] and s("bib_entries").len()>0{
+ if slots.at("bibliography",default:none) not in (none,[],[ ]){
   block(sticky:true,[参考文献])
-  oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:10pt,entry-spacing:10pt)
+  slots.at("bib_manual", default: none)
+  if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:10pt,entry-spacing:10pt)}
  }
  s("appendix")
 }

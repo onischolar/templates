@@ -1,0 +1,148 @@
+{
+  "id": "njit-dissertation-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "新泽西理工学院博士／硕士学位论文",
+    "en": "NJIT Dissertation & Thesis"
+  },
+  "description": {
+    "zh": "适用于新泽西理工学院博士及硕士学位论文。OniScholar 非官方模板。",
+    "en": "For doctoral dissertations and master’s theses at New Jersey Institute of Technology. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "NJIT Office of Graduate Studies MS Theses and PhD Dissertations",
+    "url": "https://www.njit.edu/graduatestudies/thesis.php"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "default": "dissertation",
+      "options": [
+        "dissertation",
+        "thesis"
+      ],
+      "optionLabels": {
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        },
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Full official degree from the NJIT title pages guide.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Use the official program line from the NJIT title pages guide.",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Enter the NJIT official graduation month (January, May or August) and year.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Used for doctoral dissertations only."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "One member per line as name | role | title and affiliation. Signature and date lines remain blank."
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Major as stated in your NJIT Biographical Sketch (the cover department is a separate field)."
+    },
+    "education": {
+      "type": "string",
+      "label": {
+        "zh": "学历",
+        "en": "Education"
+      },
+      "description": "Degrees, institutions, locations and years, most recent first."
+    },
+    "birth_date": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期",
+        "en": "Birth date"
+      },
+      "description": "Only if appropriate for your biographical sketch."
+    },
+    "birth_place": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Birthplace"
+      },
+      "description": "Only if appropriate for your biographical sketch."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-bio",
+    "publications",
+    "dedication",
+    "acknowledgements",
+    "ai-disclosure",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "education",
+      "major",
+      "birth_date",
+      "birth_place"
+    ],
+    "privateSlots": [
+      "author-bio",
+      "publications",
+      "dedication",
+      "acknowledgements",
+      "ai-disclosure",
+      "funding"
+    ]
+  }
+}

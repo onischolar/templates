@@ -147,9 +147,9 @@
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>a.location().page() and a.numbering!=none{
+        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>a.location().page() and a.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           align(left,text([续表],font:serif,size:10.5pt))
-        })
+        })})
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.3pt),..h.children,table.hline(stroke:.7pt)),
           ..t.children.slice(1),table.hline(stroke:1.3pt))
       }else{t}
@@ -208,7 +208,14 @@
   }
   if "appendix" in slots{
     let xs=list(slots.appendix)
-    render-body(if xs.any(chapter){xs}else{(heading([]),)+xs},appendix:true)
+    let k=xs.position(chapter)
+    if k==none{render-body((heading(depth:1,[]),)+xs,appendix:true)}
+    else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      let adjusted=xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1)
+      render-body(adjusted,appendix:true)
+    }
   }
   if not blind and "publications" in slots{section([攻读学位期间发表的学术论文及取得的科研成果],slots.publications)}
   if not blind and "acknowledgements" in slots{section([致谢],slots.acknowledgements)}

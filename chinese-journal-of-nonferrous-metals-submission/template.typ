@@ -6,11 +6,11 @@
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let records=meta.at("affiliations",default:())
-  let units-of(a)=a.at("affiliation",default:"").split(regex("[；;\n]")).filter(x=>x!="").dedup()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()
   let units=authors.map(units-of).flatten().dedup()
   let cn=latin-serif+zh-serif
   let sans=zh-sans
-  let kai=latin-serif+zh-kai
+  let kai=zh-kai
   let paper=(paper:"a4",margin:30mm,header:none,footer:none)
   let p(x,n:10.5pt,f:cn,w:"regular",a:left,l:3pt,keep:false)=block(width:100%,sticky:keep,{
     set text(font:f,size:n,weight:w,top-edge:1em,bottom-edge:0pt)
@@ -31,8 +31,8 @@
   let cn-name(n)={let match=n.match(regex("^\\p{Han}{2}$"));if match==none{n}else{n.clusters().join("　　")}}
   let en-unit(u)={
     let reg=records.find(x=>not repr(x).starts-with("\"") and x.name==u and x.at("name_en",default:"")!="")
-    let au=authors.find(x=>units-of(x)==(u,) and x.at("affiliation_en",default:"")!="")
-    if reg!=none{reg.name_en}else if au!=none{au.affiliation_en}else{""}
+    let au=authors.map(a=>a.at("affiliation_list",default:()).filter(x=>x.name==u).map(x=>x.at("name_en",default:"")).find(x=>x!="")).find(x=>x not in (none,""))
+    if reg!=none{reg.name_en}else if au!=none{au}else{""}
   }
   let person-data(en:false)={
     let names=authors.map(a=>{
@@ -130,14 +130,14 @@
   show raw.where(block:true):oni-raw-block
   slots.body
   if not blind and s("acknowledgements")!=[]{v(12.5pt);p([致谢],f:kai,keep:true);{set text(font:kai);s("acknowledgements")}}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[],[ ]){
     v(10pt);p([参考文献],f:sans,w:"bold",keep:true)
     let data=g("reference_translation").split("\n").map(x=>x.split("｜")).filter(x=>x.len()==2)
-    references(slots.bib_entries.map(e=>{
+    {slots.at("bib_manual",default:none);if slots.bib_entries.len()>0{references(slots.bib_entries.map(e=>{
       let q=data.find(x=>x.first()==e.key)
       if e.lang!="en" and q!=none and q.last()!=""{e.insert("body",[#e.body#linebreak()#text(font:latin-serif,q.last())])}
       e
-    }),2pt)
+    }),2pt)}}
   }
   if s("appendix")!=[]{v(10pt);p([附录],f:sans,w:"bold",keep:true);s("appendix")}
   let en=g("title_en")

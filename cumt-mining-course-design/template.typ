@@ -2,6 +2,8 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+
+  // Put the lower rule on the header row so it repeats with the header.
   let named=not meta.is_blind
   let names=if named{meta.authors.map(a=>a.name)}else{()}
   let g(k)=meta.at(k,default:"")
@@ -84,7 +86,7 @@
       }
       slots.body
     }
-    if slots.at("bib_entries",default:()).len()>0{pagebreak(weak:true);heading(numbering:none)[参考文献];render-bib(slots.bibliography, size:12pt,leading:10pt,entry-spacing:10pt)}
+    if slots.at("bibliography",default:none) not in (none,[],[ ]){pagebreak(weak:true);heading(numbering:none)[参考文献];render-bib(slots.bibliography, size:12pt,leading:10pt,entry-spacing:10pt)}
     if s("reflection")!=none{pagebreak(weak:true);heading(numbering:none)[心得体会];slots.reflection}
     if s("appendix")!=none{pagebreak(weak:true);heading(numbering:none)[附　录];slots.appendix}
   }

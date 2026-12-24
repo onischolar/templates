@@ -90,7 +90,7 @@
   }
   if has("conclusion"){anchored([Conclusions],s("conclusion"))}
   if has("recommendations"){anchored([Suggestions for Future Research],s("recommendations"))}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     anchored([References],render-bib(s("bibliography"),size:12pt,leading:pitch,entry-spacing:pitch))
   }
   if has("appendix"){

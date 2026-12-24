@@ -9,22 +9,31 @@
   let zh=(..latin-serif,..zh-serif)
   let fangsong=(..latin-serif,..zh-fangsong)
   let ens=latin-serif
+  // The author editor exposes the structured affiliation list.  Number and
+  // deduplicate its true names; legacy explicitly supplied rows are fallback only.
   let unit-rows=pv("author_units").split("\n")
+  let all-units=aa.map(a=>a.at("affiliation_list",default:())).flatten()
   let rows=aa.enumerate().map(((i,a))=>{
+    let actual=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(x=>x not in ("",none)).dedup()
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    if actual.len()>0{actual}else if v!=""{v.split("｜").filter(s=>s!="").dedup()}else{()}
   })
   let units=rows.flatten().dedup()
   let en-auth=pv("authors_en").split("\n")
   let en-units=pv("units_en").split("\n")
+  let legacy-units=unit-rows.map(v=>v.split("｜").filter(x=>x!="")).flatten().dedup()
+  let translated(u,i)={
+    let actual=all-units.find(x=>x.at("name",default:"")==u and x.at("name_en",default:"") not in (none,""))
+    if actual!=none{actual.name_en}else if legacy-units.len()==0{en-units.at(i,default:"")}else if u in legacy-units{en-units.at(legacy-units.position(x=>x==u),default:"")}else{""}
+  }
   let people(en:false)=aa.enumerate().map(((i,a))=>{
-    let n=if en{en-auth.at(i,default:"")}else{a.name}
+    let n=if en{let n=a.at("name_en",default:"");if n not in ("",none){n}else{en-auth.at(i,default:"")}}else{a.name}
     let ids=rows.at(i).map(r=>str(units.position(x=>x==r)+1)).join(",")
     if n!=""{[ #n#if ids!="" and units.len()>1{super(ids)} ]}else{[]}
   }).filter(x=>x!=[]).join(if en{[, ]}else{[，]})
   let affiliations(en:false)={
     let data=units.enumerate().map(((i,u))=>{
-      let v=if en{en-units.at(i,default:"")}else{u}
+      let v=if en{translated(u,i)}else{u}
       if v==""{[]}else if units.len()>1{[#(i + 1). #v]}else{[#v]}
     }).filter(x=>x!=[])
     if data.len()>0{[(#data.join(if en{[; ]}else{[；]}))]}else{[]}
@@ -50,8 +59,8 @@
   }
   let english={
     if g("title_en")!=""{v(10pt);row(g("title_en"),size:16pt,step:21pt,font:ens,w:"bold",centred:true)}
-    if pv("authors_en")!=""{row(people(en:true),size:10.5pt,step:14.5pt,font:ens,centred:true)}
-    if pv("units_en")!=""{row(affiliations(en:true),size:10.5pt,step:15.6pt,font:ens,centred:true,after:15.6pt)}
+    if people(en:true)!=[]{row(people(en:true),size:10.5pt,step:14.5pt,font:ens,centred:true)}
+    if affiliations(en:true)!=[]{row(affiliations(en:true),size:10.5pt,step:15.6pt,font:ens,centred:true,after:15.6pt)}
     if has("abstract-en"){field([Abstract: ],slots.at("abstract-en"),size:10.5pt,step:15pt,font:ens,head:ens)}
     if meta.keywords_en_list.len()>0{field([Key words: ],meta.keywords_en_list.join("; "),size:10.5pt,step:15pt,font:ens,head:ens)}
   }
@@ -111,17 +120,12 @@
     let tr=g("reference_translation").split("\n").map(x=>x.split("｜")).filter(x=>x.len()==2)
     let body=slots.bibliography
     if tr.len()>0 and bb.len()>0{
-      let ps=if body.func()==[].func(){body.children}else{(body,)}
-      let mode=("plain","grid","hanging").find(m=>ps.contains(oni-bib-default(mode:m,entries:bb)))
-      if mode!=none{
-        let i=ps.position(x=>x==oni-bib-default(mode:mode,entries:bb))
         let translated=bb.map(e=>{
           let pair=tr.find(k=>k.first()==e.key)
           if e.lang=="zh" and pair!=none{e.insert("body",[#e.body#linebreak()#text(pair.last(),font:ens)])}
           e
         })
-        body=ps.slice(0,i).join()+oni-bib-default(mode:mode,entries:translated)+ps.slice(i+1).join()
-      }
+      body=slots.at("bib_manual", default: none)+oni-bib-default(mode:"grid",entries:translated)
     }
     render-bib(body,size:9pt,leading:4.5pt,entry-spacing:4.5pt)
   }

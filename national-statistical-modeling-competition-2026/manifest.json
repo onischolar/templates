@@ -1,17 +1,58 @@
 {
   "id": "national-statistical-modeling-competition-2026",
-  "name": {"zh": "全国大学生统计建模大赛参赛论文", "en": "National Collegiate Statistical Modeling Competition paper"},
-  "description": {"zh": "适用于全国大学生统计建模大赛本科组和研究生组的完整参赛论文与匿名评审稿。", "en": "For named and anonymous National Collegiate Statistical Modeling Competition papers in both undergraduate and graduate divisions."},
+  "name": {
+    "zh": "全国大学生统计建模大赛参赛论文",
+    "en": "National Collegiate Statistical Modeling Competition paper"
+  },
+  "description": {
+    "zh": "适用于全国大学生统计建模大赛本科组和研究生组的完整参赛论文与匿名评审稿。",
+    "en": "For named and anonymous National Collegiate Statistical Modeling Competition papers in both undergraduate and graduate divisions."
+  },
   "class": "article",
   "category": "coursework",
   "citationStyle": "gb-t-7714-2015-numeric",
   "lang": "zh-CN",
-  "reference": {"label": "中国统计教育学会第十二届大赛通知及附件5（排版格式和示例）", "url": "https://www.cmathc.org.cn/tjjmds/news/412.html"},
-  "params": {
-    "entry_code": {"type":"string","label":{"zh":"竞赛系统提供的作品编号（只印于具名封面）","en":"Official entry number (named cover only)"}},
-    "competition_school": {"type":"string","label":{"zh":"参赛学校全称","en":"Name of participating institution"}},
-    "advisers": {"type":"string","label":{"zh":"指导老师姓名（多名用顿号分隔）","en":"Adviser names"}}
+  "reference": {
+    "label": "中国统计教育学会第十二届大赛通知及附件5（排版格式和示例）",
+    "url": "https://www.cmathc.org.cn/tjjmds/news/412.html"
   },
-  "review": {"privateFields":["entry_code","competition_school","advisers"],"privateSlots":[]},
-  "slotOrder": ["abstract","body","bibliography","appendix","acknowledgements"]
+  "params": {
+    "entry_code": {
+      "type": "string",
+      "label": {
+        "zh": "竞赛系统提供的作品编号",
+        "en": "Official entry number (named cover only)"
+      },
+      "description": "竞赛系统提供的作品编号（只印于具名封面）"
+    },
+    "competition_school": {
+      "type": "string",
+      "label": {
+        "zh": "参赛学校全称",
+        "en": "Name of participating institution"
+      }
+    },
+    "advisers": {
+      "type": "string",
+      "label": {
+        "zh": "指导老师姓名（多名用顿号分隔）",
+        "en": "Adviser names"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "entry_code",
+      "competition_school",
+      "advisers"
+    ],
+    "privateSlots": []
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
 }

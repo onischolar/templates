@@ -65,11 +65,12 @@
     },
     "review_pdf": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "亲签审查意见或评议表原件 PDF（匿名稿不使用）",
-        "en": "Upload the signed review-page PDF (not used when anonymous)"
-      }
+        "zh": "评议 PDF",
+        "en": "signed review-page PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "亲签审查意见或评议表原件 PDF（匿名稿不使用）"
     },
     "level": {
       "type": "string",
@@ -82,6 +83,16 @@
       "label": {
         "zh": "学历层次",
         "en": "Degree level"
+      },
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
       }
     },
     "kind": {
@@ -95,6 +106,16 @@
       "label": {
         "zh": "学位类型",
         "en": "Degree type"
+      },
+      "optionLabels": {
+        "academic": {
+          "zh": "学术学位",
+          "en": "Academic degree"
+        },
+        "professional": {
+          "zh": "专业学位",
+          "en": "Professional degree"
+        }
       }
     }
   },

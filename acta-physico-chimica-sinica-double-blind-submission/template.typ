@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:), slots:(:))={
   show:oni-academic-defaults
@@ -18,7 +19,7 @@
     }
   }
   let enunits=get("affiliations_en").split(regex("[;；]")).filter(a=>a!="")
-  let units=people.map(a=>units-of(a.at("affiliation",default:""))).flatten().dedup()
+  let units=people.map(a=>a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()).flatten().dedup()
   let email-name=get("corresponding").split(regex("[;；]"))
   let para-gap=9pt
   let mid(it,font:ft,bold:false)=align(center,block(width:100%,{
@@ -31,16 +32,30 @@
     [#strong(key) #it]
   })
   let author-panel(english:false)={
+    let ou=if english {
+      units.enumerate().map(((i,u))=>{
+        let translated=people.map(a=>a.at("affiliation_list",default:())
+          .filter(x=>x.name==u).map(x=>x.at("name_en",default:""))
+          .find(x=>x!="")).find(x=>x not in (none,""))
+        if translated==none {enunits.at(i,default:"")} else {translated}
+      })
+    } else {units}
     let keys=if english{people.filter(a=>a.at("name_en",default:"")!="")}else{people}
     if keys.len()>0{
       mid(keys.map(a=>{
-        let no=units-of(a.at("affiliation",default:"")).dedup().map(u=>str(units.position(k=>k==u)+1))
+        let no=a.at("affiliation_list",default:()).map(u=>u.name)
+          .filter(u=>u!="" and u in units).dedup()
+          .map(u=>units.position(k=>k==u))
+          .filter(i=>ou.at(i,default:"")!="").map(i=>str(i+1))
         let marked=a.name in email-name
         [#if english{a.name_en}else{a.name}#if no.len()>0 or marked{super(no.join(",")+(if marked{"*"}else{""}))}]
       }).join(", "),font:if english{latin-serif}else{ft})
     }
-    let ou=if english{enunits}else{units}
-    if ou.len()>0{mid(ou.enumerate().map(((i,u))=>[#super(str(i+1))#u]).join([； ]),font:if english{latin-serif}else{ft})}
+    let lines=ou.enumerate().filter(((i,u))=>u!="")
+    if lines.len()>0 {
+      mid(lines.map(((i,u))=>[#super(str(i+1))#u]).join([； ]),
+        font:if english{latin-serif}else{ft})
+    }
   }
   set page(paper:"a4",margin:(x:20mm,y:25.4mm))
   set document(title:meta.title,author:people.map(a=>a.name))
@@ -76,10 +91,12 @@
       if attrs{author-panel(english:b)}
     }
   }
-  if part=="author" and not meta.is_blind{
-    titles(attrs:true)
-    for (k,v) in private-info{labeled(k,v)}
-    if s("author-contributions")!=[]{labeled([Author Contributions:],s("author-contributions"))}
+  if part=="author"{
+    titles(attrs:not meta.is_blind)
+    if not meta.is_blind{
+      for (k,v) in private-info{labeled(k,v)}
+      if s("author-contributions")!=[]{labeled([Author Contributions:],s("author-contributions"))}
+    }
   }else{
     if part=="supporting"{mid([Supporting Information],bold:true);titles(attrs:people.len()>0)}
     else{titles(attrs:people.len()>0)}
@@ -112,8 +129,9 @@
       if s("author-contributions")!=[]{labeled([Author Contributions:],s("author-contributions"))}
     }
     if s("supporting-note")!=[]{labeled([Supporting Information:],s("supporting-note"))}
-    if slots.bib_entries.len()>0{
+    if slots.bibliography not in (none,[],[ ]){
       heading(numbering:none,labels.references)
+      {slots.at("bib_manual", default: none)}
       for e in slots.bib_entries{
         block(width:100%,breakable:true,{
           set par(first-line-indent:0pt,justify:false)

@@ -9,6 +9,8 @@
   set columns(gutter: .17in)
   set text(font: latin-serif, size: 9pt, lang: "en", top-edge: 9pt, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 1em, all: false), justify: true, leading: 1pt, spacing: 0pt)
+  show figure.where(kind: "algorithm"): set par(spacing: 4pt)
+  show figure.where(kind: "algorithm"): set block(above: 4pt, below: 4pt)
   set heading(numbering: "1.1.1")
   show heading: set block(sticky: true, above: 8pt, below: 4pt)
   show heading: set text(font: latin-sans, size: 9pt, weight: "bold")
@@ -82,9 +84,9 @@
       v(4pt)
       set list(indent: 0pt, body-indent: 3pt, spacing: 3pt)
       for a in authors {
-        let affiliation = a.at("affiliation", default: "")
+        let affiliation = a.at("affiliation_list", default: ()).map(u => if u.at("name_en", default: "") != "" { u.name_en } else { u.name }).join("; ")
         let mail = a.at("email", default: "")
-        list.item([#a.name#if affiliation != "" [ is with #affiliation.]#if mail != "" [ E-mail: #link("mailto:" + mail, mail).]])
+        list.item([#a.name#if affiliation not in ("",none) [ is with #affiliation.]#if mail != "" [ E-mail: #link("mailto:" + mail, mail).]])
       }
       v(4pt)
       [Manuscript received DD MMM. YYYY; accepted DD MMM. YYYY. Date of Publication DD MMM. YYYY; date of current version DD MMM. YYYY.]
@@ -115,7 +117,7 @@
     label("acknowledgements", [Acknowledgments])
     label("author-contributions", [Author Contributions])
   }
-  if slots.bib_entries.len() > 0 {
+  if slots.bibliography not in (none,[],[ ]) {
     heading(numbering: none, outlined: false)[References]
     render-bib(slots.bibliography, size: 8pt, leading: 1.5pt, entry-spacing: 2pt)
   }

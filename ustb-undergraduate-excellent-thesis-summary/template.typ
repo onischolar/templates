@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -54,9 +55,14 @@
    block(above:0pt,below:0pt,[#t([Key words:],font:latin-serif,b:true) #meta.keywords_en_list.join("; ")])
   }
  }
- if slots.bib_entries.len()>0 {
+ if slots.bibliography not in (none,[],[ ]) {
   block(sticky:true,[参考文献])
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:9.75pt,entry-spacing:9.75pt)
+  {
+    slots.at("bib_manual", default: none)
+    if slots.bib_entries.len()>0 {
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:9.75pt,entry-spacing:9.75pt)
+    }
+  }
  }
  if "appendix" in slots {slots.appendix}
 }

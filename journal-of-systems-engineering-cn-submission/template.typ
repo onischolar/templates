@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))=context{
   let blind=meta.is_blind
@@ -5,12 +6,9 @@
   let s(k)=slots.at(k,default:[])
   let g(k)=meta.at(k,default:"")
   let p(k)=if blind{""}else{g(k)}
-  let face=zh-serif
-  let serif=latin-serif
-  let hei=latin-sans.slice(0,-2)+zh-sans
-  let kai=zh-kai
+  let face=zh-serif;let serif=latin-serif;let hei=latin-sans.slice(0,-2)+zh-sans;let kai=zh-kai
   let wide=155mm
-  let units(a,k)=a.at(k,default:"").split(regex("[;；]")).filter(x=>x!="")
+  let units(a,k)=a.affiliation_list.filter(u=>u.name!="").map(u=>if k=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let uni=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let middle(c,font:face,fs:9pt,weight:"regular",lead:7pt)=block(width:100%,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -124,22 +122,30 @@
     let bil=f.caption!=none and parts.len()==2 and parts.first().func()==table
     show block.where(above:.35em):it=>if not bil or it.body.func()==align{it}
     show table:t=>{
-
       let hd=t.children.at(0,default:none)
       if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let cont=table.cell(colspan:hd.children.len(),inset:0pt,context if f.caption!=none and here().page()>f.location().page(){
-          middle([表 #f.caption.counter.display(f.caption.numbering)（续） #f.caption.body],font:hei)
+        let token=("jse-table",f.location());let first-page()={let hit=query(metadata).find(x=>x.value==token);if hit==none{here().page()}else{hit.location().page()}}
+        let cont=table.cell(colspan:hd.children.len(),inset:0pt,context {
+          metadata(token);let anchor=query(metadata).find(x=>x.value==token)
+          if f.caption!=none and anchor!=none and here().page()>anchor.location().page(){
+            block(inset:(bottom:5pt),middle([表 #numbering(f.caption.numbering,..f.caption.counter.at(f.location()))（续） #f.caption.body],font:hei))
+          }
         })
-        let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()==f.location().page(){
+        let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()==first-page(){
           show block.where(above:.35em):it=>if it.body.func()!=align{
-            context middle([Tab. #f.caption.counter.display(f.caption.numbering) #it.body],font:serif,fs:7.5pt,lead:5pt)
+            context middle([Tab. #numbering(f.caption.numbering,..f.caption.counter.at(f.location())) #it.body],font:serif,fs:7.5pt,lead:5pt)
           }
           parts.last()
         })}else{table.cell(colspan:hd.children.len(),inset:0pt,[])}
         table(columns:t.columns,table.header(trans,cont,table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
       }else{t}
     }
-    f
+    context if f.placement==none and measure(f.body,width:300pt).height>210pt{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        {show block:set block(breakable:true);f.body}
+      })
+    }else{f}
   }
   set math.equation(numbering:"(1)",supplement:[式],number-align:right)
   show footnote.entry:set text(size:7.5pt,font:face)
@@ -156,8 +162,9 @@
   set page(columns:2)
   slots.body
   if not blind and s("acknowledgements")!=[]{middle([致谢],font:hei,fs:14pt,weight:"bold");s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading([参考文献],numbering:none)
+    render-bib(slots.at("bib_manual",default:none), size:9pt, leading:5pt, entry-spacing:5pt, hanging-indent:6.3mm)
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:5pt,{
         set text(font:face,size:9pt,top-edge:1em,bottom-edge:0pt)

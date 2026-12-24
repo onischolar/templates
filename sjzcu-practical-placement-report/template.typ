@@ -79,7 +79,7 @@
   pagebreak(weak:true)
   align(center,text(size:18pt,font:cn,weight:"bold",meta.title))
   slots.body
-  if slots.at("bib_entries",default:()).len() > 0 and "bibliography" in slots {
+  if slots.bibliography not in (none,[],[ ]) and "bibliography" in slots {
     heading(numbering:none,outlined:false)[参考文献]
     render-bib(slots.bibliography,size:10.5pt,leading:4.5pt,entry-spacing:4.5pt)
   }

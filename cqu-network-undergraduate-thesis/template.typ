@@ -7,7 +7,7 @@
   let ns=if b{()}else{meta.authors.map(a=>a.name)}
   let face=latin-serif+zh-serif
   let hei=latin-sans+zh-sans
-  let kai=latin-serif+zh-kai
+  let kai=zh-kai
   let geo=(paper:"a4",margin:(top:25mm,bottom:25mm,left:30mm,right:25mm))
   let new()=pagebreak(weak:true)
   let parts(x)=if x.func()==[].func(){x.children}else{(x,)}
@@ -91,7 +91,7 @@
   set math.equation(numbering:"(1)",supplement:[式],number-align:right)
   slots.body
   let sec(t,x)={new();heading(t,numbering:none);x}
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:12.5pt,entry-spacing:12.5pt))
   }
   if "appendix" in slots{

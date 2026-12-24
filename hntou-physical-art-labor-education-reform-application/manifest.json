@@ -1,0 +1,110 @@
+{
+  "id": "hntou-physical-art-labor-education-reform-application",
+  "name": {
+    "zh": "海南热带海洋学院体美劳教育教学改革研究与实践项目申报书",
+    "en": "Hainan Tropical Ocean University Physical, Arts and Labor Education Reform Application"
+  },
+  "description": {
+    "zh": "适用于海南热带海洋学院体美劳教育教学改革研究与实践项目申报书。",
+    "en": "For Hainan Tropical Ocean University physical, arts and labor education reform research and practice applications."
+  },
+  "lang": "zh-CN",
+  "category": "report",
+  "class": "article",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "海南热带海洋学院2027年度教改通知附件6",
+    "url": "https://jwc.hntou.edu.cn/jwtz/202612/t20261201_108094.html"
+  },
+  "params": {
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "负责人联系电话"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "申请日期"
+      },
+      "setup": true
+    },
+    "applicant_data": {
+      "type": "string",
+      "label": {
+        "zh": "负责人信息",
+        "en": "Lead details"
+      },
+      "description": "负责人出生年月｜性别｜民族｜最高学历｜职称｜职务"
+    },
+    "peer_data": {
+      "type": "string",
+      "label": {
+        "zh": "成员信息",
+        "en": "Team member details"
+      },
+      "description": "按组员顺序填写职称｜承担任务，各人间用中文分号"
+    },
+    "amount": {
+      "type": "string",
+      "label": {
+        "zh": "预算合计金额（元）"
+      }
+    },
+    "budget_rows": {
+      "type": "string",
+      "label": {
+        "zh": "预算明细",
+        "en": "Budget breakdown"
+      },
+      "description": "按附表各科目的原顺序填写金额｜测算依据及用途，行之间用中文分号"
+    },
+    "project_kind": {
+      "type": "string",
+      "default": "reform",
+      "label": {
+        "zh": "项目类别"
+      },
+      "options": [
+        "reform",
+        "practice"
+      ],
+      "optionLabels": {
+        "reform": {
+          "zh": "教学改革类",
+          "en": "Teaching reform"
+        },
+        "practice": {
+          "zh": "实践研究类",
+          "en": "Practice-Based Research"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "teaching-cv",
+    "research-cv",
+    "project-summary",
+    "body",
+    "innovation",
+    "schedule",
+    "education-effects",
+    "deliverables",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "phone",
+      "date",
+      "applicant_data",
+      "peer_data"
+    ],
+    "privateSlots": [
+      "teaching-cv",
+      "research-cv"
+    ]
+  }
+}

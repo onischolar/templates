@@ -85,8 +85,9 @@
     ]),advance:15pt)
   }
   flow(slots.body,indent:2em,just:true)
-  if slots.bib_entries.len()>0 {
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
     section([参考文献：])
+    flow((slots.at("bib_manual", default: none)),font:zh-serif,sz:9pt,advance:13.5pt)
     for (idx,e) in slots.bib_entries.sorted(key:e=>e.at("order",default:e.index)).enumerate() {
       flow(block(width:100%,inset:(left:16pt),below:4.5pt,{
         set par(first-line-indent:(amount:-16pt,all:true))

@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -69,7 +70,7 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   set footnote.entry(separator:line(length:80pt,stroke:0.5pt))
   set math.equation(numbering:"(1)")
-  show figure.where(kind:image): it=>block(breakable:false,above:7pt,below:7pt,it)
+  show figure.where(kind:image): it=>block(above:7pt,below:7pt,it)
   show figure.caption:set align(center)
   show figure.caption:set par(first-line-indent:0pt)
   let row(it)=context {
@@ -139,9 +140,10 @@
     body
   }
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     special([参考文献])
     set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:6pt)
+    slots.at("bib_manual", default: none)
     oni-bib-default(entries:bib)
   }
   if named and existing(get("acknowledgements")) {

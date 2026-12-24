@@ -1,0 +1,17 @@
+{
+ "id":"biorxiv-medrxiv-preprint",
+ "name":{"zh":"bioRxiv / medRxiv 通用预印本","en":"bioRxiv / medRxiv Preprint"},
+ "description":{"zh":"适用于 bioRxiv 生物学与 medRxiv 医学健康科学预印本的通用作者稿，支持紧凑阅读和双倍行距审阅版式。","en":"General author manuscript for bioRxiv biological research and medRxiv health sciences preprints, with compact or double-spaced review layouts."},
+ "class":"article","category":"journal","lang":"en-US","citationStyle":"vancouver",
+ "reference":{"label":"bioRxiv and medRxiv author PDF guidance (2022), current submission guidance and representative 2026 author PDFs","url":"https://connect.biorxiv.org/news/2022/02/25/full_text_print"},
+ "params":{
+  "layout":{"type":"string","label":{"zh":"版式","en":"Layout"},"description":"Choose compact single spacing or double-spaced review layout; both servers accept author-formatted PDFs.","options":["compact","review"],"optionLabels":{"compact":{"zh":"紧凑","en":"Compact"},"review":{"zh":"审阅","en":"Review"}},"default":"compact","setup":true},
+  "title_page":{"type":"string","label":{"zh":"题名页","en":"Title page"},"description":"Keep the title and abstract with the main text, or begin the abstract and main text on separate pages.","options":["integrated","separate"],"optionLabels":{"integrated":{"zh":"合页","en":"Integrated"},"separate":{"zh":"独立","en":"Separate"}},"default":"integrated","setup":true},
+  "corresponding_index":{"type":"number","label":{"zh":"通讯作者","en":"Corresponding author"},"description":"Enter the corresponding author's position in the author list, starting at 1."},
+  "short_title":{"type":"string","label":{"zh":"短题名","en":"Short title"},"description":"Enter the running title if your intended journal requests one."},
+  "word_count":{"type":"number","label":{"zh":"字数","en":"Word count"},"description":"Enter the actual manuscript word count where requested."},
+  "trial_registration":{"type":"string","label":{"zh":"试验注册","en":"Trial registration"},"description":"Enter the real registry name and identifier, with any explanation required for retrospective registration. Leave blank if not applicable."}
+ },
+ "slotOrder":["abstract","body","ethics","consent","reporting-guidelines","data-availability","code-availability","author-contributions","funding","competing-interests","acknowledgements","bibliography","appendix"],
+ "review":{"privateFields":["corresponding_index"],"privateSlots":["author-contributions","funding","competing-interests","acknowledgements"]}
+}

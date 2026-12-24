@@ -22,43 +22,51 @@
       "label": {
         "zh": "学院全称",
         "en": "School or college"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "指导教师姓名",
         "en": "Supervisor name"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "本科专业名称",
         "en": "Major"
-      }
+      },
+      "setup": true
     },
     "finish_date": {
       "type": "string",
       "label": {
-        "zh": "定稿日期（如 2027 年 5 月）",
+        "zh": "定稿日期",
         "en": "Finalization date, e.g. May 2027"
-      }
+      },
+      "setup": true,
+      "description": "定稿日期（如 2027 年 5 月）"
     },
     "topic_type": {
       "type": "string",
       "label": {
-        "zh": "题目类别：论文、设计、创作、调查报告或其他",
+        "zh": "题目类别",
         "en": "Project category: thesis, design, creative work, survey report, or other"
       },
-      "default": "论文"
+      "default": "论文",
+      "setup": true,
+      "description": "题目类别：论文、设计、创作、调查报告或其他"
     },
     "study_type": {
       "type": "string",
@@ -99,16 +107,18 @@
     "subtitle": {
       "type": "string",
       "label": {
-        "zh": "中文副标题（不加引导符）",
+        "zh": "中文副标题",
         "en": "Chinese subtitle (no leading punctuation)"
-      }
+      },
+      "description": "不加引导符"
     },
     "subtitle_en": {
       "type": "string",
       "label": {
-        "zh": "英文副标题（不加冒号）",
+        "zh": "英文副标题",
         "en": "English subtitle (no leading colon)"
-      }
+      },
+      "description": "不加冒号"
     },
     "humanities": {
       "type": "boolean",
@@ -116,23 +126,27 @@
         "zh": "人文社科类（五级中文标题）",
         "en": "Humanities and social sciences (five-level Chinese headings)"
       },
-      "default": false
+      "default": false,
+      "setup": true
     },
     "chapter_objects": {
       "type": "boolean",
       "label": {
-        "zh": "按章编号图、表和公式（默认全文连续编号）",
+        "zh": "图表公式按章编号",
         "en": "Number figures, tables and equations by chapter instead of continuously"
       },
-      "default": false
+      "default": false,
+      "setup": true,
+      "description": "按章编号图、表和公式（默认全文连续编号）"
     },
     "omit_inner_cover": {
       "type": "boolean",
       "label": {
-        "zh": "已使用学校统一封皮，不重复生成内封",
+        "zh": "省略内封",
         "en": "Omit the generated inner cover if using the university’s printed cover"
       },
-      "default": false
+      "default": false,
+      "description": "已使用学校统一封皮，不重复生成内封"
     }
   },
   "review": {

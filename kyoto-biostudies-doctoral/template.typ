@@ -4,7 +4,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let named = not meta.is_blind
-  let names = if named { meta.authors.map(a => a.name).join(", ") } else { "" }
+  let names = if named and meta.authors.len()>0 { meta.authors.map(a => a.name).join(", ") } else { "" }
   let ja = "japanese-edition" in slots or meta.lang_code == "ja"
   let t(a, b) = if ja { b } else { a }
   let s(k) = slots.at(k, default: [])
@@ -29,7 +29,7 @@
     let sideways(x, w) = rotate(90deg, reflow: true, block(width: w, align(center, x)))
     let upright(x) = stack(dir: ttb, spacing: 2pt, ..x.clusters().map(c => text(c)))
     let title = if ja { upright(meta.title) } else { sideways(meta.title, 120mm) }
-    let name = if ja { upright(names) } else { sideways(names, 45mm) }
+    let name = if names=="" { none } else if ja { upright(names) } else { sideways(names, 45mm) }
     align(center + horizon, block(breakable: false,
       stack(dir: ttb, spacing: 15mm, title, ..if named and names != "" { (name,) } else { () })))
   } else {

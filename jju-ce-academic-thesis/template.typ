@@ -72,8 +72,7 @@
     let front=query(fm).first().location().page()
     let body=query(bm).first().location().page()
     let decl=query(fm2).at(0,default:none)
-    if decl!=none and p>=decl.location().page(){str(p - decl.location().page() + 1)}
-    else if p >= body{str(p - body + 1)}
+    if p >= body{str(p - body + 1)}
     else if p >= front{numbering("I",p - front + 1)}else{""}
   }
   set page(header:none,footer-descent:0pt,
@@ -191,7 +190,7 @@
             let chap=query(<jju-heading-position>).filter(h=>h.value.idx>0 and position-before(h.location().position(),pos)).at(-1,default:none)
             let n=counter(tab).at(q.location()).first()
             let base=if chap==none{0}else{query(tab).filter(e=>position-before(e.location().position(),chap.location().position())).len()}
-            align(right,cn([续表#(if chap==none{1}else{chap.value.idx})-#(n - base)],size:10.5pt,font:zh-kai))
+            block(inset:(bottom:5pt),align(right,cn([续表#(if chap==none{1}else{chap.value.idx})-#(n - base)],size:10.5pt,font:zh-kai)))
           }
         }
       }

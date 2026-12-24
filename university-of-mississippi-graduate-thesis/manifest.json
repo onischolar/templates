@@ -1,0 +1,137 @@
+{
+  "id": "university-of-mississippi-graduate-thesis",
+  "name": {
+    "zh": "密西西比大学硕士及博士学位论文",
+    "en": "University of Mississippi Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于密西西比大学标准单卷硕士和博士学位论文。",
+    "en": "For standard single-volume master’s theses and doctoral dissertations at the University of Mississippi."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Mississippi Graduate School Thesis and Dissertation Preparation",
+    "url": "https://gradschool.olemiss.edu/academics-and-admissions/current-students/thesis-and-dissertation-preparation/"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "master"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "commencement": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Commencement"
+      },
+      "setup": true
+    },
+    "copyright-year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      }
+    },
+    "appendix-orientation": {
+      "type": "string",
+      "label": {
+        "zh": "附录方向",
+        "en": "Appendix orientation"
+      },
+      "options": [
+        "portrait",
+        "landscape"
+      ],
+      "optionLabels": {
+        "portrait": {
+          "zh": "纵向",
+          "en": "Portrait"
+        },
+        "landscape": {
+          "zh": "横向",
+          "en": "Landscape"
+        }
+      },
+      "default": "portrait",
+      "setup": true
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "缩写清单",
+        "en": "Abbreviations"
+      }
+    },
+    "vita": {
+      "type": "string",
+      "label": {
+        "zh": "简历",
+        "en": "Vita"
+      },
+      "description": "Enter the required author biography in chronological order."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "dedication",
+      "vita",
+      "copyright-year"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "category": "thesis"
+}

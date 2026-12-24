@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -120,11 +121,11 @@
    en-lines("notes_en")
   }
  }
- if slots.bib_entries.len()>0 or ok(m("works_cited_en")){
+ if (slots.bibliography not in (none,[])) or ok(m("works_cited_en")){
   centerline([引用作品#text(font:latin-serif)[\[Works Cited\]]])
   {
    set par(first-line-indent:0pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:18pt,leading:8pt,entry-spacing:8pt)
+   render-bib((slots.at("bib_manual", default: none)), leading: 8pt, entry-spacing: 8pt, hanging-indent: 18pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:18pt,leading:8pt,entry-spacing:8pt)}
   }
   en-lines("works_cited_en")
  }

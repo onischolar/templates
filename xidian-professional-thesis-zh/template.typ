@@ -129,7 +129,9 @@
     }else{it}
   }
   let prenums="I"
-  let header=context {
+  let blank(pg)=query(<xd-before>).zip(query(<xd-after>)).any(((a,b))=>a.location().page() < pg and pg < b.location().page())
+  let recto()={ [#metadata(none)<xd-before>];rectify();[#metadata(none)<xd-after>] }
+  let header=context if not blank(here().page()) {
     set par(first-line-indent:0pt,spacing:0pt,leading:0pt)
     let hp=here().page()
     let latest=query(heading.where(level:1).before(here())).at(-1,default:none)
@@ -144,9 +146,9 @@
     v(1pt)
     line(length:100%,stroke:.5pt)
   }
-  let footer(fmt,f)=context {
+  let footer(fmt,f)=context if not blank(here().page()) {
     set par(first-line-indent:0pt,spacing:0pt,leading:0pt)
-    center-text(counter(page).display(fmt),n:9pt,f:f)
+    move(dy:if fmt=="1"{24pt}else{0pt},center-text(counter(page).display(fmt),n:9pt,f:f))
   }
   set page(paper:"a4",margin:margin,header:header,header-ascent:4mm,numbering:prenums,footer:footer(prenums,latin-serif),footer-descent:-5pt)
   counter(page).update(1)
@@ -165,7 +167,7 @@
   show heading.where(level:3):set block(above:12pt,below:6pt); show heading.where(level:3):set par(leading:6pt); show heading.where(level:3): it=>pad(left:28pt,it)
   show heading.where(level:4):set block(inset:(left:24pt))
   let front(t,b,listed:true)={
-    rectify()
+    recto()
     heading(t,numbering:none,outlined:listed)
     b
   }
@@ -192,7 +194,7 @@
       it.indented(it.prefix(),[#text(it.body(),font:if it.level==1{zh-sans}else{zh-serif}) #box(width:1fr,it.fill) #it.page()]))
     front([目录],outline(title:none,depth:3,indent:2em),listed:false)
   }
-  rectify()
+  recto()
   set page(numbering:"1",footer:footer("1",zh-serif))
   counter(page).update(1)
   counter(heading).update(0)
@@ -223,7 +225,7 @@
     if x.func()==heading and x.depth==1 and x.at("outlined",default:true){
       chapter-run(run,calc.max(1,chapter))
       run=()
-      rectify()
+      recto()
       resets()
       chapter+=1
       x
@@ -235,9 +237,10 @@
     let xs=if d.func()==[].func(){d.children}else{(d,)}
     let pending=()
     let no=0
-    let ap(k,c,target:none)={
-      rectify()
+    let ap(k,c,target:none,anchor:none)={
+      recto()
       resets()
+      if anchor!=none{anchor}
       let key=numbering("A",k)
       let h=heading(if c==none{[附录 #key]}else{[附录 #key　#c]},numbering:none)
       if target==none{h}else{[#h#target]}
@@ -245,8 +248,9 @@
     for x in xs {
       if x.func()==heading and x.depth==1 {
         if no>0 {chapter-run(pending,numbering("A",no));pending=()}
+        let anchor=if no==0 and pending.len()>0 and repr(pending.last().func())=="context"{pending.pop()}else{none}
         no+=1
-        ap(no,x.body,target:x.at("label",default:none))
+        ap(no,x.body,target:x.at("label",default:none),anchor:anchor)
       }else{pending.push(x)}
     }
     if pending.len()>0 {
@@ -257,7 +261,7 @@
   if slots.bibliography!=none and slots.bibliography!=[] {
     front([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:9.5pt,entry-spacing:0pt))
   }
-  if blind or "acknowledgements" in slots {
+  if "acknowledgements" in slots {
     front([致谢],if blind{[]}else{slots.acknowledgements})
   }
   let results=[攻读#degree#[]学位期间的研究成果]

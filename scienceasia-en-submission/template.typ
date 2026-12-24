@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -113,8 +114,8 @@
   if not blind and has(coi) {h1([Conflict of Interest]);block(width:100%,coi)}
   let contributions=get("author_contributions")
   if not blind and has(contributions) {h1([Author Contributions]);block(width:100%,contributions)}
-  if slots.bib_entries.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     h1([References])
-    oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:lead,entry-spacing:lead)
+    { {set par(first-line-indent:0pt,leading:lead,spacing:lead);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:lead,entry-spacing:lead)}}
   }
 }

@@ -3,7 +3,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -70,13 +70,14 @@
   show figure.caption:it=>p(block(sticky:it.kind == table,width:100%,[
    #it.supplement #if it.numbering!=none{it.counter.display(it.numbering)}. #it.body
   ]),sticky:it.kind==table)
-  set table(stroke:(x,y)=>(top:if y<=1{.5pt}else{none}))
+  set table(stroke:(x,y)=>(top:if y==0{.5pt}else{none},bottom:if y==0{.5pt}else{none}))
   show table:it=>block(stroke:(bottom:.5pt),it)
   slots.body
   let ai=field(if named{"ai_disclosure"}else{"blind_ai_disclosure"})
   if yes(ai){h([Use of AI-Assisted Technology]);ai}
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
    h([References])
+   {set par(first-line-indent:0pt);(slots.at("bib_manual", default: none))}
    enum(numbering:"1.",tight:false,..slots.bib_entries.map(e=>{
     let k=e.at("target",default:none)
     if k==none{e.body}else{[#par(e.body)#label(k)]}

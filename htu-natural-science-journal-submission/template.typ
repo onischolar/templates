@@ -5,7 +5,9 @@
   let g(k)=meta.at(k,default:"")
   let p(k)=if b{""}else{g(k)}
   let authors=if b{()}else{meta.authors}
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(x=>x!="").dedup()
+  let membership(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup()
+  let units=authors.map(membership).flatten().dedup()
+  let english-unit(u)=authors.map(a=>a.at("affiliation_list",default:())).flatten().filter(v=>v.at("name",default:"")==u).map(v=>v.at("name_en",default:"")).find(v=>v!="")
   let parse(s)=s.split("\n").map(x=>x.split("｜")).filter(x=>x.len()>=2 and x.first()!="")
   let raw-groups=parse(p("affiliation_groups"));let groups=raw-groups.dedup()
   let raw-en=p("affiliation_groups_en").split("\n")
@@ -27,9 +29,9 @@
     if centered{align(center,c)}else{c}
   })
   let people(en:false)=authors.enumerate().map(((i,a))=>{
-    let n=if en{author-en.at(i,default:"")}else{a.name}
+    let exp=author-en.at(i,default:"");let n=if en{if exp!=""{exp}else{a.at("name_en",default:"")}}else{a.name}
     let k=if groups.len()>0{codes.at(i,default:"").replace("，",",").split(regex(" *, *")).filter(x=>x in valid).map(x=>valid.at(x)).dedup().join(",")}
-      else if a.at("affiliation",default:"")!="" and units.len()>1{str(units.position(u=>u==a.at("affiliation",default:"")) + 1)}else{""}
+      else if units.len()>1{membership(a).map(v=>str(units.position(u=>u==v)+1)).join(",")}else{""}
     if n==""{[]}else{[#n#if k!=""{super(k)}]}
   }).filter(x=>x!=[]).join(if en{[, ]}else{[，]})
   let affiliations(en:false)={
@@ -43,22 +45,24 @@
         [#(i + 1). #x.first()#if dept!=[]{[ #dept]}#if x.at(1)!=""{joiner+x.at(1)}]
       }).filter(x=>x!=[]).join(sep)
     }else{units.enumerate().map(((i,u))=>{
-      let v=if en{unit-en.at(i,default:"")}else{u}
+      let exp=unit-en.at(i,default:"");let alt=english-unit(u);let v=if en{if exp!=""{exp}else if alt!=none{alt}else{""}}else{u}
       if v==""{[]}else{[#if units.len()>1{[#(i + 1). ]}#v]}
     }).filter(x=>x!=[]).join(sep)}
   }
   show:oni-academic-defaults
+
+  // Put the lower rule on the header row so it repeats with the header.
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:(x:31.75mm,y:25.4mm),header:none,footer:none)
   set text(font:cn,lang:meta.lang_code,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:24pt,all:true),leading:3.6pt,spacing:3.6pt,justify:true)
   lineblock(meta.title,n:16pt,step:21pt,bold:true,centered:true)
-  if people()!=[]{v(7pt);lineblock(people(),centered:true)}
+  if people() not in (none, []){v(7pt);lineblock(people(),centered:true)}
   let a-cn=affiliations()
   if a-cn!=[] and a-cn!=none{v(3pt);lineblock([（#a-cn）],centered:true)}
   let footlabels=("funding":"基金项目","first_author_bio":"作者简介","correspondence":"通信作者")
   let foot=for (key,label) in footlabels{if p(key)!=""{lineblock([#label：#p(key)],n:9pt,step:12pt)}}
-  if foot!=[] {place(bottom,float:true,clearance:6pt,block(width:100%,{line(length:33%,stroke:.5pt);v(4pt);foot}))}
+  if foot not in (none, []) {place(bottom,float:true,clearance:6pt,block(width:100%,{line(length:33%,stroke:.5pt);v(4pt);foot}))}
   if "abstract" in slots{v(8pt);lineblock([#strong[摘要：]#slots.abstract],indent:24pt,just:true)}
   if meta.keywords_list.len()>0{lineblock([#strong[关键词：]#meta.keywords_list.join("；")],indent:24pt)}
   let cl=if g("class_code")==""{g("classification")}else{g("class_code")}
@@ -97,16 +101,17 @@
   slots.body
   if not b and "acknowledgements" in slots{heading([致谢],numbering:none);slots.acknowledgements}
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0{
+  if bib.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
     v(8pt);block(sticky:true,lineblock([参考文献],bold:true,centered:true))
     set text(size:12pt)
+    {set par(first-line-indent:0pt,leading:3.6pt,spacing:3.6pt);(slots.at("bib_manual", default: none))}
     oni-bib-default(entries:bib,leading:3.6pt,entry-spacing:3.6pt)
   }
   if g("title_en")!="" or "abstract-en" in slots or meta.keywords_en_list.len()>0{
     v(12pt)
     block(sticky:true,breakable:false,{
       if g("title_en")!=""{lineblock(g("title_en"),n:14pt,step:19pt,bold:true,centered:true,font:latin-serif)}
-      if people(en:true)!=[]{v(5pt);lineblock(people(en:true),centered:true,font:latin-serif)}
+      if people(en:true) not in (none, []){v(5pt);lineblock(people(en:true),centered:true,font:latin-serif)}
       let a-en=affiliations(en:true)
       if a-en!=[] and a-en!=none{v(3pt);lineblock([(#a-en)],centered:true,font:latin-serif)}
     })

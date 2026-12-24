@@ -41,7 +41,7 @@
     layout(l=>block(sticky:c.kind == table,width:100%,if measure(x).width<=l.width{align(center,x)}else{x}))
   }
   set figure(gap:4pt)
-  set table(stroke:(_,y)=>if y<=1{(top:.5pt)}else{none},inset:(x:3pt,y:2pt))
+  set table(stroke:(_,y)=>(top:if y==0{.5pt},bottom:if y==0{.5pt}),inset:(x:3pt,y:2pt))
   show table:t=>block(breakable:true,stroke:(bottom:.5pt),t)
   show link:l=>{
     show regex("\\S{28,}"):p=>p.text.clusters().chunks(9).map(x=>x.join()).join(sym.zws)
@@ -61,12 +61,13 @@
     v(3pt)
     align(center,text(size:14pt,weight:"bold",hyphenate:false,[#caps([#meta.title])#if supported!=[]{super(link(<jacow-title-funding>)[\*])}]))
     if people.len()>0{
-      let affs=people.map(a=>a.at("affiliation",default:"")).filter(x=>x!="").dedup()
+      let membership(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
+      let affs=people.map(membership).flatten().dedup()
       v(10pt)
       align(center,text(size:12pt,people.enumerate().map(((i,a))=>{
-        let u=a.at("affiliation",default:"")
+        let u=membership(a)
         let k=contacts.position(x=>x.person==i)
-        let a-num=if u!="" and affs.len()>1{str(affs.position(x=>x==u)+1)}else{""}
+        let a-num=if affs.len()>1{u.map(a=>str(affs.position(x=>x==a)+1)).join(",")}else{""}
         let a-link=if k!=none{link(label("jacow-title-contact-"+str(k)),contact-mark(k))}else{[]}
         [#a.name#if k!=none or a-num!=""{super([#a-link#if k!=none and a-num!=""{[,]}#a-num])}]
       }).join(", ")))
@@ -120,7 +121,7 @@
   write(slots.body)
   if not meta.is_blind and "acknowledgements" in slots{major[Acknowledgements];slots.acknowledgements}
   if "appendix" in slots{write(slots.appendix)}
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
     if meta.at("references_separate",default:false){pagebreak(weak:true)}
     major[References]
     render-bib(slots.bibliography,size:9pt,leading:1.5pt,entry-spacing:1.5pt)

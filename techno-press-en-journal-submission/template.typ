@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": latin-serif, latin-sans
 
 #let oni-template(meta: (:), slots: (:)) = {
@@ -143,10 +144,11 @@
     heading(level:1,numbering:none,[Conflicts of interest])
     get("competing_interests")
   }
-  if slots.bib_entries.len()>0 {
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
     heading(level:1,numbering:none,[References])
     set text(font:sr,size:10pt,top-edge:10pt,bottom-edge:0pt)
     set par(first-line-indent:0pt,justify:false,leading:1.55pt,spacing:1.55pt)
+    slots.at("bib_manual", default: none)
     for e in slots.bib_entries {
       let item=par(hanging-indent:17.85pt,[#box(width:17.85pt)[#str(e.index).]#e.body])
       let dest=e.at("target",default:none)

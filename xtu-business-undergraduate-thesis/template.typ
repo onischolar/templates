@@ -132,7 +132,7 @@
       if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none{
-          cen([续表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body],n:10.5pt)
+          block(inset:(bottom:5pt),cen([续表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body],n:10.5pt))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -178,6 +178,7 @@
   layout(body)
   if slots.bibliography!=none and slots.bibliography!=[]{
     sect([参考文献])
+    render-bib(slots.at("bib_manual", default: none),size:10.5pt,leading:5.25pt,entry-spacing:5.25pt,hanging-indent:6mm)
     for (idx,e) in slots.bib_entries.enumerate(){
       let h=if idx < 9{6mm}else if idx < 99{7.4mm}else{9mm}
       render-bib(oni-bib-default(mode:"hanging",entries:(e,)),size:10.5pt,leading:5.25pt,entry-spacing:5.25pt,hanging-indent:h)

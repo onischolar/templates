@@ -134,7 +134,7 @@
     slots.body
   }
   section([结　论], s("conclusion"))
-  if slots.at("bib_entries", default: ()).len() > 0 {
+  if slots.bibliography not in (none,[],[ ]) {
     section([参考文献], render-bib(slots.bibliography, size: 10.5pt,
       leading: 6pt, entry-spacing: 6pt), center-title: true)
   }

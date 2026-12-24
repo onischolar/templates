@@ -21,9 +21,30 @@
       "type": "string",
       "default": "manuscript",
       "label": {
-        "zh": "填写 manuscript（正文稿，开启匿名）、title（单独作者标题页，关闭匿名）或 supplement（单独文稿中的匿名补充附录）",
-        "en": "Enter manuscript (turn anonymization on), title (separate author page, turn anonymization off), or supplement (anonymous appendix from a separate input manuscript)"
-      }
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "options": [
+        "manuscript",
+        "title",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正文稿",
+          "en": "Manuscript"
+        },
+        "title": {
+          "zh": "标题页",
+          "en": "Title page"
+        },
+        "supplement": {
+          "zh": "补充附录",
+          "en": "Supplement"
+        }
+      },
+      "setup": true,
+      "description": "manuscript: anonymized article; title: separate named author page; supplement: anonymous appendix from a separate manuscript."
     }
   },
   "slotOrder": [

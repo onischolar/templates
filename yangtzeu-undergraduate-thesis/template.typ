@@ -7,6 +7,7 @@
   let names=if named { meta.authors.map(a=>a.name) } else { () }
   let g(k)=meta.at(k,default:"")
   let p(k)=if named { g(k) } else { "" }
+  let english-title=if g("title_en")!=""{g("title_en")}else{g("title-en")}
   let s(k)=slots.at(k,default:[])
   let arts=g("discipline_style")=="humanities"
   let face=zh-serif+latin-serif
@@ -43,7 +44,7 @@
     numbering:"I",number-align:center+bottom,header-ascent:7mm,footer-descent:8mm,footer:front-foot)
   set text(font:face,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
   set par(justify:true,leading:10pt,spacing:10pt,first-line-indent:(amount:2em,all:true))
-  show heading: set text(font:latin-serif+zh-sans,weight:"bold")
+  show heading: set text(font:zh-strong,weight:"bold")
   show heading: set par(first-line-indent:0pt)
   show heading: set block(above:6pt,below:6pt)
   show heading.where(level:1):set text(size:18pt)
@@ -64,7 +65,7 @@
         let continuation=table.cell(colspan:n,inset:0pt,context {
           if here().page()>f.location().page() and f.numbering!=none {
             let seq=counter(figure.where(kind:table)).at(f.location())
-            align(center,text(font:zh-sans,size:10.5pt,weight:"bold",[表#numbering(f.numbering,..seq)（续）]))
+            block(width:100%,inset:(bottom:5pt),align(center,text(font:zh-sans,size:10.5pt,weight:"bold",[表#numbering(f.numbering,..seq)（续）])))
           }
         })
         table(columns:n,align:original.align,inset:original.inset,stroke:none,
@@ -83,7 +84,7 @@
     align(center,text(font:zh-sans,size:20pt,weight:"bold",[本科毕业论文（设计）]))
     v(1fr)
     fm(meta.title)
-    if g("title-en")!="" { v(9pt); align(center,text(font:latin-serif,size:15pt,g("title-en"))) }
+    if english-title!="" { v(9pt); align(center,text(font:latin-serif,size:15pt,english-title)) }
     v(24pt)
     align(center,block(width:125mm,{
       if names.len()>0 { field("学生姓名",names.join("、")) }
@@ -131,19 +132,19 @@
   if "abstract-en" in slots {
     next()
     {
-      let et=if g("title-en")=="" {meta.title} else {g("title-en")}
+      let et=if english-title=="" {meta.title} else {english-title}
       show heading.where(level:1): _=>align(center,text(font:latin-serif,size:18pt,weight:"bold",et))
       roman-section([外文摘要])
     }
     {
       set text(font:latin-serif+zh-serif)
-      let latin = if named {meta.authors.map(a=>a.at("name-en",default:"")).filter(x=>x!="")} else {()}
+      let latin = if named {meta.authors.map(a=>a.at("name_en",default:a.at("name-en",default:a.name))).filter(x=>x!="")} else {()}
       if latin.len()>0 {
         v(12pt)
-        align(center,[Student: #latin.join(", ")#if p("college_en")!="" {[, #p("college_en")]}])
+        align(center,[Student: #latin.join(", ")#if p("college_en")!="" {[, #p("college_en")]} else if p("college")!="" {[, #p("college")]}])
       }
-      if p("supervisor_en")!="" {
-        align(center,[Supervisor: #p("supervisor_en")#if p("supervisor_org_en")!="" {[, #p("supervisor_org_en")]}])
+      if p("supervisor_en")!="" or p("supervisor")!="" {
+        align(center,[Supervisor: #if p("supervisor_en")!=""{p("supervisor_en")}else{p("supervisor")}#if p("supervisor_org_en")!="" {[, #p("supervisor_org_en")]}else if p("supervisor_org")!=""{[, #p("supervisor_org")]}])
       }
       v(12pt)
       [[Abstract] #s("abstract-en")]

@@ -95,7 +95,7 @@
   if "glossary" in slots { sect("Glossary", slots.glossary) }
   if "appendix" in slots { sect("Appendix", { set heading(numbering: none); slots.appendix }) }
   if not blind and "publications" in slots { sect("List of Publications", slots.publications) }
-  if "bibliography" in slots and slots.at("bib_entries", default: ()).len() > 0 {
+  if slots.bibliography not in (none,[]) {
     sect("References", render-bib(slots.bibliography))
   }
 }

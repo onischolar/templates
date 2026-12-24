@@ -40,7 +40,7 @@
         (trans(("Supervisor","المشرف")),g("advisor")),(trans(("Date","التاريخ")),g("submitted"))).filter(x=>x.last()!="")
       if rows.len()>0{
         v(1fr)
-        align(center,grid(columns:(45mm,82mm),column-gutter:4pt,row-gutter:10pt,
+        align(center,grid(columns:(45mm,82mm),align:(left+top,left+top),column-gutter:4pt,row-gutter:10pt,
           ..rows.map(((a,b))=>(strong(a),[#b])).flatten()))
       }
     }
@@ -61,7 +61,7 @@
     outline(title:cen(if cn{[目　录]}else if rtl-body{[المحتويات]}else{[Contents]}),depth:3,indent:2em)
     new()
   }
-  if "abstract" in slots{ab([摘　要],slots.abstract,[关键词：],meta.keywords_list,"zh")}
+  if "abstract" in slots{ab(if not cn and g("title_zh")!=""{[#g("title_zh")#linebreak()摘　要]}else{[摘　要]},slots.abstract,[关键词：],meta.keywords_list,"zh")}
   if "abstract-en" in slots{
     ab(if rtl-body{[الملخص]}else{[Abstract]},slots.at("abstract-en"),
       if rtl-body{[الكلمات المفتاحية:]}else{[Keywords: ]},meta.keywords_en_list,if cn{"en"}else{meta.lang_code})

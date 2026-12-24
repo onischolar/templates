@@ -1,5 +1,5 @@
-#import "/__oni__/prelude.typ": *
 
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let doctor = meta.at("doctoral", default: false) == true
@@ -33,11 +33,9 @@
   let degree-mark = if degree-type != "" [
     #check(degree-type == "学术学位") 学术学位　#check(degree-type == "专业学位") 专业学位
   ] else { [] }
-
   set document(title: meta.title, author: names)
   set text(font: latin-serif+zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
   set par(justify: true, leading: 8pt, spacing: 8pt, first-line-indent: (amount: 2em, all: true))
-
   let present(k) = { let c=slots.at(k,default:none); c!=none and c!=[] }
   let cover = meta.at("cover_pdf", default: "")
   let blind-cover=meta.at("blind_cover_pdf",default:"")
@@ -84,7 +82,6 @@
       #v(0.45fr)
     ]
   }
-
   if not meta.is_blind and (cover == "" or present("copyright")) {
     page(paper: "a4", margin: margins, header: none, footer: none)[
       #align(center, text(font: zh-sans, size: 16pt)[版权声明])
@@ -92,7 +89,6 @@
       #if present("copyright") { slots.copyright } else [任何收存和保管本论文各种版本的单位和个人，未经本论文作者同意，不得将本论文转借他人，亦不得随意复制、抄录、拍照或以任何方式传播。否则，引起有碍作者著作权之问题，将可能承担法律责任。]
     ]
   }
-
   let running-head(fixed:none)=context{
     if calc.even(counter(page).get().first()){
       align(center,text(font:latin-serif+zh-serif,size:10.5pt,thesis))
@@ -122,7 +118,7 @@
   show figure.caption.where(position: bottom): set block(above: 6pt, below: 12pt)
   show figure.caption.where(position: top): set block(above: 12pt, below: 6pt)
   show table: set text(size: 11pt)
-  set table(inset: (x: 0.35em, y: 3pt))
+  set table(inset:(x:.35em,y:3pt),stroke:(x,y)=>(top:if y==0{.9pt}else{none},bottom:if y==0{.5pt}else{none}))
   set footnote(numbering: n => context {
     let notes = query(footnote)
     if n > 0 and n <= notes.len() {
@@ -132,7 +128,6 @@
   })
   show footnote.entry: set text(size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 0.2em, justify: true)
-
   set page(paper: "a4", margin: margins, header-ascent: 0.55cm,
     footer-descent: 0.75cm, header: running-head(), footer: footer("I"))
   counter(page).update(1)
@@ -161,10 +156,8 @@
     if meta.keywords_en_list.len() > 0 { parbreak(); v(10pt); [*KEY WORDS:* #meta.keywords_en_list.join(", ")] }
     pagebreak(weak: true)
   }
-
-  set page(header: running-head(fixed: [目录]))
-  front([目录],entry:false)
-  context{
+  context if query(heading).any(h=>h.outlined and h.level<=3){
+    set page(header:running-head(fixed:[目录]));front([目录],entry:false)
     let main=query(<pku-main>).first().location().page()
     for x in query(heading).filter(h=>h.outlined and h.level<=3){
       let l=x.location()
@@ -190,7 +183,6 @@
   counter(page).update(1)
   [#metadata(none)<pku-main>]
   counter(heading).update(0)
-
   // Apply the PKU decimal separator and Chinese chapter names to each chapter.
   let chapters(doc, appendix: false) = {
     let hs(..args) = {
@@ -210,7 +202,15 @@
       set math.equation(numbering: n => [(#fmt(n))], supplement: [式])
       nodes.join()
     }
-    for item in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
+    let xs=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let first=xs.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.at("outlined",default:true))
+    if appendix and first==none{pagebreak(weak:true);chapter-no=1;heading(level:1,numbering:none,[附录 A]);counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
+    if appendix and first!=none and first>0{
+      let prefix=xs.slice(0,first)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      xs=anchor+(xs.at(first),)+prefix+xs.slice(first+1)
+    }
+    for item in xs {
       if item.func() == heading and item.at("depth", default: 1) == 1 and item.at("outlined", default: true) {
         emit(pending, chapter-no)
         pending = ()
@@ -230,10 +230,11 @@
     heading(numbering: none, title)
     content
   }
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     section([参考文献],{
       set text(size:10.5pt)
       set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
+      {slots.at("bib_manual", default: none)}
       for e in slots.bib_entries{
         block(width:100%,breakable:true,below:5.5pt,{
           if e.target!=none{[#metadata(none)#label(e.target)]}

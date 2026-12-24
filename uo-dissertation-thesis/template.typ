@@ -89,7 +89,7 @@
     }
   }
   show figure.where(kind:image): it=>context {
-    if it.placement==none {block(breakable:false,above:15.6pt,below:15.6pt,it)} else {it}
+    if it.placement==none {block(above:15.6pt,below:15.6pt,it)} else {it}
   }
 
   // The two current Word covers use different vertical placement, not different page structure.
@@ -219,7 +219,7 @@
   }
   if s("appendix")!=[] {new();section-heading([APPENDIX],listed:true);s("appendix")}
   if s("endnotes")!=[] {new();section-heading([NOTES],listed:true);single(s("endnotes"))}
-  if slots.at("bib_entries",default:()).len()>0 {
+  if slots.bibliography not in (none,[]) {
     new();section-heading([REFERENCES CITED],listed:true)
     single(render-bib(s("bibliography"),size:12pt,leading:1.8pt,entry-spacing:15.6pt,hanging-indent:0.5in))
   }

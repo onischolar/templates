@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -130,11 +131,11 @@
     if has(g("funding_statement")) {par(g("funding_statement"))}
   }
   if has(g("supplementary_material")) {hd([Supplementary material]);par(g("supplementary_material"))}
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     hd([References])
     {
       set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
-      oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:14.4pt,leading:3.4pt,entry-spacing:9.4pt)
+      ({render-bib((slots.at("bib_manual", default: none)), hanging-indent:14.4pt, leading:3.4pt, entry-spacing:9.4pt);if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:14.4pt,leading:3.4pt,entry-spacing:9.4pt)}})
     }
   }
   if "appendix" in slots {slots.appendix}

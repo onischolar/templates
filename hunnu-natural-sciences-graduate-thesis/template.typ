@@ -206,7 +206,14 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},appendix:true)
+    let k=xs.position(root)
+    if k==none{
+      series((heading(depth:1,[]),)+xs,appendix:true)
+    }else{
+      let prefix=xs.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      series(anchor+(xs.at(k),)+prefix+xs.slice(k+1),appendix:true)
+    }
   }
   if not blind{
     if "publications" in slots{section([攻读学位期间发表的学术论文],slots.publications)}

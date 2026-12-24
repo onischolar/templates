@@ -7,8 +7,12 @@
   let face=zh-serif+latin-serif
   let head=zh-sans+latin-serif
   let authors=if meta.is_blind{()}else{meta.authors}
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(x=>x!="").dedup()
-  let rank(a)=units.position(u=>u==a.at("affiliation",default:""))
+  let au-units(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="").dedup()
+  let registry=authors.map(a=>a.affiliation_list).flatten()
+  let units=authors.map(au-units).flatten().dedup()
+  let english-unit(u,fallback)={let a=registry.find(x=>x.name==u and x.at("name_en",default:"")!="");if a==none{fallback}else{a.name_en}}
+  let rank(a)=au-units(a).map(u=>str(units.position(x=>x==u)+1))
+  let en-units=units.enumerate().map(((i,u))=>english-unit(u,g("affiliations_en").split(regex("[;；]")).at(i,default:"")))
   let fund=if meta.is_blind{""}else{g("funding")}
   let bio=if meta.is_blind{""}else{g("bios_zh")}
   let mid(b,size,font:head,weight:"bold")=align(center,block(width:100%,sticky:true,{
@@ -21,17 +25,17 @@
   })
   let authors-line(english:false)={
     let valid=if english{authors.filter(a=>a.at("name_en",default:"")!="")}else{authors}
-    let has-units=if english{g("affiliations_en")!=""}else{units.len()>1}
+    let has-units=if english{en-units.any(u=>u!="") and units.len()>1}else{units.len()>1}
     mid(valid.map(a=>box([
       #if english{a.name_en}else{a.name}
-      #if has-units and rank(a)!=none{super(str(rank(a)+1))}
+      #if has-units and rank(a).len()>0{super(rank(a).join(","))}
     ])).join([　]),11pt,font:if english{latin-serif}else{face},weight:"regular")
   }
   let affiliation-line(uu,english:false)={
-    if uu.len()>0{
-      mid(uu.enumerate().map(((i,u))=>[
+    if uu.any(u=>u!=""){
+      mid(uu.enumerate().map(((i,u))=>if u!=""{[
         #if uu.len()>1{super(str(i+1))}#u
-      ]).join([；]),10pt,font:if english{latin-serif}else{face},weight:"regular")
+      ]}).filter(x=>x!=none).join([；]),10pt,font:if english{latin-serif}else{face},weight:"regular")
     }
   }
   let abstract-text(b,english:false)={
@@ -71,6 +75,14 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table):f=>context{
+    if f.placement==none and measure(f.body,width:300pt).height>210pt{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        {show block:set block(breakable:true);f.body}
+      })
+    }else{f}
+  }
   show figure.caption.where(position:top):set block(sticky:true)
   set table(stroke:none,inset:(x:2.5pt,y:2.5pt),align:center)
   show table:set text(size:9pt)
@@ -98,7 +110,7 @@
     if authors.any(a=>a.at("name_en",default:"")!=""){
       v(5pt)
       authors-line(english:true)
-      let eu=g("affiliations_en").split(regex("[;；]")).filter(u=>u!="")
+      let eu=en-units
       if eu.len()==units.len(){affiliation-line(eu,english:true)}
     }
     if s("abstract-en")!=[]{v(7pt);abstract-text(s("abstract-en"),english:true)}

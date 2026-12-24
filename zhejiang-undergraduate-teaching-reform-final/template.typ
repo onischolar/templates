@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -73,12 +73,14 @@
       }
     }))
   let refs=slots.bib_entries
+  let manual=slots.at("bib_manual",default:none)
+  let has-manual=has(manual)
   let main=s("body")
   let summary=s("abstract")
-  let work=if has(summary) or has(main) or refs.len()>0 {[
+  let work=if has(summary) or has(main) or has-manual or refs.len()>0 {[
     #if has(summary) {summary}
     #if has(main) {if has(summary) {parbreak()};main}
-    #if refs.len()>0 {v(12pt);oni-bib-default(mode:"hanging",entries:refs)}
+    #if has-manual or refs.len()>0 {v(12pt);if has-manual {set par(first-line-indent:0pt);manual};if refs.len()>0 {oni-bib-default(mode:"hanging",entries:refs)}}
   ]}else {none}
   section([一、改革研究与实践工作总结（可加页）],work,min:654.75pt)
   br()

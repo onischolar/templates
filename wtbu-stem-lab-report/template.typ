@@ -18,13 +18,14 @@
   ]
   let normal(k)=caption(k,14pt)
   set document(title:title,author:names)
-  set page(paper:"a3",flipped:true,margin:(x:127.6pt,y:99.25pt),header:none,footer:none)
+  set page(columns:2,paper:"a3",flipped:true,margin:(x:127.6pt,y:99.25pt),header:none,footer:none)
   set text(font:latin-serif+zh-serif,size:12pt,lang:"zh",top-edge:0.88em,bottom-edge:-0.12em)
   set par(leading:3.6pt,spacing:3.6pt,first-line-indent:0pt,justify:false)
   show raw.where(block:true):oni-raw-block
   show figure:set align(center)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
-  columns(2,gutter:21.2pt)[
+  set columns(gutter:21.2pt)
+  [
     #block(width:100%,stroke:0.5pt,inset:(x:8pt,y:4pt))[
       #v(22pt)
       #mid(caption([武 汉 工 商 学 院],26pt))

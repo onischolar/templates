@@ -1,5 +1,16 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  if manual != none {
+    set par(first-line-indent: 0pt)
+    set par(hanging-indent: hanging-indent) if mode == "hanging"
+    set par(leading: leading) if leading != auto
+    set par(spacing: entry-spacing) if entry-spacing != auto
+    manual
+  }
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let blind=meta.is_blind
@@ -32,8 +43,8 @@
         [年 级 班 级：],personal("student_class"),
         [学 生 姓 名：],author.join("、"),
         [指 导 教 师：],personal("advisor"),
-        [合作指导教师：],block(width:58pt,dashes(personal("coadvisor"))),
-        [开题论证日期：],block(width:58pt,dashes(personal("date"))),
+        [合作指导教师：],block(width:if personal("coadvisor")==""{58pt}else{100%},dashes(personal("coadvisor"))),
+        [开题论证日期：],block(width:if personal("date")==""{58pt}else{100%},dashes(personal("date"))),
       )
     }))
     v(2fr)
@@ -71,6 +82,6 @@
   if "research-schedule" in slots{heading([Основные этапы научного исследования],depth:1);slots.at("research-schedule")}
   if slots.bibliography not in (none,[]){
     heading([Список литературы],numbering:none)
-    oni-bib-default(mode:"hanging",entries:slots.bib_entries.map(e=>{e.label=none;e}),leading:10pt,entry-spacing:10pt)
+    manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries.map(e=>{e.label=none;e}),leading:10pt,entry-spacing:10pt)
   }
 }

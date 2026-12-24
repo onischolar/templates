@@ -10,7 +10,7 @@
   let sheet=(paper:"a4",margin:(x:30mm,y:25mm))
   let new()=pagebreak(weak:true)
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and (x.fields().at("level",default:auto)==1 or (x.fields().at("level",default:auto)==auto and x.fields().at("depth",default:1)==1))
   let cen(c,n:16pt,font:face,w:"regular")=align(center,{
     set par(first-line-indent:0pt,leading:5pt,spacing:0pt,justify:false)
     text([#c],font:font,size:n,weight:w)
@@ -101,7 +101,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          align(left,text([续表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:9pt))
+          block(inset:(bottom:5pt),align(left,text([续表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:9pt)))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1pt))
@@ -148,7 +148,13 @@
     let xs=nodes(slots.appendix)
     set text(font:kai)
     show heading.where(level:1):set align(center)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},app:true)
+    let first=xs.position(root)
+    if first==none{series((heading([]),)+xs,app:true)}
+    else{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      series((xs.at(first),)+intro+xs.slice(first+1),app:true)
+    }
   }
   if not blind and "acknowledgements" in slots{
     sec([致　谢],text(slots.acknowledgements,font:kai),centered:true)

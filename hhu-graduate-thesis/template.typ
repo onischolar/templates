@@ -10,10 +10,17 @@
   let degree=if phd{"博士"}else{"硕士"}
   let name=if b{()}else{meta.authors.map(a=>a.name)}
   let f=(..latin-serif,..zh-serif)
-  let he=(..latin-serif,..zh-sans)
+  let he=zh-strong
   let sheet=(paper:"a4",margin:(x:27mm,y:25.4mm))
   let next()=pagebreak(weak:true)
-  let right-start()=pagebreak(weak:true,to:"odd")
+  let right-start()={
+    [#metadata(none)<hhu-recto-tail>]
+    pagebreak(weak:true,to:"odd")
+    [#metadata(none)<hhu-recto-start>]
+  }
+  let recto-blank(p)=(query(<hhu-recto-tail>).any(e=>e.location().page()==p - 1) and
+    query(<hhu-recto-start>).any(e=>e.location().page()==p + 1) and
+    not query(<hhu-recto-start>).any(e=>e.location().page()==p))
   let t(c,s:12pt,font:f,w:"regular")=text(c,font:font,size:s,weight:w)
   let ct(c,s:18pt,font:he,w:"bold")=block(width:100%,align(center,t(c,s:s,font:font,w:w)))
   let plain(c)=page(..sheet,numbering:none,header:none,footer:none,{set par(first-line-indent:0pt,leading:7.5pt,spacing:7.5pt,justify:false);c})
@@ -136,9 +143,9 @@
     let p=here().page()
     let a=query(marker-key).filter(x=>x.location().page()<=p).last(default:none)
     let n=if a==none{named-school}else if a.location().page()==p or (if front{false}else{calc.odd(counter(page).get().first())}){a.value}else{named-school}
-    if not front or not front-blank(p){align(center,block(width:100%,inset:(bottom:2pt),stroke:(bottom:.5pt),t(n,s:9pt)))}
+    if not recto-blank(p) and (not front or not front-blank(p)){align(center,block(width:100%,inset:(bottom:2pt),stroke:(bottom:.5pt),t(n,s:9pt)))}
   }
-  let fol(k)=context if k!="I" or not front-blank(here().page()){align(center,t(counter(page).display(k),s:9pt,font:latin-serif))}
+  let fol(k)=context if not recto-blank(here().page()) and (k!="I" or not front-blank(here().page())){align(center,t(counter(page).display(k),s:9pt,font:latin-serif))}
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let body=nodes(slots.body)
   let chap(c)=c.func()==heading and c.depth==1
@@ -201,7 +208,7 @@
         let n=h.children.len()
         let again=table.cell(colspan:n,inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none and fg.numbering!=none{
           let i=numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))
-          ct([表 #i（续） #fg.caption.body],s:10.5pt,font:f,w:"regular")
+          block(width:100%,inset:(bottom:5pt),ct([表 #i（续） #fg.caption.body],s:10.5pt,font:f,w:"regular"))
         })
         table(columns:(1fr,)*n,table.header(again,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.6pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
@@ -228,7 +235,7 @@
   }
   let thanks()=if not b and "acknowledgements" in slots{sec([致谢],slots.acknowledgements)}
   if g("thanks_first")==true{thanks()}
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{sec([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:6pt,entry-spacing:6pt))}
+  if slots.bibliography not in (none,[],[ ]) and "bibliography" in slots{sec([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:6pt,entry-spacing:6pt))}
   if g("thanks_first")!=true{thanks()}
   if "appendix" in slots{
     let app=nodes(slots.appendix)
@@ -236,7 +243,7 @@
     if xs.len()==0{sec([附录 A],numbered(app,"A"))}
     else{for (i,pos) in xs.enumerate(){
       let a=numbering("A",i+1)
-      sec([附录 #a　#app.at(pos).body],numbered(app.slice(pos+1,xs.at(i+1,default:app.len())),a))
+      let prefix=if i==0{app.slice(0,pos)}else{()};if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()};sec([附录 #a　#app.at(pos).body],numbered(prefix+app.slice(pos+1,xs.at(i+1,default:app.len())),a))
     }}
   }
   if "term-index" in slots{sec([索引],slots.at("term-index"))}

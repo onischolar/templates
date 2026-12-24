@@ -30,7 +30,7 @@
           columns: calc.min(3, authors.len()), column-gutter: 2em, row-gutter: 0.9em, align: center + top,
           ..authors.map(a => [
             #text(size: 12pt)[#a.name]
-            #if a.at("affiliation", default: "") != "" { linebreak(); emph(a.affiliation) }
+            #for u in a.affiliation_list{linebreak(); emph(if u.at("name_en",default:"")!=""{u.name_en}else{u.name})}
           ]),
         )
       }

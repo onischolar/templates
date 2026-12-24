@@ -153,6 +153,6 @@
     v(17pt);hd([七、教育学部意见：])
     approval([管#linebreak()理#linebreak()意#linebreak()见],[教学部长 签字：　　　　　年　月　日],96pt)
   }
-  if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}
   slots.at("appendix",default:[])
 }

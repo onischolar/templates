@@ -6,21 +6,11 @@
   let get(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let cn=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   let body-size=10.5pt
   let pitch=12.6pt
   let bands=meta.at("affiliations",default:())
-  let names=bands.map(x=>x.name)
-  let parts(s)={
-    if s==""{()}
-    else if s in names{(s,)}
-    else{
-      let p=names.sorted(key:x=>-x.len()).find(x=>s.starts-with(x+", "))
-      if p==none{s.split(regex("[;；] *")).filter(x=>x!="")}
-      else{(p,)+parts(s.slice(p.len()+2))}
-    }
-  }
-  let affiliation(x)=parts(x.at("affiliation",default:""))
+  let affiliation(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(x=>x!="").dedup()
   let places=a.map(affiliation).flatten().dedup()
   let corresponding=get("corresponding").split(regex("[,，] *")).dedup().filter(x=>x in range(1,a.len()+1).map(str))
   let responsive=corresponding.slice(0,calc.min(2,corresponding.len()))
@@ -50,8 +40,7 @@
     let us=places.enumerate().map(((i,z))=>{
       let mapped=bands.find(x=>x.name==z)
       let val=if not en{z}else if mapped!=none{mapped.at("name_en",default:"")}else{
-        a.map(x=>{let p=affiliation(x).position(q=>q==z)
-          if p==none{""}else{x.at("affiliation_en",default:"").split(regex("[;；] *")).at(p,default:"")}}).find(x=>x!="")
+        a.map(x=>x.at("affiliation_list",default:())).flatten().filter(v=>v.at("name",default:"")==z).map(v=>v.at("name_en",default:"")).find(x=>x!="")
       }
       if val not in (none,""){[#if places.len()>1{[#(i+1). ]}#val]}
     }).filter(x=>x!=none)
@@ -169,9 +158,10 @@
   if not b and s("acknowledgements")!=[]{v(5pt);row([致谢],bold:true,font:hei);s("acknowledgements")}
   if s("appendix")!=[]{v(6pt);row([附录],bold:true,font:hei);s("appendix")}
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0{
+  if bib.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
     v(7.8pt);block(sticky:true,row([参 考 文 献],bold:true,align-to:center));v(3pt)
     set text(size:7.5pt)
+    {set par(first-line-indent:0pt,leading:2.5pt,spacing:2.5pt);slots.at("bib_manual", default: none)}
     oni-bib-default(entries:bib.map(e=>{
       let t=lookup("reference_translation",e.key)
       if e.lang=="zh" and t!=none{

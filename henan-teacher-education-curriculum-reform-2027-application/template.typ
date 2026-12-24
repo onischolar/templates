@@ -28,6 +28,7 @@
   set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt,overhang:false,lang:"zh")
   set par(leading:10pt,spacing:10pt)
   set page(paper:"a4",margin:(left:82.2pt,right:79.4pt,top:99.25pt,bottom:82.2pt),header:none,footer:pad(top:-25.55pt,align(right,text(size:14pt,context [— #counter(page).display("1") —]))))
+  show footnote.entry: it=>pad(bottom:12pt,it)
   let w(s,width)=context {
     for q in (if s==none {""} else {s}).matches(regex("[!-~]+|[^!-~]+")) {
       let a=q.text
@@ -98,7 +99,7 @@ table.cell(x:2,y:7,colspan:12,rowspan:1,w(pv("experience"),333pt)))
         w(nth(x,1),71pt),w(if nth(x,2)=="" {institution(a)} else {nth(x,2)},86pt),w(nth(x,3),57pt)).map(col=>table.cell(breakable:false,col)))}).flatten())
   }
   v(12pt);h1([二、立项依据：（项目的意义、现状分析）]);v(7pt)
-  frame({slots.body;if slots.bib_entries.len()>0 {render-bib(slots.bibliography)};context {let height=measure(block(width:410pt,slots.body)).height;if height < 457pt {v(457pt - height,weak:true)}}})
+  frame({slots.body;if slots.at("bibliography",default:none) not in (none,[]) {render-bib(slots.bibliography)};context {let height=measure(block(width:410pt,slots.body)).height;if height < 457pt {v(457pt - height,weak:true)}}})
   for (i,(label,key,m)) in (([1.具体改革内容、改革目标和拟解决的关键问题],"reform",537pt),
     ([2.实施方案、实施方法、具体实施计划（含年度进展情况）及可行性分析],"method",550pt),
     ([3.项目预期的成果和效果（包括成果形式、实施范围、受益学生数等）],"effect",550pt),

@@ -108,7 +108,6 @@
   let fig-source(body) = { let r = details(body).at("source", default: ""); if r != "" { super(text(size: 12pt, r)) } }
   show figure.caption: it => if details(it.body).len() == 0 { it } else { if it.kind == image { fig-note(it.body) }; [#if it.numbering != none { [#it.supplement #context it.counter.display(it.numbering)#h(0.5em)] }#it.body#fig-source(it.body)] }
   show figure.where(kind: image): set figure.caption(position: bottom)
-  show figure.where(kind: image): set block(breakable: true)
   show figure.where(kind: image): it => context {
     let grids = it.body.at("children", default: ()).filter(n => n.func() == grid)
     let split = it.caption != none and it.numbering != none and grids.any(g => {
@@ -127,7 +126,7 @@
         grid(columns: g.columns, gutter: 1em, ..g.children,
           grid.footer(repeat: true, grid.cell(colspan: g.columns.len(), align(center, foot))))
       } else { g }
-    }; show figure.where(kind: image): set block(breakable: false) if not split; it
+    }; show figure.where(kind: image): set block(breakable: true) if split; it
   }
   show figure.where(kind: table): set figure.caption(position: top); show figure.caption: set text(font: zh-serif, size: 10.5pt)
   show figure.caption: set par(justify: false, first-line-indent: 0pt, leading: 2.5pt)
@@ -239,7 +238,13 @@
       set math.equation(numbering: n => [(#num(n))], supplement: [式])
       items.join()
     }
-    for node in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
+    let original = if doc.func() == [].func() { doc.children } else { (doc,) }
+    let first = original.position(is-chapter); let nodes = if not appendix {original} else if first==none {(heading(depth:1,[]),)+original} else {
+      let prefix=original.slice(0,first); let anchor=prefix.last(default:none)
+      let anchored=anchor!=none and anchor.func()==(context {}).func()
+      (if anchored{(anchor,)}else{()})+(original.at(first),)+(if anchored{prefix.slice(0,-1)}else{prefix})+original.slice(first+1)
+    }
+    for node in nodes {
       if is-chapter(node) {
         render(pending, i); pending = ()
         i += 1

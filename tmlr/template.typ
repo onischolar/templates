@@ -53,7 +53,7 @@
   else {
     for a in authors {
       let email=a.at("email",default:"")
-      let aff=a.at("affiliation",default:"")
+      let aff=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup().join("; ")
       block(width:100%,below:5.76pt,{
         if has(email){grid(columns:(1fr,42%),column-gutter:8pt,align:(left,right),
           strong(a.name),text(size:9pt,style:"italic",link("mailto:"+email,email)))}

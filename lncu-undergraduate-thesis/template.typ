@@ -3,6 +3,8 @@
 
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+
+  // Put the lower rule on the header row so it repeats with the header.
   let named=not meta.is_blind
   let authors=if named {meta.authors.map(a=>a.name)} else {()}
   let g(k)=meta.at(k,default:"")
@@ -114,7 +116,7 @@
     slots.body
   }
   if s("conclusion")!=none { pagebreak(weak:true);v(26pt);heading(numbering:none)[结　语];v(12pt);s("conclusion") }
-  if slots.at("bib_entries",default:()).len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     pagebreak(weak:true);heading(numbering:none)[参考文献]
     render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:5.5pt)
   }

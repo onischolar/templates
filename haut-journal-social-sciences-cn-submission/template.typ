@@ -7,12 +7,12 @@
   let pv(k)=if blind{""}else{g(k)}
   let aa=if blind{()}else{meta.authors}
   let zh=(..latin-serif,..zh-serif)
-  let fangsong=(..latin-serif,..zh-fangsong)
+  let fangsong=zh-fangsong
   let ens=latin-serif
   let unit-rows=pv("author_units").split("\n")
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    if v!=""{v.split("｜").filter(s=>s!="")}else{a.affiliation_list.map(u=>u.name).filter(x=>x!="")}
   })
   let units=rows.flatten().dedup()
   let en-auth=pv("authors_en").split("\n")
@@ -52,12 +52,12 @@
     if meta.title!=""{row(meta.title,size:22pt,step:27pt,font:zh-sans,centred:true,after:24pt)}
     if aa.len()>0{
       row(people(),size:14pt,step:18pt,font:fangsong,centred:true)
-      if units.len()>0{row(affiliations(),size:10.5pt,step:15.75pt,font:(..latin-serif,..zh-kai),centred:true)}
+      if units.len()>0{row(affiliations(),size:10.5pt,step:15.75pt,font:zh-kai,centred:true)}
     }
     details
     v(15.75pt)
-    if has("abstract"){field([摘要：],slots.abstract,size:10.5pt,step:15.75pt,font:(..latin-serif,..zh-kai))}
-    if meta.keywords_list.len()>0{field([关键词：],meta.keywords_list.join("；"),size:10.5pt,step:15.75pt,font:(..latin-serif,..zh-kai))}
+    if has("abstract"){field([摘要：],slots.abstract,size:10.5pt,step:15.75pt,font:zh-kai)}
+    if meta.keywords_list.len()>0{field([关键词：],meta.keywords_list.join("；"),size:10.5pt,step:15.75pt,font:zh-kai)}
     if g("document_code")!=""{row([文献标识码：#g("document_code")],size:10.5pt,step:15.75pt)}
     v(7pt)
   }
@@ -81,9 +81,9 @@
   show heading.where(level:1):set text(size:14pt,font:fangsong)
   show heading.where(level:1):it=>pad(left:2em,it)
   show heading.where(level:2):set text(size:10.5pt,font:zh-sans)
-  show heading.where(level:3):set text(size:10.5pt,font:(..latin-serif,..zh-kai))
+  show heading.where(level:3):set text(size:10.5pt,font:zh-kai)
   set figure.caption(separator:h(.45em))
-  show figure.caption:set text(size:10.5pt,font:(..latin-serif,..zh-kai))
+  show figure.caption:set text(size:10.5pt,font:zh-kai)
   show figure.caption:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
   show figure.caption:set align(center)
   show figure.where(kind:image):set figure(supplement:[图])
@@ -104,7 +104,7 @@
   if not blind and has("acknowledgements"){field([致谢：],slots.acknowledgements,size:9pt,step:13pt)}
   if slots.bibliography not in (none,[]){
     row([参考文献],size:10.5pt,step:15pt,font:zh-sans,w:"bold")
-    set text(size:10.5pt,font:(..latin-serif,..zh-kai))
+    set text(size:10.5pt,font:zh-kai)
     set par(first-line-indent:0pt,leading:5.25pt,spacing:5.25pt,justify:false)
     slots.bibliography
   }

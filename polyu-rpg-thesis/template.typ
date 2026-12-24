@@ -140,5 +140,5 @@
   if "conclusions" in slots { sect("Conclusions", slots.conclusions) }
   if "future-research" in slots { sect("Suggestions for Future Research", slots.at("future-research")) }
   if "appendix" in slots { sect("Appendices", slots.appendix) }
-  if "bibliography" in slots { sect("References", render-bib(slots.bibliography)) }
+  if slots.bibliography not in (none,[]) { sect("References", render-bib(slots.bibliography)) }
 }

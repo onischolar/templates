@@ -219,13 +219,13 @@
     align(center,block(width:96%,{fg;if en!=""{trans(fg,en)};v(6pt)}))
   }
   let chart(fg)=context{
-    let i=sequence(table,fg.location())
+    let token=("hebut-table-start",fg.location());let i=sequence(table,fg.location())
     let en=read("tables_en",i)
     let unit=read("table_units",i)
     let n=if fg.numbering!=none{number(fg)}else{[]}
     let extra=if fg.body.func()==[].func(){fg.body.children.last(default:[])}else{[]}
     show figure.caption.where(position:top):c=>{
-      c
+      metadata(token);c
       {show block.where(above:.35em):it=>if it.body.func()!=align{trans(fg,it.body)};extra}
       if en!=""{trans(fg,en)}
       if unit!=""{align(right,fmt(unit,n:10.5pt))}
@@ -235,9 +235,12 @@
       let hdr=it.children.at(0,default:none)
       if hdr!=none and hdr.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let cols=hdr.children.len()
-        let cont=table.cell(colspan:cols,inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none{
-          line-center([表 #n（续）#h(1em)#fg.caption.body],n:10.5pt,f:face,w:"regular")
-          if unit!=""{align(right,fmt(unit,n:10.5pt))}
+        let cont=table.cell(colspan:cols,inset:0pt,context{
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page() and fg.caption!=none{
+            line-center([表 #n（续）#h(1em)#fg.caption.body],n:10.5pt,f:face,w:"regular")
+            if unit!=""{align(right,fmt(unit,n:10.5pt))};v(4pt)
+          }
         })
         table(columns:(1fr,)*cols,table.header(cont,table.hline(stroke:1.5pt),..hdr.children,table.hline(stroke:1pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -276,7 +279,9 @@
       for (i,k) in ax.enumerate(){
         odd-start()
         let n=numbering("A",i + 1)
-        sec([附录#n#h(1em)#xs.at(k).body]);render(xs.slice(k + 1,ax.at(i + 1,default:xs.len())),n,app:true)
+        let prefix=if i==0 and k>0{xs.slice(0,k)}else{()}
+        sec([附录#n#h(1em)#xs.at(k).body])
+        for q in prefix{q};render(xs.slice(k + 1,ax.at(i + 1,default:xs.len())),n,app:true)
       }
     }
   }

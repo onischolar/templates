@@ -203,7 +203,13 @@
   }
   let n=0
   if "appendix" in slots {
-    let xs=nodes(slots.appendix)
+    let xs=nodes(slots.appendix);
+      let k=xs.position(levelone);
+      if k!=none{let p=xs.slice(0,k);
+      let j=p.enumerate().filter(((_,v))=>v.func()==(context []).func()).map(v=>v.first()).last(default:none);
+      let a=if j==none{()}else{(p.at(j),)};
+      let intro=if j==none{p}else{p.slice(0,j)+p.slice(j+1)};
+      xs=a+(xs.at(k),)+intro+xs.slice(k+1)}
     if not xs.any(levelone){n+=1;app(n,[])}
     for x in xs { if levelone(x) { n+=1;app(n,x.body) } else { x } }
   }

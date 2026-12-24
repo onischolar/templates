@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -114,13 +115,13 @@
       emph[Acknowledgements] + [ – ] + slots.acknowledgements
     })
   }
-  if slots.bib_entries.len()>0 {
+  if (slots.bibliography not in (none,[])) {
     block(width:100%,above:12pt,below:5pt,sticky:true,{
       set par(first-line-indent:0pt,justify:false)
       strong(tx([References]))
     })
     set text(font:font,size:9pt,top-edge:9pt,bottom-edge:0pt)
     set par(first-line-indent:0pt,justify:true,leading:1.35pt,spacing:1.35pt)
-    oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.35pt,entry-spacing:1.35pt)
+    render-bib((slots.at("bib_manual", default: none)), leading: 1.35pt, entry-spacing: 1.35pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.35pt,entry-spacing:1.35pt)}
   }
 }

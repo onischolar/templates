@@ -119,11 +119,11 @@
   if "conclusion" in slots {heading[结语];slots.conclusion}
   if slots.bibliography not in (none,[]){
     heading(numbering:none)[参考文献]
-    {set text(font:latin-serif+zh-fangsong);render-bib(slots.bibliography,size:10.5pt,leading:7.5pt,entry-spacing:7.5pt,hanging-indent:7.4mm)}
+    {set text(font:zh-fangsong);render-bib(slots.bibliography,size:10.5pt,leading:7.5pt,entry-spacing:7.5pt,hanging-indent:7.4mm)}
   }
   if "appendix" in slots {
     heading(numbering:none)[附录]
-    {set heading(numbering:none);set text(font:latin-serif+zh-fangsong,size:10.5pt);set par(leading:7.5pt,spacing:7.5pt);slots.appendix}
+    {set heading(numbering:none);set text(font:zh-fangsong,size:10.5pt);set par(leading:7.5pt,spacing:7.5pt);slots.appendix}
   }
   if not blind and "acknowledgements" in slots {heading(numbering:none)[致谢];slots.acknowledgements}
 }

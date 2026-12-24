@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -47,7 +48,7 @@
   let cap(a,b)=mid([#fmt(a,sz:14.25pt)#linebreak()#fmt(b,font:latin-serif,sz:14.25pt)])
   let ruled(x,w:100%)=block(width:w,stroke:(bottom:.5pt),inset:(bottom:2pt),above:0pt,below:0pt,mid(fmt(x,sz:14.25pt)))
   let cv(k)=ruled(pd(k))
-  mid(grid(columns:(118pt,128pt,85pt,128pt),rows:51pt,align:center+horizon,column-gutter:0pt,
+  mid(grid(columns:(118fr,128fr,85fr,128fr),rows:auto,row-gutter:14pt,align:center+horizon,column-gutter:0pt,
    grid.cell(colspan:2,cap([实习单位],[Company Name])),grid.cell(colspan:2,ruled(pd("company"),w:84%)),
    cap([分院（系别）],[Department]),ruled([会计学院]),cap([专　业],[Specialty]),cv("major"),
    cap([班　级],[Class]),cv("student_class"),cap([学　号],[Number]),cv("student_id"),
@@ -64,9 +65,9 @@
  set page(footer:folio,footer-descent:40%)
  [#metadata(none)#body-start]
  slots.body
- if slots.bib_entries.len()>0 {
+ if (slots.bibliography not in (none,[])) {
   block(sticky:true,above:11pt,below:5pt,fmt([参考文献],font:zh-sans,w:"bold"))
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:10pt,entry-spacing:10pt)
+  render-bib((slots.at("bib_manual", default: none)), leading: 10pt, entry-spacing: 10pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:10pt,entry-spacing:10pt)}
  }
  if "appendix" in slots {slots.appendix}
  br()

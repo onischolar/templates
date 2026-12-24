@@ -8,7 +8,10 @@
     "zh": "剑桥大学研究学位论文（电子版）",
     "en": "University of Cambridge Research Degree Thesis (Electronic)"
   },
-  "description": {"zh": "适用于剑桥大学研究型学位论文的电子送审稿和归档稿。","en": "For electronic research degree theses submitted for examination or deposit at the University of Cambridge."},
+  "description": {
+    "zh": "适用于剑桥大学研究型学位论文的电子送审稿和归档稿。",
+    "en": "For electronic research degree theses submitted for examination or deposit at the University of Cambridge."
+  },
   "reference": {
     "label": "Cambridge Students Research Degree Thesis Submission Checklist, March 2026",
     "url": "https://www.cambridgestudents.cam.ac.uk/files/pgr_thesis_submission_checklist.pdf"
@@ -16,24 +19,74 @@
   "params": {
     "degree": {
       "label": {
-        "zh": "拟授正式学位",
-        "en": "Official degree"
+        "zh": "学位",
+        "en": "Degree"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true,
+      "description": "Select the official degree for which you are a candidate.",
+      "options": [
+        "Doctor of Philosophy",
+        "Doctor of Business",
+        "Doctor of Education",
+        "Doctor of Medicine",
+        "Doctor of Veterinary Medicine",
+        "Master of Science",
+        "Master of Letters",
+        "Master of Philosophy"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Doctor of Business": {
+          "zh": "商务博士",
+          "en": "Doctor of Business"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Doctor of Veterinary Medicine": {
+          "zh": "兽医学博士",
+          "en": "Doctor of Veterinary Medicine"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Letters": {
+          "zh": "文学硕士",
+          "en": "Master of Letters"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        }
+      }
     },
     "college": {
       "label": {
-        "zh": "学院全称（不是院系）",
-        "en": "College (not department)"
+        "zh": "学院",
+        "en": "College"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true,
+      "description": "Enter the college name, not the department."
     },
     "submission_date": {
       "label": {
-        "zh": "正式送审或重送月份和年份",
-        "en": "Month and year of examination or resubmission"
+        "zh": "送审日期",
+        "en": "Submission date"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true,
+      "description": "Enter the month and year of the formal submission or resubmission."
     }
   },
   "review": {

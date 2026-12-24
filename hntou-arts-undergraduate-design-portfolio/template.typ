@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -27,6 +28,7 @@
   let month=val("submission_month",secret:true)
   let advisor=core(school-kind:"advisor")
   let subtitle=val("subtitle")
+  let compact=(names.len()>0 and names.join("、").len()>14) or meta.title.len()>45 or ("school","major","student_class","student_id","advisor","advisor_title","second_advisor","second_title").any(k=>str(core(school-kind:k)).len()>13)
   let signed-advisor=[#advisor#if has(core(school-kind:"advisor_title")){[（#core(school-kind:"advisor_title")）]}]
   let types=(
     ("task","二、毕业论文（设计）课题任务书"),
@@ -49,11 +51,11 @@
   let fill-fields()=pad(left:62.3pt,right:23pt,{
     for (key,value) in (([学　　院：],core(school-kind:"school")),([专　　业：],core(school-kind:"major")),([姓　　名：],names.join("、")),([班　　级：],core(school-kind:"student_class")),([学　　号：],core(school-kind:"student_id")),([指导教师：],signed-advisor)){
       block(above:0pt,below:0pt,row(key,value))
-      v(15.9pt)
+      v(if compact{6pt}else{15.9pt})
     }
     if has(core(school-kind:"second_advisor")){
       block(above:0pt,below:0pt,row([], [#core(school-kind:"second_advisor")#if has(core(school-kind:"second_title")){[（#core(school-kind:"second_title")）]}]))
-      v(15.9pt)
+      v(if compact{6pt}else{15.9pt})
     }
     block(above:0pt,below:0pt,row([评定成绩：],[]))
   })
@@ -62,15 +64,15 @@
     pad(right:28pt,mid(tx([海南热带海洋学院],z:42pt,f:black,b:true)))
     v(12pt)
     pad(right:28pt,mid(tx([Hainan Tropical Ocean University],z:22pt,f:latin-serif)))
-    v(72pt)
+    v(if compact{26pt}else{72pt})
     pad(right:28pt,mid(tx([#cohort 届本科毕业论文（设计）],z:22pt,f:black,b:true)))
-    v(53pt)
+    v(if compact{24pt}else{53pt})
     pad(right:28pt,mid(block(width:91%,plain(tx(meta.title,z:26pt,f:black,b:true)))))
     if has(subtitle){v(7pt);mid(tx(subtitle,z:15pt,f:black,b:true))}
     v(1fr)
     v(12pt)
     fill-fields()
-    v(131pt)
+    v(if compact{15pt}else{131pt})
   })
   page-next()
   let index-item(l,d)=block(width:100%,above:0pt,below:0pt,[
@@ -103,9 +105,9 @@
   })
   page-next()
   plain({
-    v(108pt)
+    v(if compact{30pt}else{108pt})
     mid(tx([#cohort 届本科生毕业设计说明书],z:22pt,f:black,b:true))
-    v(47.7pt)
+    v(if compact{20pt}else{47.7pt})
     mid(block(width:90%,plain(tx(meta.title,z:26pt,f:black,b:true))))
     if has(subtitle){v(7pt);mid(tx(subtitle,z:15pt,f:black,b:true))}
     v(1fr)
@@ -120,13 +122,16 @@
       if has(core(school-kind:"second_advisor")){rows.push(([],core(school-kind:"second_advisor"),[职称],core(school-kind:"second_title")))}
       rows.push(([提 交 日 期：],if has(named-date){named-date}else{[年　月　日]},[],[]))
       for (l,x,h2,y) in rows{
-        block(above:0pt,below:0pt,grid(columns:(122pt,78pt,40pt,1fr),align:left+top,
+        if compact and h2!=[]{
+          block(above:0pt,below:0pt,grid(columns:(122pt,1fr),align:left+top,tx(l,z:15pt,f:black,b:true),tx(x,z:15pt,f:fs,b:true)))
+          block(above:0pt,below:0pt,grid(columns:(122pt,1fr),align:left+top,tx(h2,z:15pt,f:black,b:true),tx(y,z:15pt,f:fs,b:true)))
+        }else{block(above:0pt,below:0pt,grid(columns:(122pt,78pt,40pt,1fr),align:left+top,
           tx(l,z:15pt,f:black,b:true),..(if h2==[] {(grid.cell(colspan:3,tx(x,z:15pt,f:fs,b:true)),)}
-            else {(tx(x,z:15pt,f:fs,b:true),tx(h2,z:15pt,f:black,b:true),tx(y,z:15pt,f:fs,b:true))})))
-        v(13.1pt)
+            else {(tx(x,z:15pt,f:fs,b:true),tx(h2,z:15pt,f:black,b:true),tx(y,z:15pt,f:fs,b:true))})))}
+        v(if compact{5pt}else{13.1pt})
       }
     })
-    v(if has(core(school-kind:"second_advisor")){100pt}else{128.1pt})
+    v(if compact{15pt}else if has(core(school-kind:"second_advisor")){100pt}else{128.1pt})
     mid(tx(if has(month){month}else{[年　月]},z:15pt))
     v(17pt)
   })
@@ -154,9 +159,9 @@
   show figure.caption:set par(first-line-indent:0pt,justify:false)
   set math.equation(numbering:"(1)")
   s("body")
-  if s("bib_entries").len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading(numbering:none,[参考文献])
-    plain(oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:8pt,entry-spacing:8pt))
+    plain(({render-bib(slots.at("bib_manual", default: none), leading:8pt, entry-spacing:8pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:8pt,entry-spacing:8pt)}}))
   }
   if not blind and has(s("acknowledgements")){
     page-next()
@@ -174,7 +179,7 @@
       })))
     })
   }
-  if has(s("appendix")){page-next();s("appendix")}
+  if has(s("appendix")){page-next();heading(numbering:none,[附录]);s("appendix")}
   let embed(k,path,section:false)={
     for i in range(1,amount(k)+1){
       let raw=image("/"+path.trim("/",at:start),page:i)

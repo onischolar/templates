@@ -85,7 +85,7 @@
   show pics:set figure(supplement:[图])
   show tabs:set figure(supplement:[表])
   show tabs:set figure.caption(position:top)
-  show figure.caption:set text(size:10.5pt,font:latin-serif+zh-sans)
+  show figure.caption:set text(size:10.5pt,font:zh-strong)
   show figure.caption:set align(center)
   show figure.caption:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   show table:set text(size:10.5pt,font:face)
@@ -124,7 +124,7 @@
   
   if q("appendix"){
     let a=0
-    let content=nodes(slots.appendix)
+    let content=nodes(slots.appendix);let k=content.position(is-root);if k!=none{let p=content.slice(0,k);let j=p.enumerate().filter(((_,v))=>v.func()==(context []).func()).map(v=>v.first()).last(default:none);let a=if j==none{()}else{(p.at(j),)};let intro=if j==none{p}else{p.slice(0,j)+p.slice(j+1)};content=a+(content.at(k),)+intro+content.slice(k+1)}
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
       if is-root(t){a+=1;headline([附#numbering("A",a)#h(.6em)#t.body]);reset()}

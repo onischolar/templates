@@ -20,23 +20,28 @@
     "doctoral": {
       "type": "boolean",
       "label": {
-        "zh": "博士学位论文（默认硕士）",
+        "zh": "博士学位论文",
         "en": "Doctoral dissertation; default is master's thesis"
-      }
+      },
+      "setup": true,
+      "description": "默认硕士"
     },
     "professional": {
       "type": "boolean",
       "label": {
-        "zh": "专业学位（仅用于封面纸色）",
+        "zh": "专业学位",
         "en": "Professional degree cover stock"
-      }
+      },
+      "setup": true,
+      "description": "仅用于封面纸色"
     },
     "title_en": {
       "type": "string",
       "label": {
         "zh": "英文论文题目",
         "en": "English title"
-      }
+      },
+      "setup": true
     },
     "subtitle": {
       "type": "string",
@@ -50,7 +55,8 @@
       "label": {
         "zh": "中国图书分类号",
         "en": "Chinese Library Classification code"
-      }
+      },
+      "setup": true
     },
     "secret": {
       "type": "string",
@@ -59,33 +65,29 @@
         "en": "University-approved classification and term"
       }
     },
-    "department": {
-      "type": "string",
-      "label": {
-        "zh": "培养单位",
-        "en": "School or department"
-      }
-    },
     "subject": {
       "type": "string",
       "label": {
         "zh": "学科及专业名称",
         "en": "Discipline and major"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "指导教师姓名及职称",
         "en": "Supervisor and title"
-      }
+      },
+      "setup": true
     },
     "submitted": {
       "type": "string",
       "label": {
         "zh": "提交论文年月",
         "en": "Submission date"
-      }
+      },
+      "setup": true
     },
     "cover_year": {
       "type": "string",
@@ -104,32 +106,36 @@
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "校系统生成且已签署的原创性及授权声明 PDF",
+        "zh": "签署声明 PDF",
         "en": "Signed originality and authorization PDF from the university system"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "校系统生成且已签署的原创性及授权声明 PDF"
     },
     "ai_pdf": {
       "type": "string",
       "label": {
-        "zh": "经本人核准的 AI 工具使用声明单页 PDF",
+        "zh": "AI 使用声明 PDF",
         "en": "Single-page AI use statement approved by the author"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "经本人核准的 AI 工具使用声明单页 PDF"
     },
     "ai_text": {
       "type": "string",
       "label": {
-        "zh": "如实填写 AI 使用声明，不默认填写未使用",
+        "zh": "AI 使用声明",
         "en": "Truthful AI use statement; no default declaration"
-      }
+      },
+      "description": "如实填写 AI 使用声明，不默认填写未使用"
     },
     "ai_review_text": {
       "type": "string",
       "label": {
-        "zh": "去除身份信息的 AI 使用声明正文",
+        "zh": "匿名 AI 使用声明",
         "en": "AI use statement for blind review, with identifying details removed"
-      }
+      },
+      "description": "去除身份信息的 AI 使用声明正文"
     },
     "back_pdf": {
       "type": "string",
@@ -144,14 +150,16 @@
       "label": {
         "zh": "研究方向",
         "en": "Research direction"
-      }
+      },
+      "setup": true
     },
     "education": {
       "type": "string",
       "label": {
         "zh": "教育类型",
         "en": "Education route"
-      }
+      },
+      "setup": true
     },
     "coadvisor": {
       "type": "string",
@@ -177,7 +185,6 @@
   },
   "review": {
     "privateFields": [
-      "department",
       "advisor",
       "statement_pdf",
       "ai_text",

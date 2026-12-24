@@ -96,9 +96,9 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
+        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular")
-        })
+        })})
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1pt))
       }else{it}
@@ -124,16 +124,21 @@
     })
     counter(heading).update(0)
   }
+  let chapter-just-started=false
   for x in items{
-    if x.func()==heading and x.depth<=2{new()}
+    if x.func()==heading{
+      if x.depth==1 or (x.depth==2 and not chapter-just-started){new()}
+      chapter-just-started=x.depth==1
+    }else if x.func()!=parbreak and x.func()!=(context []).func() and x not in ([],[ ]){chapter-just-started=false}
     if x.func()==heading and x.depth==1 and (x.body==[结语] or x.body==[结论]){
       heading([结　语],numbering:none)
     }else{x}
   }
   if "conclusion" in slots{sec([结　语],slots.conclusion)}
   let bib=slots.bib_entries
-  if bib.len()>0 or "further-reading" in slots{
+  if slots.at("bibliography",default:none) not in (none,[]) or "further-reading" in slots{
     sec([参考文献],{
+      (slots.at("bib_manual", default: none))
       let groups=(("专著",("book",)),("期刊论文",("article-journal","article-magazine","article-newspaper")),
        ("学位论文与会议论文",("thesis","paper-conference")),("其他文献",()))
       let group-index=0
@@ -179,7 +184,8 @@
     let sections=xs.filter(x=>x.func()==heading and x.depth==1)
     if sections.len()==0{sec([附　录],slots.appendix)}
     else{
-      let i=0
+      let i=0;let k=xs.position(x=>x.func()==heading and x.depth==1)
+      if k>0{let prefix=xs.slice(0,k);let mark=prefix.enumerate().filter(((_,x))=>x.func()==(context []).func()).map(x=>x.first()).last(default:none);let anchor=if mark==none{()}else{(prefix.at(mark),)};let intro=if mark==none{prefix}else{prefix.slice(0,mark)+prefix.slice(mark+1)};xs=anchor+(xs.at(k),)+intro+xs.slice(k+1)}
       for x in xs{
         if x.func()==heading and x.depth==1{
           i+=1

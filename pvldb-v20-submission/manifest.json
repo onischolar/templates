@@ -1,20 +1,83 @@
 {
   "id": "pvldb-v20-submission",
-  "name": {"zh": "PVLDB / VLDB 双栏投稿稿", "en": "PVLDB / VLDB Two-Column Submission"},
-  "description": {"zh": "适用于《Proceedings of the VLDB Endowment》和 VLDB 会议投稿稿。", "en": "For submissions to Proceedings of the VLDB Endowment and the VLDB conference."},
+  "name": {
+    "zh": "PVLDB / VLDB 双栏投稿稿",
+    "en": "PVLDB / VLDB Two-Column Submission"
+  },
+  "description": {
+    "zh": "适用于《Proceedings of the VLDB Endowment》和 VLDB 会议投稿稿。",
+    "en": "For submissions to Proceedings of the VLDB Endowment and the VLDB conference."
+  },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "association-for-computing-machinery",
-  "reference": {"label": "VLDB 2027 / PVLDB Vol. 20 official formatting guidelines and manuscript template", "url": "https://www.vldb.org/2027/formatting-guidelines.html"},
-  "params": {
-    "paper_category": {"type": "string", "label": {"zh": "投稿类别：留空为常规研究，或填 Experiment, Analysis & Benchmark、Scalable Data Science、Vision", "en": "Submission category: leave blank for regular research, or enter Experiment, Analysis & Benchmark, Scalable Data Science, or Vision"}},
-    "short_title": {"type": "string", "label": {"zh": "首页出处栏用短题名（选填；默认用完整题名）", "en": "Short title for the first-page reference block (optional; defaults to the full title)"}},
-    "issue": {"type": "string", "label": {"zh": "期号（默认 1）", "en": "Issue number (defaults to 1)"}},
-    "proceedings_pages": {"type": "string", "label": {"zh": "出版起止页（未分配可留空）", "en": "Assigned proceedings page range (leave blank if unassigned)"}},
-    "proceedings_doi": {"type": "string", "label": {"zh": "出版 DOI（未分配可留空）", "en": "Assigned proceedings DOI (leave blank if unassigned)"}},
-    "artifact_url": {"type": "string", "label": {"zh": "代码、数据或复现实验材料的公开存档 URL（适用时填写）", "en": "Public archival URL for code, data, or other reproducibility artifacts (when applicable)"}}
+  "reference": {
+    "label": "VLDB 2027 / PVLDB Vol. 20 official formatting guidelines and manuscript template",
+    "url": "https://www.vldb.org/2027/formatting-guidelines.html"
   },
-  "slotOrder": ["abstract", "body", "acknowledgements", "appendix", "bibliography"],
-  "review": {"privateFields": ["artifact_url", "proceedings_doi"], "privateSlots": ["acknowledgements", "author-contact"]}
+  "params": {
+    "paper_category": {
+      "type": "string",
+      "label": {
+        "zh": "投稿类别",
+        "en": "Paper category"
+      },
+      "description": "Submission category: leave blank for regular research, or enter Experiment, Analysis & Benchmark, Scalable Data Science, or Vision"
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Short title"
+      },
+      "description": "Short title for the first-page reference block (optional; defaults to the full title)"
+    },
+    "issue": {
+      "type": "string",
+      "label": {
+        "zh": "期号（默认 1）",
+        "en": "Issue number (defaults to 1)"
+      }
+    },
+    "proceedings_pages": {
+      "type": "string",
+      "label": {
+        "zh": "出版起止页（未分配可留空）",
+        "en": "Assigned proceedings page range (leave blank if unassigned)"
+      }
+    },
+    "proceedings_doi": {
+      "type": "string",
+      "label": {
+        "zh": "出版 DOI（未分配可留空）",
+        "en": "Assigned proceedings DOI (leave blank if unassigned)"
+      }
+    },
+    "artifact_url": {
+      "type": "string",
+      "label": {
+        "zh": "材料存档链接",
+        "en": "Artifact URL"
+      },
+      "description": "Public archival URL for code, data, or other reproducibility artifacts (when applicable)"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "artifact_url",
+      "proceedings_doi"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contact"
+    ]
+  }
 }

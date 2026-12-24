@@ -37,7 +37,8 @@
           "zh": "博士",
           "en": "Doctorate"
         }
-      }
+      },
+      "setup": true
     },
     "body_language": {
       "type": "string",
@@ -59,7 +60,8 @@
           "zh": "英文",
           "en": "English"
         }
-      }
+      },
+      "setup": true
     },
     "output_format": {
       "type": "string",
@@ -86,86 +88,103 @@
           "zh": "紙本書脊",
           "en": "Print spine"
         }
-      }
+      },
+      "setup": true
     },
     "title_en": {
       "type": "string",
       "label": {
-        "zh": "英文論文題目（中文正文時填寫）",
-        "en": "English thesis title (for a Chinese main text)"
-      }
+        "zh": "英文論文題目",
+        "en": "English thesis title"
+      },
+      "description": "中文正文時填寫英文題目。"
     },
     "title_zh": {
       "type": "string",
       "label": {
-        "zh": "中文論文題目（英文正文時填寫）",
-        "en": "Chinese thesis title (for an English main text)"
-      }
+        "zh": "中文論文題目",
+        "en": "Chinese thesis title"
+      },
+      "description": "英文正文時填寫中文題目。"
     },
     "college": {
       "type": "string",
       "label": {
-        "zh": "學院中文全名",
-        "en": "Full college name in Chinese"
-      }
+        "zh": "學院",
+        "en": "College"
+      },
+      "setup": true,
+      "description": "填寫學院中文全名。"
     },
     "programme": {
       "type": "string",
       "label": {
-        "zh": "系所或學位學程中文全名",
-        "en": "Full department, institute or programme in Chinese"
-      }
+        "zh": "系所或學程",
+        "en": "Department or programme"
+      },
+      "setup": true,
+      "description": "填寫系所或學位學程正式中文全名。"
     },
     "college_en": {
       "type": "string",
       "label": {
-        "zh": "學院正式英文全名（含 College of 等）",
-        "en": "Full official English college name"
-      }
+        "zh": "學院英文名",
+        "en": "College (English)"
+      },
+      "description": "填寫正式英文全名，包含 College of 等。"
     },
     "programme_en": {
       "type": "string",
       "label": {
-        "zh": "系所或學程正式英文全名",
-        "en": "Full official English department, institute or programme"
-      }
+        "zh": "系所或學程英文名",
+        "en": "Department or programme (English)"
+      },
+      "description": "填寫系所或學位學程正式英文全名。"
     },
     "candidate_translation": {
       "type": "string",
       "label": {
-        "zh": "作者另一語言的姓名（正文中文填英文，正文英文填中文）",
-        "en": "Author’s name in the other language"
-      }
+        "zh": "作者另一語言姓名",
+        "en": "Author name (other language)"
+      },
+      "description": "正文中文時填英文姓名；正文英文時填中文姓名。"
     },
     "advisor": {
       "type": "string",
       "label": {
-        "zh": "指導教授中文姓名及學位或職銜",
-        "en": "Advisor’s Chinese name and degree or title"
-      }
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "setup": true,
+      "description": "中文姓名及學位或職銜。"
     },
     "advisor_en": {
       "type": "string",
       "label": {
-        "zh": "指導教授英文姓名及學位或職銜",
-        "en": "Advisor’s English name and degree or title"
-      }
+        "zh": "指導教授英文名",
+        "en": "Advisor (English)"
+      },
+      "description": "英文姓名及學位或職銜。"
     },
     "year_ce": {
       "type": "number",
       "label": {
-        "zh": "提出論文的西元年",
-        "en": "Gregorian submission year"
+        "zh": "西元年份",
+        "en": "Submission year (CE)"
       },
-      "default": 0
+      "default": 0,
+      "setup": true,
+      "description": "提出論文的西元年。"
     },
     "month": {
       "type": "number",
       "label": {
-        "zh": "提出論文的月份（1–12）",
-        "en": "Submission month (1–12)"
+        "zh": "月份",
+        "en": "Submission month"
       },
-      "default": 0
+      "default": 0,
+      "setup": true,
+      "description": "提出論文的月份，1–12。"
     },
     "spine_width": {
       "type": "number",
@@ -178,10 +197,11 @@
     "approval_pdf": {
       "type": "string",
       "label": {
-        "zh": "已簽署的口試委員會審定書 PDF（單頁；不附可留空）",
-        "en": "Signed oral examination approval PDF, one page (optional in electronic copy)"
+        "zh": "口試委員會審定書",
+        "en": "Signed approval PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已簽署的口試委員會審定書 PDF（單頁；不附可留空）"
     }
   },
   "review": {

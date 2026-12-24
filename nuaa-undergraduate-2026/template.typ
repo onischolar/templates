@@ -15,7 +15,7 @@
   })
   let cen(body,n:12pt)=c(body,n:n,f:face,w:"regular")
   let new()=pagebreak(weak:true)
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and {let lv=x.fields().at("level",default:auto);if lv==auto{x.fields().at("depth",default:1)==1}else{lv==1}}
   let nodes(x)=if x.func()==[].func(){x.children}else{(x,)}
   let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let chapter(..x)={
@@ -29,7 +29,8 @@
     let v=query(<nuaa-ug-body>).at(0,default:none)
     if v!=none and loc.page()>=v.location().page(){"1"}else{"i"}
   }
-  let folio=context {
+  let blank(pg)=query(<nuaa-before>).zip(query(<nuaa-after>)).any(((a,b))=>a.location().page() < pg and pg < b.location().page())
+  let folio=context if not blank(here().page()) {
     let f=phase(here())
     align(if calc.odd(here().page()){right}else{left},
       text(if f=="1"{[-#counter(page).display(f)-]}else{counter(page).display(f)},font:face,size:10.5pt))
@@ -94,7 +95,8 @@
     v(18pt);block({set par(first-line-indent:0pt);text(t,font:f,size:15pt,weight:"bold");x.join(sep)})
   }
   let body=nodes(slots.body)
-  set page(..sheet,header:none,footer:folio,footer-descent:5mm,numbering:none)
+  let has-front=body.any(root) or ("abstract","abstract-en").any(k=>slots.at(k,default:none) not in (none,[]))
+  set page(..sheet,header:none,footer:if has-front{folio}else{none},footer-descent:5mm,numbering:none)
   counter(page).update(1)
   if "abstract" in slots{section([摘　　要],{slots.abstract;kw([关键词：],meta.keywords_list,"；")},listed:false)}
   if "abstract-en" in slots{
@@ -107,7 +109,7 @@
     ]))
     section([目　　录],pad(left:2em,outline(title:none,depth:3,indent:1em)),listed:false)
   }
-  pagebreak(weak:true,to:"odd");set page(header:head,header-ascent:5mm)
+  [#metadata(none)<nuaa-before>];pagebreak(weak:true,to:"odd");[#metadata(none)<nuaa-after>];set page(header:head,header-ascent:5mm,footer:folio)
   counter(page).update(1);[#metadata(none)<nuaa-ug-body>]
   counter(heading).update(0)
   set figure.caption(separator:h(1em))
@@ -123,7 +125,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt)
+          block(above:0pt,below:0pt,inset:(bottom:6pt),cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -148,14 +150,19 @@
   }
   let series(items,appendix:false)={
     let n=0
-    for x in items{
+    let first=if appendix{items.position(root)}else{none}
+    for (idx,x) in items.enumerate(){
+      if first!=none and idx < first{continue}
       if root(x){
         new();reset();n+=1
         if appendix{
+          let prefix=if idx==first{items.slice(0,idx)}else{()}
+
           let h=heading([附录 #numbering("A",n)　#x.body],numbering:none)
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))
+          {set heading(numbering:(..xs)=>numbering("A.1",..xs.pos()));set figure(numbering:k=>numbering("A.1",n,k));set math.equation(numbering:k=>[(#numbering("A.1",n,k))]);prefix.join()}
         }else{x}
       }else{
         let i=calc.max(1,n)

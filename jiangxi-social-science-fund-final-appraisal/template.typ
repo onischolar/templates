@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -25,6 +26,7 @@
   if here().page()>1{align(center,tx(10.5pt,str(here().page()-1)))}
  })
  set text(size:12pt,font:sg,lang:"zh",top-edge:12pt,bottom-edge:0pt)
+ show footnote.entry:it=>pad(bottom:12pt,it)
  set par(leading:8pt,spacing:8pt)
  let placeform(t,v0,i)=grid(columns:(if i < 2 or i==5 {80pt}else {128pt},1fr),align:left+bottom,tx(16pt,t,f:zh-fangsong,b:true),
   if i < 2 {block(width:118pt,above:0pt,below:0pt,stroke:(bottom:.5pt),if ok(v0){tx(16pt,v0,f:zh-fangsong)}else {[]})}
@@ -105,7 +107,7 @@
  v(37pt);hd([二、总结报告])
  frame([主要内容提示：1、预期研究计划的执行情况；2、成果内容及研究方法的突出特色、主要建树及创新；3、成果的学术价值和应用价值，获奖及转载、引用情况；4、不足和尚需深入研究的问题。],{
   slots.body
-  if slots.bib_entries.len()>0 {oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {({render-bib((slots.at("bib_manual", default: none)));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}})}
  },min:410pt,sign:sig([项目负责人（签章）：]))
  br()
  hd([三、主要成果])

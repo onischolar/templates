@@ -127,7 +127,7 @@
   let list=nodes(slots.body)
   if "abstract" in slots or "abstract-en" in slots{
     start()
-    set page(..sheet,header:none,footer:folio("I"),footer-descent:2pt,numbering:none)
+    set page(..sheet,header:none,footer:folio("I"),footer-descent:8pt,numbering:none)
     counter(page).update(1)
     if "abstract" in slots{
       front-title([摘　　要])
@@ -141,7 +141,7 @@
   }
   if list.any(root){
     start()
-    set page(..sheet,header:none,footer:folio("i"),footer-descent:2pt,numbering:none)
+    set page(..sheet,header:none,footer:folio("i"),footer-descent:8pt,numbering:none)
     counter(page).update(1)
     front-title(if en{[Table of Contents]}else{[目　　录]},latin:en)
     set text(size:if en{9pt}else{10.5pt})
@@ -149,7 +149,7 @@
     outline(title:none,depth:3,indent:1em)
   }
   start()
-  set page(..sheet,header:header,header-ascent:0mm,footer:folio("1"),footer-descent:2pt,numbering:none)
+  set page(..sheet,header:header,header-ascent:0mm,footer:folio("1"),footer-descent:8pt,numbering:none)
   counter(page).update(1);counter(heading).update(0)
   set figure(gap:10.5pt)
   show figure:set text(size:10.5pt)

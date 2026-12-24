@@ -44,23 +44,26 @@
     "authors_en": {
       "type": "string",
       "label": {
-        "zh": "英文署名，每行一人，按作者顺序",
-        "en": "English author names, one per line in author order"
-      }
+        "zh": "英文署名",
+        "en": "English author names"
+      },
+      "description": "英文署名，每行一人，按作者顺序"
     },
     "author_units": {
       "type": "string",
       "label": {
-        "zh": "作者的完整单位（含省、市、邮编）；每行一作者，一人有多个单位用竖线｜分隔",
-        "en": "Full affiliations with location and postal code. One author per line; split multiple affiliations with ｜"
-      }
+        "zh": "作者单位",
+        "en": "Author affiliations"
+      },
+      "description": "作者单位列表优先；未填才用本项。含省市邮编，每行一作者，多单位用｜隔开。"
     },
     "units_en": {
       "type": "string",
       "label": {
-        "zh": "英文单位（含城市、邮编、国家），按照中文单位去重编号每行对应一个",
-        "en": "English affiliations with city, postal code and country, one per numbered Chinese affiliation"
-      }
+        "zh": "英文单位",
+        "en": "English affiliations"
+      },
+      "description": "优先使用作者单位列表中的英译；缺失时可在此备用字段补充。英文单位（含城市、邮编、国家），按照中文单位去重编号每行对应一个"
     },
     "classification": {
       "type": "string",
@@ -100,10 +103,11 @@
     "copyright_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的论文学术版权声明（PDF）",
+        "zh": "版权声明PDF",
         "en": "Signed manuscript copyright declaration (PDF)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的论文学术版权声明（PDF）"
     }
   },
   "slotOrder": [

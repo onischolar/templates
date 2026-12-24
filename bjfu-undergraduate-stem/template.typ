@@ -124,7 +124,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([#(if eng{[Tab.]}else{[续表]}) #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))#(if eng{[ (continued)]})],n:10.5pt,f:face)
+          block(inset:(bottom:5pt),cen([#(if eng{[Tab.]}else{[续表]}) #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))#(if eng{[ (continued)]})],n:10.5pt,f:face))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..h.children.map(x=>strong(x)),
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -175,15 +175,26 @@
   series(chapters)
   if slots.bibliography!=none and slots.bibliography!=[]{
     section([参考文献],{
-      let entries=slots.bib_entries;if entries.len()==0{render-bib(slots.bibliography,size:10.5pt,leading:2.6pt,entry-spacing:0pt)}
-      else{render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,
-        leading:2.6pt,entry-spacing:0pt,hanging-indent:2em)}
+      let entries=slots.bib_entries
+      render-bib(slots.at("bib_manual",default:none),size:10.5pt,
+        leading:2.6pt,entry-spacing:0pt)
+      if entries.len()>0 {
+        render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,
+          leading:2.6pt,entry-spacing:0pt,hanging-indent:2em)
+      }
     })
   }
   if not blind and "acknowledgements" in slots{section([致谢],text(slots.acknowledgements,size:10.5pt))}
   if "appendix" in slots{
     set text(size:10.5pt)
-    series(nodes(slots.appendix),appendix:true)
+    let xs=nodes(slots.appendix)
+    let first=xs.position(root)
+    if first==none{series(xs,appendix:true)}
+    else{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      series((xs.at(first),)+intro+xs.slice(first+1),appendix:true)
+    }
   }
   if not blind{leaf([],bg:image(art,width:100%,height:100%,fit:"stretch"))}
 }

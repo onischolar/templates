@@ -4,10 +4,11 @@
   show:oni-academic-defaults
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
-  let has(k)=slots.at(k,default:[])!=[]
+  let has(k)=slots.at(k,default:none) not in (none,[])
   let get(k)=meta.at(k,default:"")
   let split(v)=if v=="" or v==none{()}else{v.split(regex("\\s*[；;]\\s*")).filter(x=>x!="")}
-  let au(a,k)=split(a.at(k,default:""))
+  let units-of(a)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="")
+  let own(a)=units-of(a).map(u=>u.name).dedup()
   let serif=(..latin-serif,..zh-serif)
   let sans=(..latin-sans,..zh-sans)
   let kai=(..latin-serif,..zh-kai)
@@ -31,7 +32,7 @@
     if c!="" or arr.len()>0{
       if f!=""{linebreak()}
       let from-meta=arr.map(a=>{
-        let aff=a.at("affiliation",default:"")
+        let aff=own(a).join("；")
         let pos=a.at("position",default:a.at("academic_title",default:""))
         let degree=a.at("degree",default:"")
         let mail=a.at("email",default:"")
@@ -43,7 +44,7 @@
   let fund-marker(n)=""
   let circle-number(n)=if n <= 20 {str.from-unicode(0x245f + n)}else if n <= 35 {str.from-unicode(0x3250 + n - 20)}else if n<=50{str.from-unicode(0x32b0 + n - 35)}else{box(circle(stroke:.45pt,inset:1pt,text(size:.75em,str(n))))}
   set footnote(numbering:n=>{
-    let offset=if named and first-note!=[] {1} else {0}
+    let offset=if named and first-note not in (none,[]) {1} else {0}
     circle-number(calc.max(1,n - offset))
   })
   show footnote.entry:set text(font:serif,size:9pt)
@@ -75,8 +76,9 @@
       block(breakable:true,table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.85pt),..header.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.85pt)))
     }else{t}
   }
-  let units=authors.map(a=>au(a,"affiliation")).flatten().dedup()
-  let affiliation-numbers(a)=if units.len() < 2{""}else{au(a,"affiliation").dedup().map(u=>str(units.position(x=>x==u)+1)).join(",")}
+  let records=authors.map(units-of).flatten()
+  let units=records.map(u=>u.name).dedup()
+  let affiliation-numbers(a)=if units.len() < 2{""}else{own(a).map(u=>str(units.position(x=>x==u)+1)).join(",")}
   let people(english:false)={
     let key=if english{"name_en"}else{"name"}
     let name(a)=if not english{a.name}else if a.at("family_en",default:"")!=""{upper(a.family_en)+" "+a.at("given_en",default:"")}else{
@@ -85,18 +87,15 @@
     }
     let displayed=authors.filter(a=>name(a)!="")
     if displayed.len()>0{
-      printed(displayed.map(a=>[#name(a)#if affiliation-numbers(a)!=""{super(affiliation-numbers(a))}]).join(if english{", "}else{"，"}),font:if english{latin-serif}else{kai},place:center,below:4pt)
+      printed(displayed.map(a=>[#name(a)#if affiliation-numbers(a) not in (none,""){super(affiliation-numbers(a))}]).join(if english{", "}else{"，"}),font:if english{latin-serif}else{kai},place:center,below:4pt)
       for (i,u) in units.enumerate(){
-        let v=if not english{u}else{displayed.map(a=>{
-          let j=au(a,"affiliation").position(x=>x==u)
-          if j==none{""}else{au(a,"affiliation_en").at(j,default:"")}
-        }).find(x=>x!="")}
+        let v=if not english{u}else{records.filter(x=>x.name==u and x.at("name_en",default:"")!="").map(x=>x.name_en).first(default:none)}
         if v!=none{ printed([#if units.len()>1{[#(i+1). #h(.25em)]}#v],font:if english{latin-serif}else{serif},size:10.5pt,place:center) }
       }
     }
   }
 
-  printed([#meta.title#if first-note!=[]{footnote(first-note,numbering:fund-marker)}],font:sans,size:16pt,weight:"bold",place:center,below:6pt,keep:true)
+  printed([#meta.title#if first-note not in (none,[]){footnote(first-note,numbering:fund-marker)}],font:sans,size:16pt,weight:"bold",place:center,below:6pt,keep:true)
   if get("subtitle")!=""{printed([——#get("subtitle")],place:center,below:4pt)}
   people()
 
@@ -106,11 +105,12 @@
   slots.body
   if named and has("acknowledgements"){printed(slots.acknowledgements,size:10.5pt,above:6pt)}
 
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]) {
     printed([参考文献],font:sans,size:12pt,weight:"bold",above:6pt,below:4pt,keep:true)
     render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt)
   }
 
+  if get("title_en")=="" and get("subtitle_en")=="" and authors.any(a=>a.at("name_en",default:"")!="" or a.at("family_en",default:"")!=""){v(9pt)}
   if get("title_en")!=""{printed(get("title_en"),font:latin-serif,size:14pt,weight:"bold",place:center,above:6pt,keep:true)}
   if get("subtitle_en")!=""{printed([—#get("subtitle_en")],font:latin-serif,place:center)}
   people(english:true)

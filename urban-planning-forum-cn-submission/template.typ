@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -64,9 +65,10 @@
   }
   if named {flow(fld("基金项目：",val("funding")),sz:9pt,advance:14pt)}
   flow(slots.body,indent:2em,just:true)
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[]){
     sec([参考文献])
     show:flow.with(sz:9pt,advance:14pt)
+    slots.at("bib_manual", default: none)
     for e in slots.bib_entries {
       block(width:100%,inset:(left:18pt),below:5pt,{
         set par(first-line-indent:(amount:-18pt,all:true))

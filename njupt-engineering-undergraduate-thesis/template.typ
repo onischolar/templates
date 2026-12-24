@@ -73,7 +73,7 @@
     cen([ABSTRACT],f:latin-serif,w:"bold");v(6mm);slots.at("abstract-en");kw([Key words: ],meta.keywords_en_list,"; ")
   }
   let body=nodes(slots.body)
-  if body.any(root) or "introduction" in slots or "conclusion" in slots{
+  if body.any(root) or "introduction" in slots or "conclusion" in slots or slots.at("appendix",default:[])!=[]{
     show outline.entry:it=>link(it.element.location(),it.indented(it.prefix(),[
       #text(it.body(),size:12pt)
       #h(.3em)#box(width:1fr,it.fill)#h(.3em)#context counter(page).at(it.element.location()).first()
@@ -97,7 +97,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=it.columns.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face)
+          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face);v(5pt)
         })
         table(columns:it.columns,align:it.align,table.header(repeat,table.hline(stroke:1.5pt),..h.children,
           table.hline(stroke:.75pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -133,7 +133,9 @@
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
     let a=0
-    if not xs.any(root){explicit([附录A],[]);reset();a=1}
+    let first=xs.position(root)
+    if first==none{explicit([附录A],[]);reset();a=1}
+    else if first>0{let intro=xs.slice(0,first);let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()};xs=anchor+(xs.at(first),)+intro+xs.slice(first + 1)}
     for c in xs{
       if root(c){
         a+=1;reset();explicit([附录#numbering("A",a)　#c.body],[])

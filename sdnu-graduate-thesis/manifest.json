@@ -28,7 +28,21 @@
         "professional-master",
         "doctor"
       ],
-      "default": "academic-master"
+      "default": "academic-master",
+      "optionLabels": {
+        "academic-master": {
+          "zh": "学术硕士",
+          "en": "Academic master’s"
+        },
+        "professional-master": {
+          "zh": "专业硕士",
+          "en": "Professional master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
     },
     "body_type": {
       "type": "string",
@@ -41,7 +55,17 @@
         "small-four-25pt",
         "four-28pt"
       ],
-      "default": "small-four-25pt"
+      "default": "small-four-25pt",
+      "optionLabels": {
+        "small-four-25pt": {
+          "zh": "小四号／25pt行距",
+          "en": "12 pt / 25 pt baseline"
+        },
+        "four-28pt": {
+          "zh": "四号／28pt行距",
+          "en": "14 pt / 28 pt baseline"
+        }
+      }
     },
     "title_en": {
       "type": "string",
@@ -63,17 +87,19 @@
       "type": "string",
       "setup": true,
       "label": {
-        "zh": "指导教师（匿名不印）",
+        "zh": "指导教师",
         "en": "Supervisor (anonymous copy omits it)"
-      }
+      },
+      "description": "指导教师（匿名不印）"
     },
     "school": {
       "type": "string",
       "setup": true,
       "label": {
-        "zh": "培养单位（匿名不印）",
+        "zh": "培养单位",
         "en": "School (anonymous copy omits it)"
-      }
+      },
+      "description": "培养单位（匿名不印）"
     },
     "date": {
       "type": "string",
@@ -93,34 +119,33 @@
     },
     "cover_pdf": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "上传学校统一印制的具名封皮 PDF（匿名稿不使用）",
-        "en": "Upload the official named cover PDF (not used in review)"
+        "zh": "具名封皮",
+        "en": "Named cover PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "上传学校统一印制的具名封皮 PDF（匿名稿不使用）"
     },
     "blind_cover_pdf": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "上传校版已去身份的匿名封皮 PDF",
-        "en": "Upload the official already-anonymized cover PDF"
+        "zh": "匿名封皮",
+        "en": "Anonymous cover PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "上传校版已去身份的匿名封皮 PDF"
     },
     "declaration_pdf": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "上传学校独创声明与使用授权书的签字 PDF",
-        "en": "Upload the official signed declaration and authorization PDF"
+        "zh": "独创声明与授权书",
+        "en": "Signed declaration PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "上传学校独创声明与使用授权书的签字 PDF"
     },
     "declaration_pdf_pages": {
       "type": "number",
-      "setup": true,
       "label": {
         "zh": "签署声明 PDF 页数",
         "en": "Signed declaration PDF page count"
@@ -129,19 +154,19 @@
     },
     "video_url": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "艺术等按学校要求填写实际视频资料链接（无则空）",
-        "en": "Video link when required, e.g. for art theses"
-      }
+        "zh": "视频资料链接",
+        "en": "Video link"
+      },
+      "description": "艺术等按学校要求填写实际视频资料链接（无则空）"
     },
     "video_code": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "视频网盘提取码（匿名不显示）",
+        "zh": "视频网盘提取码",
         "en": "Video access code (named only)"
-      }
+      },
+      "description": "视频网盘提取码（匿名不显示）"
     }
   },
   "slotOrder": [

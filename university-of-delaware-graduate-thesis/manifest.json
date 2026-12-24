@@ -1,0 +1,169 @@
+{
+  "id": "university-of-delaware-graduate-thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "特拉华大学硕博学位论文",
+    "en": "University of Delaware Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于特拉华大学硕士及博士学位论文，由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for University of Delaware graduate theses and dissertations."
+  },
+  "reference": {
+    "label": "University of Delaware Thesis and Dissertation Manual, January 2026",
+    "url": "https://www.udel.edu/content/dam/udelImages/grad-college/graduate-college-pdfs/UD-Thesis-Manual-1-21.pdf"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Thesis"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "heading-style": {
+      "type": "string",
+      "label": {
+        "zh": "章节标题",
+        "en": "Section numbering"
+      },
+      "options": [
+        "decimal",
+        "plain"
+      ],
+      "optionLabels": {
+        "decimal": {
+          "zh": "数字编号",
+          "en": "Decimal"
+        },
+        "plain": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "decimal",
+      "setup": true
+    },
+    "references-title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "Reference heading"
+      },
+      "options": [
+        "references",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        }
+      },
+      "default": "references"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "graduation-term": {
+      "type": "string",
+      "label": {
+        "zh": "毕业学期",
+        "en": "Graduation term"
+      },
+      "description": "Enter the graduation term and year, e.g. Spring 2027.",
+      "setup": true
+    },
+    "graduate-dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "setup": true
+    },
+    "dean-date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月年",
+        "en": "Graduation month and year"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Separate committee member names with a semicolon and space."
+    },
+    "copyright-year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "graduate-dean",
+      "committee"
+    ],
+    "privateSlots": [
+      "epigraph",
+      "preface",
+      "acknowledgements",
+      "dedication"
+    ]
+  },
+  "slotOrder": [
+    "epigraph",
+    "preface",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "abstract",
+    "body",
+    "notes",
+    "bibliography",
+    "appendix"
+  ],
+  "class": "thesis"
+}

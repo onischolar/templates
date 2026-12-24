@@ -83,10 +83,10 @@
  }
  slots.body
  if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
- if slots.bib_entries.len()>0 {
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
    section[参考文献]
    show "et al.":v=>emph(v)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)
+   slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)
  }
  if named and has(val("author_biographies")) {row([\[作者简介\]],val("author_biographies"))}
  if "appendix" in slots {section[附录];slots.appendix}

@@ -22,7 +22,7 @@
       ..x.map(((k,v))=>(strong(k),linefield(v))).flatten())
   }
   let composed(c)=page(..sheet,numbering:none,header:none,footer:none,
-    background:place(bottom+center,image("ecupl-background.jpeg",width:210mm,height:134.4mm,fit:"stretch")),c)
+    background:place(bottom+center,image("ecupl-background.jpeg",width:210mm,height:134.4mm,fit:"stretch",alt:"East China University of Political Science and Law cover background")),c)
   let foot(n)=context cen(counter(page).display(n),s:9pt,w:"regular")
   let header=context {
     let front=query(<ecupl-front>).at(0,default:none)
@@ -39,7 +39,7 @@
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:0pt,justify:true)
   composed({
     align(right,block(width:76mm,rows((("Institution Code:","10276"),("Student ID:",if blind{""}else{g("student_id")})),columns:(37mm,1fr),size:12pt)))
-    v(6mm);align(center,image("ecupl-wordmark.png",width:130mm))
+    v(6mm);align(center,image("ecupl-wordmark.png",width:130mm,alt:"East China University of Political Science and Law"))
     v(1fr)
     cen([申请硕士学位论文],s:30pt,font:zh-sans+latin-serif,w:"regular")
     v(7pt);cen([Thesis Submitted for the Master’s Degree],s:20pt,w:"regular")
@@ -107,7 +107,7 @@
   }
   new();set page(footer:foot("1"))
   counter(page).update(1)
-  set footnote(numbering:i=>context {
+  set footnote(numbering:i=>{
     let ns=query(footnote)
     let n=ns.at(i - 1,default:none)
     if n==none{"1"}else{str(ns.slice(0,i).filter(x=>x.location().page()==n.location().page()).len())}
@@ -122,16 +122,14 @@
   show figure.where(kind:table):set figure.caption(position:top)
   set table(align:center+horizon,stroke:none,inset:(x:3pt,y:4pt))
   show table:set par(first-line-indent:0pt,leading:3pt,justify:false)
-  show figure.where(kind:table):f=>{
-    show table:it=>{
-      let h=it.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
-        let n=h.children.len()
-        table(columns:(1fr,)*n,table.header(table.hline(stroke:1pt),..h.children,table.hline(stroke:.5pt)),
-          ..it.children.slice(1),table.hline(stroke:1pt))
-      }else{it}
-    }
-    f
+  show figure.where(kind:table):f=>context{
+    let t=f.body.fields().at("children",default:(f.body,)).first();let h=t.fields().at("children",default:()).first(default:none)
+    if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
+      let cols=t.columns.len();let rows=1+calc.ceil((t.children.len()-1)/cols)
+      set table(stroke:(_,y)=>(top:if y==0{1pt}else{none},bottom:if y==0{.5pt}else if y==rows - 1{1pt}else{none}))
+      show table.cell: cell=>block(width:146.6mm/cols,above:0pt,below:0pt,cell)
+      f
+    }else{f}
   }
   set math.equation(number-align:right)
   let close-note(xs)={
@@ -188,7 +186,10 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if xs.any(level-one){chapter-body(xs,appendix:true)}else{section([Appendix],slots.appendix)}
+    if xs.any(level-one){let k=xs.position(level-one);let prefix=xs.slice(0,k);
+let mark=prefix.enumerate().filter(((_,x))=>x.func()==(context []).func()).map(x=>x.first()).last(default:none);
+let anchor=if mark==none{()}else{(prefix.at(mark),)};let intro=if mark==none{prefix}else{prefix.slice(0,mark)+prefix.slice(mark+1)};
+chapter-body(anchor+(xs.at(k),)+intro+xs.slice(k+1),appendix:true)}else{section([Appendix],slots.appendix)}
   }
   if not blind and "publications" in slots{section([Research Results Obtained During the Study for Master Degree],slots.publications)}
   if not blind and "acknowledgements" in slots{section([Acknowledgements],slots.acknowledgements)}

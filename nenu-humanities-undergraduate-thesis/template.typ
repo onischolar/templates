@@ -101,9 +101,9 @@
   counter(page).update(1)
   if "abstract" in slots{summary(false,slots.abstract,meta.keywords_list);new()}
   if "abstract-en" in slots{summary(true,slots.at("abstract-en"),meta.keywords_en_list);new()}
-  heading(outline-title,numbering:none)
-  outline(depth:3,title:none)
-  new()
+  context if query(heading).any(h=>h.outlined and h.level<=3 and h.body!=outline-title){
+    heading(outline-title,numbering:none,outlined:false);outline(depth:3,title:none);new()
+  }
   let hdr=if blind{none}else{block(width:100%,stroke:(bottom:.5pt),inset:(bottom:3pt),
     centered([东北师范大学学士学位论文],font:hei,size:12pt))}
   set page(..a4,numbering:"1",header:hdr,header-ascent:23%,footer:folio("1"),footer-descent:20%)
@@ -179,7 +179,7 @@
     node
   }
   let end(t,c)={new();heading(t,numbering:none);c}
-  if "bibliography" in slots{end([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:(10.5pt / 4),entry-spacing:0pt))}
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){end([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:(10.5pt / 4),entry-spacing:0pt))}
   end([#ai-name],{
     if ai.len()>0{ai.join()}
     else{
@@ -195,7 +195,13 @@
   if "appendix" in slots{
     let a=0
     let sec=kids(slots.appendix)
-    if not sec.any(x=>x.func()==heading and x.depth==1){
+    let first=sec.position(x=>x.func()==heading and x.at("depth",default:1)==1)
+    if first!=none and first>0{
+      let prefix=sec.slice(0,first)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      sec=anchor+(sec.at(first),)+prefix+sec.slice(first+1)
+    }
+    if first==none{
       new();a=1;appendix.update(a);reset();counter(heading).update((a,));heading([附录A],numbering:none)
     }
     for x in sec{

@@ -7,7 +7,7 @@
   let who=if blind{()}else{meta.authors}
   let cn=(..latin-serif,..zh-serif)
   let sans=(..latin-sans,..zh-sans)
-  let kai=(..latin-serif,..zh-kai)
+  let kai=zh-kai
   let plain(x)=if x.has("text"){x.text}else if x.has("children"){x.children.map(plain).join()}else if x.has("body"){plain(x.body)}else{""}
   let p(c,size:12pt,font:cn,weight:"regular",place:left,above:0pt,below:0pt,keep:false)=block(width:100%,sticky:keep,above:above,below:below,align(place,{
     set text(font:font,size:size,weight:weight)
@@ -116,7 +116,7 @@
     keywords([关键词：],meta.keywords_list,size:12pt,sep:"，")
     pagebreak(weak:true)
   }
-  if has("abstract-en") or g("title_en")!=""{
+  if has("abstract-en") or meta.keywords_en_list.len()>0{
     set text(font:latin-serif,size:12pt,lang:"en")
     set par(leading:2pt,spacing:2pt,first-line-indent:(amount:24pt,all:true))
     if false and g("title_en")!=""{p(g("title_en"),size:16pt,weight:"bold",font:latin-serif,place:center,below:8pt,keep:true)}
@@ -126,6 +126,9 @@
     pagebreak(weak:true)
   }
   
+  let body-nodes=if slots.body.has("children"){slots.body.children}else{(slots.body,)}
+  let entries=body-nodes.any(x=>x.func()==heading and x.at("outlined",default:true)) or has("conclusions") or has("notes") or has("appendix") or (slots.at("bibliography",default:none) not in (none,[],[ ])) or (not blind and (has("foreword") or has("biography") or has("publications") or has("acknowledgements")))
+  if entries{
   label-head([目　录],len:16pt,listed:false)
   show outline.entry:it=>{
     let n=it.level
@@ -136,6 +139,7 @@
     block(width:100%,above:0pt,below:3pt,{set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false);link(v.location(),it.indented(prefix,b))})
   }
   outline(title:none,depth:4,indent:14pt)
+  }
   if g("lists_of_figures_tables",default:false)==true{
     pagebreak(weak:true)
     label-head([插图清单],listed:false)
@@ -171,7 +175,7 @@
       if first!=none and first.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let total=t.columns.len()
         let continued=context if here().page()>fig.location().page(){
-          align(left,text([续表],font:sans,size:10.5pt))
+          block(above:0pt,below:0pt,inset:(bottom:6pt),align(left,text([续表],font:sans,size:10.5pt)))
         }
         block(breakable:true,table(columns:t.columns,align:t.align,table.header(
           table.cell(colspan:total,inset:0pt,continued),table.hline(stroke:.85pt),..first.children,table.hline(stroke:.45pt)
@@ -198,7 +202,7 @@
     let top(x)=x.func()==heading and x.depth==1 and x.at("outlined",default:true)
     let cnseq(n)=numbering("一",n)
     let render(list,id)={
-      let n(v)=if appendix{numbering("A-1",1,v)}else if true{numbering("1.1",id,v)}else{numbering("1",v)}
+      let n(v)=if appendix{numbering("A-1",id,v)}else if true{numbering("1.1",id,v)}else{numbering("1",v)}
       if appendix and false{
         show figure.where(kind:image):set figure(numbering:n)
         show figure.where(kind:table):set figure(numbering:n)
@@ -207,14 +211,24 @@
       }else{
         show figure.where(kind:image):set figure(numbering:n)
         show figure.where(kind:table):set figure(numbering:n)
-        set math.equation(numbering:v=>[#"（"#numbering("1.1",id,v)#"）"],number-align:right,supplement:[式])
+        set math.equation(numbering:v=>[#"（"#n(v)#"）"],number-align:right,supplement:[式])
         list.join()
       }
     }
     let left=()
     let ch=0
-    for v in parts{
-      if top(v) and not appendix{
+    let first=if appendix{parts.position(top)}else{none}
+    for (idx,v) in parts.enumerate(){
+      if first!=none and idx < first{continue}
+      if top(v) and appendix{
+        render(left,calc.max(ch,1));left=();ch+=1
+        counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+        let prefix=if idx==first{parts.slice(0,idx)}else{()}
+        if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+        let h=heading([附录 #numbering("A",ch)　#v.body],level:2,numbering:none)
+        let tag=v.at("label",default:none);if tag==none{h}else{[#h#tag]}
+        left+=prefix
+      }else if top(v) and not appendix{
         render(left,calc.max(ch,1));left=()
         ch+=1
         pagebreak(weak:true)
@@ -229,7 +243,7 @@
   fold(slots.body)
   if has("conclusions"){pagebreak(weak:true);[#metadata([结论])<jlu-running>];label-head([结论]);fold(slots.conclusions)}
   if has("notes"){label-head([注释]);slots.notes}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     pagebreak(weak:true)
     [#metadata([参考文献])<jlu-running>]
     label-head([参考文献],len:16pt)

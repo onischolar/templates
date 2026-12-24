@@ -142,7 +142,7 @@
       if h!=none and h.func()==table.header and f.numbering!=none and not t.children.any(x=>x.func()==table.hline){
         let n=h.children.len()
         let more=context if here().page()>f.location().page(){
-          align(right,[续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))])
+          block(above:0pt,below:0pt,inset:(bottom:6pt),align(right,[续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))]))
         }
         table(columns:t.columns,table.header(table.cell(colspan:n,inset:0pt,more),table.hline(stroke:1.5pt),
           ..h.children,table.hline(stroke:1pt)),..t.children.slice(1),table.hline(stroke:1.5pt))
@@ -177,14 +177,19 @@
     let k=0
     if main and parts.any(chapter){new();heading([正文],numbering:none)}
     if app and not parts.any(chapter){new();reset();k=1;heading([附录 A],numbering:none)}
-    for x in parts{
+    let first=if app{parts.position(chapter)}else{none}
+    for (idx,x) in parts.enumerate(){
+      if first!=none and idx < first{continue}
       if chapter(x){
         if not main or k>0{new()}
         reset();k+=1
         if app{
+          let prefix=if idx==first{parts.slice(0,idx)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           let h=heading([附录 #numbering("A",k)　#x.body],numbering:none)
           let a=x.at("label",default:none)
           if a==none{h}else{[#h#a]}
+          {let n(v)=if by-chapter{numbering("A.1",k,v)}else{numbering("1",v)};set figure(numbering:n);set math.equation(numbering:v=>[(#n(v))]);prefix.join()}
         }else{x}
       }else{
         let n(v)=if by-chapter{numbering(if app{"A.1"}else{"1.1"},calc.max(k,1),v)}else{numbering("1",v)}

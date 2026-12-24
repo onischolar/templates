@@ -1,10 +1,11 @@
+
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = 13pt
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -72,7 +73,9 @@
   }
   if part!="title"{
     counter(page).update(1)
-    set page(header-ascent:5.3mm,footer-descent:0mm,header:context{
+    let has-note(x)=if x==none{false}else if x.func()==footnote{true}else if x.has("children"){x.children.any(has-note)}else if x.has("body") and x.func() not in (text,raw){has-note(x.body)}else{false}
+    let reserve=if has-note(slots.body) or has-note(slots.at("appendix",default:none)){14pt}else{0pt}
+    set page(margin:(top:23mm,bottom:25mm+reserve,left:20mm,right:70mm),header-ascent:5.3mm,footer-descent:reserve,header:context{
       if counter(page).get().first()>1{folio()}
     },footer:context{
       if counter(page).get().first()==1{align(center,pad(left:15pt,str(counter(page).get().first())))}
@@ -121,8 +124,8 @@
       band("References")
       {
         set text(size:9pt,top-edge:9pt)
+        slots.at("bib_manual", default: none)
         if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:12pt,leading:2pt,entry-spacing:2pt)}
-        else{slots.bibliography}
       }
     }
   }

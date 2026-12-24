@@ -27,10 +27,11 @@
     "degree_type": {
       "type": "string",
       "label": {
-        "zh": "学位类别（学术学位／专业学位／同等学力学术学位／同等学力专业学位）",
+        "zh": "学位类别",
         "en": "Degree category"
       },
-      "setup": true
+      "setup": true,
+      "description": "学位类别（学术学位／专业学位／同等学力学术学位／同等学力专业学位）"
     },
     "supervisor": {
       "type": "string",
@@ -69,16 +70,16 @@
       "label": {
         "zh": "中图分类号",
         "en": "Classification code"
-      },
-      "setup": true
+      }
     },
     "confidentiality": {
       "type": "string",
       "label": {
-        "zh": "批准的密级及年限（公开可留空）",
+        "zh": "批准的密级及年限",
         "en": "Approved security classification and duration"
       },
-      "setup": true
+      "setup": true,
+      "description": "批准的密级及年限（公开可留空）"
     },
     "defense_date": {
       "type": "string",
@@ -91,10 +92,11 @@
     "declaration_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签字的原创性声明和版权授权书 PDF",
-        "en": "Signed declarations PDF"
+        "zh": "声明PDF",
+        "en": "Declaration PDF"
       },
-      "setup": true
+      "kind": "asset-pdf",
+      "description": "已签字的原创性声明和版权授权书 PDF。"
     },
     "doctoral": {
       "type": "boolean",
@@ -111,7 +113,6 @@
         "zh": "附博士学位论文书脊排版页",
         "en": "Include doctoral spine layout"
       },
-      "setup": true,
       "default": false
     }
   },

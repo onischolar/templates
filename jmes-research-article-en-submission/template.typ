@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif, latin-sans, mono-stack
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -61,7 +62,7 @@
       link(e.location(),[#if k==table {[Table]} else {[Figure]} #num(ap.at(e.location()),n)])
     } else {it}
   }
-  set table(stroke:(_,y)=>(top:if y in (0,1) {.5pt}),inset:4pt)
+  set table(stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}),inset:4pt)
   show table:it=>block(breakable:true,stroke:(bottom:.5pt),it)
   show table:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
   show raw:set text(font:mono-stack,size:9pt)
@@ -107,9 +108,9 @@
     if k=="acknowledgements" and not blind and k in slots {heading-block(h,level:2);slots.at(k)}
     else if k!="acknowledgements" and filled(get(k)) and not blind {heading-block(h,level:2);get(k)}
   }
-  if "bib_entries" in slots and slots.bib_entries.len()>0 {
+  if "bib_entries" in slots and (slots.bibliography not in (none,[])) {
     heading-block([References],level:2)
-    oni-bib-default(mode:"grid",entries:slots.bib_entries,hanging-indent:1.65em,leading:1.55pt,entry-spacing:1.55pt)
+    render-bib(slots.at("bib_manual", default: none), leading: 1.55pt, entry-spacing: 1.55pt, hanging-indent: 1.65em);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,hanging-indent:1.65em,leading:1.55pt,entry-spacing:1.55pt)}
   }
   if "appendix" in slots {
     let start(it)={ap.update(n=>n+1); eq.update(0);fig(image).update(0);fig(table).update(0);context heading-block([Appendix #ltr(ap.get()) #if it!=none {[: #it]}])}

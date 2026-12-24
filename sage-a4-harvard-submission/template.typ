@@ -4,18 +4,7 @@
   show: oni-academic-defaults
   let get(k) = meta.at(k, default: "")
   let list = if meta.is_blind { () } else { meta.authors }
-  let split(u) = u.split(regex(";\\s*")).filter(v => v != "")
-  let catalog = meta.at("affiliations", default: ()).map(a =>
-    if repr(a).starts-with("\"") { a } else { a.name })
-  let expand(u) = {
-    if u == "" { () }
-    else if u in catalog { (u,) }
-    else {
-      let known = catalog.sorted(key: x => 0 - x.len()).find(x => u.starts-with(x + ", "))
-      if known == none { split(u) } else { (known,) + expand(u.slice(known.len() + 2)) }
-    }
-  }
-  let memberships(a) = expand(a.at("affiliation", default: ""))
+  let memberships(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
   let units = list.map(memberships).flatten().dedup()
   let number(u) = str(units.position(v => v == u) + 1)
   let names = list.map(a => {
@@ -69,9 +58,13 @@
       front
     }
   }
-  show footnote: f => context {
+  show figure.where(scope:"parent"):f=>{
+  show footnote:n=>[#metadata(n.location()) <sage-float-note>#n]
+  f
+ }
+ show footnote: f => context {
     let i = query(selector(<sage-note-body>).before(here())).len() + 1
-    [#metadata(f.body) <sage-note-body>#super(str(i))]
+    [#metadata((i,f.body,f.location())) <sage-note-body>#super(str(i))]
   }
   let head-style(h) = {
     set text(font: latin-sans, size: if h.level <= 2 { 11.5pt } else { 10pt },
@@ -128,14 +121,15 @@
     }
     group("supplement", [Supplemental material])
     context {
-      let notes = query(<sage-note-body>)
+      let floats = query(<sage-float-note>).map(x=>x.value)
+      let notes = query(<sage-note-body>).filter(x=>x.value.at(2) not in floats)
       if notes.len() > 0 or "endnotes" in slots {
         heading(numbering: none, outlined: false)[Notes]
-        for (i, note) in notes.enumerate() { block([#(i + 1). #note.value]) }
+        for note in notes { let (i,b,_)=note.value; block([#i. #b]) }
         slots.at("endnotes", default: [])
       }
     }
-    if slots.bib_entries.len() > 0 {
+    if slots.at("bibliography",default:none) not in (none,[]) {
       heading(numbering: none, outlined: false)[References]
       render-bib(slots.bibliography, size: 8.5pt, leading: 3pt, entry-spacing: 2pt, hanging-indent: 10pt)
     }

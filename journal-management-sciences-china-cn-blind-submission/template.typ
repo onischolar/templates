@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -5,14 +6,9 @@
   let s(k)=slots.at(k,default:[])
   let p=if meta.is_blind{()}else{meta.authors}
   let font=zh-serif
-  let registry=meta.at("affiliations",default:()).filter(x=>not repr(x).starts-with("\"")).map(x=>x.name)
-  let us(x)={
-    if x==""{()}else if x in registry{(x,)}else{
-      let first=registry.sorted(key:u=>-u.len()).find(u=>x.starts-with(u+", "))
-      if first==none{x.split(regex("[;；]")).filter(u=>u!="")}else{(first,)+us(x.slice(first.len()+2))}
-    }
-  }
-  let units=p.map(a=>us(a.at("affiliation",default:""))).flatten().dedup()
+  let registry=p.map(a=>a.at("affiliation_list",default:())).flatten()
+  let us(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(v=>v not in ("",none)).dedup()
+  let units=p.map(us).flatten().dedup()
   let mid(it,f:font,z:12pt,w:"regular")=align(center,block(width:100%,{
     set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
     text(font:f,size:z,weight:w,it)
@@ -26,12 +22,15 @@
     let authors=if english{p.filter(a=>a.at("name_en",default:"")!="")}else{p}
     if authors.len()>0{
       mid(authors.map(a=>{
-        let no=us(a.at("affiliation",default:"")).dedup().map(u=>str(units.position(x=>x==u)+1))
+        let no=us(a).map(u=>str(units.position(x=>x==u)+1))
         [#if english{a.name_en}else{a.name}#if no.len()>0{super(no.join(","))}]
       }).join(if english{", "}else{"，"}),f:if english{latin-serif}else{font})
     }
-    let data=if english and p.len()>0{g("affiliations_en").split(regex("[;；]")).filter(u=>u!="")}else if english{()}else{units}
-    if data.len()>0{mid(data.enumerate().map(((i,x))=>[#super(str(i+1))#x]).join(if english{"; "}else{"；"}),f:if english{latin-serif}else{font},z:10.5pt)}
+    let fallback=g("affiliations_en").split(regex("[;；]"))
+    let data=units.enumerate().map(((i,u))=>{let v=registry.find(x=>x.at("name",default:"")==u and x.at("name_en",default:"") not in ("",none));
+let x=if not english{u}else if v!=none{v.name_en}else{fallback.at(i,default:"")};
+if x!=""{[#super(str(i+1))#x]}}).filter(x=>x!=none)
+    if data.len()>0{mid(data.join(if english{"; "}else{"；"}),f:if english{latin-serif}else{font},z:10.5pt)}
   }
   set page(paper:"a4",margin:(x:22.5mm,y:25.4mm))
   set document(title:meta.title,author:p.map(a=>a.name))
@@ -59,8 +58,9 @@
   s("body")
   if not meta.is_blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
   let refs=slots.at("bib_entries",default:())
-  let bk(k,entries)=if entries.len()>0{
+  let bk(k,entries,manual:[])=if entries.len()>0 or manual!=[]{
     heading(numbering:none,k)
+    {set text(size:10.5pt);set par(first-line-indent:0pt,hanging-indent:2em,leading:5pt,spacing:5pt);manual}
     for e in entries{
       block(width:100%,breakable:true,{
         set text(size:10.5pt)
@@ -70,7 +70,7 @@
       })
     }
   }
-  bk([参考文献],refs)
+  bk([参考文献],refs,manual:slots.at("bib_manual", default: none))
   if g("title_en")!="" or s("abstract-en")!=[]{
     if g("title_en")!=""{mid(g("title_en"),f:latin-serif,z:14pt,w:"bold")}
     names(english:true)

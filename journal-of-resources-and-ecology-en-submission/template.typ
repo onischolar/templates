@@ -55,11 +55,12 @@
   let ap=slots.at("appendix",default:none)
   if has(ap){band("Appendix");ap;parbreak()}
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0 or has(slots.at("bibliography",default:none)){
+  if slots.at("bibliography",default:none) not in (none,[]){
     band("References")
-    if bib.len()>0{
+    slots.at("bib_manual", default: none)
+      if bib.len()>0{
       oni-bib-default(mode:"hanging",entries:bib,hanging-indent:24pt,leading:lead,entry-spacing:lead)
-    }else{slots.bibliography}
+    }
   }
   let source=get("data_source_appendix")
   if has(source){

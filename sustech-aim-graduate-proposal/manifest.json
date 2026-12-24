@@ -1,0 +1,94 @@
+{
+  "id": "sustech-aim-graduate-proposal",
+  "name": {
+    "zh": "南方科技大学自动化与智能制造学院研究生开题报告",
+    "en": "SUSTech AIM Graduate Research Proposal"
+  },
+  "description": {
+    "zh": "适用于南方科技大学自动化与智能制造学院中文开题报告，含2025级学术学位研究生版和2022至2024级硕士版。",
+    "en": "For Chinese research proposals at SUSTech’s School of Automation and Intelligent Manufacturing, covering the 2025 academic-degree and 2022–2024 master’s formats."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南方科技大学自动化与智能制造学院官方开题下载",
+    "url": "https://aim.sustech.edu.cn/Article-index-id-793-typeid-5.html"
+  },
+  "params": {
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "开题类别",
+        "en": "Proposal format"
+      },
+      "default": "academic",
+      "options": [
+        "academic",
+        "masters"
+      ],
+      "optionLabels": {
+        "academic": {
+          "zh": "2025级学术",
+          "en": "Academic degree (2025 cohort)"
+        },
+        "masters": {
+          "zh": "2022–2024级硕士",
+          "en": "Master’s (2022–2024 cohorts)"
+        }
+      },
+      "setup": true,
+      "description": "2025级学术硕博用学术版；2022–2024级硕士用硕士版；2025级专业另用实践计划。匿名不代替具名稿。"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院（系）",
+        "en": "School / department"
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      }
+    },
+    "student_number": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      }
+    },
+    "report_date": {
+      "type": "string",
+      "label": {
+        "zh": "开题报告日期",
+        "en": "Report date"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "department",
+      "discipline",
+      "supervisor",
+      "student_number",
+      "report_date"
+    ],
+    "privateSlots": []
+  },
+  "slotOrder": [
+    "body",
+    "bibliography"
+  ]
+}

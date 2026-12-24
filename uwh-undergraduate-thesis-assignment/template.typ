@@ -58,7 +58,7 @@
         align(center,[专业负责人：　　　　]);v(14pt);align(left,[　　年　　　月　　　日])
       })
     },)}else{()}))
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography"){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:11pt,leading:6pt,entry-spacing:6pt)
   }
   if has("appendix"){heading([附页],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

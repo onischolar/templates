@@ -42,7 +42,7 @@
   pagebreak(weak:true)
   block(width:100%,stroke:.55pt,inset:7pt,breakable:true,{
     let h(t,d)=if d!=none {heading(level:1,t);d}
-    let literature=if slots.at("bib_entries",default:()).len()>0 {
+    let literature=if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
       text(weight:"bold")[参考文献：]
       render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt)
     } else {none}

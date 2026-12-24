@@ -1,10 +1,11 @@
+
 #import "/__oni__/prelude.typ": latin-sans
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -129,6 +130,14 @@
   })
   set table(stroke:.4pt,inset:(x:4pt,y:2pt))
   show table:set text(size:10pt)
+  show figure.where(kind:table):f=>context {
+    if f.placement==none and measure(f.body,width:300pt).height>210pt{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        {show block:set block(breakable:true);f.body}
+      })
+    }else{f}
+  }
   set math.equation(numbering:"(1)",number-align:right)
   slots.body
   let ack=slots.at("acknowledgements",default:none)
@@ -141,13 +150,13 @@
   let ai=get("ai_use_disclosure")
   if has(ai){block(width:100%,above:11.55pt,breakable:true,ai)}
   let rr=slots.at("bib_entries",default:())
-  if rr.len()>0 or "bibliography" in slots{
+  if rr.len()>0 or slots.at("bibliography",default:none) not in (none,[],[ ]){
     block(width:100%,above:11.55pt,below:2.55pt,sticky:true,at("References",p:12pt,w:"bold"))
     block(width:100%,breakable:true,{
       set text(size:9pt,top-edge:9pt)
       set par(first-line-indent:0pt,leading:1.4pt,spacing:1.4pt)
+      slots.at("bib_manual", default: none)
       if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:14.15pt,leading:1.4pt,entry-spacing:1.4pt)}
-      else{slots.bibliography}
     })
   }
   if has(slots.at("appendix",default:none)){slots.appendix}

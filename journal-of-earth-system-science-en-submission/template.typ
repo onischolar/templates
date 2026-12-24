@@ -1,5 +1,11 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
  let s(k)=slots.at(k,default:none)
  let p(k)=meta.at(k,default:"")
@@ -92,10 +98,10 @@
    back([Author statement])
    if ok(s("author-statement")){s("author-statement")}else{s("declaration")}
  }
- let bib=slots.at("bib_entries",default:())
- if bib.len()>0{
+ let bib=slots.at("bibliography",default:none)
+ if bib not in (none,[],[ ]){
    back([References])
-   oni-bib-default(mode:"grid",entries:bib,hanging-indent:18pt,leading:8.7pt,entry-spacing:0pt)
+   manual-and-structured-bib(slots,entries:slots.bib_entries,mode:"grid",hanging-indent:18pt,leading:8.7pt,entry-spacing:0pt)
  }
  if ok(s("tables")){pagebreak(weak:true);back([Tables]);s("tables")}
  if ok(s("figure-captions")) or ok(s("figures")){

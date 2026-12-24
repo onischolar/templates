@@ -44,7 +44,7 @@
   show table.cell: set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
   show figure.caption: set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
   show figure.where(kind:table): set figure.caption(position:top)
-  show figure.where(kind:image):set block(breakable:false)
+
   set figure(gap:12pt)
   set page(paper:"us-letter",margin:(left:90pt,right:90pt,top:72pt,bottom:78.84pt),numbering:"i",header:none,footer:none)
   // Standalone unsigned draft, not the signed Adobe Sign replacement.
@@ -118,7 +118,7 @@
     if not starts.contains(here().page()) {align(right,numbering("i",counter(page).get().first()))}
   },header-ascent:18pt)
   if not blind and s("acknowledgements")!=[] {front([Acknowledgments],s("acknowledgements"))}
-  front([Table of Contents],noindent(outline(title:none,depth:3,indent:18pt)))
+  context if query(heading).any(x=>x.outlined and x.level<=3) {front([Table of Contents],noindent(outline(title:none,depth:3,indent:18pt)))}
   context {
     let figures=figure.where(kind:image)
     let tables=figure.where(kind:table)
@@ -134,7 +134,7 @@
   }
   let final(t,c)={flip();centered(h1(t,listed:true));c}
   if s("endnotes")!=[] {final([Notes],single(s("endnotes")))}
-  if slots.at("bib_entries",default:()).len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     final([Bibliography],noindent(render-bib(s("bibliography"),leading:1.8pt,entry-spacing:15.6pt)))
   }
   if s("appendix")!=[] {final([Appendix],s("appendix"))}

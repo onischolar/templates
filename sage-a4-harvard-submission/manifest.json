@@ -1,16 +1,80 @@
 {
- "id":"sage-a4-harvard-submission",
- "name":{"zh":"Sage A4 双栏投稿（Harvard）","en":"Sage A4 Two-column Submission (Harvard)"},
- "description":{"zh":"适用于要求 A4 双栏版式和 Sage Harvard 引文格式的 Sage 期刊投稿。","en":"For Sage journal submissions that specify the A4 two-column layout and Sage Harvard references."},
- "class":"article","category":"journal","lang":"en-US",
- "reference":{"label":"Sage Author Gateway and official Sage class guide","url":"https://www.sagepub.com/journals/information-for-authors/preparing-your-manuscript"},
- "citationStyle":"sage-harvard",
- "params":{
-  "journal_name":{"type":"string","label":{"zh":"期刊正式名称（页眉使用）","en":"Official journal name (in the running head)"}},
-  "short_author":{"type":"string","label":{"zh":"奇数页页眉的作者姓氏简写（三人以上用 et al.）","en":"Surnames for odd-page running head (use et al. for three or more authors)"}},
-  "numbered_sections":{"type":"boolean","default":false,"label":{"zh":"按目标期刊要求启用三级标题编号","en":"Number the first three heading levels when the journal requires it"}},
-  "double_space":{"type":"boolean","default":false,"label":{"zh":"目标期刊要求双倍行距时开启","en":"Turn on only if the journal requires double spacing"}}
- },
- "review":{"privateFields":["short_author","funding","author_biography","conflicts"],"privateSlots":["acknowledgements","funding","biography","author-biographies","conflicts"]},
- "slotOrder":["abstract","body","acknowledgements","funding","conflicts","supplement","biography","author-biographies","endnotes","bibliography","appendix"]
+  "id": "sage-a4-harvard-submission",
+  "name": {
+    "zh": "Sage A4 双栏投稿（Harvard）",
+    "en": "Sage A4 Two-column Submission (Harvard)"
+  },
+  "description": {
+    "zh": "适用于要求 A4 双栏版式和 Sage Harvard 引文格式的 Sage 期刊投稿。",
+    "en": "For Sage journal submissions that specify the A4 two-column layout and Sage Harvard references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Sage Author Gateway and official Sage class guide",
+    "url": "https://www.sagepub.com/journals/information-for-authors/preparing-your-manuscript"
+  },
+  "citationStyle": "sage-harvard",
+  "params": {
+    "journal_name": {
+      "type": "string",
+      "label": {
+        "zh": "期刊正式名称（页眉使用）",
+        "en": "Official journal name (in the running head)"
+      }
+    },
+    "short_author": {
+      "type": "string",
+      "label": {
+        "zh": "页眉作者",
+        "en": "Surnames for odd-page running head (use et al. for three or more authors)"
+      },
+      "description": "Surnames for odd-page running head (use et al. for three or more authors)"
+    },
+    "numbered_sections": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "按目标期刊要求启用三级标题编号",
+        "en": "Number the first three heading levels when the journal requires it"
+      }
+    },
+    "double_space": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "目标期刊要求双倍行距时开启",
+        "en": "Turn on only if the journal requires double spacing"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "short_author",
+      "funding",
+      "author_biography",
+      "conflicts"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "biography",
+      "author-biographies",
+      "conflicts"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "supplement",
+    "biography",
+    "author-biographies",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ]
 }

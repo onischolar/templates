@@ -61,8 +61,8 @@
   let figs=()
   let tabs=()
   for x in raw{
-    if x.func()==figure{
-      if x.body.func()==table{
+    if x.func()==figure and x.kind in (image,table){
+      if x.kind==table{
         tabs.push(x)
         let mark=[Table #tabs.len()]
         block(width:100%,height:0pt,above:0pt,below:0pt,{
@@ -79,7 +79,7 @@
   let bib=slots.at("bib_entries",default:())
   if bib.len()>0 or has(slots.at("bibliography",default:none)){
     band("References")
-    if bib.len()>0{oni-bib-default(mode:"hanging",entries:bib,hanging-indent:24pt,leading:lead,entry-spacing:lead)}else{slots.bibliography}
+    slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:bib,hanging-indent:24pt,leading:lead,entry-spacing:lead)
   }
   if figs.len()>0 or tabs.len()>0{pagebreak(weak:true)}
   for x in figs{x}

@@ -6,7 +6,7 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let cn=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   let plain(c,fs:10.5pt,pitch:23.4pt,font:cn,weight:"regular",style:"normal",edge:left,hang:0pt)=if c not in ([],none,""){
     block(width:100%,{
       set text(font:font,size:fs,weight:weight,style:style,top-edge:1em,bottom-edge:0pt)
@@ -125,7 +125,7 @@
   if not blind and s("acknowledgements")!=[]{plain([#strong[志谢　]#s("acknowledgements")])}
   note([利益冲突　],"conflict",private:true)
   note([作者贡献声明　],"contributions",private:true)
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
     block(sticky:true,plain([参考文献],fs:12pt,weight:"bold",edge:center))
     render-bib(slots.bibliography,size:9pt,leading:14.4pt,entry-spacing:14.4pt)
   }
@@ -169,10 +169,14 @@
         }
         figure([#mark#body],kind:table,caption:if fig.caption==none{none}else{fig.caption.body},supplement:[表],placement:none)
       }else{
-        figure([#mark#body],kind:image,caption:if fig.caption==none{none}else{fig.caption.body},supplement:[图],placement:none)
+        let img=figure([#mark#body],kind:image,caption:if fig.caption==none{none}else{fig.caption.body},supplement:[图],placement:none)
+        let extra=rows("figure_notes",n)
+        if extra.len()==0{img}else{
+          block(width:100%,sticky:true,img)
+          for x in extra{plain(x.last(),fs:9pt,pitch:14.4pt)}
+        }
       }
-      let extra=rows(if tab{"table_notes"}else{"figure_notes"},n)
-      for x in extra{plain(x.last(),fs:9pt,pitch:14.4pt)}
+      if tab{for x in rows("table_notes",n){plain(x.last(),fs:9pt,pitch:14.4pt)}}
     }
   }
 }

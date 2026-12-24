@@ -119,7 +119,7 @@
   let folio(f)=context align(center,text(numbering(f,..counter(page).get()),font:latin-serif,size:10.5pt))
   let rawhead(t)=title(t)
   if "abstract" in slots or "abstract-en" in slots{
-    set page(..dims,header:none,footer:folio("i"),footer-descent:0mm,numbering:none)
+    set page(..dims,header:none,footer:folio("i"),footer-descent:35%,numbering:none)
     counter(page).update(1)
     if "abstract" in slots{
       rawhead([摘　要]);v(10pt);slots.abstract
@@ -136,7 +136,7 @@
   }
   let bs=seq(slots.body)
   if bs.any(ch){
-    set page(..dims,header:none,footer:folio("I"),footer-descent:0mm,numbering:none)
+    set page(..dims,header:none,footer:folio("I"),footer-descent:35%,numbering:none)
     counter(page).update(1)
     rawhead([目　录]);v(10pt)
     show outline.entry:it=>{
@@ -150,7 +150,7 @@
     outline(title:none,depth:3,indent:2em)
     new()
   }
-  set page(..dims,header:none,footer:folio("1"),footer-descent:0mm,numbering:none)
+  set page(..dims,header:none,footer:folio("1"),footer-descent:35%,numbering:none)
   set par(justify:true,leading:12pt,spacing:12pt,first-line-indent:(amount:2em,all:true))
   counter(page).update(1)
   set figure(gap:5pt)
@@ -180,22 +180,24 @@
     f
   }
   show figure.where(kind:table):fg=>context{
+    let token=("njfu-table-start",fg.location())
     let nu=fig-no(table,fg)
     let extra=if fg.body.func()==[].func(){fg.body.children.last(default:[])}else{[]}
-    show figure.caption.where(position:top):c=>{
-      c
+    show figure.caption.where(position:top):c=>block(width:100%,sticky:true,{
+      metadata(token);c
       show block.where(above:.35em):q=>if q.body.func()!=align{translated(fg,q.body,"Tab. ")}
       extra
-    }
+    })
     show block.where(above:.35em):q=>if q.body.func()==align{q}
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let cont=table.cell(colspan:n,inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
-          centered-n([表 #nu（续）],n:10.5pt)
+        let cont=table.cell(colspan:n,inset:0pt,context{
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page() and fg.numbering!=none{centered-n([表 #nu（续）],n:10.5pt)
           let e=query(<njfu-tab-en>).find(x=>x.value.loc==fg.location())
-          if e!=none{align(center,text([Tab. #nu #e.value.title (continued)],font:latin-serif,size:10.5pt))}
+          if e!=none{align(center,text([Tab. #nu #e.value.title (continued)],font:latin-serif,size:10.5pt))};v(4pt)}
         })
         table(columns:(1fr,)*n,table.header(cont,table.hline(stroke:1.1pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.1pt))
@@ -227,7 +229,13 @@
     let s=seq(slots.appendix);let ii=indexes(s)
     if ii.len()==0{new();sec([附录 A]);group(s,"A")}
     else{for (v,k) in ii.enumerate(){
-      new();let n=numbering("A",v + 1);sec([附录 #n#h(1em)#s.at(k).body])
+      new();let n=numbering("A",v + 1)
+      let intro=if v==0 and k>0{s.slice(0,k)}else{()}
+      let anchor=intro.last(default:none)
+      let anchored=anchor!=none and anchor.func()==(context {}).func()
+      if anchored{anchor}
+      sec([附录 #n#h(1em)#s.at(k).body])
+      for q in (if anchored{intro.slice(0,-1)}else{intro}){q}
       counter(heading).update((v + 1,0))
       set heading(numbering:(..z)=>numbering("A.1",..z.pos()))
       group(s.slice(k + 1,ii.at(v + 1,default:s.len())),n)

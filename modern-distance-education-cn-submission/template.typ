@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -40,7 +41,7 @@
   }
  }
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(paper:"a4",margin:(left:48.31pt,right:48.31pt,top:70pt,bottom:51pt),numbering:none,header:none,footer:none)
+ set page(columns:2,paper:"a4",margin:(left:48.31pt,right:48.31pt,top:70pt,bottom:51pt),numbering:none,header:none,footer:none)
  set text(font:zh-serif,size:w,top-edge:w,bottom-edge:0pt,lang:"zh")
  set par(first-line-indent:(amount:2em,all:true),leading:g,spacing:g,justify:true)
  set footnote(numbering:"①")
@@ -80,6 +81,11 @@
  show table.cell:set text(size:mini,top-edge:mini,bottom-edge:0pt)
  show table.cell:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
  set math.equation(numbering:"(1)")
+ set columns(gutter:21pt)
+ let notes=()
+  if p(f("funding")){notes.push([#black[【基金项目】]#f("funding")])}
+  if p(f("bio")){notes.push([#black[【作者简介】]#f("bio")])}
+ place(top,scope:"parent",float:true,clearance:0pt,{
  v(38.6pt)
  linebox(meta.title,size:19.7pt,font:zh-sans,weight:"bold",below:18.5pt)
  if p(f("subtitle")){linebox(f("subtitle"),size:14pt,font:zh-sans,below:10pt)}
@@ -92,23 +98,26 @@
   if meta.keywords_list.len()>0{par([#black[【关键词】]#meta.keywords_list.join("；")])}
   if p(f("clc")){par([#black[【中图分类号】]#f("clc")])}
  })
- if not meta.is_blind{
-  let notes=()
-  if p(f("funding")){notes.push([#black[【基金项目】]#f("funding")])}
-  if p(f("bio")){notes.push([#black[【作者简介】]#f("bio")])}
-  if notes.len()>0{footnote(numbering:_=>[],notes.map(par).join());counter(footnote).update(0)}
- }
+
  v(14pt)
- columns(2,gutter:21pt,{
+ })
+ if not meta.is_blind and notes.len()>0{place(bottom,scope:"parent",float:true,clearance:8pt,block(width:100%,{
+   set text(font:zh-serif,size:mini,top-edge:mini,bottom-edge:0pt)
+   set par(first-line-indent:0pt,leading:5.42pt,spacing:5.42pt,justify:false)
+   line(length:29%,stroke:.4pt);v(4pt)
+   notes.map(par).join()
+  }))}
+ {
   s("body")
   if p(s("appendix")){block(sticky:true,above:g,black[附录]);s("appendix")}
   if not meta.is_blind and p(s("acknowledgements")){block(sticky:true,above:g,black[致谢]);s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if (slots.bibliography not in (none,[])){
    block(sticky:true,above:g,below:4pt,black[【参考文献】])
    set text(size:7.76pt,top-edge:7.76pt,bottom-edge:0pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:16pt,leading:4.76pt,entry-spacing:4.76pt)
+   render-bib((slots.at("bib_manual", default: none)), leading: 4.76pt, entry-spacing: 4.76pt, hanging-indent: 16pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:16pt,leading:4.76pt,entry-spacing:4.76pt)}
   }
- })
+ }
+ let endmatter={
  if p(f("title_en")) or p(s("abstract-en")) or meta.keywords_en_list.len()>0{
   v(20pt)
   if p(f("title_en")){linebox(f("title_en"),size:12pt,font:latin-serif,weight:"bold",below:9pt)}
@@ -124,5 +133,10 @@
  if not meta.is_blind and p(f("contacts")){
   block(sticky:true,above:8pt,black[作者联系方式])
   for line in f("contacts").split("\n"){if p(line){par(text(line))}}
+ }
+ }
+ context{
+  if measure(endmatter,width:210mm - 2 * 48.31pt).height > 297mm - 70pt - 51pt {set page(columns:1);endmatter}
+  else if endmatter!=[]{place(bottom,scope:"parent",float:true,clearance:0pt,endmatter)}
  }
 }

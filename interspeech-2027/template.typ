@@ -7,7 +7,7 @@
   let s(k)=slots.at(k,default:none)
   let eq(a)=a.at("equalContribution",default:a.at("equal_contribution",default:false))==true
   let corr(a)=a.at("corresponding",default:false)==true
-  let units(a)=a.at("affiliation",default:"").split("|").filter(u=>u!="")
+  let units(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(x=>x!="").dedup()
   let aff=authors.map(units).flatten().dedup()
   let emails=authors.map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
   set document(title:meta.title,author:authors.map(a=>a.name))

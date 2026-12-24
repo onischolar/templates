@@ -152,6 +152,8 @@
   if slots.bibliography!=none {
     skip()
     section([References])
+    let manual-bib=slots.at("bib_manual",default:none)
+    if manual-bib not in ([],none,[ ]) {manual-bib}
     let es=slots.bib_entries
     let order=es.filter(e=>e.lang!="zh")+es.filter(e=>e.lang=="zh")
     oni-bib-default(mode:"hanging",hanging-indent:1.8em,entries:order.enumerate().map(((i,e))=>e+(label:[\[#(i+1)\]])),

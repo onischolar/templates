@@ -92,7 +92,7 @@
     f
   }
   set footnote(numbering:i=>if i<=20{str.from-unicode(0x245f+i)}else{str(i)})
-  show figure.caption.where(position:bottom):set text(font:latin-serif+zh-kai)
+  show figure.caption.where(position:bottom):set text(font:zh-kai)
   show figure.caption.where(position:top):set text(weight:"bold")
   let reset()={counter(pics).update(0);counter(tabs).update(0);counter(math.equation).update(0)}
   let ch=0
@@ -113,7 +113,14 @@
   }
   if q("appendix"){
     let a=0
-    let content=nodes(slots.appendix)
+    let original=nodes(slots.appendix)
+    let first=original.position(is-root)
+    let content=if first==none{original}else{
+      let prefix=original.slice(0,first)
+      let anchor=prefix.last(default:none)
+      let anchored=anchor!=none and anchor.func()==(context {}).func()
+      (if anchored{(anchor,)}else{()})+(original.at(first),)+(if anchored{prefix.slice(0,-1)}else{prefix})+original.slice(first+1)
+    }
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
       if is-root(t){a+=1;headline([附录 #numbering("A",a)#h(.6em)#t.body]);reset()}

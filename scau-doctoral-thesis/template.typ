@@ -177,7 +177,7 @@
       if row!=none and row.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=row.children.len()
         let continued=table.cell(colspan:n,inset:0pt,context if here().page() > f.location().page(){
-          cen([表 #counter(figure.where(kind:table)).at(f.location()).first()#h(1em)#f.caption.body（续表）],n:10.5pt,font:face)
+          block(inset:(bottom:5pt),cen([表 #counter(figure.where(kind:table)).at(f.location()).first()#h(1em)#f.caption.body（续表）],n:10.5pt,font:face))
         })
         table(columns:it.columns,table.header(continued,table.hline(stroke:1.5pt),..row.children,table.hline(stroke:1pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -221,7 +221,13 @@
   }
   if "appendix" in slots{
     let app=children(slots.appendix)
-    let split=app.any(x=>x.func()==heading and x.depth==1)
+    let first=app.position(x=>x.func()==heading and x.depth==1)
+    let split=first!=none
+    if split and first>0{
+      let intro=app.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      app=(app.at(first),)+intro+app.slice(first+1)
+    }
     let idx=0
     if not split{
       idx+=1;new();[#metadata(none)<scau-app>];title([附录 A],listed:true)

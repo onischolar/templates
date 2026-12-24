@@ -102,10 +102,10 @@
     block(width:100%,above:16.66pt,below:4.66pt,sticky:true,strong[Acknowledgement])
     slots.acknowledgements
   }
-  if slots.bib_entries.len()>0 {
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
     block(width:100%,above:16.66pt,below:4.66pt,sticky:true,strong[References])
     set par(justify:false)
-    oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:36pt,leading:4.66pt,entry-spacing:4.66pt)
+    slots.at("bib_manual", default: none);oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:36pt,leading:4.66pt,entry-spacing:4.66pt)
   }
   if "appendix" in slots {slots.appendix}
 }

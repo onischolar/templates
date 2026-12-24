@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -81,10 +82,10 @@
  }
  if named and ok(s("declaration")){back([DECLARATION]);s("declaration")}
  let bib=slots.at("bib_entries",default:())
- if bib.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[],[ ]) {
    back([REFERENCES])
    set text(size:10pt,top-edge:10pt)
-   oni-bib-default(mode:"grid",entries:bib,hanging-indent:10mm,leading:1.55pt,entry-spacing:3pt)
+   {render-bib(slots.at("bib_manual", default: none),hanging-indent:10mm,leading:1.55pt,entry-spacing:3pt);if bib.len()>0{oni-bib-default(mode:"grid",entries:bib,hanging-indent:10mm,leading:1.55pt,entry-spacing:3pt)}}
  }
  let affiliation={
    if authors.len()>0{

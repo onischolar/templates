@@ -22,21 +22,24 @@
       "label": {
         "zh": "博士学位论文",
         "en": "Doctoral dissertation"
-      }
+      },
+      "setup": true
     },
     "professional": {
       "type": "boolean",
       "label": {
         "zh": "专业硕士学位论文",
         "en": "Professional master’s thesis"
-      }
+      },
+      "setup": true
     },
     "equivalent": {
       "type": "boolean",
       "label": {
         "zh": "以同等学力申请学位",
         "en": "Degree application based on equivalent academic qualifications"
-      }
+      },
+      "setup": true
     },
     "title_en": {
       "type": "string",
@@ -50,14 +53,16 @@
       "label": {
         "zh": "学科专业；专业学位填专业领域",
         "en": "Discipline or professional field"
-      }
+      },
+      "setup": true
     },
     "degree": {
       "type": "string",
       "label": {
         "zh": "完整中文学位类别，如工学硕士",
         "en": "Full Chinese degree name"
-      }
+      },
+      "setup": true
     },
     "degree_en": {
       "type": "string",
@@ -71,14 +76,16 @@
       "label": {
         "zh": "研究方向",
         "en": "Research direction"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "导师姓名及职称",
         "en": "Supervisor name and title"
-      }
+      },
+      "setup": true
     },
     "advisor_en": {
       "type": "string",
@@ -99,14 +106,16 @@
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "封面日期",
         "en": "Cover date"
-      }
+      },
+      "setup": true
     },
     "date_en": {
       "type": "string",
@@ -127,7 +136,8 @@
       "label": {
         "zh": "论文答辩日期",
         "en": "Date defended"
-      }
+      },
+      "setup": true
     },
     "chair": {
       "type": "string",
@@ -153,44 +163,52 @@
     "classification": {
       "type": "string",
       "label": {
-        "zh": "经学校确认的密级及期限，公开可留空",
-        "en": "Institution-approved classification and duration, if any"
-      }
+        "zh": "密级及期限",
+        "en": "Classification and duration"
+      },
+      "description": "填学校确认的密级及期限，公开可留空。"
     },
     "blind_cover": {
       "type": "string",
       "label": {
-        "zh": "送审时导入学校正式匿名封面 PDF 附件，填写文件名",
+        "zh": "匿名封面 PDF",
         "en": "Filename of the official blind-review cover PDF"
-      }
+      },
+      "kind": "asset-pdf",
+      "description": "送审时导入学校正式匿名封面 PDF 附件，填写文件名"
     },
     "declarations": {
       "type": "string",
       "label": {
-        "zh": "存档时导入学校正式两页声明 PDF 附件，填写文件名；正式存档须为亲笔签署件",
-        "en": "Filename of the two official declaration pages, blank or signed by hand"
-      }
+        "zh": "声明 PDF",
+        "en": "Declarations"
+      },
+      "description": "存档时导入学校正式两页声明 PDF 附件，填写文件名；正式存档须为亲笔签署件",
+      "kind": "asset-pdf"
     },
     "title_translations": {
       "type": "string",
       "label": {
-        "zh": "每行编号=实际英文译名；附录1填 A1，附录2填 A2",
+        "zh": "标题英译",
         "en": "One number=actual English heading per line; use A1, A2, etc. for appendices"
-      }
+      },
+      "description": "每行编号=实际英文译名；附录1填 A1，附录2填 A2"
     },
     "figure_translations": {
       "type": "string",
       "label": {
-        "zh": "插图清单英文译名，每行 图号=实际英文译名，须与英文图题一致",
+        "zh": "插图清单英文译名",
         "en": "English figure-list titles, figure number=actual matching translation per line"
-      }
+      },
+      "description": "插图清单英文译名，每行 图号=实际英文译名，须与英文图题一致"
     },
     "table_translations": {
       "type": "string",
       "label": {
-        "zh": "附表清单英文译名，每行 表号=实际英文译名，须与英文表题一致",
+        "zh": "附表清单英文译名",
         "en": "English table-list titles, table number=actual matching translation per line"
-      }
+      },
+      "description": "附表清单英文译名，每行 表号=实际英文译名，须与英文表题一致"
     },
     "lists": {
       "type": "boolean",

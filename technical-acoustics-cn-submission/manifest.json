@@ -1,0 +1,85 @@
+{
+  "id": "technical-acoustics-cn-submission",
+  "name": {
+    "zh": "声学技术投稿",
+    "en": "Technical Acoustics Submission"
+  },
+  "description": {
+    "zh": "适用于《声学技术》投稿。",
+    "en": "For manuscripts submitted to Technical Acoustics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《声学技术》投稿指南（2024-12-03）",
+    "url": "https://www.sxjs.ac.cn/submission-guidelines"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      }
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称和编号。"
+    },
+    "first_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、出生年份、性别、籍贯、职称或学历及研究方向。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名及电子邮件（未填写时取作者列表中标注的通信作者）。"
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录",
+        "en": "Translated references"
+      },
+      "description": "中文期刊论文或学位论文若有出版原英文题录，每行一条：引用键=完整英文题录。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "first_bio",
+      "corresponding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

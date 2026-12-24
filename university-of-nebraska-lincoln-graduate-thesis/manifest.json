@@ -1,0 +1,156 @@
+{
+  "id": "university-of-nebraska-lincoln-graduate-thesis",
+  "name": {
+    "zh": "内布拉斯加大学林肯分校硕士及博士学位论文",
+    "en": "University of Nebraska–Lincoln Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于内布拉斯加大学林肯分校硕士及博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations or documents at the University of Nebraska–Lincoln."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Nebraska–Lincoln Graduate Studies: Formatting a Thesis or Dissertation",
+    "url": "https://graduate.unl.edu/preparing-thesis-or-dissertation/format/"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "doctoral-document",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral-document": {
+          "zh": "博士专题论文",
+          "en": "Doctoral document"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "degree-abbreviation": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true,
+      "description": "Use the exact official University of Nebraska program name; doctoral students may include the official specialization."
+    },
+    "specialization": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Specialization"
+      }
+    },
+    "degree-date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Graduation date"
+      }
+    },
+    "degree-year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Graduation year"
+      }
+    },
+    "advisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisors"
+      },
+      "description": "Separate advisor names with semicolons."
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "grants": {
+      "type": "string",
+      "label": {
+        "zh": "资助信息",
+        "en": "Grant information"
+      }
+    },
+    "other-media": {
+      "type": "string",
+      "label": {
+        "zh": "多媒体清单",
+        "en": "Multimedia list"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "label": {
+        "zh": "尾注",
+        "en": "Endnotes"
+      }
+    },
+    "copyright-notice": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisors",
+      "dedication",
+      "grants"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "category": "thesis"
+}

@@ -188,13 +188,14 @@
   show table: set text(size:10.5pt)
   show table: set par(first-line-indent:0pt)
   set table(stroke:none,align:center+horizon)
-  show figure.where(kind:table): fig => {
+  show figure.where(kind:table): fig => context {
+    let token=("scut-table-start",fig.location());show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table: t => {
       let h=t.children.first()
       if h.func()==table.header and fig.numbering!=none and fig.caption!=none and not t.children.any(x=>x.func()==table.hline) {
-        let cont=context if here().page()>fig.location().page() {
-          let n=counter(figure.where(kind:table)).at(fig.location()).first()
-          centered([表 #numbering(fig.numbering,n) #fig.caption.body（续）],10.5pt,font:zh-serif)
+        let cont=context {
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page(){let n=counter(figure.where(kind:table)).at(fig.location()).first();centered([表 #numbering(fig.numbering,n) #fig.caption.body（续）],10.5pt,font:zh-serif);v(4pt)}
         }
         let units=if fig.caption==none {""}else{info(fig.caption.body).at("units",default:"")}
         let unitrow=if units=="" {()}else{(table.cell(colspan:t.columns.len(),align:right,inset:(right:4pt,top:2pt,bottom:2pt),[(#units)]),)}
@@ -256,11 +257,12 @@
     if not items.any(lvl1) and app { tick([附录 1]);heading(numbering:none,[附录 1]) }
     for x in items {
       if lvl1(x) {
-        put(run,calc.max(1,i));run=()
-        let concluding=not app and plain(x.body)=="结论"
+        let first-prefix=if app and i==0{run}else{()};let anchor=first-prefix.last(default:none);let anchored=anchor!=none and anchor.func()==(context {}).func()
+        if app and i==0{if anchored{anchor}}else{put(run,calc.max(1,i))};run=();let concluding=not app and plain(x.body)=="结论"
         if not concluding {i+=1}
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
         body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[])
+        if app and i==1{put(if anchored{first-prefix.slice(0,-1)}else{first-prefix},1)}
       } else {run.push(x)}
     }
     put(run,calc.max(1,i))

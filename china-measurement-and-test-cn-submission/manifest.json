@@ -1,0 +1,95 @@
+{
+  "id": "china-measurement-and-test-cn-submission",
+  "name": {
+    "zh": "《中国测试》投稿稿",
+    "en": "China Measurement & Test Submission"
+  },
+  "description": {
+    "zh": "适用于《中国测试》研究论文和综述投稿，含中英文题名摘要及双栏正文。",
+    "en": "For research articles and reviews submitted to China Measurement & Test, with bilingual title and abstract and two-column text."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "《中国测试》官网投稿须知、官方论文模板及2026年第52卷第12期",
+    "url": "https://sycs.cbpt.cnki.net/EditorE3N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "仅首词及专有名词首字母大写。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写真实分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写已知标志码。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "项目基金",
+        "en": "Funding"
+      },
+      "description": "资助项目及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "姓名、出生年、性别、籍贯、职称、学位、研究方向及联系方式。"
+    },
+    "corresponding_details": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写真实姓名、简介、研究方向及联系邮箱。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "仅填已经分配的真实 DOI。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_details"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

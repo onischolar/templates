@@ -8,8 +8,8 @@
   let names=if meta.is_blind{()}else{meta.authors.map(a=>a.name)}
   let safe(k)=if meta.is_blind{""}else{g(k)}
   let sf=(..latin-serif,..zh-serif)
-  let hf=(..latin-serif,..zh-sans)
-  let kf=(..latin-serif,..zh-kai)
+  let hf=zh-strong
+  let kf=zh-kai
   let paper=(paper:"a4",margin:(x:31.8mm,y:25.4mm))
   let header=align(center,{text([合肥大学毕业设计（论文）],font:sf,size:9pt);v(4pt);line(length:100%,stroke:.6pt)})
   let footer=context align(center,text([第 #counter(page).display("1") 页],font:sf,size:9pt))
@@ -93,7 +93,7 @@
   show figure.caption:set text(font:sf,size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   s("body")
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     pb();heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:7pt,entry-spacing:7pt)
   }
   if not meta.is_blind and has("acknowledgements"){pb();heading([致谢],numbering:none);s("acknowledgements")}

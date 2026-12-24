@@ -94,7 +94,7 @@
     }
     s("body")
   }
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     start([Bibliography and References],render-bib(s("bibliography"),size:12pt,leading:6pt,entry-spacing:6pt))
   }
   if has("appendix"){start([Appendix],{set heading(numbering:"A.1");counter(heading).update(0);s("appendix")})}

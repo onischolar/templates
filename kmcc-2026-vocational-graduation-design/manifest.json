@@ -1,20 +1,139 @@
 {
-"id":"kmcc-2026-vocational-graduation-design",
-"name":{"zh":"昆明城市学院专科毕业设计","en":"Kunming City College vocational graduation project"},
-"description":{"zh":"适用于昆明城市学院专科毕业设计。","en":"For vocational graduation projects at Kunming City College."},
-"class":"thesis","category":"thesis","lang":"zh-CN","citationStyle":"gb-t-7714-2015-numeric",
-"reference":{"label":"昆明城市学院教学事务部：2026届专科毕业设计规范、封面及格式模板","url":"https://www.kmcc.edu.cn/index.php/Home/Jxswb/content/id/46705.html"},
-"params":{
- "discipline":{"type":"string","default":"理科","options":["理科","文科"],"label":{"zh":"标题编号类别","en":"Heading numbering convention"}},
- "archive":{"type":"string","label":{"zh":"封面档号","en":"Archive number"}},
- "classification":{"type":"string","label":{"zh":"封面学科分类号","en":"Subject classification"}},
- "school_unit":{"type":"string","label":{"zh":"学院全称","en":"School name"}},
- "major":{"type":"string","label":{"zh":"专业全称","en":"Major"}},
- "studentid":{"type":"string","label":{"zh":"学生学号","en":"Student number"}},
- "advisor":{"type":"string","label":{"zh":"第一指导教师（含职称）","en":"First adviser and rank"}},
- "advisor_2":{"type":"string","label":{"zh":"第二指导教师（仅有一位时留空）","en":"Second adviser if applicable"}},
- "date":{"type":"string","label":{"zh":"封面完成年月","en":"Completion year and month"}},
- "declaration":{"type":"string","kind":"asset-pdf","setup":true,"label":{"zh":"上传校方原创性声明与版权使用授权书签署页PDF","en":"Upload your signed originality and copyright authorization pages"}}
-},"review":{"privateFields":["archive","school_unit","major","studentid","advisor","advisor_2","declaration"],"privateSlots":["acknowledgements"]},
-"slotOrder":["abstract","abstract-en","toc","body","bibliography","acknowledgements","appendix"]
+  "id": "kmcc-2026-vocational-graduation-design",
+  "name": {
+    "zh": "昆明城市学院专科毕业设计",
+    "en": "Kunming City College vocational graduation project"
+  },
+  "description": {
+    "zh": "适用于昆明城市学院专科毕业设计。",
+    "en": "For vocational graduation projects at Kunming City College."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "昆明城市学院教学事务部：2026届专科毕业设计规范、封面及格式模板",
+    "url": "https://www.kmcc.edu.cn/index.php/Home/Jxswb/content/id/46705.html"
+  },
+  "params": {
+    "discipline": {
+      "type": "string",
+      "default": "理科",
+      "options": [
+        "理科",
+        "文科"
+      ],
+      "label": {
+        "zh": "标题编号类别",
+        "en": "Heading numbering convention"
+      },
+      "setup": true,
+      "optionLabels": {
+        "理科": {
+          "zh": "理科",
+          "en": "Science"
+        },
+        "文科": {
+          "zh": "文科",
+          "en": "Humanities"
+        }
+      }
+    },
+    "archive": {
+      "type": "string",
+      "label": {
+        "zh": "封面档号",
+        "en": "Archive number"
+      }
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "封面学科分类号",
+        "en": "Subject classification"
+      }
+    },
+    "school_unit": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "School name"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业全称",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "studentid": {
+      "type": "string",
+      "label": {
+        "zh": "学生学号",
+        "en": "Student number"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "第一指导教师（含职称）",
+        "en": "First adviser and rank"
+      },
+      "setup": true
+    },
+    "advisor_2": {
+      "type": "string",
+      "label": {
+        "zh": "第二指导教师",
+        "en": "Second adviser"
+      },
+      "description": "仅有一位指导教师时留空。"
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "封面完成年月",
+        "en": "Completion year and month"
+      },
+      "setup": true
+    },
+    "declaration": {
+      "type": "string",
+      "kind": "asset-pdf",
+      "setup": true,
+      "label": {
+        "zh": "声明与授权书",
+        "en": "Declaration and authorization"
+      },
+      "description": "上传校方原创性声明与版权使用授权书签署页PDF。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "archive",
+      "school_unit",
+      "major",
+      "studentid",
+      "advisor",
+      "advisor_2",
+      "declaration"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "toc",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ]
 }

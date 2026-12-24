@@ -1,0 +1,137 @@
+{
+  "id": "acta-armamentarii-cn-submission",
+  "name": {
+    "zh": "兵工学报投稿",
+    "en": "Acta Armamentarii Submission"
+  },
+  "description": {
+    "zh": "适用于《兵工学报》投稿。",
+    "en": "For manuscripts submitted to Acta Armamentarii."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "《兵工学报》现行投稿须知（2026年，GB/T 7714—2025版）",
+    "url": "https://www.co-journal.com/zh/info/22067/"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      }
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部实际分配后填写，未分配留空。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      }
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文题录",
+        "en": "Translated references"
+      },
+      "description": "每行：引用键=真实完整英文著录（末尾(in Chinese)）；无真实译文留空，必要时手录精确页码及姓名标点。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "实际作者简介，匿名稿自动隐去。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      }
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      }
+    },
+    "contact_1": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者邮箱",
+        "en": "Correspondence email"
+      }
+    },
+    "contact_2": {
+      "type": "string",
+      "label": {
+        "zh": "第二通信作者邮箱",
+        "en": "Second correspondence email"
+      }
+    },
+    "intro_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "引言编号",
+        "en": "Introduction numbering"
+      },
+      "options": [
+        "zero",
+        "none"
+      ],
+      "optionLabels": {
+        "zero": {
+          "zh": "0 引言",
+          "en": "0 Introduction"
+        },
+        "none": {
+          "zh": "引言（无编号）",
+          "en": "Introduction without number"
+        }
+      },
+      "default": "zero",
+      "setup": true,
+      "description": "正文首个一级标题为引言，之后标题依序从1开始。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact_1",
+      "contact_2",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

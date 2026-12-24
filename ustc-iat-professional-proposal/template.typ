@@ -70,21 +70,24 @@
       title([主要参考文献]);render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:6pt)
     }
   })
-  let part(k,t)=if k in slots or not blind{
+  let part(k,t,sticky:false)=if k in slots or not blind{
     title(t)
-    boxtext(if k in slots{slots.at(k)}else{v(5mm)})
+    block(sticky:sticky,above:0pt,below:0pt,boxtext(if k in slots{slots.at(k)}else{v(5mm)}))
   }
   if "novelty" in slots{part("novelty",[三、研究的创新之处])}
   part("research-methods",[四、研究方法与技术路线])
   part("expected-results",[五、预期成果])
   part(if blind{"publications-blind"}else{"publications"},[六、已取得的与学位申请成果研究内容相关的成果])
-  part("research-schedule",[七、研究计划与进度安排])
-  if "appendix" in slots{part("appendix",[附录])}
+  part("research-schedule",[七、研究计划与进度安排],sticky:not blind and "appendix" not in slots and "acknowledgements" not in slots)
+  if "appendix" in slots{part("appendix",[附录],sticky:not blind and "acknowledgements" not in slots)}
   if not blind{
-    if "acknowledgements" in slots{slots.acknowledgements}
-    v(9mm);block(breakable:false,align(right,block(width:76mm,txt({
+    let sign=block(breakable:false,above:9mm,align(right,block(width:76mm,txt({
       [研究生本人签名：];parbreak();[校内导师（主导师）签名：];parbreak();[实践导师签名：]
       v(6pt);if g("sign_date")==""{[年　月　日]}else{g("sign_date")}
     }))))
+    if "acknowledgements" in slots{
+      let tail={slots.acknowledgements;sign}
+      context if measure(tail,width:522pt - 46mm).height < 140mm{block(breakable:false,tail)}else{tail}
+    }else{sign}
   }
 }

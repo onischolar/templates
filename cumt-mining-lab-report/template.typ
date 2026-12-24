@@ -59,7 +59,7 @@
     section([实验结果及数据分析讨论],s("analysis"))
     section([心得体会],s("reflection"))
     slots.body
-    if slots.at("bib_entries",default:()).len()>0{heading(numbering:none,outlined:false)[参考文献];render-bib(slots.bibliography, size:10.5pt,leading:4pt,entry-spacing:4pt)}
+    if slots.bibliography not in (none,[]){heading(numbering:none,outlined:false)[参考文献];render-bib(slots.bibliography, size:10.5pt,leading:4pt,entry-spacing:4pt)}
     if s("appendix")!=none{heading(numbering:none,outlined:false)[附录];slots.appendix}
     if named {
       block(width:100%,inset:7pt,breakable:true,{

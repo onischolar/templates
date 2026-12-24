@@ -1,0 +1,87 @@
+{
+  "id": "plastics-cn-submission",
+  "name": {
+    "zh": "《塑料》投稿稿",
+    "en": "Plastics Submission"
+  },
+  "description": {
+    "zh": "适用于《塑料》中文学术论文投稿。",
+    "en": "For Chinese research manuscripts submitted to Plastics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《塑料》官方投稿指南（现行栏目）",
+    "url": "https://www.plasticsci.com.cn/CN/column/item75.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "实际基金项目名称及编号；匿名稿自动隐藏。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "责任导师或第一作者姓名、出生年月、性别、民族、职称和主要研究方向；匿名稿隐藏。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      }
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "联系邮箱",
+        "en": "Contact email"
+      },
+      "description": "第一作者或通信作者实际联系邮箱；匿名稿隐藏。"
+    },
+    "corresponding_name": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名",
+        "en": "Corresponding author name"
+      },
+      "description": "与中文作者姓名一致，自动在中英文作者名上标星号；匿名稿隐藏。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "email",
+      "corresponding_name"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note"
+    ]
+  }
+}

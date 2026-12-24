@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -36,7 +37,8 @@
   }
  }
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(paper:"a4",margin:(left:56.7pt,right:42.55pt,top:99.25pt,bottom:56.7pt),numbering:none,header:none,footer:context {align(right,text(font:latin-serif,size:9pt,weight:"bold",[#counter(page).display("1")#h(2pt)/#h(2pt)#counter(page).final().first()]))})
+ set page(paper:"a4",margin:(left:56.7pt,right:42.55pt,top:99.25pt,bottom:56.7pt),numbering:none,header:none,footer:context {align(right,text(font:latin-serif,size:9pt,weight:"bold",[#counter(page).display("1")#h(2pt)/#h(2pt)#counter(page).final().first()]))},columns:2)
+ set columns(gutter:35.4pt)
  set text(font:zh-sans,size:w,top-edge:w,bottom-edge:0pt,lang:"zh")
  set par(first-line-indent:(amount:2em,all:true),leading:g,spacing:g,justify:true)
  set footnote.entry(separator:[],clearance:0pt,gap:0pt,indent:0pt)
@@ -81,21 +83,23 @@
   set par(first-line-indent:0pt,leading:leading,spacing:leading,justify:true)
   par([#strong(label)#x])
  }
- v(36.75pt)
- lead(meta.title,16pt,zh-sans,below:24pt)
- if p(f("subtitle")){lead(f("subtitle"),12pt,zh-sans,below:10pt)}
- author-unit()
- abstract(s("abstract"),[摘　要：])
- if meta.keywords_list.len()>0{abstract(meta.keywords_list.join("；"),[关 键 词：])}
- if p(f("clc")){abstract(f("clc"),[中图分类号：])}
- if p(f("title_en")) or p(s("abstract-en")) or meta.keywords_en_list.len()>0{
-  if p(f("title_en")){lead(f("title_en"),11pt,latin-serif,above:14pt,below:8pt)}
-  author-unit(english:true)
-  abstract(s("abstract-en"),[Abstract: ],lang:latin-serif,leading:1.2pt)
-  if meta.keywords_en_list.len()>0{abstract(meta.keywords_en_list.join("; "),[Key words: ],lang:latin-serif,leading:1.2pt)}
- }
- if not meta.is_blind and p(f("funding")){abstract(f("funding"),[基金项目：])}
- v(12pt)
+ place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,{
+  v(36.75pt)
+  lead(meta.title,16pt,zh-sans,below:24pt)
+  if p(f("subtitle")){lead(f("subtitle"),12pt,zh-sans,below:10pt)}
+  author-unit()
+  abstract(s("abstract"),[摘　要：])
+  if meta.keywords_list.len()>0{abstract(meta.keywords_list.join("；"),[关 键 词：])}
+  if p(f("clc")){abstract(f("clc"),[中图分类号：])}
+  if p(f("title_en")) or p(s("abstract-en")) or meta.keywords_en_list.len()>0{
+   if p(f("title_en")){lead(f("title_en"),11pt,latin-serif,above:14pt,below:8pt)}
+   author-unit(english:true)
+   abstract(s("abstract-en"),[Abstract: ],lang:latin-serif,leading:1.2pt)
+   if meta.keywords_en_list.len()>0{abstract(meta.keywords_en_list.join("; "),[Key words: ],lang:latin-serif,leading:1.2pt)}
+  }
+  if not meta.is_blind and p(f("funding")){abstract(f("funding"),[基金项目：])}
+  v(12pt)
+ }))
  let note-n=counter("cla-endnotes")
  let tmap=(:)
  if p(f("translated_refs")){
@@ -104,11 +108,20 @@
    if parts.len()>1 and p(parts.first()){tmap.insert(parts.first(),parts.slice(1).join("="))}
   }
  }
- columns(2,gutter:35.4pt,{
+ {
   {
    show footnote:v=>{
     note-n.step()
     context [#metadata((note-n.get().first(),v.body)) <cla-endnotes>#super(numbering("①",note-n.get().first()))]
+   }
+   show figure.where(kind:table): f=>{
+    if f.scope=="parent" and f.placement!=none{
+     show footnote:v=>{
+      note-n.step()
+      context super(numbering("①",note-n.get().first()))
+     }
+     f
+    }else{f}
    }
    s("body")
    if p(s("appendix")){block(sticky:true,above:8pt,black[附录]);s("appendix")}
@@ -127,10 +140,11 @@
     }
    }
   }
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
    block(sticky:true,above:8pt,below:4pt,black[参考文献：])
    set text(size:8pt,top-edge:8pt,bottom-edge:0pt)
    set par(first-line-indent:0pt,leading:4.75pt,spacing:4.75pt,justify:false)
+   {slots.at("bib_manual", default: none)}
    for e in slots.bib_entries{
     block(width:100%,breakable:true,below:5pt,{
      if e.target!=none{[#metadata(none)#label(e.target)]}
@@ -140,5 +154,5 @@
     })
    }
   }
- })
+ }
 }

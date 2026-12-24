@@ -75,10 +75,14 @@
   pagebreak(weak:true)
   if named and g("declaration_pdf")!="" {
     oni-embed-pdf-pages(g("declaration_pdf"));pagebreak(weak:true)
-  } else if named and s("declaration")!=none {
-    heading(outlined:false,numbering:none)[毕业论文（设计、创作）原创性声明]
-    s("declaration")
-    pagebreak(weak:true)
+  } else if named {
+    let sign()=align(center,[作　者（签字）：#box(width:70pt,stroke:(bottom:.5pt))[ ]#h(12pt)日　期：#box(width:70pt,stroke:(bottom:.5pt))[ ]])
+    align(center,text(font:hei,size:16pt,weight:"bold")[毕业论文（设计、创作）原创性声明]);v(12pt)
+    if s("declaration")!=none{s("declaration")}else{[本人郑重声明：本毕业论文（设计、创作）的所有工作，是在导师的指导下，由作者本人独立完成的。有关观点、方法、数据和文献的引用已在文中指出，并与参考文献相对应。除文中已注明引用的内容外，本毕业论文（设计、创作）不包含任何其他个人或集体已经公开发表的作品成果。对本毕业论文（设计、创作）的研究做出重要贡献的个人和集体，已在文中以明确方式标明。本人完全意识到本声明的法律结果由本人承担。]}
+    v(10pt);sign();v(35pt)
+    align(center,text(font:hei,size:16pt,weight:"bold")[毕业设计版权使用授权书]);v(12pt)
+    if s("authorization")!=none{s("authorization")}else{[本人郑重声明：本毕业设计作者完全了解辽宁传媒学院有关保留、使用毕业设计的规定，即：辽宁传媒学院有权保留并向国家有关部门或机构送交毕业设计的复印件和电子文件，允许毕业设计被查阅和借阅。本人授权辽宁传媒学院可以将学位论文的全部或部分内容编入有关数据库进行检索，可以采用影印、缩印或其它复制等手段保存、汇编学位论文。];parbreak();[（保密的学位论文在解密后适用本授权书）]}
+    v(10pt);sign();pagebreak(weak:true)
   }
     block({
     heading(outlined:false,numbering:none)[毕业设计创作报告基本信息]
@@ -86,7 +90,8 @@
     let r(label,val)=([#label],table.cell(colspan:5,align:left+horizon,val))
     let author-row(i)=([作者姓名#(i+1)],authors.at(i,default:""),[担任职责],
       table.cell(colspan:3,protected("role_"+str(i+1))))
-    table(columns:(auto,1fr,auto,1fr,auto,.95fr),stroke:.6pt,inset:6pt,align:left+horizon,
+    let wide-names=protected("supervisor").clusters().len()>8 or authors.any(a=>a.clusters().len()>4)
+    table(columns:if wide-names{(96pt,90pt,75pt,65pt,80pt,1fr)}else{(106pt,53pt,86pt,61pt,80pt,1fr)},stroke:.6pt,inset:6pt,align:left+horizon,
       ..r([创作报告题目],meta.title),..r([创作报告作品题目],g("work_title")),
       [作品类别],g("work_kind"),[创作时间],g("creation_time"),[创作小组人数],g("group_size"),
       [指导教师姓名],protected("supervisor"),[指导教师职称],table.cell(colspan:3,protected("supervisor_rank")),
@@ -131,7 +136,7 @@
     slots.body
   }
   if s("conclusion")!=none { pagebreak(weak:true);v(26pt);heading(numbering:none)[结　语];v(12pt);s("conclusion") }
-  if slots.at("bib_entries",default:()).len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]){
     pagebreak(weak:true);heading(numbering:none)[参考文献]
     render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:5.5pt)
   }

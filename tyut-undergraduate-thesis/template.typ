@@ -199,10 +199,16 @@
     }else{it}
   }
   let finish(t,c)={new();heading(t,numbering:none);c}
-  if "bibliography" in slots{finish([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:6pt,entry-spacing:5.5pt))}
+  if slots.bibliography not in (none,[]){finish([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:6pt,entry-spacing:5.5pt))}
   if "appendix" in slots{
     let a=0
-    let sec=children(slots.appendix)
+    let original=children(slots.appendix)
+    let first=original.position(x=>x.func()==heading and x.depth==1)
+    let sec=if first==none{original}else{
+      let prefix=original.slice(0,first)
+
+      (original.at(first),)+prefix+original.slice(first+1)
+    }
     if not sec.any(x=>x.func()==heading and x.depth==1){
       new();a=1;app.update(a);reset();counter(heading).update((a,));heading([附录 A],numbering:none)
     }

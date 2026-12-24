@@ -18,16 +18,17 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:image):set figure(supplement:[图])
   let field(x)=block(width:100%,inset:(bottom:2pt),stroke:(bottom:.65pt),above:0pt,below:0pt,x)
-  page(..base,header:none,{
+  page(..base,header:none,context {
     set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
+    let cover-body(reduction:0pt)={
     align(center,image("school-name.png",width:420pt))
     v(1pt)
     align(center,text(font:latin-serif,size:19pt)[SHANGHAI JIAO TONG UNIVERSITY])
-    v(47pt)
+    v(calc.max(10pt,47pt - reduction*.36))
     align(center,text(size:22pt)[本科生毕业设计（论文）中期检查报告])
-    v(39pt)
+    v(calc.max(10pt,39pt - reduction*.30))
     align(center,image("school-seal.png",width:164pt))
-    v(44pt)
+    v(calc.max(10pt,44pt - reduction*.34))
     grid(columns:(85pt,1fr),align:left+horizon,text(size:16pt)[论文题目：],field(text(size:16pt,meta.title)))
     v(8pt)
     pad(left:47pt,right:32pt,{
@@ -38,6 +39,9 @@
     })
     v(5pt)
     align(center,text(size:14pt)[教务处制表])
+    }
+    let overflow=calc.max(0pt,measure(block(width:420.58pt,above:0pt,below:0pt,cover-body())).height - 694pt)
+    cover-body(reduction:overflow)
   })
   page(..base,header:none,{
     set text(size:14pt)
@@ -59,6 +63,7 @@
       badge,align(center,text(size:9pt)[毕业设计（论文）中期检查报告])))
   set page(..base,header:header,header-ascent:9%,margin:(left:88pt,right:82.3pt,top:96pt,bottom:72pt),
     background:place(top+left,dx:88pt,dy:96pt,rect(width:425pt,height:673pt,stroke:.5pt)))
+  show footnote.entry: it=>block(inset:(bottom:10pt),it)
   let block-body(label,c)=pad(left:5pt,right:5pt,block(width:100%,above:0pt,below:0pt,{
     set par(first-line-indent:0pt,leading:7pt,spacing:7pt)
     v(7pt)

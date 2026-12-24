@@ -130,8 +130,10 @@
         }
         grid(columns: g.columns, gutter: 1em, ..g.children,
           grid.footer(repeat: true, grid.cell(colspan: g.columns.len(), align(center, foot))))
+      } else if not split {
+        block(breakable: false, sticky: true, g)
       } else { g }
-    }; show figure.where(kind: image): set block(breakable: false) if not split; it
+    }; it
   }
   show figure.where(kind: table): set figure.caption(position: top); show figure.caption: set text(font: zh-serif, size: 10.5pt)
   show figure.caption: set par(justify: false, first-line-indent: 0pt, leading: 2.5pt)
@@ -222,7 +224,7 @@
   let content(doc, appendix: false) = {
     set heading(numbering: (..tokens) => {
       let ns = tokens.pos()
-      if appendix and ns.len() == 1 { [附录 #numbering("A", ns.first())　] }
+      if ns.len()==0 { [] } else if appendix and ns.len() == 1 { [附录 #numbering("A", ns.first())　] }
       else if appendix { numbering("A.1", ..ns) }
       else if ns.len() == 1 { [第#numbering("一", ns.first())#[]章　] }
       else if ns.len() == 2 { [#numbering("一", ns.last())#[]、] }
@@ -244,7 +246,17 @@
       set math.equation(numbering: n => [(#num(n))], supplement: [式])
       items.join()
     }
-    for node in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
+    let nodes = if doc.func() == [].func() { doc.children } else { (doc,) }
+    if appendix {
+      let first=nodes.position(is-chapter)
+      if first==none { nodes.insert(0,heading([])) }
+      else if first>0 {
+        let pre=nodes.slice(0,first)
+        let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+        nodes=anchor+(nodes.at(first),)+pre+nodes.slice(first+1)
+      }
+    }
+    for node in nodes {
       if is-chapter(node) {
         render(pending, i)
         pending = (); i += 1

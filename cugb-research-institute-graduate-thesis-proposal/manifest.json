@@ -1,0 +1,119 @@
+{
+  "id": "cugb-research-institute-graduate-thesis-proposal",
+  "name": {
+    "zh": "中国地质大学（北京）科学研究院研究生学位论文开题报告",
+    "en": "CUGB Institute of Scientific Research Graduate Thesis Proposal"
+  },
+  "description": {
+    "zh": "适用于中国地质大学（北京）科学研究院硕士、博士学位论文开题报告。",
+    "en": "For master's and doctoral thesis proposals at the Institute of Scientific Research, China University of Geosciences (Beijing)."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "科学研究院2026研究生开题通知附件3",
+    "url": "https://cms.cugb.edu.cn/kxyjy/c/2026-10-16/859290.shtml"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "硕士正文≥5000字、近5年文献≥30；博士≥8000字、文献≥50；另办评定表。",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master's"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master",
+      "setup": true
+    },
+    "student_number": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "training_unit": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "Training unit"
+      },
+      "setup": true
+    },
+    "report_date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "填写封面开题日期，建议用年月日。无填写值时保留空白年月日。",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "background",
+    "purpose",
+    "significance",
+    "literature-review",
+    "body",
+    "methods",
+    "workflow",
+    "research-schedule",
+    "innovation",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "student_number",
+      "major",
+      "direction",
+      "advisor",
+      "training_unit",
+      "report_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

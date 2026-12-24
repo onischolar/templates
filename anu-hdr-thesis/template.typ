@@ -24,8 +24,8 @@
   }
   set document(title: meta.title, author: names)
   set page(width: if b4 { 250mm } else { 210mm }, height: if b4 { 353mm } else { 297mm },
-    margin: 25mm, footer-descent: 0pt, numbering: none)
-  set text(font: latin-sans + zh-serif, size: 12pt, top-edge: 1em, bottom-edge: 0pt, lang: meta.lang_code)
+    margin: 25mm, footer-descent: 25pt, numbering: none)
+  set text(font: latin-sans.slice(0, 3) + zh-serif, size: 12pt, top-edge: 1em, bottom-edge: 0pt, lang: meta.lang_code)
   set par(leading: if flag("double_spacing") { 12pt } else { 6pt }, spacing: 8pt)
   show quote.where(block: true): set par(leading: 0pt)
   show footnote.entry: set par(leading: 0pt)
@@ -92,12 +92,12 @@
       a
     })
   }
-  pagebreak(weak: true)
-  outline(title: [Table of Contents])
-  pagebreak(weak: true)
+  context if query(heading.where(outlined:true)).len()>0{
+    pagebreak(weak:true);outline(title:[Table of Contents]);pagebreak(weak:true)
+  }
   set page(numbering: "1")
   counter(page).update(1)
   { set par(spacing: if flag("double_spacing") { 12pt } else { 8pt }); slots.body }
   if "appendix" in slots { sect("Appendices", slots.appendix) }
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots { sect("Bibliography", render-bib(slots.bibliography, leading: 0pt, entry-spacing: 6pt)) }
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) { sect("Bibliography", render-bib(slots.bibliography, leading: 0pt, entry-spacing: 6pt)) }
 }

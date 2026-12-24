@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -82,6 +83,6 @@
  {
   set par(first-line-indent:0pt,justify:false,leading:6pt,spacing:6pt)
   if named and ok(s("acknowledgements")){section[致谢];s("acknowledgements")}
-  if slots.bib_entries.len()>0{section[参考文献];oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+  if slots.at("bibliography",default:none) not in (none,[]){section[参考文献];{ {set par(first-line-indent:0pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}}
  }
 }

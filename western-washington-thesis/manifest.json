@@ -1,0 +1,165 @@
+{
+  "id": "western-washington-thesis",
+  "name": {
+    "zh": "西华盛顿大学硕博士学位论文",
+    "en": "Western Washington University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于西华盛顿大学硕士论文和教育学博士学位论文，由 OniScholar 制作的非官方模板。",
+    "en": "Western Washington University master’s thesis and Ed.D. dissertation, an unofficial template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "WWU Graduate School thesis information and official v2026 Word template",
+    "url": "https://gradschool.wwu.edu/thesis-information"
+  },
+  "params": {
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Enter committee members separated by semicolons.",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Graduate school dean"
+      },
+      "setup": true
+    },
+    "graduation-date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Graduation date"
+      },
+      "setup": true
+    },
+    "authorization-date": {
+      "type": "string",
+      "label": {
+        "zh": "授权日期",
+        "en": "Authorization date"
+      },
+      "setup": true
+    },
+    "authorization-signature": {
+      "type": "string",
+      "label": {
+        "zh": "授权署名",
+        "en": "Authorization signature"
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "Master of Science",
+      "options": [
+        "Master of Arts",
+        "Master of Education",
+        "Master of Fine Arts",
+        "Master of Science",
+        "Doctor of Education"
+      ],
+      "optionLabels": {
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Doctor of Education": {
+          "zh": "教育学博士",
+          "en": "Doctor of Education"
+        }
+      },
+      "setup": true
+    },
+    "authorization-access": {
+      "type": "string",
+      "label": {
+        "zh": "授权类型",
+        "en": "Authorization access"
+      },
+      "default": "draft",
+      "options": [
+        "draft",
+        "standard",
+        "campus",
+        "custom"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "未选择",
+          "en": "Draft — not selected"
+        },
+        "standard": {
+          "zh": "标准授权",
+          "en": "Standard authorization"
+        },
+        "campus": {
+          "zh": "限校访问（MFA）",
+          "en": "Campus access (MFA)"
+        },
+        "custom": {
+          "zh": "其他校方版本",
+          "en": "Other official version"
+        }
+      },
+      "setup": true,
+      "description": "Choose campus-only if the MFA allows it; otherwise use official Library Authorization wording. Sign yourself."
+    }
+  },
+  "slotOrder": [
+    "library-authorization",
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "author-bio"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee",
+      "dean",
+      "authorization-date",
+      "authorization-signature"
+    ],
+    "privateSlots": [
+      "library-authorization",
+      "acknowledgements",
+      "author-bio"
+    ]
+  }
+}

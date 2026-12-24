@@ -93,9 +93,10 @@
   }
   slots.body
   if present(slot("appendix")){H[附录];slot("appendix")}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[],[ ]){
    H[参考文献：]
    set par(leading:4pt,spacing:4pt,first-line-indent:0pt,hanging-indent:1em)
+   {(slots.at("bib_manual", default: none))}
    for (j,e) in slots.bib_entries.enumerate(){
     block(width:100%,breakable:true,below:4pt,{
      if e.target!=none{[#metadata(none)#label(e.target)]}

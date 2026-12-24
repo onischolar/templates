@@ -1,3 +1,5 @@
+
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -98,9 +100,9 @@
   slots.body
   if "symbols" in slots {header([Nomenclature]);slots.symbols}
   if not blind and "acknowledgements" in slots {header([Acknowledgements]);slots.acknowledgements}
-  if slots.bib_entries.len()>0 {
+  if (slots.bibliography not in (none,[])) {
     header([References])
-    oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:lead,entry-spacing:lead)
+    render-bib(slots.at("bib_manual", default: none), leading: lead, entry-spacing: lead);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:lead,entry-spacing:lead)}
   }
   if "appendix" in slots {
     header([Appendix])

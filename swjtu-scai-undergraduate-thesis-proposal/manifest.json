@@ -1,0 +1,93 @@
+{
+  "id": "swjtu-scai-undergraduate-thesis-proposal",
+  "name": {
+    "zh": "西南交通大学计算机与人工智能学院本科毕业设计开题报告",
+    "en": "SWJTU Computing and Artificial Intelligence Undergraduate Design Proposal"
+  },
+  "description": {
+    "zh": "适用于西南交通大学计算机与人工智能学院本科毕业设计开题报告。",
+    "en": "For undergraduate design proposals at the School of Computing and Artificial Intelligence, Southwest Jiaotong University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "计算机与人工智能学院2027届本科毕业设计相关模板·附件1",
+    "url": "https://scai.swjtu.edu.cn/web/page-newsDetail.html?nid=a91e73b6-4753-4515-a7c3-67750f47bf91"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "student_class": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导老师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "advisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "指导老师职称",
+        "en": "Supervisor’s title"
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "开题报告日期",
+        "en": "Proposal date"
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "student_class",
+      "advisor",
+      "advisor_rank",
+      "date"
+    ],
+    "privateSlots": [
+      "advisor-opinion",
+      "group-opinion",
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "body",
+    "literature-review",
+    "bibliography",
+    "design-requirements",
+    "technical-route",
+    "expected-results",
+    "schedule",
+    "advisor-opinion",
+    "group-opinion"
+  ]
+}

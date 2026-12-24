@@ -1,0 +1,197 @@
+{
+  "id": "auburn-graduate-thesis",
+  "name": {
+    "zh": "奥本大学硕士及博士学位论文",
+    "en": "Auburn University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于奥本大学硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at Auburn University."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Auburn Graduate School Electronic Thesis and Dissertation Guide and October 2026 Word Template",
+    "url": "https://graduate.auburn.edu/current-students/academic-resources/etd.php"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "graduation-date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "setup": true
+    },
+    "copyright-year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Separate committee members with semicolons; include role and academic title if applicable."
+    },
+    "ai-disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用声明",
+        "en": "AI disclosure"
+      },
+      "description": "Enter your truthful disclosure in your own words using the Graduate School’s required statement."
+    },
+    "accessibility-disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "无障碍声明",
+        "en": "Accessibility disclosure"
+      },
+      "description": "Enter the tools and accessibility work actually completed; no claim is filled automatically."
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "缩写",
+        "en": "Abbreviations"
+      }
+    },
+    "body-spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body spacing"
+      },
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 spacing"
+        }
+      },
+      "default": "double",
+      "setup": true
+    },
+    "binding": {
+      "type": "boolean",
+      "label": {
+        "zh": "装订版",
+        "en": "Bound copy"
+      },
+      "default": false,
+      "setup": true
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "主题",
+        "en": "Subject"
+      }
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      }
+    },
+    "co-chair": {
+      "type": "string",
+      "label": {
+        "zh": "联合主席",
+        "en": "Committee co-chair"
+      }
+    },
+    "ai-use": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用情况",
+        "en": "AI use"
+      },
+      "options": [
+        "draft",
+        "not-used",
+        "disclosed"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "尚未完成",
+          "en": "Draft"
+        },
+        "not-used": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "disclosed": {
+          "zh": "已填写",
+          "en": "Disclosed"
+        }
+      },
+      "default": "draft",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "copyright-year",
+      "chair",
+      "co-chair"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "category": "thesis"
+}

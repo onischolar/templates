@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -6,9 +7,9 @@
   let s(k)=slots.at(k,default:[])
   let m(k)=meta.at(k,default:"")
   let song=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
-  let fang=latin-serif+zh-fangsong
-  let kai=latin-serif+zh-kai
+  let hei=zh-strong
+  let fang=zh-fangsong
+  let kai=zh-kai
   let width=487.58pt
   let proof=m("editor_layout")==true and not blind
   set document(title:meta.title,author:people.map(a=>a.name),keywords:meta.keywords_list)
@@ -35,7 +36,7 @@
   set columns(gutter:20.45pt)
   set text(font:song,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   set par(leading:5.1pt,spacing:5.1pt,first-line-indent:(amount:21pt,all:true),justify:true)
-  let units(a,key)=a.at(key,default:"").split(regex("\\s*[;；]\\s*")).filter(x=>x!="")
+  let units(a,key)=a.affiliation_list.filter(u=>u.name!="").map(u=>if key=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let all=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let centerline(c,font:song,size:10.5pt,leading:3pt)=block(width:100%,{
     set par(leading:leading,spacing:leading,first-line-indent:0pt,justify:false)
@@ -157,8 +158,9 @@
   }
   slots.body
   if not blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     block(sticky:true,above:9pt,below:4pt,align(center,text(font:hei,size:12pt)[参考文献]))
+    render-bib((slots.at("bib_manual", default: none)), size:9pt, leading:4pt, entry-spacing:4pt)
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:4pt,{
         set text(size:9pt,top-edge:9pt)

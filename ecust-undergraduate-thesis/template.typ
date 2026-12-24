@@ -114,11 +114,19 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        table(columns:(1fr,)*n,table.header(table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
+        table(columns:if it.columns.all(x=>x==auto){(1fr,)*n}else{it.columns},align:it.align,table.header(table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
     }
-    block(breakable:false,f)
+    let parts=f.body.fields().at("children",default:(f.body,))
+    let t=parts.first()
+    if f.caption==none or t.func()!=table{f}else{
+      show block:set block(breakable:true)
+      block(width:100%,above:8pt,below:5pt,sticky:true,f.caption)
+      t
+      parts.slice(1).join()
+      v(8pt)
+    }
   }
   set table(stroke:none,align:center+horizon,inset:(x:4pt,y:1pt))
   show table:set text(font:face,size:10.5pt)
@@ -134,7 +142,12 @@
   }
   let series(items,appendix:false)={
     let n=0
-    for x in items{
+    let k=if appendix{items.position(root)}else{none}
+    let prefix=if k!=none and k>0{items.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
+    for x in (if k!=none{items.slice(k)}else{items}){
       if root(x){
         if n>0 or appendix{new()};reset();n+=1
         if appendix{
@@ -143,6 +156,7 @@
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))
+          if n==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set heading(numbering:(..xs)=>numbering("A.1",..xs.pos()));set figure(numbering:k=>numbering("A1",1,k));set math.equation(numbering:k=>[（#numbering("A1",1,k)）]);q}}
         }else{x}
       }else{
         let i=calc.max(1,n)
@@ -157,11 +171,11 @@
   }
   series(body)
   if slots.bibliography!=none and slots.bibliography!=[]{
-    title([参考文献],pad(left:2em,oni-bib-default(mode:"hanging",hanging-indent:-2em,entries:slots.bib_entries,leading:5pt,entry-spacing:0pt)))
+    title([参考文献],pad(left:2em,{set par(first-line-indent:0pt,leading:5pt,spacing:0pt);(slots.at("bib_manual", default: none));oni-bib-default(mode:"hanging",hanging-indent:-2em,entries:slots.bib_entries,leading:5pt,entry-spacing:0pt)}))
   }
   if not anonymous and "acknowledgements" in slots{title([致谢],slots.acknowledgements)}
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if not xs.any(root){series((heading([]),)+xs,appendix:true)}else{series(xs,appendix:true)}
+    if not xs.any(root){series((heading(depth:1,[]),)+xs,appendix:true)}else{series(xs,appendix:true)}
   }
 }

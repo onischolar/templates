@@ -1,0 +1,168 @@
+{
+  "id": "shupl-masters-thesis",
+  "name": {
+    "zh": "上海政法学院硕士学位论文",
+    "en": "Shanghai University of Political Science and Law Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于上海政法学院学术和专业硕士的学位论文。",
+    "en": "For academic and professional master’s theses at Shanghai University of Political Science and Law."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海政法学院研究生学位论文写作指南",
+    "url": "https://www.shupl.edu.cn/yywhxy/2026/1103/c1804a154326/page.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "acknowledgements"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学位类别",
+        "en": "Master’s degree type"
+      },
+      "default": "academic",
+      "options": [
+        "academic",
+        "professional"
+      ],
+      "optionLabels": {
+        "academic": {
+          "zh": "学术学位",
+          "en": "Academic degree"
+        },
+        "professional": {
+          "zh": "专业学位",
+          "en": "Professional degree"
+        }
+      },
+      "setup": true
+    },
+    "heading_scheme": {
+      "type": "string",
+      "label": {
+        "zh": "正文标题层级",
+        "en": "Body heading hierarchy"
+      },
+      "default": "section",
+      "options": [
+        "section",
+        "item"
+      ],
+      "optionLabels": {
+        "section": {
+          "zh": "章、节、条、款",
+          "en": "Chapter, section, item, subitem"
+        },
+        "item": {
+          "zh": "章、条、款、项",
+          "en": "Chapter, item, subitem, point"
+        }
+      },
+      "setup": true
+    },
+    "school_code": {
+      "type": "string",
+      "label": {
+        "zh": "学校代码",
+        "en": "Institution code"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院全称",
+        "en": "Official school name"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科全称",
+        "en": "Official discipline"
+      },
+      "setup": true
+    },
+    "track_detail": {
+      "type": "string",
+      "setup": true,
+      "label": {
+        "zh": "研究方向或专硕类别",
+        "en": "Research area or degree category"
+      },
+      "description": "研究方向（学术硕士）或专硕类别（专业硕士）"
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师与职称",
+        "en": "Supervisor and title"
+      },
+      "setup": true,
+      "description": "指导教师与职称（多位分行填写）\nSupervisor and title (one per line)"
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期（汉字年月）",
+        "en": "Completion year and month in Chinese characters"
+      },
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "外文题名",
+        "en": "Foreign-language title"
+      },
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助基金及编号",
+        "en": "Funding agency and identifier"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "funding"
+    ],
+    "privateSlots": [
+      "publications",
+      "acknowledgements"
+    ]
+  }
+}

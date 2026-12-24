@@ -53,7 +53,7 @@
     if e!=none and e.func()==math.equation {link(e.location(),numbering(e.numbering,..counter(math.equation).at(e.location())))}
     else {it}
   }
-  set table(inset:(x:4pt,y:2.8pt),stroke:(_,y)=>(top:if y<=1 {.5pt}))
+  set table(inset:(x:4pt,y:2.8pt),stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}))
   show table: it=>align(center,block(breakable:true,stroke:(bottom:.5pt),it))
   show table: set par(first-line-indent:0pt,leading:3pt)
   show table: set text(size:10pt)
@@ -72,7 +72,7 @@
   let person(i,a)=block(width:100%,sticky:true,inset:(left:6pt),{
     set par(first-line-indent:0pt,leading:3.5pt,spacing:1pt,justify:false)
     block(sticky:true,[#strong(a.name)#if a.at("equal_contribution",default:false) {super("*")}#if i==0 and "author-note" in slots {footnote(numbering:author-mark,slots.at("author-note"))}])
-    for p in a.affiliation.split("; ").filter(k=>k!="") {block(p)}
+    for p in a.at("affiliation_list",default:()).map(u=>{let n=u.at("name_en",default:"");if n not in ("",none){n}else{u.at("name",default:"")}}).filter(v=>v not in ("",none)).dedup() {block(p)}
     let e=a.at("email",default:"")
     if e!="" {block(text(font:mono-stack,size:9pt,link("mailto:"+e,e)))}
   })

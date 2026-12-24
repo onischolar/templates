@@ -35,35 +35,40 @@
       "label": {
         "zh": "培养学院全称",
         "en": "School or college"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "第一导师姓名及职称",
         "en": "Supervisor name and title"
-      }
+      },
+      "setup": true
     },
     "coadvisor": {
       "type": "string",
       "label": {
-        "zh": "第二导师姓名及职称（如有）",
+        "zh": "第二导师姓名及职称",
         "en": "Second supervisor and title, if applicable"
-      }
+      },
+      "description": "如有"
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "一级学科",
         "en": "First-level discipline"
-      }
+      },
+      "setup": true
     },
     "major2": {
       "type": "string",
       "label": {
         "zh": "二级学科",
         "en": "Second-level discipline"
-      }
+      },
+      "setup": true
     },
     "degree_field": {
       "type": "string",
@@ -75,37 +80,43 @@
     "degree_type": {
       "type": "string",
       "label": {
-        "zh": "专业学位名称（如教育）",
-        "en": "Professional degree type, e.g. Education"
-      }
+        "zh": "专业学位名称",
+        "en": "Professional degree title"
+      },
+      "setup": true,
+      "description": "专业学位填实际名称，如教育；学术学位留空即可。此项决定专业学位封面名称和颜色。"
     },
     "completion": {
       "type": "string",
       "label": {
         "zh": "完成时间",
         "en": "Completion date"
-      }
+      },
+      "setup": true
     },
     "defense": {
       "type": "string",
       "label": {
         "zh": "答辩时间",
         "en": "Defense date"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号（用于声明页）",
         "en": "Student ID for the declaration"
-      }
+      },
+      "setup": true
     },
     "professional": {
       "type": "boolean",
       "label": {
         "zh": "专业学位（未选为学术学位）",
         "en": "Professional rather than academic master’s degree"
-      }
+      },
+      "setup": true
     },
     "catalogs": {
       "type": "boolean",
@@ -124,17 +135,19 @@
     "print_versos": {
       "type": "boolean",
       "label": {
-        "zh": "纸本印制时为单面前置部分插入空白背页",
+        "zh": "印刷前置页背面",
         "en": "Add blank versos to single-sided front matter for printing"
-      }
+      },
+      "description": "纸本印制时为单面前置部分插入空白背页"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "签署后的原创性和使用授权声明单页 PDF",
+        "zh": "签署声明PDF",
         "en": "Signed originality and authorization declaration, one PDF page"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "签署后的原创性和使用授权声明单页 PDF"
     }
   },
   "review": {

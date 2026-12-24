@@ -22,7 +22,7 @@
   show figure.caption:set text(size:10pt)
   show figure.caption.where(position:top):c=>block(sticky:true,c)
   show table:t=>block(breakable:t.children.len()>24,stroke:(bottom:.5pt),t)
-  set table(stroke:(_,y)=>if y<=1{(top:.5pt)}else{none},inset:(x:5pt,y:3pt))
+  set table(stroke:(_,y)=>if y==0{(top:.5pt,bottom:.5pt)}else{none},inset:(x:5pt,y:3pt))
   show footnote.entry:set text(size:9pt)
   show raw.where(block:true):oni-raw-block
   show link:l=>{show regex("\\S{34,}"):p=>p.text.clusters().chunks(10).map(x=>x.join()).join(sym.zws);l}
@@ -64,7 +64,7 @@
     }
     if "data-availability" in slots{section([Data Availability Statement],slots.at("data-availability"))}
   }
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading(level:1,outlined:false)[References]
     render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt)
   }

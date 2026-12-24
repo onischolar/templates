@@ -116,7 +116,7 @@
  }
  pagebreak(weak:true)
  v(30pt)
- F({H[一、立项依据及目标];H[1、现状与背景分析（包括已有研究实践基础）];room(550pt,469pt,s("body"));if slots.bib_entries.len()>0{render-bib(slots.bibliography)}})
+ F({H[一、立项依据及目标];H[1、现状与背景分析（包括已有研究实践基础）];room(550pt,469pt,s("body"));if slots.bibliography not in (none,[],[ ]){render-bib(slots.bibliography)}})
  pagebreak(weak:true)
  v(15pt)
  B([2、研究内容、目标、要解决的问题和主要特色],"objectives",650pt)

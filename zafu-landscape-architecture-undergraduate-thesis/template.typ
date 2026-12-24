@@ -32,7 +32,9 @@
       let lab(c)=tx(c,size:16pt,weight:"bold")
       grid(columns:(35mm,1fr),row-gutter:11pt,align:left+bottom,
         lab([题　　目：]),line(meta.title),lab([学生姓名：]),line(who),lab([学　　号：]),line(pv("student_id")),
-        lab([专业班级：]),line(pv("class_name")),lab([指导教师：]),grid(columns:(1fr,auto,1fr),align:left+bottom,line(pv("supervisor")),lab([职称：]),line(pv("supervisor_title"))))
+        lab([专业班级：]),line(if pv("class_name")!=""{pv("class_name")}else{pv("major")}),
+        lab([指导教师：]),if pv("supervisor").clusters().len()>12 or pv("supervisor_title").clusters().len()>12{line(pv("supervisor"))}else{grid(columns:(1fr,auto,1fr),align:left+bottom,line(pv("supervisor")),lab([职称：]),line(pv("supervisor_title")))},
+        ..(if pv("supervisor").clusters().len()>12 or pv("supervisor_title").clusters().len()>12{(lab([职称：]),line(pv("supervisor_title")))}else{()}))
       v(1fr)
       if g("date")!=""{tx(g("date"),size:16pt,weight:"bold")}
       v(26mm)
@@ -107,7 +109,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   let start(t)={pb();heading(t,numbering:none)}
   s("body")
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if slots.bibliography not in (none,[]){
     start([参考文献]);render-bib(s("bibliography"),size:10.5pt,leading:9.5pt,entry-spacing:9.5pt)
   }
   if not blind and has("acknowledgements"){start([致　谢]);s("acknowledgements")}

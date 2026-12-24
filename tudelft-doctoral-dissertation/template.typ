@@ -5,7 +5,7 @@
   show: oni-academic-defaults
   let named = not meta.is_blind
   let authors = if named { meta.authors.map(a => a.name) } else { () }
-  let names = authors.join(", ")
+  let names = if authors.len()>0 { authors.join(", ") } else { "" }
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: [])
   let dutch = "dutch-title-page" in slots or meta.lang_code == "nl"

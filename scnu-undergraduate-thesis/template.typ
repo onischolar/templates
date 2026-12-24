@@ -82,6 +82,7 @@
     let en-slot=key=="abstract-en"
     yn(if en-slot{[ABSTRACT]}else{[摘　要]},en-slot:en-slot);next()
   }
+  context if query(heading).any(h=>h.outlined and h.level<=3){
   center-title([目　录])
   show outline.entry: it=>link(it.element.location(),it.indented(it.prefix(),[
     #set text(font:zh,size:12pt)
@@ -89,6 +90,7 @@
   ]))
   outline(title:none,depth:3,indent:2em)
   next()
+  }
   set page(..sheet,numbering:"1",footer:folio("1"),header:align(center,text([华南师范大学本科毕业论文],size:10.5pt,font:zh)))
   counter(page).update(1)
   set footnote(numbering:"①")
@@ -113,16 +115,18 @@
     if lead!=none{lead}
     c
   }
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{end([参考文献],render-bib(slots.bibliography,size:12pt))}
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){end([参考文献],render-bib(slots.bibliography,size:12pt))}
   if "appendix" in slots{
     let seq=counter("scnu-appendix")
     let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
     let content={
+      show heading.where(level:2): it => par(
+        first-line-indent:(amount:2em,all:true),text(it.body,font:zh,size:12pt,weight:"regular"),
+      )
       for it in nodes(slots.appendix){
         if it.func()==heading and it.depth==1{
           seq.step()
-          heading(level:2,numbering:none,it.body)
-          context par(first-line-indent:(amount:2em,all:true),text([附录 #seq.display("A")　#it.body],font:zh,size:12pt,weight:"regular"))
+          context heading(level:2,numbering:none,[附录 #seq.display("A")　#it.body])
         }else{it}
       }
     }

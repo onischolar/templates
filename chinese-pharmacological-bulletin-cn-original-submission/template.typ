@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -6,7 +7,7 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let cn=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   let kai=zh-kai
   let plain(c,fs:10.5pt,pitch:18pt,font:cn,weight:"regular",style:"normal",edge:left,hang:0pt)=if c not in ([],none,""){
     block(width:100%,{
@@ -18,13 +19,8 @@
   let note(tag,k,en:false,private:false)=if m(k)!="" and (not private or not blind){
     plain([#strong(tag)#m(k)],font:if en{latin-serif}else{cn})
   }
-  let registry=meta.at("affiliations",default:())
-  let unit-names=registry.map(x=>x.name)
-  let split(s)=if s==""{()}else if s in unit-names{(s,)}else{
-    let first=unit-names.sorted(key:x=>-x.len()).find(x=>s.starts-with(x+", "))
-    if first==none{s.split(regex("[;；] *")).filter(x=>x!="")}else{(first,)+split(s.slice(first.len()+2))}
-  }
-  let units(a)=split(a.at("affiliation",default:""))
+  let registry=authors.map(a=>a.affiliation_list).flatten()
+  let units(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="")
   let us=authors.map(units).flatten().dedup()
   let bylines(en:false)=if authors.len()>0{
     let nn=if en{"name_en"}else{"name"}
@@ -42,12 +38,7 @@
     if nnames.len()>0{plain(nnames.join(if en{", "}else{"，"}),font:cn,edge:center)}
     let bands=us.enumerate().map(((i,u))=>{
       let provided=registry.find(x=>x.name==u and x.at("name_en",default:"")!="")
-      let val=if not en{u}else if provided!=none{provided.name_en}else{
-        authors.map(a=>{
-          let ix=units(a).position(x=>x==u)
-          if ix==none{""}else{a.at("affiliation_en",default:"").split(regex("[;；] *")).at(ix,default:"")}
-        }).find(x=>x!="")
-      }
+      let val=if not en{u}else if provided!=none{provided.name_en}else{""}
       if val not in ("",none){[#if us.len()>1{[#(i+1). ]}#val]}
     }).filter(x=>x!=none)
     if bands.len()>0{plain([(#bands.join(if en{"; "}else{"；"}))],edge:center,font:if en{latin-serif}else{kai},style:if en{"italic"}else{"normal"})}
@@ -150,14 +141,16 @@
   let records(k,n)=m(k).split("
 ").map(x=>x.split("｜")).filter(x=>x.len()==2 and x.first()==str(n))
   let num(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
+  show figure.where(kind:image):set block(breakable:true)
   show figure.where(kind:image):f=>{
-    show figure.caption.where(position:bottom):c=>context {
+    show grid:g=>block(breakable:false,sticky:true,g)
+    show figure.caption.where(position:bottom):c=>context block(width:100%,breakable:true,{
       for r in records("figure_notes",num(f)){plain(r.last(),edge:center)}
-      show block.where(above:.35em):v=>if v.body.func()==align{v}else{
+      show block.where(above:.35em):v=>if v.body.func()==align{v} else{
         plain([Fig. #num(f) #v.body],edge:center)
       }
       c
-    }
+    })
     f
   }
   show figure.where(kind:table):f=>{
@@ -202,13 +195,13 @@
   run-in(body)
   if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
   if not blind and s("acknowledgements")!=[]{plain([#strong[致谢：]#s("acknowledgements")],font:kai)}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     block(sticky:true,plain([参考文献],font:kai,edge:center))
     let records=m("reference_translation").split("\n").map(l=>l.split("｜")).filter(v=>v.len()==2 and v.last()!="")
-    oni-bib-default(entries:slots.bib_entries.map(e=>{
+    ({render-bib(slots.at("bib_manual", default: none), leading:step - fs, entry-spacing:step - fs);if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries.map(e=>{
       let normalized=records.find(v=>v.first()==e.key)
       if e.lang=="zh" and normalized!=none{e.insert("body",[#e.body#linebreak()#text(normalized.last(),font:latin-serif)])}
       e
-    }),leading:step - fs,entry-spacing:step - fs)
+    }),leading:step - fs,entry-spacing:step - fs)}})
   }
 }

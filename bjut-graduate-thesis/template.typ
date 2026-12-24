@@ -164,9 +164,9 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
+        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt)
-        })
+        })})
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:.75pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:.75pt))
       }else{it}
@@ -210,8 +210,14 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if not xs.any(root){series((heading([]),)+xs,appendix:true)}
-    else{series(xs,appendix:true)}
+    let k=xs.position(root)
+    if k==none{series((heading(depth:1,[]),)+xs,appendix:true)}
+    else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      let adjusted=xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1)
+      series(adjusted,appendix:true)
+    }
   }
   if "publications" in slots or "achievements-blind" in slots{
     section([攻读#deg 学位期间发表的学术论文],if blind{slots.at("achievements-blind",default:[])}else{slots.publications})

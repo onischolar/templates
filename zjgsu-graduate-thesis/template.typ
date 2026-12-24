@@ -151,12 +151,12 @@
     if meta.keywords_en_list.len()>0{v(20pt);par([#strong[Keywords: ]#meta.keywords_en_list.map(lower).join("; ")])}
     new()
   }
-  if on("lof"){heading([插图],numbering:none);outline(title:none,target:figure.where(kind:image));new()}
-  if on("lot"){heading([表格],numbering:none);outline(title:none,target:figure.where(kind:table));new()}
+  context if on("lof") and query(figure.where(kind:image)).any(f=>f.caption!=none){heading([插图],numbering:none);outline(title:none,target:figure.where(kind:image));new()}
+  context if on("lot") and query(figure.where(kind:table)).any(f=>f.caption!=none){heading([表格],numbering:none);outline(title:none,target:figure.where(kind:table));new()}
   if "symbols" in slots{heading([缩写、符号清单和术语表],numbering:none);slots.symbols;new()}
-  set page(..sheet,numbering:none,header:hdr,footer:none)
-  ctr([目　　录]);v(24pt);outline(title:none,depth:3)
-  new()
+  context if query(heading).any(h=>h.outlined and h.level<=3){
+    set page(..sheet,numbering:none,header:hdr,footer:none);ctr([目　　录]);v(24pt);outline(title:none,depth:3);new()
+  }
   set page(..sheet,header:hdr,header-ascent:23%,numbering:"1",footer:footer("1"),footer-descent:25%)
   counter(page).update(1)
   set footnote(numbering:"①")
@@ -193,9 +193,9 @@
       let head=it.children.at(0,default:none)
       if head!=none and head.func()==table.header and not it.children.any(x=>x.func()==table.hline or x.func()==table.footer){
         let loc=f.location()
-        let row=table.cell(x:0,colspan:it.columns.len(),inset:0pt,context if here().page()>loc.page(){
+        let row=table.cell(colspan:it.columns.len(),inset:0pt,stroke:none,context if here().page()>loc.page(){
           let n=numbering("1.1",calc.max(1,chapter.at(loc).first()),counter(figure.where(kind:table)).at(loc).first())
-          align(center,text([表 #n#h(1em)#f.caption.body（续）],size:10.5pt,font:song))
+          block(width:100%,inset:(bottom:6pt),align(center,text([表 #n#h(1em)#f.caption.body（续）],size:10.5pt,font:song)))
         })
         table(columns:it.columns,align:center+horizon,inset:(x:5pt,y:4pt),stroke:none,
           table.header(row,table.hline(stroke:1.5pt),..head.children,table.hline(stroke:1pt)),

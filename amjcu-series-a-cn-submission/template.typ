@@ -34,7 +34,7 @@
   set par(first-line-indent:(amount:21pt,all:true),leading:5pt,spacing:5pt,justify:true)
   let flat(c)=block(breakable:true,{set par(first-line-indent:0pt);c})
   let logo-label(label,value)=[#text(font:hei,weight:"bold",label)#value]
-  let units-in(a,key)=a.at(key,default:"").split(regex("[；;\\n]")).filter(u=>u!="")
+  let units-in(a,key)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if key=="affiliation"{"name"}else{"name_en"},default:""))
   let belongs(a)=units-in(a,"affiliation").dedup()
   let units=authors.map(belongs).flatten().dedup()
   let people(en:false)={
@@ -94,17 +94,19 @@
   if not meta.is_blind and "acknowledgements" in slots{heading(numbering:none)[致谢];slots.acknowledgements}
   if slots.bibliography!=none{
     v(10mm)
-    flat(text(font:hei,size:9pt,weight:"bold",[参考文献: ]))
+    block(sticky:true,{flat(text(font:hei,size:9pt,weight:"bold",[参考文献: ]))})
     align(center,block(width:137mm,render-bib(slots.bibliography,size:9pt,leading:2.5pt,entry-spacing:2pt,hanging-indent:7mm)))
   }
   if get("title_en")!="" or "abstract-en" in slots{
     v(6mm)
     set text(font:latin-serif,lang:"en")
-    if get("title_en")!=""{align(center,flat(text(size:15pt,weight:"bold",get("title_en"))))}
-    people(en:true)
-    v(4pt)
-    if "abstract-en" in slots{flat([#strong[Abstract: ]#slots.at("abstract-en")])}
-    if meta.keywords_en_list.len()>0{flat([#strong[Keywords: ]#meta.keywords_en_list.join("; ")])}
+    block(sticky:true,width:100%,above:0pt,below:0pt,{
+      if get("title_en")!=""{align(center,flat(text(size:15pt,weight:"bold",get("title_en"))))}
+      people(en:true)
+      v(4pt)
+    })
+    if "abstract-en" in slots{block(sticky:meta.keywords_en_list.len()>0 or get("msc_2000")!="",above:0pt,below:0pt,flat([#strong[Abstract: ]#slots.at("abstract-en")]))}
+    if meta.keywords_en_list.len()>0{block(sticky:get("msc_2000")!="",above:0pt,below:0pt,flat([#strong[Keywords: ]#meta.keywords_en_list.join("; ")]))}
     if get("msc_2000")!=""{flat([#strong[MR Subject Classification: ]#get("msc_2000")])}
   }
 }

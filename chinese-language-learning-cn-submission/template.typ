@@ -103,13 +103,14 @@
  slots.body
  if ok(s("appendix")){centerline([附录],10.5pt,zh-sans,above:9pt,below:5.1pt,bold:true);s("appendix")}
  if not meta.is_blind and ok(m("advisor_review")){par([#lab([导师评语：])#m("advisor_review")])}
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   block(width:100%,sticky:true,above:8pt,below:4pt,{
    set par(first-line-indent:0pt)
    lab([参考文献：])
   })
   {
    set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
+   {set par(first-line-indent:0pt,hanging-indent:18pt,leading:6.6pt,spacing:6.6pt);slots.at("bib_manual", default: none)}
    let b=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
    let renumbered=b.enumerate().map(((j,e))=>e+(label:[\[#(j+1)\]],))
    oni-bib-default(mode:"hanging",entries:renumbered,hanging-indent:18pt,leading:6.6pt,entry-spacing:6.6pt)

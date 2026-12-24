@@ -3,7 +3,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -125,8 +125,9 @@
     show regex("[A-Za-z0-9]+"):set text(font:latin-serif,size:10.5pt,tracking:0pt)
     slots.body
   }
-  if slots.bib_entries.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]){
     block(sticky:true,above:pitch,below:4.75pt,boxtext(text(font:hei,weight:"bold",[参考文献])))
+    {set text(size:9pt);set par(first-line-indent:0pt);slots.at("bib_manual", default: none)}
     let rank(e)=if e.lang=="zh" {0}else if e.lang in ("ko","ja") {1}else{2}
     let ordered=(0,1,2).map(r=>slots.bib_entries.filter(e=>rank(e)==r)).flatten()
     for e in ordered {

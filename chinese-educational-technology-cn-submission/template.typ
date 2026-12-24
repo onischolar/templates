@@ -7,7 +7,7 @@
   let get(k)=meta.at(k,default:"")
   let has(k)=slots.at(k,default:[])!=[]
   let split(v)=if v=="" or v==none{()}else{v.split(regex("\\s*[；;]\\s*")).filter(x=>x!="")}
-  let au(a,k)=split(a.at(k,default:""))
+  let au(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if k=="affiliation_en"{"name_en"}else{"name"},default:""))
   let serif=(..latin-serif,..zh-serif)
   let sans=(..latin-sans,..zh-sans)
   let kai=(..latin-serif,..zh-kai)
@@ -93,7 +93,7 @@
   set math.equation(numbering:"(1)")
   figure-setup(slots.body)
   if has("appendix"){row([附录],font:sans,size:12pt,above:4pt);figure-setup(slots.appendix)}
-  if slots.bib_entries.len()>0{row([参考文献],size:9pt,weight:"bold",above:4pt);render-bib(slots.bibliography,size:9pt,leading:4pt,entry-spacing:4pt)}
+  if slots.bibliography not in (none,[],[ ]){row([参考文献],size:9pt,weight:"bold",above:4pt);render-bib(slots.bibliography,size:9pt,leading:4pt,entry-spacing:4pt)}
   if named and (has("biography") or has("author-note")) {
     row([作者简介：],size:9pt,above:4pt)
     if has("biography"){row(slots.biography,font:kai,size:9pt)}

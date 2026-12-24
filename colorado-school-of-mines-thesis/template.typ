@@ -80,7 +80,7 @@
       let equal=t.columns.all(x=>x==auto)
       let available=if landscape.get() {648pt} else {468pt}
       let table-width=if equal {available} else {measure(t,width:available).width}
-      set table(stroke:(_,y)=>(top:if y==1 {0.5pt} else {none}))
+      set table(stroke:(_,y)=>(bottom:if y==0 {0.5pt} else {none}))
       show table.cell: cell => context {
         let head=cell.y==0
         let continued=head and here().page()>f.location().page()
@@ -102,7 +102,7 @@
     }
   }
   show figure.where(kind:image): it=>context {
-    if it.placement==none {block(breakable:false,above:15.6pt,below:15.6pt,it)} else {it}
+    if it.placement==none {block(above:15.6pt,below:15.6pt,it)} else {it}
   }
 
   // Preserve the exact title; measure the line widths after applying capitals.
@@ -234,7 +234,7 @@
     s("body")
   }
   wide("landscape")
-  if slots.at("bib_entries",default:()).len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     new();section-heading([REFERENCES]);v(lead)
     single(render-bib(s("bibliography"),size:12pt,leading:1.8pt,entry-spacing:lead,hanging-indent:36pt))
   }

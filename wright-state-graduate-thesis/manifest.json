@@ -1,0 +1,205 @@
+{
+  "id": "wright-state-graduate-thesis",
+  "name": {
+    "zh": "莱特州立大学硕士及博士学位论文",
+    "en": "Wright State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于莱特州立大学硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at Wright State University."
+  },
+  "lang": "en-US",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "Wright State University Thesis and Dissertation Handbook",
+    "url": "https://www.wright.edu/graduate-studies/forms-policies-and-resources/graduate-programs-thesis-and-dissertation-handbook"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "master"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "degree-short": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "author-last-first": {
+      "type": "string",
+      "label": {
+        "zh": "姓名倒序",
+        "en": "Author surname first"
+      }
+    },
+    "graduation-year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "setup": true
+    },
+    "prior-degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Previous degrees"
+      }
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "setup": true
+    },
+    "program-chair": {
+      "type": "string",
+      "label": {
+        "zh": "项目负责人",
+        "en": "Program chair"
+      },
+      "setup": true
+    },
+    "chair-role": {
+      "type": "string",
+      "label": {
+        "zh": "负责人职务",
+        "en": "Program chair role"
+      }
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Separate names with semicolons."
+    },
+    "defense-date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "setup": true
+    },
+    "bound-copy": {
+      "type": "boolean",
+      "label": {
+        "zh": "装订版",
+        "en": "Bound copy"
+      },
+      "default": false,
+      "setup": true
+    },
+    "copyright-page": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false
+    },
+    "preface": {
+      "type": "string",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "vita": {
+      "type": "string",
+      "label": {
+        "zh": "简历",
+        "en": "Vita"
+      }
+    },
+    "index": {
+      "type": "string",
+      "label": {
+        "zh": "索引",
+        "en": "Index"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author-last-first",
+      "prior-degrees",
+      "advisor",
+      "program-chair",
+      "chair-role",
+      "dean",
+      "committee",
+      "defense-date",
+      "dedication",
+      "vita"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "category": "thesis"
+}

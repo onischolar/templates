@@ -36,7 +36,8 @@
       "label": {
         "zh": "导师姓名及职称",
         "en": "Supervisor name and title"
-      }
+      },
+      "setup": true
     },
     "advisor_en": {
       "type": "string",
@@ -50,21 +51,24 @@
       "label": {
         "zh": "本科专业或研究生学科名称",
         "en": "Major or discipline"
-      }
+      },
+      "setup": true
     },
     "research": {
       "type": "string",
       "label": {
         "zh": "研究方向",
         "en": "Research direction"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "提交年月",
         "en": "Submission date"
-      }
+      },
+      "setup": true
     },
     "date_en": {
       "type": "string",
@@ -86,7 +90,8 @@
       "label": {
         "zh": "学位类别，如工学博士",
         "en": "Degree discipline, e.g. Doctor of Engineering"
-      }
+      },
+      "setup": true
     },
     "class_code": {
       "type": "string",
@@ -105,9 +110,10 @@
     "confidentiality": {
       "type": "string",
       "label": {
-        "zh": "密级（公开可留空）",
-        "en": "Classification (leave empty if public)"
-      }
+        "zh": "密级",
+        "en": "Classification"
+      },
+      "description": "公开可留空。"
     },
     "period": {
       "type": "string",
@@ -128,28 +134,34 @@
       "label": {
         "zh": "附录另起独立页码并加封面",
         "en": "Use independent pagination and cover for appendices"
-      }
+      },
+      "setup": true
     },
     "doctoral": {
       "type": "boolean",
       "label": {
-        "zh": "博士学位（不选则为硕士）",
-        "en": "Doctoral degree (otherwise master’s degree)"
-      }
+        "zh": "博士学位",
+        "en": "Doctoral degree"
+      },
+      "setup": true,
+      "description": "不选则为硕士。"
     },
     "professional": {
       "type": "boolean",
       "label": {
-        "zh": "专业硕士（博士不选）",
-        "en": "Professional master’s degree (not doctoral)"
-      }
+        "zh": "专业硕士",
+        "en": "Professional master’s"
+      },
+      "setup": true,
+      "description": "博士不选。"
     },
     "spine": {
       "type": "boolean",
       "label": {
-        "zh": "硕士稿附书脊版面（博士定稿自动附）",
+        "zh": "硕士稿附书脊版面",
         "en": "Include master’s spine sheet (automatic for doctoral final copy)"
-      }
+      },
+      "description": "硕士稿附书脊版面（博士定稿自动附）"
     }
   },
   "review": {

@@ -47,13 +47,15 @@
       v(16pt);align(center,text(get("title_en"),size:15pt))
       v(76pt)
       set text(size:16pt)
-      [作者姓名：#names.join("、")　　　学　号：#field("student_id")]
+      grid(columns:(auto,1fr,auto,1fr),column-gutter:5pt,align:left+top,
+        [作者姓名：],names.join("、"),[学　号：],field("student_id").clusters().chunks(8).map(cs=>cs.join()).join(sym.zws))
       parbreak()
       [指导教师：#field("mentor")　（#field("mentor_rank")）]
       parbreak()
       [合作导师：#field("co_mentor")]
       parbreak()
-      [学科名称：#get("subject")　　申请学位：#get("degree")]
+      grid(columns:(auto,1fr,auto,1fr),column-gutter:5pt,align:left+top,
+        [学科名称：],get("subject"),[申请学位：],get("degree"))
       parbreak()
       [答辩委员会主任委员：#field("chair")]
       parbreak()
@@ -61,9 +63,10 @@
     })
     page(..sheet,align(center,image("declaration-official.png",width:448pt)))
   }
+  let blank-verso(loc)=calc.even(loc.page()) and query(<xpu-recto>).any(x=>x.location().page()+1==loc.page())
   let folio(fmt)=context{
     let p=counter(page).get().first()
-    align(if calc.odd(p){right}else{left},text(counter(page).display(fmt),size:10.5pt))
+    if fmt!="1" or not blank-verso(here()){align(if calc.odd(p){right}else{left},text(counter(page).display(fmt),size:10.5pt))}
   }
   let running(t)=context {
     let v=if calc.odd(counter(page).get().first()){t}else{[西安工程大学硕士学位论文]}
@@ -103,7 +106,7 @@
       let h=headings.last()
       if h.numbering==none{h.body}else{[#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]}
     }
-    running(top)
+    if not blank-verso(here()){running(top)}
   },footer:folio("1"),header-ascent:31%,footer-descent:28%)
   counter(page).update(1)
   set heading(numbering:"1.1")
@@ -114,7 +117,7 @@
   show heading.where(level:2): it=>block(above:9pt,below:8pt,sticky:true,text(it,size:15pt,font:zh-sans))
   show footnote.entry:set text(size:10.5pt)
   {show heading.where(level:1): it=>{
-    pagebreak(weak:true,to:"odd")
+    [#metadata(none)<xpu-recto>];pagebreak(weak:true,to:"odd")
     block(width:100%,sticky:true,above:15pt,below:14pt,
       align(center,text(size:18pt,font:zh-sans,weight:"bold",context {
         if it.numbering!=none{counter(heading).display(it.numbering);h(.5em)}
@@ -122,7 +125,7 @@
       })))
   };slots.body}
   if slots.bibliography not in (none,[]){
-    pagebreak(weak:true,to:"odd")
+    [#metadata(none)<xpu-recto>];pagebreak(weak:true,to:"odd")
     heading(level:1,numbering:none)[参考文献]
     render-bib(slots.bibliography,size:10.5pt,leading:7pt,entry-spacing:7pt)
   }

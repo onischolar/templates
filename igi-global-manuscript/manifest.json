@@ -1,0 +1,15 @@
+{
+ "id":"igi-global-manuscript",
+ "name":{"zh":"IGI Global 期刊与书章稿","en":"IGI Global Journal Article and Book Chapter"},
+ "description":{"zh":"适用于 IGI Global Scientific Publishing 旗下期刊及学术书章的 APA 第7版稿件，支持期刊声明和书章术语定义。","en":"APA 7 manuscript preparation for IGI Global Scientific Publishing journals and contributed book chapters, including journal declarations and chapter key terms."},
+ "class":"article","category":"journal","lang":"en-US","citationStyle":"apa",
+ "reference":{"label":"IGI Global Before You Write manuscript submission guidelines, November 24, 2026","url":"https://www.igi-global.com/publish/contributor-resources/before-you-write/"},
+ "params":{
+  "manuscript_type":{"type":"string","label":{"zh":"稿件类型","en":"Manuscript type"},"description":"Select a journal article or a contributed book chapter. Book chapters require at least seven key terms and definitions.","options":["journal","chapter"],"optionLabels":{"journal":{"zh":"期刊论文","en":"Journal article"},"chapter":{"zh":"书章","en":"Book chapter"}},"default":"journal","setup":true},
+  "subtitle":{"type":"string","label":{"zh":"副标题","en":"Subtitle"},"description":"Enter an optional subtitle in title case, at most 50 characters. The main title should be at most 100 characters."},
+  "running_head":{"type":"string","label":{"zh":"短页眉","en":"Running head"},"description":"Enter a short title of at most 50 characters for the APA professional running head."},
+  "corresponding_index":{"type":"number","label":{"zh":"通讯作者","en":"Corresponding author"},"description":"Enter the contact author's position in the author list, starting at 1."}
+ },
+ "slotOrder":["abstract","author-note","body","ethics","consent","data-availability","code-availability","author-contributions","acknowledgements","competing-interests","funding","ai-declaration","bibliography","additional-reading","key-terms","appendix"],
+ "review":{"privateFields":["corresponding_index"],"privateSlots":["author-note","author-contributions","acknowledgements","competing-interests","funding"]}
+}

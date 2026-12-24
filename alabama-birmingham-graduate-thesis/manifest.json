@@ -1,0 +1,136 @@
+{
+  "id": "alabama-birmingham-graduate-thesis",
+  "name": {
+    "zh": "阿拉巴马大学伯明翰分校硕博学位论文",
+    "en": "University of Alabama at Birmingham Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于阿拉巴马大学伯明翰分校传统章节式硕士及博士学位论文，由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for traditional UAB theses and dissertations."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UAB Graduate School Thesis and Dissertation Format Manual and Templates",
+    "url": "https://www.uab.edu/graduate/images/documents/resources/current_students/FormatManual.pdf"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Thesis"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Use the program name as it appears on your official UAB approval form.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the name without credentials."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Enter one member per line in surname order, excluding the chair. Omit degrees or titles."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Leave empty to omit the copyright page."
+    },
+    "chapters": {
+      "type": "string",
+      "label": {
+        "zh": "章节样式",
+        "en": "Chapter style"
+      },
+      "options": [
+        "numbered",
+        "named"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "编号章节",
+          "en": "Numbered chapters"
+        },
+        "named": {
+          "zh": "仅章节名",
+          "en": "Named chapters"
+        }
+      },
+      "default": "numbered",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

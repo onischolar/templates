@@ -63,10 +63,11 @@
     if i>1 and calc.odd(i){pb()}
     if not calc.odd(i){v(9mm)}
     if i==1{[ #metadata(none) <practice-record-start> ]}
-    title([劳动教育实践活动记录])
     let item(k)=g("activity_"+str(i)+"_"+k)
     let key="activity-"+str(i)
     let checked(k,c)=[#if item("kind")==k{[☑]}else{[□]}#c]
+    let card={
+    title([劳动教育实践活动记录])
     table(columns:(20mm,1fr,20mm,1fr),inset:6pt,stroke:.55pt,align:center+horizon,
       [活动名称],table.cell(colspan:3,item("name")),
       [起止时间],item("time"),[地点],item("place"),
@@ -78,7 +79,8 @@
       })),
       table.cell(colspan:4,align(left,[
         认定学分　#item("credits")　　　认定学时　#item("hours")　　　认定签字
-      ])))
+      ])))}
+    block(breakable:has(key) or (i==1 and has("body")),card)
   }
   if not meta.is_blind{
     pb();[ #metadata(none) <practice-assessment-start> ];title([劳动教育实践活动评分表])
@@ -94,7 +96,7 @@
       })
     }
   }
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if slots.bibliography not in (none,[]){
     pb();heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:6pt,entry-spacing:6pt)
   }
   if has("appendix"){pb();heading([附页],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

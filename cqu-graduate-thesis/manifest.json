@@ -27,9 +27,11 @@
     "discipline": {
       "type": "string",
       "label": {
-        "zh": "学科门类（仅学术）",
+        "zh": "学科门类",
         "en": "Academic discipline group"
-      }
+      },
+      "setup": true,
+      "description": "仅学术学位填写。"
     },
     "programme": {
       "type": "string",
@@ -57,7 +59,8 @@
       "label": {
         "zh": "导师姓名和职称",
         "en": "Supervisor and title"
-      }
+      },
+      "setup": true
     },
     "supervisor_en": {
       "type": "string",
@@ -69,9 +72,10 @@
     "co_supervisor": {
       "type": "string",
       "label": {
-        "zh": "副导师或行业导师姓名和职称（适用时）",
+        "zh": "副导师",
         "en": "Co-supervisor and title (if applicable)"
-      }
+      },
+      "description": "副导师或行业导师姓名和职称（适用时）"
     },
     "research_field": {
       "type": "string",
@@ -111,25 +115,24 @@
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "校研究生系统正式外封 PDF（具名稿）",
+        "zh": "封面PDF",
         "en": "Official outer cover from the university system (PDF)"
       },
       "kind": "asset-pdf",
-      "setup": true
+      "description": "校研究生系统正式外封 PDF（具名稿）"
     },
     "declaration_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校系统已签署的独创性声明及授权书 PDF",
+        "zh": "原创性与授权声明PDF",
         "en": "Signed official originality and authorization PDF"
       },
       "kind": "asset-pdf",
-      "setup": true
+      "description": "学校系统已签署的独创性声明及授权书 PDF"
     },
     "declaration_pages": {
       "type": "number",
       "default": 1,
-      "setup": true,
       "label": {
         "zh": "签署件实际 PDF 总页数",
         "en": "Actual page count of the signed declaration PDF"
@@ -138,11 +141,11 @@
     "duplex": {
       "type": "boolean",
       "default": false,
-      "setup": true,
       "label": {
-        "zh": "双面打印（70 页以上，从摘要起双面、正文章节从右页起）",
-        "en": "Double-sided printing from the abstracts, starting the main text on a right-hand page"
-      }
+        "zh": "双面打印",
+        "en": "Duplex printing"
+      },
+      "description": "双面打印（70 页以上，从摘要起双面、正文章节从右页起）"
     },
     "degree": {
       "type": "string",
@@ -201,8 +204,19 @@
         "Master of Arts"
       ],
       "label": {
-        "zh": "学术硕士英文称谓（理工农医 / 人文社科）",
-        "en": "Academic master’s degree designation"
+        "zh": "英文硕士学位名称",
+        "en": "Academic master’s degree"
+      },
+      "description": "仅学术硕士使用，理工农医选 Master of Science，人文社科选 Master of Arts。",
+      "optionLabels": {
+        "Master of Science": {
+          "zh": "理学硕士（Master of Science）",
+          "en": "Master of Science"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士（Master of Arts）",
+          "en": "Master of Arts"
+        }
       }
     }
   },

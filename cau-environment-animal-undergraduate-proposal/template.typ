@@ -46,7 +46,7 @@
     point([1. 国内外研究现状与进展],s("literature"))
     point([2. 研究意义],s("significance"))
     if s("body")!=none {s("body")}
-    if slots.at("bib_entries",default:()).len()>0 {
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
       strong[参考文献：]
       render-bib(slots.bibliography,size:10.5pt,leading:7pt,entry-spacing:7pt)
     }

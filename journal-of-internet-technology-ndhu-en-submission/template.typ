@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -81,9 +82,9 @@
     heading(level:1,numbering:none,[Acknowledgments])
     slots.acknowledgements
   }
-  if slots.bib_entries.len()>0 {
+  if (slots.bibliography not in (none,[])) {
     heading(level:1,numbering:none,[References])
-    oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:lead,entry-spacing:lead)
+    render-bib(slots.at("bib_manual", default: none), leading: lead, entry-spacing: lead);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:lead,entry-spacing:lead)}
   }
   if not blind and "biography" in slots {
     heading(level:1,numbering:none,[Biographies])

@@ -6,19 +6,15 @@
   let private(k)=if blind{""}else{g(k)}
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
   let kind=g("degree")
-  let doc=kind=="doctoral"
-  let pro=kind=="professional"
+  let doc=kind=="doctoral";let pro=kind=="professional"
   let degree=if doc{"博士"}else{"硕士"}
-  let school="重庆邮电大学"
-  let university="Chongqing University of Posts and Telecommunications"
+  let school="重庆邮电大学";let university="Chongqing University of Posts and Telecommunications"
   let degree-en=if doc{"DOCTORAL DISSERTATION"}else if pro{"MASTER THESIS FOR PROFESSIONAL DEGREE"}else{"MASTER THESIS"}
   let field=if pro{"专业学位类别"}else{"学科专业"}
-  let face=latin-serif+zh-serif
-  let black=latin-serif.slice(0, -2)+zh-sans
+  let face=latin-serif+zh-serif;let black=latin-serif.slice(0, -2)+zh-sans
   let sheet=(paper:"a4",margin:30mm)
   let duplex=meta.at("duplex",default:false)==true
-  let new()=pagebreak(weak:true)
-  let blank()=page(..sheet,header:none,footer:none,numbering:none,[])
+  let new()=pagebreak(weak:true);let blank()=page(..sheet,header:none,footer:none,numbering:none,[])
   let leaf(c)={page(..sheet,header:none,footer:none,numbering:none,c);if duplex{blank()}}
   let centerline(c,size:16pt,font:face,weight:"regular")=align(center,block(sticky:true,{
     set par(first-line-indent:0pt,leading:calc.max(2pt,20pt - size),justify:false)
@@ -261,11 +257,15 @@
     it
   }
   let finish(t,c)={new();heading(t,numbering:none);c}
-  if "bibliography" in slots{finish([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:9.5pt,entry-spacing:9.5pt))}
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){finish([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:9.5pt,entry-spacing:9.5pt))}
   if "appendix" in slots{
-    let ix=0
-    let appendix=children(slots.appendix)
-    if not appendix.any(it=>it.func()==heading and it.depth==1){
+    let ix=0;let appendix=children(slots.appendix);let first=appendix.position(it=>it.func()==heading and it.at("depth",default:1)==1)
+    if first!=none and first>0{
+      let intro=appendix.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      appendix=(appendix.at(first),)+intro+appendix.slice(first+1)
+    }
+    if first==none{
       new();ix=1;app.update(ix);reset();counter(heading).update((ix,))
       heading([附录 A],numbering:none)
     }
@@ -281,15 +281,13 @@
   if not blind and "publications" in slots{
     new();heading([作者简介],numbering:none)
     let parts=children(slots.publications)
-    let depths=parts.filter(x=>x.func()==heading).map(x=>x.depth)
-    let min-depth=if depths.len()>0{calc.min(..depths)}else{1}
+    let depths=parts.filter(x=>x.func()==heading).map(x=>x.depth);let min-depth=if depths.len()>0{calc.min(..depths)}else{1}
     let track=()
     for it in parts{
       if it.func()==heading{
         let d=it.depth - min-depth + 1
         while track.len() < d{track.push(0)}
-        track=track.slice(0,d)
-        track.at(d - 1)=track.at(d - 1) + 1
+        track=track.slice(0,d);track.at(d - 1)=track.at(d - 1) + 1
         let marker=numbering(if d==1{"1."}else{"1.1"},..track)
         heading([#marker #it.body],level:d + 1,numbering:none)
       }else{it}

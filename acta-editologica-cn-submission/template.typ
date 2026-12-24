@@ -1,14 +1,7 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
-  show figure.where(kind: image): it => context {
-    let step = text.size + par.leading
-    if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
-    } else {
-      set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
-      it
-    }
-  }
+  show figure.where(kind: image): set block(above:15.9pt,below:15.9pt)
  show: oni-academic-defaults
  let a=if meta.is_blind{()}else{meta.authors}
  let p(v)=v!=none and v!="" and v!=[]
@@ -33,7 +26,8 @@
   align(center,text(font:font,size:sz,top-edge:sz,bottom-edge:0pt,weight:if bold{"bold"}else{"regular"},t))
  })
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(width:612pt,height:859pt,margin:(left:55.4pt,right:55.4pt,top:77pt,bottom:63pt),header:none,footer:none,numbering:none)
+ set page(width:612pt,height:859pt,margin:(left:55.4pt,right:55.4pt,top:77pt,bottom:63pt),header:none,footer:none,numbering:none,columns:2)
+ set columns(gutter:22pt)
  set text(font:face,size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt)
  set par(first-line-indent:(amount:2em,all:true),leading:5.4pt,spacing:5.4pt,justify:true)
  set footnote(numbering:"①")
@@ -70,7 +64,7 @@
   let d=v.split("；").filter(p).enumerate().map(((i,x))=>[#super(str(i+1)+"）")#x.trim("。")])
   if d.len()>0{block(width:100%,above:3pt,below:3pt,[#d.join([；])。])}
  }
- show figure.caption:x=>context {
+ let cap(x)=context {
   let tab=x.kind==table
   let key=(if tab{"表"}else{"图"})+str(x.counter.get().first())
   let label=[#key#h(.85em)#x.body]
@@ -82,6 +76,7 @@
   let u=keyed("table_units",key)
   if tab and p(u){align(right,text(font:face,size:8pt,u))}
  }
+ show figure.caption:x=>cap(x)
  show figure.where(kind:table):g=>context{
   g
   let key="表"+str(counter(figure.where(kind:table)).get().first())
@@ -103,6 +98,7 @@
    t.children.slice(0,-1).join()+unperiod(t.children.last())
   }else{t}
  }
+ place(top,scope:"parent",float:true,clearance:0pt,{
  v(22pt)
  center-line([#meta.title#if funded{super("＊")}],font:zh-sans,sz:18pt,bold:true,below:10pt)
  if p(f("subtitle")){center-line([——#f("subtitle")],font:zh-fangsong,sz:16pt,below:10pt)}
@@ -115,7 +111,8 @@
   let shared=if p(f("shared_postal")) and p(f("shared_city")){[：#f("shared_postal")，#f("shared_city")]}
   center-line([#names#shared],sz:9pt,below:11pt)
  }
- columns(2,gutter:22pt,{
+ })
+ {
   {
    set text(font:zh-fangsong,size:9pt,top-edge:9pt,bottom-edge:0pt)
    set par(first-line-indent:0pt,leading:5.6pt,spacing:5.6pt)
@@ -151,14 +148,15 @@
   slots.body
   if p(s("appendix")){heading(level:1,[附录]);s("appendix")}
   if not meta.is_blind and p(s("acknowledgements")){v(15.9pt);text(font:zh-kai,s("acknowledgements"))}
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
    heading(level:1,[参考文献])
    set text(font:face,size:9pt,top-edge:9pt,bottom-edge:0pt)
    set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)
+   {set par(hanging-indent:16pt);slots.at("bib_manual", default: none)}
    for e in slots.bib_entries{block(width:100%,breakable:true,below:4.5pt,{
     if e.target!=none{[#metadata(none)#label(e.target)]}
     pad(left:16pt,par(h(-16pt)+(if e.label!=none{[#e.label#h(.4em)]}else{[]})+unperiod(e.body)))
    })}
   }
- })
+ }
 }

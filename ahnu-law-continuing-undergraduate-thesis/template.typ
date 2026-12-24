@@ -8,8 +8,8 @@
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
   let cw=(..latin-serif,..zh-serif)
-  let ch=(..latin-serif,..zh-sans)
-  let cf=(..latin-serif,..zh-fangsong)
+  let ch=zh-strong
+  let cf=zh-fangsong
   let tx(c,size:12pt,font:cf,weight:"regular")=text(c,size:size,font:font,weight:weight)
   let boldhead(c)=block(sticky:true,above:13pt,below:5pt,tx(c,font:cw,weight:"bold"))
   set page(paper:"a4",margin:(x:31.7mm,y:25.4mm),header:none,footer:none)
@@ -41,7 +41,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   s("body")
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if slots.bibliography not in (none,[]){
     boldhead([参考文献]);render-bib(s("bibliography"),size:10.5pt,leading:3.5pt,entry-spacing:3.5pt)
   }
   if has("appendix"){boldhead([附录]);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

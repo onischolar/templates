@@ -72,8 +72,8 @@
       block[#names.join(", ")]
       v(1fr)
     })
-  } else { block(height: 1pt, []) }
-  pagebreak()
+    pagebreak(weak: true)
+  }
   set page(numbering: "1", number-align: center + bottom)
   counter(page).update(1)
   v(29pt)

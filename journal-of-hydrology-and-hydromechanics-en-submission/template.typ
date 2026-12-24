@@ -79,8 +79,7 @@
   let refs=slots.at("bib_entries",default:())
   if refs.len()>0 or has(slots.at("bibliography",default:none)){
     heading([References])
-    if refs.len()>0{oni-bib-default(mode:"hanging",entries:refs,hanging-indent:11.35pt,leading:lead,entry-spacing:gap)}
-    else {slots.bibliography}
+    (slots.at("bib_manual", default: none));if refs.len()>0{oni-bib-default(mode:"hanging",entries:refs,hanging-indent:11.35pt,leading:lead,entry-spacing:gap)}
   }
   context{
     for it in query(<jhh-list>){
@@ -90,8 +89,13 @@
       let label=if v.is-table{[Table]}else{[Fig.]}
       let caption=if has(v.cap){text(size:9pt)[#link(it.location(),strong([#label #v.num.])) #v.cap]}else{[]}
       if v.is-table and has(caption){block(width:100%,below:lead,sticky:true,caption)}
-      v.body
-      if not v.is-table and has(caption){block(width:100%,above:lead,caption)}
+      if v.is-table{set figure.caption(position:top);v.body}
+      else{
+        let pieces=v.body.fields().at("children",default:(v.body,))
+        pieces.first()
+        if has(caption){block(width:100%,above:lead,caption)}
+        if pieces.len()>1{set figure.caption(position:top);pieces.slice(1).join()}
+      }
     }
   }
 }

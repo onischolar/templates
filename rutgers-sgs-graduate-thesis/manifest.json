@@ -1,0 +1,115 @@
+{
+  "id": "rutgers-sgs-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "罗格斯大学研究生院硕博学位论文",
+    "en": "Rutgers School of Graduate Studies Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于罗格斯大学新布朗斯维克／皮斯卡特维研究生院的硕士和博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for master’s theses and doctoral dissertations at Rutgers School of Graduate Studies, New Brunswick/Piscataway."
+  },
+  "reference": {
+    "label": "Rutgers School of Graduate Studies Electronic Thesis and Dissertation Style Guide",
+    "url": "https://grad.rutgers.edu/academics/graduation/electronic-thesis-and-dissertation-style-guide"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Graduate program"
+      },
+      "setup": true
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Director"
+      },
+      "description": "Use the director’s name without academic titles on the title page.",
+      "setup": true
+    },
+    "conferral": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "description": "October, January, or May plus the year of degree conferral.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of submission. Omit to skip the optional copyright page."
+    },
+    "signature_lines": {
+      "type": "number",
+      "label": {
+        "zh": "签名行数",
+        "en": "Signature lines"
+      },
+      "description": "Enter the number of committee members. Lines are left blank for signatures."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "publications",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "director",
+      "signature_lines",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "publications"
+    ]
+  }
+}

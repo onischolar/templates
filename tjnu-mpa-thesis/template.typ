@@ -135,16 +135,15 @@
       render(bs.slice(if unnumbered{k+1}else{k},marks.at(i+1,default:bs.len())),calc.max(j,1))
     }
   }
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]) {
     br();sec([参考文献])
     block({
       set text(font:serif,size:9pt,top-edge:1em,bottom-edge:0pt)
       set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
+      render-bib(slots.at("bib_manual",default:none),size:9pt,leading:3pt,entry-spacing:3pt)
       let rows=slots.bib_entries.enumerate().map(((i,e))=>e+(label:[#(i+1).],))
-      oni-bib-default(mode:"grid",entries:rows,leading:3pt,entry-spacing:3pt)
+      if rows.len()>0{oni-bib-default(mode:"grid",entries:rows,leading:3pt,entry-spacing:3pt)}
     })
-  }else if slots.bibliography not in (none,[]){
-    br();sec([参考文献]);render-bib(slots.bibliography,size:9pt,leading:3pt,entry-spacing:3pt)
   }
   if "appendix" in slots{br();sec([附录]);slots.appendix}
   if not blind and "acknowledgements" in slots{br();sec([致谢]);slots.acknowledgements}

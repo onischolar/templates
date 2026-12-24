@@ -9,7 +9,7 @@
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
   let thesis-type=if g("design",default:false){"本科生毕业设计"}else{"本科生毕业论文"}
   let geo=(paper:"a4",margin:30mm)
-  let face=latin-sans+zh-serif
+  let face=latin-sans.slice(0, 3) + zh-serif
   let mid(c,n:15pt,f:zh-sans,w:"bold")=align(center,{
     set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
     text(font:f,size:n,top-edge:n,weight:w,c)
@@ -98,7 +98,7 @@
       if f.numbering!=none and h!=none and h.func()==table.header and not t.children.any(c=>c.func()==table.hline){
         let cc=context if here().page()>f.location().page(){
           let n=counter(figure.where(kind:table)).at(f.location()).first()
-          mid([表 #numbering(f.numbering,n)（续）],n:10.5pt,f:face,w:"regular")
+          block(above:0pt,below:0pt,inset:(bottom:6pt),mid([表 #numbering(f.numbering,n)（续）],n:10.5pt,f:face,w:"regular"))
         }
         table(columns:t.columns,align:t.align,stroke:none,
           table.header(table.cell(colspan:t.columns.len(),inset:0pt,cc),table.hline(stroke:1pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1pt))
@@ -138,9 +138,16 @@
     if not a.any(chap){part([附录A],nums(slots.appendix,1,app:true),body:true)}
     else{
       let i=0
-      for c in a{
-        if chap(c){i+=1;reset();part([附录#numbering("A",i)　#c.body],[],body:true)}
-        else{nums(c,i,app:true)}
+      let first=a.position(chap)
+      for (idx,c) in a.enumerate(){
+        if idx < first{continue}
+        if chap(c){
+          i+=1;reset();let title=[附录#numbering("A",i)　#c.body];new();mark(title,body:true)
+          let prefix=if idx==first{a.slice(0,idx)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+          let h=heading(title,numbering:none);let tag=c.at("label",default:none);if tag==none{h}else{[#h#tag]}
+          nums(prefix.join(),i,app:true)
+        }else{nums(c,i,app:true)}
       }
     }
   }

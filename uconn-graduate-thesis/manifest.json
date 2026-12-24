@@ -1,0 +1,174 @@
+{
+  "id": "uconn-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "康涅狄格大学硕博学位论文",
+    "en": "University of Connecticut Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于康涅狄格大学硕士学位论文及博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for University of Connecticut master’s theses and doctoral dissertations."
+  },
+  "reference": {
+    "label": "University of Connecticut Office of the Registrar — Digital Accessibility Standards and July 2026 samples",
+    "url": "https://registrar.uconn.edu/graduation/digital-accessibility-standards/"
+  },
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Manuscript type"
+      },
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      },
+      "setup": true
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体类别",
+        "en": "Typeface"
+      },
+      "default": "sans",
+      "options": [
+        "sans",
+        "serif"
+      ],
+      "optionLabels": {
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        },
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "degree_suffix": {
+      "type": "string",
+      "label": {
+        "zh": "学位简写",
+        "en": "Degree abbreviation"
+      },
+      "description": "Shown in the dissertation abstract after your name."
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "setup": true
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Previous degrees"
+      },
+      "description": "List each degree already awarded, with institution and year, on its own line."
+    },
+    "previous_suffix": {
+      "type": "string",
+      "label": {
+        "zh": "既有学位简写",
+        "en": "Previous degree abbreviations"
+      },
+      "description": "For the advisory committee page, e.g. BA, MA."
+    },
+    "major_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "主要导师",
+        "en": "Major advisor"
+      },
+      "setup": true
+    },
+    "associate_advisors": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Associate advisors"
+      },
+      "description": "One name per line, in committee order.",
+      "setup": true
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false
+    },
+    "back_order": {
+      "type": "string",
+      "label": {
+        "zh": "文末顺序",
+        "en": "Back matter order"
+      },
+      "default": "appendix-first",
+      "options": [
+        "appendix-first",
+        "references-first"
+      ],
+      "optionLabels": {
+        "appendix-first": {
+          "zh": "附录在前",
+          "en": "Appendices before references"
+        },
+        "references-first": {
+          "zh": "参考文献在前",
+          "en": "References before appendices"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "previous_degrees",
+      "previous_suffix",
+      "major_advisor",
+      "associate_advisors"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

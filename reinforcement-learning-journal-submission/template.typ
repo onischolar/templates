@@ -5,8 +5,8 @@
   let blind=meta.is_blind
   let aa=if blind{()}else{meta.authors}
   let s(k)=slots.at(k,default:none)
-  let addr(a)=a.at("affiliation",default:"")
-  let aff=aa.map(addr).filter(x=>x!="").dedup()
+  let addr(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup()
+  let aff=aa.map(addr).flatten().dedup()
   let mail=aa.map(a=>a.at("email",default:"")).filter(x=>x!="").dedup()
   let geo=(x:1.5in,y:1in)
   let warning=[In submission -- Do not distribute]
@@ -47,7 +47,7 @@
   else{
     if aa.len()>0{
       text(size:12pt,weight:"bold",aa.map(a=>[
-        #a.name#if addr(a)!=""{super(str(aff.position(x=>x==addr(a))+1))}
+        #a.name#if addr(a).len()>0{super(addr(a).map(u=>str(aff.position(x=>x==u)+1)).join(","))}
       ]).join([, ]))
       parbreak()
     }

@@ -20,9 +20,11 @@
     "design_report": {
       "type": "boolean",
       "label": {
-        "zh": "使用毕业设计说明书的封面和声明措辞",
+        "zh": "设计说明书",
         "en": "Use graduation design report title and statements"
-      }
+      },
+      "setup": true,
+      "description": "使用毕业设计说明书的封面和声明措辞"
     },
     "title_en": {
       "type": "string",
@@ -36,28 +38,33 @@
       "label": {
         "zh": "学校公布的学院全称",
         "en": "Official college name"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "教务系统中的专业全称",
         "en": "Major as shown in academic affairs system"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
-        "zh": "校内指导教师姓名和职称，多位导师间空一汉字",
+        "zh": "校内指导教师姓名和职称",
         "en": "On-campus advisors and titles"
-      }
+      },
+      "setup": true,
+      "description": "校内指导教师姓名和职称，多位导师间空一汉字"
     },
     "outside_advisor": {
       "type": "string",
@@ -71,37 +78,43 @@
       "label": {
         "zh": "评阅教师姓名和职称",
         "en": "Reviewer and title"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
-        "zh": "提交日期，用中文小写数字（如二〇二六年六月三日）",
+        "zh": "提交日期",
         "en": "Submission date in Chinese numerals"
-      }
+      },
+      "setup": true,
+      "description": "提交日期，用中文小写数字（如二〇二六年六月三日）"
     },
     "cohort": {
       "type": "string",
       "label": {
         "zh": "毕业届别，只填四位年份",
         "en": "Four-digit graduating year"
-      }
+      },
+      "setup": true
     },
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校封面 PDF（第一页）",
+        "zh": "学校封面 PDF",
         "en": "Official cover PDF (first page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "第一页"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "亲笔签署的声明和使用授权 PDF（第一页）",
+        "zh": "亲笔签署的声明和使用授权 PDF",
         "en": "Hand-signed statement and authorization PDF (first page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "亲笔签署的声明和使用授权 PDF（第一页）"
     },
     "figures_en": {
       "type": "string",
@@ -127,9 +140,10 @@
     "appendices_before_thanks": {
       "type": "boolean",
       "label": {
-        "zh": "将附录置于科研成果与致谢之前（默认按装订顺序置于致谢后）",
-        "en": "Place appendices before research outputs and acknowledgements (default: after acknowledgements)"
-      }
+        "zh": "附录置于致谢前",
+        "en": "Appendices before acknowledgements"
+      },
+      "description": "将附录置于科研成果与致谢之前（默认按装订顺序置于致谢后）"
     }
   },
   "slotOrder": [

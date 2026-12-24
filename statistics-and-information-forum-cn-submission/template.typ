@@ -3,7 +3,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -111,7 +111,7 @@
  }
  slots.body
  if present(slot("appendix")){H[附录];slot("appendix")}
- if slots.bib_entries.len()>0{H[参考文献];slots.bibliography}
+ if slots.at("bibliography",default:none) not in (none,[],[ ]){H[参考文献];slots.bibliography}
  {
   set text(font:latin-serif,lang:"en",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   set par(leading:4pt,spacing:4pt,first-line-indent:0pt)

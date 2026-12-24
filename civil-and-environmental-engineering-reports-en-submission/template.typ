@@ -102,9 +102,10 @@
   if ok(s("acknowledgements")){s("acknowledgements")}
  }
  let bib=slots.at("bib_entries",default:())
- if bib.len()>0{
+ if bib.len()>0 or slots.at("bibliography",default:none) not in (none,[],[ ]){
   sect([References],1)
-  oni-bib-default(mode:"grid",entries:bib,hanging-indent:17pt,leading:1.65pt,entry-spacing:1.65pt)
+  {set par(first-line-indent:0pt,leading:1.65pt,spacing:1.65pt);slots.at("bib_manual",default:none)}
+  if bib.len()>0{oni-bib-default(mode:"grid",entries:bib,hanging-indent:17pt,leading:1.65pt,entry-spacing:1.65pt)}
  }
  if ok(s("appendix")){sect([Appendix],1);s("appendix")}
 }

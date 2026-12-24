@@ -1,11 +1,12 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": oni-bib-default, render-bib
 #let oni-template(meta:(:),slots:(:))={
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let p(k)=if b{""}else{g(k)}
   let authors=if b{()}else{meta.authors}
-  let units=authors.map(a=>a.affiliation).filter(a=>a!="").dedup()
+  let all-units=authors.map(a=>a.affiliation_list).flatten()
+  let units=all-units.map(u=>u.name).filter(n=>n!="").dedup()
   let en-names=p("authors_en").split("\n")
   let en-units=p("affiliations_en").split("\n")
   let cn=latin-serif+zh-serif;let hei=latin-sans+zh-sans
@@ -16,11 +17,13 @@
     if centered{align(center,c)}else{c}
   })
   let people(en:false)=authors.enumerate().map(((i,a))=>{
-    let n=if en{en-names.at(i,default:"")}else{a.name}
-    if n==""{[]}else{[#n#if a.affiliation!=""{super(str(units.position(u=>u==a.affiliation) + 1))}]}
+    let n=if en{if a.at("name_en",default:"")!=""{a.name_en}else{en-names.at(i,default:"")}}else{a.name}
+    let ids=a.affiliation_list.map(u=>str(units.position(x=>x==u.name)+1)).dedup().join(",")
+    if n==""{[]}else{[#n#if ids!=""{super(ids)}]}
   }).filter(a=>a!=[]).join(h(1.25em))
   let affs(en:false)=units.enumerate().map(((i,u))=>{
-    let m=if en{en-units.at(i,default:"")}else{u}
+    let eu=all-units.find(x=>x.name==u and x.at("name_en",default:"")!="")
+    let m=if en{if eu!=none{eu.name_en}else{en-units.at(i,default:"")}}else{u}
     if m==""{[]}else{[#(i + 1). #m]}
   }).filter(x=>x!=[]).join([　])
   let header=context {
@@ -47,7 +50,7 @@
   show regex("[!-~]{48,}"): x=>x.text.clusters().chunks(10).map(a=>a.join("")).join(sym.zws)
   let front={
     row(meta.title,n:18pt,f:hei,w:"bold",step:23pt,centered:true)
-    if authors.len()>0{v(6pt);row(people(),f:latin-serif+zh-fangsong,centered:true)}
+    if authors.len()>0{v(6pt);row(people(),f:zh-fangsong,centered:true)}
     if "abstract" in slots{
       v(8pt);row([#t([摘　要],n:9pt,f:hei,w:"bold")#h(.75em)#slots.abstract],n:9pt,step:11.8pt,just:true)
     }
@@ -106,10 +109,10 @@
   if not b and "acknowledgements" in slots {heading([致谢],numbering:none);slots.acknowledgements}
   let bib=slots.at("bib_entries",default:())
   let tr=g("reference_translation").split("\n").map(x=>x.split("｜")).filter(x=>x.len()==3)
-  if bib.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     v(7pt);row([References],n:10.5pt,f:latin-serif,w:"bold",centered:true)
     set text(size:8pt)
-    oni-bib-default(entries:bib.map(e=>{
+    {render-bib(slots.at("bib_manual", default: none),leading:3pt,entry-spacing:4pt);if bib.len()>0{oni-bib-default(entries:bib.map(e=>{
       let q=tr.find(x=>x.first()==e.key)
       if e.label!=none{e.insert("label",text(str(e.index),font:latin-serif))}
       if e.lang=="zh" and q!=none{
@@ -117,7 +120,7 @@
         e.insert("body",[ #text(q.at(1),font:latin-serif)#linebreak() (#original)])
       }
       e
-    }),leading:3pt,entry-spacing:4pt)
+    }),leading:3pt,entry-spacing:4pt)}}
   }
   if "appendix" in slots {heading([附录],numbering:none);slots.appendix}
   if not b and "biography" in slots {heading([作者简介],numbering:none);slots.biography}

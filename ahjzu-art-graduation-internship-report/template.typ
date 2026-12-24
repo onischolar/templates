@@ -8,7 +8,7 @@
   let names=if meta.is_blind{()}else{meta.authors.map(a=>a.name)}
   let safe(k)=if meta.is_blind{""}else{g(k)}
   let sf=(..latin-serif,..zh-serif)
-  let ch=(..latin-serif,..zh-sans)
+  let ch=zh-strong
   let paper=(paper:"a4",margin:(x:31.8mm,y:25.4mm))
   let folio=context align(center,text(counter(page).display("1"),font:latin-serif,size:10.5pt))
   let tx(c,size:12pt)=text(c,font:sf,size:size)
@@ -42,7 +42,7 @@
   for (k,t) in (("objectives",[一、实习目的与意义]),("body",[二、实习的主要内容]),("outcomes",[三、实习主要成果]),("reflection",[四、实习心得])){
     heading(t,numbering:none);if has(k){s(k)}else{v(10mm)}
   }
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if slots.bibliography not in (none,[]){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:6pt,entry-spacing:6pt)
   }
   if has("appendix"){heading([附页],numbering:none);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

@@ -76,8 +76,9 @@
     let keys=meta.at("keywords_en_list",default:());if keys.len()>0 {par([#strong[Key Words]: #keys.join("; ")])}}
     pagebreak(weak:true)
   }
-  label([目　　录]);v(13pt)
-  {set par(first-line-indent:0pt,leading:6.75pt,spacing:6.75pt)
+  context if query(heading.where(outlined:true)).len()>0{
+    label([目　　录]);v(13pt)
+    set par(first-line-indent:0pt,leading:6.75pt,spacing:6.75pt)
     outline(title:none,depth:3,indent:n=>if n==1 {1em}else if n==2 {2em}else{4em})}
   set page(..pagebox,numbering:"1",header:header,header-ascent:10mm,footer-descent:7mm,
     footer:context align(center,text(counter(page).display("1"),font:latin-serif,size:9pt)))

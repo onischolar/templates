@@ -87,6 +87,7 @@
   }
   if slots.bibliography not in (none,[]){
     centerline([参考文献],14pt,w:"bold")
+    (slots.at("bib_manual", default: none))
     let entries=slots.bib_entries
     for e in entries{
       let size=if e.lang=="zh"{10.5pt}else{9pt}

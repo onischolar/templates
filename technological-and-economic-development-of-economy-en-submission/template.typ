@@ -99,14 +99,14 @@
   show figure.caption:it=>block(sticky:it.kind == table,width:100%,align(center,text(size:9pt,[
     #strong([#it.supplement #if it.numbering!=none {it.counter.display(it.numbering)}.]) #it.body
   ])))
-  set table(stroke:(x,y)=>(top:if y<=1 {.5pt}else{none}),inset:4pt)
+  set table(stroke:(x,y)=>(top:if y==0 {.5pt}else{none},bottom:if y==0 {.5pt}else{none}),inset:4pt)
   slots.body
   if cover {declarations()}
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
    head([References])
    set text(size:9pt,top-edge:9pt)
    set par(leading:1.4pt,spacing:1.4pt,first-line-indent:0pt)
-   oni-bib-default(mode:"hanging",hanging-indent:14.4pt,entries:slots.bib_entries)
+   {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",hanging-indent:14.4pt,entries:slots.bib_entries)}}
   }
   if filled(get("appendix")) {
    pagebreak(weak:true)

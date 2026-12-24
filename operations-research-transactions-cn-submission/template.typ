@@ -7,15 +7,7 @@
   let aa=if named{meta.authors}else{()}
   let entries=if named{g("affiliation_lines").split("\n").filter(x=>x!="").map(x=>x.split("|"))}else{()}
   let known=entries.map(x=>x.first()).filter(x=>x!="").dedup()
-  let blocks(a)={
-    let parse(u)=if u in ("",none){()}
-    else if u in known{(u,)}
-    else{
-      let match=known.sorted(key:x=>0-x.len()).find(x=>u.starts-with(x+", "))
-      if match==none{(u,)}else{(match,)+parse(u.slice(match.len()+2))}
-    }
-    parse(a.at("affiliation",default:"")).dedup()
-  }
+  let blocks(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()
   let units=aa.map(blocks).flatten().dedup()
   let fmt(c,s:12pt,face:zh-serif,w:"regular")=text([#c],size:s,font:face,weight:w)
   let flush(c)=block(width:100%,{set par(first-line-indent:0pt,spacing:0pt);c})
@@ -67,7 +59,7 @@
     show figure.caption:c=>block(sticky:true,[#c#translation(f,"tables_en","Table")])
     f
   }
-  set table(stroke:(_,y)=>if y<=1{(top:.55pt)}else{none},inset:(x:4pt,y:3pt))
+  set table(stroke:(_,y)=>(top:if y==0{.55pt}else{none},bottom:if y==0{.55pt}else{none}),inset:(x:4pt,y:3pt))
   show table:set text(size:10.5pt)
   show table:t=>block(breakable:t.children.len()>24,stroke:(bottom:.55pt),t)
   show footnote.entry:set text(size:10pt)
@@ -91,8 +83,8 @@
     if named and g("funding")!=""{flush([\* 基金项目: #g("funding")#if g("funding_en")!=""{[; #g("funding_en")]}])}
     for (i,u) in units.enumerate(){
       let item=entries.find(x=>x.first()==u)
-      let a=aa.find(a=>blocks(a)==(u,) and a.at("affiliation_en",default:"")!="")
-      let en=if item!=none{item.at(1,default:"")}else if a!=none{a.affiliation_en}else{""}
+      let translated=aa.map(a=>a.at("affiliation_list",default:())).flatten().filter(x=>x.name==u).map(x=>x.at("name_en",default:"")).find(x=>x!="")
+      let en=if item!=none{item.at(1,default:"")}else if translated!=none{translated}else{""}
       flush([#(i+1). #u#if en!=""{[; #en]}])
     }
     let emails=aa.filter(a=>a.at("corresponding",default:false) and a.at("email",default:"")!="").map(a=>link("mailto:"+a.email,a.email))
@@ -122,5 +114,5 @@
   }else{slots.body}
   if "appendix" in slots{heading(numbering:none)[附录];slots.appendix}
   if named and "acknowledgements" in slots{heading(numbering:none)[致谢];slots.acknowledgements}
-  if slots.bib_entries.len()>0{heading(numbering:none)[参 考 文 献];render-bib(slots.bibliography,size:10.5pt,leading:3pt)}
+  if slots.at("bibliography",default:none) not in (none,[]){heading(numbering:none)[参 考 文 献];render-bib(slots.bibliography,size:10.5pt,leading:3pt)}
 }

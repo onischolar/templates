@@ -21,7 +21,8 @@
       "label": {
         "zh": "学生学号",
         "en": "Student ID"
-      }
+      },
+      "setup": true
     },
     "gender": {
       "type": "string",
@@ -35,55 +36,77 @@
       "label": {
         "zh": "校内导师",
         "en": "University supervisor"
-      }
+      },
+      "setup": true
     },
     "second_advisor": {
       "type": "string",
       "label": {
-        "zh": "第二导师（选填）",
-        "en": "Second supervisor (optional)"
-      }
+        "zh": "第二导师",
+        "en": "Second supervisor"
+      },
+      "description": "选填。"
     },
     "practice_advisor": {
       "type": "string",
       "label": {
         "zh": "实践导师",
         "en": "Practice supervisor"
-      }
+      },
+      "setup": true
     },
     "school": {
       "type": "string",
       "label": {
         "zh": "所在院系",
         "en": "School"
-      }
+      },
+      "setup": true
     },
     "category": {
       "type": "string",
       "label": {
         "zh": "专业类别",
         "en": "Professional degree category"
-      }
+      },
+      "setup": true
     },
     "field": {
       "type": "string",
       "label": {
         "zh": "专业领域",
         "en": "Professional field"
-      }
+      },
+      "setup": true
     },
     "form_date": {
       "type": "string",
       "label": {
         "zh": "填表日期",
         "en": "Completion date"
-      }
+      },
+      "setup": true
     },
     "study_mode": {
       "type": "string",
       "label": {
-        "zh": "培养方式（全日制或非全日制）",
-        "en": "Mode of study: full-time or part-time"
+        "zh": "培养方式",
+        "en": "Mode of study"
+      },
+      "setup": true,
+      "options": [
+        "全日制",
+        "非全日制"
+      ],
+      "optionLabels": {
+        "全日制": {
+          "zh": "全日制",
+          "en": "Full-time"
+        },
+        "非全日制": {
+          "zh": "非全日制",
+          "en": "Part-time"
+        }
       }
     },
     "title_en": {
@@ -96,9 +119,10 @@
     "origin": {
       "type": "string",
       "label": {
-        "zh": "选题来源（含项目编号，如适用）",
-        "en": "Project source and applicable identifier"
-      }
+        "zh": "选题来源",
+        "en": "Project source"
+      },
+      "description": "如适用，注明项目编号。"
     },
     "sign_date": {
       "type": "string",
@@ -120,7 +144,34 @@
         "产品设计（作品创作）",
         "方案设计",
         "其他"
-      ]
+      ],
+      "setup": true,
+      "optionLabels": {
+        "专题研究类论文": {
+          "zh": "专题研究类论文",
+          "en": "Special-topic research thesis"
+        },
+        "调研报告": {
+          "zh": "调研报告",
+          "en": "Survey report"
+        },
+        "案例分析报告": {
+          "zh": "案例分析报告",
+          "en": "Case-analysis report"
+        },
+        "产品设计（作品创作）": {
+          "zh": "产品设计（作品创作）",
+          "en": "Product design (creative work)"
+        },
+        "方案设计": {
+          "zh": "方案设计",
+          "en": "Plan design"
+        },
+        "其他": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
     }
   },
   "slotOrder": [

@@ -144,7 +144,7 @@
       numbering("A",a.value.i)+str(i - k)
     }
   }
-  if m("toc",d:true)!=false{
+  context if m("toc",d:true)!=false and query(heading).any(h=>h.outlined and h.level<=3){
     set-title([目录])
     mid(black([目　录],size:22pt))
     v(10pt)
@@ -245,6 +245,12 @@
       a.step()
       hd(context[#metadata((h:it.location(),i:a.get().first()))<ujs-appendix-dest>附录 #a.display("A")　#it.body],1)
     }
-    s("appendix")
+    let ax=if s("appendix").func()==[].func(){s("appendix").children}else{(s("appendix"),)}
+    let k=ax.position(x=>x.func()==heading and x.at("depth",default:1)==1)
+    if k==none{heading(level:1,numbering:none,[]);s("appendix")}else{
+      let prefix=ax.slice(0,k)
+
+      ax.at(k);prefix.join();ax.slice(k+1).join()
+    }
   }
 }

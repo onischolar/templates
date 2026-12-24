@@ -1,0 +1,87 @@
+{
+  "id": "archives-management-cn-submission",
+  "name": {
+    "zh": "《档案管理》投稿稿",
+    "en": "Archives Management Submission"
+  },
+  "description": {
+    "zh": "适用于河南省档案馆主办的《档案管理》学术论文投稿。",
+    "en": "For research manuscripts submitted to Archives Management, published by the Henan Provincial Archives."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "河南省档案馆《档案管理》投稿指南与2026年原刊",
+    "url": "https://www.hada.gov.cn/dagltgzn/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实基金项目名称和编号，匿名稿隐藏。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "逐一填写作者姓名、出生年月、性别、籍贯、学历学位、职务职称、工作方向等。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact information"
+      },
+      "description": "逐一填写详细地址、邮编、电话、电子邮箱等。匿名稿隐藏。"
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "正文栏数",
+        "en": "Body columns"
+      },
+      "description": "双栏参照发表版式；单栏用于编辑审稿。",
+      "default": "double",
+      "options": [
+        "double",
+        "single"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双栏",
+          "en": "Two columns"
+        },
+        "single": {
+          "zh": "单栏",
+          "en": "Single column"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

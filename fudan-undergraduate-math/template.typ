@@ -4,7 +4,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let duplex = meta.at("duplex_print", default: false)
-  let new-leaf() = if duplex { pagebreak(weak: true, to: "odd") } else { pagebreak(weak: true) }
+  let new-leaf() = if duplex { [#metadata(none)<fudan-math-before-recto>];pagebreak(weak: true, to: "odd") } else { pagebreak(weak: true) }
   let names = meta.authors.map(a => a.name)
   let title-en = meta.at("title_en", default: "")
   let classification = meta.at("classification", default: "")
@@ -74,12 +74,14 @@
   show footnote.entry: set text(size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 0.25em)
 
-  let chapters(p) = query(heading.where(level: 1)).filter(h => h.location().page() <= p)
-  let first-in-chapter(p) = chapters(p).any(h => h.location().page() == p)
+  let main-start(p)={let a=query(<fudan-math-main>).first(default:none);if a==none{p}else{a.location().page()}}
+  let chapters(p) = query(heading.where(level: 1)).filter(h => main-start(p) <= h.location().page() and h.location().page() <= p)
+  let first-in-chapter(p) = p==main-start(p) or chapters(p).any(h => h.location().page() == p)
+  let is-verso(p)=duplex and calc.even(p) and query(<fudan-math-before-recto>).any(m=>m.location().page()+1==p)
   let running() = context {
     let p = here().page()
-    if not first-in-chapter(p) {
-      let odd = calc.odd(counter(page).get().first())
+    if not is-verso(p) and not first-in-chapter(p) {
+      let odd = calc.odd(p - main-start(p) + 1)
       let current = chapters(p).at(-1, default: none)
       let start = if current == none { 0 } else { current.location().page() }
       let headings = if odd { query(heading.where(level: 2)).filter(h => start <= h.location().page() and h.location().page() <= p) } else { chapters(p) }
@@ -88,7 +90,7 @@
         if h.numbering == none { h.body }
         else { [#numbering(h.numbering, ..counter(heading).at(h.location())) #h.body] }
       } else { [] }
-      let n = counter(page).display("1")
+      let n = str(p - main-start(p) + 1)
       set text(font: zh-serif, size: 10.5pt)
       grid(columns: (1fr, 1fr), if odd { value } else { n }, align(right, if odd { n } else { value }))
       v(1pt)
@@ -96,11 +98,11 @@
     }
   }
   let footer(num) = context {
-    if num == "i" or first-in-chapter(here().page()) {
-      align(center, text(font: latin-serif, size: 10.5pt, counter(page).display(num)))
+    if not is-verso(here().page()) and (num == "i" or first-in-chapter(here().page())) {
+      align(center, text(font: latin-serif, size: 10.5pt, if num=="i"{counter(page).display(num)}else{str(here().page() - main-start(here().page()) + 1)}))
     }
   }
-  set page(paper: "a4", margin: margins, header: none, footer: footer("i"),
+  set page(paper: "a4", margin: margins, numbering:"i",header: none, footer: footer("i"),
     header-ascent: 0.42cm, footer-descent: 1.1cm)
   counter(page).update(1)
   heading(numbering: none, outlined: false)[目　录]
@@ -127,9 +129,10 @@
   if "symbols" in slots { section([符号与缩略语], slots.symbols) }
 
   new-leaf()
-  set page(header: running(), footer: footer("1"))
+  set page(numbering:"1",header: running(), footer: footer("1"))
   counter(page).update(1)
   counter(heading).update(0)
+  [#metadata(none)<fudan-math-main>]
   let content(doc, appendix: false) = {
     set heading(numbering: (..v) => {
       let ns = v.pos()
@@ -146,8 +149,11 @@
       set math.equation(numbering: n => [(#seq(n))], supplement: [式])
       items.join()
     }
-    for node in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
-      if node.func() == heading and node.at("depth", default: 1) == 1 and node.at("outlined", default: true) {
+    let nodes=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let root(x)=x.func()==heading and x.at("depth",default:1)==1 and x.at("outlined",default:true)
+    if appendix{let k=nodes.position(root);if k==none{new-leaf();ch=1;heading(numbering:none,[附录 A])}else{let p=nodes.slice(0,k);let j=p.enumerate().filter(((_,v))=>v.func()==(context []).func()).map(v=>v.first()).last(default:none);let a=if j==none{()}else{(p.at(j),)};let intro=if j==none{p}else{p.slice(0,j)+p.slice(j+1)};nodes=a+(nodes.at(k),)+intro+nodes.slice(k+1)}}
+    for node in nodes {
+      if root(node) {
         render(pending, ch)
         pending = ()
         ch += 1

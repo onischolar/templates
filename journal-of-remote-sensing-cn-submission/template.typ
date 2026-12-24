@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -6,8 +7,8 @@
   let s(k)=slots.at(k,default:[])
   let m(k)=meta.at(k,default:"")
   let song=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
-  let fang=latin-serif+zh-fangsong
+  let hei=zh-strong
+  let fang=zh-fangsong
   set document(title:meta.title,author:people.map(a=>a.name),keywords:meta.keywords_list)
   set page(width:595.35pt,height:810.8pt,margin:(x:56.7pt,y:45.35pt),header:none,footer:none,numbering:none)
   set text(font:song,size:10pt,top-edge:10pt,bottom-edge:0pt)
@@ -16,7 +17,7 @@
   show footnote.entry:set par.line(numbering:none)
   show figure:set par.line(numbering:none)
   show table:set par.line(numbering:none)
-  let units(a,key)=a.at(key,default:"").split(regex("\\s*[;；]\\s*")).filter(x=>x!="")
+  let units(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if k=="affiliation_en"{"name_en"}else{"name"},default:""))
   let all=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let corr=people.find(a=>a.at("corresponding",default:false)==true)
   let revised=not blind and m("revised_manuscript")==true
@@ -140,8 +141,9 @@
       [#text(font:hei,weight:"bold")[志 谢　]#text(font:zh-kai,s("acknowledgements"))]
     })
   }
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[],[ ]){
     block(sticky:true,above:3pt,below:3pt,text(font:hei,weight:"bold",size:10.5pt)[参考文献 (References)])
+    {set text(size:8pt,top-edge:8pt);slots.at("bib_manual", default: none)}
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:4pt,{
         set text(size:8pt,top-edge:8pt)

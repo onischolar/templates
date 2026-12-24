@@ -81,10 +81,10 @@
   block(sticky:true,above:13pt,below:7pt,text(font:zh-sans,size:14pt,weight:"bold",[【生成式人工智能（GAI）使用声明】]))
   for para in disclosure.split("\n").filter(p){par(para)}
  }
- if slots.bib_entries.len()>0{
+ if slots.bibliography not in (none,[],[ ]){
   block(sticky:true,above:14pt,below:7pt,text(font:bodyfont,size:9pt,top-edge:9pt,bottom-edge:0pt,weight:"bold",[参考文献]))
   set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:16pt,leading:7.2pt,entry-spacing:7.2pt)
+  {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:16pt,leading:7.2pt,entry-spacing:7.2pt)}}
  }
  if p(f("title_en")) or p(s("abstract-en")) or meta.keywords_en_list.len()>0{
   v(18pt)

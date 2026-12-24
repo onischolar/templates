@@ -5,7 +5,8 @@
   let value(k) = meta.at(k, default: "")
   let journal = "ChemComm"
   let authors = if meta.is_blind { () } else { meta.authors }
-  let units = authors.map(a => a.at("affiliation", default: "")).filter(u => u != "").dedup()
+  let membership(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
+  let units = authors.map(membership).flatten().dedup()
   let title-note = if meta.is_blind { "" } else { value("title_note") }
   let corresponding = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
   let gap = 18.4pt
@@ -36,8 +37,7 @@
       block(sticky: true, below: 13pt, text(font: latin-sans, size: 14.3pt, weight: "bold", [#meta.title#if title-note != "" { super[†] }]))
       if authors.len() > 0 {
         text(font: latin-sans, size: 10pt, authors.map(a => {
-          let u = a.at("affiliation", default: "")
-          let mark = if u == "" { "" } else { sn(units.position(x => x == u) + 1) }
+          let mark = membership(a).map(u=>sn(units.position(x=>x==u)+1)).join(",")
           let star = if a.at("corresponding", default: false) { "*" } else { "" }
           [#a.name#super(star + mark)]
         }).join([, ], last: [ and ]))
@@ -71,12 +71,12 @@
     })
   }
   set heading(numbering: none)
-  set table(stroke: (_, row) => (top: if row == 0 { 0.9pt } else if row == 1 { 0.5pt }, left: none, right: none))
+  set table(stroke: (_, row) => (top:if row==0{.9pt},bottom:if row==0{.5pt},left:none,right:none))
   show figure.where(kind: image): set figure(supplement: [Fig.])
   show figure.where(kind: table): set figure.caption(position: top)
   set figure.caption(separator: h(0.5em))
   show figure.caption: set text(font: latin-sans, size: 8pt)
-  show figure.caption: it => if it.kind == image { block(width:100%,align(left,it)) } else { align(left,it) }
+  show figure.caption: it => if it.kind == image { block(width:100%,align(left,it)) } else { block(width:100%,sticky:true,align(left,it)) }
   show figure.caption: set par(first-line-indent: 0pt, justify: false, leading: 4pt)
   show table: set text(font: latin-sans, size: 8pt)
   show footnote.entry: set text(size: 7pt)

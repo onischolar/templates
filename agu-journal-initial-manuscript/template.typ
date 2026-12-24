@@ -4,12 +4,13 @@
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
   let authors=if meta.is_blind{()}else{meta.authors}
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(u=>u!="").dedup()
+  let au-units(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup()
+  let units=authors.map(au-units).flatten().dedup()
   let primary=authors.find(a=>a.name==get("corresponding_author"))
   if primary==none{primary=authors.find(a=>a.at("email",default:"")!="")}
   let names=authors.map(a=>{
-    let i=units.position(u=>u==a.at("affiliation",default:""))
-    [#a.name#if i!=none{super(str(i+1))}]
+    let marks=au-units(a).map(u=>str(units.position(x=>x==u)+1))
+    [#a.name#if marks.len()>0{super(marks.join(","))}]
   })
   set document(title:meta.title,author:authors.map(a=>a.name))
   let journal=get("journal_name")

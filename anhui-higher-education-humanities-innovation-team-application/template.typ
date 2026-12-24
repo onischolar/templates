@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -30,6 +30,12 @@
  set page(paper:"a4",margin:(left:76.6pt,right:76.6pt,top:101pt,bottom:102pt))
  set text(font:(latin-serif,zh-serif).flatten(),size:12pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)
  set par(leading:8pt,spacing:8pt)
+ show figure.where(kind:"proof"):set block(above:5pt,below:5pt)
+ show figure.where(kind:"algorithm"): it=>block(above:6pt,below:6pt,{
+  show line:rule=>block(above:3pt,below:3pt,rule)
+  it
+ })
+ show raw.where(block:true):set block(above:5pt,below:5pt)
  let safe(x,w)=context{
   let y=if x==none{""}else{str(x)}
   for t in y.matches(regex("[!-~]+|[^!-~]+")){
@@ -117,7 +123,7 @@
  pagebreak(weak:true)
  H[二、创新团队的基本情况]
  P[简述创新团队形成的背景，团队依托的研究平台基地等情况，团队人员年龄、学历学位结构情况，发展目标情况等（2000 字以内）。]
- F({room(109pt,430pt,s("body"));if slots.bib_entries.len()>0{render-bib(slots.bibliography)}})
+ F({room(109pt,430pt,s("body"));if slots.at("bibliography",default:none) not in (none,[]){render-bib(slots.bibliography)}})
  v(6pt)
  H[三、主要学术成绩、创新点、经济社会效益及标志性成果]
  P[着重阐述近五年来在国内外同行中所处的水平、优势和特色，在科学研究及其影响力、社会贡献、经济效益等方面情况，主要标志性成果（3 项）（5000 字以内）。]

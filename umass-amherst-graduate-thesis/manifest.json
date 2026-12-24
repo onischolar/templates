@@ -1,0 +1,153 @@
+{
+  "id": "umass-amherst-graduate-thesis",
+  "name": {
+    "zh": "马萨诸塞大学阿默斯特分校硕博学位论文",
+    "en": "University of Massachusetts Amherst Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于马萨诸塞大学阿默斯特分校硕士和博士学位论文。由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for master’s theses and doctoral dissertations at the University of Massachusetts Amherst."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UMass Amherst Graduate School thesis and dissertation guidelines",
+    "url": "https://www.umass.edu/graduate/documents/guidelines-masters-theses-and-doctoral-dissertations"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "masters-copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "硕士版权页",
+        "en": "Master’s copyright page"
+      },
+      "default": false,
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "degree-date": {
+      "type": "string",
+      "label": {
+        "zh": "学位年月",
+        "en": "Degree month and year"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department or program"
+      },
+      "setup": true
+    },
+    "copyright-year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Use semicolons to separate entries.",
+      "setup": true
+    },
+    "department-head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department head"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "previous-degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学历",
+        "en": "Previous degrees"
+      },
+      "description": "Use semicolons to separate entries."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "epigraph",
+    "acknowledgements",
+    "abstract",
+    "preface",
+    "abbreviations",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee",
+      "department-head",
+      "supervisor",
+      "previous-degrees"
+    ],
+    "privateSlots": [
+      "dedication",
+      "epigraph",
+      "acknowledgements",
+      "preface"
+    ]
+  },
+  "class": "thesis"
+}

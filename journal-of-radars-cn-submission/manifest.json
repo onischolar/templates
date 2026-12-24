@@ -1,0 +1,95 @@
+{
+  "id": "journal-of-radars-cn-submission",
+  "name": {
+    "zh": "雷达学报投稿",
+    "en": "Journal of Radars Submission"
+  },
+  "description": {
+    "zh": "适用于《雷达学报》中文论文投稿，提供中英双语摘要、图表题及文献。",
+    "en": "Chinese manuscript submissions to Journal of Radars, with bilingual abstracts, figure and table captions, and references."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "《雷达学报》现行投稿须知及官方论文格式（2021年7月）",
+    "url": "https://radars.ac.cn/news/tougaoxuzhi.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      }
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名和邮箱；未填时使用作者中已标注的通信作者。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目全称及编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "Funding (English)"
+      },
+      "description": "真实英文项目全称及编号。"
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "英文译条",
+        "en": "Reference translations"
+      },
+      "description": "每行引用键=对应英文完整译条；只填中文文献已有译文。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "文献著录修订",
+        "en": "Reference corrections"
+      },
+      "description": "每行引用键｜按刊规完整著录正文，不填前序号。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "funding",
+      "funding_en"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

@@ -22,42 +22,48 @@
       "label": {
         "zh": "英文论文题目",
         "en": "English thesis title"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学生学号",
         "en": "Student ID"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业名称",
         "en": "Major"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "导师姓名及职称",
         "en": "Supervisor's name and title"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "封面成稿年月",
         "en": "Date on Chinese cover"
-      }
+      },
+      "setup": true
     },
     "classification": {
       "type": "string",
       "label": {
-        "zh": "经学校批准的密级（非涉密留空）",
-        "en": "School-approved security classification, if applicable"
-      }
+        "zh": "密级",
+        "en": "Security classification"
+      },
+      "description": "经学校批准的密级（非涉密留空）"
     },
     "statement_pdf": {
       "type": "string",
@@ -65,15 +71,15 @@
       "label": {
         "zh": "签署后的原版声明单页 PDF",
         "en": "Signed original declaration, single-page PDF"
-      },
-      "setup": true
+      }
     },
     "advisor_title": {
       "type": "string",
       "label": {
         "zh": "导师职称",
         "en": "Supervisor title"
-      }
+      },
+      "setup": true
     },
     "catalogs": {
       "type": "boolean",
@@ -115,51 +121,57 @@
       "label": {
         "zh": "导师英文名",
         "en": "Supervisor in Latin script"
-      }
+      },
+      "setup": true
     },
     "advisor_org": {
       "type": "string",
       "label": {
         "zh": "导师所在单位",
         "en": "Supervisor’s institution"
-      }
+      },
+      "setup": true
     },
     "class_code": {
       "type": "string",
       "label": {
         "zh": "中图分类号",
         "en": "Chinese Library Classification"
-      }
+      },
+      "setup": true
     },
     "udc": {
       "type": "string",
       "label": {
         "zh": "UDC号",
         "en": "UDC classification"
-      }
+      },
+      "setup": true
     },
     "group_one": {
       "type": "string",
       "label": {
-        "zh": "指导小组成员姓名、单位及职称",
-        "en": "First guidance group member, institution, and title"
-      }
+        "zh": "第一位指导小组成员",
+        "en": "First guidance group member"
+      },
+      "description": "指导小组成员姓名、单位及职称"
     },
     "group_two": {
       "type": "string",
       "label": {
-        "zh": "第二位指导小组成员姓名、单位及职称",
-        "en": "Second guidance group member, institution, and title"
-      }
+        "zh": "第二位指导小组成员",
+        "en": "Second guidance group member"
+      },
+      "description": "第二位指导小组成员姓名、单位及职称"
     },
     "authorization_pdf": {
       "type": "string",
       "kind": "asset-pdf",
       "label": {
-        "zh": "签署后的论文使用授权原件单页 PDF",
+        "zh": "论文使用授权原件单页 PDF",
         "en": "Signed authorization, single-page PDF"
       },
-      "setup": true
+      "description": "签署后的论文使用授权原件单页 PDF"
     },
     "dataset_pdf": {
       "type": "string",
@@ -167,17 +179,16 @@
       "label": {
         "zh": "学位论文数据集单页 PDF",
         "en": "Thesis dataset sheet, single-page PDF"
-      },
-      "setup": true
+      }
     },
     "duplex": {
       "type": "boolean",
       "default": true,
-      "setup": true,
       "label": {
-        "zh": "双面打印（章与前置各部分从奇数页起）",
+        "zh": "双面打印",
         "en": "Double-sided printing (chapters and front sections start on right-hand pages)"
-      }
+      },
+      "description": "双面打印（章与前置各部分从奇数页起）"
     }
   },
   "review": {

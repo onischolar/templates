@@ -155,14 +155,19 @@
   }
   let series(items,appendix:false)={
     let n=0
-    for x in items{
+    let first=if appendix{items.position(root)}else{none}
+    for (idx,x) in items.enumerate(){
+      if first!=none and idx < first{continue}
       if root(x){
         recto();reset();n+=1
         if appendix{
+          let prefix=if idx==first{items.slice(0,idx)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           let h=heading([附录 #numbering("A",n)　#x.body],numbering:none)
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))
+          {set heading(numbering:(..xs)=>numbering("A.1",..xs.pos()));set figure(numbering:k=>numbering("A1",n,k));set math.equation(numbering:k=>[(#numbering("A1",n,k))]);prefix.join()}
         }else{x}
       }else{
         let i=calc.max(1,n)

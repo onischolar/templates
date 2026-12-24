@@ -1,0 +1,115 @@
+{
+  "id": "journal-of-audiology-and-speech-pathology-cn-submission",
+  "name": {
+    "zh": "《听力学及言语疾病杂志》投稿稿",
+    "en": "Journal of Audiology and Speech Pathology Submission"
+  },
+  "description": {
+    "zh": "适用于《听力学及言语疾病杂志》的中文论著、研究报告、病例报告及综述投稿稿，采用单栏小四宋体及文后图表。",
+    "en": "For original research, research reports, case reports and reviews submitted to the Journal of Audiology and Speech Pathology, with single-column manuscripts and endmatter figures and tables."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《听力学及言语疾病杂志》2026官网稿约和论文撰写要求",
+    "url": "https://jasptl.haoyicn.cn/content?type=lwmb"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figures"
+  ],
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "论文类型决定中英文摘要是否显示。",
+      "default": "research",
+      "setup": true,
+      "options": [
+        "research",
+        "report",
+        "case",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "临床/实验研究",
+          "en": "Original research"
+        },
+        "report": {
+          "zh": "研究报告",
+          "en": "Research report"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "实词和专有名词首字母大写。"
+    },
+    "english_names": {
+      "type": "string",
+      "label": {
+        "zh": "英文署名",
+        "en": "English author names"
+      },
+      "description": "按原顺序写姓全大写、名前字母大写的英文姓名，逗号分隔。留空使用作者资料。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实项目名称与编号，不写具体课题题目。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "真实姓名与电子邮箱。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献校订",
+        "en": "Reference corrections"
+      },
+      "description": "如需精确遵循刊内文献示例，每行引用键｜完整著录内容。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "corresponding",
+      "english_names"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

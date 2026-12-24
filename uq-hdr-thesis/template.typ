@@ -32,7 +32,7 @@
   set text(font: latin-serif + zh-serif, size: 12pt, top-edge: 1em, bottom-edge: 0pt, lang: meta.lang_code)
   set par(leading: 6pt, spacing: 10pt)
   align(center, {
-    image("uq-logo.jpg", width: 109.54mm, height: 43.71mm)
+    image("uq-logo.jpg", width: 109.54mm, height: 43.71mm, alt: "The University of Queensland")
     if named and "title-image" in slots {
       block({
         show image: set image(width: auto, height: 20mm, fit: "contain")
@@ -51,7 +51,7 @@
       if g("previous_degrees") != "" { v(11pt); line-field(g("previous_degrees"), size: 16pt) }
       if g("orcid") != "" {
         v(55pt)
-        image("orcid-mark.jpg", width: 8.82mm, height: 8.82mm)
+        image("orcid-mark.jpg", width: 8.82mm, height: 8.82mm, alt: "ORCID iD")
         block(above: 0pt, text(size: 11pt)[#g("orcid")])
       }
     }
@@ -143,6 +143,6 @@
     show heading.where(level: 1): h => { pagebreak(weak: true); h }
     slots.body
   }
-  if "bibliography" in slots { sect("References", render-bib(slots.bibliography)) }
+  if slots.at("bibliography",default:none) not in (none, [], [ ]) { sect("References", render-bib(slots.bibliography)) }
   if "appendix" in slots { sect("Appendices", slots.appendix) }
 }

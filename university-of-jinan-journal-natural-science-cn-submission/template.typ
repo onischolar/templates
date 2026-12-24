@@ -12,19 +12,21 @@
   let unit-rows=pv("author_units").split("\n")
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    let current=a.affiliation_list.map(u=>u.name).filter(v=>v!="").dedup()
+    if current.len()>0{current}else if v!=""{v.split("｜").filter(s=>s!="")}else{()}
   })
   let units=rows.flatten().dedup()
+  let allunits=aa.map(a=>a.affiliation_list).flatten()
   let en-auth=pv("authors_en").split("\n")
   let en-units=pv("units_en").split("\n")
   let people(en:false)=aa.enumerate().map(((i,a))=>{
-    let n=if en{en-auth.at(i,default:"")}else{a.name}
+    let n=if en{if a.at("name_en",default:"")!=""{a.name_en}else{en-auth.at(i,default:"")}}else{a.name}
     let ids=rows.at(i).map(r=>str(units.position(x=>x==r)+1)).join(",")
     if n!=""{[ #n#if ids!="" and units.len()>1{super(ids)} ]}else{[]}
   }).filter(x=>x!=[]).join(if en{[, ]}else{[，]})
   let affiliations(en:false)={
     let data=units.enumerate().map(((i,u))=>{
-      let v=if en{en-units.at(i,default:"")}else{u}
+      let v=if en{let match=allunits.find(a=>a.name==u and a.at("name_en",default:"")!="");if match!=none{match.name_en}else{en-units.at(i,default:"")}}else{u}
       if v==""{[]}else if units.len()>1{[#(i + 1). #v]}else{[#v]}
     }).filter(x=>x!=[])
     if data.len()>0{[(#data.join(if en{[; ]}else{[；]}))]}else{[]}
@@ -74,8 +76,8 @@
   }
   let english={
     if g("title_en")!=""{v(8pt);row(g("title_en"),size:14pt,step:19pt,font:ens,w:"bold",centred:true)}
-    if pv("authors_en")!=""{row(emph(people(en:true)),size:10.5pt,step:14.5pt,font:ens,centred:true)}
-    if pv("units_en")!=""{row(affiliations(en:true),size:9pt,step:13pt,font:ens,centred:true)}
+    if people(en:true)!=[]{row(emph(people(en:true)),size:10.5pt,step:14.5pt,font:ens,centred:true)}
+    if affiliations(en:true)!=[]{row(affiliations(en:true),size:9pt,step:13pt,font:ens,centred:true)}
     if has("abstract-en"){field([Abstract: ],slots.at("abstract-en"),size:9pt,step:14pt,font:ens,head:ens)}
     if meta.keywords_en_list.len()>0{field([Keywords: ],meta.keywords_en_list.join("; "),size:9pt,step:14pt,font:ens,head:ens)}
   }

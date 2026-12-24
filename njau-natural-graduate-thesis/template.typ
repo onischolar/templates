@@ -1,15 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
-  let sheet=(paper:"a4",margin:(x:27mm,y:32mm))
-  let face=latin-serif+zh-serif
-  let g(k)=meta.at(k,default:"")
-  let anonymous=meta.is_blind
-  let p(k)=if anonymous{""}else{g(k)}
-  let ns=if anonymous{()}else{meta.authors.map(a=>a.name)}
-  let author=ns.join("、")
-  let human=false
-  let chapter(..xs)={
+  let sheet=(paper:"a4",margin:(x:27mm,y:32mm));let face=latin-serif+zh-serif;let g(k)=meta.at(k,default:"");let anonymous=meta.is_blind;let p(k)=if anonymous{""}else{g(k)};let ns=if anonymous{()}else{meta.authors.map(a=>a.name)};let author=ns.join("、");let human=false;let chapter(..xs)={
     let levels=xs.pos()
     if levels.len()==1{
       if human{[第 #levels.first() 章]}else{[第#numbering("一",levels.first())章]}
@@ -41,8 +33,9 @@
     else if front!=none and loc.page()>=front.location().page(){"I"}
     else{"i"}
   }
-  let folio=context align(if calc.odd(here().page()){right}else{left},
-    text(counter(page).display(stamp(here())),size:10.5pt,font:face))
+  let is-verso(loc)=calc.even(loc.page()) and query(<njau-before-recto>).any(m=>m.location().page()+1==loc.page())
+  let folio=context if not is-verso(here()){align(if calc.odd(here().page()){right}else{left},
+    text(counter(page).display(stamp(here())),size:10.5pt,font:face))}
   show:oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
@@ -128,13 +121,13 @@
     align(if l==1{center}else{left},block(above:6pt,below:8pt,sticky:true,it))
   }
   let new()=pagebreak(weak:true)
-  let recto()=pagebreak(weak:true,to:"odd")
+  let recto()={[#metadata(none)<njau-before-recto>];pagebreak(weak:true,to:"odd")}
   let title(t,c,listed:true)={new();heading(t,numbering:none,outlined:listed);c}
   let kw(tag,x,sep,f,gap)=if x.len()>0{
     v(gap);block({set par(first-line-indent:0pt,justify:false);text(tag,font:f,size:14pt,weight:"bold");x.join(sep)})
   }
   let body=nodes(slots.body)
-  let header=context {
+  let header=context if not is-verso(here()){
     set par(spacing:0pt)
     let hs=query(heading.where(level:1))
     let a=query(<njau-appendices>).at(0,default:none)
@@ -168,7 +161,6 @@
         }
       },listed:false)}
     }
-    new()
   }
   if "abstract" in slots or "abstract-en" in slots or "symbols" in slots{
     recto();counter(page).update(1);[#metadata(none)<njau-abstract>]
@@ -213,9 +205,9 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
+        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,font:zh-sans,w:"bold")
-        })
+        })})
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
@@ -276,12 +268,13 @@
     let content=if human{
       oni-bib-default(mode:"hanging",entries:ordered.enumerate().map(((i,e))=>(..e,label:[\[#(i + 1)\]])))
     }else{oni-bib-default(mode:"hanging",entries:ordered)}
-    recto();title([参考文献],render-bib(content,size:10.5pt,leading:9.5pt,entry-spacing:0pt))
+    recto();title([参考文献],render-bib([#slots.at("bib_manual", default: none)#content],size:10.5pt,leading:9.5pt,entry-spacing:0pt))
   }
   if "appendix" in slots{
     recto();[#metadata(none)<njau-appendices>];let xs=nodes(slots.appendix)
-    if not xs.any(root){heading([附录],numbering:none)}
-    series(xs,app:true)
+    let k=xs.position(root);if k==none{heading([附录],numbering:none);series(xs,app:true)}else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none);let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      series(xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1),app:true) }
   }
   if not anonymous{
     if "acknowledgements" in slots{recto();title([致谢],slots.acknowledgements)}

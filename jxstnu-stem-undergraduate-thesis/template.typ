@@ -84,9 +84,9 @@
     let first=query(roman)
     let here-p=here().page()
     if end.len()>0 and here-p>=end.first().location().page(){
-      move(dy:-4.6pt,block(width:100%,mid(text(font:latin-serif,size:10.5pt,str(here-p - end.first().location().page()+1)))))
+      move(dy:10pt,block(width:100%,mid(text(font:latin-serif,size:10.5pt,str(here-p - end.first().location().page()+1)))))
     }else if first.len()>0 and here-p>=first.first().location().page(){
-      move(dy:-4.6pt,block(width:100%,mid(text(font:latin-serif,size:10.5pt,numbering("I",here-p - first.first().location().page()+1)))))
+      move(dy:10pt,block(width:100%,mid(text(font:latin-serif,size:10.5pt,numbering("I",here-p - first.first().location().page()+1)))))
     }
   }
   let head()=context{
@@ -160,7 +160,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set text(font:zh-serif,size:10.5pt,weight:"bold")
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:6pt)
-  set table(stroke:(x,y)=>(top:if y==0 {1.25pt}else if y==1{.5pt}else{none}),align:center+horizon)
+  set table(stroke:(x,y)=>(top:if y==0 {1.25pt}else{none},bottom:if y==0{.5pt}else{none}),align:center+horizon)
   show table:it=>block(breakable:true,stroke:(bottom:1.25pt),it)
   show table.cell:set text(font:zh-serif,size:10.5pt)
   show table.cell:set par(leading:9.5pt,spacing:9.5pt,first-line-indent:0pt)

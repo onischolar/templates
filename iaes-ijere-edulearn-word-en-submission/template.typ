@@ -1,10 +1,12 @@
+
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -107,9 +109,18 @@
  show figure.where(kind:table):set figure(supplement:[Table])
  show figure.where(kind:table):set figure.caption(position:top)
  show figure.caption:it=>p(align(center,[#it.supplement #if it.numbering!=none{it.counter.display(it.numbering)}. #it.body]),k:it.kind==table)
- set table(stroke:(x:0pt,y:0.5pt),inset:2pt)
+ set table(stroke:(_,y)=>(top:if y==0{.5pt},bottom:if y==0{.5pt}),inset:2pt)
+ show table:it=>block(breakable:true,stroke:(bottom:.5pt),it)
  show table:set text(size:8pt,top-edge:8pt)
  show table:set par(first-line-indent:0pt,leading:1.2pt,spacing:1.2pt,justify:false)
+ show figure.where(kind:table):f=>context {
+   if f.placement==none and measure(f.body,width:300pt).height>210pt{
+     block(width:100%,breakable:true,{
+       if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+       {show block:set block(breakable:true);f.body}
+     })
+   }else{f}
+ }
  set math.equation(numbering:"(1)",number-align:right)
  show ref:it=>{
   let e=it.element
@@ -131,10 +142,10 @@
  note([INFORMED CONSENT],if named{"consent"}else{"blind_consent"})
  note([ETHICAL APPROVAL],if named{"ethics"}else{"blind_ethics"})
  note([DATA AVAILABILITY],if named{"data_availability"}else{"blind_data_availability"},req:complete)
- if slots.bib_entries.len()>0{
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])){
   hd([REFERENCES])
   set text(size:8pt,top-edge:8pt)
-  oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.2pt,entry-spacing:1.2pt)
+  ({render-bib(slots.at("bib_manual", default: none), leading:1.2pt, entry-spacing:1.2pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.2pt,entry-spacing:1.2pt)}})
  }
  if named and aa.len()>0 and complete{
   hd([BIOGRAPHIES OF AUTHORS])

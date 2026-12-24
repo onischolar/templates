@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -121,11 +122,12 @@
       set heading(numbering:"A.1.")
       slots.appendix
     }
-    if slots.bib_entries.len()>0 {
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
       head([REFERENCES])
       set text(size:8.73pt,top-edge:8.73pt)
       set par(first-line-indent:0pt)
-      oni-bib-default(mode:"stack",entries:slots.bib_entries,leading:if double {11.2pt} else {1.23pt},entry-spacing:if double {11.2pt} else {1.23pt})
+      ({render-bib(slots.at("bib_manual", default: none), leading:if double {11.2pt} else {1.23pt}, entry-spacing:if double {11.2pt} else {1.23pt});
+        if slots.bib_entries.len()>0{oni-bib-default(mode:"stack",entries:slots.bib_entries,leading:if double {11.2pt} else {1.23pt},entry-spacing:if double {11.2pt} else {1.23pt})}})
     }
   }
 }

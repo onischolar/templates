@@ -91,7 +91,7 @@
   let area(label,k,h,bib:false)=block(width:100%,stroke:.55pt,inset:5pt,above:0pt,below:0pt,breakable:true,{
     block(sticky:true,label)
     context {
-      let c={ss(k);if bib and slots.bib_entries.len()>0{render-bib(slots.bibliography)}}
+      let c={ss(k);if bib and (slots.at("bibliography",default:none) not in (none,[],[ ])){render-bib(slots.bibliography)}}
       c
       let height=measure(block(width:432pt,c)).height
       if height < h {v(h - height)}

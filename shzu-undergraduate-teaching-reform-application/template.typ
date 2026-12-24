@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -38,7 +38,7 @@
  let H(x)=block(sticky:true,above:0pt,below:8pt,text(font:zh-sans,size:14pt,weight:"bold",x))
  let h2(x)=block(sticky:true,above:0pt,below:6pt,text(font:zh-sans,size:12pt,weight:"bold",x))
  let F(x)=block(width:100%,above:0pt,below:0pt,breakable:true,stroke:.5pt,inset:7pt,x)
- let room(h,w,x)=context {let z=measure(block(width:w,x)).height;x;if z < h{v(h - z)}}
+ let room(h,w,x)=context {let z=measure(block(width:w,x)).height;if z==0pt {block(height:h,breakable:false,[])} else {x;if z < h{v(h - z)}}}
  let valve(h,x)=grid(columns:(0pt,1fr),align:horizon,box(height:h),x)
  let cover(q)={
   set text(font:zh-sans,size:16pt)
@@ -79,7 +79,8 @@
  {
   set text(font:zh-sans,size:16pt)
   set par(leading:16pt,spacing:16pt,first-line-indent:(amount:2em,all:true))
-  for t in ("一、按表格填写各项内容时，要实事求是，表达要明确、严谨。","二、申请书采用 A4 纸张，双面打印，于左侧装订成册；正文宋体小四，一级标题黑体四号，二级标题黑体小四号；数字、英文采用 " + latin-serif.first() + "；行距设置为固定值 22–24 磅，首行缩进 2 字符，所有文字字号不得小于五号；由所在学院审查、签署意见后，报送教研科，电子文档按文件要求报送。","三、封面的项目“参与人”一栏应填写所有参与人员名单，并按照顺序填写。","四、在“学院意见”一栏中，应明确学院在人员、时间、条件、政策等方面的保证措施和对配套经费的意见。","五、封面左上角的“选题范围”按重点项目指南（附件 1）中的一级标题填写，如申报项目不在所列范围内的，请填写“其它”；“申报级别”中填“重点项目”或“一般项目”。","六、一般项目选题可参考重点项目指南选题范围进行申报。"){t;parbreak()}
+  for t in ("一、按表格填写各项内容时，要实事求是，表达要明确、严谨。","二、申请书采用 A4 纸张，双面打印，于左侧装订成册；正文宋体小四，一级标题黑体四号，二级标题黑体小四号；数字、英文采用 " + latin-serif.first() + "；行距设置为固定值 22–24 磅，首行缩进 2 字符，所有文字字号不得小于五号；由所在学院审查、签署意见后，报送教研科，电子文档按文件要求报送。","三、封面的项目“参与人”一栏应填写所有参与人员名单，并按照顺序填写。","四、在“学院意见”一栏中，应明确学院在人员、时间、条件、政策等方面的保证措施和对配套经费的意见。","五、封面左上角的“选题范围”按重点项目指南（附件 1）中的一级标题填写，如申报项目不在所列范围内的，请填写“其它”；“申报级别”中填“重点项目”或“一般项目”。","六、一般项目选题可参考重点项目指南选题范围进行申报。"){t;
+parbreak()}
  }
  pagebreak(weak:true)
  v(37pt)
@@ -108,7 +109,7 @@
   H[一、立项依据及目标]
   h2[1．研究现状与背景分析（包括已有的研究实践基础）]
   room(222pt,401pt,s("body"))
-  if slots.bib_entries.len()>0{render-bib(slots.bibliography)}
+  if slots.bibliography not in (none,[]){render-bib(slots.bibliography)}
  })
  F({
   h2[2．研究内容、目标、要解决的教学问题，拟采取的方法及主要特色]

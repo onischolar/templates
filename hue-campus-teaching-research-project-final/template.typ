@@ -99,7 +99,7 @@
        room(119pt,s(k))
      }
    }
-   if slots.bib_entries.len()>0{render-bib(slots.bibliography)}
+   if (slots.at("bibliography",default:none) not in (none,[],[ ])){render-bib(slots.bibliography)}
  })
  head([三、项目研究成果目录])
  let cw=(34pt,57pt,177pt,46pt,47pt,71pt)

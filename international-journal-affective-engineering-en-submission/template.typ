@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": latin-serif, latin-sans
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -50,6 +51,16 @@
   show figure.where(kind:image):set figure(supplement:[Figure])
   show figure.where(kind:table):set figure(supplement:[Table])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table):f=>{
+    let t=if f.body.func()==table{f.body}else if f.body.func()==[].func(){f.body.children.find(x=>x.func()==table)}else{none}
+    if t!=none and t.children.len()<=1+t.columns.len()*3{f}else{
+      block(width:100%,breakable:true,{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        show block:set block(breakable:true)
+        f.body
+      })
+    }
+  }
   set figure(gap:5pt)
   show figure:it=>context {
     if it.kind!=image {align(left,it)}
@@ -57,7 +68,7 @@
       let step=text.size + par.leading
       if it.placement==none {
         set align(left)
-        block(width:100%,above:step,below:step,breakable:false,it)
+        block(width:100%,above:step,below:step,it)
       } else {
         set place(clearance:calc.max(step.to-absolute(),place.clearance.to-absolute()))
         align(left,it)
@@ -146,11 +157,16 @@
       }
     }
   }
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     head([References])
     {
       set par(first-line-indent:0pt,justify:false,hanging-indent:14.2pt,leading:lead,spacing:lead)
-      oni-bib-default(entries:slots.bib_entries,leading:lead,entry-spacing:lead)
+      {
+        slots.at("bib_manual", default: none)
+        if slots.bib_entries.len()>0 {
+          oni-bib-default(entries:slots.bib_entries,leading:lead,entry-spacing:lead)
+        }
+      }
     }
   }
 }

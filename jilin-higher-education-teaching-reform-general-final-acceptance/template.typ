@@ -50,6 +50,7 @@
  set document(title:meta.title,author:people)
  set text(font:zh-serif,size:12pt,lang:"zh",top-edge:12pt,bottom-edge:0pt)
  set par(leading:3.6pt,spacing:3.6pt)
+ show footnote.entry: it=>pad(bottom:12pt,it)
  set page(paper:"a4",margin:(x:90pt,y:72pt),
    header:block(width:100%,above:0pt,below:0pt,stroke:(bottom:.5pt),inset:(bottom:2pt),align(right,tx([项目编号：#p("project_number")],9pt))),
    background:align(center+horizon,rotate(-45deg,text(font:zh-sans,size:36pt,fill:luma(79%),[吉林省高等教育教学改革研究课题]))),
@@ -101,7 +102,7 @@
  block(sticky:true,above:0pt,below:8pt,tx([内容和结构提示要点：1.研究成果概述；2.研究过程和活动；3.计划执行情况；4.主要变更情况。],10.5pt))
  write-area({
   if have(s("body")){s("body")}
-  if slots.bib_entries.len() > 0 {oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+  if slots.at("bibliography",default:none) not in (none,[]) {{ {set par(first-line-indent:0pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}}
  },169pt)
  br()
  heading([三、实践及推广应用情况（500—1000 字）])

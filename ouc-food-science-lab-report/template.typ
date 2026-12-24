@@ -26,11 +26,12 @@
   let rubric=(
     ([实验原理与目的], "purpose"),([主要仪器与试剂],"equipment"),
     ([实验步骤或操作要点],"procedure"),([主要实验结果],"results"))
-  let form()={
+  let form(blank-height:39pt)={
     let ri=rubric.map(p=>(table.cell(align:horizon+center,hlabel(p.first())),table.cell(colspan:3,
-      block(width:100%,inset:(y:6pt),{if s(p.last())!=none{s(p.last())}else{v(39pt)}})))).flatten()
+      block(width:100%,inset:(y:6pt),{if s(p.last())!=none{s(p.last())}else{v(blank-height)}})))).flatten()
     let a=if named {person.join("、")+if g("student_no")!=""{"　"+g("student_no")}else{""}}else{""}
-    table(columns:(98pt,1fr,63pt,48pt),align:(center,left,center,left),inset:(x:5pt,y:6pt),stroke:.5pt,
+    let wide=calc.min(110pt,calc.max(48pt,(("major","timeplace","grade","member_c").map(k=>g(k).len()).fold(0,calc.max))*5.5pt+10pt))
+    table(columns:(98pt,1fr,63pt,wide),align:(center,left,center,left),inset:(x:5pt,y:6pt),stroke:.5pt,
       [课程名称与选课号],g("course"),[成　绩],if named{g("grade")}else{""},
       [姓名与学号],a,[专业年级],g("major"),
       [授课教师],if named{g("teacher")}else{""},[时间地点],g("timeplace"),
@@ -55,7 +56,18 @@
   set page(width:1043.28pt,height:737.16pt,margin:(top:81pt,bottom:56pt,left:76pt,right:52pt),
     header-ascent:12pt,footer-descent:18pt,header:head(),footer:foot())
   bleed-mark()
-  grid(columns:(1fr,1fr),column-gutter:26pt,form(),split-panel([存在问题与结果分析],s("analysis")))
+  grid(columns:(1fr,1fr), column-gutter:26pt,
+    context {
+      let width=(1043.28pt - 76pt - 52pt - 26pt)/2
+      let full=measure(block(width:width,form())).height
+      let blanks=rubric.filter(p=>s(p.last())==none).len()
+      let excess=calc.max(0pt,full - (737.16pt - 81pt - 56pt))
+      form(blank-height: if blanks>0 {
+        calc.max(15pt,39pt - excess/blanks - if excess>0pt{1pt}else{0pt})
+      }else{39pt})
+    },
+    split-panel([存在问题与结果分析],s("analysis"))
+  )
   if s("reflection")!=none {
     pagebreak(weak:true)
     bleed-mark()
@@ -63,10 +75,10 @@
       split-panel([实验反思],s("reflection")),
       block(width:100%,height:564pt,stroke:.5pt))
   }
-  if s("body")!=none or s("appendix")!=none or slots.at("bib_entries",default:()).len()>0 { pagebreak(weak:true) }
-  set page(paper:"a4",margin:25mm,header:none,footer:none) if s("body")!=none or s("appendix")!=none or slots.at("bib_entries",default:()).len()>0
+  if s("body")!=none or s("appendix")!=none or slots.at("bibliography",default:none) not in (none,[]) { pagebreak(weak:true) }
+  set page(paper:"a4",margin:25mm,header:none,footer:none) if s("body")!=none or s("appendix")!=none or slots.at("bibliography",default:none) not in (none,[])
   if s("body")!=none { slots.body }
-  if slots.at("bib_entries",default:()).len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     heading(numbering:none,outlined:false)[参考文献]
     render-bib(slots.bibliography,size:10.5pt,leading:4pt,entry-spacing:4pt)
   }

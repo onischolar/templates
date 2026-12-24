@@ -1,5 +1,16 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  if manual != none {
+    set par(first-line-indent: 0pt)
+    set par(hanging-indent: hanging-indent) if mode == "hanging"
+    set par(leading: leading) if leading != auto
+    set par(spacing: entry-spacing) if entry-spacing != auto
+    manual
+  }
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
  let named=not meta.is_blind
@@ -69,9 +80,9 @@
  prompt("safety",[5.安全意识与操作规范：],("强","较强","一般","薄弱"))
  section([三、学生实习自述（进展、收获、困难）])
  slots.body
- if slots.bib_entries.len()>0 {
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
   head([参考文献])
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.6pt,entry-spacing:4.6pt)
+  manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries,leading:4.6pt,entry-spacing:4.6pt)
  }
  if "appendix" in slots {slots.appendix}
  for _ in range(3) {v(9pt);bar()}

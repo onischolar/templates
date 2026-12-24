@@ -80,7 +80,7 @@
    ) {par(t)}
   }
   pagebreak(weak:true)
-  set page(footer:align(center,context text(font:latin-serif,size:10pt,str(counter(page).get().first()))),footer-descent:0%)
+  set page(footer:align(center,context text(font:latin-serif,size:10pt,str(counter(page).get().first()))),footer-descent:40%)
   counter(page).update(1)
   h1([一、课程基本信息])
   let mark(k,x)=if g(k)==x {[●]}else{[○]}
@@ -156,7 +156,7 @@
    table.header(repeat:true,mb(34pt,[时间]),[类别],[名称],[颁发部门],[等级/出版社],[完成人],[完成人在成果中的排序]),
    ..(results+range(calc.max(0,3 - results.len())).map(i=>())).map(x=>range(7).map(i=>if i==0 {mb(34pt,safe(at(x,i),aw.at(i)-6pt))}else{safe(at(x,i),aw.at(i)-6pt)})).flatten(),
   )
-  if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+  if slots.bibliography not in (none,[]) {render-bib(slots.bibliography)}
   v(19pt)
   h1([五、后续建设规划])
   frame(room(265pt,{block(sticky:true,[（今后三年课程的持续建设计划、需要进一步解决的问题，改革方向和改进措施等。）]);s("plan")}))

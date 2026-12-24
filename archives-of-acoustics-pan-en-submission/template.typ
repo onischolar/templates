@@ -108,9 +108,10 @@
  }
  if not blind and ok(s("acknowledgements")){back([Acknowledgments],where:center,weight:"regular");s("acknowledgements")}
  let bib=slots.at("bib_entries",default:())
- if bib.len()>0{
+ if slots.bibliography not in (none,[],[ ]){
    back([References])
    let listed=bib.sorted(key:e=>e.at("order",default:e.index)).enumerate().map(((i,e))=>(..e,label:[#str(i+1).]))
+   slots.at("bib_manual", default: none)
    oni-bib-default(mode:"grid",entries:listed,hanging-indent:20pt,leading:15.6pt,entry-spacing:27.6pt)
  }
 }

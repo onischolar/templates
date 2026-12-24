@@ -9,14 +9,16 @@
   let pv(k)=if blind{""}else{g(k)}
   let aa=if blind{()}else{meta.authors}
   let zh=(..latin-serif,..zh-serif)
-  let fangsong=(..latin-serif,..zh-fangsong)
+  let fangsong=zh-fangsong
   let ens=latin-serif
   let unit-rows=pv("author_units").split("\n")
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    if v!=""{v.split("｜").filter(s=>s!="")}else{a.affiliation_list.map(u=>u.name).filter(x=>x!="").dedup()}
   })
   let units=rows.flatten().dedup()
+  let orgs=aa.map(a=>a.affiliation_list).flatten()
+  let english-unit(u)={let a=orgs.find(x=>x.name==u and x.at("name_en",default:"")!="");if a==none{""}else{a.name_en}}
   let en-auth=pv("authors_en").split("\n")
   let en-units=pv("units_en").split("\n")
   let people(en:false)=aa.enumerate().map(((i,a))=>{
@@ -26,7 +28,8 @@
   }).filter(x=>x!=[]).join(if en{[, ]}else{[，]})
   let affiliations(en:false)={
     let data=units.enumerate().map(((i,u))=>{
-      let v=if en{en-units.at(i,default:"")}else{u}
+      let supplied=en-units.at(i,default:"")
+      let v=if en{if supplied!=""{supplied}else{english-unit(u)}}else{u}
       if v==""{[]}else if units.len()>1{[#(i + 1). #v]}else{[#v]}
     }).filter(x=>x!=[])
     if data.len()>0{[(#data.join(if en{[; ]}else{[；]}))]}else{[]}
@@ -61,8 +64,8 @@
       row(people(),size:14pt,step:22pt,font:zh,centred:true,after:7pt)
       if units.len()>0{row(affiliations(),size:10.5pt,step:16pt,centred:true,after:7pt)}
     }
-    if has("abstract"){field([[摘 要] ],slots.abstract,size:9pt,step:13.5pt,font:(..latin-serif,..zh-kai),head:zh)}
-    if meta.keywords_list.len()>0{field([[关键词] ],meta.keywords_list.join("；"),size:9pt,step:13.5pt,font:(..latin-serif,..zh-kai),head:zh)}
+    if has("abstract"){field([[摘 要] ],slots.abstract,size:9pt,step:13.5pt,font:zh-kai,head:zh)}
+    if meta.keywords_list.len()>0{field([[关键词] ],meta.keywords_list.join("；"),size:9pt,step:13.5pt,font:zh-kai,head:zh)}
     let tags=(("classification",[[中图分类号] ]),("document_code",[[文献标识码] ])).filter(((k,t))=>g(k)!="" and (not blind or k!="manuscript_no"))
     if tags.len()>0{row(tags.map(((k,t))=>[#t#g(k)]).join(h(.6em)),size:9pt,step:13.5pt)}
     v(7pt)
@@ -96,6 +99,17 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.caption.where(position:top):set block(sticky:true)
+  show figure.where(kind:table):f=>{
+   let t=if f.body.func()==table{f.body}else if f.body.func()==[].func(){f.body.children.find(x=>x.func()==table)}else{none}
+   if f.placement!=none or (t!=none and t.children.len()<=1+t.columns.len()*3){f}else{
+     block(width:100%,breakable:true,{
+       if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+       show block:set block(breakable:true)
+       f.body
+     })
+   }
+ }
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
   show table:t=>{
     set text(size:7.5pt)
@@ -126,7 +140,7 @@
       row([[注 释]],size:10.5pt,step:15pt,font:zh-sans,w:"bold")
       for x in items{
         let p=x.value
-        row([#p.prefix #p.body],size:7.5pt,step:11pt,font:(..latin-serif,..zh-kai))
+        row([#p.prefix #p.body],size:7.5pt,step:11pt,font:zh-kai)
         [#metadata(none)#label("journal-endnote-"+str(p.no))]
       }
     }
@@ -140,7 +154,7 @@
   if not blind{field([通信地址：],g("contact"),size:7.5pt,step:11pt)}
     if g("title_en")!=""{v(6pt);row(g("title_en"),size:16pt,step:21pt,font:latin-sans,w:"bold",centred:true)}
     if pv("authors_en")!=""{row(people(en:true),size:10.5pt,step:14.5pt,font:ens,centred:true)}
-    if pv("units_en")!=""{row(affiliations(en:true),size:7.5pt,step:11.5pt,font:ens,centred:true)}
+    if pv("units_en")!="" or units.any(u=>english-unit(u)!=""){row(affiliations(en:true),size:7.5pt,step:11.5pt,font:ens,centred:true)}
     if has("abstract-en"){field([Abstract: ],slots.at("abstract-en"),size:9pt,step:13.5pt,font:ens,head:ens)}
     if meta.keywords_en_list.len()>0{field([Key words: ],meta.keywords_en_list.join("; "),size:9pt,step:13.5pt,font:ens,head:ens)}
 }

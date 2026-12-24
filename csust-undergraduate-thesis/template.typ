@@ -122,15 +122,15 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:table):f=>{
+  show figure.where(kind:table):f=>context{
+    let token=("csust-table-start",f.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show figure.caption:set text(weight:"bold")
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let r=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,w:"bold")
-        })
+        let r=table.cell(colspan:n,inset:0pt,context{let anchor=query(metadata).find(x=>x.value==token);if anchor!=none and here().page()>anchor.location().page() and f.numbering!=none{cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,w:"bold");v(4pt)}})
         table(columns:(1fr,)*n,table.header(r,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
     }
@@ -150,14 +150,20 @@
   }
   let spread(items,app:false)={
     let k=0
+    let at=if app{items.position(root)}else{none}
+    let prefix=if at!=none and at>0{items.slice(0,at)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
     if app and not items.any(root){flip();restart();k=1;heading([附录 A],numbering:none)}
-    for x in items{
+    for x in (if at!=none{items.slice(at)}else{items}){
       if root(x){
         flip();restart();k+=1
         if app{
           let h=heading([附录 #numbering("A",k)　#x.body],numbering:none)
           let a=x.at("label",default:none)
           if a==none{h}else{[#h#a]}
+          if k==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set figure(numbering:n=>numbering("A1",1,n));set math.equation(numbering:n=>[(#numbering("A1",1,n))]);q}}
         }else{x}
       }else{
         let j=calc.max(1,k)

@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta: (:), slots: (:)) = {
@@ -6,7 +7,7 @@
   let p(k)=if blind{""}else{g(k)}
   let authors=if blind{()}else{meta.authors.map(x=>x.name)}
   let cn=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   let geo=(paper:"a4",margin:(top:38mm,bottom:48mm,x:24mm))
   let step=15.74pt
   let t(c,n:10.5pt,font:cn,bold:false)=text(c,size:n,font:font,weight:if bold{"bold"}else{"regular"},top-edge:1em,bottom-edge:0pt)
@@ -71,7 +72,7 @@
   show tab:set figure.caption(position:top)
   show table:set text(font:cn,size:9pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  show table:set table(align:center+horizon,stroke:(_, y)=>(top:if y==0{1.5pt}else if y==1{.5pt}))
+  show table:set table(align:center+horizon,stroke:(_, y)=>(top:if y==0{1.5pt},bottom:if y==0{.5pt}))
   show table:q=>align(center,block(breakable:true,stroke:(bottom:1.5pt),q))
   show footnote.entry:set text(font:cn,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
@@ -140,15 +141,25 @@
     [#metadata(none)<neau-body>]
     split-body(slots.body)
     let bib=slots.at("bib_entries",default:())
-    if bib.len()>0{
+    if slots.at("bibliography",default:none) not in (none,[],[ ]) {
       next();front-title([参　　考　　文　　献])
-      oni-bib-default(entries:bib,leading:5.24pt,entry-spacing:5.24pt)
+      render-bib((slots.at("bib_manual", default: none)),leading:5.24pt,entry-spacing:5.24pt)
+    if bib.len()>0{oni-bib-default(entries:bib,leading:5.24pt,entry-spacing:5.24pt)}
     }
     if not blind and "acknowledgements" in slots{
       next();front-title([致　　谢]);slots.acknowledgements
     }
     if "appendix" in slots{
-      next();split-body(slots.appendix,app:true)
+      next()
+      let item=slots.appendix
+      let xs=if item.func()==[].func(){item.children}else{(item,)}
+      let first=xs.position(z=>z.func()==heading and z.at("depth",default:1)==1 and z.at("outlined",default:true))
+      if first==none{split-body(item,app:true)}
+      else{
+        let intro=xs.slice(0,first)
+        if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+        split-body(((xs.at(first),)+intro+xs.slice(first+1)).join(),app:true)
+      }
     }
     if not blind and "publications" in slots{
       next();front-title([攻读学位期间取得的学术成果]);slots.publications

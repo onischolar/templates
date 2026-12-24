@@ -132,14 +132,12 @@
   set table(stroke:none,align:center+horizon,inset:(x:4pt,y:3pt))
   show table:set text(font:zh-serif,size:10.5pt,top-edge:10.5pt)
   show table:set par(first-line-indent:0pt,leading:8pt,spacing:0pt)
-  show figure.where(kind:table):f=>{
+  show figure.where(kind:table):f=>context{
+    let token=("tju-table-start",f.location());show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table:t=>{
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and f.numbering!=none and not t.children.any(x=>x.func()==table.hline){
-        let continued=context if here().page()>f.location().page(){
-          let n=counter(figure.where(kind:table)).at(f.location()).first()
-          align(center,[表#numbering(f.numbering,n)（续）])
-        }
+        let continued=context{let anchor=query(metadata).find(x=>x.value==token);if anchor!=none and here().page()>anchor.location().page(){let n=counter(figure.where(kind:table)).at(f.location()).first();align(center,[表#numbering(f.numbering,n)（续）]);v(4pt)}}
         table(columns:t.columns,align:t.align,table.header(table.cell(colspan:t.columns.len(),inset:0pt,continued),
           table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.6pt)),..t.children.slice(1),table.hline(stroke:1.2pt))
       }else{t}

@@ -1,0 +1,77 @@
+{
+  "id": "literary-review-cn-submission",
+  "name": {
+    "zh": "文学评论 投稿论文",
+    "en": "Literary Review Submission"
+  },
+  "description": {
+    "zh": "适用于《文学评论》中文学术论文投稿。",
+    "en": "For Chinese research manuscripts submitted to Literary Review."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%96%87%E5%AD%A6%E8%AF%84%E8%AE%BA/%E6%96%87%E5%AD%A6%E8%AF%84%E8%AE%BA.csl",
+  "reference": {
+    "label": "《文学评论》2026年1月投稿须知；2026年第2期正式刊文",
+    "url": "https://wxpl.ajcass.com/"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "按需要填写英文题名；无英文摘要要求时可留空。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "副题，不需要自带破折号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author information"
+      },
+      "description": "按需补充作者信息；具名稿文末显示。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "基金项目正式名称及项目编号；匿名稿隐去。"
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "题名过长时填页眉短题名；无须时留空。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements"
+  ]
+}

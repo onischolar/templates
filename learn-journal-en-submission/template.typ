@@ -1,5 +1,16 @@
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  if manual != none {
+    set par(first-line-indent: 0pt)
+    set par(hanging-indent: hanging-indent) if mode == "hanging"
+    set par(leading: leading) if leading != auto
+    set par(spacing: entry-spacing) if entry-spacing != auto
+    manual
+  }
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
 
 #let oni-template(meta: (:),slots: (:))={
   let get(k)=meta.at(k,default:"")
@@ -131,9 +142,9 @@
     head([Declaration of Generative AI and AI-Assisted Technologies in Manuscript Preparation])
     block(width:100%,ai)
   }
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     head([References])
-    oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:lead,entry-spacing:lead)
+    manual-and-structured-bib(slots,mode:"grid",entries:slots.bib_entries,leading:lead,entry-spacing:lead)
   }
   if "appendix" in slots {
     if get("appendix_labels_provided")!=true {head([Appendix])}

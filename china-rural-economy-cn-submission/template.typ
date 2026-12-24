@@ -102,17 +102,8 @@
         ..t.children.slice(1),table.hline(stroke:1.5pt)))
     }else{t}
   }
-  let registry=meta.at("affiliations",default:()).filter(x=>not repr(x).starts-with("\""))
-  let registered=registry.map(x=>x.name)
-  let units-of(s)={
-    if s==""{()}
-    else if s in registered{(s,)}
-    else{
-      let first=registered.sorted(key:x=>-x.len()).find(x=>s.starts-with(x+", "))
-      if first==none{s.split(regex("[;；]")).filter(x=>x!="")}else{(first,)+units-of(s.slice(first.len()+2))}
-    }
-  }
-  let units=a.map(x=>units-of(x.at("affiliation",default:""))).flatten().dedup()
+  let units-for(x)=x.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()
+  let units=a.map(units-for).flatten().dedup()
   let author-notes=if meta.is_blind{""}else{get("author_notice")}
   let fund=if meta.is_blind{""}else{get("funding")}
   style(meta.title,size:18pt,font:head,weight:"bold")
@@ -121,7 +112,7 @@
     v(8pt)
     let note=if author-notes!=""{author-notes}else{
       let main=a.map(x=>{
-        let u=units-of(x.at("affiliation",default:"")).dedup().map(u=>str(units.position(z=>z==u)+1))
+        let u=units-for(x).dedup().map(u=>str(units.position(z=>z==u)+1))
         [#x.name#if u.len()>0{super(u.join(","))}]
       }).join("、")
       [#main#if units.len()>0{[；#units.enumerate().map(((i,u))=>[#super(str(i+1))#u]).join("；")]}]
@@ -144,8 +135,9 @@
   if "appendix" in slots{heading(numbering:none)[附录];slots.appendix}
   if not meta.is_blind and "acknowledgements" in slots{heading(numbering:none)[致谢];slots.acknowledgements}
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
     heading(numbering:none)[参考文献]
+    {set text(font:cn,size:9pt);set par(first-line-indent:2em,leading:3pt,spacing:3pt);slots.at("bib_manual",default:none)}
     for e in bib{
       block(width:100%,{
         set text(font:cn,size:9pt)
@@ -160,10 +152,11 @@
     if get("title_en")!=""{style([#get("title_en")#if get("subtitle_en")!=""{[: #get("subtitle_en")]}],size:14pt,font:latin-serif,weight:"bold")}
     let en=a.filter(x=>x.at("name_en",default:"")!="")
     if en.len()>0{v(5pt);style(en.map(x=>{
-      let n=units-of(x.at("affiliation",default:"")).dedup().map(u=>str(units.position(z=>z==u)+1))
+      let n=units-for(x).dedup().map(u=>str(units.position(z=>z==u)+1))
       [#x.name_en#if n.len()>0{super(n.join(","))}]
     }).join("　"),size:12pt,font:latin-serif)}
-    let translated=if meta.is_blind{()}else{get("affiliations_en").split(regex("[;；]")).filter(x=>x!="").dedup()}
+    let en-units=units.map(u=>a.map(x=>x.at("affiliation_list",default:())).flatten().filter(x=>x.name==u).map(x=>x.at("name_en",default:"")).find(x=>x!=""))
+    let translated=if meta.is_blind{()}else if get("affiliations_en")!=""{get("affiliations_en").split(regex("[;；]")).filter(x=>x!="").dedup()}else if en-units.any(x=>x!=none){units.zip(en-units).map(((u,v))=>if v==none{u}else{v})}else{()}
     if translated.len()>0{
       style(translated.enumerate().map(((i,u))=>[#str(i+1). #u]).join("; "),size:9pt,font:latin-serif)
     }

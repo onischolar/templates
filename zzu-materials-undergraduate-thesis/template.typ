@@ -145,7 +145,7 @@
       if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>a.location().page() and a.numbering!=none{
-          centered([表 #numbering(a.numbering,..counter(figure.where(kind:table)).at(a.location()))（续）],n:10.5pt)
+          centered([表 #numbering(a.numbering,..counter(figure.where(kind:table)).at(a.location()))（续）],n:10.5pt);v(5pt,weak:false)
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.3pt),..h.children,table.hline(stroke:.7pt)),
           ..t.children.slice(1),table.hline(stroke:1.3pt))
@@ -205,7 +205,13 @@
   }
   if "appendix" in slots{
     let xs=list(slots.appendix)
-    render-body(if xs.any(chapter){xs}else{(heading([]),)+xs},appendix:true)
+    let k=xs.position(chapter)
+    if k==none{render-body((heading(depth:1,[]),)+xs,appendix:true)}
+    else{
+      let prefix=xs.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      render-body(anchor+(xs.at(k),)+prefix+xs.slice(k+1),appendix:true)
+    }
   }
   if not blind and "acknowledgements" in slots{section([致谢],{
     set text(font:zh-fangsong+latin-serif,size:10.5pt)

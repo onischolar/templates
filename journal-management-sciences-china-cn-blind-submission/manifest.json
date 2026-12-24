@@ -20,9 +20,10 @@
     "affiliations_en": {
       "type": "string",
       "label": {
-        "zh": "英文单位全称，按中文单位首次出现顺序用分号分隔",
+        "zh": "英文单位",
         "en": "English affiliations, in first-appearance order, separated by semicolons"
-      }
+      },
+      "description": "英文单位全称，按中文单位首次出现顺序用分号分隔"
     },
     "funding": {
       "type": "string",
@@ -42,16 +43,33 @@
       "type": "string",
       "default": "review",
       "label": {
-        "zh": "review 导出匿名论文，final 导出具名核对稿",
-        "en": "review for blind submission, final for a named preview"
-      }
+        "zh": "投稿模式",
+        "en": "Submission mode"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名核对稿",
+          "en": "Named preview"
+        }
+      },
+      "description": "默认匿名投稿；匿名审稿开关显式设置时优先于本选项。",
+      "setup": true
     },
     "biography": {
       "type": "string",
       "label": {
-        "zh": "首页作者简介，填写通讯地址、邮编和电话",
+        "zh": "作者简介",
         "en": "First-page author biography, address, postal code, and telephone"
-      }
+      },
+      "description": "首页作者简介，填写通讯地址、邮编和电话"
     }
   },
   "review": {

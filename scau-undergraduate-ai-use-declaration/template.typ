@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -69,7 +70,7 @@
    table.cell(block(breakable:false)[#pad(left:34pt,if meta.at("review_verified",default:false)==true and named {txt([已对 AI 工具使用情况进行审核确认。])}else {box(height:12pt)})#v(51pt)#signed([指导教师签字])#v(25pt)]),
   ))
  }
- if slots.body!=[] or slots.bib_entries.len()>0 or ("appendix" in slots and slots.appendix!=[]) {
+ if slots.body!=[] or (slots.bibliography not in (none,[])) or ("appendix" in slots and slots.appendix!=[]) {
   if yes or no {pagebreak(weak:true)}else{v(10pt)}
   set text(font:(..latin-serif,..zh-serif).dedup(),size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(leading:8pt,spacing:8pt)
@@ -80,9 +81,9 @@
   set heading(numbering:"1.1")
   set math.equation(numbering:"(1)")
   slots.body
-  if slots.bib_entries.len()>0 {
+  if (slots.bibliography not in (none,[])) {
    block(sticky:true,txt([参考文献],b:true))
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)
+   render-bib(slots.at("bib_manual", default: none), leading: 5pt, entry-spacing: 5pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)}
   }
   if "appendix" in slots {slots.appendix}
  }

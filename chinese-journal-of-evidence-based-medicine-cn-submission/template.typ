@@ -9,21 +9,10 @@
   let g(k)=meta.at(k,default:"")
   let has(k)=k in slots
   let split(s)=s.split(regex("\s*[；;]\s*")).filter(v=>v!="")
-  let affmap=meta.at("affiliations",default:()).map(a=>if repr(a).starts-with("\""){a}else{a.name})
-  let units-of(s)={
-    if s==""{()}
-    else if s in affmap{(s,)}
-    else{
-      let lead=affmap.sorted(key:x=>0-x.len()).find(x=>s.starts-with(x+", "))
-      if lead==none{split(s)}else{(lead,)+units-of(s.slice(lead.len()+2))}
-    }
-  }
-  let units=authors.map(a=>units-of(a.at("affiliation",default:""))).flatten().dedup()
+  let units-for(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()
+  let units=authors.map(units-for).flatten().dedup()
   let fallback-units=authors.map(a=>split(a.at("affiliation_en",default:""))).flatten().dedup()
-  let english-unit(u)=authors.map(a=>{
-    let i=units-of(a.at("affiliation",default:"")).position(v=>v==u)
-    if i==none{""}else{split(a.at("affiliation_en",default:"")).at(i,default:"")}
-  }).find(x=>x!="")
+  let english-unit(u)=authors.map(a=>a.at("affiliation_list",default:())).flatten().filter(x=>x.name==u).map(x=>x.at("name_en",default:"")).find(x=>x!="")
   let frame(c,s:10.5pt,lang:"zh",face:serif)=block(breakable:true,{
     set text(font:face,size:s,lang:lang,top-edge:s,bottom-edge:0pt)
     let gap=3.5pt
@@ -36,7 +25,7 @@
     let enabled=authors.filter(a=>a.at(key,default:"")!="")
     if enabled.len()>0{
       align(center,frame(enabled.map(a=>{
-        let connected=if en and units.len()==0{split(a.at("affiliation_en",default:""))}else{units-of(a.at("affiliation",default:""))}
+        let connected=if en and units.len()==0{split(a.at("affiliation_en",default:""))}else{units-for(a)}
         let marks=connected.dedup().map(u=>str(listed.position(v=>v==u)+1)).join(",")
         [#a.at(key)#if listed.len()>1 and marks!=""{super(marks)}]
       }).join(if en{", "}else{"，"}),s:if en{9pt}else{10pt},lang:if en{"en"}else{"zh"},face:if en{latin-serif}else{serif}))

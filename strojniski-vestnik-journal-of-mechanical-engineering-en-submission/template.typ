@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -75,9 +75,9 @@
  let note(title,k)={let x=field(k);if yes(x){head(title);p(text(x))}}
  slots.body
  note([Nomenclature],"nomenclature")
- if slots.bib_entries.len()>0{
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
   head([REFERENCES])
-  oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.55pt,entry-spacing:5.55pt)
+  slots.at("bib_manual", default: none);oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.55pt,entry-spacing:5.55pt)
  }
  if named and (yes(get("acknowledgements")) or yes(get("funding"))){
   head([Acknowledgements])

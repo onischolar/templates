@@ -37,7 +37,8 @@
           "zh": "理学硕士",
           "en": "Master of Science"
         }
-      }
+      },
+      "setup": true
     },
     "subtitle": {
       "type": "string",
@@ -66,29 +67,34 @@
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "duration": {
       "type": "string",
       "label": {
         "zh": "项目起止日期",
         "en": "Project duration"
-      }
+      },
+      "setup": true
     },
     "committee": {
       "type": "string",
       "label": {
-        "zh": "论文委员会，每行一人（姓名｜单位｜角色）",
+        "zh": "论文委员会",
         "en": "Thesis committee, one person per line (name | affiliation | role)"
       },
-      "multiline": true
+      "multiline": true,
+      "setup": true,
+      "description": "Enter Thesis committee, one person per line (name | affiliation | role)."
     },
     "defense": {
       "type": "string",
       "label": {
         "zh": "公开答辩日期和时间",
         "en": "Date and time of public defence"
-      }
+      },
+      "setup": true
     },
     "embargo_until": {
       "type": "string",
@@ -114,11 +120,11 @@
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "上传已经制作好的 A4 封面 PDF",
+        "zh": "学校封面PDF",
         "en": "Upload a finished A4 cover PDF"
       },
       "kind": "asset-pdf",
-      "setup": true
+      "description": "Enter Upload a finished A4 cover PDF."
     },
     "inner_title": {
       "type": "boolean",
@@ -126,7 +132,8 @@
       "label": {
         "zh": "包含带学号和委员会的内扉页",
         "en": "Include an inner title page with student and committee details"
-      }
+      },
+      "setup": true
     },
     "monochrome": {
       "type": "boolean",
@@ -161,6 +168,7 @@
   },
   "slotOrder": [
     "abstract",
+    "preface",
     "acknowledgements",
     "introduction",
     "body",

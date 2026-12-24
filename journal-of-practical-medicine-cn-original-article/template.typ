@@ -113,6 +113,6 @@
    row([〖Author contributions〗 ],val("contributions_en"),english:true)
    row([〖Conflict of interest〗 ],val("conflict_en"),english:true)
  }
- if slots.bib_entries.len()>0 {section[参考文献];oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)}
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {section[参考文献];slots.at("bib_manual",default:none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)}
  if "appendix" in slots {section[附录];slots.appendix}
 }

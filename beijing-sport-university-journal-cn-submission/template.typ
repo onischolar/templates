@@ -7,7 +7,7 @@
   let has(k)=slots.at(k,default:[])!=[]
   let get(k)=meta.at(k,default:"")
   let split(v)=if v=="" or v==none{()}else{v.split(regex("\\s*[；;]\\s*")).filter(x=>x!="")}
-  let au(a,k)=split(a.at(k,default:""))
+  let au(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if k=="affiliation"{"name"}else{"name_en"},default:""))
   let serif=(..latin-serif,..zh-serif)
   let sans=(..latin-sans,..zh-sans)
   let kai=(..latin-serif,..zh-kai)
@@ -86,7 +86,7 @@
     let key=if english{"name_en"}else{"name"}
     let displayed=authors.filter(a=>a.at(key,default:"")!="")
     if displayed.len()>0{
-      printed(displayed.map(a=>[#a.at(key)#if affiliation-numbers(a)!=""{super(affiliation-numbers(a))}]).join(if english{", "}else{"，"}),font:if english{latin-serif}else{kai},place:center,below:4pt)
+      printed(displayed.map(a=>[#a.at(key)#if affiliation-numbers(a)!=""{super(affiliation-numbers(a))}]).join(if english{", "}else{"，"}),font:if english{latin-serif}else{kai},place:center,above:if english and get("title_en")=="" and get("subtitle_en")==""{6pt}else{0pt},below:4pt)
       for (i,u) in units.enumerate(){
         let v=if not english{u}else{displayed.map(a=>{
           let j=au(a,"affiliation").position(x=>x==u)
@@ -107,7 +107,7 @@
   slots.body
   if has("notes"){printed([注释],font:sans,weight:"bold",above:6pt,keep:true);slots.notes}
 
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     printed([参考文献],font:sans,size:12pt,weight:"bold",above:6pt,below:4pt,keep:true)
     render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:6pt)
   }

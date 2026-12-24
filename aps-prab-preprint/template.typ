@@ -1,16 +1,15 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
-#let two = false
 #let oni-template(meta: (:), slots: (:)) = {
   let named=not meta.is_blind
   let aa=if named {meta.authors} else {()}
   let cm=latin-serif.slice(4)
-  let fs=if two {10pt} else {12pt}
-  let small=if two {9pt} else {10.9pt}
-  let lead=if two {3.46pt} else {11.32pt}
-  let width=if two {508pt} else {466pt}; let nd=if two {6pt} else {7pt}
-  let indent=if two {10pt} else {15pt}; let side=if two {53.5pt} else {72pt}
-  let split-addr(a)=a.affiliation.split("; ").filter(s=>s!="")
+  let fs=12pt
+  let small=10.9pt
+  let lead=11.32pt
+  let width=466pt; let nd=7pt
+  let indent=15pt; let side=72pt
+  let split-addr(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(v=>v!="").dedup()
   let addrs=aa.map(split-addr).flatten().dedup()
   let symbols=("*","†","‡","§","¶","‖")
   let bynote(a)=a.at("email",default:"")!="" or a.at("present_address",default:"")!="" or a.at("homepage",default:"")!="" or a.at("author_note",default:"")!=""
@@ -21,36 +20,33 @@
   let date=meta.at("date",default:"")
   let stamp=if named {meta.at("preprint_number",default:"")} else {""}
   set document(title:meta.title,author:aa.map(a=>a.name))
-  set columns(gutter:17.93pt)
-  set page(paper:"us-letter",columns:if two {2} else {1},
-    margin:(left:side,right:612pt - side - width,top:if two {52.1pt} else {72pt},bottom:if two {70.4pt} else {57pt}),
-    header-ascent:if two {18pt} else {28pt},
+  set page(paper:"us-letter",columns:1,
+    margin:(left:side,right:612pt - side - width,top:72pt,bottom:57pt),
+    header-ascent:28pt,
     header:context {
       set text(font:cm,size:small)
       set par(first-line-indent:0pt)
-      let p=counter(page).get().first()
-      if p==1 and stamp!="" {align(right,stamp)}
-      if p>1 and two {align(if calc.odd(p) {right} else {left},str(p))}
+      if counter(page).get().first()==1 and stamp!="" {align(right,stamp)}
     },
     footer-descent:26pt,
     footer:context {
       set text(font:cm,size:fs)
       set par(first-line-indent:0pt)
-      if not two {align(center,counter(page).display("1"))}
+      align(center,counter(page).display("1"))
     })
   set text(font:cm,size:fs,lang:meta.lang_code,top-edge:.8em,bottom-edge:0pt,hyphenate:true)
   set par(first-line-indent:(amount:indent,all:true),leading:lead,spacing:lead,justify:true)
   show regex("\\S{38,}"): it=>it.text.clusters().chunks(7).map(c=>c.join("")).join(sym.zws)
   show heading: set text(size:small,weight:"bold")
   show heading: set par(first-line-indent:0pt,justify:false)
-  show heading: set block(sticky:true,above:if two {16pt} else {18pt},below:if two {13pt} else {18pt})
+  show heading: set block(sticky:true,above:18pt,below:18pt)
   show heading: it=>context {
     let nums=counter(heading).at(it.location())
     let pref=if it.numbering==none {[]} else {[#numbering(it.numbering,..nums) #h(.6em)]}
     let title=if it.depth==1 and it.supplement!=[Appendix] {upper(it.body)} else {it.body}
     let content=if it.depth>=3 {emph([#pref#title])} else {[#pref#title]}
-    align(if two and it.depth<=3 {center} else {left},
-      block(inset:(left:if not two and it.depth>=2 or it.depth>=4 {indent} else {0pt}),content))
+    align(left,
+      block(inset:(left:if it.depth>=2 {indent} else {0pt}),content))
   }
   set heading(numbering:(..idx)=>{
     let a=idx.pos(); numbering(("I.","A.","1.","a.").at(calc.min(a.len(),4)-1),a.last()) })
@@ -79,29 +75,48 @@
   show figure.where(kind:table): set figure(supplement:[TABLE],numbering:"I")
   show figure.where(kind:table): set figure.caption(position:top)
   show figure.caption: set text(size:small)
-  show figure.caption: set par(leading:if two {4pt} else {9pt},first-line-indent:0pt,justify:false)
+  show figure.caption: set par(leading:9pt,first-line-indent:0pt,justify:false)
   show figure.caption: it=>context {
     let cap=if it.numbering==none {it.body} else {[#it.supplement #it.counter.display(it.numbering). #it.body]}
-    layout(area=>align(if measure(cap).width<=area.width {center} else {left},cap))
+    block(width:100%,sticky:it.position==top,layout(area=>align(if measure(cap).width<=area.width {center} else {left},cap)))
   }
-  set table(inset:(x:3pt,y:if two {2.4pt} else {4pt}),stroke:(_,y)=>(top:if y==1 {.4pt}))
+  set table(inset:(x:3pt,y:4pt),stroke:(_,y)=>(bottom:if y==0 {.4pt}))
   show table: set text(size:small)
-  show table: set par(leading:if two {4pt} else {10pt},first-line-indent:0pt,justify:false)
-  show table: it=>context {
+  show table: set par(leading:10pt,first-line-indent:0pt,justify:false)
+  let table-layout(it,f)=if it.children.any(x=>x.func()==table.footer){it}else{context {
     let owner=here()
+    let floating=f.scope=="parent" and f.placement!=none
+    let initial=counter(footnote).at(owner).first()
     let c=counter("aps-table-note")
     let rule()=line(length:100%,stroke:.4pt)
     block(width:100%,breakable:true,{
+      set footnote(numbering:if floating {n=>numbering("a",calc.max(1,n - initial))} else {"1"})
       show footnote: f=>context {c.step();context {
         let n=numbering("a",c.get().first()-c.at(owner).first())
         [#super(n)#metadata((owner:owner,n:n,loc:f.location(),body:f.body)) <aps-tab-note>]
       }}
-      rule(); v(1.05pt); rule(); it; rule(); v(1.05pt); rule()
+      let header=it.children.first(default:none)
+      if f.caption!=none and header!=none and header.func()==table.header and not it.children.any(x=>x.func() in (table.hline,table.footer)){
+        let token=("aps-first-table-header",f.location())
+        let n=it.columns.len()
+        let opts=it.fields();let cells=opts.remove("children");opts.insert("stroke",none)
+        let space=table.cell(colspan:n,inset:0pt,box(height:1.05pt))
+        let continued=table.cell(colspan:n,inset:0pt,context {
+          let anchor=query(metadata).find(x=>x.value==token)
+          metadata(token)
+          if anchor!=none and here().page()>anchor.location().page(){
+            block(width:100%,inset:(bottom:5pt),align(center,text(size:small)[TABLE #numbering(f.numbering,..f.counter.at(f.location())). (Continued).]))
+          }
+        })
+        table(..opts,table.header(continued,table.hline(stroke:.4pt),space,table.hline(stroke:.4pt),..header.children,table.hline(stroke:.4pt)),
+          ..cells.slice(1),table.footer(table.hline(stroke:.4pt),space,table.hline(stroke:.4pt)))
+      }else{block(sticky:true,{rule();v(1.05pt);rule()});it;rule();v(1.05pt);rule()}
     })
-    for t in query(<aps-tab-note>).filter(t=>t.value.owner==owner) {
+    if not floating {for t in query(<aps-tab-note>).filter(t=>t.value.owner==owner) {
       block(above:2pt, align(left,text(size:nd)[#super(t.value.n)#h(.2em)#t.value.body]))
-    }
-  }
+    }}
+  }}
+  show figure.where(kind:table): f=>{show table:it=>table-layout(it,f);f}
   show raw: set text(font:mono-stack,size:small)
   show raw.where(block:true): oni-raw-block
   let byline(i,a)={
@@ -133,56 +148,45 @@
   }
   let front()={
     set par(leading:4pt,spacing:2pt,first-line-indent:0pt,justify:false)
-    align(center,block(sticky:true,text(size:if two {12pt} else {14.3pt},weight:"bold",meta.title)))
+    align(center,block(sticky:true,text(size:14.3pt,weight:"bold",meta.title)))
     if aa.len()>0 {
-      v(if two {13pt} else {20pt})
+      v(20pt)
       if supaddr {
         align(center,block(sticky:true,text(size:fs,aa.enumerate().map(((i,a))=>byline(i,a)).join([, ],last:[ and ]))))
         if org!="" {align(center,text(size:fs)[(#org)])}
         for (i,s) in addrs.enumerate() {align(center,text(size:small,style:"italic")[#super(str(i+1))#s])}
       } else {
-        let groups=aa.map(a=>a.affiliation).dedup()
+        let groups=aa.map(split-addr).dedup()
         for (j,g) in groups.enumerate() {
-          if j>0 { v(if two {8pt} else {17pt}) }
-          let people=aa.enumerate().filter(((i,a))=>a.affiliation==g)
-          align(center,block(sticky:g!="",text(size:fs,people.map(((i,a))=>byline(i,a)).join([, ],last:[ and ]))))
-          if g!="" {align(center,text(size:if two {9pt} else {12pt},style:"italic",split-addr(people.first().at(1)).join([; ])))}
+          if j>0 { v(17pt) }
+          let people=aa.enumerate().filter(((i,a))=>split-addr(a)==g)
+          align(center,block(sticky:g.len()>0,text(size:fs,people.map(((i,a))=>byline(i,a)).join([, ],last:[ and ]))))
+          if g.len()>0 {align(center,text(size:12pt,style:"italic",split-addr(people.first().at(1)).join([; ])))}
         }
       }
     }
-    if date!="" {v(if two {5pt} else {10pt}); align(center,text(size:small)[(Dated: #date)])}
+    if date!="" {v(10pt); align(center,text(size:small)[(Dated: #date)])}
   }
   let abstract()={
     if "abstract" in slots or meta.keywords_list.len()>0 {
-      block(width:100%,inset:(x:if two {54.8pt} else {0pt}),{
-        if not two and "abstract" in slots {align(center,block(sticky:true,text(size:14.3pt)[Abstract])); v(6pt)}
+      block(width:100%,{
+        if "abstract" in slots {align(center,block(sticky:true,text(size:14.3pt)[Abstract])); v(6pt)}
         if "abstract" in slots {
           set text(size:small)
-          set par(leading:if two {3.26pt} else {12.95pt},first-line-indent:(amount:1em,all:true),justify:true)
+          set par(leading:12.95pt,first-line-indent:(amount:1em,all:true),justify:true)
           slots.abstract
         }
         if meta.keywords_list.len()>0 {
-          v(if two {7pt} else {13pt})
-          text(size:if two {8pt} else {10pt})[Keywords: #meta.keywords_list.join(", ")]
+          v(13pt)
+          text(size:10pt)[Keywords: #meta.keywords_list.join(", ")]
         }
       })
     }
   }
-  if two {
-    let header={front();v(9pt);abstract();v(13pt)}
-    context {
-      if measure(header,width:width).height>170mm {set page(columns:1);header;byfoot()}
-      else {place(top+left,scope:"parent",float:true,clearance:0pt,block(width:100%,header));byfoot()}
-    }
-  } else {
-    front(); pagebreak(weak:true); abstract(); v(24pt); byfoot()
-  }
+  front();pagebreak(weak:true);abstract();v(24pt);byfoot()
   counter(footnote).update(0)
   slots.body
-  if "wide-equation" in slots {
-    let wide=slots.at("wide-equation")
-    if two {place(top+left,scope:"parent",float:true,block(width:100%,wide))} else {wide}
-  }
+  if "wide-equation" in slots{slots.at("wide-equation")}
   let sec(t,c)={heading(numbering:none,t);c}
   if named and "acknowledgements" in slots {sec([Acknowledgments],slots.acknowledgements)}
   if named and "author-contribution" in slots {sec([Author Contribution],slots.at("author-contribution"))}
@@ -212,7 +216,7 @@
   }
   if "landscape" in slots {page(flipped:true,columns:1,slots.landscape)}
   if slots.bibliography!=none {
-    v(if two {15pt} else {21pt})
-    render-bib(slots.bibliography,size:small,leading:if two {4.5pt} else {11pt},entry-spacing:if two {2pt} else {9pt})
+    v(21pt)
+    render-bib(slots.bibliography,size:small,leading:11pt,entry-spacing:9pt)
   }
 }

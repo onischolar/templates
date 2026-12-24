@@ -11,7 +11,7 @@
   let bodytop=72pt
   let paper-title=meta.title
   let serif=latin-serif
-  let addresses(a)=a.affiliation.split("; ").filter(t=>t!="")
+  let addresses(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(v=>v!="").dedup()
   let aff=authors.map(addresses).flatten().dedup()
   let eq(a)=a.at("equal_contribution",default:false)
   let emails=authors.filter(a=>a.at("corresponding",default:false) and a.at("email",default:"")!="")
@@ -61,7 +61,7 @@
     if e!=none and e.func()==math.equation {link(e.location(),numbering(e.numbering,..counter(math.equation).at(e.location())))}
     else {it}
   }
-  set table(inset:(x:3.5pt,y:2.5pt),stroke:(_,y)=>(top:if y<=1 {.5pt}))
+  set table(inset:(x:3.5pt,y:2.5pt),stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}))
   show table: it=>align(center,block(breakable:true,stroke:(bottom:.5pt),it))
   show table: set text(size:9pt)
   show table: set par(first-line-indent:0pt,leading:2.8pt)

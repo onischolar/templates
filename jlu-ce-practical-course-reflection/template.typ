@@ -1,10 +1,10 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -59,8 +59,9 @@
   v(46pt)
   s("body")
   s("appendix")
-  if s("bib_entries")!=[] and s("bib_entries").len()>0{
+  if s("bibliography") not in (none,[]){
     block(sticky:true)[参考文献]
-    oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:3.4pt,entry-spacing:3.4pt)
+    render-bib(slots.at("bib_manual", default: none),leading:3.4pt,entry-spacing:3.4pt)
+    if s("bib_entries").len()>0{oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:3.4pt,entry-spacing:3.4pt)}
   }
 }

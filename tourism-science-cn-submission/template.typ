@@ -93,7 +93,7 @@
   }
   v(5pt)
   slots.body
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
    H[参考文献：]
    set par(leading:2.1pt,spacing:2.1pt,first-line-indent:0pt,hanging-indent:1em)
    render-bib(slots.bibliography)

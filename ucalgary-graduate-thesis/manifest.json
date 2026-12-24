@@ -1,0 +1,166 @@
+{
+  "id": "ucalgary-graduate-thesis",
+  "name": {
+    "zh": "卡尔加里大学硕博学位论文",
+    "en": "University of Calgary Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于卡尔加里大学标准章式硕博学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for standard graduate theses and dissertations at the University of Calgary."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Calgary Thesis Formatting Guidelines",
+    "url": "https://grad.ucalgary.ca/sites/default/files/teams/3/Thesis%20Formatting%20Guidelines_05-12-2023.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "declaration",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree-type": {
+      "type": "string",
+      "setup": true,
+      "default": "master",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "line-spacing": {
+      "type": "string",
+      "setup": true,
+      "default": "double",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "一倍半",
+          "en": "One and a half"
+        }
+      }
+    },
+    "bound-copy": {
+      "type": "boolean",
+      "setup": true,
+      "default": false,
+      "label": {
+        "zh": "装订版",
+        "en": "Bound copy"
+      }
+    },
+    "compact-lists": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "紧凑目录",
+        "en": "Compact lists"
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Use the official program name, without a prefix.",
+      "setup": true
+    },
+    "second-program": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "第二专业",
+        "en": "Second program"
+      }
+    },
+    "month": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "preface": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      },
+      "description": "Enter the required factual preface if not using the declaration section."
+    },
+    "dedication": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "献词",
+        "en": "Dedication"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "preface",
+      "dedication"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

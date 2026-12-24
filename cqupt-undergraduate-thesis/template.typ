@@ -110,10 +110,18 @@
   if not blind and part("acknowledgements"){tail([致谢],slots.acknowledgements)}
   if part("appendix"){
     let aa=nodes(slots.appendix)
-    if not aa.any(is-ch){tail([附录 A],slots.appendix)}
-    else{
+    let first=aa.position(is-ch)
+    if first==none{
+      br();add-mark([附录 A]);heading([附录 A],numbering:none)
+      counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+      set figure(numbering:i=>numbering("A.1",1,i))
+      set math.equation(numbering:i=>[(#numbering("A.1",1,i))])
+      slots.appendix
+    }else{
+      let intro=aa.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
       let ai=0
-      for n in aa{
+      for n in (aa.at(first),)+intro+aa.slice(first+1){
         if is-ch(n){
           br()
           ai+=1

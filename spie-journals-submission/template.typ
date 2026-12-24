@@ -4,12 +4,13 @@
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
   let authors=if meta.is_blind{()}else{meta.authors}
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(u=>u!="").dedup()
+  let membership(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
+  let units=authors.map(membership).flatten().dedup()
   let corresponding=authors.find(a=>a.name==get("corresponding_author"))
   if corresponding==none{corresponding=authors.find(a=>a.at("email",default:"")!="")}
   let mark(i)=if i==none{""}else{numbering("a",i+1)}
   let names=authors.map(a=>{
-    let label=mark(units.position(u=>u==a.at("affiliation",default:"")))
+    let label=membership(a).map(u=>mark(units.position(x=>x==u))).join(",")
     let star=if corresponding!=none and a.name==corresponding.name{"*"}else{""}
     [#a.name#if label+star!=""{super(label+if label!="" and star!=""{",*"}else{star})}]
   })

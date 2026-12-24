@@ -41,30 +41,48 @@
     "received": {
       "type": "string",
       "label": {
-        "zh": "投稿日期（按英文日 月 年填写）",
+        "zh": "收稿日期",
         "en": "Submission date (day month year)"
-      }
+      },
+      "description": "投稿日期（按英文日 月 年填写）"
     },
     "funding": {
       "type": "string",
       "label": {
-        "zh": "基金项目及编号（中文，具名核对用）",
+        "zh": "基金项目",
         "en": "Funding details (Chinese, for named preview)"
-      }
+      },
+      "description": "基金项目及编号（中文，具名核对用）"
     },
     "funding_en": {
       "type": "string",
       "label": {
-        "zh": "基金项目及编号（英文，具名核对用）",
+        "zh": "英文基金项目",
         "en": "Funding details (English, for named preview)"
-      }
+      },
+      "description": "基金项目及编号（英文，具名核对用）"
     },
     "mode": {
       "type": "string",
       "default": "review",
       "label": {
-        "zh": "初投稿保持 review（匿名）；仅内部核对用 final（具名）",
-        "en": "Use review for anonymous initial submission; final is a named preview only"
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "匿名开关优先于此旧稿件模式；关闭匿名后才显示身份。初投按编辑部要求保持匿名。",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
       }
     }
   },

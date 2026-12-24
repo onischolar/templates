@@ -11,7 +11,7 @@
   let pro=g("professional")==true
   let kind=if phd{"博士"}else{"硕士"}
   let f=(..latin-serif,..zh-serif)
-  let he=(..latin-serif,..zh-sans)
+  let he=zh-strong
   let names=if b{()}else{meta.authors.map(a=>a.name)}
   let page-base=(paper:"a4",margin:(x:25mm,y:20mm))
   let next()=pagebreak(weak:true)
@@ -23,6 +23,7 @@
   set text(font:f,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),justify:true,leading:11.4pt,spacing:11.4pt)
   let leaf(c)=page(..page-base,numbering:none,header:none,footer:none,c)
+  let horizontal-rule=line
   let line(c)=block(width:100%,inset:(bottom:2pt),stroke:(bottom:.5pt),align(center,c))
   let front(en-page,art:false)=leaf({
     set par(first-line-indent:0pt,leading:8pt,spacing:0pt,justify:false)
@@ -34,7 +35,7 @@
       else{[学校代码：10200　 研究生学号：#private("student_id")　 密级：#g("security")]},n:10.5pt))
     v(5pt);line([])
     v(46pt)
-    align(center,image(if phd{"nenu-logo-red.svg"}else{"nenu-logo-green.svg"},width:35mm))
+    align(center,image(if phd{"nenu-logo-red.svg"}else{"nenu-logo-green.svg"},width:35mm,alt:"Northeast Normal University"))
     v(22pt)
     centered(title,n:16pt)
     if art and not en-page and g("title_en")!=""{v(10pt);centered(g("title_en"),n:16pt,font:latin-serif)}
@@ -150,18 +151,37 @@
   show table:set text(font:f,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:3.2pt,spacing:3.2pt,justify:false)
   show figure.where(kind:table): fg=>context{
-    show table: it=>{
-      let hd=it.children.at(0,default:none)
-      if hd!=none and hd.func()==table.header and not it.children.any(x=>x.func()==table.hline){
-        let cols=hd.children.len()
-        let continued=table.cell(colspan:cols,inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none and fg.numbering!=none{
+    let t=fg.body.fields().at("children",default:(fg.body,)).first()
+    let hd=t.fields().at("children",default:()).first(default:none)
+    if hd==none or hd.func()!=table.header or t.children.any(x=>x.func()==table.hline){fg}else{
+      let cols=t.columns.len()
+      let width=160mm
+      let rows=1+calc.ceil((t.children.len()-1)/cols)
+      set table(stroke:(_,y)=>(bottom:if y==0{1pt}else if y==rows - 1{1.5pt}else{none}))
+      let idx=query(figure.where(kind:table)).position(g=>g.location()==fg.location())
+    let mark=label("oni-table-first-"+str(if idx==none{0}else{idx}))
+      show figure.caption: cap=>[#metadata(none)#mark#cap]
+      show table.cell: cell=>context{
+        let header-row=cell.y==0
+        let loc=query(mark).at(0,default:none)
+        let first-page=if loc==none{fg.location().page()}else{loc.location().page()}
+        let continued=header-row and here().page()>first-page and fg.caption!=none and fg.numbering!=none
+        let caption=if continued{
           let n=numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))
-          centered([#choose([续表],[Table]) #n #h(.5em)#fg.caption.body#if en{[ (continued)]}],n:10.5pt,font:f,weight:"regular")
+          block(width:width,above:0pt,below:0pt,centered([#choose([续表],[Table]) #n #h(.5em)#fg.caption.body#if en{[ (continued)]}],n:10.5pt,font:f,weight:"regular"))
+        }else{[]}
+        let gap=if continued{measure(caption,width:width).height+8pt}else{0pt}
+        block(width:width/cols,above:0pt,below:0pt,{
+          if header-row and cell.x==0{
+            if continued{place(top+left,pdf.artifact(caption))}
+            place(top+left,dy:gap - 3pt,horizontal-rule(length:width,stroke:1.5pt))
+          }
+          if continued{v(gap,weak:false)}
+          cell
         })
-        table(columns:(1fr,)*cols,table.header(continued,table.hline(stroke:1.5pt),..hd.children,table.hline(stroke:1pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
-      }else{it}
+      }
+      fg
     }
-    fg
   }
   let numbered(items,prefix)={
     counter(figure.where(kind:image)).update(0)
@@ -183,7 +203,7 @@
       numbered(body.slice(j,idx.at(i+1,default:body.len())),str(i+1))
     }
   }
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.at("bibliography",default:none) not in (none,[]){
     section(choose([参考文献],[References]),render-bib(slots.bibliography,size:12pt,leading:3.6pt,entry-spacing:3.6pt,hanging-indent:6mm))
   }
   if "appendix" in slots{
@@ -192,9 +212,20 @@
     let title(a,c)=[#choose([附录],[Appendix ])#a#h(.8em)#c]
     if jj.len()==0{section(title("A",[]),numbered(seq,"A"))}
     else{
+      let anchor(j)={
+        let k=seq.slice(0,j).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+        if k!=none and seq.at(k).func()==(context []).func(){k}else{j}
+      }
       for (i,j) in jj.enumerate(){
         let a=numbering("A",i+1)
-        section(title(a,seq.at(j).body),numbered(seq.slice(j+1,jj.at(i+1,default:seq.len())),a))
+        let at=anchor(j)
+        let end=if i + 1 < jj.len() {anchor(jj.at(i+1))}else{seq.len()}
+        let payload=seq.slice(j+1,end)
+        if i==0{payload=seq.slice(0,at)+payload}
+        next()
+        seq.slice(at,j).join()
+        h1(title(a,seq.at(j).body))
+        numbered(payload,a)
       }
     }
   }

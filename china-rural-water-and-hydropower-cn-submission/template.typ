@@ -1,13 +1,8 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
-  show figure.where(kind: image): it => context {
-    let step = text.size + par.leading
-    if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
-    } else {
-      set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
-      it
-    }
+  show figure.where(kind:image,placement:none):set block(above:14.5pt,below:14.5pt)
+  show figure.where(kind:image):it=>context{
+    if it.placement!=none{set place(clearance:calc.max((14.5pt).to-absolute(),place.clearance.to-absolute()));it}else{it}
   }
  show: oni-academic-defaults
  let named=not meta.is_blind
@@ -39,7 +34,8 @@
  }
  let field(label,v)=if present(v){block(above:4pt,below:3pt,[#strong(label)#v])}
  let H(x)=block(sticky:true,above:8pt,below:4pt,text(font:zh-sans,size:11pt,weight:"bold",x))
- set page(paper:"a4",margin:25.4mm,header:none,footer:none,numbering:none)
+ set columns(gutter:6mm)
+ set page(columns:2,paper:"a4",margin:25.4mm,header:none,footer:none,numbering:none)
  set document(title:meta.title,author:a.map(x=>x.name))
  set text(font:(latin-serif,zh-serif).flatten(),size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt)
  set par(leading:4pt,spacing:4pt,justify:true,first-line-indent:(amount:2em,all:true))
@@ -93,6 +89,10 @@
   let parts=ks.zip(tags).filter(((key,tag))=>present(f(key))).map(((key,tag))=>[【#tag】#f(key)])
   if parts.len()>0{parts.join([ ])}else{slot(if en{"abstract-en"}else{"abstract"})}
  }
+  let trace=((f("received"),"收稿日期："),(f("funding"),"基金项目："),(f("first_bio"),"作者简介："),(f("corr_bio"),"通信作者："))
+  let filled=trace.filter(((v,k))=>present(v))
+  let title-notes=if named and filled.len()>0{filled.map(((v,k))=>[#strong(k)#v]).join(linebreak())}
+ let front={
  {
   set par(leading:5pt,spacing:5pt,first-line-indent:0pt,justify:false)
   full-title(meta.title)
@@ -103,18 +103,30 @@
   authors(en:true)
   field("Abstract: ",structured(en:true))
   if meta.keywords_en_list.len()>0{field("Key words: ",meta.keywords_en_list.join("; "))}
-  let trace=((f("received"),"收稿日期："),(f("funding"),"基金项目："),(f("first_bio"),"作者简介："),(f("corr_bio"),"通信作者："))
-  let filled=trace.filter(((v,k))=>present(v))
-  if named and filled.len()>0{footnote(numbering:_=>[],filled.map(((v,k))=>[#strong(k)#v]).join(linebreak()))}
+
  }
- columns(2,gutter:6mm,{
+ }
+ let notes-panel=if title-notes not in (none,[]){block(width:100%,{line(length:25%,stroke:.45pt);set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt);set par(leading:4pt,spacing:4pt,first-line-indent:0pt);title-notes})}else{[]}
+ context{
+  if measure(front,width:451.3pt).height+measure(notes-panel,width:451.3pt).height+16pt>697.9pt{
+   set page(columns:1)
+   front
+   notes-panel
+   set page(columns:2)
+  }else{
+   place(top,scope:"parent",float:true,clearance:7pt,front)
+   if notes-panel!=[]{place(bottom,scope:"parent",float:true,clearance:8pt,notes-panel)}
+  }
+ }
+ {
  slots.body
  if present(slot("appendix")){H[附录];slot("appendix")}
  if named and present(slot("acknowledgements")){field("致谢: ",slot("acknowledgements"))}
- if slots.bib_entries.len()>0{
+ if slots.bibliography not in (none,[]){
   H[参考文献:]
   set par(leading:8pt,spacing:8pt,first-line-indent:0pt,hanging-indent:1em)
   let translations=if present(f("translated_refs")){f("translated_refs").split("\n")}else{()}
+  slots.at("bib_manual", default: none)
   for e in slots.bib_entries{
    block(width:100%,breakable:true,below:4pt,{
     if e.target!=none{[#metadata(none)#label(e.target)]}
@@ -131,5 +143,5 @@
    })
   }
  }
- })
+ }
 }

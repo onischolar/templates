@@ -22,21 +22,24 @@
       "label": {
         "zh": "中图分类号",
         "en": "Chinese Library Classification"
-      }
+      },
+      "setup": true
     },
     "secrecy": {
       "type": "string",
       "label": {
-        "zh": "密级，非涉密留空",
-        "en": "Official confidentiality class, blank if not classified"
-      }
+        "zh": "密级",
+        "en": "Classification"
+      },
+      "description": "非涉密留空。"
     },
     "udc": {
       "type": "string",
       "label": {
         "zh": "国际十进制分类号 UDC",
         "en": "Universal Decimal Classification"
-      }
+      },
+      "setup": true
     },
     "code": {
       "type": "string",
@@ -44,42 +47,48 @@
         "zh": "编号／学校代码",
         "en": "School identification code"
       },
-      "default": "10616"
+      "default": "10616",
+      "setup": true
     },
     "subtitle": {
       "type": "string",
       "label": {
-        "zh": "中文副题名，可不填",
-        "en": "Chinese subtitle, optional"
-      }
+        "zh": "中文副题名",
+        "en": "Chinese subtitle"
+      },
+      "description": "可不填。"
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业名称",
         "en": "Discipline"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "指导教师姓名及职称",
         "en": "Supervisor name and rank"
-      }
+      },
+      "setup": true
     },
     "submitted": {
       "type": "string",
       "label": {
         "zh": "论文提交日期",
         "en": "Date of submission"
-      }
+      },
+      "setup": true
     },
     "defended": {
       "type": "string",
       "label": {
         "zh": "论文答辩日期",
         "en": "Date of defense"
-      }
+      },
+      "setup": true
     },
     "awarded": {
       "type": "string",
@@ -100,29 +109,33 @@
       "label": {
         "zh": "封面日期（年、月）",
         "en": "Cover date, year and month"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "subtitle_en": {
       "type": "string",
       "label": {
-        "zh": "英文副题名，可不填",
-        "en": "English subtitle, optional"
-      }
+        "zh": "英文副题名",
+        "en": "English subtitle"
+      },
+      "description": "可不填。"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的独创性和版权授权书 PDF",
+        "zh": "声明及授权PDF",
         "en": "Signed declaration PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的独创性和版权授权书 PDF"
     },
     "statement_pages": {
       "type": "number",
@@ -137,7 +150,8 @@
       "label": {
         "zh": "套用双面印刷空背与奇数页起章",
         "en": "For duplex print, add blank versos and open sections on recto"
-      }
+      },
+      "setup": true
     }
   },
   "review": {

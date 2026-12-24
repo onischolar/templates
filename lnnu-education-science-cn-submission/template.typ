@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -97,9 +98,10 @@
       }
     }
   }
-  if slots.bib_entries.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     section([参考文献])
     show:flow.with(sz:9pt,advance:14pt)
+    {set par(first-line-indent:0pt,hanging-indent:17pt);slots.at("bib_manual", default: none)}
     for e in slots.bib_entries {
       block(width:100%,inset:(left:17pt),below:5pt,{
         set par(first-line-indent:(amount:-17pt,all:true))

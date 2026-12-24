@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -102,9 +103,10 @@
     v(18pt)
   }
   flow(slots.body,indent:2em,just:true)
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     flow({
       block(sticky:true,above:22pt,below:11.5pt,strong[参考文献：])
+      {slots.at("bib_manual", default: none)}
       for e in slots.bib_entries {
         block(below:11.5pt,[
           #if e.target!=none {[#metadata(none)#label(e.target)]}#if e.label!=none {e.label;h(.25em)}#e.body

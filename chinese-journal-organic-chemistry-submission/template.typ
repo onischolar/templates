@@ -20,7 +20,7 @@
   show footnote.entry:set text(size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt)
   show link:l=>{show regex("\\S{39,}"):x=>x.text.clusters().chunks(11).map(v=>v.join()).join(sym.zws);l}
-  let units(a,key)=a.at(key,default:"").split(regex("[;；]")).filter(x=>x!="")
+  let units(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if k=="affiliation_en"{"name_en"}else{"name"},default:""))
   let uni=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let corr(a)=a.at("corresponding",default:a.at("email",default:"")!="")
   let middle(x,size:12pt,face:serif,weight:"regular")=block(width:100%,{
@@ -165,8 +165,9 @@
   if s("appendix")!=[]{s("appendix")}
   if not meta.is_blind and not si and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
   if not si and s("supporting-note")!=[]{heading(numbering:none)[辅助材料 (Supporting Information)];s("supporting-note")}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[],[ ]){
     heading(numbering:none)[References]
+    {set text(size:10pt);slots.at("bib_manual",default:none)}
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:4pt,{
         set text(size:10pt)

@@ -25,7 +25,7 @@
     }else{next()}
   }
   let empty-back(p)=en and query(<zjnu-end>).any(x=>x.location().page()==p - 1) and query(<zjnu-start>).any(x=>x.location().page()==p + 1)
-  let folio(fmt)=context if not empty-back(here().page()){cen(counter(page).display(fmt),size:9pt,font:latin-serif,weight:"regular")}
+  let folio(fmt)=context if not empty-back(here().page()){move(dy:24pt,cen(counter(page).display(fmt),size:9pt,font:latin-serif,weight:"regular"))}
   let header=context if not empty-back(here().page()) {cen(meta.title,size:9pt,font:if en{latin-serif}else{face},weight:"regular")}
   let circles="①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()
   let circ(i)=if i<=circles.len(){circles.at(i - 1)}else{[(#i)]}
@@ -48,7 +48,7 @@
     set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:0pt)
     v(if en{20pt}else{62pt})
     if not blind{align(center,grid(columns:(79pt,231pt),gutter:5pt,align:horizon,
-       image("seal.jpg",width:79pt),image("wordmark.png",width:231pt)))}
+       image("seal.jpg",width:79pt,alt:"Zhejiang Normal University seal"),image("wordmark.png",width:231pt,alt:"Zhejiang Normal University")))}
     else{v(76pt)}
     v(if en{29pt}else{52pt})
     cen([本科毕业论文(设计)],size:36pt,font:zh-sans)
@@ -163,16 +163,16 @@
   show figure.where(kind:table):set figure(supplement:if en{[Table]}else{[表]})
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table): f=>{
-    show table:it=>{
-      let h=it.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
-        let n=h.children.len()
-        table(columns:(1fr,)*n,
-          table.header(table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
-          ..it.children.slice(1),table.hline(stroke:1.5pt))
-      }else{it}
+    let pieces=nodes(f.body)
+    let tb=pieces.find(x=>x.func()==table)
+    let hd=if tb==none{none}else{tb.children.at(0,default:none)}
+    if tb==none or hd==none or hd.func()!=table.header or tb.children.any(k=>k.func()==table.hline){block(breakable:true,above:12pt,below:12pt,f)}else{
+      block(width:100%,breakable:true,above:12pt,below:12pt,{
+        if f.caption!=none{block(width:100%,sticky:true,below:10.5pt,f.caption)}
+        for x in pieces.filter(x=>x.func()!=table){x}
+        table(columns:tb.columns,stroke:none,table.header(table.hline(stroke:1.5pt),..hd.children,table.hline(stroke:.5pt)),..tb.children.slice(1),table.hline(stroke:1.5pt))
+      })
     }
-    block(breakable:true,above:12pt,below:12pt,f)
   }
   show figure.where(kind:image):set block(above:12pt,below:12pt)
   set table(stroke:none,align:center+horizon,inset:(x:3pt,y:3pt))

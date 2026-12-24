@@ -78,7 +78,7 @@
       vc(title,gap:gap),if writing {table.cell(align:left+top,content)} else {align(left,content)})
   }
   cell(("课题","组成","员主","要研","究成","果"),if b {[]}else{s("team_results")},136pt)
-  cell(("课题","研究","的基","本思","路、","研究","方法","及研","究框","架"),{s("body");if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}},153pt)
+  cell(("课题","研究","的基","本思","路、","研究","方法","及研","究框","架"),{s("body");if slots.at("bibliography",default:none) not in (none,[]) {render-bib(slots.bibliography)}},153pt)
   cell(("完成","课题","研究","的条","件和","保障"),{
     [包括但不限于：1.课题负责人的学术简历；2.课题负责人和课题组成员前期相关科研成果的社会评价（引用、转载、获奖及被采纳情况）；3.完成本课题研究的时间保证、资料基础等科研条件。]
     if not b {parbreak();s("conditions")}

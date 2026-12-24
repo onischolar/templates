@@ -18,7 +18,6 @@
   "params": {
     "title_en": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "英文题名",
         "en": "English thesis title"
@@ -58,10 +57,11 @@
       "type": "boolean",
       "setup": true,
       "label": {
-        "zh": "工程类专业：封面把「学科专业」改为「工程领域」",
+        "zh": "工程类专业",
         "en": "Use Engineering Field on an engineering professional master's cover"
       },
-      "default": false
+      "default": false,
+      "description": "工程类专业：封面把「学科专业」改为「工程领域」"
     },
     "student_id": {
       "type": "string",
@@ -75,9 +75,10 @@
       "type": "string",
       "setup": true,
       "label": {
-        "zh": "导师姓名、职称（导师组按校规填写前两位）",
+        "zh": "指导教师",
         "en": "Supervisor names and ranks (up to the first two in a supervisory group)"
-      }
+      },
+      "description": "导师姓名、职称（导师组按校规填写前两位）"
     },
     "school": {
       "type": "string",
@@ -97,11 +98,11 @@
     },
     "security": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "密级、定密时间及保密年限（公开留空）",
+        "zh": "密级",
         "en": "Security level, classification date and duration (leave blank when public)"
-      }
+      },
+      "description": "密级、定密时间及保密年限（公开留空）"
     },
     "innovation": {
       "type": "string",
@@ -113,16 +114,15 @@
     },
     "declaration_pdf": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "上传校版原创性及授权声明的签字 PDF",
+        "zh": "原创性与授权声明PDF",
         "en": "Upload official signed originality and authorization PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "上传校版原创性及授权声明的签字 PDF"
     },
     "declaration_pdf_pages": {
       "type": "number",
-      "setup": true,
       "label": {
         "zh": "声明 PDF 页数",
         "en": "Number of pages in signed declaration PDF"
@@ -131,7 +131,6 @@
     },
     "print_twoside": {
       "type": "boolean",
-      "setup": true,
       "label": {
         "zh": "双面印刷版（主要部分从右页起）",
         "en": "Double-sided print layout (major parts open on right pages)"

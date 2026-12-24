@@ -73,7 +73,7 @@
   show heading.where(level: 2): set block(inset: (left: 24pt), above: 18pt, below: 18pt, sticky: true)
   show heading.where(level: 3): set block(inset: (left: 24pt), above: 18pt, below: 18pt, sticky: true)
   show figure.where(kind: table): set figure.caption(position: top)
-  show figure.where(kind: image): set block(breakable: false)
+
   show figure.caption: set align(center)
   show figure.caption: set text(size: 10.5pt)
   show figure.caption: set par(justify: false, first-line-indent: 0pt, leading: 7.35pt)

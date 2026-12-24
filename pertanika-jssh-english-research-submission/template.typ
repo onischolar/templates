@@ -97,10 +97,10 @@
   pagebreak(weak:true)
   slots.body
   if not blind and "acknowledgements" in slots {head(strong[ACKNOWLEDGEMENTS]);slots.acknowledgements}
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     pagebreak(weak:true)
     head(strong[REFERENCES])
-    oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:36pt,leading:16.96pt,entry-spacing:16.96pt)
+    {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:36pt,leading:16.96pt,entry-spacing:16.96pt)}}
   }
   if "appendix" in slots {head(strong[SUPPLEMENTARY DATA]);slots.appendix}
 }

@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta:(:),slots:(:))={
@@ -8,10 +9,10 @@
   let has(k)=k in slots and slots.at(k)!=none
   let serif=(..latin-serif,..zh-serif)
   let sans=(..latin-sans,..zh-sans)
-  let kai=(..latin-serif,..zh-kai)
-  let fs=(..latin-serif,..zh-fangsong)
+  let kai=zh-kai
+  let fs=zh-fangsong
   let journal=[中国科学: 数学]
-  let units-of(a,k)=a.at(k,default:"").split(regex("\\s*[；;]\\s*")).filter(u=>u!="")
+  let units-of(a,k)=a.affiliation_list.filter(u=>u.name!="").map(u=>if k=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let units=authors.map(a=>units-of(a,"affiliation")).flatten().dedup()
   let textline(c,s:10pt,font:serif,gap:5pt,weight:"regular")=block(breakable:true,{
     set text(font:font,size:s,weight:weight)
@@ -166,8 +167,9 @@
   if get("ai_declaration")!=""{v(10pt);textline(tag([人工智能使用声明],get("ai_declaration")),s:9pt,font:kai)}
   if get("supplements")!=""{v(10pt);textline(tag([补充材料],get("supplements")),font:fs)}
   if get("conflicts")!=""{v(8pt);textline(tag([利益冲突],get("conflicts")),s:9.5pt)}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading(numbering:none)[参考文献]
+    render-bib(slots.at("bib_manual",default:none), size:8pt, leading:4.5pt, entry-spacing:4.5pt)
     for e in slots.bib_entries{
       block(below:4.5pt,breakable:true,{
         set text(font:serif,size:8pt)

@@ -19,7 +19,6 @@
   "params": {
     "title_en": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "英文题名",
         "en": "Title in English"
@@ -67,7 +66,6 @@
     },
     "classification": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "中图分类号",
         "en": "Chinese library classification"
@@ -75,7 +73,6 @@
     },
     "secrecy": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "密级",
         "en": "Confidentiality level"
@@ -83,19 +80,21 @@
     },
     "cover_pdf": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "校方正式封面PDF（匿名稿不载入）",
-        "en": "Official cover PDF (not used when anonymous)"
-      }
+        "zh": "学校封面 PDF",
+        "en": "School cover PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "校方正式封面PDF（匿名稿不载入）"
     },
     "declaration_pdf": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "已签署的学校声明及授权书PDF（匿名稿不载入）",
-        "en": "Signed university declarations PDF (not used when anonymous)"
-      }
+        "zh": "声明及授权书 PDF",
+        "en": "Declarations PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "已签署的学校声明及授权书PDF（匿名稿不载入）"
     },
     "declaration_pages": {
       "type": "number",
@@ -118,6 +117,24 @@
       "label": {
         "zh": "学位类别",
         "en": "Degree category"
+      },
+      "optionLabels": {
+        "academic-master": {
+          "zh": "学术学位硕士",
+          "en": "Academic master’s"
+        },
+        "professional-master": {
+          "zh": "专业学位硕士",
+          "en": "Professional master’s"
+        },
+        "academic-doctor": {
+          "zh": "学术学位博士",
+          "en": "Academic doctorate"
+        },
+        "professional-doctor": {
+          "zh": "专业学位博士",
+          "en": "Professional doctorate"
+        }
       }
     },
     "print_binding": {
@@ -138,11 +155,11 @@
     },
     "co_supervisor": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "副导师／合作导师姓名与职称（匿名不印）",
+        "zh": "副导师",
         "en": "Co-supervisor and rank (not shown in blind review)"
-      }
+      },
+      "description": "副导师／合作导师姓名与职称（匿名不印）"
     },
     "defence_date": {
       "type": "string",
@@ -154,7 +171,6 @@
     },
     "committee_chair": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "答辩主席姓名（匿名不印）",
         "en": "Chair (not shown in blind review)"
@@ -162,7 +178,6 @@
     },
     "chair_rank": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "答辩主席职称（匿名不印）",
         "en": "Chair rank (not shown in blind review)"
@@ -170,7 +185,6 @@
     },
     "chair_unit": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "答辩主席工作单位（匿名不印）",
         "en": "Chair organisation (not shown in blind review)"
@@ -178,11 +192,11 @@
     },
     "committee_members": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "委员姓名、职称及工作单位（匿名不印）",
+        "zh": "委员信息",
         "en": "Members, ranks and affiliations (not shown in blind review)"
-      }
+      },
+      "description": "委员姓名、职称及工作单位（匿名不印）"
     },
     "study_mode": {
       "type": "string",

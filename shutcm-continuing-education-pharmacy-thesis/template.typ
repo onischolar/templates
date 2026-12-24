@@ -69,7 +69,7 @@
       if hide{[]}else{[上海中医药大学学士学位论文]},align(right,meta.title)))
     stack(dir:ttb,spacing:2pt,row,line(length:100%,stroke:.5pt))
   })
-  let folio(k)=context align(right,text(size:9pt,font:latin-serif,counter(page).display(k)))
+  let folio(k)=context align(right,move(dy:24pt,text(size:9pt,font:latin-serif,counter(page).display(k))))
   let mark(t)= [#metadata(t)<shutcm-front>]
   let front-page(loc)=query(<shutcm-front>).filter(x=>x.location().page()<=loc.page()).rev().first(default:none)
   let display-front(loc)={
@@ -165,7 +165,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt)
+          block(above:0pt,below:0pt,inset:(bottom:6pt),cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt))
         })
         table(columns:(1fr,)*n,
           table.header(repeat,table.hline(stroke:1pt),..h.children,table.hline(stroke:.6pt)),

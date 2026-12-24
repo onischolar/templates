@@ -1,0 +1,86 @@
+{
+  "id": "philosophical-analysis-cn-submission",
+  "name": {
+    "zh": "《哲学分析》投稿稿",
+    "en": "Philosophical Analysis Submission"
+  },
+  "description": {
+    "zh": "适用于《哲学分析》论文投稿，含逐页脚注、作者简介和文末英文摘要。",
+    "en": "Philosophical Analysis submissions with page-reset notes and end-matter English metadata."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%A4%96%E5%9B%BD%E6%96%87%E5%AD%A6%E8%AF%84%E8%AE%BA/%E5%A4%96%E5%9B%BD%E6%96%87%E5%AD%A6%E8%AF%84%E8%AE%BA.csl",
+  "reference": {
+    "label": "上海社科院哲学所现行《哲学分析》文章体例及注释规范",
+    "url": "https://ip.sass.org.cn/wztl/list.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "含副标题，实词首字母大写。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "不含破折号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目类别、项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "姓名、单位及学术职称。"
+    },
+    "translator_bio": {
+      "type": "string",
+      "label": {
+        "zh": "译者简介",
+        "en": "Translator biography"
+      },
+      "description": "仅译文填写，姓名、单位和职称。"
+    },
+    "translated_source": {
+      "type": "string",
+      "label": {
+        "zh": "译文出处",
+        "en": "Translation source"
+      },
+      "description": "译文原始出版信息，原稿非译文留空。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "translator_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "abstract-en"
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "louisiana-tech-graduate-thesis",
+  "name": {
+    "zh": "路易斯安那理工大学学位论文",
+    "en": "Louisiana Tech University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于路易斯安那理工大学常规编号格式与 CEHS APA 格式的硕博学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for Louisiana Tech University graduate theses and dissertations in standard numbered or CEHS APA format."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Louisiana Tech University Thesis and Dissertation Guidelines",
+    "url": "https://www.latech.edu/documents/academics/thesis-guidelines.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "setup": true,
+      "default": "doctoral",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "masters"
+        }
+      }
+    },
+    "layout": {
+      "type": "string",
+      "setup": true,
+      "default": "numbered",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "options": [
+        "numbered",
+        "apa"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "常规编号",
+          "en": "numbered"
+        },
+        "apa": {
+          "zh": "学院 APA",
+          "en": "apa"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true,
+      "description": "Enter the college name without the prefix “College of”, which is added automatically."
+    },
+    "prior-degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已获学位",
+        "en": "Prior degree"
+      },
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "dedication": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "献词",
+        "en": "Dedication"
+      }
+    },
+    "preface": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      }
+    },
+    "vita": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者简介",
+        "en": "Vita"
+      }
+    },
+    "references-title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "书目标题",
+        "en": "References title"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "prior-degree",
+      "dedication",
+      "vita"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

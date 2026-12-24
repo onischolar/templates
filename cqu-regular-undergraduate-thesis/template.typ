@@ -108,12 +108,17 @@
   show table:set text(font:face,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
   show figure.where(kind:table):fg=>{
+    let token=("cqu-table-start",fg.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table:it=>{
       let hd=it.children.at(0,default:none)
       if hd==none or hd.func()!=table.header or it.children.any(x=>x.func()==table.hline){it}
       else{
-        let r=table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
-          c([续表 #numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))],n:10.5pt)
+        let r=table.cell(colspan:hd.children.len(),inset:0pt,context {
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page() and fg.numbering!=none{
+            c([续表 #numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))],n:10.5pt);v(4pt)
+          }
         })
         table(columns:it.columns,inset:it.inset,align:it.align,table.header(r,table.hline(stroke:1pt),..hd.children,table.hline(stroke:.65pt)),
           ..it.children.slice(1),table.hline(stroke:1pt))
@@ -139,14 +144,20 @@
     for (i,k) in st.enumerate(){if i>0{odd()};render(body.slice(k,st.at(i+1,default:body.len())),i+1)}
   }
   let sec(t,x)={next();heading(t,numbering:none);x}
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{sec([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:6.5pt,entry-spacing:6.5pt))}
+  if slots.bibliography not in (none,[]){sec([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:6.5pt,entry-spacing:6.5pt))}
   if "appendix" in slots{
     let xs=items(slots.appendix);let st=starts(xs)
     if st.len()==0{sec([附录 A],render(xs,1,ap:true))}
     else{for (i,j) in st.enumerate(){
       let sub(x)=if chap(x){heading([附录#numbering("A",i+1)：#x.body],numbering:none)}
         else if x.func()==heading{heading(x.body,level:x.depth,outlined:false,numbering:none)}else{x}
-      let k=if i==0{0}else{j};next();render(xs.slice(k,st.at(i+1,default:xs.len())).map(sub),i+1,ap:true)
+      let a=xs.slice(j,st.at(i+1,default:xs.len()))
+      let prefix=if i==0 and j>0{xs.slice(0,j)}else{()}
+      let anchor=prefix.last(default:none)
+      let anchored=anchor!=none and anchor.func()==(context {}).func()
+      let rest=if anchored{prefix.slice(0,-1)}else{prefix}
+      let nodes=(if anchored{(anchor,)}else{()})+(a.first(),)+rest+a.slice(1)
+      next();render(nodes.map(sub),i+1,ap:true)
     }}
   }
   if not b and "acknowledgements" in slots{sec([致　谢],slots.acknowledgements)}

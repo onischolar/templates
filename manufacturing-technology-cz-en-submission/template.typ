@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -76,9 +76,9 @@
   if yes(get("acknowledgements")){emph(strong(get("acknowledgements")))}
   if yes(get("funding")){emph(strong(get("funding")))}
  }
- if slots.bib_entries.len()>0{
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
   head([References])
-  oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.65pt,entry-spacing:7.65pt)
+  (slots.at("bib_manual", default: none));oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.65pt,entry-spacing:7.65pt)
  }
  if yes(get("appendix")){
   if get("appendix_labels_provided")!=true{head([Appendix])}

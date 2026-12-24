@@ -147,13 +147,16 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:table): f=>{
+  show figure.where(kind:table): f=>context{
+    let token=("nuist-table-start",f.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular")
+        let repeat=table.cell(colspan:n,inset:0pt,context{
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page() and f.caption!=none and f.numbering!=none{cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular");v(4pt)}
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1pt))
@@ -172,13 +175,19 @@
   }
   let series(xs,app:false)={
     let n=0
-    for x in xs{
+    let k=if app{xs.position(root)}else{none}
+    let prefix=if k!=none and k>0{xs.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
+    for x in (if k!=none{xs.slice(k)}else{xs}){
       if root(x){
         new();reset();n+=1
         if app{
           let h=heading([附录 #n　#x.body],numbering:none)
           let l=x.at("label",default:none)
           if l==none{h}else{[#h#l]}
+          if n==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set figure(numbering:i=>[附1-#i]);set math.equation(numbering:i=>[（附1-#i）]);q}}
         }else{x}
       }else{
         let k=calc.max(n,1)
@@ -195,7 +204,7 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},app:true)
+    series(if xs.any(root){xs}else{(heading(depth:1,[]),)+xs},app:true)
   }
   if "index" in slots{sec([索　引],slots.index)}
   if "publications" in slots or "achievements-blind" in slots{

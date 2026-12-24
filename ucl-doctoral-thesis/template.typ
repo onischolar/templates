@@ -8,6 +8,8 @@
 }
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+
+  // Put the lower rule on the header row so it repeats with the header.
   let named = not meta.is_blind
   let names = if named { meta.authors.map(a => a.name) } else { () }
   let degree = meta.at("degree", default: "")
@@ -24,8 +26,8 @@
   set page(paper: "a4", binding: left, margin: if meta.twoside {
     (inside: 40mm, outside: 20mm, y: 20mm)
   } else { (left: 40mm, right: 20mm, y: 20mm) }, numbering: "1", number-align: center + bottom,
-    footer-descent: 0pt)
-  set text(font: latin-sans + zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
+    footer-descent: 10pt)
+  set text(font: latin-sans.slice(0, 3) + zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
   let lead = if meta.at("double_spacing", default: false) { 12pt } else { 6pt }
   set par(leading: lead, spacing: calc.max(lead, 9pt))
   show quote.where(block: true): set par(leading: 0pt)

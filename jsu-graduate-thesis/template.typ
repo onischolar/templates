@@ -10,7 +10,7 @@
   let campus=[江苏大学]
   let fixed=[#campus#degree#[]学位论文]
   let margin=(left:25mm,top:25mm,right:20mm,bottom:20mm)
-  let hfont=(..latin-serif,..zh-sans)
+  let hfont=zh-strong
   set document(title:meta.title,author:names)
   set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
@@ -99,7 +99,7 @@
   pagebreak(weak:true)
   set page(footer:foot("1"))
   counter(page).update(1)
-  show figure.caption:set text(font:(..latin-serif,..zh-kai),size:10.5pt)
+  show figure.caption:set text(font:zh-kai,size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show figure.caption:set align(center)
   show figure.where(kind:table):set figure.caption(position:top)
@@ -111,7 +111,7 @@
       let a=t.children.at(0,default:none)
       if a!=none and a.func()==table.header and not t.children.any(k=>k.func()==table.hline){
         let cont=table.cell(colspan:a.children.len(),inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          align(center,[表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）])
+          block(inset:(bottom:5pt),align(center,[表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）]))
         })
         table(columns:t.columns,table.header(cont,table.hline(stroke:1pt),..a.children,table.hline(stroke:.55pt)),..t.children.slice(1),table.hline(stroke:1pt))
       }else{t}
@@ -122,7 +122,7 @@
     set heading(numbering:if appendix{
       (..nums)=>{let a=nums.pos();if a.len()==1{[附录 #numbering("A",a.first())]}else{numbering("A.1",..a)}}
     }else{"1.1"})
-    let num(k,n)=if k==0{str(n)}else if appendix{numbering("A",k)+str(n)}else{str(k)+"."+str(n)}
+    let num(k,n)=if appendix{numbering("A",calc.max(1,k))+str(n)}else if k==0{str(n)}else{str(k)+"."+str(n)}
     let render(nodes,k)={
       show figure.where(kind:image):set figure(supplement:[图],numbering:n=>num(k,n))
       show figure.where(kind:table):set figure(supplement:[表],numbering:n=>num(k,n))
@@ -144,7 +144,7 @@
     render(pending,k)
   }
   content(slots.body)
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:6pt,hanging-indent:2em))
   }
   if not blind and "acknowledgements" in slots{sec([致谢],slots.acknowledgements)}
@@ -153,8 +153,17 @@
     pagebreak(weak:true)
     let app=slots.appendix
     let children=if app.func()==[].func(){app.children}else{(app,)}
-    if not children.any(n=>n.func()==heading and n.at("depth",default:1)==1){heading([附录 A],numbering:none)}
+    let root(n)=n.func()==heading and n.at("depth",default:1)==1
+    let first=children.position(root)
     counter(heading).update(0)
-    content(app,appendix:true)
+    if first==none{
+      heading([附录 A],numbering:none)
+      counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+      content(app,appendix:true)
+    }else{
+      let intro=children.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      content(((children.at(first),)+intro+children.slice(first+1)).join(),appendix:true)
+    }
   }
 }

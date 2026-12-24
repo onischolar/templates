@@ -170,7 +170,7 @@
       let row=t.children.at(0,default:none)
       if row!=none and row.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let r=table.cell(colspan:row.children.len(),inset:0pt,context if here().page() > f.location().page() and f.caption!=none{
-          cen([表 #number(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:10.5pt,f:face,w:"regular")
+          block(width:100%,inset:(bottom:5pt),cen([表 #number(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:10.5pt,f:face,w:"regular"))
         })
         table(columns:t.columns,table.header(r,table.hline(stroke:1.5pt),..row.children,table.hline(stroke:.6pt)),
           ..t.children.slice(1),table.hline(stroke:1.5pt))
@@ -210,8 +210,15 @@
     {
       counter(heading).update(0)
       set heading(numbering:(..n)=>if n.pos().len()==1{[附录 #n.pos().first()]}else{n.pos().map(str).join(".")})
-      if not kids(slots.appendix).any(h=>h.func()==heading and h.depth==1){title([附录 1])}
-      slots.appendix
+      let xs=kids(slots.appendix)
+      let root(h)=h.func()==heading and h.at("depth",default:h.at("level",default:1))==1
+      let k=xs.position(root)
+      if k==none{title([附录 1]);xs.join()}
+      else if k>0{
+        let pre=xs.slice(0,k)
+
+        ((xs.at(k),)+pre+xs.slice(k+1)).join()
+      }else{xs.join()}
     }
   }
   if not meta.is_blind and "acknowledgements" in slots{new();title([致谢]);slots.acknowledgements}

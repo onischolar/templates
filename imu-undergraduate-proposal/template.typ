@@ -19,7 +19,7 @@
   show heading: set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show figure.where(kind:table): set figure.caption(position:top)
   show figure.caption: set par(first-line-indent:0pt)
-  let bib=if slots.at("bib_entries",default:()).len()>0 {
+  let bib=if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     render-bib(slots.bibliography,size:11pt,leading:5pt,entry-spacing:5pt)
   } else {none}
   align(center,text(size:16pt,weight:"bold")[内蒙古大学本科毕业论文（设计）开题报告记录单])

@@ -204,7 +204,8 @@
     br()
     let ap=s("appendix")
     let nodes=if ap.func()==[].func(){ap.children}else{(ap,)}
-    let named=nodes.any(x=>x.func()==heading and x.depth==1)
+    let first=nodes.position(x=>x.func()==heading and x.at("depth",default:1)==1)
+    let named=first!=none
     if named{
       counter(heading).update(0)
       let appnum(..v)={
@@ -217,7 +218,11 @@
         br()
         phase([#mark(it.location(),opos)#prefix(it)#linebreak()#it.body])
       }
-      ap
+      let lead=nodes.slice(0,first)
+      if lead.len()>0 and repr(lead.last().func())=="context"{lead.pop()}
+      nodes.at(first)
+      lead.join()
+      nodes.slice(first+1).join()
     }else{
       heading(numbering:none,[附录 A])
       if has(m("appendix_title")){phase(m("appendix_title"),z:14pt)}

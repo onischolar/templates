@@ -21,7 +21,7 @@
     set par(leading:if double {9pt} else {2.8pt},spacing:if double {9pt} else {2.8pt},first-line-indent:0pt)
     pad(left:12pt,right:60pt,[#strong(lbl)#linebreak()#txt])
   })
-  let zip(a)=a.affiliation.split("; ").filter(v=>v!="")
+  let zip(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(t=>t!="").dedup()
   let affs=authors.map(zip).flatten().dedup()
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:(x:m,top:y,bottom:bottom),
@@ -66,6 +66,16 @@
     else {it}
   }
   show figure.where(kind:table): set figure.caption(position:top)
+  show figure.where(kind:table):f=>{
+   let t=if f.body.func()==table{f.body}else if f.body.func()==[].func(){f.body.children.find(x=>x.func()==table)}else{none}
+   if f.placement!=none or (t!=none and t.children.len()<=1+t.columns.len()*3){f}else{
+     block(width:100%,breakable:true,{
+       if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+       show block:set block(breakable:true)
+       f.body
+     })
+   }
+ }
   show figure.caption: set text(size:8pt)
   show figure.caption: set par(leading:3.6pt,spacing:0pt,first-line-indent:0pt,justify:false)
   show figure.caption: it=>context {
@@ -77,7 +87,7 @@
       layout(sz=>align(if measure(box(cap)).width <= sz.width {center} else {left},cap))
     }
   }
-  set table(inset:(x:4pt,y:2.5pt),stroke:(_,y)=>(top:if y<=1 {0.5pt}))
+  set table(inset:(x:4pt,y:2.5pt),stroke:(_,y)=>(top:if y==0 {.5pt}else{none},bottom:if y==0{.5pt}else{none}))
   show table: set text(size:8pt)
   show table: set par(leading:2.6pt,spacing:0pt,first-line-indent:0pt)
   show table: it=>context {

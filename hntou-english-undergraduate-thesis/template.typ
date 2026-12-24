@@ -4,7 +4,7 @@
   show:oni-academic-defaults
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
-  let g(k,d:"")=meta.at(k,default:d)
+  let g(k,d:"")={let v=meta.at(k,default:d);if v==none{d}else{v}}
   let fld(k)=if blind{""}else{g(k)}
   let x(k)=slots.at(k,default:[])
   let zhtitle=g("title_zh",d:meta.title)
@@ -50,17 +50,20 @@
   show table:set text(size:10.5pt,font:face)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show tt:f=>{
-    show table:t=>{
-      let h=t.children.at(0,default:none)
+    let t=allnodes(f.body).first(default:none)
+    if t!=none and t.func()==table{
+      let h=t.children.first(default:none)
       if h!=none and h.func()==table.header and not t.children.any(a=>a.func()==table.hline){
-        table(columns:t.columns,align:t.align,stroke:none,inset:(x:3pt,y:4pt),
-          table.header(table.hline(stroke:1pt),..h.children,table.hline(stroke:.7pt)),..t.children.slice(1),table.hline(stroke:1pt))
-      }else{t}
-    }
-    f
+        let n=t.columns.len()
+        let rows=calc.ceil(t.children.slice(1).map(c=>if c.func()==table.cell{c.at("colspan",default:1)}else{1}).sum(default:0)/n)
+        set table(inset:(x:3pt,y:4pt),stroke:(_,y)=>(top:if y==0{1pt},bottom:if y==0{.7pt}else if y==rows{1pt}))
+        f
+      }else{f}
+    }else{f}
   }
   set footnote(numbering:"①")
   show footnote.entry:set text(size:9pt,font:face)
+  show footnote.entry:it=>pad(bottom:12pt,it)
   let cohort=g("cohort",d:"2027")
   v(12pt)
   centered([海南热带海洋学院],42pt,f:ss,w:"bold")
@@ -79,7 +82,6 @@
       ..(coverrow([学　　院：],fld("school")),coverrow([专　　业：],fld("major")),
       coverrow([姓　　名：],names.join("、")),coverrow([班　　级：],fld("student_class")),
       coverrow([学　　号：],fld("student_id")),coverrow([指导教师：],[#fld("advisor") #if fld("advisor_title")!=""{[(#fld("advisor_title"))]}]),
-      ..(if fld("second_advisor")!=""{(coverrow([], [#fld("second_advisor") #if fld("second_title")!=""{[(#fld("second_title"))]}]),)}else{()}),
       coverrow([评定成绩：],fld("grade"))).flatten())
   }))
   v(1.7fr)
@@ -116,23 +118,37 @@
     }))
     mb()
   }
-  v(97pt)
+  let length(x)=if x==none{0}else{str(x).len()}
+  let compact = (length(names.join("、"))>45 or length(fld("advisor"))>24 or length(fld("advisor_title"))>18 or length(fld("student_id"))>14 or length(fld("school"))>40 or length(fld("major"))>40 or length(zhtitle)>120)
+  v(if compact{30pt}else{97pt})
   centered([#cohort 届本科生毕业论文（设计）],22pt,f:ss,w:"bold")
-  v(60pt)
+  v(if compact{22pt}else{60pt})
   centered(zhtitle,22pt,f:ss,w:"bold")
-  v(55pt)
-  align(center,block(width:79%,{
+  v(if compact{20pt}else{55pt})
+  align(center,block(width:if compact{92%}else{79%},{
     set text(size:15pt,weight:"bold")
     set par(first-line-indent:0pt)
-    grid(columns:(122pt,78pt,1fr),inset:(x:5pt,y:6.4pt),
-      [学　　　院：],grid.cell(colspan:2,fld("school")),
-      [专　　　业：],grid.cell(colspan:2,fld("major")),
-      [学 生 姓 名：],grid.cell(colspan:2,names.join("、")),
-      [班　　　级：],fld("student_class"),[学号 #fld("student_id")],
-      [指导教师姓名：],fld("advisor"),[职称 #fld("advisor_title")],
-      ..(if fld("second_advisor")!=""{([],fld("second_advisor"),[职称 #fld("second_title")])}else{()}),
-      [提 交 日 期：],grid.cell(colspan:2,if fld("date")==""{[年　月　日]}else{fld("date")}),
-    )
+    if compact{
+      grid(columns:(122pt,1fr),align:left+top,inset:(x:5pt,y:4pt),
+        [学　　　院：],fld("school"),
+        [专　　　业：],fld("major"),
+        [学 生 姓 名：],names.join("、"),
+        [班　　　级：],fld("student_class"),
+        [学　　　号：],fld("student_id"),
+        [指导教师姓名：],fld("advisor"),
+        [职　　　称：],fld("advisor_title"),
+        [提 交 日 期：],if fld("date")==""{[年　月　日]}else{fld("date")},
+      )
+    }else{
+      grid(columns:(122pt,78pt,1fr),align:left+top,inset:(x:5pt,y:6.4pt),
+        [学　　　院：],grid.cell(colspan:2,fld("school")),
+        [专　　　业：],grid.cell(colspan:2,fld("major")),
+        [学 生 姓 名：],grid.cell(colspan:2,names.join("、")),
+        [班　　　级：],fld("student_class"),[学号 #fld("student_id")],
+        [指导教师姓名：],fld("advisor"),[职称 #fld("advisor_title")],
+        [提 交 日 期：],grid.cell(colspan:2,if fld("date")==""{[年　月　日]}else{fld("date")}),
+      )
+    }
   }))
   v(1fr)
   centered(if fld("date")==""{[年　月]}else{fld("date")},15pt)
@@ -199,6 +215,12 @@
   if "appendix" in slots{
     let i=0
     let nodes=allnodes(x("appendix"))
+    let first=nodes.position(root)
+    if first!=none and first>0{
+      let intro=nodes.slice(0,first)
+      let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()}
+      nodes=anchor+(nodes.at(first),)+intro+nodes.slice(first+1)
+    }
     if not nodes.any(root){i+=1;tail([Appendix #i])}
     for a in nodes{if root(a){i+=1;tail([Appendix #i　#a.body])}else{a}}
   }

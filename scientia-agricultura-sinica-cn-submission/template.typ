@@ -8,15 +8,17 @@
   let get(k)=meta.at(k,default:"")
   let plain(c)=block(breakable:true,{set par(first-line-indent:0pt);c})
   let tag(k,c)=plain([#strong(k)#c])
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(x=>x!="").dedup()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup()
+  let units=authors.map(units-of).flatten().dedup()
+  let unit-line(u,en)=if not en{u}else{authors.map(a=>a.at("affiliation_list",default:())).flatten().filter(x=>x.at("name",default:"")==u).map(x=>x.at("name_en",default:"")).filter(x=>x!=none and x!="").at(0,default:"")}
   let people(en:false)={
     let name=if en {"name_en"}else{"name"}
     let field=if en {"affiliation_en"}else{"affiliation"}
     let group=authors.filter(a=>a.at(name,default:"")!="")
     if group.len()>0{
       align(center,plain(group.map(a=>{
-        let idx=units.position(x=>x==a.at("affiliation",default:""))
-        let shared=if units.len()>1 and idx!=none {super(str(idx+1))}else{[]}
+        let idx=units-of(a).map(u=>str(units.position(x=>x==u)+1)).join(",")
+        let shared=if units.len()>1 and idx!="" {super(idx)}else{[]}
         let mark=if a.at("corresponding",default:false)==true {super(text("*"))}else{[]}
         let who=a.at(name)
         let parts=who.split(" ")
@@ -26,8 +28,8 @@
         [#formatted#shared#mark]
       }).join(if en {", "}else{"，"})))
       let lines=units.enumerate().map(((i,u))=>{
-        let a=group.find(at=>at.at("affiliation",default:"")==u and at.at(field,default:"")!="")
-        if a!=none {[#if units.len()>1 {str(i+1)+". "}#a.at(field)]}
+        let line=unit-line(u,en)
+        if line!="" {[#if units.len()>1 {str(i+1)+". "}#line]}
       }).filter(x=>x!=none)
       if lines.len()>0 {align(center,plain(lines.join(if en {"; "}else{"；"})))}
     }

@@ -59,7 +59,7 @@
   {
    set par(leading:19.2pt,spacing:19.2pt)
    room(248pt,362pt,s("body"))
-   if slots.bib_entries.len()>0{render-bib(slots.bibliography)}
+   if (slots.at("bibliography",default:none) not in (none,[],[ ])){render-bib(slots.bibliography)}
   })
  pagebreak(weak:true)
  v(31.7pt)

@@ -167,7 +167,7 @@
         let cols=hdr.children.len()
         let cont=table.cell(colspan:cols,inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none{
           center-row([表 #n（续）#h(1em)#fg.caption.body],n:10.5pt,f:face,w:"regular")
-          if unit!=""{align(right,fmt(unit,n:10.5pt))}
+          if unit!=""{align(right,fmt(unit,n:10.5pt))};v(5pt,weak:false)
         })
         table(columns:(1fr,)*cols,table.header(cont,table.hline(stroke:1.5pt),..hdr.children,table.hline(stroke:1pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -205,7 +205,7 @@
       for (i,k) in ax.enumerate(){
         blank-page()
         let n=numbering("A",i + 1)
-        sec([附录#n#h(1em)#xs.at(k).body]);render(xs.slice(k + 1,ax.at(i + 1,default:xs.len())),n,app:true)
+        let prefix=if i==0{xs.slice(0,k)}else{()};if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()};sec([附录#n#h(1em)#xs.at(k).body]);render(prefix+xs.slice(k + 1,ax.at(i + 1,default:xs.len())),n,app:true)
       }
     }
   }

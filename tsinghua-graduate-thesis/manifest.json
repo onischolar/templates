@@ -21,8 +21,7 @@
       "label": {
         "zh": "英文题名",
         "en": "English title"
-      },
-      "setup": true
+      }
     },
     "school": {
       "type": "string",
@@ -53,8 +52,7 @@
       "label": {
         "zh": "英文学位名称",
         "en": "English degree name"
-      },
-      "setup": true
+      }
     },
     "supervisor": {
       "type": "string",
@@ -77,29 +75,31 @@
       "label": {
         "zh": "英文成文日期",
         "en": "English date"
-      },
-      "setup": true
+      }
     },
     "doctoral": {
       "type": "boolean",
       "label": {
         "zh": "博士学位；不选为硕士",
         "en": "Doctoral dissertation (unchecked for master)"
-      }
+      },
+      "setup": true
     },
     "professional": {
       "type": "boolean",
       "label": {
         "zh": "专业学位；不选为学术学位",
         "en": "Professional degree (unchecked for academic)"
-      }
+      },
+      "setup": true
     },
     "arts_master": {
       "type": "boolean",
       "label": {
-        "zh": "文学类学术硕士（英文 Master of Arts），仅硕士学术学位适用",
-        "en": "Academic Master of Arts (master degree only)"
-      }
+        "zh": "文学类学术硕士",
+        "en": "Academic Master of Arts"
+      },
+      "description": "文学类学术硕士（英文 Master of Arts），仅硕士学术学位适用"
     },
     "supervisor_en": {
       "type": "string",
@@ -111,51 +111,59 @@
     "joint_supervisor": {
       "type": "string",
       "label": {
-        "zh": "已备案的副导师或联合导师姓名及职称",
-        "en": "Approved associate or joint supervisor name and title"
-      }
+        "zh": "联合导师",
+        "en": "Joint supervisor"
+      },
+      "description": "已备案的副导师或联合导师姓名及职称"
     },
     "joint_supervisor_en": {
       "type": "string",
       "label": {
-        "zh": "已备案的副导师或联合导师英文姓名及职称",
-        "en": "Approved associate or joint supervisor name and title in English"
-      }
+        "zh": "英文联合导师",
+        "en": "Joint supervisor en"
+      },
+      "description": "已备案的副导师或联合导师英文姓名及职称"
     },
     "joint_role": {
       "type": "string",
       "label": {
-        "zh": "副指导教师或联合指导教师的正式称谓",
-        "en": "Approved associate or joint supervisor designation"
-      }
+        "zh": "联合导师称谓",
+        "en": "Joint role"
+      },
+      "description": "副指导教师或联合指导教师的正式称谓"
     },
     "authorization_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校正式授权声明 PDF 附件文件名（使用已签件时填写）",
-        "en": "Filename of the official authorization PDF, signed when applicable"
-      }
+        "zh": "授权声明PDF",
+        "en": "Authorization PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "学校正式授权声明 PDF 附件（使用已签件时填写）"
     },
     "team": {
       "type": "string",
       "label": {
-        "zh": "指导小组名单，每行 姓名｜职称｜单位",
-        "en": "Advisory group, one name｜title｜institution per line"
-      }
+        "zh": "指导小组",
+        "en": "Team"
+      },
+      "description": "名单，每行 姓名｜职称｜单位"
     },
     "reviewers": {
       "type": "string",
       "label": {
-        "zh": "公开评阅人，每行 姓名｜职称｜单位；全隐名时留空",
-        "en": "Public reviewers, one name｜title｜institution per line; omit when none"
-      }
+        "zh": "公开评阅人",
+        "en": "Reviewers"
+      },
+      "description": "每行 姓名｜职称｜单位；全隐名时留空"
     },
     "committee": {
       "type": "string",
       "label": {
-        "zh": "答辩委员会名单，每行 角色｜姓名｜职称｜单位",
-        "en": "Defense committee, one role｜name｜title｜institution per line"
-      }
+        "zh": "答辩委员会",
+        "en": "Committee"
+      },
+      "description": "名单，每行 角色｜姓名｜职称｜单位"
     },
     "list_of_figures": {
       "type": "boolean",
@@ -174,23 +182,28 @@
     "blind_cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "院系要求的匿名封面 PDF 附件文件名；没有指定封面可留空",
-        "en": "Filename of the institution-approved blind cover PDF, if required"
-      }
+        "zh": "匿名封面PDF",
+        "en": "Blind cover PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "院系要求的匿名封面 PDF 附件；没有指定封面可留空"
     },
     "blind_hide_supervisor_explicit": {
       "type": "boolean",
       "label": {
-        "zh": "按院系通知，在隐名稿封面用“导师隐名”标示；无要求时不选",
-        "en": "Print the approved supervisor-anonymity marker if required by the department"
-      }
+        "zh": "隐名导师标示",
+        "en": "Blind hide supervisor explicit"
+      },
+      "description": "按院系通知，在隐名稿封面用“导师隐名”标示；无要求时不选"
     },
     "declaration_pdf": {
       "type": "string",
       "label": {
-        "zh": "已亲笔签署的正式声明 PDF 文件名，保留原件；仅需签名页时不要重复提供",
-        "en": "Filename of the official hand-signed declaration PDF"
-      }
+        "zh": "声明PDF",
+        "en": "Declaration PDF"
+      },
+      "description": "已亲笔签署的正式声明 PDF，保留原件；仅需签名页时不要重复提供",
+      "kind": "asset-pdf"
     },
     "secret_level": {
       "type": "string",

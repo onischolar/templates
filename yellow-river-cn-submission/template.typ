@@ -50,6 +50,16 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table):f=>{
+   let t=if f.body.func()==table{f.body}else if f.body.func()==[].func(){f.body.children.find(x=>x.func()==table)}else{none}
+   if f.placement!=none or (t!=none and t.children.len()<=1+t.columns.len()*3){f}else{
+     block(width:100%,breakable:true,{
+       if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+       show block:set block(breakable:true)
+       f.body
+     })
+   }
+ }
  set figure.caption(separator:h(1em))
  show figure.caption:set text(font:zh-sans,size:9pt,top-edge:9pt,bottom-edge:0pt,weight:"bold")
  show figure.caption:set align(center)
@@ -69,7 +79,7 @@
      if fs.len()>0{
       let f=fs.last()
       let k=counter(figure.where(kind:table)).at(f.location()).first()
-      align(center,black([表#k（续）]))
+      pad(bottom:3pt,align(center,black([表#k（续）])))
      }
     }
    }
@@ -106,10 +116,10 @@
  s("body")
  if ok(s("appendix")){block(sticky:true,above:7.8pt,black([附录],z:12pt));s("appendix")}
  if not meta.is_blind and ok(s("acknowledgements")){row([致谢：],s("acknowledgements"),font:kai)}
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   block(sticky:true,above:7.8pt,below:7.8pt,black([参考文献],z:12pt))
   set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:14pt,leading:6.6pt,entry-spacing:6.6pt)
+  { {set par(first-line-indent:0pt,leading:6.6pt,spacing:6.6pt,hanging-indent:14pt);slots.at("bib_manual",default:none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:14pt,leading:6.6pt,entry-spacing:6.6pt)}}
  }
  if not meta.is_blind{
   let first=people.at(0,default:none)

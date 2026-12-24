@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": latin-serif, zh-serif, zh-sans
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": latin-serif, zh-serif, zh-sans
 #let oni-template(meta: (:), slots: (:)) = {
   let f(k,d:"")=meta.at(k,default:d)
   let sn(k)=slots.at(k,default:[])
@@ -98,7 +103,7 @@
   let pagetitle(c,font:eng)=block(width:100%,above:12pt,below:12pt,sticky:true,mid(t(c,size:16pt,font:font,weight:"bold")))
   set page(header-ascent:5pt,
     header:block(width:100%)[#mid(t([河南师范大学本科毕业论文],size:10.5pt,font:z))#v(4pt)#line(length:100%,stroke:.5pt)],
-    footer-descent:1pt,footer:context{mid(t(fol(here()),size:9pt))})
+    footer-descent:21pt,footer:context{mid(t(fol(here()),size:9pt))})
   mark(ids)
   let ca=<htu-cn-abstract>
   let ea=<htu-en-abstract>
@@ -132,18 +137,21 @@
   let tocrow(loc,c,level:1)=link(loc,block(width:100%,inset:(left:if level==1{0pt}else if level==2{24pt}else{24pt+15mm}),
     no([#if level==1 {strong(c)} else {c} #box(width:1fr,repeat([.])) #if level==1 {strong(fol(loc))} else {fol(loc)}])))
   let fats=selector(figure.where(kind:table)).or(figure.where(kind:image))
-  pagetitle([Table of Contents])
   context {
     let i=query(ca).at(0,default:none);let j=query(ea).at(0,default:none)
-    if i!=none {tocrow(i.location(),t([摘要],font:sans))}
-    if j!=none {tocrow(j.location(),[Abstract])}
-    if query(fats).len()>0 {
-      let k=query(tabs).at(0,default:none)
-      if k!=none {tocrow(k.location(),[List of Tables and Figures])}
+    let headings=query(heading).filter(h=>h.outlined and h.level<=3)
+    if i!=none or j!=none or query(fats).len()>0 or headings.len()>0 {
+      pagetitle([Table of Contents])
+      if i!=none {tocrow(i.location(),t([摘要],font:sans))}
+      if j!=none {tocrow(j.location(),[Abstract])}
+      if query(fats).len()>0 {
+        let k=query(tabs).at(0,default:none)
+        if k!=none {tocrow(k.location(),[List of Tables and Figures])}
+      }
+      for h in headings {tocrow(h.location(),headtext(h),level:h.level)}
+      br()
     }
-    for h in query(heading).filter(h=>h.outlined and h.level<=3) {tocrow(h.location(),headtext(h),level:h.level)}
   }
-  br()
   context {
     if query(fats).len()>0 {
       mark(tabs);pagetitle([List of Tables and Figures])
@@ -168,28 +176,30 @@
   }
   show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none {link(r.element.location(),r.element.body)}else{r}
 
-  set table(stroke:none,inset:4pt)
-  show table:tb=>{
-    let kids=tb.children
-    if kids.len()==0 or kids.any(x=>x.func()==table.hline or x.func()==table.vline) {tb} else {
-      let fs=tb.fields()
-      let _=fs.remove("children")
-      let hd=kids.first()
-      if hd.func()==table.header {
-        table(..fs,table.header(repeat:hd.at("repeat",default:true),table.hline(stroke:.75pt),..hd.children,table.hline(stroke:.45pt)),..kids.slice(1),table.hline(stroke:.75pt))
-      } else {table(..fs,table.hline(stroke:.75pt),..kids,table.hline(stroke:.75pt))}
+  set table(stroke:(_,y)=>(top:if y==0{.75pt}else{none},bottom:if y==0{.45pt}else{none}),inset:4pt)
+  show figure.where(kind:table):f=>{
+    let t=f.body.at("children",default:(f.body,)).find(v=>v.func()==table)
+    if t==none{f}else{
+      let n=t.columns.len()
+      let h=t.children.first(default:none)
+      let has-head=h!=none and h.func()==table.header
+      let nodes=if has-head{h.children+t.children.slice(1)}else{t.children}
+      let count=nodes.filter(x=>x.func()!=table.hline and x.func()!=table.vline).map(x=>x.at("colspan",default:1)).sum(default:0)
+      let rows=calc.ceil(count/n)
+      set table(stroke:(_,y)=>(top:if y==0{.75pt}else{none},bottom:if y==rows - 1{.75pt}else if has-head and y==0{.45pt}else{none}))
+      f
     }
   }
   show table:set par(first-line-indent:0pt,justify:false)
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.caption:cp=>mid(t([#cp.supplement#if cp.numbering!=none {[ #cp.counter.display(cp.numbering)]} #cp.body],size:10.5pt,weight:"bold"))
+  show figure.caption:cp=>block(sticky:cp.kind==table,width:100%,mid(t([#cp.supplement#if cp.numbering!=none {[ #cp.counter.display(cp.numbering)]} #cp.body],size:10.5pt,weight:"bold")))
   sn("body")
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     br()
     heading(level:1,numbering:none,[References])
     let left=slots.bib_entries.filter(e=>e.at("lang",default:"en")!="zh")
     let right=slots.bib_entries.filter(e=>e.at("lang",default:"en")=="zh")
-    oni-bib-default(entries:left.sorted(key:e=>e.at("order",default:e.index))+right.sorted(key:e=>e.at("order",default:e.index)),
+    manual-and-structured-bib(slots,entries:left.sorted(key:e=>e.at("order",default:e.index))+right.sorted(key:e=>e.at("order",default:e.index)),
       mode:"hanging",hanging-indent:14pt,leading:8.8pt,entry-spacing:8.8pt)
   }
   if not blind and seen(sn("acknowledgements")) {

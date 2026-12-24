@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -90,9 +91,9 @@
       disclosures()
    }else{disclosures(blind:true)}
    let bib=slots.at("bib_entries",default:())
-   if bib.len()>0{
+   if slots.at("bibliography",default:none) not in (none,[],[ ]) {
       back([References])
-      oni-bib-default(mode:"grid",entries:bib,hanging-indent:18pt,leading:15.6pt,entry-spacing:0pt)
+      {render-bib((slots.at("bib_manual", default: none)),hanging-indent:18pt,leading:15.6pt,entry-spacing:0pt);if bib.len()>0{oni-bib-default(mode:"grid",entries:bib,hanging-indent:18pt,leading:15.6pt,entry-spacing:0pt)}}
    }
    if ok(s("appendix")){pagebreak(weak:true);back([Appendix]);s("appendix")}
  }

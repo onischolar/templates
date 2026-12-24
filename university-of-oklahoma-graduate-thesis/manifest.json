@@ -1,0 +1,102 @@
+{
+  "id": "university-of-oklahoma-graduate-thesis",
+  "name": {
+    "zh": "俄克拉荷马大学硕博学位论文",
+    "en": "University of Oklahoma Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于俄克拉荷马大学诺曼校区硕士和博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "Unofficial template by OniScholar for master's theses and doctoral dissertations at the University of Oklahoma."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Oklahoma Graduate College Thesis/Dissertation Instruction Packet, October 2026",
+    "url": "https://www.ou.edu/content/dam/gradcollege/docs/gc-thesis-dissertation-instruction-packet.pdf"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "default": "doctoral",
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master's"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "academic-unit": {
+      "type": "string",
+      "label": {
+        "zh": "学术单位",
+        "en": "Academic unit"
+      },
+      "setup": true
+    },
+    "degree-year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "setup": true
+    },
+    "committee-chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter names in the university-approved order, separated by semicolons."
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "dedication",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee-chair",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

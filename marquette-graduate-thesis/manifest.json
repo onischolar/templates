@@ -1,0 +1,103 @@
+{
+  "id": "marquette-graduate-thesis",
+  "name": {
+    "zh": "马凯特大学学位论文",
+    "en": "Marquette University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于马凯特大学硕士及博士学位论文，由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for Marquette University master’s theses and doctoral dissertations."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Marquette Graduate School thesis and dissertation directives, current listed forms",
+    "url": "https://www.marquette.edu/grad/forms.php"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "master"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "setup": true
+    },
+    "master-degree": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学位",
+        "en": "Master’s degree"
+      },
+      "default": "Master of Science",
+      "options": [
+        "Master of Science",
+        "Master of Arts"
+      ],
+      "optionLabels": {
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        }
+      },
+      "setup": true
+    },
+    "credentials": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Previous degrees"
+      },
+      "setup": true
+    },
+    "graduation-date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Enter May, August, or December followed by the official graduation year.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "credentials"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

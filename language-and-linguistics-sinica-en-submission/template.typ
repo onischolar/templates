@@ -93,7 +93,7 @@
       get("abbreviations")
     }
     if "appendix" in slots {slots.appendix}
-    if "bibliography" in slots and slots.bib_entries.len()>0 {
+    if "bibliography" in slots and (slots.at("bibliography",default:none) not in (none,[],[ ])) {
       tag("References")
       slots.bibliography
     }

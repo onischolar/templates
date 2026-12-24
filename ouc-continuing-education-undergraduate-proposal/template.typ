@@ -45,7 +45,7 @@
   frame(if structured {s("rationale")} else {s("body")},min:if structured {115mm} else {0mm})
   head([二、文献综述])
   frame({if s("literature")!=none {s("literature")}
-    if slots.at("bib_entries",default:()).len()>0 {
+    if slots.at("bibliography",default:none) not in (none,[]) {
       parbreak();render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt)
     }
   },min:if structured {92mm} else {0mm})

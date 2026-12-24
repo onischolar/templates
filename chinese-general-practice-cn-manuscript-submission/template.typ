@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   let blind=meta.is_blind
   let review=meta.at("manuscript_kind",default:"")=="review"
@@ -7,7 +12,7 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let cn=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   let plain(c,fs:10.5pt,pitch:15pt,font:cn,weight:"regular",style:"normal",edge:left,hang:0pt)=if c not in ([],none,""){
     block(width:100%,{
       set text(font:font,size:fs,weight:weight,style:style,top-edge:1em,bottom-edge:0pt)
@@ -117,19 +122,21 @@
   let records(k,n)=m(k).split("
 ").map(x=>x.split("｜")).filter(x=>x.len()==2 and x.first()==str(n))
   let num(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
-  show figure.where(kind:image):f=>{
+  show figure.where(kind:image):f=>context{
+    let notes={for r in records("figure_notes",num(f)){plain(r.last(),edge:center)}}
     show block.where(above:.35em):part=>{
       show regex("\\([a-z]\\)"):it=>upper(it.text)
       part
     }
     show figure.caption.where(position:bottom):c=>context {
-      for r in records("figure_notes",num(f)){plain(r.last(),edge:center)}
+      notes
       show block.where(above:.35em):v=>if v.body.func()==align{v}else{
         plain([Figure #num(f)　#v.body],edge:left)
       }
       c
     }
     f
+
   }
   show figure.where(kind:table):f=>{
     let seq=f.body.at("children",default:())
@@ -164,8 +171,8 @@
     if ids.len()>0{plain([ORCID：]);for x in ids{plain([#x.first()：#if x.last().starts-with("https://"){link(x.last())}else{x.last()}])}}
   }
   note([生成式人工智能使用声明：],if blind{"aigc_blind"}else{"aigc"})
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     block(sticky:true,plain([参考文献]))
-    oni-bib-default(entries:slots.bib_entries,leading:step - fs,entry-spacing:step - fs)
+    manual-and-structured-bib(slots,entries:slots.bib_entries,leading:step - fs,entry-spacing:step - fs)
   }
 }

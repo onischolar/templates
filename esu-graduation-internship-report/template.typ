@@ -2,6 +2,8 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+
+  // Put the lower rule on the header row so it repeats with the header.
   let cw=(..latin-serif,..zh-serif)
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[])
@@ -40,6 +42,6 @@
     if has(k){heading(t);s(k)}
   }
   s("body")
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{heading([参考文献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:12pt,entry-spacing:12pt)}
+  if has("bibliography"){heading([参考文献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:12pt,entry-spacing:12pt)}
   if has("appendix"){heading([附录],numbering:none);counter(heading).update(0);set heading(numbering:"A.1");s("appendix")}
 }

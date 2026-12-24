@@ -42,7 +42,7 @@
        )).flatten())))
     })
   }
-  set page(..pg,header-ascent:4mm,footer-descent:0pt,header:context {
+  set page(..pg,header-ascent:4mm,footer-descent:15pt,header:context {
     let title=if g("short_title")==""{meta.title}else{g("short_title")}
     block(width:100%,inset:(bottom:2pt),stroke:(bottom:1.5pt),grid(columns:(230pt,1fr),align:(left+bottom,right+bottom),
       text([上海工程技术大学毕业设计（论文）],size:14pt),

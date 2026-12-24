@@ -118,7 +118,7 @@
     ([（七）经费概算],"budget",83pt),
   )
   for (name,k,h) in sections {
-    frame({block(sticky:true,below:9pt,name);room(h,{sl(k);if k=="body" and slots.bib_entries.len()>0 {render-bib(slots.bibliography)}})})
+    frame({block(sticky:true,below:9pt,name);room(h,{sl(k);if k=="body" and (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}})})
   }
   pagebreak(weak:true)
   let sign(title,extra,h)={

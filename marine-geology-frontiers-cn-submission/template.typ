@@ -1,6 +1,8 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  set text(font:zh-serif,lang:"zh")
   let val(k)=meta.at(k,default:none)
   let has(v)=v!=none and v!="" and v!=[]
   let aa=if meta.is_blind{()}else{meta.authors}
@@ -52,6 +54,7 @@
     it
   })
   show footnote.entry:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
+  show footnote.entry:it=>pad(bottom:12pt,it)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(separator:line(length:28%,stroke:.45pt),clearance:6pt,gap:5pt,indent:0pt)
   show figure.where(kind:image):set figure(supplement:[图])
@@ -89,9 +92,10 @@
   flow(slots.body, indent:2em,justify:true)
   if "appendix" in slots{block(sticky:true,above:6pt,below:5pt,strong[附录]);flow(slots.appendix,indent:2em,justify:true)}
   if not meta.is_blind and "acknowledgements" in slots{flow(field("致谢：",slots.acknowledgements),indent:2em,justify:true)}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     flow({
       block(sticky:true,above:9pt,below:7.55pt,strong[参考文献：])
+      render-bib(slots.at("bib_manual",default:none), hanging-indent:4.5pt)
       for e in slots.bib_entries{
         block(width:100%,below:7.55pt,{
           set par(hanging-indent:4.5pt)

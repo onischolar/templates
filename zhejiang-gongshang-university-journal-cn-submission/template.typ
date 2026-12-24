@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -37,7 +38,7 @@
  }
  show:oni-academic-defaults
  set document(title:meta.title,author:au.map(a=>a.name))
- set page(paper:"a4",margin:(x:31.75mm,y:25.4mm),header:none,footer-descent:0pt,footer:context align(center,text(font:latin-serif,size:9pt,counter(page).display("1"))))
+ set page(paper:"a4",margin:(x:31.75mm,y:25.4mm),header:none,footer-descent:40%,footer:context align(center,text(font:latin-serif,size:9pt,counter(page).display("1"))))
  set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt,hyphenate:false)
  set par(justify:true,first-line-indent:(amount:21pt,all:true),leading:6.5pt,spacing:6.5pt)
  set heading(numbering:(..ns)=>{
@@ -87,6 +88,12 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table): f => {
+   if f.caption != none { block(width:100%,sticky:true,below:f.gap,align(center,f.caption)) }
+   set align(center)
+   show block:set block(breakable:true)
+   f.body
+ }
  show figure.where(kind:table):set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
  set figure.caption(separator:h(.5em))
  show figure.caption:set align(center)
@@ -118,10 +125,10 @@
  }
  slots.body
  if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
- if slots.bib_entries.len()>0 {
+ if (slots.bibliography not in (none,[])) {
    block(sticky:true,above:9pt,below:4.5pt,tx(10.5pt,[参考文献：],font:zh-sans,weight:"bold"))
    set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt)
+   render-bib(slots.at("bib_manual", default: none), leading: 6pt, entry-spacing: 6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt)}
  }
  if "appendix" in slots {section[附录];slots.appendix}
 }

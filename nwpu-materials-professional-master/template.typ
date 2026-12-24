@@ -24,11 +24,14 @@
   let cover-body = {
     mark([外封面])
     set par(justify: false, first-line-indent: 0pt)
-    align(right,table(columns:(25mm,22mm),stroke:.6pt,align:center,inset:2.3pt,
-      text(size:10.5pt)[学校代码],text(size:10.5pt)[10699],
-      text(size:10.5pt)[分类号],text(size:10.5pt,g("classification")),
-      text(size:10.5pt)[密级],text(size:10.5pt,g("secret",default:"公开")),
-      text(size:10.5pt)[学号],text(size:10.5pt,personal("student_id"))))
+    align(right,context {
+      let fields=("10699",g("classification"),g("secret",default:"公开"),personal("student_id"))
+      let w=calc.min(70mm,calc.max(22mm,..fields.map(x=>measure(text(size:10.5pt,x)).width+4.6pt)))
+      let cell(x)=text(size:10.5pt,if measure(text(size:10.5pt,x)).width>w - 4.6pt{x.clusters().chunks(10).map(cs=>cs.join()).join(sym.zws)}else{x})
+      table(columns:(25mm,w),stroke:.6pt,align:center,inset:2.3pt,
+        text(size:10.5pt)[学校代码],cell(fields.at(0)),text(size:10.5pt)[分类号],cell(fields.at(1)),
+        text(size:10.5pt)[密级],cell(fields.at(2)),text(size:10.5pt)[学号],cell(fields.at(3)))
+    })
     let long-cover=(personal("adviser_in").len()>20 and personal("adviser_out").len()>20) or (g("major").len()+personal("school").len()+meta.title.len()>150)
     if long-cover{v(235pt);v(1fr)}else{v(269pt)}
     grid(columns:(24mm,1fr),column-gutter:6pt,align:left+top,[题　目],align(left,block(width:100%,{
@@ -171,10 +174,10 @@
       let h=t.children.first()
       if t.children.any(x => x.func()==table.hline) { t }
       else if h.func()==table.header and fig.numbering!=none {
-        let repeated=context if here().page()>fig.location().page() {
+        let repeated=context if here().page()>fig.location().page() {block(width:100%,inset:(bottom:5pt),{
           let n=counter(figure.where(kind:table)).at(fig.location()).first()
           title([表#numbering(fig.numbering,n)（续）],10.5pt)
-        }
+        })}
         let cols=range(t.columns.len()).map(_ => 1fr)
         table(columns:cols,align:t.align,table.header(table.cell(colspan:cols.len(),inset:0pt,repeated),
           table.hline(stroke:1.5pt),..h.children,table.hline(stroke:1pt)),..t.children.slice(1),table.hline(stroke:1.5pt))
@@ -192,8 +195,16 @@
       set heading(numbering:(..args)=>numbering(if app {"A.1"}else{"1.1"},i,..args.pos().slice(1)))
       s.join()
     }
+    if app{
+      let k=items.position(main)
+      if k!=none{
+        let last=items.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+        let at=if last!=none and items.at(last).func()==(context []).func(){last}else{k}
+        items=items.slice(at,k)+(items.at(k),)+items.slice(0,at)+items.slice(k+1)
+      }
+    }
     let i=0;let part=()
-    if app and not items.any(main) { i=1;tag([附录A]);heading(numbering:none,[附录A]) }
+    if app and not items.any(main) { i=1;counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);tag([附录A]);heading(numbering:none,[附录A]) }
     for x in items {
       if main(x){
         put(part,calc.max(i,1));part=();i+=1

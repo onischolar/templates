@@ -15,7 +15,7 @@
   let access=if g("access")==""{"公开"}else{g("access")}
   let face=latin-serif+zh-serif
   let hei=latin-sans+zh-sans
-  let fang=latin-serif+zh-fangsong
+  let fang=zh-fangsong
   let geo=(paper:"a4",margin:(x:32mm,y:38mm))
   let new()=pagebreak(weak:true)
   let odd()={
@@ -149,7 +149,9 @@
       align(if cn and l<=2{center}else{left},v)
     })
   }
-  set page(..geo,header:running,header-ascent:8mm,footer:fol("I"),footer-descent:8mm,numbering:"I")
+  let body=parts(slots.body)
+  let has-front=body.any(chapter) or ("abstract","abstract-en","preface","symbols").any(k=>slots.at(k,default:none) not in (none,[]))
+  set page(..geo,header:if has-front{running}else{none},header-ascent:8mm,footer:if has-front{fol("I")}else{none},footer-descent:8mm,numbering:if has-front{"I"}else{none})
   counter(page).update(1)
   let abstract(doc,en:false)={
     let hd=if en{[Abstract]}else{[摘要]}
@@ -166,7 +168,6 @@
   if "abstract-en" in slots{new();abstract(slots.at("abstract-en"),en:true)}
   let front(t,x)={new();heading(t,numbering:none,outlined:false);x}
   if "preface" in slots{front([前言],slots.preface)}
-  let body=parts(slots.body)
   if body.any(chapter){
     new()
     {show heading:x=>block(width:100%,above:24pt,below:18pt,sticky:true,c(x.body,n:16pt,font:hei,weight:"bold"))
@@ -210,7 +211,7 @@
       if headr==none or headr.func()!=table.header or it.children.any(x=>x.func()==table.hline){it}
       else{
         let nextrow=table.cell(colspan:headr.children.len(),inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
-          c([表#numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))（续）],n:10.5pt)
+          block(above:0pt,below:0pt,inset:(bottom:6pt),c([表#numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))（续）],n:10.5pt))
         })
         table(columns:it.columns,align:it.align,inset:it.inset,
           table.header(nextrow,table.hline(stroke:1pt),..headr.children,table.hline(stroke:.6pt)),
@@ -242,7 +243,7 @@
     }
   }
   let sec(t,x)={new();heading(t,numbering:none);x}
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     sec([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:5.5pt))
   }
   if "appendix" in slots{
@@ -253,8 +254,10 @@
       for (i,j) in st.enumerate(){
         let subsection(x)=if chapter(x){heading([附录#numbering("A",i+1)#h(1em)#x.body],numbering:none)}
           else if x.func()==heading{heading(x.body,level:x.depth,outlined:false,numbering:none)}else{x}
-        let k=if i==0{0}else{j}
-        new();render(xs.slice(k,st.at(i+1,default:xs.len())).map(subsection),i+1,app:true)
+        let prefix=if i==0{xs.slice(0,j)}else{()}
+        new();if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+        let body=(xs.at(j),)+prefix+xs.slice(j+1,st.at(i+1,default:xs.len()))
+        render(body.map(subsection),i+1,app:true)
       }
     }
   }

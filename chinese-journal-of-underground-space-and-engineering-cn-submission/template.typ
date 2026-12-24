@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  show: oni-academic-defaults
@@ -44,7 +45,7 @@
   }
  }
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(paper:"a4",margin:(x:21.5mm,y:23.5mm),header:none,footer:none,numbering:none)
+ set page(columns:2,paper:"a4",margin:(x:21.5mm,y:23.5mm),header:none,footer:none,numbering:none)
  set text(font:face,size:sz,lang:"zh",top-edge:sz,bottom-edge:0pt)
  set par(first-line-indent:(amount:2em,all:true),justify:true,leading:g,spacing:g)
  set footnote(numbering:"①")
@@ -80,7 +81,7 @@
   if k+str(no) in get-lines("wide_floats"){
    place(top+center,scope:"parent",float:true,clearance:if gfig.kind==image{calc.max(step.to-absolute(),7pt)}else{7pt},gfig)
   }else if gfig.kind==image{
-   if gfig.placement==none{block(above:step,below:step,breakable:false,gfig)}
+   if gfig.placement==none{set block(above:step,below:step);gfig}
    else{
     set place(clearance:calc.max(step.to-absolute(),place.clearance.to-absolute()))
     gfig
@@ -109,12 +110,12 @@
    table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.7pt),..hd.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.7pt))
   }else{t}
  }
+ set columns(gutter:7mm)
+ let notes=(if p(f("bio")){[#strong[作者简介：]#f("bio")]},if p(f("corresponding_zh")){[#strong[通讯作者：]#f("corresponding_zh")]},if p(f("funding")){[#strong[基金项目：]#f("funding")]}).filter(p)
+ place(top,scope:"parent",float:true,clearance:0pt,{
  cent(meta.title,font:zh-sans,size:22pt,bold:true,below:12pt)
  authors()
- if named{
-  let notes=(if p(f("bio")){[#strong[作者简介：]#f("bio")]},if p(f("corresponding_zh")){[#strong[通讯作者：]#f("corresponding_zh")]},if p(f("funding")){[#strong[基金项目：]#f("funding")]}).filter(p)
-  if notes.len()>0{footnote(numbering:_=>[],notes.map(par).join());counter(footnote).update(0)}
- }
+
  pad(x:20pt,{
   set text(font:zh-kai)
   set par(first-line-indent:(amount:2em,all:true),leading:g,spacing:g)
@@ -132,14 +133,22 @@
   if meta.keywords_en_list.len()>0{field(strong("Keywords: "),meta.keywords_en_list.join("; "))}
  }
  v(12pt)
- columns(2,gutter:7mm,{
+ })
+ if named and notes.len()>0{place(bottom,scope:"parent",float:true,clearance:7pt,block(width:100%,{
+   set text(font:face,size:8pt,top-edge:8pt,bottom-edge:0pt)
+   set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
+   line(length:36%,stroke:.45pt);v(4pt)
+   notes.map(par).join()
+  }))}
+ {
   slots.body
   if p(s("appendix")){block(sticky:true,text(font:zh-sans,[附录]));s("appendix")}
   if named and p(s("acknowledgements")){s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
    block(sticky:true,above:8pt,below:5pt,text(font:zh-sans,size:9pt,weight:"bold",[参考文献(References)]))
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
    set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
+   render-bib((slots.at("bib_manual", default: none)))
    for e in slots.bib_entries{
     block(width:100%,breakable:true,below:5pt,{
      if e.target!=none{[#metadata(none)#label(e.target)]}
@@ -149,5 +158,5 @@
     })
    }
   }
- })
+ }
 }

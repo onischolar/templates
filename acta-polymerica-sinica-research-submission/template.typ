@@ -10,7 +10,9 @@
   let face=zh-serif+latin-serif
   let sans=zh-sans+latin-serif
   let fang=zh-fangsong+latin-serif
-  let units=aa.map(a=>val(a,"affiliation")).filter(x=>x!="").dedup()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup()
+  let units=aa.map(units-of).flatten().dedup()
+  let unit-line(u,en)=if not en{u}else{aa.map(a=>a.at("affiliation_list",default:())).flatten().filter(x=>x.at("name",default:"")==u).map(x=>x.at("name_en",default:"")).filter(x=>x!=none and x!="").at(0,default:"")}
   let mid(c)=block(width:100%,{set par(first-line-indent:0pt,justify:false);align(center,c)})
   let para(c)=block(width:100%,{set par(first-line-indent:0pt);c})
   let people(en:false)={
@@ -20,13 +22,13 @@
     if authors.len()>0{
       mid(text(font:if en{latin-serif}else{fang},size:if en{10pt}else{14pt},
         authors.map(a=>{
-          let n=units.position(x=>x==val(a,"affiliation"))
-          [#val(a,key)#super([#if units.len()>1 and n!=none{str(n+1)}#if val(a,"corresponding")==true{text("**")}])]
+          let n=units-of(a).map(u=>str(units.position(x=>x==u)+1)).join(",")
+          [#val(a,key)#super([#if units.len()>1 and n!=""{n}#if val(a,"corresponding")==true{text("**")}])]
         }).join(if en{", "}else{"，"})))
       for (n,u) in units.enumerate(){
-        let a=aa.find(x=>val(x,"affiliation")==u and val(x,field)!="")
-        if a!=none{mid(text(size:9pt,style:if en{"italic"}else{"normal"},
-          [#if units.len()>1{super(str(n+1));h(.4em)}#val(a,field)]))}
+        let line=unit-line(u,en)
+        if line!=""{mid(text(size:9pt,style:if en{"italic"}else{"normal"},
+          [#if units.len()>1{super(str(n+1));h(.4em)}#line]))}
       }
     }
   }

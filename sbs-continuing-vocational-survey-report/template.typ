@@ -2,6 +2,8 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
+
+  // Put the lower rule on the header row so it repeats with the header.
   let m(k)=meta.at(k,default:"")
   let names=if meta.is_blind {()} else {meta.authors.map(a=>a.name)}
   let song=(..zh-serif,..latin-serif)

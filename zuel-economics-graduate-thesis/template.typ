@@ -139,7 +139,7 @@
   [#metadata(none)<zuel-econ-main>]
   counter(heading).update(0)
   let roots=heading.where(level:1)
-  let is-root(x)=x.func()==heading and x.depth==1
+  let is-root(x)=x.func()==heading and x.at("depth",default:1)==1
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let group(l)={
     let a=query(<zuel-econ-appendix>).filter(x=>x.location().page()<=l.page()).at(-1,default:none)
@@ -184,6 +184,7 @@
     let e=slots.bib_entries
     if e.len()==0 {render-bib(slots.bibliography,size:12pt,leading:9pt,entry-spacing:9pt,hanging-indent:1.5em)}
     else{
+      {set par(first-line-indent:0pt,hanging-indent:1.5em,leading:9pt,spacing:9pt);slots.at("bib_manual",default:none)}
       let es=e.enumerate().map(((i,x))=>x+(label:[\[#(i+1)\]],))
       oni-bib-default(mode:"hanging",entries:es,hanging-indent:1.5em,leading:9pt,entry-spacing:9pt)
     }
@@ -201,7 +202,13 @@
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
     let n=0
-    if not xs.any(is-root){n+=1;ap(n,[])}
+    let first=xs.position(is-root)
+    if first==none{n+=1;ap(n,[])}
+    else{
+      let prefix=xs.slice(0,first)
+      if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+      xs=(xs.at(first),)+prefix+xs.slice(first+1)
+    }
     for x in xs{if is-root(x){n+=1;ap(n,x.body)}else{x}}
   }
   if not blind and "acknowledgements" in slots{

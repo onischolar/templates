@@ -95,7 +95,10 @@
     body==none or loc.page() < body.location().page()
   }
   let folio(loc)=numbering(if roman(loc){"I"}else{"1"},..counter(page).at(loc))
-  let is-blank(loc)=query(<ouc-body>).any(x=>x.location().page()==loc.page()+1) and query(<ouc-before-body>).any(x=>x.location().page()==loc.page() - 1)
+  let is-blank(loc)=query(<ouc-body>).any(x=>x.location().page()==loc.page()+1) and (
+    query(<ouc-before-body>).any(x=>x.location().page()==loc.page() - 1) or
+    (calc.even(loc.page()) and not nodes(slots.body).any(root) and not ("abstract" in slots or "abstract-en" in slots or "symbols" in slots))
+  )
   let header=context if not is-blank(here()){
     stack(dir:ttb,spacing:3pt,cen(if calc.odd(counter(page).get().first()){
       [中国海洋大学#(degree)学位论文]
@@ -189,7 +192,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([#(if eng{[Tab.]}else{[续表]}) #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))#(if eng{[ (continued)]})],n:10.5pt,f:face)
+          cen([#(if eng{[Tab.]}else{[续表]}) #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))#(if eng{[ (continued)]})],n:10.5pt,f:face);v(5pt,weak:false)
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -241,11 +244,21 @@
     section([参考文献],{
       let entries=slots.bib_entries
       if entries.len()==0{render-bib(slots.bibliography,size:10.5pt,leading:9.5pt,entry-spacing:0pt)}
-      else{render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,
+      else{render-bib(slots.at("bib_manual", default: none),size:10.5pt,leading:9.5pt,entry-spacing:0pt,hanging-indent:2em)
+        render-bib(oni-bib-default(mode:"hanging",entries:entries),size:10.5pt,
         leading:9.5pt,entry-spacing:0pt,hanging-indent:2em)}
     })
   }
-  if "appendix" in slots{series(nodes(slots.appendix),appendix:true)}
+  if "appendix" in slots{
+    let xs=nodes(slots.appendix)
+    let k=xs.position(root)
+    if k==none{series(xs,appendix:true)}
+    else{
+      let prefix=xs.slice(0,k)
+
+      series((xs.at(k),)+prefix+xs.slice(k+1),appendix:true)
+    }
+  }
   if not blind and "publications" in slots{section(results,slots.publications)}
   if not blind and "acknowledgements" in slots{section([致　谢],slots.acknowledgements)}
   if not blind and "biography" in slots{section([作者简介],slots.biography)}

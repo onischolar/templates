@@ -1,0 +1,83 @@
+{
+  "id": "modern-chinese-literature-studies-cn-submission",
+  "name": {
+    "zh": "中国现代文学研究丛刊 投稿论文",
+    "en": "Modern Chinese Literature Studies Submission"
+  },
+  "description": {
+    "zh": "适用于《中国现代文学研究丛刊》中文学术论文投稿。",
+    "en": "For Chinese-language research manuscripts submitted to Modern Chinese Literature Studies."
+  },
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "《中国现代文学研究丛刊》现行投稿须知",
+    "url": "https://www.wxg.org.cn/tgxz.jhtml"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "副题内容，无须自带破折号。"
+    },
+    "postcode": {
+      "type": "string",
+      "label": {
+        "zh": "邮编",
+        "en": "Postal code"
+      },
+      "description": "通信邮编，具名稿文末显示。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目完整名称和编号，仅具名稿显示。"
+    },
+    "sections": {
+      "type": "string",
+      "label": {
+        "zh": "小节编号",
+        "en": "Section numbering"
+      },
+      "description": "小节可统一使用中文序号或统一无编号。",
+      "default": "numbered",
+      "options": [
+        "numbered",
+        "unnumbered"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "中文序号",
+          "en": "Chinese numerals"
+        },
+        "unnumbered": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "postcode",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements"
+  ],
+  "class": "article"
+}

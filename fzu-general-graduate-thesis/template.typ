@@ -12,7 +12,7 @@
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[])
   let cw=(..latin-serif,..zh-serif)
-  let ch=(..latin-serif,..zh-sans)
+  let ch=zh-strong
   let rr(c,size:12pt,font:cw,weight:"regular")=text(c,size:size,font:font,weight:weight)
   let center-title(c,size:18pt,font:ch)=align(center,rr(c,size:size,font:font,weight:"bold"))
   let paper=(paper:"a4",margin:(left:35mm,right:34mm,top:38mm,bottom:43mm))

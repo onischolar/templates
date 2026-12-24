@@ -155,7 +155,7 @@
   frame(420pt,{
     text(size:10.5pt)[1、选题：本课题研究的基本思路、国内外研究现状述评；选题的意义。2、内容：本课题研究的基本方法；主要观点。3、预期价值：本课题理论创新程度或实际应用价值。4、研究基础：课题负责人已有相关成果；主要参考文献（两类限填15项）。（请分4部分逐项填写，限3000字以内。）]
     ss("body")
-    if slots.bib_entries.len()>0{render-bib(slots.bibliography)}
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])){render-bib(slots.bibliography)}
   })
   text(size:10.5pt)[注：设计论证内容不得有体现姓名、单位、课题组成员等说明申报者身份的字句。]
   h1([五、项目实施和完成条件])
@@ -216,4 +216,3 @@
     })
   }
 }
-

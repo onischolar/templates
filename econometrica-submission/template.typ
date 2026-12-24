@@ -54,7 +54,7 @@
     for a in authors {
       block(above: 10pt, below: 7pt, {
         block(sticky: true, smallcaps(a.name))
-        if a.at("affiliation",default:"") != "" { text(size: 10pt, style: "italic", a.affiliation) }
+        if (a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")).len()>0 { text(size: 10pt, style: "italic", (a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")).join("; ")) }
       })
     }
   })
@@ -86,7 +86,7 @@
     })
     slots.appendix
   }
-  if slots.bib_entries.len() > 0 {
+  if slots.bibliography not in (none,[],[ ]) {
     heading(numbering: none, outlined: false)[References]
     render-bib(slots.bibliography, size: 10pt, leading: 5pt, entry-spacing: 4pt)
   }

@@ -1,0 +1,145 @@
+{
+  "id": "georgia-southern-graduate-thesis",
+  "name": {
+    "zh": "佐治亚南方大学硕博学位论文",
+    "en": "Georgia Southern University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于佐治亚南方大学硕士与博士学位论文，由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for master’s theses and doctoral dissertations at Georgia Southern University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Georgia Southern University 2026 ETD Manual",
+    "url": "https://drive.google.com/file/d/1XF5-lhd0dzyFD508A1ARoTtz4oQm8TR4/view"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "default": "doctoral",
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "degree-date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral date"
+      },
+      "setup": true
+    },
+    "copyright-year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年",
+        "en": "Copyright year"
+      },
+      "setup": true
+    },
+    "committee-chair": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Major Professor"
+      },
+      "description": "Enter the name without the title Dr.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Separate committee members with semicolons.",
+      "setup": true
+    },
+    "credentials": {
+      "type": "string",
+      "label": {
+        "zh": "既往学历",
+        "en": "Previous degrees"
+      },
+      "description": "Separate previous degree entries with semicolons."
+    },
+    "line-spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "double",
+      "options": [
+        "double",
+        "one-and-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-and-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "foreword",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee-chair",
+      "committee",
+      "credentials"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

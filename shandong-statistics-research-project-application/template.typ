@@ -72,7 +72,7 @@
   v(15pt);h([表 2：课题论证])
   block(width:100%,stroke:.66pt,inset:5pt,breakable:true,above:0pt,below:0pt,context {
     pad(left:10pt,right:12pt,[课题研究目标、主要内容和研究框架、创新点、研究方法等内容，字数不超过4000字。]);parbreak()
-    let c={slots.at("body",default:[]);if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}}
+    let c={slots.at("body",default:[]);if slots.bibliography not in (none,[]) {render-bib(slots.bibliography)}}
     let z=measure(block(width:458pt,c)).height
     c
     if z < 480pt {v(480pt - z)}

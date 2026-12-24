@@ -1,0 +1,146 @@
+{
+  "id": "uc-irvine-graduate-thesis",
+  "name": {
+    "zh": "加州大学尔湾分校硕博学位论文",
+    "en": "UC Irvine Master’s Thesis and Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于加州大学尔湾分校硕士及博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for master’s theses and doctoral dissertations at UC Irvine."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UC Irvine Libraries Thesis / Dissertation Formatting Manual (2026), September 24, 2026 update",
+    "url": "https://guides.lib.uci.edu/gradmanual"
+  },
+  "slotOrder": [
+    "dedication",
+    "symbols",
+    "illustrations",
+    "formulae",
+    "nomenclature",
+    "acknowledgements",
+    "biography",
+    "abstract",
+    "introduction",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "层次",
+        "en": "Degree level"
+      },
+      "default": "doctoral",
+      "description": "Select master’s thesis or PhD dissertation. Only a PhD dissertation includes a Vita.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      }
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "",
+      "description": "Use the exact degree name in the UC Irvine Registrar’s degree database.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "default": "",
+      "description": "Use the official field or program listed for the degree.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "default": "",
+      "description": "Enter the year the degree will be conferred.",
+      "setup": true
+    },
+    "chairs": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chairs"
+      },
+      "default": "",
+      "description": "One chair per line: full academic rank and name, e.g., Associate Professor Taylor Lee. Chair or Co-Chair is added."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "default": "",
+      "description": "Enter one committee member per line with full academic rank and name. Do not repeat the chair or add other administrative titles."
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright notice"
+      },
+      "default": true,
+      "description": "The copyright leaf remains in the manuscript when the author’s notice is omitted. List any applicable third-party copyrights separately."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "default": "",
+      "description": "Use the year of filing, if different from the degree conferral year."
+    },
+    "other_copyrights": {
+      "type": "string",
+      "label": {
+        "zh": "其他版权方",
+        "en": "Other copyright holders"
+      },
+      "default": "",
+      "description": "Enter each actual copyright notice on its own line; include the reused portion, © year, and copyright owner."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "chairs",
+      "committee",
+      "other_copyrights"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

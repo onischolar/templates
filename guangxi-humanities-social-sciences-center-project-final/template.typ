@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:)) = {
   show: oni-academic-defaults
   let blind=meta.is_blind
@@ -114,7 +114,28 @@
   })
   pad(left:17pt,top:6pt,text(font:zh-kai)[注：课题组主要成员按成果（计划）出版或发表时的实际署名顺序填写。])
   br();hd([二、总结报告])
-  let report={slots.at("body",default:[]);if slots.bib_entries.len()>0{render-bib(slots.bibliography)}}
+  let sig=[项目负责人（签章）：#linebreak()年　月　日]
+  let join-bib-signature=not blind and slots.at("bib_entries",default:()).len()>0
+  let report={
+    slots.at("body",default:[])
+    if slots.bibliography not in (none,[],[ ]){
+      if join-bib-signature {
+        let entries=slots.bib_entries
+        render-bib(slots.at("bib_manual", default: none))
+        set par(first-line-indent:0pt)
+        context grid(columns:(auto,1fr),column-gutter:.5em,row-gutter:par.spacing,
+          ..entries.enumerate().map(((i,e))=>{
+            let target=e.at("target",default:none)
+            let entry=if target==none{par(e.body)}else{[#par(e.body)#label(target)]}
+            (e.label,if i==entries.len()-1 {grid.cell(breakable:false,block(breakable:false,{
+              entry
+              align(right,block(width:217pt,text(font:zh-fangsong,size:12pt,sig)))
+            }))}else{entry})
+          }).flatten())
+
+      } else {render-bib(slots.bibliography)}
+    }
+  }
   block(breakable:true,width:100%,above:0pt,below:0pt,stroke:.6pt,inset:6pt,context {
     set text(size:12pt);set par(leading:10pt,spacing:10pt)
     text(font:zh-sans)[主要内容提示：]
@@ -124,7 +145,7 @@
     v(12pt);report
     let h=measure(block(width:447pt,report)).height
     if h < 440pt{v(440pt - h)}
-    if not blind {block(breakable:false,signed([项目负责人（签章）：#linebreak()年　月　日],x:230pt,font:zh-fangsong))}
+    if not blind and not join-bib-signature {block(breakable:false,signed(sig,x:230pt,font:zh-fangsong))}
   });v(14pt);pad(left:18pt,[本栏可加页。])
   br();hd([三、项目完成情况])
   let completion=rows(g("contract"));let ds=(36pt,151pt,151pt,74pt,71pt)

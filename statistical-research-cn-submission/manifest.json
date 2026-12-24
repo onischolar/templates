@@ -21,9 +21,24 @@
       "type": "string",
       "default": "review",
       "label": {
-        "zh": "投稿保持 review（匿名），个人核对可填 final（具名）",
-        "en": "Use review for anonymous submission; final is a named preview only"
-      }
+        "zh": "导出模式",
+        "en": "Export mode"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名核对稿",
+          "en": "Named preview"
+        }
+      },
+      "description": "旧模式兼容设置。软件匿名评审开关优先；未显式设置开关时，review 为匿名，final 为具名核对稿。"
     },
     "subtitle": {
       "type": "string",
@@ -63,31 +78,35 @@
     "anonymous_funding": {
       "type": "string",
       "label": {
-        "zh": "匿名稿基金项目（请先去掉学校及任何可识别信息）",
+        "zh": "匿名基金项目",
         "en": "Funders for anonymous review, with all institutional identifiers removed"
-      }
+      },
+      "description": "匿名稿基金项目（请先去掉学校及任何可识别信息）"
     },
     "biography": {
       "type": "string",
       "label": {
-        "zh": "作者简介、通讯作者及电子邮件（具名稿）",
+        "zh": "作者简介",
         "en": "Author biographies and corresponding email for named manuscript"
-      }
+      },
+      "description": "作者简介、通讯作者及电子邮件（具名稿）"
     },
     "chart_dimensions": {
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "普通封闭坐标图按编辑部推荐尺寸排版（含其他插图时请按图单独设宽度）",
-        "en": "Apply the journal’s standard sizes to ordinary closed-axis charts only"
-      }
+        "zh": "图表尺寸",
+        "en": "Chart dimensions"
+      },
+      "description": "普通封闭坐标图按编辑部推荐尺寸排版（含其他插图时请按图单独设宽度）"
     },
     "table_units": {
       "type": "string",
       "label": {
-        "zh": "表右上计量单位：按表号逐行填写，例如 %；无单位的表留空行",
+        "zh": "表格单位",
         "en": "Table units at upper right, one per table number; leave blank for no units"
-      }
+      },
+      "description": "表右上计量单位：按表号逐行填写，例如 %；无单位的表留空行"
     }
   },
   "review": {

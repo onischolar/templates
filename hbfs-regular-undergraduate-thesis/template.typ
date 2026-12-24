@@ -22,31 +22,36 @@
   set par(first-line-indent:(amount:24pt,all:true),leading:12.45pt,spacing:12.45pt,justify:true)
   show raw.where(block:true):oni-raw-block
   if not anonymous{
-    page[
+    page(context {
+      let cover(scale)=[
       #set par(first-line-indent:0pt,justify:false,leading:1.5pt,spacing:1.5pt)
       #grid(columns:(184.9pt,1fr),align:(left, right+horizon),
         box(width:100%,stroke:.8pt,inset:(y:6pt),mid(hfont([#m("graduation_year") 届普通本科毕业论文（设计）],size:10.5pt,bold:false))),
         text(size:10pt)[存档编号：#m("archive_number")])
-      #v(40pt)
+      #v(40pt * scale)
       #mid(image("assets/cover-mark.svg",width:395.55pt))
-      #v(51pt)
+      #v(51pt * scale)
       #move(dx:-20pt,block(width:100%,mid(hfont([本科毕业论文（设计）],size:36pt,bold:false))))
-      #v(98pt)
+      #v(98pt * scale)
       #let lined(x,size:15pt)=block(width:100%,stroke:(bottom:.8pt),inset:(bottom:2pt),mid(text(size:size,weight:"bold",x)))
       #pad(left:62pt,right:55.4pt,grid(columns:(75pt,1fr),align:top,
         hfont([题目：],size:24pt),lined({
           show regex("[A-Za-z0-9]+"):it=>text(font:latin-serif,size:14pt,it)
           [#title]
         },size:18pt)))
-      #v(46pt)
+      #v(46pt * scale)
       #for (lab,val) in (
         ([专　业：],m("major")),([系（部）：],m("school")),([年　级：],m("cohort")),
         ([学　号：],m("student_id")),([姓　名：],name),([指导教师：],m("supervisor")),([职　称：],m("supervisor_rank")),
       ){
         pad(left:62pt,right:55.4pt,grid(columns:(75pt,1fr),align:top,hfont(lab,size:15pt),lined([#val])))
-        v(14.5pt)
+        v(14.5pt * scale)
       }
-    ]
+      ]
+      let natural=measure(cover(1),width:155mm).height
+      let scale=if natural>242mm{calc.max(.35,1 - (natural - 242mm + 1pt)/336.5pt)}else{1}
+      cover(scale)
+    })
     page(margin:(x:31.75mm,y:25.4mm))[
       #v(7.65pt)
       #mid(text(font:zh-serif,size:15.5pt,weight:"bold")[毕业论文（设计）原创性声明])
@@ -129,7 +134,7 @@
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:3pt)
   show table.cell:set text(font:zh-serif,size:10.5pt)
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:3pt,spacing:3pt)
-  set table(stroke:(x,y)=>(top:if y==0{1.5pt}else if y==1{.75pt}else{none}),align:center+horizon)
+  set table(stroke:(x,y)=>(top:if y==0{1.5pt}else{none},bottom:if y==0{.75pt}else{none}),align:center+horizon)
   let no-stroke=(x,y)=>none
   show table:tab=>if tab.stroke==no-stroke{tab}else{context{
     let pg=here().page()
@@ -141,7 +146,7 @@
           if fs.len()>0{
             let f=fs.last()
             let seq=numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))
-            align(right,plain(text(font:zh-fangsong,size:10.5pt,weight:"bold")[续表#seq]))
+            align(right,plain(text(font:zh-fangsong,size:10.5pt,weight:"bold")[续表#seq]));v(4pt)
           }
         }
       }

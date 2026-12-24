@@ -1,0 +1,94 @@
+{
+  "id": "financial-regulation-research-cn-submission",
+  "name": {
+    "zh": "《金融监管研究》投稿稿",
+    "en": "Financial Regulation Research Submission"
+  },
+  "description": {
+    "zh": "适用于《金融监管研究》中文研究论文匿名投稿。",
+    "en": "For anonymous Chinese-language research submissions to Financial Regulation Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%86%9C%E4%B8%9A%E6%8A%80%E6%9C%AF%E7%BB%8F%E6%B5%8E/%E5%86%9C%E4%B8%9A%E6%8A%80%E6%9C%AF%E7%BB%8F%E6%B5%8E.csl",
+  "reference": {
+    "label": "《金融监管研究》官网（投稿须知、稿件格式规范）",
+    "url": "https://jrjg.cbpt.cnki.net/WKB2/WebPublication/index.aspx?mid=jrjg"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "投稿正文须匿名，作者和项目信息另附系统；具名稿显示身份。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际中图分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及编号，匿名稿隐藏。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者信息",
+        "en": "Author information"
+      },
+      "description": "单位、职称学位及联系信息；匿名稿隐藏，另附系统。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -13,7 +13,16 @@
   let priv(k)=if blind{""}else{get(k)}
   let margin=(inside:30mm,outside:25mm,top:30mm,bottom:20mm)
   let new()=pagebreak(weak:true)
-  let rectify()=pagebreak(to:"odd",weak:true)
+  let rectify()={
+    [#metadata(none)<xidian-recto-tail>]
+    pagebreak(to:"odd",weak:true)
+    [#metadata(none)<xidian-recto-start>]
+  }
+  let blank-page(p)=(
+    query(<xidian-recto-tail>).any(e=>e.location().page()==p - 1) and
+    query(<xidian-recto-start>).any(e=>e.location().page()==p + 1) and
+    not query(<xidian-recto-start>).any(e=>e.location().page()==p)
+  )
   let center-text(c,n:12pt,f:zh-serif,w:"regular")=align(center,text(c,font:f,size:n,weight:w))
   let leaf(c)=page(paper:"a4",margin:(left:30mm,right:25mm,top:30mm,bottom:20mm),
     header:none,footer:none,numbering:none,c)
@@ -130,6 +139,7 @@
   }
   let prenums="I"
   let header=context {
+    if blank-page(here().page()){return}
     set par(first-line-indent:0pt,spacing:0pt,leading:0pt)
     let hp=here().page()
     let latest=query(heading.where(level:1).before(here())).at(-1,default:none)
@@ -145,6 +155,7 @@
     line(length:100%,stroke:.5pt)
   }
   let footer(fmt,f)=context {
+    if blank-page(here().page()){return}
     set par(first-line-indent:0pt,spacing:0pt,leading:0pt)
     center-text(counter(page).display(fmt),n:9pt,f:f)
   }
@@ -152,7 +163,7 @@
   counter(page).update(1)
   set heading(numbering:(..ns)=>{
     let a=ns.pos()
-    if a.len()==1{[第#numbering("一",a.first())章]}else if a.len()==4{numbering("（1）",a.last())}else{numbering("1.1",..a)}
+    if a.len()==0{[]}else if a.len()==1{[第#numbering("一",a.first())章]}else if a.len()==4{numbering("（1）",a.last())}else{numbering("1.1",..a)}
   })
   show heading:set par(first-line-indent:0pt,leading:4pt,spacing:0pt,justify:false)
   show heading:set block(sticky:true)
@@ -193,7 +204,9 @@
     front([目录],outline(title:none,depth:3,indent:2em),listed:false)
   }
   rectify()
-  set page(numbering:"1",footer:footer("1",zh-serif))
+  let has-note(x)=if x==none{false}else if x.func()==footnote{true}else if x.has("children"){x.children.any(has-note)}else if x.has("body") and x.func() not in (text,raw){has-note(x.body)}else{false}
+  let reserve=if has-note(slots.body) or has-note(slots.at("appendix",default:none)){18pt}else{0pt}
+  set page(margin:margin+(bottom:20mm+reserve),numbering:"1",footer:footer("1",zh-serif),footer-descent:-9pt+reserve)
   counter(page).update(1)
   counter(heading).update(0)
   show footnote.entry:set text(size:9pt)
@@ -220,7 +233,7 @@
   let run=()
   let chapter=0
   for x in entries {
-    if x.func()==heading and x.depth==1 and x.at("outlined",default:true){
+    if x.func()==heading and x.at("depth",default:x.at("level",default:1))==1 and x.at("outlined",default:true){
       chapter-run(run,calc.max(1,chapter))
       run=()
       rectify()
@@ -243,8 +256,10 @@
       if target==none{h}else{[#h#target]}
     }
     for x in xs {
-      if x.func()==heading and x.depth==1 {
+      if x.func()==heading and x.at("depth",default:x.at("level",default:1))==1 {
+        let anchor=if pending.len()>0 and repr(pending.last().func())=="context"{(pending.pop(),)}else{()}
         if no>0 {chapter-run(pending,numbering("A",no));pending=()}
+        anchor.join()
         no+=1
         ap(no,x.body,target:x.at("label",default:none))
       }else{pending.push(x)}

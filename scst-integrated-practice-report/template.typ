@@ -35,6 +35,6 @@
   s("body")
   if has("conclusion"){heading([结论],numbering:none);s("conclusion")}
   if not meta.is_blind and has("acknowledgements"){heading([致谢],numbering:none);s("acknowledgements")}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{heading([参考文献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:12pt,entry-spacing:12pt)}
+  if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){heading([参考文献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:12pt,entry-spacing:12pt)}
   if has("appendix"){heading([附录],numbering:none);counter(heading).update(0);set heading(numbering:"A.1");s("appendix")}
 }

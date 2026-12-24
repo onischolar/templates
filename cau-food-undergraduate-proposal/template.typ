@@ -35,7 +35,7 @@
       t([学生姓名]),t(names.join("、")),t([学号]),t(pr("student_no")),
       t([班级]),t(pr("class_group")),t([指导教师]),t(pr("supervisor")))
   }
-  let field(label,d,pad:false)=block(width:100%,stroke:.55pt,inset:(x:5pt,y:7pt),above:0pt,below:0pt,breakable:true,{
+  let field(label,d,pad:false,sticky:false)=block(width:100%,stroke:.55pt,inset:(x:5pt,y:7pt),above:0pt,below:0pt,breakable:true,sticky:sticky,{
     block(sticky:true,breakable:false,{set par(first-line-indent:0pt);label})
     if d==none {v(87pt)} else if pad {
       context {
@@ -51,10 +51,10 @@
   field([研究方法与技术路线（500 字以内）],s("methods"),pad:true)
   field([进度计划],s("schedule"),pad:true)
   if structured and s("body")!=none {s("body")}
-  if slots.at("bib_entries",default:()).len()>0 {
-    field([参考文献], render-bib(slots.bibliography,size:10.5pt,leading:7pt,entry-spacing:7pt))
+  if slots.bibliography not in (none,[],[ ]) {
+    field([参考文献], render-bib(slots.bibliography,size:10.5pt,leading:7pt,entry-spacing:7pt),sticky:named and s("appendix")==none)
   }
-  if s("appendix")!=none {s("appendix")}
+  if s("appendix")!=none {block(width:100%,breakable:true,sticky:named,s("appendix"))}
   if named {
     set par(first-line-indent:0pt,justify:false)
     block(width:100%,breakable:false,table(columns:(.8fr,1.25fr,1.25fr),stroke:.55pt,inset:6pt,align:left+horizon,

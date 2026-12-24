@@ -25,6 +25,7 @@
  set document(title:meta.title,author:a.map(n))
  set text(font:zh-serif,size:12pt,lang:"zh",overhang:false,top-edge:1em,bottom-edge:0pt)
  set page(paper:"a4",margin:(left:65.3pt,right:64.7pt,top:85pt,bottom:66pt))
+ show footnote.entry:it=>pad(bottom:12pt,it)
  set par(leading:10pt,spacing:10pt)
  let safe(x,w)=context{
   let y=if x==none{""}else{str(x)}
@@ -84,7 +85,13 @@
  {
   set text(font:zh-kai)
   set par(leading:8pt,spacing:8pt,first-line-indent:(amount:2em,all:true))
-  for t in ("一、《申报书》请用计算机填写，所有表格均可加行加页，排版清晰。","二、封面上方“项目登记号”，申报人不得填写；“课题类别”填写“重点课题”“一般课题”或“青年课题”；“课题名称”一般不加副标题。","三、“选题类别”参照《选题指南》按所选项填1个字符。“（一）大中小学思政课一体化建设研究”填A，“（二）高校‘马院+书院’协同育人工作研究”填B，“（三）思政工作队伍建设与能力提升研究”填C，“（四）高校辅导员工作研究”填D，“（五）大中小学心理健康教育工作研究”填E，“（六）高校马克思主义学院内涵式发展研究”填F，“（七）思政课教学改革与质量提升研究”填G，“（八）民办高校思想政治工作研究”填H。","四、《数据表》的填写和录入，相关问题可咨询厅思政部。","五、《申报书》纸质版报送一式3份，统一用A3纸双面印制、中缝装订。各市（州）教育局统筹辖区内中小学及教研部门思政教研员统一报送，各高校、省属中学、省教科院及省教师发展中心直接向厅思政部报送。"){ t;parbreak() }
+  for t in (
+    "一、《申报书》请用计算机填写，所有表格均可加行加页，排版清晰。",
+    "二、封面上方“项目登记号”，申报人不得填写；“课题类别”填写“重点课题”“一般课题”或“青年课题”；“课题名称”一般不加副标题。",
+    "三、“选题类别”参照《选题指南》按所选项填1个字符。“（一）大中小学思政课一体化建设研究”填A，“（二）高校‘马院+书院’协同育人工作研究”填B，“（三）思政工作队伍建设与能力提升研究”填C，“（四）高校辅导员工作研究”填D，“（五）大中小学心理健康教育工作研究”填E，“（六）高校马克思主义学院内涵式发展研究”填F，“（七）思政课教学改革与质量提升研究”填G，“（八）民办高校思想政治工作研究”填H。",
+    "四、《数据表》的填写和录入，相关问题可咨询厅思政部。",
+    "五、《申报书》纸质版报送一式3份，统一用A3纸双面印制、中缝装订。各市（州）教育局统筹辖区内中小学及教研部门思政教研员统一报送，各高校、省属中学、省教科院及省教师发展中心直接向厅思政部报送。",
+  ){ t;parbreak() }
  }
  pagebreak(weak:true)
  set page(footer:context{
@@ -134,7 +141,7 @@
    [5. [预期成果] 成果形式、宣传转化及预期学术价值和社会效益等。（略写）],
    [6. [参考文献] 开展本课题研究的主要中外参考文献。（略写）]))
   room(350pt,454pt,s("body"))
-  if slots.bib_entries.len()>0{render-bib(slots.bibliography)}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){render-bib(slots.bibliography)}
  })
  pagebreak(weak:true)
  H[三、研究基础]

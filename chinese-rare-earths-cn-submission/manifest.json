@@ -50,16 +50,18 @@
     "author_units": {
       "type": "string",
       "label": {
-        "zh": "作者的完整单位（含省、市、邮编）；每行一作者，一人有多个单位用竖线｜分隔",
-        "en": "Full affiliations with location and postal code. One author per line; split multiple affiliations with ｜"
-      }
+        "zh": "作者单位",
+        "en": "Author affiliations"
+      },
+      "description": "作者单位列表优先；未填才用本项。含省市邮编，每行一作者，多单位用｜隔开。"
     },
     "units_en": {
       "type": "string",
       "label": {
-        "zh": "英文单位（含城市、邮编、国家），按照中文单位去重编号每行对应一个",
-        "en": "English affiliations with city, postal code and country, one per numbered Chinese affiliation"
-      }
+        "zh": "英文单位",
+        "en": "English affiliations"
+      },
+      "description": "优先使用作者栏已选单位；仅旧稿未提供相应单位时使用本项。英文单位（含城市、邮编、国家），按照中文单位去重编号每行对应一个"
     },
     "classification": {
       "type": "string",
@@ -106,16 +108,18 @@
     "corresponding_authors": {
       "type": "string",
       "label": {
-        "zh": "加星通信作者序号，用英文逗号分隔，如 1,3",
-        "en": "Comma-separated listed author numbers for the corresponding-author asterisk, e.g. 1,3"
-      }
+        "zh": "通信作者序号",
+        "en": "Corresponding authors"
+      },
+      "description": "加星通信作者序号，用英文逗号分隔，如 1,3"
     },
     "received_date": {
       "type": "string",
       "label": {
-        "zh": "责任编辑提供的收稿日期（如期刊要求填投稿日，则填实际日期）",
+        "zh": "收稿日期",
         "en": "Confirmed receipt date (or actual submission date if requested)"
-      }
+      },
+      "description": "责任编辑提供的收稿日期（如期刊要求填投稿日，则填实际日期）"
     },
     "volume": {
       "type": "string",
@@ -148,9 +152,10 @@
     "reference_translation": {
       "type": "string",
       "label": {
-        "zh": "中文文献英文译文，每行「文献键｜英文译文」",
+        "zh": "中文文献英文译文",
         "en": "One Chinese-reference citation key ｜ translation per line"
-      }
+      },
+      "description": "每行「文献键｜英文译文」"
     }
   }
 }

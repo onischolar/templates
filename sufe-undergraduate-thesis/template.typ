@@ -105,7 +105,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face,w:"regular")
+          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face,w:"regular");v(5pt,weak:false)
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1pt),..h.children.map(x=>strong(x)),
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1pt))
@@ -163,7 +163,14 @@
     section([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:4pt))
   }
   if "survey" in slots{section([调查附记],slots.survey)}
-  if "appendix" in slots{new();series(nodes(slots.appendix),ap:true)}
+  if "appendix" in slots{
+    new();let xs=nodes(slots.appendix);let k=xs.position(root)
+    if k==none{series(xs,ap:true)}else{
+      let prefix=xs.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      series(anchor+(xs.at(k),)+prefix+xs.slice(k+1),ap:true)
+    }
+  }
   if "translation" in slots{section([外文文献翻译],slots.translation)}
   if not blind and "acknowledgements" in slots{section([致谢],slots.acknowledgements)}
   notes

@@ -138,6 +138,7 @@
     block({
       set text(size: 12pt)
       set par(first-line-indent: 0pt, leading: 10pt, spacing: 10pt)
+      slots.at("bib_manual", default: none)
       oni-bib-default(mode: "grid", entries: ordered.map(e => e + (label: [],)), leading: 10pt, entry-spacing: 10pt)
     })
   } else if slots.bibliography not in (none, []) {

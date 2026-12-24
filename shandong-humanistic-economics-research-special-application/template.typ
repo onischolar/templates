@@ -125,7 +125,7 @@
     })
     if note!=none {v(5pt);text(size:11pt,note)}
   }
-  let arg={slot("body");if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}}
+  let arg={slot("body");if (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}}
   area([二、课题论证],argument,arg,600pt)
   if not blind {area([三、完成课题研究的基础和保证],basis.slice(0,basis.len() - 1),slot("foundation"),508pt,note:basis.last())}
   br();rule();hd([四、预期研究成果])

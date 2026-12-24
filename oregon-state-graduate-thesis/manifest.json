@@ -1,0 +1,168 @@
+{
+  "id": "oregon-state-graduate-thesis",
+  "name": {
+    "zh": "俄勒冈州立大学硕博学位论文",
+    "en": "Oregon State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于俄勒冈州立大学常规硕士学位论文及博士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for conventional Oregon State University master’s theses and doctoral dissertations."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Oregon State OGE Formatting Guide and April 2025 Word Pretext Pages",
+    "url": "https://graduate.oregonstate.edu/current-students/thesis-guide/formatting-thesis-or-dissertation"
+  },
+  "class": "thesis",
+  "params": {
+    "kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "default": "dissertation",
+      "options": [
+        "dissertation",
+        "thesis"
+      ],
+      "optionLabels": {
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "exam_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Final examination date"
+      },
+      "setup": true
+    },
+    "commencement_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Commencement year"
+      },
+      "setup": true,
+      "description": "Enter the year of the June following the final examination."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "主导师",
+        "en": "Major professor"
+      },
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-major professor"
+      }
+    },
+    "school_officer": {
+      "type": "string",
+      "label": {
+        "zh": "学术负责人",
+        "en": "Academic unit officer"
+      },
+      "description": "Enter their official position and unit, not a signature; e.g. Head of the School of …"
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright notice"
+      },
+      "description": "Leave blank to omit the optional leaf, or enter your approved notice (e.g. All Rights Reserved)."
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "setup": true,
+      "default": "one-half",
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "number_headings": {
+      "type": "boolean",
+      "label": {
+        "zh": "章节编号",
+        "en": "Heading numbering"
+      },
+      "default": true
+    },
+    "binding": {
+      "type": "boolean",
+      "label": {
+        "zh": "装订边距",
+        "en": "Binding margin"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "school_officer",
+      "license"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

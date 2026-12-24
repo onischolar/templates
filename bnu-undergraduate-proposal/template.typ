@@ -49,7 +49,7 @@
   if s("research")!=none and s("body")!=none { slots.body }
   area([论文撰写提纲],s("planned-outline"),80pt)
   area([计划进度及其内容],s("timing"),80pt)
-  let bib=if slots.at("bib_entries",default:()).len()>0 {
+  let bib=if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt)
   } else {none}
   area([参考文献],bib,110pt)

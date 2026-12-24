@@ -188,7 +188,7 @@
   set figure(gap:5pt)
   show figure.caption:set text(font:(..latin-serif, ..zh-serif),size:10.5pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)
-  set table(align:center+horizon,stroke:(x,y)=>(top:if y==0{1pt}else if y==1{.5pt}else{none}))
+  set table(align:center+horizon,stroke:(x,y)=>(top:if y==0{1pt}else{none},bottom:if y==0{.5pt}else{none}))
   show table.cell:set text(size:10.5pt)
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)
   show table:t=>block(breakable:true,stroke:(bottom:1pt),t)

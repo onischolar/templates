@@ -1,3 +1,5 @@
+
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -80,10 +82,11 @@
   },sz:8.2pt,advance:14.25pt,just:true))
   flow(slots.body,indent:21pt,just:true)
   if named and "acknowledgements" in slots {flow(fld("致谢　",slots.acknowledgements),indent:21pt,just:true)}
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     header([参 考 文 献])
     show:flow.with(sz:8.2pt,advance:14.25pt)
     let all=slots.bib_entries
+    render-bib(slots.at("bib_manual", default: none))
     for e in all.filter(e=>e.lang=="zh")+all.filter(e=>e.lang!="zh") {
       block(width:100%,inset:(left:18.1pt),below:6.05pt,{
         set par(first-line-indent:(amount:-18.1pt,all:true))

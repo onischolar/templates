@@ -32,14 +32,17 @@
       "label": {
         "zh": "博士学位论文（不选为硕士）",
         "en": "Doctoral dissertation (otherwise master’s thesis)"
-      }
+      },
+      "setup": true
     },
     "professional": {
       "type": "boolean",
       "label": {
-        "zh": "硕士封面使用专业类别和专业领域（不选为学术型）",
-        "en": "Professional master’s category and field (otherwise academic disciplines)"
-      }
+        "zh": "专业学位",
+        "en": "Professional"
+      },
+      "setup": true,
+      "description": "硕士封面使用专业类别和专业领域（不选为学术型）"
     },
     "title_en": {
       "type": "string",
@@ -60,14 +63,16 @@
       "label": {
         "zh": "指导教师姓名",
         "en": "Supervisor name"
-      }
+      },
+      "setup": true
     },
     "supervisor_rank": {
       "type": "string",
       "label": {
         "zh": "指导教师职称",
         "en": "Supervisor title"
-      }
+      },
+      "setup": true
     },
     "supervisor2": {
       "type": "string",
@@ -88,49 +93,56 @@
       "label": {
         "zh": "一级学科或专业类别",
         "en": "Primary discipline or professional category"
-      }
+      },
+      "setup": true
     },
     "major2": {
       "type": "string",
       "label": {
         "zh": "二级学科或专业领域",
         "en": "Secondary discipline or professional field"
-      }
+      },
+      "setup": true
     },
     "direction": {
       "type": "string",
       "label": {
         "zh": "研究方向",
         "en": "Research area"
-      }
+      },
+      "setup": true
     },
     "college": {
       "type": "string",
       "label": {
         "zh": "培养学院",
         "en": "School"
-      }
+      },
+      "setup": true
     },
     "degree_cn": {
       "type": "string",
       "label": {
         "zh": "申请学位全称（如工学博士）",
         "en": "Full degree title in Chinese"
-      }
+      },
+      "setup": true
     },
     "degree_en": {
       "type": "string",
       "label": {
-        "zh": "英文申请学位领域（不加 Master of / Doctor of）",
-        "en": "Degree field without Master of / Doctor of"
-      }
+        "zh": "英文学位名称",
+        "en": "Degree in English"
+      },
+      "description": "英文申请学位领域（不加 Master of / Doctor of）"
     },
     "submit_date": {
       "type": "string",
       "label": {
         "zh": "提交年月（中文）",
         "en": "Submission month and year in Chinese"
-      }
+      },
+      "setup": true
     },
     "submit_date_en": {
       "type": "string",
@@ -163,10 +175,11 @@
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "官方独创性及版权授权亲签 PDF（第一页）",
-        "en": "Signed official statement and authorization PDF (first page)"
+        "zh": "独创声明和授权PDF",
+        "en": "Statement PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "官方独创性及版权授权亲签 PDF（第一页）"
     },
     "lists": {
       "type": "boolean",
@@ -178,16 +191,18 @@
     "figures_en": {
       "type": "string",
       "label": {
-        "zh": "图英文题名，每行一条（与稿件已填英文图题二选一）",
-        "en": "English figure captions, one per line (or use inline captions, not both)"
-      }
+        "zh": "英文图题",
+        "en": "Figures en"
+      },
+      "description": "图英文题名，每行一条（与稿件已填英文图题二选一）"
     },
     "tables_en": {
       "type": "string",
       "label": {
-        "zh": "表英文题名，每行一条（与稿件已填英文表题二选一）",
-        "en": "English table captions, one per line (or use inline captions, not both)"
-      }
+        "zh": "英文表题",
+        "en": "Tables en"
+      },
+      "description": "表英文题名，每行一条（与稿件已填英文表题二选一）"
     }
   },
   "review": {

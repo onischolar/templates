@@ -102,10 +102,10 @@
   special([心得体会])
   prose("reflections")
  }
- if slots.bib_entries.len()>0 {
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
   pagebreak(weak:true)
   special([参考文献])
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:8pt,entry-spacing:8pt)
+  slots.at("bib_manual",default:none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:8pt,entry-spacing:8pt)
  }
  if slots.at("appendix",default:[])!=[] {
   pagebreak(weak:true)

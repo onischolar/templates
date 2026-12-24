@@ -55,35 +55,41 @@
       "label": {
         "zh": "作者姓名英文",
         "en": "Author name in English"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student ID"
-      }
+      },
+      "setup": true
     },
     "school": {
       "type": "string",
       "label": {
         "zh": "培养学院",
         "en": "School"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
-        "zh": "一级学科（学术）或专业学位类别（专业）",
+        "zh": "专业",
         "en": "Primary discipline (academic) or degree category (professional)"
-      }
+      },
+      "setup": true,
+      "description": "一级学科（学术）或专业学位类别（专业）"
     },
     "supervisor": {
       "type": "string",
       "label": {
         "zh": "指导教师及职称",
         "en": "Supervisor name and title"
-      }
+      },
+      "setup": true
     },
     "additional": {
       "type": "string",
@@ -104,14 +110,17 @@
       "label": {
         "zh": "英文论文题目",
         "en": "English thesis title"
-      }
+      },
+      "setup": true
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "本人真实签署的声明与授权书PDF",
-        "en": "Genuinely signed declaration and license PDF"
-      }
+        "zh": "声明与授权书PDF",
+        "en": "Declaration and authorization PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "上传本人真实签署的声明与授权书 PDF。"
     },
     "school_en": {
       "type": "string",
@@ -165,9 +174,10 @@
     "secret": {
       "type": "string",
       "label": {
-        "zh": "保密等级★期限（公开论文留空）",
+        "zh": "保密等级★期限",
         "en": "Confidentiality and term if approved"
-      }
+      },
+      "description": "保密等级★期限（公开论文留空）"
     },
     "defence": {
       "type": "string",
@@ -181,7 +191,8 @@
       "label": {
         "zh": "提交论文日期",
         "en": "Submission date"
-      }
+      },
+      "setup": true
     },
     "confer": {
       "type": "string",
@@ -221,23 +232,28 @@
     "subdivision": {
       "type": "string",
       "label": {
-        "zh": "专业学位领域（仅专业学位）",
+        "zh": "专业学位领域",
         "en": "Professional field (professional degrees only)"
-      }
+      },
+      "description": "专业学位领域（仅专业学位）",
+      "setup": true
     },
     "subdivision_en": {
       "type": "string",
       "label": {
-        "zh": "专业学位领域英文（仅专业学位）",
+        "zh": "专业学位领域英文",
         "en": "Professional field in English (professional degrees only)"
-      }
+      },
+      "description": "专业学位领域英文（仅专业学位）"
     },
     "doctoral": {
       "type": "boolean",
       "label": {
-        "zh": "博士学位论文（默认硕士）",
+        "zh": "博士学位论文",
         "en": "Doctoral dissertation; default is master’s thesis"
-      }
+      },
+      "setup": true,
+      "description": "博士学位论文（默认硕士）"
     }
   },
   "slotOrder": [

@@ -20,7 +20,7 @@
     }
     (before,after)
   }
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and (x.fields().at("level",default:auto)==1 or (x.fields().at("level",default:auto)==auto and x.fields().at("depth",default:1)==1))
   let chapter(..xs)=numbering("1.1.1.1",..xs.pos())
   let cen(c,n:12pt,f:face,w:"regular")=align(center,{
     set par(first-line-indent:0pt,spacing:0pt,leading:6pt,justify:false)
@@ -116,7 +116,8 @@
   let heading-label(y)=if y==none{[]}else if y.numbering==none{y.body}else{
     [#numbering(y.numbering,..counter(heading).at(y.location())) #y.body]
   }
-  let header=context {
+  let filler(p)=query(<njust-front-end>).any(x=>x.location().page()==p - 1) and not query(<njust-body>).any(x=>x.location().page()==p)
+  let header=context if not filler(here().page()){
     let odd=calc.odd(here().page())
     let a=query(heading.where(level:1)).filter(j=>j.location().page()<=here().page()).at(-1,default:none)
     block(width:100%,{
@@ -127,7 +128,7 @@
     })
   }
   set page(..sheet,header:header,header-ascent:8mm,footer-descent:4mm,
-    footer:context align(if calc.odd(here().page()){right}else{left},text(pg(here()),size:9pt)),numbering:none)
+    footer:context if not filler(here().page()){align(if calc.odd(here().page()){right}else{left},text(pg(here()),size:9pt))},numbering:none)
   set heading(numbering:chapter)
   show heading: it=>{
     let n=it.level
@@ -164,7 +165,7 @@
     })
   }
   if "symbols" in slots{title([注释表],slots.symbols)}
-  pagebreak(weak:true,to:"odd");counter(page).update(1);[#metadata(none)<njust-body>]
+  [#metadata(none)<njust-front-end>];pagebreak(weak:true,to:"odd");counter(page).update(1);[#metadata(none)<njust-body>]
   counter(heading).update(0)
   set figure.caption(separator:h(1em))
   show figure.caption:set align(center)
@@ -180,7 +181,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt)
+          block(inset:(bottom:5pt),cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -232,7 +233,13 @@
       counter(page).update(1)
     }
     let xs=nodes(slots.appendix)
-    if not xs.any(root){series((heading([]),)+xs,appendix:true)}else{series(xs,appendix:true)}
+    let first=xs.position(root)
+    if first==none{series((heading([]),)+xs,appendix:true)}
+    else{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      series((xs.at(first),)+intro+xs.slice(first+1),appendix:true)
+    }
   }
   if not ug and not anonymous and (doctoral or g("spine")==true){
     leaf({

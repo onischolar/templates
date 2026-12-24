@@ -27,8 +27,7 @@
     counter(figure.where(kind: table)).update(0)
     v(16mm)
     block(text(size: 20pt, weight: "bold", [#h.supplement #n]))
-    v(8mm)
-    block(text(size: 25pt, weight: "bold", h.body))
+    if h.body!=[]{v(8mm);block(text(size:25pt,weight:"bold",h.body))}
     v(9mm)
   }
   let index(title, kind) = context {
@@ -63,7 +62,7 @@
   set text(font: latin-serif.slice(4, 5) + latin-serif + zh-serif, size: 12pt, lang: "en", region: "GB", top-edge: 1em, bottom-edge: 0pt)
   set par(leading: 8mm - 12pt, spacing: 8mm - 12pt, justify: true, first-line-indent: 1.5em)
   show quote.where(block: true): set par(leading: 0pt, spacing: 0pt, first-line-indent: 0pt)
-  set figure(numbering: n => context numbering("1.1", calc.max(1, counter(heading).get().first()), n))
+  set figure(numbering: n => numbering("1.1", calc.max(1, counter(heading).get().first()), n))
   show table: set text(size: 11pt)
   show table: set par(justify: false, first-line-indent: 0pt, leading: 3pt, spacing: 3pt)
   show footnote.entry: set text(size: 10pt)
@@ -99,7 +98,7 @@
   counter(page).update(1)
   {
     set par(leading: 3pt, spacing: 3pt, first-line-indent: 0pt)
-    outline(title: [Contents])
+    context if query(heading.where(outlined:true)).len()>0 {outline(title:[Contents])}
     if field("lists", d: true) {
       index([List of Figures], image)
       index([List of Tables], table)
@@ -120,11 +119,20 @@
     [#metadata(none) <thesis-appendix>]
     counter(heading).update(0)
     set heading(numbering: "A.1", supplement: [Appendix])
-    set figure(numbering: n => context numbering("A.1", calc.max(1, counter(heading).get().first()), n))
+    set figure(numbering: n => numbering("A.1", calc.max(1, counter(heading).get().first()), n))
     show heading.where(level: 1): chapter-look
-    use("appendix")
+    let app=use("appendix")
+    let xs=if app.func()==[].func(){app.children}else{(app,)}
+    let first=xs.position(x=>x.func()==heading and x.depth==1)
+    if first==none{heading(level:1,[]);app}
+    else if first==0{app}
+    else{
+      let prefix=xs.slice(0,first)
+      if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+      xs.at(first);prefix.join();xs.slice(first + 1).join()
+    }
   }
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     pagebreak(weak: true)
     heading(numbering: none)[Bibliography]
     render-bib(slots.bibliography, leading: 2pt, entry-spacing: 6pt)

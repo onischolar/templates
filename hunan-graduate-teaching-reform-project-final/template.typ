@@ -100,7 +100,7 @@
   br();v(4pt);tag([三、项目研究总结报告],size:15pt);v(.55pt)
   frame({
     [内容提示：预定计划执行情况，项目研究和实践情况，研究工作中取得的主要成绩和收获，研究工作有哪些不足，有哪些问题尚需深入研究，研究工作中的困难、问题和建议。];parbreak()
-    slots.body;if slots.bib_entries.len()>0 {render-bib(slots.bibliography)};gap(566.2pt,slots.body)
+    let report={slots.body;if slots.at("bibliography",default:none) not in (none,[]) {render-bib(slots.bibliography)}};report;gap(566.2pt,report)
   })
   br();v(4pt);tag([四、经费使用情况]);v(-.45pt)
   {

@@ -56,6 +56,6 @@
     if has(k){heading(t);s(k)}
   }
   s("body")
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{heading([参考文献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:11pt,entry-spacing:11pt)}
+  if slots.bibliography not in (none,[]){heading([参考文献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:11pt,entry-spacing:11pt)}
   if has("appendix"){heading([附录],numbering:none);counter(heading).update(0);set heading(numbering:"A.1");s("appendix")}
 }

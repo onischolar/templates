@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": latin-serif, zh-serif
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -100,8 +101,8 @@
     let rr=slots.at("bib_entries",default:())
     if rr.len()>0 or has(slots.at("bibliography",default:none)){
       band("References")
+      slots.at("bib_manual", default: none)
       if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:24pt,leading:lead,entry-spacing:lead)}
-      else{slots.bibliography}
     }
     if has(slots.at("appendix",default:none)){band("Appendix");slots.appendix;parbreak()}
   }

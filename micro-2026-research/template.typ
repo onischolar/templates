@@ -82,7 +82,7 @@
     set par(justify:false,first-line-indent:0pt,leading:2pt,spacing:2pt)
     text(size:11pt,a.name)
     for key in ("department","affiliation","location","email","orcid"){
-      let v=a.at(key,default:"")
+      let v=if key=="affiliation"{a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup().join("\n")}else{a.at(key,default:"")}
       if v!=""{
         linebreak()
         if key=="department" or key=="affiliation"{v}

@@ -96,7 +96,14 @@
       ]
     }
   }
-  let foot(n) = context { align(center, text(font: latin-serif, size: 10.5pt, counter(page).display(n))) }
+  let foot(n) = context {
+    let end=query(<nju-front-end>).first(default:none)
+    let main=query(<nju-main>).first(default:none)
+    let empty=not ("abstract" in slots or "abstract-en" in slots or "symbols" in slots or query(heading.where(outlined:true)).len()>0 or query(figure.where(outlined:true)).len()>0)
+    if end==none or main==none or not (here().page() < main.location().page() and (here().page()>end.location().page() or (empty and here().page()==end.location().page()))){
+      align(center,text(font:latin-serif,size:10.5pt,counter(page).display(n)))
+    }
+  }
   set page(paper: "a4", margin: margins, header: none, footer: foot("1"))
   counter(page).update(1)
   if "abstract" in slots {
@@ -129,14 +136,16 @@
     if meta.keywords_en_list.len() > 0 { parbreak(); [*Keywords:* #meta.keywords_en_list.join("; ")] }
     pagebreak(weak: true)
   }
-  {
-    show heading: set text(font: zh-serif, size: 16pt, weight: "bold")
-    heading(numbering: none, outlined: false)[目　录]
-  }
   show outline.entry: set par(first-line-indent: 0pt)
   show outline.entry: set text(font: zh-serif, size: 12pt)
   show outline.entry.where(level: 1): set text(font: zh-sans, size: 14pt)
-  outline(title: none, depth: 3, indent: 1em)
+  context if query(heading.where(outlined:true)).len()>0{
+    {
+      show heading: set text(font: zh-serif, size: 16pt, weight: "bold")
+      heading(numbering: none, outlined: false)[目　录]
+    }
+    outline(title: none, depth: 3, indent: 1em)
+  }
   context {
     for kind in ((kind: image, title: [插图清单]), (kind: table, title: [附表清单])) {
       let target = figure.where(kind: kind.kind, outlined: true)
@@ -146,9 +155,11 @@
     }
   }
   if "symbols" in slots { section([符号、缩略语与术语], slots.symbols, listed: false) }
+  [#metadata(none) <nju-front-end>]
   pagebreak(weak: true, to: "odd")
   set page(footer: foot("1"))
   counter(page).update(1)
+  [#metadata(none) <nju-main>]
   counter(heading).update(0)
   let content(doc, appendix: false) = {
     set heading(numbering: (..v) => {
@@ -166,7 +177,18 @@
       set math.equation(numbering: n => [(#seq(n))], supplement: [式])
       items.join()
     }
-    for node in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
+    let nodes=if doc.func()==[].func(){doc.children}else{(doc,)}
+    let root(x)=x.func()==heading and x.at("depth",default:1)==1 and x.at("outlined",default:true)
+    if appendix{
+      let first=nodes.position(root)
+      if first==none{pagebreak(weak:true);heading([附录 A],numbering:none);ch=1}
+      else if first>0{
+        let intro=nodes.slice(0,first)
+
+        nodes=(nodes.at(first),)+intro+nodes.slice(first+1)
+      }
+    }
+    for node in nodes {
       if node.func() == heading and node.at("depth", default: 1) == 1 and node.at("outlined", default: true) {
         render(pending, ch)
         pending = ()

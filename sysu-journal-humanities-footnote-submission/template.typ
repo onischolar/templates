@@ -1,5 +1,4 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   let human=true
   let blind=meta.is_blind
@@ -135,7 +134,7 @@
       if h!=none and h.func()==table.header and not t.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let cont=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          centered([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:9pt,weight:"regular")
+          centered([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:9pt,weight:"regular");v(5pt,weak:false)
         })
         table(columns:t.columns,table.header(cont,table.hline(stroke:1pt),..h.children,table.hline(stroke:.55pt)),..t.children.slice(1),table.hline(stroke:1pt))
       }else{t}
@@ -146,11 +145,6 @@
   content-notes(slots.body)
   if not blind and "acknowledgements" in slots{
     block(above:7pt,{text([致谢：],weight:"bold");slots.acknowledgements})
-  }
-  if not human and slots.bibliography!=none and slots.bibliography!=[]{
-    block(width:100%,above:11pt,below:5pt,sticky:true,text([参考文献],font:heads,size:10.5pt,weight:"bold"))
-    show emph:e=>text(e.body,style:"normal")
-    render-bib(slots.bibliography,size:9pt,leading:5pt,entry-spacing:5pt,hanging-indent:1em)
   }
   if "appendix" in slots{
     heading([附录],numbering:none);content-notes(slots.appendix)

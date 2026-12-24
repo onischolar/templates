@@ -1,10 +1,10 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": oni-bib-default, render-bib
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -70,6 +70,15 @@
  set figure.caption(separator:h(1em))
  show figure.caption:set align(center)
  show figure.where(kind:table):set align(center)
+ show figure.caption.where(position:top):set block(sticky:true)
+ // The toolkit's default keeps tables that fit one page atomic. An inline
+ // manuscript instead paginates native rows in the available space.
+ show figure.where(kind:table):f=>{
+   if f.caption!=none {block(width:100%,sticky:true,below:f.gap,align(center,f.caption))}
+   set align(center)
+   show block:set block(breakable:true)
+   f.body
+ }
  show figure.caption:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show figure.caption:set par(first-line-indent:0pt,justify:false)
  let section(k)=block(sticky:true,above:9pt,below:4.5pt,tx(12pt,k,font:zh-sans))
@@ -95,10 +104,12 @@
  }
  slots.body
  if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
- if slots.bib_entries.len()>0 {
+ if slots.bib_entries.len()>0 or slots.bibliography not in (none,[],[ ]) {
    section[参考文献]
    show "et al.":v=>emph(v)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)
+   let manual=slots.at("bib_manual",default:none)
+   if manual not in (none,[],[ ]) {render-bib(manual,size:10.5pt,leading:4.5pt,entry-spacing:4.5pt)}
+   if slots.bib_entries.len()>0 {oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)}
  }
  if "appendix" in slots {section[附录];slots.appendix}
 }

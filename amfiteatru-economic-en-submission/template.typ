@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": latin-serif, latin-sans
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -107,10 +108,10 @@
   let ai=get(if blind{"anonymous_ai_statement"}else{"ai_statement"})
   if has(ai){heading-lbl("Generative Artificial Intelligence (GenAI) usage statement");ai;parbreak()}
   let rr=slots.at("bib_entries",default:())
-  if rr.len()>0 or "bibliography" in slots{
+  if rr.len()>0 or slots.at("bibliography",default:none) not in (none,[],[ ]){
     heading-lbl("References")
+    slots.at("bib_manual", default: none)
     if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:21.6pt,leading:lead,entry-spacing:lead)}
-    else{slots.bibliography}
   }
   if has(slots.at("appendix",default:none)){slots.appendix}
 }

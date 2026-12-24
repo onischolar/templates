@@ -119,16 +119,10 @@
     pagebreak(weak:true);heading([参考文献],numbering:none)
     let entries = slots.bib_entries
     let order = ("zh", "ja", "en", "ru", "ko")
-    let grouped = order.map(lang => entries.filter(e => e.lang == lang)).flatten()
-    let compiled = s("bibliography")
-    let generated = oni-bib-default(mode:"hanging", entries:entries)
-    let parts = if compiled.func() == [].func() { compiled.children } else { (compiled,) }
-    let at = if entries.len() == 0 { none } else { parts.position(x => x == generated) }
-    let bib = if at == none { compiled } else {
-      // Preserve manually authored entries surrounding the engine-generated list.
-      parts.slice(0, at).join()
-      oni-bib-default(mode:"hanging", entries:grouped)
-      parts.slice(at + 1).join()
+    let grouped = order.map(lang => entries.filter(e => e.lang == lang)).flatten() + entries.filter(e => e.lang not in order)
+    let bib = {
+      slots.at("bib_manual", default: none)
+      if grouped.len()>0 {oni-bib-default(mode:"hanging", entries:grouped)}
     }
     render-bib(bib, size:10.5pt, leading:5.5pt, entry-spacing:5.5pt)
   }

@@ -1,24 +1,17 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))=context{
-  let blind=meta.is_blind
-  let people=if blind{()}else{meta.authors}
-  let s(k)=slots.at(k,default:[])
-  let g(k)=meta.at(k,default:"")
-  let p(k)=if blind{""}else{g(k)}
-  let face=zh-serif
-  let serif=latin-serif
-  let hei=latin-sans.slice(0,-2)+zh-sans
-  let kai=zh-kai
+  let blind=meta.is_blind;let people=if blind{()}else{meta.authors}
+  let s(k)=slots.at(k,default:[]);let g(k)=meta.at(k,default:"");let p(k)=if blind{""}else{g(k)}
+  let face=zh-serif;let serif=latin-serif;let hei=latin-sans.slice(0,-2)+zh-sans;let kai=zh-kai
   let wide=493.18pt
-  let units(a,k)=a.at(k,default:"").split(regex("[;；]")).filter(x=>x!="")
+  let units(a,k)=a.at("affiliation_list",default:()).map(u=>if k=="affiliation_en"{let n=u.at("name_en",default:"");if n in (none,""){u.name}else{n}}else{u.name})
   let uni=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let middle(c,font:face,fs:9pt,weight:"regular",lead:7pt)=block(width:100%,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
     align(center,text(c,font:font,size:fs,weight:weight,top-edge:1em,bottom-edge:0pt))
   })
   let men(en:false)={
-    let nkey=if en{"name_en"}else{"name"}
-    let valid=people.filter(a=>a.at(nkey,default:"")!="")
+    let nkey=if en{"name_en"}else{"name"};let valid=people.filter(a=>a.at(nkey,default:"")!="")
     if valid.len()>0{
       let fn=if en{serif}else{face}
       middle(valid.map(a=>{
@@ -119,7 +112,11 @@
   set table(stroke:none,align:center+horizon,inset:(x:2pt,y:2.5pt))
   show table:set text(font:face,size:7.5pt)
   show table:set par(first-line-indent:0pt,leading:6.5pt,justify:false)
-  show figure.where(kind:table):f=>{
+  show figure.where(kind:table):f=>context{
+    let idx=query(figure.where(kind:table)).position(g=>g.location()==f.location())
+    let mark=label("oni-table-first-"+str(if idx==none{0}else{idx}))
+    let first-page()={let a=query(mark).at(0,default:none);if a==none{f.location().page()}else{a.location().page()}}
+    show figure.caption:cap=>[#metadata(none)#mark#cap]
     let parts=if f.body.func()==[].func(){f.body.children}else{()}
     let bil=f.caption!=none and parts.len()==2 and parts.first().func()==table
     show block.where(above:.35em):it=>if not bil or it.body.func()==align{it}
@@ -127,10 +124,10 @@
 
       let hd=t.children.at(0,default:none)
       if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let cont=table.cell(colspan:hd.children.len(),inset:0pt,context if f.caption!=none and here().page()>f.location().page(){
+        let cont=table.cell(colspan:hd.children.len(),inset:0pt,context if f.caption!=none and here().page()>first-page(){block(width:100%,inset:(bottom:5pt),{
           middle([表 #f.caption.counter.display(f.caption.numbering)（续） #f.caption.body],font:hei)
-        })
-        let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()==f.location().page(){
+        })})
+        let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()==first-page(){
           show block.where(above:.35em):it=>if it.body.func()!=align{
             context middle([Tab. #f.caption.counter.display(f.caption.numbering) #it.body],font:serif,fs:9pt,lead:5pt)
           }
@@ -157,8 +154,9 @@
   }
   slots.body
   if not blind and s("acknowledgements")!=[]{middle([致谢],font:hei,fs:14pt,weight:"bold");s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
     heading([参考文献],numbering:none)
+    {set text(font:face,size:9pt,top-edge:1em,bottom-edge:0pt);set par(first-line-indent:0pt,hanging-indent:6.3mm,leading:5pt,spacing:5pt,justify:false);(slots.at("bib_manual", default: none))}
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:5pt,{
         set text(font:face,size:9pt,top-edge:1em,bottom-edge:0pt)
@@ -172,8 +170,7 @@
     let items=s("appendix").at("children",default:(s("appendix"),))
     let is-top(x)=x.func()==heading and x.depth==1
     let material(x)=repr(x)!="[]" and repr(x.func()) not in ("space","context","parbreak","linebreak")
-    let first-material=items.position(material)
-    let splits=items.enumerate().filter(((i,h))=>first-material!=none and i>first-material and is-top(h)).map(q=>q.first())+(items.len(),)
+    let first-material=items.position(material);let splits=items.enumerate().filter(((i,h))=>first-material!=none and i>first-material and is-top(h)).map(q=>q.first())+(items.len(),)
     counter(heading).update(0)
     set heading(numbering:"A.1")
     for (i,e) in splits.enumerate(){

@@ -1,10 +1,11 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -72,10 +73,10 @@
  slots.body
  if has(s("appendix")) {s("appendix")}
  if named and has(s("acknowledgements")) {line-item("致谢：",s("acknowledgements"))}
- if cols.len()>0 {
+ if slots.at("bibliography",default:none) not in (none,[],[ ]) {
   sect([参考文献])
   set text(font:latin-serif+zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
-  oni-bib-default(mode:"hanging",entries:cols,leading:5.25pt,entry-spacing:5.25pt,hanging-indent:17pt)
+  {render-bib(slots.at("bib_manual", default: none),leading:5.25pt,entry-spacing:5.25pt,hanging-indent:17pt);if cols.len()>0{oni-bib-default(mode:"hanging",entries:cols,leading:5.25pt,entry-spacing:5.25pt,hanging-indent:17pt)}}
  }
  if named and authors.len()>0 {
   sect([作者信息])

@@ -155,6 +155,7 @@
   set figure.caption(separator:h(1em))
   show figure.caption:set text(font:zh-serif,size:10.5pt)
   show figure.caption:set block(above:6pt,below:6pt)
+  show figure.caption.where(kind:table):set block(sticky:true)
   show figure.where(kind:image): f=>{show figure.caption:set block(below:12pt);f}
   show figure.caption:set align(center)
   show figure.caption:set par(first-line-indent:0pt,leading:5pt)

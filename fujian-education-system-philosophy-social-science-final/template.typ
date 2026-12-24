@@ -93,10 +93,10 @@
   let parse=pv("members").split("\n").filter(t=>t!="").map(q=>range(5).map(i=>q.split("｜").at(i,default:"")))
   let mem=if parse.len()>0 {parse}else {people.filter(p=>p!=name).map(p=>(p,"","","",""))}
   let n=calc.min(7,calc.max(6,mem.len()))
-  let datum(i)=l0(mem.at(i,default:("","","","","")).zip((1,5,6,3,2)))
+  let datum(i,blank-min:26pt)=mem.at(i,default:("","","","","")).zip((1,5,6,3,2)).map(t=>cell(t.first(),n:t.last(),min:if i>=mem.len(){blank-min}else{26pt}))
   v(8pt);head([一、数据表])
   let kw=if has(value("keywords_text")) {value("keywords_text")}else {value("keywords")}
-  data(472pt,table(columns:col,inset:(x:2pt,y:3.5pt),stroke:.5pt,align:center+horizon,
+  let data-record(blank-min:26pt)=table(columns:col,inset:(x:2pt,y:3.5pt),stroke:.5pt,align:center+horizon,
     ..l0((([结项成果名称],2),(value("result_title"),16),([主　题　词],2),(kw,16),
       ([预期成果形式],2),(value("expected_type"),6),([最终成果形式],6),(value("result_type"),4),
       ([计划完成时间],2),(value("planned"),3),([实际完成时间],6),(value("completed"),7),
@@ -109,7 +109,14 @@
       ([通讯地址],1),(pv("address"),13),([邮政编码],1),(pv("postal"),2),
       ([联系电话],1),(pv("phone"),7),([E-mail],4),(pv("email"),5))),
     table.cell(rowspan:n+1,align:center+horizon,stack(dir:ttb,spacing:3pt,..([课],[题],[组],[主],[要],[成],[员]))),
-    ..l0(membercol),..range(n).map(datum).flatten()))
+    ..l0(membercol),..range(n).map(i=>datum(i,blank-min:blank-min)).flatten())
+  context{
+    let h=measure(block(width:472pt,data-record())).height
+    let blank=calc.max(0,n - mem.len())
+    let extra=calc.max(0pt,h - 664pt)
+    let min=if blank>0{calc.max(18pt,26pt - extra/blank)}else{26pt}
+    data(472pt,data-record(blank-min:min))
+  }
   if mem.len()>n {
     data(472pt,table(columns:col,inset:(x:2pt,y:3.5pt),stroke:.5pt,align:center+horizon,
       table.header([成员],..l0(membercol),repeat:true),
@@ -122,7 +129,7 @@
     #text(12pt,[主要内容提示：1.项目研究计划的执行情况；2.所取得的成绩和存在的问题等。（注：本栏可加页）。])
     #v(6pt)
     #s("body")
-    #if bib.len()>0 {v(8pt);oni-bib-default(mode:"hanging",entries:bib)}
+    #if slots.at("bibliography",default:none) not in (none,[],[ ]) {v(8pt);(slots.at("bib_manual", default: none));if bib.len()>0{oni-bib-default(mode:"hanging",entries:bib)}}
   ]
   outlinebox(468pt,bodytext,612pt)
   br()

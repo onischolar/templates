@@ -21,23 +21,40 @@
       "type": "string",
       "default": "review",
       "label": {
-        "zh": "匿名投稿用 review；具名个人核对用 final",
-        "en": "Use review for anonymous submission and final for your named preview"
-      }
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "description": "匿名开关优先于此旧稿件模式；关闭匿名后才显示身份。初投按编辑部要求保持匿名。"
     },
     "funding": {
       "type": "string",
       "label": {
-        "zh": "具名校阅稿文末的资助项目，仅填一项及其编号",
+        "zh": "基金项目",
         "en": "One funding source and grant identifier for the end of the named preview"
-      }
+      },
+      "description": "具名校阅稿文末的资助项目，仅填一项及其编号"
     },
     "subtitle": {
       "type": "string",
       "label": {
-        "zh": "中文副题（不填则隐藏）",
+        "zh": "中文副题",
         "en": "Chinese subtitle, if any"
-      }
+      },
+      "description": "不填则隐藏"
     }
   },
   "review": {

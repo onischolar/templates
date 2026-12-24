@@ -4,12 +4,13 @@
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
   let authors=if meta.is_blind{()}else{meta.authors}
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(u=>u!="").dedup()
+  let author-units(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
+  let units=authors.map(author-units).flatten().dedup()
   let primary=authors.find(a=>a.name==get("corresponding_author"))
   if primary==none{primary=authors.find(a=>a.at("email",default:"")!="")}
   let names=authors.map(a=>{
-    let i=units.position(u=>u==a.at("affiliation",default:""))
-    [#a.name#if i!=none{super(str(i+1))}]
+    let ns=author-units(a).map(u=>str(units.position(x=>x==u)+1))
+    [#a.name#if ns.len()>0{super(ns.join(","))}]
   })
   set document(title:meta.title,author:authors.map(a=>a.name))
   let tag=if meta.is_blind{""}else{get("footer_surname")}
@@ -34,12 +35,12 @@
     front(byline,12pt,11.9pt,25pt)
     if units.len()>0{
       let lines=units.enumerate().map(((i,u))=>{
-        let addr=authors.filter(a=>a.at("affiliation",default:"")==u and a.at("email",default:"")!="")
+        let addr=authors.filter(a=>u in author-units(a) and a.at("email",default:"")!="")
         [#super(str(i+1))#u#if addr.len()>0{[. Email: #addr.map(a=>link("mailto:"+a.email,a.email)).join([; ])]}]
       })
       front(lines.join(linebreak()),12pt,11.9pt,13pt)
     }
-    if primary!=none and primary.at("affiliation",default:"")=="" and primary.at("email",default:"")!=""{
+    if primary!=none and author-units(primary).len()==0 and primary.at("email",default:"")!=""{
       front([Email: #link("mailto:"+primary.email,primary.email)],12pt,11.9pt,6pt)
     }
   }

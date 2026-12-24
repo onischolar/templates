@@ -20,7 +20,7 @@
   let corrmark=if e {"†"} else {"*"}
   let anmark=if e and c {"‡"} else if e or c {"†"} else {"*"}
   let tnmark=if "author-note" in slots {if e and c {"§"} else if e or c {"‡"} else {"†"}} else {anmark}
-  let places(a)=a.affiliation.split("; ").filter(s=>s!="")
+  let places(a)=a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")
   let aff=aa.map(places).flatten().dedup()
   let mail=aa.filter(a=>a.at("email",default:"")!="")
   let lead(_)=[] 
@@ -49,7 +49,7 @@
     else if e.func()==heading {if e.numbering==none {e.body} else {[Section #numbering(e.numbering,..counter(heading).at(e.location()))]}}
     else {it}
   }
-  set table(inset:(x:3.5pt,y:3pt),stroke:(_,y)=>(top:if y<=1 {.5pt}))
+  set table(inset:(x:3.5pt,y:3pt),stroke:(_,y)=>(top:if y==0 {.5pt},bottom:if y==0 {.5pt}))
   show table: it=>align(center,block(breakable:true,stroke:(bottom:.5pt),it))
   show table: set text(size:10pt)
   show table: set par(first-line-indent:0pt,leading:3pt)

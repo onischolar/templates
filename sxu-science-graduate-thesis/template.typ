@@ -206,9 +206,10 @@
     if j<=20{str.from-unicode(0x245f+j)}else{str(j)}
   })
   let spread(xs,ap:false)={
-    let ch=0
+    let ch=0;let k=if ap{xs.position(chapter)}else{none}
+    let prefix=if k!=none and k>0{xs.slice(0,k)}else{()};
     if ap and not xs.any(chapter){[#metadata(none)<sxu-app>];section([附录],"Appendix")}
-    for x in xs{
+    for x in (if k!=none{xs.slice(k)}else{xs}){
       if chapter(x){
         if ch>0{br()}
         ch+=1
@@ -219,6 +220,7 @@
         let ap-label=section([附录 #numbering("A",ch)　#dual(x.body)],[Appendix #numbering("A",ch) #dual(x.body,en:true)])
         let lab=x.at("label",default:none)
         if lab==none{ap-label}else{[#ap-label#lab]}
+        if ch==1{prefix.join()}
       }else{x}
     }
   }

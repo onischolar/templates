@@ -24,11 +24,14 @@
     v(23.7mm);align(center,image("school-wordmark.png",width:99.25mm));v(17mm)
     center-title([本科学生毕业设计（论文）],size:32pt)
     v(38mm)
+    let supervisor=safe("supervisor");let rank=safe("supervisor_title")
+    let long-fields=supervisor.clusters().len()>12 or rank.clusters().len()>12
     align(center,block(width:110mm,grid(columns:(26mm,1fr),column-gutter:2mm,row-gutter:10pt,align:left+bottom,
       t([题　　目],size:14pt),field(meta.title),
       t([学　　院],size:14pt),field(g("college")),t([专　　业],size:14pt),field(g("major")),
       t([学生姓名],size:14pt),field(names.join("、")),t([学　　号],size:14pt),field(safe("student_id")),
-      t([指导教师],size:14pt),grid(columns:(1fr,auto,1fr),align:left+bottom,field(safe("supervisor")),t([职称],size:14pt),field(safe("supervisor_title"))),
+      t([指导教师],size:14pt),if long-fields{field(supervisor)}else{grid(columns:(1fr,auto,1fr),align:left+bottom,field(supervisor),t([职称],size:14pt),field(rank))},
+      ..(if long-fields{(t([职称],size:14pt),field(rank))}else{()}),
       t([论文字数],size:14pt),field(g("word_count")))))
     v(1fr)
     align(center,t([完成日期　#if g("date")==""{[　年　　　月　　　日]}else{g("date")}],size:14pt))
@@ -101,7 +104,7 @@
   if has("introduction"){heading([绪论]);s("introduction")}
   s("body")
   if has("conclusion"){heading([结论]);s("conclusion")}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if slots.bibliography not in (none,[]){
     heading([参考文献：],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:6pt,entry-spacing:6pt)
   }
   if not meta.is_blind and has("acknowledgements"){

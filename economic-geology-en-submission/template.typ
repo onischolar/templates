@@ -1,0 +1,69 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta: (:), slots: (:)) = {
+  show: oni-academic-defaults
+  // Put the lower rule on the header row so it repeats with the header.
+  let slot(k) = slots.at(k, default: [])
+  let has(k) = slot(k) != [] and slot(k) != none
+  let val(k) = meta.at(k, default: "")
+  let blind = meta.is_blind
+  let authors = if blind { () } else { meta.authors }
+  set document(title: meta.title, author: authors.map(a => a.name))
+  set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: center + bottom)
+  set text(font: latin-serif, size: 12pt, top-edge: 1em, bottom-edge: 0pt)
+  set par(first-line-indent: 0pt, leading: 15.6pt, spacing: 15.6pt, justify: false)
+  set heading(numbering: none)
+  show heading: set block(sticky: true, above: 15.6pt, below: 15.6pt)
+  show heading.where(level: 1): it => align(center, text(size: 12pt, weight: "bold", it))
+  show heading.where(level: 2): it => align(left, text(size: 12pt, style: "italic", weight: "regular", it))
+  show heading.where(level: 3): it => text(size: 12pt, style: "italic", weight: "regular", it.body)
+  show figure.where(kind: table): set figure(numbering: "1")
+  show figure.where(kind: table): set figure.caption(position: top)
+  show figure.where(kind: table): it => {
+    set par(leading: 1.8pt, spacing: 1.8pt)
+    show figure.caption: set block(sticky: true)
+    it
+  }
+  show figure.where(kind: image): set figure(numbering: "1.", supplement: [Fig.])
+  show figure.where(kind: image): set figure.caption(separator: [~])
+  show figure.where(kind: image): set block(above: 12pt, below: 12pt)
+  set table(align: left + top)
+  show table.cell: set par(first-line-indent: 0pt, leading: 1.8pt, spacing: 1.8pt)
+  let enunit(u) = if u.at("name_en",default:"") in (none,"") {u.name} else {u.name_en}
+  let units = authors.map(a => a.affiliation_list.map(enunit)).flatten().filter(x=>x!="").dedup()
+  align(center, text(size: 16pt, weight: "bold", meta.title))
+  if authors.len() > 0 {
+    set footnote(numbering: n => "*")
+    align(center, authors.map(a => [
+      #a.name#super(a.affiliation_list.map(enunit).filter(x=>x!="").dedup().map(nm => str(units.position(x => x == nm) + 1)).join(","))
+    ]).join([, ]) + if val("present_address") != "" { footnote([#val("present_address")]) } else { [] })
+    for (i, unit) in units.enumerate() { align(center, [#super(str(i + 1))#unit]) }
+    if val("correspondence") != "" { align(center, [Corresponding author: #val("correspondence")]) }
+  }
+  pagebreak(weak: true)
+  if has("abstract") { heading(level: 1)[Abstract]; slot("abstract") }
+  if meta.keywords_list.len() > 0 { parbreak(); [*Keywords:* #meta.keywords_list.join("; ")]; parbreak() }
+  let parts(c) = if c.has("children") { c.children.map(parts).flatten() } else { (c,) }
+  let is-third(c) = {
+    let f = c.fields()
+    c.func() == heading and (f.at("level", default: auto) == 3 or (f.at("level", default: auto) == auto and f.at("depth", default: 1) == 3))
+  }
+  let run-in = false
+  for x in parts(slot("body")) {
+    if is-third(x) {
+      parbreak()
+      x
+      if x.body.func() != text or not x.body.text.ends-with(".") { [.] }
+      h(0.35em)
+      run-in = true
+    } else if run-in and (x.func() == parbreak or x.func() == linebreak or x.func() == [ ].func()) {
+    } else {
+      x
+      if x.func() != metadata { run-in = false }
+    }
+  }
+  if not blind and has("acknowledgements") { heading(level: 1)[Acknowledgments]; slot("acknowledgements") }
+  if has("bibliography") { heading(level: 1)[References]; render-bib(slot("bibliography"), hanging-indent: 1em) }
+  if has("figure_captions") { pagebreak(weak: true); heading(level: 1)[Figure Captions]; slot("figure_captions") }
+  if has("tables") { pagebreak(weak: true); heading(level: 1)[Tables]; slot("tables") }
+}

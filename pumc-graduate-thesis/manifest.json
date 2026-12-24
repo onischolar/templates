@@ -22,70 +22,83 @@
       "label": {
         "zh": "英文论文题目",
         "en": "English thesis title"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学生学号",
         "en": "Student ID"
-      }
+      },
+      "setup": true
     },
     "department": {
       "type": "string",
       "label": {
         "zh": "学院名称",
         "en": "School or department"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业名称",
         "en": "Major"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "导师姓名及职称",
         "en": "Supervisor's name and title"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "封面成稿年月",
         "en": "Date on Chinese cover"
-      }
+      },
+      "setup": true
     },
     "doctoral": {
       "type": "boolean",
       "label": {
-        "zh": "博士学位论文（不选为硕士）",
-        "en": "Doctoral dissertation (otherwise master’s thesis)"
-      }
+        "zh": "博士学位论文",
+        "en": "Doctoral dissertation"
+      },
+      "setup": true,
+      "description": "不选为硕士。"
     },
     "professional": {
       "type": "boolean",
       "label": {
         "zh": "论文首页标注专业学位",
         "en": "Mark professional degree on title page"
-      }
+      },
+      "setup": true
     },
     "preprinted_cover": {
       "type": "boolean",
       "label": {
-        "zh": "使用学校预印封面纸（不重复套印校名校徽和学位标题）",
+        "zh": "预印封面",
         "en": "Use preprinted cover stock without reprinting names, seal, or degree heading"
-      }
+      },
+      "setup": true,
+      "description": "使用学校预印封面纸（不重复套印校名校徽和学位标题）"
     },
     "print_wrap": {
       "type": "boolean",
       "label": {
-        "zh": "硕士打印 A3 封面书脊（博士默认生成）",
-        "en": "Print master’s A3 cover with spine (automatic for doctorate)"
-      }
+        "zh": "A3封面书脊",
+        "en": "A3 cover and spine"
+      },
+      "setup": true,
+      "description": "硕士打印 A3 封面书脊，博士默认生成。"
     },
     "catalogs": {
       "type": "boolean",
@@ -97,16 +110,18 @@
     "classification": {
       "type": "string",
       "label": {
-        "zh": "密级（公开论文留空）",
-        "en": "Classification (leave blank for public thesis)"
-      }
+        "zh": "密级",
+        "en": "Classification"
+      },
+      "description": "公开论文留空。"
     },
     "advisor_team": {
       "type": "string",
       "label": {
-        "zh": "导师小组（无则留空）",
-        "en": "Advisory committee, if any"
-      }
+        "zh": "导师小组",
+        "en": "Supervisor group"
+      },
+      "description": "无则留空。"
     },
     "research": {
       "type": "string",
@@ -118,10 +133,11 @@
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "手写签字后的独创性声明和版权授权书 PDF（同页）",
-        "en": "Single PDF page of the signed originality declaration and copyright authorization"
+        "zh": "签署声明PDF",
+        "en": "Signed declaration PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "手写签字后的独创性声明和版权授权书 PDF（同页）"
     }
   },
   "review": {

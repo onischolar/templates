@@ -30,10 +30,11 @@
     align(center,text(size:17pt,weight:"bold",meta.title))
     if people.len()>0{
       v(8pt)
-      let affs=people.map(a=>a.at("affiliation",default:"")).filter(x=>x!="").dedup()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup()
+      let affs=people.map(units-of).flatten().dedup()
       align(center,people.map(a=>{
-        let u=a.at("affiliation",default:"")
-        [#a.name#if u!="" and affs.len()>1{super(str(affs.position(v=>v==u)+1))}]
+        let u=units-of(a).map(x=>str(affs.position(v=>v==x)+1)).join(",")
+        [#a.name#if u!="" and affs.len()>1{super(u)}]
       }).join(", "))
       if affs.len()>0{v(5pt);align(center,affs.enumerate().map(((i,u))=>[#if affs.len()>1{super(str(i+1))}#u]).join(linebreak()))}
     }
@@ -45,7 +46,7 @@
   }
   let ai=slots.at("ai-methodology",default:meta.at("ai_methodology",default:""))
   let app=slots.at("appendix",default:none)
-  if slots.body!=[] or ai!="" or app!=none or slots.bib_entries.len()>0{pagebreak(weak:true)}
+  if slots.body!=[] or ai!="" or app!=none or (slots.at("bibliography",default:none) not in (none,[],[ ])){pagebreak(weak:true)}
   slots.body
   if ai!="" and ai!=[]{heading(outlined:false,numbering:none)[AI methodology];ai}
   if not meta.is_blind and "acknowledgements" in slots{
@@ -60,7 +61,7 @@
     })
     app
   }
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading(outlined:false,numbering:none)[References]
     render-bib(slots.bibliography,size:10pt,leading:2.25pt,entry-spacing:2.25pt)
   }

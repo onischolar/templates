@@ -29,7 +29,8 @@
       "label": {
         "zh": "指导教师姓名及职称",
         "en": "Supervisor name and title"
-      }
+      },
+      "setup": true
     },
     "coadvisor": {
       "type": "string",
@@ -43,43 +44,50 @@
       "label": {
         "zh": "学院名称",
         "en": "School name"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "学科专业",
         "en": "Discipline"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "完成日期（年、月、日）",
         "en": "Completion date"
-      }
+      },
+      "setup": true
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "签署后的独创声明和使用授权同页 PDF",
-        "en": "Signed originality and authorization PDF"
+        "zh": "独创声明和授权PDF",
+        "en": "Statement PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "签署后的独创声明和使用授权同页 PDF"
     },
     "design": {
       "type": "boolean",
       "label": {
-        "zh": "毕业设计（不选为论文）",
-        "en": "Graduation design (otherwise thesis)"
-      }
+        "zh": "毕业设计",
+        "en": "Graduation design"
+      },
+      "description": "不选为论文。"
     },
     "discipline": {
       "type": "string",
       "label": {
-        "zh": "封面学科：文、理、工或农（默认理）",
-        "en": "Cover discipline: 文, 理, 工 or 农 (default 理)"
-      }
+        "zh": "封面学科",
+        "en": "Cover discipline"
+      },
+      "setup": true,
+      "description": "文、理、工或农（默认理）。"
     }
   },
   "review": {

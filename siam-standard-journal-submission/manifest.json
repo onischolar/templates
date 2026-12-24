@@ -1,16 +1,71 @@
 {
   "id": "siam-standard-journal-submission",
-  "name": {"zh": "SIAM 数学期刊标准投稿稿", "en": "SIAM Standard Journal Submission"},
-  "description": {"zh": "适用于 SIAM Journal on Applied Mathematics、SIAM Journal on Numerical Analysis 等采用 SIAM 标准版式的期刊论文投稿。", "en": "For submissions to SIAM Journal on Applied Mathematics, SIAM Journal on Numerical Analysis, and other SIAM journals using the standard layout."},
-  "class": "article", "category": "journal", "lang": "en-US",
-  "citationStyle": "association-for-computing-machinery",
-  "reference": {"label": "SIAM Standard Journal Macros and Article Sample", "url": "https://epubs.siam.org/journal-authors"},
-  "params": {
-    "running_title": {"type": "string", "label": {"zh": "奇数页页眉短题名", "en": "Short running title on odd pages"}},
-    "running_authors": {"type": "string", "label": {"zh": "偶数页页眉作者姓名缩写", "en": "Abbreviated author names on even pages"}},
-    "submission_date": {"type": "string", "label": {"zh": "真实投稿日期（未提交可留空）", "en": "Actual submission date (leave blank if not submitted)"}},
-    "msc_codes": {"type": "string", "label": {"zh": "数学主题分类号（MSC 2020）", "en": "Mathematics Subject Classification (MSC 2020) codes"}}
+  "name": {
+    "zh": "SIAM 数学期刊标准投稿稿",
+    "en": "SIAM Standard Journal Submission"
   },
-  "review": {"privateFields": ["running_authors"], "privateSlots": ["author-notes", "acknowledgements", "funding"]},
-  "slotOrder": ["author-notes", "abstract", "body", "conclusion", "appendix", "acknowledgements", "funding", "bibliography"]
+  "description": {
+    "zh": "适用于 SIAM Journal on Applied Mathematics、SIAM Journal on Numerical Analysis 等采用 SIAM 标准版式的期刊论文投稿。",
+    "en": "For submissions to SIAM Journal on Applied Mathematics, SIAM Journal on Numerical Analysis, and other SIAM journals using the standard layout."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "association-for-computing-machinery",
+  "reference": {
+    "label": "SIAM Standard Journal Macros and Article Sample",
+    "url": "https://epubs.siam.org/journal-authors"
+  },
+  "params": {
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "奇数页页眉短题名",
+        "en": "Short running title on odd pages"
+      }
+    },
+    "running_authors": {
+      "type": "string",
+      "label": {
+        "zh": "偶数页页眉作者姓名缩写",
+        "en": "Abbreviated author names on even pages"
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "真实投稿日期",
+        "en": "Actual submission date (leave blank if not submitted)"
+      },
+      "description": "Actual submission date (leave blank if not submitted)"
+    },
+    "msc_codes": {
+      "type": "string",
+      "label": {
+        "zh": "数学主题分类号",
+        "en": "Mathematics Subject Classification (MSC 2020) codes"
+      },
+      "description": "Mathematics Subject Classification (MSC 2020) codes"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "running_authors"
+    ],
+    "privateSlots": [
+      "author-notes",
+      "acknowledgements",
+      "funding"
+    ]
+  },
+  "slotOrder": [
+    "author-notes",
+    "abstract",
+    "body",
+    "conclusion",
+    "appendix",
+    "acknowledgements",
+    "funding",
+    "bibliography"
+  ]
 }

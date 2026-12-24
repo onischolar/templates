@@ -88,7 +88,7 @@
   let review=has("literature-review")
   if review{section([一、文献综述],s("literature-review"))}
   section([二、开题报告],(if has("proposal"){s("proposal")}else{[]})+s("body"),part:2,new:review)
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and slots.bibliography not in (none,[],[ ]){
     pb();heading([参考文献],numbering:none)
     render-bib(s("bibliography"),size:10.5pt,leading:10pt,entry-spacing:10pt)
   }

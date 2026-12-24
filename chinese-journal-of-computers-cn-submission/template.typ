@@ -7,7 +7,7 @@
   let latin=latin-serif; let cn=latin+zh-serif; let sans=zh-sans+latin
   let fang=zh-fangsong+latin; let kai=zh-kai+latin
   let full=170mm
-  let unit-list(a,k)=a.at(k,default:"").split(regex("[;；]\\s*")).filter(x=>x!="")
+  let unit-list(a,key)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>if key=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let units=aa.map(a=>unit-list(a,"affiliation")).flatten().dedup()
   let plain(c,font:cn,size:10.5pt,weight:"regular",lead:5pt,just:false)=block(width:100%,{
     set text(font:font,size:size,weight:weight,top-edge:1em,bottom-edge:0pt)

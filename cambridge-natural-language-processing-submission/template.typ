@@ -4,16 +4,7 @@
   show: oni-academic-defaults
   let get(k) = meta.at(k, default: "")
   let authors = if meta.is_blind { () } else { meta.authors }
-  let unit-list = meta.at("affiliations", default: ()).map(a =>
-    if repr(a).starts-with("\"") { a } else { a.name })
-  let expand(u) = {
-    if u == "" { () } else if u in unit-list { (u,) } else {
-      let match = unit-list.sorted(key: x => 0 - x.len()).find(x => u.starts-with(x + ", "))
-      if match == none { u.split(regex(";\\s*")).filter(v => v != "") }
-      else { (match,) + expand(u.slice(match.len() + 2)) }
-    }
-  }
-  let memberships(a) = expand(a.at("affiliation", default: ""))
+  let memberships(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
   let units = authors.map(memberships).flatten().dedup()
   let mark(u) = str(units.position(v => v == u) + 1)
   let names = authors.map(a => {
@@ -108,7 +99,7 @@
   labeled("data-availability", "Data Availability Statement")
   labeled("ethics", "Ethics statement")
   if "notes" in slots { refs([Notes], slots.notes) }
-  if slots.bib_entries.len() > 0 {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     refs([References], render-bib(slots.bibliography, size: 8pt, leading: 3pt, entry-spacing: 3pt))
   }
   if "appendix" in slots { refs([Appendix], slots.appendix) }

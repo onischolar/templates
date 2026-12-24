@@ -1,5 +1,6 @@
+
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": oni-bib-default, render-bib
 #let oni-template(meta:(:),slots:(:))={
   let margin=(top:35mm,bottom:26mm,x:27mm)
   let sheet=(paper:"a4",margin:margin)
@@ -24,7 +25,7 @@
   set par(first-line-indent:(amount:2em,all:true),leading:11.5pt,spacing:11.5pt,justify:true)
   leaf({
     align(right,block({set par(first-line-indent:0pt);text([班　级：#p("class_name") #linebreak() 学　号：#p("student_id")],size:10.5pt)}))
-    v(12mm);align(center,grid(columns:(23.5mm,auto),column-gutter:10pt,align:center+horizon,image("cover-badge.png",width:23.5mm),cen([北京化工大学],n:35pt,f:zh-kai)))
+    v(12mm);align(center,grid(columns:(23.5mm,auto),column-gutter:10pt,align:center+horizon,image("cover-badge.png",width:23.5mm,alt:"Beijing University of Chemical Technology"),cen([北京化工大学],n:35pt,f:zh-kai)))
     v(12pt);cen([毕业设计（论文）],n:35pt,w:"bold")
     v(14pt);line(length:100%,stroke:1.2pt);v(2pt);line(length:100%,stroke:1.2pt)
     v(1fr)
@@ -83,17 +84,10 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table): f=>{
     show figure.caption:set text(font:latin-serif.slice(0, -2) + zh-sans)
-    show table:it=>{
-      let h=it.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
-        table(columns:(1fr,)*h.children.len(),
-          table.header(table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
-          ..it.children.slice(1),table.hline(stroke:1.2pt))
-      }else{it}
-    }
     f
   }
-  set table(stroke:none,align:center+horizon,inset:(x:4pt,y:4pt))
+  set table(stroke:(_,y)=>(top:if y==0{1.2pt},bottom:if y==0{.5pt}),align:center+horizon,inset:(x:4pt,y:4pt))
+  show table: t=>align(center,block(breakable:true,stroke:(bottom:1.2pt),t))
   show table:set text(font:face,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:0pt)
   set math.equation(supplement:[Equation],number-align:right)
@@ -127,14 +121,19 @@
   series(body)
   if slots.bib_entries.len()>0{
     title([Bibliography],{
+      render-bib(slots.at("bib_manual", default: none),size:12pt,leading:5pt,entry-spacing:3pt)
       oni-bib-default(entries:slots.bib_entries.filter(e=>e.lang!="zh"),leading:5pt,entry-spacing:3pt)
       oni-bib-default(entries:slots.bib_entries.filter(e=>e.lang=="zh"),leading:5pt,entry-spacing:3pt)
     })
-  }
+  }else if slots.at("bibliography",default:none) not in (none,[],[ ]){title([Bibliography],render-bib(slots.bibliography,size:12pt,leading:5pt,entry-spacing:3pt))}
   if not anonymous and "acknowledgements" in slots{title([Acknowledgements],slots.acknowledgements)}
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if not xs.any(root){title([Appendix],[]);reset()}
-    series(xs,appendix:true)
+    if not xs.any(root){title([Appendix],[]);reset();series(xs,appendix:true)}else{
+      let first=xs.position(root)
+      let prefix=xs.slice(0,first)
+      let marker=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      series(marker+(xs.at(first),)+prefix+xs.slice(first+1),appendix:true)
+    }
   }
 }

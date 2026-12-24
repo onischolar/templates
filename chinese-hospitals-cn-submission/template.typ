@@ -98,11 +98,11 @@
  v(13pt)
  slots.body
  if present(slot("appendix")){H[附录];slot("appendix")}
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   H[参考文献]
   {
    set text(size:13.5pt,top-edge:13.5pt,bottom-edge:0pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:23pt,leading:5.6pt,entry-spacing:5.6pt)
+   { {set par(first-line-indent:0pt,leading:5.6pt,spacing:5.6pt,hanging-indent:23pt);(slots.at("bib_manual", default: none))};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:23pt,leading:5.6pt,entry-spacing:5.6pt)}}
   }
  }
  if named{

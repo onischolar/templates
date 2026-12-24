@@ -98,7 +98,7 @@
     [1.课题研究计划的执行情况；2.课题研究的主要成果（理论、实践或机制），以及形成的特色做法；3.课题对推进立德树人综合改革试点任务的积极作用，以及对学校相关工作的辐射推动价值。（1500 字以内，本表可加页）]
   })
   block(width:100%,above:0pt,below:0pt,stroke:.55pt,inset:5pt,breakable:true,context {
-    let c={docslot("body");if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}}
+    let c={docslot("body");if slots.at("bibliography",default:none) not in (none,[],[ ]) {render-bib(slots.bibliography)}}
     let z=measure(block(width:416pt,c)).height
     c
     if z < 583pt {v(583pt - z)}

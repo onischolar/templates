@@ -31,9 +31,9 @@
  set math.equation(numbering:"(1)")
  let material={
   slots.body
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
    block(sticky:true,txt([参考文献]))
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)
+   {(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)}}
   }
   if "appendix" in slots {slots.appendix}
  }

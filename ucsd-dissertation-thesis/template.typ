@@ -67,7 +67,7 @@
       let n = t.columns.len()
       // The source table, header, cells and their tags remain intact.
       // Only the visual, automatically repeated head gets a continuation caption.
-      set table(stroke: (_, y) => (top: if y == 1 { 0.5pt } else { none }))
+      set table(stroke: (_, y) => (bottom: if y == 0 { 0.5pt } else { none }))
       show table.cell: cell => context {
         let header-row = cell.y == 0
         let continued = header-row and here().page() > f.location().page()
@@ -232,7 +232,7 @@
   }
   if "appendix" in slots { part("APPENDIX", s("appendix")) }
   if "endnotes" in slots { part("NOTES", single(s("endnotes"))) }
-  if slots.bibliography != none and slots.at("bib_entries", default: ()).len() > 0 {
+  if slots.bibliography not in (none,[],[ ]) {
     part("REFERENCES", noindent(render-bib(slots.bibliography, leading: 1.8pt, entry-spacing: 15.6pt)))
   }
 }

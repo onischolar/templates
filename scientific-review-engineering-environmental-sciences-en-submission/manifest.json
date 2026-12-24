@@ -1,0 +1,77 @@
+{
+  "id": "scientific-review-engineering-environmental-sciences-en-submission",
+  "name": {
+    "zh": "Scientific Review Engineering and Environmental Sciences 投稿论文",
+    "en": "Scientific Review Engineering and Environmental Sciences Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Scientific Review Engineering and Environmental Sciences 期刊投稿论文。",
+    "en": "For submission manuscripts to Scientific Review Engineering and Environmental Sciences."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Official submission template and APA 7 author guidelines",
+    "url": "https://srees.sggw.edu.pl/templates/"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "original",
+        "review"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "研究论文",
+          "en": "Original paper"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review paper"
+        }
+      },
+      "default": "original",
+      "setup": true
+    },
+    "author_details": {
+      "type": "string",
+      "label": {
+        "zh": "作者信息",
+        "en": "Author details"
+      },
+      "description": "One author per line: standard author name | display name (uppercase surname) | ORCID. Check the journal’s limit on the number of authors."
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      }
+    }
+  },
+  "slotOrder": [
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "author_details",
+      "correspondence_email"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-bio",
+      "funding"
+    ]
+  }
+}

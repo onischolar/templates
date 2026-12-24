@@ -1,10 +1,11 @@
+
 #import "/__oni__/prelude.typ": latin-serif,latin-sans
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -62,7 +63,7 @@
     link(h.location(),if is-intro(h) {h.body} else {[Section #label]})
   } else {r}
   set math.equation(numbering:"(1)",number-align:right+bottom)
-  set table(stroke:(_,y)=>(top:if y==0 {1.5pt} else if y==1 {.25pt}),inset:(x:4pt,y:3pt))
+  set table(stroke:(_,y)=>(top:if y==0 {1.5pt},bottom:if y==0 {.25pt}),inset:(x:4pt,y:3pt))
   show table: it=>block(breakable:true,stroke:(bottom:1.5pt),it)
   show table: set text(font:f,size:10pt,top-edge:10pt,bottom-edge:0pt)
   show table: set par(justify:false,first-line-indent:0pt,leading:3.5pt,spacing:3.5pt)
@@ -110,10 +111,15 @@
     if "acknowledgements" in slots {slots.acknowledgements;parbreak()}
     if has(get("funding_statement")) {get("funding_statement");parbreak()}
   }
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     band([References])
     set par(justify:false,first-line-indent:0pt,leading:measure-body - 10.5pt,spacing:measure-body - 10.5pt)
-    oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:18pt,leading:measure-body - 10.5pt,entry-spacing:measure-body - 10.5pt)
+    {
+      slots.at("bib_manual", default: none)
+      if slots.bib_entries.len()>0 {
+        oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:18pt,leading:measure-body - 10.5pt,entry-spacing:measure-body - 10.5pt)
+      }
+    }
   }
   if "appendix" in slots {slots.appendix}
 }

@@ -161,13 +161,16 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:table): f=>{
+  show figure.where(kind:table): f=>context{
+    let token=("njupt-table-start",f.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,font:face)
+        let repeat=table.cell(colspan:n,inset:0pt,context{
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page() and f.numbering!=none{cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,font:face);v(4pt)}
         })
         table(columns:(1fr,)*n,
           table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
@@ -188,7 +191,12 @@
   }
   let series(items,appendix:false)={
     let n=0
-    for x in items{
+    let k=if appendix{items.position(root)}else{none}
+    let prefix=if k!=none and k>0{items.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
+    for x in (if k!=none{items.slice(k)}else{items}){
       if root(x){
         recto();reset();n+=1
         if appendix{
@@ -196,6 +204,7 @@
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))
+          if n==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set heading(numbering:(..xs)=>numbering("A.1",..xs.pos()));set figure(numbering:k=>numbering("A.1",1,k));set math.equation(numbering:k=>[(#numbering("A.1",1,k))]);q}}
         }else{x}
 
       }else{
@@ -217,7 +226,7 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},appendix:true)
+    series(if xs.any(root){xs}else{(heading(depth:1,[]),)+xs},appendix:true)
   }
   let count-app=if "appendix" in slots{calc.max(1,nodes(slots.appendix).filter(root).len())}else{0}
   if human{

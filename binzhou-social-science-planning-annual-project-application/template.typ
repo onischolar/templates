@@ -104,7 +104,7 @@
     if h < n {v(n - h)}
   })
   bx([研究本课题的意义、解决的主要问题及研究基本思路（1000 字以下）：],{
-    slots.at("body",default:[]);if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+    slots.at("body",default:[]);if (slots.at("bibliography",default:none) not in (none,[],[ ])) {render-bib(slots.bibliography)}
   },169pt)
   bx([完成本课题的条件分析（包括参加人员状况、与本课题有关的资料准备情况和科研手段）（1000 字以下）：],slots.at("conditions",default:[]),207pt)
   br()

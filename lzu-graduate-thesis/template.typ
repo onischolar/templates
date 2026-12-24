@@ -23,8 +23,14 @@
     if start!=none and loc.page()>=start.location().page(){"1"}else{"I"}
   }
   let display(loc)=numbering(fmt(loc),..counter(page).at(loc))
-  let is-verso(loc)=calc.even(loc.page()) and query(<lzu-before-recto>).any(
-    x=>x.location().page()+1==loc.page())
+  let is-verso(loc)=calc.even(loc.page()) and (query(<lzu-before-recto>).any(
+    x=>x.location().page()+1==loc.page()) or (
+      not ("abstract" in slots or "abstract-en" in slots or "symbols" in slots)
+      and not nodes(slots.body).any(root)
+      and query(figure.where(kind:image)).len()==0
+      and query(figure.where(kind:table)).len()==0
+      and query(<lzu-body>).any(x=>x.location().page()==loc.page()+1)
+    ))
   let header=context if not is-verso(here()){
     stack(dir:ttb,spacing:3pt,block(width:100%,text(font:face,size:9pt,grid(columns:(auto,1fr),
       "兰州大学"+degree+"学位论文",align(right,meta.title)))),line(length:100%,stroke:.5pt))
@@ -166,7 +172,7 @@
         let continuation=table.cell(colspan:n,inset:0pt,context {
           if here().page()>f.location().page() and f.numbering!=none{
             let k=counter(figure.where(kind:table)).at(f.location())
-            cen([表 #numbering(f.numbering,..k)（续）],n:10.5pt)
+            cen([表 #numbering(f.numbering,..k)（续）],n:10.5pt);v(5pt,weak:false)
           }
         })
         table(columns:(1fr,)*n,
@@ -219,8 +225,13 @@
   if "appendix" in slots{
     new()
     let xs=nodes(slots.appendix)
-    if not xs.any(root){title([附　录],[]);reset()}
-    series(xs,appendix:true)
+    let k=xs.position(root)
+    if k==none{title([附　录],[]);reset();series(xs,appendix:true)}
+    else{
+      let prefix=xs.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      series(anchor+(xs.at(k),)+prefix+xs.slice(k+1),appendix:true)
+    }
   }
   if "index" in slots{title([索　　引],slots.at("index"))}
   if not anonymous and ("biography" in slots or "publications" in slots){

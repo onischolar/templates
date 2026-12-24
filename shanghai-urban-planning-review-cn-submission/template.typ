@@ -1,3 +1,5 @@
+
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -102,9 +104,9 @@
    }
   }
  }
- if slots.bib_entries.len()>0{
+ if (slots.bibliography not in (none,[])){
   sec([参考文献])
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:16pt,leading:7.5pt,entry-spacing:7.5pt)
+  render-bib(slots.at("bib_manual", default: none), leading: 7.5pt, entry-spacing: 7.5pt, hanging-indent: 16pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:16pt,leading:7.5pt,entry-spacing:7.5pt)}
  }
  if not meta.is_blind{
   set par(first-line-indent:0pt)

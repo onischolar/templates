@@ -3,6 +3,7 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  // Put the lower rule on the header row so it repeats with the header.
   let named = not meta.is_blind
   let names = if named { meta.authors.map(a => a.name) } else { () }
   let g(k) = meta.at(k, default: "")

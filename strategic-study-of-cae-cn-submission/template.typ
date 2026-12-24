@@ -1,13 +1,8 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
-  show figure.where(kind: image): it => context {
-    let step = text.size + par.leading
-    if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
-    } else {
-      set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
-      it
-    }
+  show figure.where(kind:image,placement:none):set block(above:15.6pt,below:15.6pt)
+  show figure.where(kind:image):it=>context{
+    if it.placement!=none{set place(clearance:calc.max((15.6pt).to-absolute(),place.clearance.to-absolute()));it}else{it}
   }
  show: oni-academic-defaults
  let named=not meta.is_blind
@@ -51,7 +46,8 @@
   if ps.len()>0{ps.join(if en{[ ]}else{[　]})}else{s(if en{"abstract-en"}else{"abstract"})}
  }
  set document(title:meta.title,author:authors.map(a=>a.name))
- set page(width:595.3pt,height:841.9pt,margin:(left:56.7pt,right:48.2pt,top:48.2pt,bottom:56.7pt),header:none,footer:none,numbering:none)
+ set columns(gutter:21.25pt)
+ set page(columns:2,width:595.3pt,height:841.9pt,margin:(left:56.7pt,right:48.2pt,top:48.2pt,bottom:56.7pt),header:none,footer:none,numbering:none)
  set text(font:zh-serif,size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt)
  set par(leading:5.1pt,spacing:5.1pt,justify:true,first-line-indent:(amount:2em,all:true))
  let h1=counter("sscae-1")
@@ -90,6 +86,7 @@
    table(columns:t.columns,align:t.align,inset:t.inset,table.header(table.hline(stroke:.7pt),..h.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.7pt))
   }else{t}
  }
+ let front={
  {
   set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
@@ -115,7 +112,15 @@
   }
  }
  v(13pt)
- columns(2,gutter:21.25pt,{
+ }
+ context{
+  if measure(front,width:490.4pt).height+16pt>737.0pt{
+   set page(columns:1)
+   front
+   set page(columns:2)
+  }else{place(top,scope:"parent",float:true,clearance:0pt,front)}
+ }
+ {
   slots.body
   if p(s("appendix")){block(sticky:true,above:7pt,text(font:zh-sans,[附录]));s("appendix")}
   if named and p(s("acknowledgements")){s("acknowledgements")}
@@ -131,11 +136,12 @@
     field("Funding project: ",f("funding_en"))
    }
   }
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
    block(sticky:true,above:8pt,text(font:zh-sans,[参考文献]))
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
    set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
    let translations=if p(f("translated_refs")){f("translated_refs").split("\n")}else{()}
+   slots.at("bib_manual", default: none)
    for e in slots.bib_entries{
     block(width:100%,breakable:true,below:4.5pt,{
      if e.target!=none{[#metadata(none)#label(e.target)]}
@@ -149,5 +155,5 @@
     })
    }
   }
- })
+ }
 }

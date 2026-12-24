@@ -1,18 +1,15 @@
+
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let blind=meta.at("is_blind",default:meta.at("mode",default:"review")=="review")
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
-  let p=if meta.is_blind{()}else{meta.authors}
+  let p=if blind{()}else{meta.authors}
   let font=zh-serif
-  let registry=meta.at("affiliations",default:()).filter(x=>not repr(x).starts-with("\"")).map(x=>x.name)
-  let us(x)={
-    if x==""{()}else if x in registry{(x,)}else{
-      let first=registry.sorted(key:u=>-u.len()).find(u=>x.starts-with(u+", "))
-      if first==none{x.split(regex("[;；]")).filter(u=>u!="")}else{(first,)+us(x.slice(first.len()+2))}
-    }
-  }
-  let units=p.map(a=>us(a.at("affiliation",default:""))).flatten().dedup()
+  let us(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="")
+  let units=p.map(us).flatten().dedup()
   let mid(it,f:font,z:10.5pt,w:"regular")=align(center,block(width:100%,{
     set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
     text(font:f,size:z,weight:w,it)
@@ -26,7 +23,7 @@
     let authors=p
     if authors.len()>0{
       mid(authors.map(a=>{
-        let no=us(a.at("affiliation",default:"")).dedup().map(u=>str(units.position(x=>x==u)+1))
+        let no=us(a).dedup().map(u=>str(units.position(x=>x==u)+1))
         [#a.name#if no.len()>0{super(no.join(","))}]
       }).join("，"))
     }
@@ -78,10 +75,11 @@
         block(above:8pt,below:6pt,sticky:true,strong(x.body))
       }else{x}
     }
-    if not meta.is_blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
+    if not blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
     let refs=slots.at("bib_entries",default:())
-    if refs.len()>0{
+    if slots.at("bibliography",default:none) not in (none,[],[ ]) {
       heading(numbering:none)[参考文献]
+      render-bib(slots.at("bib_manual", default: none),size:9pt,leading:5pt,entry-spacing:5pt)
       for e in refs{
         block(width:100%,breakable:true,{
           set text(size:9pt)

@@ -33,16 +33,18 @@
     "author_units": {
       "type": "string",
       "label": {
-        "zh": "作者的完整单位（含省、市、邮编）；每行一作者，一人有多个单位用竖线｜分隔",
-        "en": "Full affiliations with location and postal code. One author per line; split multiple affiliations with ｜"
-      }
+        "zh": "作者单位",
+        "en": "Author affiliations"
+      },
+      "description": "作者栏单位优先。旧稿补填完整单位（含省市邮编），每行一人，多单位用｜分隔。"
     },
     "units_en": {
       "type": "string",
       "label": {
-        "zh": "英文单位（含城市、邮编、国家），按照中文单位去重编号每行对应一个",
-        "en": "English affiliations with city, postal code and country, one per numbered Chinese affiliation"
-      }
+        "zh": "英文单位",
+        "en": "English affiliations"
+      },
+      "description": "优先使用作者栏已选单位；仅旧稿未提供相应单位时使用本项。英文单位（含城市、邮编、国家），按照中文单位去重编号每行对应一个"
     },
     "funding": {
       "type": "string",
@@ -68,9 +70,10 @@
     "reference_translation": {
       "type": "string",
       "label": {
-        "zh": "中文参考文献对应英文译文，每行一条：引用键｜英文译文",
+        "zh": "中文参考文献对应英文译文",
         "en": "English bibliography translations, one line per citekey ｜ translation"
-      }
+      },
+      "description": "中文参考文献对应英文译文，每行一条：引用键｜英文译文"
     }
   },
   "class": "article",

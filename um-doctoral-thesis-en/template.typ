@@ -56,7 +56,7 @@
     #v(1.40fr)
     #line-field(year)
     #v(.52fr)
-    #image("um-logo.png", width: 44mm)
+    #image("um-logo.png", width: 44mm, alt: "University of Macau emblem and wordmark")
     #v(.42fr)
     #line-field(school)
     University of Macau
@@ -129,7 +129,7 @@
     show heading.where(level: 1): h => { pagebreak(weak: true); h }
     slots.body
   }
-  if "bibliography" in slots { sect("References", {
+  if slots.at("bibliography",default:none) not in (none, [], [ ]) { sect("References", {
     set par(leading: 0pt)
     render-bib(slots.bibliography)
   }) }

@@ -212,7 +212,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if grad and here().page()>f.location().page() and f.numbering!=none and f.caption!=none{
-          cen([表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt)
+          cen([表#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt);v(5pt,weak:false)
         })
         table(columns:(1fr,)*n,
           table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
@@ -265,8 +265,13 @@
   if not grad and "translation" in slots{title([外文资料及译文],slots.translation)}
   if "appendix" in slots{
     new();let xs=nodes(slots.appendix)
-    if not xs.any(root){heading([附录],numbering:none)}
-    series(xs,app:true)
+    let k=xs.position(root)
+    if k==none{heading([附录],numbering:none);series(xs,app:true)}
+    else{
+      let prefix=xs.slice(0,k)
+      let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+      series(anchor+(xs.at(k),)+prefix+xs.slice(k+1),app:true)
+    }
   }
   if grad and not anonymous and "publications" in slots{title([攻读学位期间的学术活动及成果清单],slots.publications)}
   if grad and not anonymous and p("classified_approval_pdf")!=""{new();asset("classified_approval_pdf")}

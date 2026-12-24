@@ -99,17 +99,28 @@
   show figure.where(kind:image):set figure(supplement:[图],numbering:"1")
   show figure.where(kind:table):set figure(supplement:[表],numbering:"1")
   show figure.where(kind:table):set figure.caption(position:top)
-  show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
+  show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right,supplement:[式])
   show cite: it=>super(it)
   show footnote.entry:set text(size:9pt,font:face)
-  show table:t=>{
-    set text(size:10.5pt)
-    let hd=t.children.at(0,default:none)
-    if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-      table(columns:t.columns,align:t.align,inset:(x:3pt,y:4pt),stroke:none,
-        table.header(table.hline(stroke:1pt),..hd.children,table.hline(stroke:.5pt)),
-        ..t.children.slice(1),table.hline(stroke:1pt))
-    }else{t}
+  show figure.where(kind:table): f=>context{
+    let idx=query(figure.where(kind:table)).position(g=>g.location()==f.location())
+    let mark=label("oni-table-first-"+str(if idx==none{0}else{idx}))
+    show figure.caption: cap=>[#metadata(none)#mark#cap]
+    show table:t=>{
+      set text(size:10.5pt)
+      let hd=t.children.at(0,default:none)
+      if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
+        let continued=table.cell(colspan:hd.children.len(),inset:0pt,context {
+          let loc=query(mark).at(0,default:none)
+          let first=if loc==none{f.location().page()}else{loc.location().page()}
+          if here().page()>first and f.caption!=none{block(width:100%,inset:(bottom:5pt),align(left,[续表(#numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())))]))}
+        })
+        table(columns:t.columns,align:t.align,inset:(x:3pt,y:4pt),stroke:none,
+          table.header(continued,table.hline(stroke:1.5pt),..hd.children,table.hline(stroke:.5pt)),
+          ..t.children.slice(1),table.hline(stroke:1.5pt))
+      }else{t}
+    }
+    f
   }
   let ch=0
   for c in body{
@@ -135,6 +146,31 @@
   let acknowledgements()=if not blind and q("acknowledgements")!=[]{
     chapter([致  谢]);slots.acknowledgements
   }
-  let appendix()=if q("appendix")!=[]{chapter([附录]);q("appendix")}
+  let appendix()=if q("appendix")!=[]{
+    let xs=if q("appendix").func()==[].func(){q("appendix").children}else{(q("appendix"),)}
+    let root(x)=x.func()==heading and x.depth==1
+    let k=xs.position(root)
+    if k!=none{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      xs=xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1)
+    }
+    let reset()={counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
+    let ix=0
+    if k==none{chapter([附录]);reset();ix=1}
+    for x in xs{
+      if root(x){
+        np();reset();ix+=1
+        let head=heading(numbering:none,[附录 #numbering("A",ix) #x.body])
+        let lab=x.at("label",default:none);if lab==none{head}else{[#head#lab]}
+      }else{
+        let no=numbering("A",calc.max(ix,1))
+        show figure.where(kind:image):set figure(numbering:n=>[#no#[-]#n])
+        show figure.where(kind:table):set figure(numbering:n=>[#no#[-]#n])
+        show math.equation.where(block:true):set math.equation(numbering:n=>[（#no—#n）])
+        x
+      }
+    }
+  }
   acknowledgements();refs();appendix()
 }

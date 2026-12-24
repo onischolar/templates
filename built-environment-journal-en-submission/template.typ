@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta: (:), slots: (:)) = {
@@ -96,8 +97,8 @@
     else {
       let a=it.fields()
       let _=a.remove("children")
-      if has-header {table(..a,table.hline(y:0,stroke:.5pt),..cs,table.hline(stroke:.5pt))}
-      else if simple and cs.len()>=n {table(..a,table.hline(y:0,stroke:.5pt),table.header(..cs.slice(0,n)),table.hline(y:1,stroke:.5pt),..cs.slice(n),table.hline(stroke:.5pt))}
+      if has-header {let _=a.insert("stroke",(_,y)=>(bottom:if y==0{.5pt}));table(..a,table.hline(y:0,stroke:.5pt),..cs,table.hline(stroke:.5pt))}
+      else if simple and cs.len()>=n {let _=a.insert("stroke",(_,y)=>(bottom:if y==0{.5pt}));table(..a,table.hline(y:0,stroke:.5pt),table.header(..cs.slice(0,n)),..cs.slice(n),table.hline(stroke:.5pt))}
       else {table(..a,table.hline(y:0,stroke:.5pt),..cs,table.hline(stroke:.5pt))}
     }
   }
@@ -183,11 +184,12 @@
         htext([Data availability/supplementary materials],mark:context hl.display("1."))
         if get(meta,"data_availability")!="" {desc(get(meta,"data_availability"))}
       }
-      if slots.bib_entries.len()>0 {
+      if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
         hl.step()
         htext([References],mark:context hl.display("1."))
         {
           set text(size:9pt,top-edge:8.4pt)
+          slots.at("bib_manual", default: none)
           oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:2.6pt,entry-spacing:11.6pt,hanging-indent:17.85pt)
         }
       }

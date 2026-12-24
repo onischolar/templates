@@ -24,15 +24,21 @@
   set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt,justify:false)
   set page(..paper,header:none,footer:none)
   page(..paper,header:none,footer:none,{
-    v(29mm);align(center,image("wordmark.jpg",width:114mm));v(24mm)
-    title([本科毕业论文（设计）开题报告]);v(43mm)
-    align(center,block(width:128mm,grid(columns:(38mm,1fr),column-gutter:3mm,row-gutter:21pt,align:left+bottom,
-      tx([课 题 名 称：],size:14pt),field(meta.title),
-      tx([学 生 姓 名：],size:14pt),grid(columns:(1fr,auto,1fr),align:left+bottom,field(who),tx([学号：],size:14pt),field(safe("student_id"))),
-      tx([专 业 名 称：],size:14pt),field(g("major")),
-      tx([指 导 教 师：],size:14pt),grid(columns:(1fr,auto,1fr),align:left+bottom,field(safe("supervisor")),tx([职称：],size:14pt),field(safe("supervisor_title"))),
-      tx([所 在 学 院：],size:16pt),field(g("college"))
-    )))
+    let cover(compact:false)={
+      v(29mm);align(center,image("wordmark.jpg",width:114mm));v(if compact{12mm}else{24mm})
+      title([本科毕业论文（设计）开题报告]);v(if compact{20mm}else{43mm})
+      let long(x)=if x==none{false}else{str(x).len()>12}
+      let pair(l,x,m,y)=if long(x) or long(y){(tx(l,size:14pt),field(x),tx(m,size:14pt),field(y))}
+       else{(tx(l,size:14pt),grid(columns:(1fr,auto,1fr),align:left+bottom,field(x),tx(m,size:14pt),field(y)))}
+      align(center,block(width:128mm,grid(columns:(38mm,1fr),column-gutter:3mm,row-gutter:if compact{10pt}else{21pt},align:left+bottom,
+        tx([课 题 名 称：],size:14pt),field(meta.title),
+        ..pair([学 生 姓 名：],who,[学号：],safe("student_id")),
+        tx([专 业 名 称：],size:14pt),field(g("major")),
+        ..pair([指 导 教 师：],safe("supervisor"),[职称：],safe("supervisor_title")),
+        tx([所 在 学 院：],size:16pt),field(g("college"))
+      )))
+    }
+    context if measure(cover()).height>249mm{cover(compact:true)}else{cover()}
   })
   page(..paper,header:none,footer:none,{
     v(28mm);title([说　　明]);v(15mm)
@@ -70,7 +76,7 @@
   }
   frame({
     label([五、参考文献])
-    if has("bibliography") and slots.at("bib_entries",default:()).len()>0{render-bib(s("bibliography"),size:10.5pt,leading:3.5pt,entry-spacing:3.5pt)}else{v(15mm)}
+    if slots.bibliography not in (none,[]){render-bib(s("bibliography"),size:10.5pt,leading:3.5pt,entry-spacing:3.5pt)}else{v(15mm)}
   })
   for (k,t) in (("innovation",[六、特色与创新]),("schedule",[七、工作进度安排（时间、内容、步骤）])){
     frame({label(t);boxtext(k)})

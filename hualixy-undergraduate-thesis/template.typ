@@ -72,7 +72,10 @@
   set page(..sheet,header:rh,header-ascent:9mm,footer:context cen(counter(page).display("I"),n:9pt,f:latin-serif),footer-descent:11mm)
   counter(page).update(1)
   let abstract(en)=if q(if en{"abstract-en"}else{"abstract"}){
-    new();cen(if en{[Abstract]}else{[摘　要]},n:18pt,f:if en{latin-serif}else{zh-sans},w:"bold");v(18pt)
+    new()
+    {show heading: it=>cen(it.body,n:18pt,f:if en{latin-serif}else{zh-sans},w:"bold")
+      heading(numbering:none,outlined:true,if en{[Abstract]}else{[摘　要]})}
+    v(18pt)
     set text(size:12pt,font:if en{latin-serif}else{face})
     set par(leading:6pt,spacing:6pt)
     slots.at(if en{"abstract-en"}else{"abstract"})
@@ -107,11 +110,19 @@
   show table:set text(size:10.5pt,font:face)
   show table:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   show tabs: f=>{
+    let token=("table-start",f.location())
+    show figure.caption: c=>{[#metadata(token)];c}
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
+        let repeat=table.cell(colspan:it.columns.len(),inset:0pt,context{
+          let start=query(metadata).find(x=>x.value==token)
+          if start!=none and here().page()>start.location().page() and f.numbering!=none{
+            align(right, [表 #numbering(f.numbering,..counter(tabs).at(f.location()))（续表）]);v(4pt)
+          }
+        })
         table(columns:it.columns,align:it.align,stroke:none,inset:(x:3pt,y:4pt),
-          table.header(table.hline(stroke:1.35pt),..h.children,table.hline(stroke:.65pt)),
+          table.header(repeat,table.hline(stroke:1.35pt),..h.children,table.hline(stroke:.65pt)),
           ..it.children.slice(1),table.hline(stroke:1.35pt))
       }else{it}
     }
@@ -121,11 +132,11 @@
   let reset()={counter(pics).update(0);counter(tabs).update(0);counter(math.equation).update(0)}
   let ch=0
   for c in body{
-    if is-root(c){ ch+=1;reset(); c}
+    if is-root(c){ if ch>0{new()};ch+=1;reset(); if c.body==[结论]{heading(numbering:none,c.body)}else{c}}
     else{
       let m=calc.max(1,ch)
-      set figure(numbering:i=>numbering("1.1",m,i))
-      set math.equation(numbering:i=>[（#m.#i）],number-align:right)
+      set figure(numbering:i=>numbering("1-1",m,i))
+      set math.equation(numbering:i=>[（#(m)-#i）],number-align:right)
       c
     }
   }
@@ -135,7 +146,14 @@
   
   if q("appendix"){
     let a=0
-    let content=nodes(slots.appendix)
+    let original=nodes(slots.appendix)
+    let first=original.position(is-root)
+    let content=if first==none{original}else{
+      let prefix=original.slice(0,first)
+      let anchor=prefix.last(default:none)
+      let anchored=anchor!=none and anchor.func()==(context {}).func()
+      (if anchored{(anchor,)}else{()})+(original.at(first),)+(if anchored{prefix.slice(0,-1)}else{prefix})+original.slice(first+1)
+    }
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
       if is-root(t){a+=1;headline([附录 #numbering("A",a)#h(.6em)#t.body]);reset()}

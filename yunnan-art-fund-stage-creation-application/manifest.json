@@ -1,0 +1,298 @@
+{
+  "id": "yunnan-art-fund-stage-creation-application",
+  "name": {
+    "zh": "云南艺术基金舞台艺术创作资助项目申报表",
+    "en": "Yunnan Arts Fund – Stage Arts Creation Application"
+  },
+  "description": {
+    "zh": "适用于云南艺术基金舞台艺术创作资助项目的申报表正文。",
+    "en": "For the narrative and applicant-prepared sections of the Yunnan Arts Fund stage arts creation application."
+  },
+  "lang": "zh-CN",
+  "category": "report",
+  "class": "article",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "云南艺术基金2027年度舞台艺术创作申报指南附件1之附1，昆明城市学院科技处转载",
+    "url": "https://www.kmcc.edu.cn/index.php/Home/Kjc/content/id/48543.html"
+  },
+  "params": {
+    "organization": {
+      "type": "string",
+      "label": {
+        "zh": "申报主体",
+        "en": "Applicant organization"
+      },
+      "description": "申报主体名称（用于具名稿）"
+    },
+    "project_number": {
+      "type": "string",
+      "label": {
+        "zh": "项目编号",
+        "en": "Project number"
+      },
+      "description": "实际项目编号"
+    },
+    "fill_date": {
+      "type": "string",
+      "label": {
+        "zh": "填表日期"
+      },
+      "setup": true
+    },
+    "organization_register": {
+      "type": "string",
+      "label": {
+        "zh": "主体登记信息",
+        "en": "Organization registration"
+      },
+      "description": "主体组织机构类型｜统一社会信用代码｜成立时间｜主管单位｜所属区域｜行政级别"
+    },
+    "organization_stats": {
+      "type": "string",
+      "label": {
+        "zh": "主体规模",
+        "en": "Organization statistics"
+      },
+      "description": "主体在职人数｜高级职称人数｜艺术团体数｜展演场馆平方米｜自有剧场座位数｜资产万元数"
+    },
+    "organization_representative": {
+      "type": "string",
+      "label": {
+        "zh": "法定代表人信息",
+        "en": "Legal representative details"
+      },
+      "description": "法定代表人｜职务｜固定电话｜手机｜单位地址"
+    },
+    "contact_info": {
+      "type": "string",
+      "label": {
+        "zh": "项目联系人",
+        "en": "Project contact"
+      },
+      "description": "项目联系人职称｜职务｜电话｜地址｜姓名｜单位｜电子邮箱"
+    },
+    "finance_contact_info": {
+      "type": "string",
+      "label": {
+        "zh": "财务联系人",
+        "en": "Finance contact"
+      },
+      "description": "财务联系人职称｜职务｜电话｜地址｜姓名｜单位｜电子邮箱"
+    },
+    "lead_info": {
+      "type": "string",
+      "label": {
+        "zh": "负责人信息",
+        "en": "Project lead details"
+      },
+      "description": "项目负责人职称｜职务｜负责人电话｜地址（姓名与邮箱从第一位作者取）"
+    },
+    "timeline": {
+      "type": "string",
+      "label": {
+        "zh": "项目时间安排",
+        "en": "Project timeline"
+      },
+      "description": "整体周期｜首演日期｜结项日期"
+    },
+    "performance": {
+      "type": "string",
+      "label": {
+        "zh": "绩效指标",
+        "en": "Performance indicators"
+      },
+      "description": "剧目时长（分钟）｜演出场次｜观众人次"
+    },
+    "budget_rows": {
+      "type": "string",
+      "label": {
+        "zh": "预算明细",
+        "en": "Budget breakdown"
+      },
+      "description": "按官表七科目以及合计逐行填内容说明｜金额（万元），各行用中文分号"
+    },
+    "financing": {
+      "type": "string",
+      "label": {
+        "zh": "资金构成",
+        "en": "Funding sources"
+      },
+      "description": "申请资金万元｜其它财政支持情况｜其它资金来源｜预算总金额万元"
+    },
+    "project_kind": {
+      "type": "string",
+      "default": "new",
+      "label": {
+        "zh": "项目类型"
+      },
+      "options": [
+        "new",
+        "large",
+        "improve",
+        "small"
+      ],
+      "optionLabels": {
+        "new": {
+          "zh": "大型舞台剧和作品新创项目",
+          "en": "New Large-Scale Stage Productions and Works"
+        },
+        "large": {
+          "zh": "大型舞台经典剧目整理复排项目",
+          "en": "Restaging Classic Large-Scale Stage Productions"
+        },
+        "improve": {
+          "zh": "中小型剧（节）目和作品修改提高项目",
+          "en": "Revision of Small- and Medium-Scale Productions and Works"
+        },
+        "small": {
+          "zh": "中小型剧（节）目和作品整理复排项目",
+          "en": "Restaging of Small- and Medium-Scale Productions and Works"
+        }
+      },
+      "setup": true
+    },
+    "other_support": {
+      "type": "string",
+      "label": {
+        "zh": "其他财政支持",
+        "en": "Other public funding"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      },
+      "description": "是否获得或申请其他财政资金支持"
+    },
+    "previous_productions": {
+      "type": "string",
+      "label": {
+        "zh": "创作履历",
+        "en": "Production history"
+      },
+      "description": "近五年创作记录按每行剧目或作品｜主办单位｜活动名称或获奖｜时间，各行用中文分号"
+    },
+    "creator_details": {
+      "type": "string",
+      "label": {
+        "zh": "主创人员",
+        "en": "Creative team"
+      },
+      "description": "主创人员在负责人之后逐行填写省份｜职务职称｜职责分工｜正式稿身份证号码，各行用中文分号"
+    },
+    "art_kind": {
+      "type": "string",
+      "label": {
+        "zh": "艺术门类",
+        "en": "Art forms"
+      },
+      "setup": true,
+      "description": "填写所选大类下的一个艺术门类全称，须与官表所列字样一致"
+    },
+    "theme_choices": {
+      "type": "string",
+      "label": {
+        "zh": "主题",
+        "en": "Themes"
+      },
+      "description": "选择主题，可写多个官表全称，用中文分号分开"
+    },
+    "subject_choices": {
+      "type": "string",
+      "label": {
+        "zh": "题材",
+        "en": "Subjects"
+      },
+      "description": "选择题材，可写多个官表全称，用中文分号分开"
+    },
+    "stage_metrics": {
+      "type": "string",
+      "label": {
+        "zh": "舞台创作指标",
+        "en": "Stage production metrics"
+      },
+      "description": "依次填写演职人员人数｜已获财政资助万元｜财政支持项目类别"
+    },
+    "stage_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "关键词",
+        "en": "Keywords"
+      },
+      "description": "最多五个关键词，写明最终分隔符"
+    },
+    "production_schedule": {
+      "type": "string",
+      "label": {
+        "zh": "创作生产计划",
+        "en": "Production schedule"
+      },
+      "description": "创作生产阶段每行填阶段日期｜实施内容，行间用中文分号"
+    },
+    "performance_schedule": {
+      "type": "string",
+      "label": {
+        "zh": "演出计划",
+        "en": "Performance schedule"
+      },
+      "description": "演出阶段每行填阶段日期｜地点或场馆｜场次，行间用中文分号"
+    },
+    "is_adaptation": {
+      "type": "string",
+      "label": {
+        "zh": "是否改编作品"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "organization-cv",
+    "body",
+    "preparation",
+    "support-conditions",
+    "bibliography",
+    "overall-goal",
+    "continued-performance"
+  ],
+  "review": {
+    "privateFields": [
+      "organization",
+      "project_number",
+      "fill_date",
+      "organization_register",
+      "organization_stats",
+      "organization_representative",
+      "contact_info",
+      "finance_contact_info",
+      "lead_info",
+      "previous_productions",
+      "creator_details"
+    ],
+    "privateSlots": [
+      "organization-cv"
+    ]
+  }
+}

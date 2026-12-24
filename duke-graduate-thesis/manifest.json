@@ -1,0 +1,152 @@
+{
+  "id": "duke-graduate-thesis",
+  "name": {
+    "zh": "杜克大学硕博学位论文",
+    "en": "Duke University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于杜克大学硕士及博士学位论文。由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for Duke master’s theses and doctoral dissertations."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Duke Graduate School: thesis and dissertation preparation",
+    "url": "https://gradschool.duke.edu/academics/theses-and-dissertations/"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "number-headings": {
+      "type": "boolean",
+      "label": {
+        "zh": "标题编号",
+        "en": "Number headings"
+      },
+      "default": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "项目",
+        "en": "Program"
+      },
+      "description": "Enter the official department or program line, including “Department of” when applicable.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "copyright-year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      }
+    },
+    "defense-date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Enter names separated by semicolons or new lines."
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "co-supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      }
+    },
+    "references-heading": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "References heading"
+      }
+    },
+    "landscape-title": {
+      "type": "string",
+      "label": {
+        "zh": "横向附录标题",
+        "en": "Landscape appendix title"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "abbreviations",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "landscape-appendix",
+    "bibliography",
+    "author-bio"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "co-supervisor",
+      "committee",
+      "defense-date"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "author-bio"
+    ]
+  },
+  "class": "thesis"
+}

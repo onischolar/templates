@@ -14,7 +14,7 @@
   let t(c,size:12pt,b:false,font:f)=text(c,size:size,weight:if b{"bold"}else{"regular"},font:font)
   let title(c,size:16pt,font:f)=align(center,t(c,size:size,b:true,font:font))
   let hd(c)=align(center,t(c,size:9pt))
-  let folio(n)=context align(center,t(counter(page).display(n),size:9pt,font:latin-serif))
+  let folio(n)=context align(center,move(dy:25pt,t(counter(page).display(n),size:9pt,font:latin-serif)))
   set document(title:meta.title,author:names)
   set text(font:f,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:12pt,spacing:12pt,justify:true)
@@ -100,7 +100,7 @@
     }
     s("body")
   }
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     pb();heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:6pt,entry-spacing:6pt)
   }
   if not meta.is_blind and has("acknowledgements"){pb();heading([致谢],numbering:none);s("acknowledgements")}

@@ -1,14 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
-  show figure.where(kind: image): it => context {
-    let step = text.size + par.leading
-    if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
-    } else {
-      set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
-      it
-    }
+  show figure.where(kind:image,placement:none):set block(above:15.72pt,below:15.72pt)
+  show figure.where(kind:image):it=>context{
+    if it.placement!=none{set place(clearance:calc.max((15.72pt).to-absolute(),place.clearance.to-absolute()));it}else{it}
   }
  show: oni-academic-defaults
  let a=if meta.is_blind{()}else{meta.authors}
@@ -45,7 +40,8 @@
   }
  }
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(paper:"a4",margin:(left:49pt,right:49pt,top:85pt,bottom:82pt),numbering:none,header:none,footer:none)
+ set columns(gutter:21pt)
+ set page(columns:2,paper:"a4",margin:(left:49pt,right:49pt,top:85pt,bottom:82pt),numbering:none,header:none,footer:none)
  set text(font:zh-serif,size:w,top-edge:w,bottom-edge:0pt,lang:"zh")
  set par(first-line-indent:(amount:2em,all:true),leading:g,spacing:g,justify:true)
  set footnote(numbering:"①")
@@ -81,6 +77,13 @@
   }else{t}
  }
  set math.equation(numbering:"(1)")
+ let title-notes=if not meta.is_blind{
+  let notes=()
+  if p(f("funding")){notes.push([#black[基金项目：]#f("funding")])}
+  if p(f("email")){notes.push([#black[通讯作者：]#f("email")])}
+  if notes.len()>0{notes.map(par).join()}
+ }
+ let front={
  v(26pt)
  linebox(meta.title,size:18pt,font:zh-sans,weight:"bold",below:12pt)
  if p(f("subtitle")){linebox(f("subtitle"),size:14pt,font:zh-sans,below:10pt)}
@@ -98,24 +101,34 @@
   set par(first-line-indent:0pt)
   for ln in checked.split("\n"){if p(ln){par(text(ln))}}
  }
- if not meta.is_blind{
-  let notes=()
-  if p(f("funding")){notes.push([#black[基金项目：]#f("funding")])}
-  if p(f("email")){notes.push([#black[通讯作者：]#f("email")])}
-  if notes.len()>0{footnote(numbering:_=>[],notes.map(par).join());counter(footnote).update(0)}
- }
+
  v(12pt)
- columns(2,gutter:21pt,{
+ }
+ let notes-panel=if title-notes not in (none,[]){block(width:100%,{line(length:29%,stroke:.4pt);set text(size:mini,top-edge:mini,bottom-edge:0pt);set par(first-line-indent:0pt,leading:5.42pt,spacing:5.42pt);title-notes})}else{[]}
+ context{
+  if measure(front,width:497.3pt).height+measure(notes-panel,width:497.3pt).height+16pt>674.9pt{
+   set page(columns:1)
+   front
+   notes-panel
+   set page(columns:2)
+  }else{
+   place(top,scope:"parent",float:true,clearance:0pt,front)
+   if notes-panel!=[]{place(bottom,scope:"parent",float:true,clearance:8pt,notes-panel)}
+  }
+ }
+ {
   s("body")
   if not meta.is_blind and p(s("acknowledgements")){block(sticky:true,above:g,black[致谢]);s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
    block(sticky:true,above:g,below:4pt,align(center,black[参考文献]))
    set text(size:mini,top-edge:mini,bottom-edge:0pt)
+   {set par(first-line-indent:0pt);slots.at("bib_manual", default: none)}
    let zh=slots.bib_entries.filter(x=>x.lang=="zh")
    let foreign=slots.bib_entries.filter(x=>x.lang!="zh")
    oni-bib-default(mode:"hanging",entries:zh+foreign,hanging-indent:17.6pt,leading:5pt,entry-spacing:5pt)
   }
- })
+ }
+ let back={
  if p(f("title_en")) or p(s("abstract-en")) or meta.keywords_en_list.len()>0{
   v(15pt)
   if p(f("title_en")){linebox(f("title_en"),size:12pt,font:latin-serif,weight:"bold",below:9pt)}
@@ -129,4 +142,9 @@
   })
  }
  if p(s("appendix")){block(sticky:true,above:g,black[附录]);s("appendix")}
+ }
+ if back!=[]{
+  set page(columns:1)
+  back
+ }
 }

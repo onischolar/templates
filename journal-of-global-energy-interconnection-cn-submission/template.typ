@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -113,10 +114,10 @@
  let article={
  slots.body
  if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
- if slots.bib_entries.len()>0 {
+ if (slots.bibliography not in (none,[])) {
    section[参考文献]
    set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)
+   render-bib(slots.at("bib_manual",default:none), leading: 4.5pt, entry-spacing: 4.5pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)}
  }
  if named and ("biography" in slots or has(val("author_biography")) or (cor!=none and has(get(cor,"email")))) {
    section[作者简介：]

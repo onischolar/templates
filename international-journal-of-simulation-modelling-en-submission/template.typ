@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -77,11 +77,11 @@
  set math.equation(numbering:"(1)")
  slots.body
  if named and filled(get("acknowledgements")) {heading[Acknowledgements];get("acknowledgements")}
- if slots.bib_entries.len()>0{
+ if slots.bibliography not in (none,[],[ ]){
   f(strong(underline[REFERENCES]),s:14pt,above:12pt,below:6pt)
   set text(size:11pt,top-edge:11pt)
   set par(first-line-indent:0pt)
-  oni-bib-default(mode:"hanging",hanging-indent:18pt,entries:slots.bib_entries)
+  {slots.at("bib_manual",default:none);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",hanging-indent:18pt,entries:slots.bib_entries)}}
  }
  if filled(get("appendix")){
   set heading(numbering:none)

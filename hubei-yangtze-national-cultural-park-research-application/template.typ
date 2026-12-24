@@ -119,7 +119,7 @@
     [填写提示（限 4000 字以内）：];parbreak()
     [1.本课题选题目的、意义和价值；2.结合长江文化保护传承弘扬和长江国家文化公园（湖北段）建设开展课题研究的必要性和紧迫性；3.课题研究的主要内容和重点难点；4.课题研究的主要方法和研究资料来源；5.课题的调研方案设计；6.主要观点与创新之处；7.课题负责人近年来的前期相关研究成果和主要参考文献（两类限填 10 项）。]
     v(12pt);body("body")
-    if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+    if slots.bibliography not in (none,[]) {render-bib(slots.bibliography)}
   },627.7pt)
   br();v(30pt);heading([三、完成项目研究及成果转化的条件和保证])
   frame({

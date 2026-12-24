@@ -63,7 +63,7 @@
   row([拟研究的内容、思路与方法：], slots.body)
   pagebreak(weak: true)
   row([进度安排：], f("schedule"), at-least: 25mm)
-  row([文献资料目录：], if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots {
+  row([文献资料目录：], if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     render-bib(slots.bibliography, leading: 6pt, entry-spacing: 6pt)
   }, at-least: 28mm)
   if named {

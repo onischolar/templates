@@ -114,12 +114,12 @@
   set math.equation(supplement:[式],number-align:right)
   v(15.75pt)
   slots.body
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     sec([参考文献],above:31.5pt,below:11pt)
     let ordered=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))
     let grouped=ordered.filter(e=>e.lang=="zh")+ordered.filter(e=>e.lang!="zh")
     let labeled=grouped.enumerate().map(((i,e))=>e+(label:[\[#(i + 1)\]],))
-    render-bib(oni-bib-default(mode:"hanging",entries:labeled,leading:5.25pt,entry-spacing:5.25pt))
+    render-bib(({render-bib((slots.at("bib_manual", default: none)), leading:5.25pt, entry-spacing:5.25pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:labeled,leading:5.25pt,entry-spacing:5.25pt)}}))
   }
   if has("appendix"){
     br();sec([附录])

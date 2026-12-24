@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -123,7 +124,7 @@
   h1([三、研究报告])
   let research=[
     #slot("body")
-    #if slots.bib_entries.len()>0 {v(8pt);oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+    #if (slots.at("bibliography",default:none) not in (none,[],[ ])) {v(8pt);({render-bib(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}})}
   ]
   tall(471.6pt,[内容提示：问题界定与研究内容；研究目的、意义；理论基础与实践进展；研究方法、路线；研究结论或对策建议等。（1.5万字左右）],research,min:584pt)
   br()

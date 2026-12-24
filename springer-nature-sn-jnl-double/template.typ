@@ -6,7 +6,9 @@
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let names = authors.map(a => a.name)
-  let split-aff(a) = a.affiliation.split("; ").filter(s => s != "")
+  let split-aff(a) = a.at("affiliation_list",default:()).map(u=>{let n=u.at("name",default:"");
+let x=authors.map(a=>a.at("affiliation_list",default:())).flatten().find(v=>v.at("name",default:"")==n and v.at("name_en",default:"") not in ("",none));
+if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
   let affs = authors.map(split-aff).flatten().dedup()
   let correspond(a) = a.at("corresponding", default: false)
   let equal(a) = a.at("equal_contribution", default: false)
@@ -60,7 +62,7 @@
   show table.header: strong
   show table: set text(size: 8pt)
   show table: set par(leading: 3.1pt, first-line-indent: 0pt)
-  set table(stroke: (_, y) => (top: if y == 0 { 0.75pt } else if y == 1 { 0.5pt }), inset: (x: 4pt, y: 2.5pt))
+  set table(stroke: (_, y) => (top: if y == 0 { 0.75pt }, bottom: if y == 0 { 0.5pt }), inset: (x: 4pt, y: 2.5pt))
   show figure.where(kind: image): set figure(supplement: [Fig.])
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.caption: set text(size: 8pt)

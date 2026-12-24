@@ -60,7 +60,7 @@
           set text(size: 8pt)
           align(center, [
             #upper(a.name)
-            #if a.at("affiliation", default: "") != "" { linebreak(); emph(a.affiliation) }
+            #for unit in a.at("affiliation_list",default:()).map(u=>{let n=u.at("name_en",default:"");if n not in ("",none){n}else{u.at("name",default:"")}}).filter(v=>v not in ("",none)).dedup() { linebreak(); emph(unit) }
             #if a.at("email", default: "") != "" { linebreak(); link("mailto:" + a.email, a.email) }
           ])
         })

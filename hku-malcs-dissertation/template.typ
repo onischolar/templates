@@ -85,8 +85,9 @@
   if "acknowledgements" in slots and not meta.is_blind {
     sect("Acknowledgements", slots.acknowledgements)
   }
-  pagebreak(weak: true)
-  outline(title: [Table of Contents], depth: 3)
+  context if query(heading.where(outlined:true)).len()>0 {
+    pagebreak(weak:true); outline(title:[Table of Contents],depth:3)
+  }
   if "abbreviations" in slots { sect("List of Abbreviations", slots.abbreviations) }
   pagebreak(weak: true)
   slots.body
@@ -99,5 +100,5 @@
       *Explanation* #parbreak() #slots.at("ai-explanation")
     ])
   }
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots { sect("Bibliography", render-bib(slots.bibliography)) }
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) { sect("Bibliography", render-bib(slots.bibliography)) }
 }

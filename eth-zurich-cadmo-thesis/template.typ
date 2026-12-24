@@ -125,7 +125,15 @@
     counter(heading).update(0)
     set heading(supplement: [Appendix], numbering: "A.1")
     show heading.where(level: 1): h => { next(); h }
-    s("appendix")
+    let a=s("appendix")
+    let nodes=if a.has("children"){a.children}else{(a,)}
+    let top(x)=x.func()==heading and x.fields().at("depth",default:x.fields().at("level",default:1))==1
+    if nodes.any(top){
+      let first=nodes.position(top)
+      let prefix=nodes.slice(0,first)
+
+      nodes.at(first);prefix.join();nodes.slice(first+1).join()
+    }else{heading(level:1,[Supplemental Material]);a}
   }
   if named {
     next()

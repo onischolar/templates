@@ -1,0 +1,111 @@
+{
+  "id": "acta-aerodynamica-sinica-cn-submission",
+  "name": {
+    "zh": "《空气动力学学报》投稿稿",
+    "en": "Acta Aerodynamica Sinica Submission"
+  },
+  "description": {
+    "zh": "适用于《空气动力学学报》中文研究论文投稿。",
+    "en": "For Chinese-language research submissions to Acta Aerodynamica Sinica."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "《空气动力学学报》现行官方投稿指南及双盲要求",
+    "url": "https://kqdlxxb.xml-journal.net/tougaozhinan"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际中图分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "真实项目名称及编号；匿名稿隐藏。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "第一作者姓名、出生年、性别、籍贯、职称、学位、方向、电话和邮箱。匿名稿隐藏。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "中文文献英文对照",
+        "en": "English reference translations"
+      },
+      "description": "每行“引文键｜对应英文著录”，仅填写真实英文对照。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名及电子邮箱，匿名稿隐藏。"
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名审稿",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "外审双盲；具名稿显示身份与基金。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

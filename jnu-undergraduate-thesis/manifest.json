@@ -22,7 +22,8 @@
       "label": {
         "zh": "英文题名",
         "en": "English thesis title"
-      }
+      },
+      "setup": true
     },
     "cover_pdf": {
       "type": "string",
@@ -35,10 +36,11 @@
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的声明 PDF（第一页）",
+        "zh": "已签署的声明 PDF",
         "en": "Signed declaration PDF, first page"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "第一页"
     },
     "back_cover_pdf": {
       "type": "string",
@@ -53,21 +55,25 @@
       "label": {
         "zh": "专业全称",
         "en": "Full name of major"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "导师姓名和职称",
         "en": "Advisor name and title"
-      }
+      },
+      "setup": true
     },
     "chinese_numbering": {
       "type": "boolean",
       "label": {
-        "zh": "采用中文层级序号（如“一、”“（一）”）",
+        "zh": "采用中文层级序号",
         "en": "Use Chinese-style section numbering"
-      }
+      },
+      "setup": true,
+      "description": "如“一、”“（一）”"
     },
     "lists": {
       "type": "boolean",
@@ -81,43 +87,49 @@
       "label": {
         "zh": "学院全称",
         "en": "School name"
-      }
+      },
+      "setup": true
     },
     "department": {
       "type": "string",
       "label": {
         "zh": "学系全称",
         "en": "Department name"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学生学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "封面日期（年、月、日）",
         "en": "Cover date"
-      }
+      },
+      "setup": true
     },
     "grade_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的成绩评定表 PDF（第一页）",
+        "zh": "成绩评定表PDF",
         "en": "Signed final assessment PDF, first page"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的成绩评定表 PDF（第一页）"
     },
     "print_duplex": {
       "type": "boolean",
       "label": {
         "zh": "在目录前补空白背页以便双面印刷",
         "en": "Include any blank reverse page needed before contents"
-      }
+      },
+      "setup": true
     }
   },
   "slotOrder": [

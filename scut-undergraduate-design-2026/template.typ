@@ -151,10 +151,10 @@
     show table: t => {
       let h=t.children.first()
       if h.func()==table.header and fig.numbering!=none and fig.caption!=none and not t.children.any(x=>x.func()==table.hline) {
-        let cont=context if here().page()>fig.location().page() {
+        let cont=context if here().page()>fig.location().page() {block(width:100%,inset:(bottom:5pt),{
           let n=counter(figure.where(kind:table)).at(fig.location()).first()
           centered([表 #numbering(fig.numbering,n) #fig.caption.body（续）],10.5pt,font:zh-serif)
-        }
+        })}
         let units=if fig.caption==none {""}else{info(fig.caption.body).at("units",default:"")}
         let unitrow=if units=="" {()}else{(table.cell(colspan:t.columns.len(),align:right,inset:(right:4pt,top:2pt,bottom:2pt),[(#units)]),)}
         table(columns:t.columns,align:t.align,table.header(table.cell(colspan:t.columns.len(),inset:0pt,cont),
@@ -211,8 +211,16 @@
       set math.equation(numbering:n => [(#f(n))],supplement:[式])
       run.join()
     }
+    if app{
+      let k=items.position(lvl1)
+      if k!=none{
+        let last=items.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+        let at=if last!=none and items.at(last).func()==(context []).func(){last}else{k}
+        items=items.slice(at,k)+(items.at(k),)+items.slice(0,at)+items.slice(k+1)
+      }
+    }
     let run=();let i=0
-    if not items.any(lvl1) and app { tick([附录 1]);heading(numbering:none,[附录 1]) }
+    if not items.any(lvl1) and app { i=1;counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);tick([附录 1]);heading(numbering:none,[附录 1]) }
     for x in items {
       if lvl1(x) {
         put(run,calc.max(1,i));run=()

@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -55,9 +56,9 @@
  block(width:100%,sticky:true,stroke:.55pt,inset:(x:7pt,y:12pt),above:0pt,below:0pt,b([题目：#meta.title],s:22pt))
  block(width:100%,breakable:true,stroke:(left:.55pt,right:.55pt,bottom:.55pt),inset:7pt,above:0pt,below:0pt,{
   slots.body
-  if slots.bib_entries.len()>0 {
+  if (slots.bibliography not in (none,[])) {
    block(sticky:true,b([参考文献],s:14pt))
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)
+   render-bib(slots.at("bib_manual", default: none), leading: 3.6pt, entry-spacing: 3.6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)}
   }
  })
  context {

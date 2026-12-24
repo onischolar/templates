@@ -94,9 +94,9 @@
     }
    }
   }
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[],[ ]){
    section[参考文献]
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+   {(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}}
   }
   if signed{
    if ok(m("biography")){field("作者简介：",m("biography"))}

@@ -1,5 +1,4 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let named=not meta.is_blind
@@ -60,13 +59,13 @@
   )
   let b=slots.at("body",default:none)
   let ap=slots.at("appendix",default:none)
-  let bib=slots.at("bib_entries",default:())
-  if b!=none or ap!=none or bib.len()>0 {
+  let bib=slots.at("bibliography",default:none)
+  if b!=none or ap!=none or bib not in (none,[]) {
     set page(margin:(top:53pt,bottom:85pt,left:54.95pt,right:47.85pt),footer-descent:30%)
     set text(font:(..latin-serif,..zh-serif).dedup(),size:12pt,top-edge:12pt)
     set par(leading:6pt,spacing:6pt,first-line-indent:24pt)
     b
-    if bib.len()>0 {oni-bib-default(entries:bib)}
+    if bib not in (none,[]) {bib}
     ap
   }
 }

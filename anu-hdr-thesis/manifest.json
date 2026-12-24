@@ -4,7 +4,10 @@
     "zh": "澳大利亚国立大学研究型学位论文",
     "en": "Australian National University Higher Degree by Research Thesis"
   },
-  "description": {"zh": "适用于澳大利亚国立大学研究型学位论文电子稿。","en": "For electronic higher degree research theses at the Australian National University."},
+  "description": {
+    "zh": "适用于澳大利亚国立大学研究型学位论文电子稿。",
+    "en": "For electronic higher degree research theses at the Australian National University."
+  },
   "reference": {
     "label": "ANU HDR Submission and Examination Procedure, 5 August 2026",
     "url": "https://policies.anu.edu.au/ppl/document/ANUP_012815"
@@ -17,24 +20,29 @@
     "degree": {
       "type": "string",
       "label": {
-        "zh": "学位（如 Doctor of Philosophy）",
+        "zh": "学位",
         "en": "Degree (for example Doctor of Philosophy)"
-      }
+      },
+      "setup": true,
+      "description": "Enter Degree (for example Doctor of Philosophy)."
     },
     "submission_date": {
       "type": "string",
       "label": {
-        "zh": "提交年月（年份使用四位数字）",
+        "zh": "提交年月",
         "en": "Submission month and four-digit year"
-      }
+      },
+      "setup": true
     },
     "paper_b4": {
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "使用 ISO B4（需图表不适合 A4）",
+        "zh": "B4纸张",
         "en": "ISO B4 (for material unsuitable for A4)"
-      }
+      },
+      "setup": true,
+      "description": "Enter ISO B4 (for material unsuitable for A4)."
     },
     "double_spacing": {
       "type": "boolean",
@@ -42,15 +50,17 @@
       "label": {
         "zh": "正文双倍行距",
         "en": "Double line spacing"
-      }
+      },
+      "setup": true
     },
     "rtp": {
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "获政府 RTP 资助（含学费减免）",
+        "zh": "获政府 RTP 资助",
         "en": "Australian RTP scholarship or fee offset"
-      }
+      },
+      "description": "Enter Australian RTP scholarship or fee offset."
     }
   },
   "review": {

@@ -202,7 +202,7 @@
           ch.last()
         }})
         let resume=table.cell(colspan:n,inset:0pt,context if f.caption!=none and here().page()>f.location().page(){
-          cen([表 #f.caption.counter.display(f.numbering)（续） #f.caption.body],n:10.5pt)
+          block(width:100%,inset:(bottom:5pt),cen([表 #f.caption.counter.display(f.numbering)（续） #f.caption.body],n:10.5pt))
         })
         table(columns:t.columns,table.header(eng,resume,table.hline(stroke:.9pt),..hd.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.9pt))
       }
@@ -210,13 +210,14 @@
     f
   }
   for x in chunks{
-    if x.func()==heading and x.depth==1{br()}
+    if x.func()==heading and x.at("depth",default:x.at("level",default:1))==1{br()}
     x
   }
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[],[ ]){
     br();sec([参考文献])
     set text(font:face,size:10.5pt,top-edge:1em,bottom-edge:0pt)
     set par(first-line-indent:0pt,hanging-indent:18pt,leading:6pt,spacing:6pt,justify:false)
+    {slots.at("bib_manual", default: none)}
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:3pt,{
         if e.target!=none{[#metadata(none)#label(e.target)]}
@@ -227,8 +228,15 @@
   let ap=s("appendix")
   if ap!=[]{
     let ix=ap.at("children",default:(ap,));let count=0
+    let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
+    let k=ix.position(root)
+    let ix=if k==none{(heading([]),)+ix}else if k>0{
+      let pre=ix.slice(0,k)
+      let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+      anchor+(ix.at(k),)+pre+ix.slice(k+1)
+    }else{ix}
     for e in ix{
-      if e.func()==heading and e.depth==1{
+      if root(e){
         count+=1;br();[#metadata(none)<just-appendix>]
         let suffix=e.at("label",default:none)
         let a=[Appendix #count #lookup("title_translations","A"+str(count),e.body)]

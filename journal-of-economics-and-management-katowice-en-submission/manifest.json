@@ -35,22 +35,22 @@
     "findings": {
       "type": "string",
       "label": {
-        "en": "Abstract: actual findings",
-        "zh": "摘要：研究发现"
+        "zh": "研究发现",
+        "en": "Findings"
       }
     },
     "implications": {
       "type": "string",
       "label": {
-        "en": "Abstract: actual implications or limitations",
-        "zh": "摘要：研究启示或局限"
+        "zh": "启示或局限",
+        "en": "Implications or limitations"
       }
     },
     "originality": {
       "type": "string",
       "label": {
-        "en": "Abstract: actual originality, value or contribution",
-        "zh": "摘要：原创性、价值或贡献"
+        "zh": "原创性或贡献",
+        "en": "Originality or contribution"
       }
     },
     "jel_codes": {
@@ -63,23 +63,29 @@
     "conflict_public": {
       "type": "string",
       "label": {
-        "en": "Actual anonymous conflict-of-interest statement",
-        "zh": "实际匿名利益冲突声明"
-      }
+        "zh": "利益冲突声明",
+        "en": "Conflict of interest"
+      },
+      "setup": true,
+      "description": "State actual conflicts, or none if accurate; remove identifying information."
     },
     "ethics_public": {
       "type": "string",
       "label": {
-        "en": "Actual ethics statement; replace committee names and approval codes with [blinded]",
-        "zh": "实际伦理声明；委员会名称与审批编号请按稿约写为 [blinded]"
-      }
+        "zh": "伦理声明",
+        "en": "Ethics statement"
+      },
+      "description": "State actual approval, exemption or reason; replace identifying institutions, names and codes with [blinded].",
+      "setup": true
     },
     "data_public": {
       "type": "string",
       "label": {
-        "en": "Actual data-availability statement without identifying details",
-        "zh": "实际数据可获取性声明，不填写可识别身份的信息"
-      }
+        "zh": "数据可获取性声明",
+        "en": "Data availability statement"
+      },
+      "setup": true,
+      "description": "Required for every submission. State the actual availability of supporting data; omit identifying information until acceptance."
     }
   },
   "slotOrder": [

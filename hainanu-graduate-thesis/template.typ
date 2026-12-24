@@ -164,6 +164,7 @@
   [#metadata(none) <hainanu-main>]
   set footnote(numbering:"1")
   show footnote.entry:set text(font:face,size:10.5pt)
+  show footnote.entry: it=>pad(bottom:12pt,it)
   let figure-number(n)={
     let a=app.get().first()
     if a>0{numbering("A1",a,n)}else{numbering("1.1",counter(heading).get().at(0,default:1),n)}
@@ -182,7 +183,7 @@
       if hdr!=none and hdr.func()==table.header and not it.children.any(c=>c.func()==table.hline){
         let n=hdr.children.len()
         let repeat-head=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){
-          ctitle([续表#h(1em)表 #ref-number(figure.where(kind:table),f.location())#h(1em)#f.caption.body],size:10.5pt,font:face,weight:"regular",below:3pt)
+          block(inset:(bottom:5pt),ctitle([续表#h(1em)表 #ref-number(figure.where(kind:table),f.location())#h(1em)#f.caption.body],size:10.5pt,font:face,weight:"regular",below:3pt))
         })
         table(columns:it.columns,rows:it.rows,inset:it.inset,align:it.align,stroke:none,
           table.header(repeat-head,table.hline(stroke:.9pt),..hdr.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:.9pt))
@@ -203,10 +204,16 @@
     it
   }
   let finish(t,c)={new();heading(t,numbering:none);c}
-  if "bibliography" in slots{finish([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5.25pt,entry-spacing:0pt))}
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){finish([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5.25pt,entry-spacing:0pt))}
   if "appendix" in slots{
     let ix=0
     let appendix=lines(slots.appendix)
+    let first=appendix.position(it=>it.func()==heading and it.depth==1)
+    if first!=none and first>0{
+      let intro=appendix.slice(0,first)
+      let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()}
+      appendix=anchor+(appendix.at(first),)+intro+appendix.slice(first+1)
+    }
     if not appendix.any(it=>it.func()==heading and it.depth==1){
       new();ix=1;app.update(ix);reset-floats();counter(heading).update((ix,))
       heading([附录 A],numbering:none)

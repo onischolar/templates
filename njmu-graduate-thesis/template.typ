@@ -1,4 +1,5 @@
 #import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let p(k, default: "") = meta.at(k, default: default)
@@ -125,13 +126,14 @@
     pagebreak(weak:true)
     h([参考文献])
     set par(first-line-indent:0pt)
+    render-bib(slots.at("bib_manual", default: none),size:12pt,leading:6pt,entry-spacing:9.6pt)
     for e in slots.bib_entries {
       block(width:100%,breakable:true,below:9.6pt,{
         if e.target!=none{[#metadata(none)#label(e.target)]}
         if e.label==none{e.body}else{grid(columns:(auto,1fr),column-gutter:.5em,e.label,e.body)}
       })
     }
-  }
+  }else if slots.at("bibliography",default:none) not in (none,[],[ ]){pagebreak(weak:true);h([参考文献]);render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:9.6pt)}
   part("literature-review",[文献综述])
   if "appendix" in slots {
     counter(heading).update(0)

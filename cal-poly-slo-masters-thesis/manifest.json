@@ -1,0 +1,146 @@
+{
+  "id": "cal-poly-slo-masters-thesis",
+  "name": {
+    "zh": "加州州立理工大学圣路易斯奥比斯波分校硕士论文",
+    "en": "Cal Poly San Luis Obispo Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于加州州立理工大学圣路易斯奥比斯波分校的硕士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for master’s theses at California Polytechnic State University, San Luis Obispo."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Cal Poly Master’s Thesis Formatting Guidelines, effective Fall 2026",
+    "url": "https://cms.grad.calpoly.edu/wp-content/uploads/2026/11/Masters-Thesis-Formatting-Guidelines-Effective-Fall-2026.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "acronyms",
+    "nomenclature",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "",
+      "description": "Use the awarded degree name, e.g. Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "default": "",
+      "description": "Use the official graduate program name.",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Publication month"
+      },
+      "default": "May",
+      "description": "Use the thesis publication deadline month, not the day you upload your thesis.",
+      "setup": true,
+      "options": [
+        "May",
+        "August",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "5月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "8月",
+          "en": "August"
+        },
+        "December": {
+          "zh": "12月",
+          "en": "December"
+        }
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Publication year"
+      },
+      "default": "",
+      "description": "Use the thesis publication deadline year; the same year appears on the copyright page.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      },
+      "default": "",
+      "description": "Separate name and degree from the full faculty title with |."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "default": "",
+      "description": "Give one member per line and separate name and degree from full faculty title with |."
+    },
+    "binding": {
+      "type": "boolean",
+      "label": {
+        "zh": "装订边",
+        "en": "Binding margin"
+      },
+      "default": false,
+      "description": "Turn on to increase the inside margin from 1 to 1.5 inches where binding requires it.",
+      "setup": true
+    },
+    "one_acknowledgment": {
+      "type": "boolean",
+      "label": {
+        "zh": "单人致谢",
+        "en": "One acknowledgment"
+      },
+      "default": false,
+      "description": "Enable if thanking only one person."
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "主题",
+        "en": "Subject"
+      },
+      "default": "",
+      "description": "Enter a brief PDF metadata subject."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "chair",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

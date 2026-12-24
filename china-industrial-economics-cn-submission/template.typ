@@ -131,8 +131,9 @@
   bodyflow()
   if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
   if not blind and s("acknowledgements")!=[]{lineblock([致谢：#s("acknowledgements")])}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
     block(sticky:true,lineblock([﹝参考文献﹞],weight:"bold"))
+    {set par(first-line-indent:0pt);slots.at("bib_manual", default: none)}
     let es=slots.bib_entries.enumerate().map(((i,e))=>{e.insert("label",[\[#(i+1)\]]); e})
     oni-bib-default(entries:es,leading:pitch - size,entry-spacing:pitch - size)
   }

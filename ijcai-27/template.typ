@@ -6,7 +6,7 @@
   let blind=meta.is_blind
   let review=blind or meta.at("ijcai_submission",default:false)
   let authors=if blind {()} else {meta.authors}
-  let affiliations(a)=a.affiliation.split("; ").filter(p=>p!="")
+  let affiliations(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(t=>t!="").dedup()
   let units=authors.map(affiliations).flatten().dedup()
   let complex=units.len()>1 and (units.len()!=authors.len() or authors.any(a=>affiliations(a).len()!=1))
   let symbol(_)="*"
@@ -40,7 +40,7 @@
   show footnote.entry:set par.line(numbering:none)
   show raw:set text(font:mono-stack,size:9pt)
   show raw.where(block:true): oni-raw-block
-  set table(inset:(x:4pt,y:3pt),stroke:(_,y)=>(top:if y<=1 {.5pt}))
+  set table(inset:(x:4pt,y:3pt),stroke:(_,y)=>(top:if y==0 {.5pt}else{none},bottom:if y==0 {.5pt}else{none}))
   show table:set text(size:9pt)
   show table: it=>align(center,block(breakable:true,stroke:(bottom:.5pt),it))
   show table:set par(first-line-indent:0pt,leading:2pt)
@@ -49,12 +49,9 @@
   show figure.where(kind:image):set block(above:18pt,below:18pt)
   show figure.caption:set text(size:9pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:2pt)
-  show figure.where(kind:table):f=>block(breakable:true,above:18pt,below:18pt,{
-    {show figure.caption:_=>[];f}
-    if f.caption!=none {
-      align(center,context text(size:9pt)[Table #counter(figure.where(kind:table)).display(f.numbering): #f.caption.body])
-    }
-  })
+  show figure.where(kind:table):set figure.caption(position:bottom)
+  show figure.where(kind:table):set block(above:18pt,below:18pt)
+  show figure.where(kind:table):set figure.caption(separator:[: ])
   show figure:f=>if f.kind in ("example","theorem","definition","lemma","corollary","proposition") {
     show regex("^\\."):p=>text(style:"normal",weight:"bold",p)
     show strong: mark=>{

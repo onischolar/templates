@@ -111,7 +111,7 @@
       let a=t.children.at(0,default:none)
       if a!=none and a.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let repeat=table.cell(colspan:a.children.len(),inset:0pt,context if here().page()>f.location().page(){
-          align(center,[表 #counter(figure.where(kind:table)).at(f.location()).first()（续）])
+          block(width:100%,inset:(bottom:5pt),align(center,[表 #counter(figure.where(kind:table)).at(f.location()).first()（续）]))
         })
         table(columns:t.columns,rows:t.rows,inset:t.inset,align:t.align,
           table.header(repeat,table.hline(stroke:1pt),..a.children,table.hline(stroke:.6pt)),
@@ -131,8 +131,8 @@
   let section(t,c)={
     next();v(20pt);heading(t,numbering:none);c
   }
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
-    section([参考文献],render-bib(oni-bib-default(mode:"hanging",entries:slots.bib_entries),size:10.5pt,leading:9.5pt,entry-spacing:9.5pt,hanging-indent:2em))
+  if slots.bibliography not in (none,[],[ ]) and "bibliography" in slots{
+    section([参考文献],render-bib({slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}},size:10.5pt,leading:9.5pt,entry-spacing:9.5pt,hanging-indent:2em))
   }
   if "appendix" in slots{section([附录],{set heading(numbering:none,outlined:false);slots.appendix})}
   if not blind and "acknowledgements" in slots{section([致谢],slots.acknowledgements)}

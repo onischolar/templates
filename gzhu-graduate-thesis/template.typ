@@ -144,9 +144,9 @@
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let r=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
+        let r=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,w:"bold")
-        })
+        })})
         table(columns:(1fr,)*n,table.header(r,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
     }
@@ -186,6 +186,14 @@
   spread(body)
   if slots.bibliography!=none and slots.bibliography!=[]{section([参考文献],render-bib(slots.bibliography,size:12pt,leading:6pt,entry-spacing:0pt))}
   if not hide and "publications" in slots{section([攻读#(degree)学位期间发表的学术论文],slots.publications)}
-  if "appendix" in slots{spread(nodes(slots.appendix),app:true)}
+  if "appendix" in slots{
+    let xs=nodes(slots.appendix)
+    let k=xs.position(is-chapter)
+    if k==none{spread(xs,app:true)}else{
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      spread(xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1),app:true)
+    }
+  }
   if not hide and "acknowledgements" in slots{section([后　记],slots.acknowledgements)}
 }

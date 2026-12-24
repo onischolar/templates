@@ -1,0 +1,104 @@
+{
+  "id": "nssfc-annual-project-application-draft",
+  "name": {
+    "zh": "国家社会科学基金年度项目申请书正文",
+    "en": "National Social Science Fund Annual Project Application Draft"
+  },
+  "description": {
+    "zh": "适用于国家社会科学基金年度项目申请书的课题论证、研究基础和匿名论证活页。",
+    "en": "For drafting the project rationale, research foundation and anonymous justification leaf of National Social Science Fund annual project applications."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "全国哲学社会科学工作办公室2026年度申报公告，附件2、3",
+    "url": "https://www.nopss.gov.cn/n1/2026/0506/c431027-40714613.html"
+  },
+  "slotOrder": [
+    "topic-note",
+    "literature-context",
+    "body",
+    "originality",
+    "deliverables",
+    "bibliography",
+    "academic-cv",
+    "prior-results",
+    "other-projects",
+    "relationship"
+  ],
+  "review": {
+    "privateFields": [
+      "fill_date",
+      "institution"
+    ],
+    "privateSlots": [
+      "academic-cv",
+      "prior-results",
+      "other-projects",
+      "relationship"
+    ]
+  },
+  "params": {
+    "project_category": {
+      "type": "string",
+      "default": "general",
+      "label": {
+        "zh": "项目类别（具名申请书封面）"
+      },
+      "options": [
+        "general",
+        "key",
+        "young",
+        "west"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "一般项目",
+          "en": "General Project"
+        },
+        "key": {
+          "zh": "重点项目",
+          "en": "Key Project"
+        },
+        "young": {
+          "zh": "青年项目",
+          "en": "Young Scholars Project"
+        },
+        "west": {
+          "zh": "西部项目",
+          "en": "Western Region Project"
+        }
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科分类",
+        "en": "Discipline"
+      },
+      "setup": true,
+      "description": "学科分类（填写一级学科）"
+    },
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "责任单位",
+        "en": "Responsible institution"
+      },
+      "setup": true,
+      "description": "责任单位全称（未填时用申请人的工作单位）"
+    },
+    "fill_date": {
+      "type": "string",
+      "label": {
+        "zh": "填表日期",
+        "en": "Form date"
+      },
+      "setup": true,
+      "description": "实际填表年月日（具名显示）"
+    }
+  }
+}

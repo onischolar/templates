@@ -12,7 +12,8 @@
  }
  show: oni-academic-defaults
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(paper:"a4",margin:(top:27mm,bottom:20mm,x:20mm),header:none,footer:folio,footer-descent:5mm,numbering:none)
+ set columns(gutter:21pt)
+ set page(columns:2,paper:"a4",margin:(top:27mm,bottom:20mm,x:20mm),header:none,footer:folio,footer-descent:5mm,numbering:none)
  set text(font:zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt,lang:"zh",hyphenate:false)
  let grid-lead = 250mm / 47 - 10.5pt
  set par(first-line-indent:(amount:21pt,all:true),leading:grid-lead,spacing:grid-lead,justify:true)
@@ -51,7 +52,7 @@
   if "abstract-en" in slots {fields([Abstract: ],slots.at("abstract-en"),eng:true)}
   if has(val("keywords_en")) {fields([Keywords: ],val("keywords_en"),eng:true)}
  }
- block(inset:(x:21pt),breakable:true,above:0pt,below:6pt,title)
+ place(top,scope:"parent",float:true,clearance:6pt,block(inset:(x:21pt),breakable:true,above:0pt,below:6pt,title))
  set heading(numbering:"1.1.1",supplement:[节])
  show heading: h=>{
   let l=h.at("depth",default:1)
@@ -68,7 +69,7 @@
  show table.cell.where(y:0):set text(font:zh-sans,size:9pt,top-edge:9pt)
  show footnote.entry:set text(font:zh-serif,size:7.5pt,top-edge:7.5pt)
  set math.equation(numbering:"(1)")
- columns(2,gutter:21pt,{
+ {
   if not meta.is_blind and extras.len()>0 {
    set footnote(numbering:_=>[])
    footnote(extras.map(x=>[#x.first()：#x.last()]).join(linebreak()))
@@ -76,12 +77,13 @@
   }
   slots.body
   if "acknowledgements" in slots and not meta.is_blind {block(sticky:true,above:4.7pt,txt([致谢],font:zh-sans));slots.acknowledgements}
-  if "bibliography" in slots {
+  if slots.at("bibliography",default:none) not in (none,[]) or slots.bib_entries.len()>0 {
    block(sticky:true,above:4.7pt,txt([参考文献],size:9pt,font:zh-sans))
    set text(size:9pt,top-edge:9pt)
    set par(first-line-indent:0pt,leading:6.2pt,spacing:6.2pt)
+   slots.at("bib_manual",default:none)
    oni-bib-default(mode:"hanging",entries:slots.bib_entries)
   }
   if "appendix" in slots {slots.appendix}
- })
+ }
 }

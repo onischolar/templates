@@ -5,13 +5,9 @@
   show: oni-academic-defaults
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
-  let affiliation(a) = a.at("affiliation", default: "")
+  let affiliation(a) = a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup()
   let email(a) = a.at("email", default: "")
-  let units = ()
-  for a in authors {
-    let unit = affiliation(a)
-    if unit != "" and unit not in units { units.push(unit) }
-  }
+  let units=authors.map(affiliation).flatten().dedup()
   let symbol(n) = ("*", "†", "‡", "§", "¶", "‖", "#", "††", "‡‡").at(n - 1, default: str(n))
   let names = authors.map(a => a.name).join(", ", last: ", and ")
   let optional(k, fallback) = {
@@ -130,19 +126,21 @@
       block(sticky: true, below: 10pt, text(size: 8pt, {
         let entries = ()
         for (i, a) in authors.enumerate() {
-          let unit = affiliation(a)
-          let name = upper(a.name)
-          let author = if unit == "" {
-            if email(a) != "" { name + footnote(link("mailto:" + email(a), email(a)), numbering: symbol) } else { name }
-          } else {
-            let lab = label("siam-unit-" + str(units.position(x => x == unit)))
-            if authors.slice(0, i).any(b => affiliation(b) == unit) { name + footnote(lab) }
-            else {
-              let emails = authors.filter(b => affiliation(b) == unit and email(b) != "").map(email).dedup()
-              let contact = emails.map(x => link("mailto:" + x, x)).join(", ")
-              let note = footnote(unit + (if emails.len() > 0 { [ (#contact).] } else { [.] }), numbering: symbol)
-              [#name#note#lab]
-            }
+          let member=affiliation(a)
+          let name=upper(a.name)
+          let author=if member.len()==0 {
+            if email(a)!="" {name+footnote(link("mailto:"+email(a),email(a)),numbering:symbol)} else {name}
+          }else{
+            let notes=member.map(unit=>{
+              let lab=label("siam-unit-"+str(units.position(x=>x==unit)))
+              if authors.slice(0,i).any(b=>unit in affiliation(b)){footnote(lab)}else{
+                let emails=authors.filter(b=>unit in affiliation(b) and email(b)!="").map(email).dedup()
+                let contact=emails.map(x=>link("mailto:"+x,x)).join(", ")
+                let note=footnote(unit+(if emails.len()>0{[ (#contact).]}else{[.]}),numbering:symbol)
+                [#note#lab]
+              }
+            }).join()
+            name+notes
           }
           entries.push(author)
         }
@@ -171,7 +169,7 @@
     heading(numbering: none)[Acknowledgments]
     slots.acknowledgements
   }
-  if slots.bib_entries.len() > 0 {
+  if slots.bibliography not in (none,[],[ ]) {
     block(width: 100%, above: 11pt, below: 8pt, align(center, text(size: 8pt, [REFERENCES])))
     render-bib(slots.bibliography, size: 8pt, leading: 2pt, entry-spacing: 2pt)
   }

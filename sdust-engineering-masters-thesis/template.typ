@@ -175,7 +175,7 @@
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let k=h.children.len()
-        let repeat=table.cell(colspan:k,inset:0pt,context if here().page()>f.location().page(){cen([表 #n（续）],n:10.5pt,font:face,w:"regular")})
+        let repeat=table.cell(colspan:k,inset:0pt,context if here().page()>f.location().page(){block(inset:(bottom:5pt),cen([表 #n（续）],n:10.5pt,font:face,w:"regular"))})
         table(columns:(1fr,)*k,table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1.2pt))
       }else{t}
     }
@@ -227,6 +227,12 @@
   if "appendix" in slots{
     let a=0
     let xs=nodes(slots.appendix)
+    let first=xs.position(root)
+    if first!=none and first>0{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      xs=(xs.at(first),)+intro+xs.slice(first+1)
+    }
     if not xs.any(root){br();reset();heading([附录 A],numbering:none)}
     for x in xs{
       if root(x){

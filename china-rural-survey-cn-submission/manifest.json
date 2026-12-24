@@ -21,9 +21,24 @@
       "type": "string",
       "default": "review",
       "label": {
-        "zh": "投稿保持 review（匿名），个人核对可填 final（具名）",
-        "en": "Use review for anonymous submission; final is a named preview only"
-      }
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "description": "匿名开关优先于此旧稿件模式；关闭匿名后才显示身份。初投按编辑部要求保持匿名。"
     },
     "subtitle": {
       "type": "string",
@@ -49,9 +64,10 @@
     "short_title": {
       "type": "string",
       "label": {
-        "zh": "续页页眉的论文短题（留空用论文题名）",
-        "en": "Running title from page two; defaults to the manuscript title"
-      }
+        "zh": "页眉短题",
+        "en": "Short title"
+      },
+      "description": "续页页眉的论文短题（留空用论文题名）"
     },
     "document_code": {
       "type": "string",
@@ -70,16 +86,18 @@
     "issue": {
       "type": "string",
       "label": {
-        "zh": "已知刊期（如 2026年第3期；未知留空）",
-        "en": "Known issue, if supplied by the journal; otherwise leave blank"
-      }
+        "zh": "刊期",
+        "en": "Issue"
+      },
+      "description": "已知刊期（如 2026年第3期；未知留空）"
     },
     "affiliations_en": {
       "type": "string",
       "label": {
-        "zh": "英文单位全称，按中文单位首次出现顺序，每个单位用分号分隔",
-        "en": "English affiliations in the same order as their first appearance in Chinese, separated by semicolons"
-      }
+        "zh": "英文单位",
+        "en": "English affiliations"
+      },
+      "description": "英文单位全称，按中文单位首次出现顺序，每个单位用分号分隔"
     }
   },
   "review": {

@@ -21,30 +21,48 @@
       "type": "string",
       "default": "review",
       "label": {
-        "zh": "匿名投稿用 review；具名个人核对用 final",
-        "en": "Use review for anonymous submission and final for a private named preview"
-      }
+        "zh": "投稿模式",
+        "en": "Submission mode"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名核对",
+          "en": "Named preview"
+        }
+      },
+      "description": "默认匿名投稿；当软件设置了匿名开关时，以该开关为准，旧模式值仅作兼容。"
     },
     "funding": {
       "type": "string",
       "label": {
-        "zh": "省部级以上基金的全称、项目名称及编号（仅具名核对）",
+        "zh": "基金项目",
         "en": "Funding agency, project title, and grant number (named preview only)"
-      }
+      },
+      "description": "省部级以上基金的全称、项目名称及编号（仅具名核对）"
     },
     "author_bio_en": {
       "type": "string",
       "label": {
-        "zh": "英文译稿后的作者简介（仅具名核对）",
+        "zh": "英文译稿后的作者简介",
         "en": "Author bio at the end of the translated front matter (named preview only)"
-      }
+      },
+      "description": "英文译稿后的作者简介（仅具名核对）"
     },
     "corresponding_author": {
       "type": "string",
       "label": {
-        "zh": "实证研究的通信作者姓名（与署名一致，理论稿通常留空）",
-        "en": "Exact name of corresponding author for empirical research; normally blank for theory papers"
-      }
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "实证研究的通信作者姓名（与署名一致，理论稿通常留空）"
     }
   },
   "review": {

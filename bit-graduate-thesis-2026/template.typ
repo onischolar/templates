@@ -155,8 +155,11 @@
   let chapter-run(c,appendix:false)={
     let pieces=nodes(c)
     let starts=pieces.enumerate().filter(((_,x))=>ischapter(x)).map(((i,_))=>i)
-    if starts.len()==0{c;return}
-    if starts.first()>0{pieces.slice(0,starts.first()).join()}
+    if starts.len()==0{
+      if appendix{page-down();counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);set figure(numbering:n=>numbering("A1",1,n));set math.equation(numbering:n=>[(#numbering("A1",1,n))]);heading(numbering:"A.1")[];c}else{c}
+      return
+    }
+    if not appendix and starts.first()>0{pieces.slice(0,starts.first()).join()}
     for (i,j) in starts.enumerate(){
       page-down()
       counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)
@@ -164,7 +167,11 @@
       let num(k)=if appendix{numbering("A1",i + 1,k)}else{numbering("1.1",i + 1,k)}
       set figure(numbering:num)
       set math.equation(numbering:k=>[(#num(k))])
-      pieces.slice(j,starts.at(i + 1,default:pieces.len())).join()
+      if appendix and i==0 and j>0{
+        let pre=pieces.slice(0,j)
+
+        pieces.at(j);pre.join();pieces.slice(j + 1,starts.at(i + 1,default:pieces.len())).join()
+      }else{pieces.slice(j,starts.at(i + 1,default:pieces.len())).join()}
     }
   }
   chapter-run(s("body"))
@@ -174,7 +181,7 @@
     set heading(numbering:"A.1")
     show heading.where(level:1): it=>context{
       let n=counter(heading).at(it.location())
-      title([附录 #numbering("A",n.first())]);v(12pt);title(it.body)
+      title([附录 #numbering("A",n.first())]);if it.body not in ([],[ ]){v(12pt);title(it.body)}
     }
     chapter-run(s("appendix"),appendix:true)
   }

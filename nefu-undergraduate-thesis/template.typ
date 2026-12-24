@@ -159,7 +159,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let cont=table.cell(colspan:n,inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
-          centered([表 #numbering(fg.numbering,..counter(selector(table)).at(fg.location()))（续）],n:10.5pt,w:"regular")
+          block(width:100%,inset:(bottom:5pt),centered([表 #numbering(fg.numbering,..counter(selector(table)).at(fg.location()))（续）],n:10.5pt,w:"regular"))
         })
         table(columns:(1fr,)*n,table.header(cont,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.6pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
@@ -204,7 +204,7 @@
         for (j,k) in i.enumerate(){
           if j>0{new()}
           let n=numbering("A",j + 1)
-          sec([附录#n#h(1em)#s.at(k).body]);chapter(s.slice(k + 1,i.at(j + 1,default:s.len())),n)
+          let prefix=if j==0{s.slice(0,k)}else{()};if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()};sec([附录#n#h(1em)#s.at(k).body]);chapter(prefix+s.slice(k + 1,i.at(j + 1,default:s.len())),n)
         }
       }
     }

@@ -28,7 +28,17 @@
         "开题",
         "中期"
       ],
-      "default": "开题"
+      "default": "开题",
+      "optionLabels": {
+        "开题": {
+          "zh": "开题",
+          "en": "Proposal"
+        },
+        "中期": {
+          "zh": "中期",
+          "en": "Midterm"
+        }
+      }
     },
     "degree_kind": {
       "type": "string",
@@ -42,11 +52,24 @@
         "学术学位硕士",
         "专业学位硕士"
       ],
-      "default": "学术学位硕士"
+      "default": "学术学位硕士",
+      "optionLabels": {
+        "博士": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "学术学位硕士": {
+          "zh": "学术学位硕士",
+          "en": "Academic master’s"
+        },
+        "专业学位硕士": {
+          "zh": "专业学位硕士",
+          "en": "Professional master’s"
+        }
+      }
     },
     "training": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "培养类型",
         "en": "Study mode"
@@ -54,7 +77,6 @@
     },
     "student_id": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "学号",
         "en": "Student ID"
@@ -62,7 +84,6 @@
     },
     "major": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "学科、专业或领域",
         "en": "Discipline or field"
@@ -102,7 +123,6 @@
     },
     "report_place": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "报告地点",
         "en": "Presentation location"
@@ -110,7 +130,6 @@
     },
     "thesis_type": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "论文类别",
         "en": "Thesis type"
@@ -118,7 +137,6 @@
     },
     "phone": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "联系电话",
         "en": "Phone"
@@ -126,7 +144,6 @@
     },
     "email": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "电子邮箱",
         "en": "Email"
@@ -142,15 +159,14 @@
     },
     "round": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "评审轮次，填第一次开题、第二次开题、第一次中期或第二次中期",
+        "zh": "评审轮次",
         "en": "Review round"
-      }
+      },
+      "description": "评审轮次，填第一次开题、第二次开题、第一次中期或第二次中期"
     },
     "practice_gender": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "实践导师性别",
         "en": "Practice adviser gender"
@@ -158,7 +174,6 @@
     },
     "practice_rank": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "实践导师职称或职务",
         "en": "Practice adviser rank"
@@ -174,7 +189,6 @@
     },
     "practice_unit": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "实践导师所在单位",
         "en": "Practice adviser affiliation"
@@ -182,7 +196,6 @@
     },
     "practice_phone": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "实践导师联系电话",
         "en": "Practice adviser phone"
@@ -190,7 +203,6 @@
     },
     "practice_address": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "实践导师通讯地址",
         "en": "Practice adviser postal address"
@@ -198,7 +210,6 @@
     },
     "practice_email": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "实践导师电子邮箱",
         "en": "Practice adviser email"
@@ -206,11 +217,11 @@
     },
     "panel": {
       "type": "string",
-      "setup": true,
       "label": {
-        "zh": "每行一人：姓名；职称；学科专业；是否博导",
-        "en": "Committee: name; title; discipline; doctoral adviser"
-      }
+        "zh": "答辩委员",
+        "en": "Defense panel"
+      },
+      "description": "每行一人：姓名；职称；学科专业；是否博导"
     },
     "advisor_result": {
       "type": "string",
@@ -222,7 +233,6 @@
     },
     "practice_result": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "实践导师考核成绩",
         "en": "Practice adviser’s assessment"
@@ -230,7 +240,6 @@
     },
     "panel_result": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "评审组考核成绩",
         "en": "Panel assessment"
@@ -238,7 +247,6 @@
     },
     "field": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "选题是否属于本学科领域",
         "en": "In-discipline topic"
@@ -246,7 +254,6 @@
     },
     "professional_eligibility": {
       "type": "string",
-      "setup": true,
       "label": {
         "zh": "选题是否符合专业学位论文要求",
         "en": "Professional thesis eligibility"
@@ -263,6 +270,7 @@
   },
   "slotOrder": [
     "body",
+    "bibliography",
     "appendix",
     "advisor-opinion",
     "practice-opinion",

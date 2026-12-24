@@ -110,20 +110,23 @@
   let part(c,app:false)={
     let a=node(c);let indices=a.enumerate().filter(((_,x))=>chapter(x)).map(((i,_))=>i)
     if indices.len()==0{c;return}
-    if indices.first()>0{a.slice(0,indices.first()).join()}
+    let prefix=a.slice(0,indices.first())
+    let intro=prefix
+    if not app and prefix.len()>0{prefix.join()}
     for (i,j) in indices.enumerate(){
       pb()
       counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
       let seq(k)=numbering(if app{"A.1"}else{"1.1"},i + 1,k)
       set figure(numbering:seq)
       set math.equation(numbering:k=>[(#seq(k))])
-      a.slice(j,indices.at(i+1,default:a.len())).join()
+      let piece=a.slice(j,indices.at(i+1,default:a.len()))
+      if app and i==0{((piece.first(),)+intro+piece.slice(1)).join()}else{piece.join()}
     }
   }
   let start(t)={pb();heading(t,numbering:none)}
   part(s("body"))
   if has("conclusion"){start([结　论]);s("conclusion")}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and slots.at("bibliography",default:none) not in (none,[]){
     start([参考文献]);render-bib(s("bibliography"),size:12pt,leading:10pt,entry-spacing:10pt)
   }
   if has("appendix"){

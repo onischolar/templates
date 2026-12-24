@@ -93,7 +93,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let r=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          align(right,text([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:10.5pt))
+          block(width:100%,inset:(bottom:5pt),align(right,text([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],size:10.5pt)))
         })
         table(columns:(1fr,)*n,table.header(r,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
@@ -113,6 +113,12 @@
     counter(math.equation).update(0)
   }
   let spread(items,app:false)={
+    let i=if app{items.position(is-chapter)}else{none}
+    if i!=none and i>0{
+      let pre=items.slice(0,i)
+      let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+      items=anchor+(items.at(i),)+pre+items.slice(i+1)
+    }
     let k=0
     if app and not items.any(is-chapter){new();restart();k=1;heading([附录 A],numbering:none)}
     for x in items{

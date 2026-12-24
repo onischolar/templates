@@ -1,9 +1,10 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     if it.placement == none {
-      block(above: 5pt, below: 6pt, breakable: false, it)
+      set block(above: 5pt, below: 6pt);it
     } else {
       set place(clearance: calc.max(6pt, place.clearance.to-absolute()))
       it
@@ -125,9 +126,9 @@
   s("appendix")
  }
  let bib=slots.at("bib_entries",default:())
- if bib.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[],[ ]) {
   hfmt([References],1)
   set text(size:9pt,top-edge:9pt)
-  oni-bib-default(mode:"hanging",entries:bib,hanging-indent:14.2pt,leading:2.6pt,entry-spacing:2.6pt)
+  {render-bib((slots.at("bib_manual", default: none)),hanging-indent:14.2pt,leading:2.6pt,entry-spacing:2.6pt);if bib.len()>0{oni-bib-default(mode:"hanging",entries:bib,hanging-indent:14.2pt,leading:2.6pt,entry-spacing:2.6pt)}}
  }
 }

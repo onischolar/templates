@@ -1,10 +1,11 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -109,13 +110,20 @@
  slots.body
  if has(s("appendix")) {s("appendix")}
  if named and has(s("acknowledgements")) {field("致谢：",s("acknowledgements"))}
- if slots-bib.len()>0 {
+ if slots.at("bibliography",default:none) not in (none,[],[ ]) {
   set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
+  let manual=slots.at("bib_manual", default: none)
+  if manual not in (none,[],[ ]){
+   block(sticky:true,above:8pt,below:6pt,tx([参考文献],face:zh-sans,bold:true))
+   render-bib(manual,leading:5pt,entry-spacing:5pt,hanging-indent:20pt)
+   if slots-bib.len()>0{oni-bib-default(mode:"hanging",entries:slots-bib,leading:5pt,entry-spacing:5pt,hanging-indent:20pt)}
+  }else if slots-bib.len()>0{
   block(breakable:false,above:8pt,{
    block(below:6pt,tx([参考文献],face:zh-sans,bold:true))
    oni-bib-default(mode:"hanging",entries:slots-bib.slice(0,1),leading:5pt,entry-spacing:5pt,hanging-indent:20pt)
   })
   if slots-bib.len()>1 {oni-bib-default(mode:"hanging",entries:slots-bib.slice(1),leading:5pt,entry-spacing:5pt,hanging-indent:20pt)}
+  }
  }
  if has(f("ai_disclosure")) {field("人工智能使用说明：",f("ai_disclosure"))}
 }

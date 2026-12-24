@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": latin-serif, latin-sans
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": latin-serif, latin-sans
 
 #let oni-template(meta: (:), slots: (:)) = {
   let g(k)=meta.at(k,default:"")
@@ -132,11 +137,11 @@
         if has(g("ai_declaration")) {par(g("ai_declaration"))}
       }
     }
-    if slots.bib_entries.len()>0 {
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
       sec([References:],s:10.5pt,b:3pt)
       set text(size:8pt,top-edge:8pt,bottom-edge:0pt)
       set par(first-line-indent:0pt,justify:true,leading:1pt,spacing:1pt)
-      oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1pt,entry-spacing:3.5pt)
+      manual-and-structured-bib(slots,mode:"grid",entries:slots.bib_entries,leading:1pt,entry-spacing:3.5pt)
     }
     if "appendix" in slots {slots.appendix}
   }

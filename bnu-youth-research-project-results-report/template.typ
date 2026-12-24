@@ -41,7 +41,7 @@
     cover(fit())
   }
   pagebreak(weak:true)
-  set page(footer-descent:0pt,footer:context align(center,text(font:latin-serif,size:9pt,counter(page).display("1"))))
+  set page(footer-descent:23pt,footer:context align(center,text(font:latin-serif,size:9pt,counter(page).display("1"))))
   set text(font:zh-serif,size:12pt)
   set par(leading:8pt,spacing:8pt)
   let mincell(h,x)=grid(columns:(0pt,1fr),align:horizon,box(height:h),x)
@@ -88,6 +88,6 @@
     }
     s("body")
     s("appendix")
-    if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+    if slots.bibliography not in (none,[],[ ]) {render-bib(slots.bibliography)}
   }
 }

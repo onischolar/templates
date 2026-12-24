@@ -30,6 +30,7 @@
     })
   }
   set page(..params,footer:context align(center,text(counter(page).display(),size:9pt)),footer-descent:4%)
+  show footnote.entry: it => block(breakable:true,inset:(bottom:12pt),it)
   counter(page).update(1)
   let vocal(label,gap:0pt)=align(center+horizon,stack(dir:ttb,spacing:gap,..label.clusters().map(x=>text(x))))
   let rowcells(label,c,h,gap:5pt)=(table.cell(inset:(x:2pt,y:5pt),align:center+horizon,breakable:true,vocal(label,gap:gap)),

@@ -1,10 +1,11 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -47,7 +48,7 @@
   table.cell(breakable:true,pad(x:4pt,y:8pt,block(width:100%,breakable:true)[
    主要内容：（学生填写，毕业论文进展情况，字数不少于1000字）
    #parbreak()#slots.body
-   #if slots.bib_entries.len()>0 {block(sticky:true,[参考文献]);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)}
+   #if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {block(sticky:true,[参考文献]);slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)}
    #if "appendix" in slots {slots.appendix}
   ])),
   [],frame(table(columns:(48%,1fr),stroke:none,inset:(x:4pt,y:0pt),align:left+horizon,

@@ -1,0 +1,79 @@
+{
+  "id": "automotive-engineering-cn-submission",
+  "name": {
+    "zh": "汽车工程投稿稿",
+    "en": "Automotive Engineering Submission"
+  },
+  "description": {
+    "zh": "适用于《汽车工程》中文论文投稿，含通栏中英文题名摘要、双栏正文、三线表、顺码参考文献和作者简介。",
+    "en": "Chinese manuscripts for Automotive Engineering with full-width bilingual front matter, two-column body, three-rule tables and numeric references."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942005%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "中国汽车工程学会《汽车工程》投稿流程及指南",
+    "url": "https://img.sae-china.org/cms/file/20200107/202001070918.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "仅填有正式编号的项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写作者实际姓名、地址、职称、职务、电话及研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写真实通讯作者及联系方式。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference correction"
+      },
+      "description": "每行引用键=完整真实题录，不含编号。"
+    },
+    "translated_refs": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献英译",
+        "en": "Reference translations"
+      },
+      "description": "非英文文献每行引用键=对应真实英文题录，不填序号；与原文同号接排。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

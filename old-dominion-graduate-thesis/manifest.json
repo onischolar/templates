@@ -1,0 +1,207 @@
+{
+  "id": "old-dominion-graduate-thesis",
+  "name": {
+    "zh": "老道明大学硕博学位论文",
+    "en": "Old Dominion University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于老道明大学硕士及博士学位论文，OniScholar 非官方模板。",
+    "en": "Unofficial template by OniScholar for Old Dominion University graduate theses and dissertations."
+  },
+  "lang": "en-US",
+  "category": "thesis",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Old Dominion University Thesis and Dissertation Guide and Sample",
+    "url": "https://www.odu.edu/graduateschool/thesis-dissertation-preparation-submission"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "previous-degrees",
+      "directors",
+      "committee",
+      "rights-owner",
+      "dedication",
+      "ai-disclosure",
+      "vita"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis",
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "line-spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "double",
+      "setup": true,
+      "options": [
+        "double",
+        "one-and-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-and-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        }
+      }
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false,
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "毕业月",
+        "en": "Month"
+      },
+      "description": "Use May, August, or December.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "previous-degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学历",
+        "en": "Previous degrees"
+      },
+      "description": "Separate multiple degrees with semicolons."
+    },
+    "directors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Directors"
+      },
+      "description": "Separate multiple directors with semicolons.",
+      "setup": true
+    },
+    "director-title": {
+      "type": "string",
+      "label": {
+        "zh": "导师头衔",
+        "en": "Director title"
+      },
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Separate multiple committee members with semicolons.",
+      "setup": true
+    },
+    "rights-owner": {
+      "type": "string",
+      "label": {
+        "zh": "版权人",
+        "en": "Rights owner"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "ai-disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用声明",
+        "en": "AI disclosure"
+      },
+      "description": "Describe actual AI use; leave blank to omit this statement."
+    },
+    "nomenclature": {
+      "type": "string",
+      "label": {
+        "zh": "符号表",
+        "en": "Nomenclature"
+      }
+    },
+    "references-title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "References title"
+      }
+    },
+    "vita": {
+      "type": "string",
+      "label": {
+        "zh": "作者简历",
+        "en": "Vita"
+      }
+    }
+  }
+}

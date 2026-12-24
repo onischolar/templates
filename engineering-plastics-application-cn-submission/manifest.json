@@ -1,0 +1,119 @@
+{
+  "id": "engineering-plastics-application-cn-submission",
+  "name": {
+    "zh": "《工程塑料应用》投稿稿",
+    "en": "Engineering Plastics Application Submission"
+  },
+  "description": {
+    "zh": "适用于《工程塑料应用》中文研究论文及综述投稿。",
+    "en": "For Chinese-language research and review manuscripts submitted to Engineering Plastics Application."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%A4%A9%E7%84%B6%E6%B0%94%E5%B7%A5%E4%B8%9A/%E5%A4%A9%E7%84%B6%E6%B0%94%E5%B7%A5%E4%B8%9A.csl",
+  "reference": {
+    "label": "《工程塑料应用》官网投稿须知（现行）",
+    "url": "https://www.epa1973.net/zh/info/12598/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "正文栏数",
+        "en": "Body columns"
+      },
+      "description": "双栏按原刊版式；单栏用于编辑稿。",
+      "default": "double",
+      "options": [
+        "double",
+        "single"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双栏",
+          "en": "Two columns"
+        },
+        "single": {
+          "zh": "单栏",
+          "en": "Single column"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名对应。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写实际分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实项目名称及编号，匿名稿隐藏。"
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "仅填一名实际通信作者。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Correspondence profile"
+      },
+      "description": "学历、职称、主要研究方向和联系方式，匿名稿隐藏。"
+    },
+    "references_en": {
+      "type": "string",
+      "label": {
+        "zh": "中文文献英译",
+        "en": "English reference entries"
+      },
+      "description": "每行“引文键｜英文著录”。未导入原文英文著录的中文参考文献可补填，排在中文条目之后不另编号。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "corresponding_author",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "gxau-masters-thesis",
+  "name": {
+    "zh": "广西艺术学院硕士学位论文",
+    "en": "Guangxi Arts University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于广西艺术学院硕士研究生及同等学力申请硕士学位人员的学位论文。",
+    "en": "For master’s theses at Guangxi Arts University, including equivalent-qualification applicants."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "广西艺术学院硕士研究生学位论文格式要求及附件",
+    "url": "https://yjsc.gxau.edu.cn/yjspy/xwlw/content_189687"
+  },
+  "params": {
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "所在院所"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科或领域"
+      },
+      "setup": true
+    },
+    "research_direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向"
+      },
+      "setup": true
+    },
+    "cohort": {
+      "type": "string",
+      "label": {
+        "zh": "年级"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名"
+      },
+      "setup": true
+    },
+    "completion_date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      },
+      "setup": true,
+      "description": "实际完成日期"
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "论文答辩委员会主席"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "论文答辩委员会委员"
+      }
+    },
+    "track": {
+      "type": "string",
+      "default": "regular",
+      "label": {
+        "zh": "学位论文类别"
+      },
+      "options": [
+        "regular",
+        "equivalent"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "硕士研究生",
+          "en": "Master’s student"
+        },
+        "equivalent": {
+          "zh": "同等学力申请硕士学位",
+          "en": "Master’s Degree by Equivalent Qualifications"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix",
+    "publications"
+  ],
+  "class": "thesis",
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "chair",
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

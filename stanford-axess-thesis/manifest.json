@@ -19,17 +19,20 @@
   "params": {
     "department": {
       "label": {
-        "zh": "正式院系或项目（不要重复 Department of）",
-        "en": "Department/program (exclude phrase Department of)"
+        "zh": "院系或项目",
+        "en": "Department or program"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true,
+      "description": "Enter the department or program name without the phrase “Department of”."
     },
     "submission_date": {
       "label": {
         "zh": "送交注册处的真实月份和年份",
         "en": "Actual Registrar submission month and year"
       },
-      "type": "string"
+      "type": "string",
+      "setup": true
     },
     "is_program": {
       "label": {
@@ -64,6 +67,17 @@
       "label": {
         "zh": "学位类别",
         "en": "Degree type"
+      },
+      "setup": true,
+      "optionLabels": {
+        "PhD": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Engineer": {
+          "zh": "工程师学位",
+          "en": "Engineer"
+        }
       }
     },
     "type_size": {
@@ -74,8 +88,23 @@
         "10"
       ],
       "label": {
-        "zh": "正文字号（磅）",
-        "en": "Body type size in points"
+        "zh": "正文字号",
+        "en": "Body type size"
+      },
+      "setup": true,
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        }
       }
     },
     "list_tables": {

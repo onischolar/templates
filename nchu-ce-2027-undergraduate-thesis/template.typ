@@ -222,7 +222,7 @@
   set figure.caption(separator:h(1em))
   show figure.caption:set text(size:10.5pt,weight:"bold")
   show figure.caption:set par(first-line-indent:0pt,justify:false)
-  set table(align:center+horizon,stroke:(x,y)=>(top:if y==0{1.1pt}else if y==1{0.6pt}else{none}))
+  set table(align:center+horizon,stroke:(x,y)=>(top:if y==0{1.1pt},bottom:if y==0{.6pt}))
   show table:t=>block(breakable:true,stroke:(bottom:1.1pt),t)
   show table.cell:set text(size:10.5pt)
   show table.cell:set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)

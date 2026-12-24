@@ -19,7 +19,7 @@
     else if a.len()<=4{[#numbering("1.1",..a)#h(1em)]}
     else{[（#a.last()）#h(1em)]}
   }
-  let root(x)=x.func()==heading and x.depth==1
+  let root(x)=x.func()==heading and (x.fields().at("level",default:auto)==1 or (x.fields().at("level",default:auto)==auto and x.fields().at("depth",default:1)==1))
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let cen(body,n:12pt,font:face,w:"regular")=align(center,{
     set par(first-line-indent:0pt,spacing:0pt,leading:4pt,justify:false)
@@ -160,7 +160,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body],n:10.5pt,font:zh-kai+latin-serif)
+          block(inset:(bottom:5pt),cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body],n:10.5pt,font:zh-kai+latin-serif))
         })
         table(columns:(1fr,)*n,
           table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
@@ -223,7 +223,13 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},appendix:true)
+    let first=xs.position(root)
+    if first==none{series((heading([]),)+xs,appendix:true)}
+    else{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      series((xs.at(first),)+intro+xs.slice(first+1),appendix:true)
+    }
   }
   if "supplementary-references" in slots{title([附录　补充参考文献],slots.at("supplementary-references"))}
   if not anonymous and "acknowledgements" in slots{title([致谢],slots.acknowledgements)}

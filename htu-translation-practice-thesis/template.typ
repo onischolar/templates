@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -134,9 +135,10 @@
     })
     slots.body
   }
-  if slots.bibliography!=none {
+  if slots.bibliography not in (none,[]) {
     next()
     front-title([参考文献])
+    {set par(first-line-indent:0pt,leading:8.7pt,spacing:8.7pt);slots.at("bib_manual", default: none)}
     oni-bib-default(entries:slots.bib_entries.enumerate().map(((i,e))=>e+(label:[\[#(i+1)\]])),leading:8.7pt,entry-spacing:8.7pt)
   }
   if signed and "acknowledgements" in slots {

@@ -1,0 +1,162 @@
+{
+  "id": "journalism-research-cn-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "《新闻大学》投稿稿",
+    "en": "Journalism Research Submission"
+  },
+  "description": {
+    "zh": "适用于《新闻大学》研究论文的匿名投稿稿，具名版仅供作者校样留存。",
+    "en": "For anonymous research manuscripts submitted to Journalism Research, with named proofs reserved for authors."
+  },
+  "reference": {
+    "label": "《新闻大学》官方在线投稿须知与稿件格式（2022年1月启用，2023年发布）",
+    "url": "https://xwxy.fudan.edu.cn/ab/9f/c51869a502687/page.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%82%B3%E6%92%AD%E8%88%87%E7%A4%BE%E6%9C%83%E5%AD%B8%E5%88%8A/%E5%82%B3%E6%92%AD%E8%88%87%E7%A4%BE%E6%9C%83%E5%AD%B8%E5%88%8A.csl",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "params": {
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "投稿及修回必须匿名；具名仅作者留存，不可上传。实际匿名评审开关优先。",
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名校样（勿投稿）",
+          "en": "Named proof (not for submission)"
+        }
+      },
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "多个分类号以分号分隔，主分类号在先。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按论文类型选择文献标识码。",
+      "default": "A",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "optionLabels": {
+        "A": {
+          "zh": "A 学术论文",
+          "en": "A Academic article"
+        },
+        "B": {
+          "zh": "B 学习与实践总结",
+          "en": "B Study and practice summary"
+        },
+        "C": {
+          "zh": "C 业务技术文章",
+          "en": "C Technical or management article"
+        },
+        "D": {
+          "zh": "D 信息",
+          "en": "D News and information"
+        },
+        "E": {
+          "zh": "E 文件资料",
+          "en": "E Documents"
+        }
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "只在具名校样显示。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "只在具名校样显示；投稿系统单独录入。"
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "只在具名校样显示；投稿系统单独录入。"
+    },
+    "contact_email": {
+      "type": "string",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email"
+      },
+      "description": "只在具名校样显示；投稿系统单独录入。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "只填已取得的DOI；初投稿留空。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献校订",
+        "en": "Reference corrections"
+      },
+      "description": "每行 引文键｜完整准确著录；用于按本刊中外文规则校正自动样式，同时保留引文链接。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact_phone",
+      "contact_email",
+      "doi"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "author-contact",
+      "author-note"
+    ]
+  }
+}

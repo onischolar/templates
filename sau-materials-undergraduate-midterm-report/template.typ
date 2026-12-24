@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -46,9 +47,14 @@
  show table:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
  set math.equation(numbering:"(1)")
  slots.body
- if slots.bib_entries.len()>0 {
+ if slots.bibliography not in (none,[],[ ]) {
   block(sticky:true,above:9.3pt,below:9.3pt,tx([参考文献],sz:14pt))
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:9.3pt,entry-spacing:9.3pt)
+  {
+    slots.at("bib_manual", default: none)
+    if slots.bib_entries.len()>0 {
+      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:9.3pt,entry-spacing:9.3pt)
+    }
+  }
  }
  if "appendix" in slots {slots.appendix}
  {

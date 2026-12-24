@@ -8,9 +8,9 @@
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let get(k) = meta.at(k, default: "")
-  let aff(a) = a.at("affiliation", default: "")
-  let units = authors.map(aff).filter(x => x != "").dedup()
-  let nmark(a) = units.position(x => x == aff(a))
+  let aff(a) = a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()
+  let units = authors.map(aff).flatten().dedup()
+  let translated(u) = authors.map(a=>a.at("affiliation_list",default:()).filter(x=>x.name==u).map(x=>x.at("name_en",default:"")).find(x=>x!="")).find(x=>x not in (none,""))
   let header-line(x, en: false, size: 12pt, bold: false) = block(width: 100%, sticky: true, above: 4pt, below: 4pt, align(center, {
     set text(font: if en { latin-serif } else { cn }, size: size, weight: if bold { "bold" } else { "regular" })
     set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
@@ -21,13 +21,12 @@
     if people.len() > 0 {
       header-line(people.map(a => {
         let name = if en { a.name_en } else { a.name }
-        let i = nmark(a)
-        let unit-visible = i != none and (not en or people.any(b => aff(b) == aff(a) and b.at("affiliation_en", default: "") != ""))
-        [#name#if unit-visible { super(str(i+1)) }#if a.at("corresponding",default:false) and a != authors.first() { super("*") }]
+        let marks=aff(a).filter(u=>not en or translated(u)!=none).map(u=>str(units.position(x=>x==u)+1))
+        [#name#if marks.len()>0{super(marks.join(","))}#if a.at("corresponding",default:false) and a != authors.first() { super("*") }]
       }).join(if en { ", " } else { "，" }), en: en)
       let lines = ()
       for (i, u) in units.enumerate() {
-        let shown = if en { people.filter(a => aff(a) == u).map(a => a.at("affiliation_en",default:"")).find(s => s!="") } else { u }
+        let shown = if en { translated(u) } else { u }
         if shown != none and shown != "" { lines.push([#str(i+1). #shown]) }
       }
       if lines.len() > 0 { header-line(if en { [(#lines.join("; "))] } else { [（#lines.join("；")）] }, en: en, size: 10.5pt) }
@@ -79,7 +78,7 @@
     block(breakable: true, above: 9pt, below: 9pt, if f.caption != none and parts.len() == 2 {
       let n = f.caption.counter.display(f.numbering)
       parts.first()
-      block(breakable: false, {
+      block(breakable:block.breakable, {
         extra(parts.last(), true, n)
         cap([图 #n #f.caption.body])
         extra(parts.last(), false, n)
@@ -102,9 +101,16 @@
     block(breakable: true, above: 9pt, below: 9pt, if f.caption != none and parts.len() == 2 and parts.first().func() == table {
       let n = f.caption.counter.display(f.numbering)
       block(sticky: true, { cap([表 #n #f.caption.body]); extra(parts.last(), false, n, table-mode: true) })
-      parts.first()
+      if parts.first().children.len()>1+parts.first().columns.len()*3{show block:set block(breakable:true);parts.first()}else{parts.first()}
       extra(parts.last(), true, n, table-mode: true)
-    } else { f })
+    } else {
+      let t=if f.body.func()==table{f.body}else{parts.find(x=>x.func()==table)}
+      if t!=none and t.children.len()>1+t.columns.len()*3{
+        if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+        show block:set block(breakable:true)
+        f.body
+      }else{f}
+    })
   }
   show footnote.entry: set text(font: cn, size: 9pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 3pt, spacing: 3pt)
@@ -150,7 +156,7 @@
     heading(numbering: none)[致谢]
     slots.acknowledgements
   }
-  if slots.bib_entries.len() > 0 {
+  if slots.bibliography not in (none,[],[ ]) {
     heading(numbering: none)[参考文献]
     render-bib(slots.bibliography, size: 10.5pt, leading: 5.25pt, entry-spacing: 5.25pt)
   }

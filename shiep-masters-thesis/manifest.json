@@ -1,0 +1,163 @@
+{
+  "id": "shiep-masters-thesis",
+  "name": {
+    "zh": "上海电力大学硕士学位论文",
+    "en": "Shanghai University of Electric Power Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于上海电力大学学术学位和专业学位的硕士论文。",
+    "en": "For academic and professional master’s theses at Shanghai University of Electric Power."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海电力大学现行研究生学位论文写作规范",
+    "url": "https://xxgk.shiep.edu.cn/_upload/article/files/2e/9b/09e1a2f14f0d9a037f58db3e6a0a/ee54c293-7138-44d8-b2b9-67b939c9afb2.pdf"
+  },
+  "params": {
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号"
+      },
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号"
+      }
+    },
+    "security": {
+      "type": "string",
+      "label": {
+        "zh": "密级"
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师姓名"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline"
+      },
+      "setup": true,
+      "description": "一级学科及二级学科或专业名称"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别"
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "所属院系"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文提交年月"
+      },
+      "setup": true
+    },
+    "final_date": {
+      "type": "string",
+      "label": {
+        "zh": "论文定稿年月"
+      }
+    },
+    "english_title": {
+      "type": "string",
+      "label": {
+        "zh": "英文论文题目"
+      }
+    },
+    "english_author": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名"
+      }
+    },
+    "english_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师英文名"
+      }
+    },
+    "english_discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科或专业英文名"
+      }
+    },
+    "english_degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别英文名"
+      }
+    },
+    "track": {
+      "type": "string",
+      "default": "academic",
+      "label": {
+        "zh": "硕士学位类别"
+      },
+      "options": [
+        "academic",
+        "professional"
+      ],
+      "optionLabels": {
+        "academic": {
+          "zh": "学术学位",
+          "en": "Academic master’s degree"
+        },
+        "professional": {
+          "zh": "专业学位",
+          "en": "Professional master’s degree"
+        }
+      },
+      "setup": true
+    },
+    "appendix_number": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "附录序号"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor",
+      "english_author",
+      "english_supervisor"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "publications"
+  ]
+}

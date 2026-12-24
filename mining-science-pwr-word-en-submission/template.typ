@@ -1,5 +1,11 @@
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
 
 #let oni-template(meta: (:), slots: (:)) = {
   let g(k)=meta.at(k,default:"")
@@ -108,12 +114,12 @@
     if "acknowledgements" in slots {slots.acknowledgements}
     if has(g("funding_statement")) {par(g("funding_statement"))}
   }
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     hd([References])
     {
       set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
       set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:true)
-      oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:14.2pt,leading:4pt,entry-spacing:4pt)
+      manual-and-structured-bib(slots,entries:slots.bib_entries,mode:"hanging",hanging-indent:14.2pt,leading:4pt,entry-spacing:4pt)
     }
   }
   if "appendix" in slots {slots.appendix}

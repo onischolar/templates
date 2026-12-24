@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
  let named=not meta.is_blind
@@ -161,15 +166,15 @@
   else {numbering(if n.len()==4 {"（1）"}else{"1）"},n.last())}
  }
  set heading(numbering:num)
- {
+ context if query(heading).any(h=>h.outlined and h.level<=3) {
   v(33pt)
   centered([目　　录],size:16pt,font:zh-sans)
   v(42pt)
   set par(first-line-indent:0pt,leading:8.5pt,spacing:8.5pt)
   show outline.entry.where(level:1):set text(size:14pt,weight:"bold")
   outline(title:none,depth:3,indent:24pt)
+  next()
  }
- next()
  counter(page).update(1)
  set page(numbering:"1",footer:footer("1"))
  show heading:set block(above:9.75pt,below:9.75pt,sticky:true)
@@ -205,14 +210,14 @@
  set math.equation(numbering:n=>[（#chlabel(n)）],number-align:right+horizon)
  show table:set text(font:f,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
  show table:set par(first-line-indent:0pt,justify:false,leading:7.5pt,spacing:7.5pt)
- set table(stroke:(x,y)=>(top:if y==0 {1pt}else if y==1 {.5pt}else{none}),align:center,inset:(x:5pt,y:4pt))
+ set table(stroke:(x,y)=>(top:if y==0 {1pt}else{none},bottom:if y==0 {.5pt}else{none}),align:center,inset:(x:5pt,y:4pt))
  s("body")
- if slots.bib_entries.len()>0 {
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
   next()
   show heading.where(level:1):set text(size:14pt,top-edge:14pt)
   heading(level:1,numbering:none,[参考文献])
   set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:7.5pt,entry-spacing:7.5pt)
+  manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries,leading:7.5pt,entry-spacing:7.5pt)
  }
  if named and s("acknowledgements")!=[] {next();heading(level:1,numbering:none,[致　　谢]);s("acknowledgements")}
  if s("appendix")!=[] {
@@ -220,7 +225,12 @@
   counter(heading).update(0)
   set heading(numbering:"附录A：")
   let has-heading(x)=(x.func()==heading or (x.has("children") and x.children.any(has-heading)) or (x.has("body") and has-heading(x.body)))
-  if not has-heading(s("appendix")) {heading(level:1,numbering:none,[附录])}
-  s("appendix")
+  let ax=if s("appendix").func()==[].func(){s("appendix").children}else{(s("appendix"),)}
+  let k=ax.position(x=>x.func()==heading and x.at("depth",default:1)==1)
+  if k==none{heading(level:1,numbering:none,[附录]);s("appendix")}else{
+    let prefix=ax.slice(0,k)
+
+    ax.at(k);prefix.join();ax.slice(k+1).join()
+  }
  }
 }

@@ -4,19 +4,14 @@
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
   let s(k) = meta.at(k, default: "")
-  let known = meta.at("affiliations", default: ()).map(u => if repr(u).starts-with("\"") { u } else { u.name })
-  let unit(a) = {
-    let u = a.at("affiliation", default: "")
-    let v = known.sorted(key: k => 0 - k.len()).find(k => u == k or u.starts-with(k + ", "))
-    if v == none { u.split(";").first() } else { v }
-  }
-  let units = authors.map(unit).filter(u => u != "").dedup()
+  let units-for(a) = a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
+  let units=authors.map(units-for).flatten().dedup()
   let affiliation-number(u) = str(units.position(v => v == u) + 1)
   let names = authors.enumerate().map(((i, a)) => {
-    let u = unit(a)
+    let ns=units-for(a).map(affiliation-number)
     let mail = a.at("email", default: "")
     let ch = if mail == "" { "" } else { numbering("a", i+1) }
-    [#smallcaps(a.name)#if u != "" or ch != "" { super((if u == "" { "" } else { affiliation-number(u) }) + (if u != "" and ch != "" { "," } else { "" }) + ch) }]
+    [#smallcaps(a.name)#if ns.len()>0 or ch!=""{super((ns + (if ch!=""{(ch,)}else{()})).join(","))}]
   })
   let position = context {
     let p = counter(page).get().first()
@@ -55,7 +50,7 @@
       set par(first-line-indent: 0pt)
       set text(size: 8pt)
       for u in units {
-        let addresses = authors.enumerate().filter(((i, a)) => unit(a) == u and a.at("email", default: "") != "")
+        let addresses = authors.enumerate().filter(((i, a)) => u in units-for(a) and a.at("email", default: "") != "")
         block(below: 6pt)[#super(affiliation-number(u))#u#if addresses.len() > 0 {
           linebreak()
           addresses.map(((i,a)) => [#super(numbering("a",i+1))#link("mailto:" + a.email, a.email)]).join("; ")
@@ -84,7 +79,7 @@
   }
   if "appendix" in slots { heading(numbering: none)[Appendix]; slots.appendix }
   if "supplementary-material" in slots { heading(numbering: none)[Supplementary Material]; slots.at("supplementary-material") }
-  if slots.bib_entries.len() > 0 {
+  if slots.at("bibliography",default:none) not in (none,[]){
     heading(numbering: none)[References]
     render-bib(slots.bibliography,size: 9pt,leading: 2pt,entry-spacing: 2pt)
   }

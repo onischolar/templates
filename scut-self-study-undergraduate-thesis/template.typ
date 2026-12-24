@@ -70,7 +70,7 @@
   set page(footer:context place(bottom,dy:-15mm,block(width:100%,mid(tx(folio(here().page()),z:10.5pt,f:latin-serif)))),footer-descent:0pt)
   [#metadata(none)<scutce-front>]
   let hnum(..a)={let n=a.pos();if n.len()==1{numbering("第一章",n.first())}else{numbering("1.1",..n)}}
-  let print-num(e)=if e.numbering!=none{[#numbering(hnum,..counter(heading).at(e.location()))#h(1em)]}
+  let print-num(e)=if e.numbering!=none{[#numbering(e.numbering,..counter(heading).at(e.location()))#h(1em)]}
   let short-head(x,z:22pt,f:zh-sans)={
     show heading:e=>[#metadata(e.location())<scutce-outline>#sec(x,z:z,f:f)]
     heading(x,numbering:none)
@@ -108,7 +108,10 @@
   }
   [#metadata(none)<scutce-main>]
   let eq(n)=numbering("（1）",n)
-  let fig-num(n)=context numbering("1-1",counter(heading).get().at(0,default:1),n)
+  let app=<scutce-appendix>
+  let app-at(loc)=query(app).any(a=>a.location().page() < loc.page() or (a.location().page() == loc.page() and a.location().position().y <= loc.position().y))
+  let fig-at(loc,n)=numbering(if app-at(loc){"A-1"}else{"1-1"},counter(heading).at(loc).at(0,default:1),n)
+  let fig-num(n)=context fig-at(here(),n)
   set heading(numbering:hnum)
   show heading:e=>context{
     let l=e.level
@@ -123,7 +126,7 @@
   show ref:r=>{
     let e=r.element
     if e!=none and e.func()==figure and e.kind in (image,table) and e.numbering!=none{
-      link(r.target,[#e.supplement #numbering("1-1",counter(heading).at(e.location()).at(0,default:1),counter(figure.where(kind:e.kind)).at(e.location()).first())])
+      link(r.target,[#e.supplement #fig-at(e.location(),counter(figure.where(kind:e.kind)).at(e.location()).first())])
     }else{r}
   }
   show figure:set align(center)
@@ -147,10 +150,10 @@
             let q=e.location().position()
             q.page < p.page or (q.page==p.page and q.y<=p.y)
           }).at(-1,default:none)
-          if f!=none{
+          if f!=none and f.caption!=none{
             let ch=counter(heading).at(f.location()).at(0,default:1)
             let nb=counter(figure.where(kind:table)).at(f.location()).first()
-            block(width:100%,above:0pt,below:0pt,mid([表 #numbering("1-1",ch,nb) #f.caption.body（续）]))
+            block(width:100%,above:0pt,below:0pt,{mid([表 #fig-at(f.location(),nb) #f.caption.body（续）]);v(5pt)})
           }
         }
       }
@@ -164,6 +167,13 @@
   set math.equation(numbering:eq,number-align:right+horizon)
   s("body")
   if has(s("bibliography")){br();short-head([参考文献]);render-bib(s("bibliography"),size:12pt,leading:11.4pt,entry-spacing:11.4pt)}
-  if has(s("appendix")){br();short-head([附录]);s("appendix")}
+  if has(s("appendix")){
+    br();short-head([附录])
+    [#metadata(none)<scutce-appendix>]
+    counter(heading).update(0)
+    set heading(numbering:"A.1")
+    set par(justify:false)
+    s("appendix")
+  }
   if not blind and has(s("acknowledgements")){br();short-head([致谢]);s("acknowledgements")}
 }

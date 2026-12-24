@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -73,6 +74,17 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.caption.where(position:top):set block(sticky:true)
+  show figure.where(kind:table):f=>{
+   let t=if f.body.func()==table{f.body}else if f.body.func()==[].func(){f.body.children.find(x=>x.func()==table)}else{none}
+   if f.placement!=none or (t!=none and t.children.len()<=1+t.columns.len()*3){f}else{
+     block(width:100%,breakable:true,{
+       if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+       show block:set block(breakable:true)
+       f.body
+     })
+   }
+ }
   set figure.caption(separator:[#h(.5em)])
   show figure.caption:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
@@ -96,10 +108,11 @@
   v(10pt)
   slots.body
   if named and "acknowledgements" in slots {section([致谢]);slots.acknowledgements}
-  if slots.bib_entries.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]){
     section([参考文献])
     show:flow(sz:9pt,pitch:13.5pt,indent:0pt,just:false)
     set par(hanging-indent:18pt)
+    slots.at("bib_manual", default: none)
     for e in slots.bib_entries {
       block(width:100%,breakable:true,below:4.5pt,{
         if e.target!=none {[#metadata(none)#label(e.target)]}

@@ -28,7 +28,7 @@
   show figure.caption:set par(first-line-indent:0pt)
   show figure.where(kind:table):set figure.caption(position:top)
   s("body")
-  if s("bibliography")!=[]{
+  if s("bibliography") not in (none,[]){
     heading([参考文献],numbering:none)
     render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead)
   }

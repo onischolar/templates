@@ -41,51 +41,58 @@
     "article_number": {
       "type": "string",
       "label": {
-        "zh": "文章编号（未由编辑部分配时留空）",
+        "zh": "文章编号",
         "en": "Assigned article number, if available"
-      }
+      },
+      "description": "未由编辑部分配时留空"
     },
     "page_id": {
       "type": "string",
       "label": {
-        "zh": "页脚编号前缀（编辑部分配后填写）",
+        "zh": "页脚编号前缀",
         "en": "Assigned page-label prefix"
-      }
+      },
+      "description": "编辑部分配后填写"
     },
     "volume": {
       "type": "string",
       "label": {
-        "zh": "卷号（已分配时填）",
+        "zh": "卷号",
         "en": "Assigned volume"
-      }
+      },
+      "description": "已分配时填"
     },
     "issue": {
       "type": "string",
       "label": {
-        "zh": "期号（已分配时填）",
+        "zh": "期号",
         "en": "Assigned issue"
-      }
+      },
+      "description": "已分配时填"
     },
     "issue_date_en": {
       "type": "string",
       "label": {
-        "zh": "出版日期（仅填写正式公布的英文日期）",
+        "zh": "出版日期",
         "en": "Confirmed publication date in English"
-      }
+      },
+      "description": "出版日期（仅填写正式公布的英文日期）"
     },
     "received": {
       "type": "string",
       "label": {
-        "zh": "收稿日期（编辑部已确认才填）",
+        "zh": "收稿日期",
         "en": "Confirmed date received"
-      }
+      },
+      "description": "编辑部已确认才填"
     },
     "revised": {
       "type": "string",
       "label": {
-        "zh": "退修后确认日期（初投稿留空）",
+        "zh": "退修后确认日期",
         "en": "Confirmed revision date"
-      }
+      },
+      "description": "初投稿留空"
     },
     "funding": {
       "type": "string",
@@ -104,10 +111,26 @@
     "mode": {
       "type": "string",
       "label": {
-        "zh": "初投保持 review（匿名）；仅内部具名核对用 final",
-        "en": "Use review for initial submission; final is for named preview only"
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
       },
-      "default": "review"
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名核对",
+          "en": "Named preview"
+        }
+      },
+      "description": "软件匿名开关优先，具名稿或独立作者信息页须关闭匿名。",
+      "setup": true
     }
   },
   "review": {

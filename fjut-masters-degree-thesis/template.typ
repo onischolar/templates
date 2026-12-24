@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -119,6 +120,24 @@
   show figure.caption:set par(leading:5.25pt,spacing:5.25pt,first-line-indent:0pt)
   show table.cell:set text(size:10.5pt)
   show table.cell:set par(leading:1pt,spacing:1pt,first-line-indent:0pt)
+  show figure.where(kind:table):fig=>context{
+    let pieces=children(fig.body)
+    let tab=pieces.find(x=>x.func()==table)
+    let head=if tab==none{none}else{tab.children.at(0,default:none)}
+    if fig.caption==none or tab==none or head==none or head.func()!=table.header or tab.children.any(x=>x.func()==table.hline){fig}else{
+      let n=tab.columns.len()
+      let num=numbering(fig.numbering,..counter(figure.where(kind:table)).at(fig.location()))
+      let continuation=table.cell(colspan:n,inset:0pt,context if here().page()>fig.location().page(){
+        block(above:0pt,below:0pt,inset:(bottom:6pt),ctr([续表#num #fig.caption.body],size:10.5pt,font:f,b:false))
+      })
+      let args=tab.fields();let _=args.remove("children");let _=args.remove("stroke",default:none)
+      block(width:100%,breakable:true,{
+        block(width:100%,sticky:true,below:9pt,fig.caption)
+        for x in pieces.filter(x=>x.func()!=table){x}
+        table(..args,stroke:none,table.header(continuation,table.hline(stroke:.9pt),..head.children,table.hline(stroke:.5pt)),..tab.children.slice(1),table.hline(stroke:.9pt))
+      })
+    }
+  }
   set math.equation(numbering:i=>[(#chapter-num(i))])
   if has("introduction"){heading([引言]);s("introduction")}
   {
@@ -126,10 +145,11 @@
     s("body")
   }
   if has("conclusion"){pb();heading([结论],numbering:none);s("conclusion")}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography"){
     heading([参考文献],numbering:none)
     set text(size:10.5pt)
     set par(first-line-indent:0pt,leading:6.5pt,spacing:9.5pt)
+    render-bib(slots.at("bib_manual", default: none),size:10.5pt,leading:6.5pt,entry-spacing:9.5pt)
     for e in slots.bib_entries{
       block(width:100%,breakable:false,above:3pt,below:0pt,{
         let entry=grid(columns:(auto,1fr),column-gutter:.55em,e.label,e.body)

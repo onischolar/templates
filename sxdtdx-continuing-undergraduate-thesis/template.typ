@@ -103,7 +103,7 @@
   show figure.caption:set align(center)
   show figure.caption:set par(first-line-indent:0pt,justify:false)
   show figure.caption:set text(font:z,size:10.5pt,top-edge:10.5pt)
-  show figure.where(kind:image):it=>block(breakable:false,it)
+  show figure.where(kind:image):it=>block(it)
   set math.equation(numbering:"(1)")
   if has(b) {
     show heading:it=>context{
@@ -123,10 +123,11 @@
     heading(level:1,numbering:none,t)
   }
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0 {
+  if bib.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
     section([参考文献])
     set text(font:z,size:10.5pt,top-edge:10.5pt)
     set par(first-line-indent:0pt,leading:8pt,spacing:8pt,justify:false)
+    slots.at("bib_manual", default: none)
     oni-bib-default(mode:"hanging",entries:bib,hanging-indent:21pt)
   }
   if has(get("appendix")) {

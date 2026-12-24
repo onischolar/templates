@@ -1,0 +1,121 @@
+{
+  "id": "youth-studies-cn-submission",
+  "name": {
+    "zh": "《青年研究》投稿稿",
+    "en": "Youth Studies Submission"
+  },
+  "description": {
+    "zh": "适用于中国社会科学院社会学研究所主办的《青年研究》中文学术论文投稿。",
+    "en": "For Chinese-language research manuscripts submitted to Youth Studies, published by the Institute of Sociology, Chinese Academy of Social Sciences."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%A4%BE%E4%BC%9A%E5%AD%A6%E8%AF%84%E8%AE%BA/%E7%A4%BE%E4%BC%9A%E5%AD%A6%E8%AF%84%E8%AE%BA.csl",
+  "reference": {
+    "label": "编辑部投稿平台；2026年第1期实际成刊体例与2026年投稿指南索引",
+    "url": "https://qnyj.ajcass.com/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "仅一个项目，填写类型、级别、获批时间、课题名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写真实作者简介或单位职称；匿名稿隐藏。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "通信作者姓名及邮箱；匿名稿隐藏。"
+    },
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "default": "review",
+      "setup": true,
+      "description": "按编辑部匿名评审要求选择；软件匿名开关仍优先。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "仅在编辑部确认时填写，未获得时留空。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "联系电话、电子邮箱、通信地址和邮政编码；匿名隐藏。"
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "可填简短题用于页眉，留空时使用刊名。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "corresponding_bio",
+      "author_bio",
+      "contact",
+      "doi"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

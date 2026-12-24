@@ -136,13 +136,18 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:table):a=>{
+  show figure.where(kind:table):a=>context{
+    let token=("gzu-table-start",a.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table:t=>{
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>a.location().page() and a.numbering!=none{
-          center-text([表 #numbering(a.numbering,..counter(figure.where(kind:table)).at(a.location()))（续）],n:10.5pt)
+        let repeat=table.cell(colspan:n,inset:0pt,context{
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page() and a.numbering!=none{
+            center-text([表 #numbering(a.numbering,..counter(figure.where(kind:table)).at(a.location()))（续）],n:10.5pt);v(4pt)
+          }
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.3pt),..h.children,table.hline(stroke:.7pt)),
           ..t.children.slice(1),table.hline(stroke:1.3pt))
@@ -194,6 +199,6 @@
   if not blind and "acknowledgements" in slots{section([致谢],slots.acknowledgements)}
   if "appendix" in slots{
     let xs=list(slots.appendix)
-    render-body(if xs.any(chapter){xs}else{(heading([]),)+xs},appendix:true)
+    render-body(if xs.any(chapter){xs}else{(heading(depth:1,[]),)+xs},appendix:true)
   }
 }

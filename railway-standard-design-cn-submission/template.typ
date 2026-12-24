@@ -35,7 +35,7 @@
    block(width:100%,above:0pt,below:below,breakable:true,tx(size,[#text(font:if english {latin-serif}else{zh-sans},weight:if english {"bold"}else{"regular"},k)#v],font:if english {latin-serif}else{face}))
  }
  set document(title:meta.title,author:au.map(a=>a.name))
- set page(paper:"a4",margin:(x:20mm,top:76.55pt,bottom:20mm),header-ascent:16%,header:none,footer:none,numbering:none)
+ set page(paper:"a4",columns:2,margin:(x:20mm,top:76.55pt,bottom:20mm),header-ascent:16%,header:none,footer:none,numbering:none)
  set text(font:(..latin-serif,..zh-serif).dedup(),size:10.5pt,lang:"zh",top-edge:10.5pt,bottom-edge:0pt,hyphenate:false)
  set par(justify:true,first-line-indent:(amount:21pt,all:true),leading:5.65pt,spacing:5.65pt)
  set heading(numbering:"1.1")
@@ -110,27 +110,12 @@
  let noteval(k)=if val(k)!=none {val(k)}else{""}
  let author-note(label,x)=if has(x) {row(label,x,size:9pt,below:2pt)}
  let engtitle=val("title_en")
- {
+ set columns(gutter:36pt)
+ place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,{
    set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
    v(74.45pt)
    centerline(tx(22pt,meta.title,font:zh-sans),below:if named and au.len()>0 {21.9pt}else{16pt})
    byline()
-   if named {
-    let b=if has(noteval("first_author_biography")) {noteval("first_author_biography")}else{slots.at("biography",default:none)}
-    let cb=noteval("corresponding_biography")
-    let phone=noteval("author_phone")
-    let emails=au.filter(a=>a.at("corresponding",default:false) and has(get(a,"email"))).map(a=>link("mailto:"+a.email,a.email))
-    if has(noteval("funding")) or has(b) or has(cb) or has(phone) or emails.len()>0 {
-      block(height:0pt,above:0pt,below:0pt,footnote(numbering:n=>[],{
-       author-note([基金项目：],noteval("funding"))
-       author-note([作者简介：],b)
-       author-note([通信作者：],cb)
-       author-note([联系电话：],phone)
-       if emails.len()>0 {author-note([E-mail: ],emails.join("；"))}
-      }))
-      counter(footnote).update(0)
-    }
-   }
    pad(x:0pt,{
     row([摘要：],slots.at("abstract",default:none),below:3pt,face:zh-kai)
     if meta.keywords_list.len()>0 {row([关键词：],meta.keywords_list.join("；"),below:4pt,face:zh-kai)}
@@ -143,15 +128,31 @@
     if meta.keywords_en_list.len()>0 {row([Key words: ],meta.keywords_en_list.join("; "),english:true,below:5pt)}
    })
    if has(slots.at("abstract-en",default:none)) {v(6pt)}
- }
- columns(2,gutter:36pt,{
+ }))
+   if named {
+    let b=if has(noteval("first_author_biography")) {noteval("first_author_biography")}else{slots.at("biography",default:none)}
+    let cb=noteval("corresponding_biography")
+    let phone=noteval("author_phone")
+    let emails=au.filter(a=>a.at("corresponding",default:false) and has(get(a,"email"))).map(a=>link("mailto:"+a.email,a.email))
+    if has(noteval("funding")) or has(b) or has(cb) or has(phone) or emails.len()>0 {
+      place(bottom,scope:"parent",float:true,clearance:6pt,block(width:100%,{
+       line(length:90pt,stroke:.5pt)
+       author-note([基金项目：],noteval("funding"))
+       author-note([作者简介：],b)
+       author-note([通信作者：],cb)
+       author-note([联系电话：],phone)
+       if emails.len()>0 {author-note([E-mail: ],emails.join("；"))}
+      }))
+    }
+   }
+ {
    slots.body
    if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
-   if slots.bib_entries.len()>0 {
+   if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
      section[参考文献]
      set text(font:(..latin-serif,..zh-serif).dedup(),size:9pt,top-edge:9pt,bottom-edge:0pt)
-     oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)
+     slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)
    }
    if "appendix" in slots {section[附录];slots.appendix}
- })
+ }
 }

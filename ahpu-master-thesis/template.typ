@@ -126,7 +126,7 @@
   if has("introduction"){heading([引言],numbering:none);s("introduction")}
   s("body")
   let start(t)={pb();heading(t,numbering:none)}
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{start([参考文献]);render-bib(s("bibliography"),size:10.5pt,leading:7pt,entry-spacing:7pt)}
+  if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){start([参考文献]);render-bib(s("bibliography"),size:10.5pt,leading:7pt,entry-spacing:7pt)}
   if has("appendix"){
     pb();counter(heading).update(0)
     set heading(numbering:(a,..b)=>if b.pos().len()==0{[附录#a]}else{numbering("1.1",a,..b)})
@@ -134,8 +134,14 @@
     show figure.where(kind:image):set figure(numbering:appfmt)
     show figure.where(kind:table):set figure(numbering:appfmt)
     set math.equation(numbering:n=>[(#appfmt(n))])
-    if s("appendix").func()!=heading and not (s("appendix").func()==[].func() and s("appendix").children.any(x=>x.func()==heading)){heading([],level:1)}
-    s("appendix")
+    let nodes=if s("appendix").func()==[].func(){s("appendix").children}else{(s("appendix"),)}
+    let first=nodes.position(x=>x.func()==heading and x.at("depth",default:1)==1)
+    if first==none{heading([],level:1);nodes.join()}
+    else{
+      let intro=nodes.slice(0,first)
+
+      nodes.at(first);intro.join();nodes.slice(first+1).join()
+    }
   }
   if not blind and has("publications"){start([攻读学位期间发表的学术论文目录]);s("publications")}
   if not blind and has("acknowledgements"){start([致谢]);s("acknowledgements")}

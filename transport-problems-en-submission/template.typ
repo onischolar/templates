@@ -5,7 +5,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -133,10 +133,10 @@
   }
   slots.body
   if not blind and "acknowledgements" in slots {head([Acknowledgements]);slots.acknowledgements}
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     head([References])
     set par(first-line-indent:0pt)
-    oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:lead,entry-spacing:lead)
+    {(slots.at("bib_manual", default: none));if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:lead,entry-spacing:lead)}}
   }
   if "appendix" in slots {head([Appendix]);slots.appendix}
 }

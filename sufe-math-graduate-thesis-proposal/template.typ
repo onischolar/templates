@@ -65,7 +65,7 @@
     sub([#cn.at(i)、#label],major:true)
     if not blank(k){s(k)}
   }
-  if not blank("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if not blank("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     pagebreak(weak:true);sub([八、查阅主要文献],major:true)
     render-bib(s("bibliography"),size:12pt,leading:6.7pt,entry-spacing:6.7pt)
   }

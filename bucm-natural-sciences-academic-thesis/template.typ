@@ -106,7 +106,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=it.columns.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular")
+          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular");v(4pt)
         })
         table(columns:it.columns,align:it.align,table.header(repeat,table.hline(stroke:1pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1pt))
@@ -122,8 +122,16 @@
   if "foreword" in slots{sec([前　言],slots.foreword)}
   else if "introduction" in slots{sec([前　言],slots.introduction)}
   counter(heading).update(0)
+  let section-seen=false
   for x in items{
-    if x.func()==heading and x.at("depth",default:1)<=2{new()}
+    if x.func()==heading{
+      let depth=x.at("depth",default:1)
+      if depth==1{new();section-seen=false}
+      else if depth==2{
+        if section-seen{new()}
+        section-seen=true
+      }
+    }
     if x.func()==heading and x.at("depth",default:1)==1 and (x.body==[结语] or x.body==[结论]){
       heading([结　语],numbering:none)
     }else{x}
@@ -139,7 +147,14 @@
     counter(math.equation).update(0)
     set figure(numbering:i=>[附 #i])
     set math.equation(numbering:i=>[（附#i）])
-    let xs=nodes(slots.appendix)
+    let original=nodes(slots.appendix)
+    let first=original.position(x=>x.func()==heading and x.at("depth",default:1)==1)
+    let xs=if first==none {original}else{
+      let prefix=original.slice(0,first)
+      let anchor=prefix.last(default:none)
+      let anchored=anchor!=none and anchor.func()==(context {}).func()
+      (if anchored{(anchor,)}else{()})+(original.at(first),)+(if anchored{prefix.slice(0,-1)}else{prefix})+original.slice(first+1)
+    }
     let sections=xs.filter(x=>x.func()==heading and x.at("depth",default:1)==1)
     if sections.len()==0{sec([附　录],slots.appendix)}
     else{

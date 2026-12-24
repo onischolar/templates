@@ -90,7 +90,7 @@
   }
   band([Declaration of generative AI and AI-assisted technologies in the manuscript preparation process],slots.at("ai-declaration",default:none))
   let refs=slots.at("bib_entries",default:())
-  if refs.len()>0{
-    band([References],oni-bib-default(mode:"hanging",entries:refs,leading:lead,entry-spacing:lead,hanging-indent:18pt))
+  if refs.len()>0 or has(slots.at("bibliography",default:none)){
+    band([References],{(slots.at("bib_manual", default: none));oni-bib-default(mode:"hanging",entries:refs,leading:lead,entry-spacing:lead,hanging-indent:18pt)})
   }
 }

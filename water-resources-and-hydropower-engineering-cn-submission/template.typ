@@ -12,9 +12,11 @@
   let unit-rows=pv("author_units").split("\n")
   let rows=aa.enumerate().map(((i,a))=>{
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    if v!=""{v.split("｜").filter(s=>s!="")}else{a.affiliation_list.map(u=>u.name).filter(x=>x!="").dedup()}
   })
   let units=rows.flatten().dedup()
+  let orgs=aa.map(a=>a.affiliation_list).flatten()
+  let english-unit(u)={let a=orgs.find(x=>x.name==u and x.at("name_en",default:"")!="");if a==none{""}else{a.name_en}}
   let en-auth=pv("authors_en").split("\n")
   let en-units=pv("units_en").split("\n")
   let people(en:false)=aa.enumerate().map(((i,a))=>{
@@ -25,7 +27,8 @@
   }).filter(x=>x!=[]).join(if en{[, ]}else{[，]})
   let affiliations(en:false)={
     let data=units.enumerate().map(((i,u))=>{
-      let v=if en{en-units.at(i,default:"")}else{u}
+      let supplied=en-units.at(i,default:"")
+      let v=if en{if supplied!=""{supplied}else{english-unit(u)}}else{u}
       if v==""{[]}else if units.len()>1{[#(i + 1). #v]}else{[#v]}
     }).filter(x=>x!=[])
     if data.len()>0{[(#data.join(if en{[; ]}else{[；]}))]}else{[]}
@@ -55,7 +58,7 @@
   let english={
     if g("title_en")!=""{v(8pt);row(g("title_en"),size:14pt,step:19pt,font:ens,w:"bold",centred:true)}
     if pv("authors_en")!=""{row(people(en:true),size:14pt,step:18pt,font:ens,centred:true)}
-    if pv("units_en")!=""{row(affiliations(en:true),size:9pt,step:13pt,font:ens,centred:true)}
+    if pv("units_en")!="" or units.any(u=>english-unit(u)!=""){row(affiliations(en:true),size:9pt,step:13pt,font:ens,centred:true)}
     if has("abstract-en"){field([Abstract: ],slots.at("abstract-en"),size:10.5pt,step:15.5pt,font:ens,head:ens)}
     if meta.keywords_en_list.len()>0{field([Keywords: ],meta.keywords_en_list.join("; "),size:10.5pt,step:15.5pt,font:ens,head:ens)}
   }
@@ -93,6 +96,17 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
+  show figure.caption.where(position:top):set block(sticky:true)
+  show figure.where(kind:table):f=>{
+   let t=if f.body.func()==table{f.body}else if f.body.func()==[].func(){f.body.children.find(x=>x.func()==table)}else{none}
+   if f.placement!=none or (t!=none and t.children.len()<=1+t.columns.len()*3){f}else{
+     block(width:100%,breakable:true,{
+       if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+       show block:set block(breakable:true)
+       f.body
+     })
+   }
+ }
   show math.equation.where(block:true):set math.equation(numbering:"（1）",number-align:right)
   show table:t=>{
     set text(size:7.5pt)
@@ -114,17 +128,12 @@
     let tr=g("reference_translation").split("\n").map(x=>x.split("｜")).filter(x=>x.len()==2)
     let body=slots.bibliography
     if tr.len()>0 and bb.len()>0{
-      let ps=if body.func()==[].func(){body.children}else{(body,)}
-      let mode=("plain","grid","hanging").find(m=>ps.contains(oni-bib-default(mode:m,entries:bb)))
-      if mode!=none{
-        let i=ps.position(x=>x==oni-bib-default(mode:mode,entries:bb))
-        let translated=bb.map(e=>{
+      let translated=bb.map(e=>{
           let pair=tr.find(k=>k.first()==e.key)
           if e.lang=="zh" and pair!=none{e.insert("body",[#e.body#linebreak()#text(pair.last(),font:ens)])}
           e
         })
-        body=ps.slice(0,i).join()+oni-bib-default(mode:mode,entries:translated)+ps.slice(i+1).join()
-      }
+      body=slots.at("bib_manual", default: none)+oni-bib-default(mode:"grid",entries:translated)
     }
     render-bib(body,size:7.5pt,leading:2.25pt,entry-spacing:2.25pt)
   }

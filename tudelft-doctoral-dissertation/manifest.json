@@ -1,19 +1,117 @@
 {
-  "id":"tudelft-doctoral-dissertation","class":"thesis","category":"thesis","lang":"en-US","citationStyle":"apa",
-  "name":{"zh":"代尔夫特理工大学博士学位论文","en":"TU Delft Doctoral Dissertation"},
-  "description":{"zh": "适用于代尔夫特理工大学博士学位论文。","en": "For doctoral dissertations at Delft University of Technology."},
-  "reference":{"label":"TU Delft Graduate School: Doctoral Regulations and January 2026 Title Page Manuals","url":"https://www.tudelft.nl/en/ae/research/ae-graduate-school/forms-regulations-documents"},
-  "params":{
-    "surname_word_count":{"type":"string","label":{"zh":"正式姓氏共几个词（默认1，复合姓填写2至5）","en":"Number of surname words (one by default; use 2–5 for a compound surname)"}},
-    "defence_datetime":{"type":"string","label":{"zh":"核准答辩日期、完整星期、月份及时间","en":"Approved defence: full weekday, full date and time"}},
-    "joint_institution":{"type":"string","label":{"zh":"仅 DUAL 填共同监督学校、城市与国家","en":"DUAL only: joint institution, city, and country"}},
-    "prior_qualification":{"type":"string","label":{"zh":"如研究生院另要求，填写原学历、学校及国家","en":"Where Graduate School specifically requests, previous degree, university and country"}},
-    "birth_place":{"type":"string","label":{"zh":"如研究生院另要求，填写出生城市及国家","en":"Where Graduate School specifically requests, city and country of birth"}},
-    "printer":{"type":"string","label":{"zh":"印刷商","en":"Printing company"}},
-    "cover_credit":{"type":"string","label":{"zh":"封面设计者/来源","en":"Cover designer/source"}},
-    "copyright_year":{"type":"string","label":{"zh":"适用时填写版权年","en":"Copyright year if applicable"}},
-    "series":{"type":"string","label":{"zh":"适用时填写系列","en":"Series if applicable"}},
-    "isbn":{"type":"string","label":{"zh":"如有，填写 ISBN","en":"ISBN if applicable"}}
+  "id": "tudelft-doctoral-dissertation",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "代尔夫特理工大学博士学位论文",
+    "en": "TU Delft Doctoral Dissertation"
   },
-  "review":{"privateSlots":["cover-art","promotors","independent-members","reserve-member","other-member","funding-credit","supervision-credit","curriculum-vitae","publication-record","propositions-approval","acknowledgements"]}
+  "description": {
+    "zh": "适用于代尔夫特理工大学博士学位论文。",
+    "en": "For doctoral dissertations at Delft University of Technology."
+  },
+  "reference": {
+    "label": "TU Delft Graduate School: Doctoral Regulations and January 2026 Title Page Manuals",
+    "url": "https://www.tudelft.nl/en/ae/research/ae-graduate-school/forms-regulations-documents"
+  },
+  "params": {
+    "surname_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "姓氏词数",
+        "en": "Surname word count"
+      },
+      "setup": true,
+      "description": "Number of words in the formal surname; default 1, use 2–5 for compound surnames."
+    },
+    "defence_datetime": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间",
+        "en": "Approved defence: full weekday, full date and time"
+      },
+      "setup": true,
+      "description": "Approved defence: full weekday, full date and time"
+    },
+    "joint_institution": {
+      "type": "string",
+      "label": {
+        "zh": "联合监督学校",
+        "en": "DUAL only: joint institution, city, and country"
+      },
+      "setup": true,
+      "description": "DUAL only: joint institution, city, and country"
+    },
+    "prior_qualification": {
+      "type": "string",
+      "label": {
+        "zh": "原学历",
+        "en": "Prior qualification"
+      },
+      "description": "Where Graduate School specifically requests, previous degree, university and country"
+    },
+    "birth_place": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Birthplace"
+      },
+      "description": "Enter the birth city and country if required by the Graduate School."
+    },
+    "printer": {
+      "type": "string",
+      "label": {
+        "zh": "印刷商",
+        "en": "Printing company"
+      }
+    },
+    "cover_credit": {
+      "type": "string",
+      "label": {
+        "zh": "封面设计者/来源",
+        "en": "Cover designer/source"
+      }
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年",
+        "en": "Copyright year"
+      },
+      "description": "Provide the copyright year if applicable."
+    },
+    "series": {
+      "type": "string",
+      "label": {
+        "zh": "系列",
+        "en": "Series"
+      },
+      "description": "Provide the series if applicable."
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "description": "Enter the ISBN if applicable."
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "cover-art",
+      "promotors",
+      "independent-members",
+      "reserve-member",
+      "other-member",
+      "funding-credit",
+      "supervision-credit",
+      "curriculum-vitae",
+      "publication-record",
+      "propositions-approval",
+      "acknowledgements"
+    ]
+  }
 }

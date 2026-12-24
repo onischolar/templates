@@ -133,8 +133,8 @@
         }
         grid(columns: g.columns, gutter: 1em, ..g.children,
           grid.footer(repeat: true, grid.cell(colspan: g.columns.len(), align(center, foot))))
-      } else { g }
-    }; show figure.where(kind: image): set block(breakable: false) if not split; it
+      } else if not split { block(breakable: false, sticky: true, g) } else { g }
+    }; it
   }
   show figure.where(kind: table): set figure.caption(position: top); show figure.caption: set text(font: zh-serif, size: 10.5pt)
   show figure.caption: set par(justify: false, first-line-indent: 0pt, leading: 2.5pt)
@@ -194,7 +194,7 @@
   show outline.entry: set par(first-line-indent: 0pt)
   show outline.entry: set text(font: zh-serif, size: 12pt)
   show outline.entry.where(level: 1): set text(font: zh-strong)
-  section([目　录], outline(title: none, depth: 3, indent: auto), listed: false)
+  context if query(heading).any(x => x.outlined and x.level <= 3) { section([目　录], outline(title: none, depth: 3, indent: auto), listed: false) }
   if not meta.is_cjk or get("bilingual_contents") == true {
     set text(font: latin-serif, lang: "en")
     show heading: set text(font: latin-serif)
@@ -208,7 +208,7 @@
         #h(0.4em)#box(width: 1fr, it.fill)#h(0.4em)#it.page()
       ]))
     }
-    section([Contents], outline(title: none, depth: 3, indent: auto), listed: false)
+    context if query(heading).any(x => x.outlined and x.level <= 3) { section([Contents], outline(title: none, depth: 3, indent: auto), listed: false) }
   }
   if "symbols" in slots { section([物理量名称及符号表], slots.symbols) }
   pagebreak(weak: true, to: if phd { "odd" } else { none })
@@ -237,7 +237,13 @@
       set math.equation(numbering: n => [(#num(n))], supplement: [式])
       items.join()
     }
-    for node in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
+    let nodes=if doc.func()==[].func(){doc.children}else{(doc,)}
+    if appendix{
+      let first=nodes.position(is-chapter)
+      if first==none{heading([附录 A],numbering:none);i=1;reset()}
+      else if first>0{let intro=nodes.slice(0,first);let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()};nodes=anchor+(nodes.at(first),)+intro+nodes.slice(first+1)}
+    }
+    for node in nodes {
       if is-chapter(node) {
         render(pending, i)
         pending = ()

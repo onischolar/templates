@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": latin-serif, zh-serif, zh-sans, zh-kai
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -103,10 +104,15 @@
    if named and ok(s("declaration")){s("declaration")}
  }
  if ok(s("appendix")){H([Appendices]);s("appendix")}
- if slots.at("bib_entries",default:()).len()>0{
+ if slots.bibliography not in (none,[],[ ]){
    H([References])
    set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
-   oni-bib-default(mode:"grid",entries:slots.bib_entries,hanging-indent:20.9pt,leading:4pt,entry-spacing:4pt)
+   {
+     slots.at("bib_manual", default: none)
+     if slots.bib_entries.len()>0 {
+       oni-bib-default(mode:"grid",entries:slots.bib_entries,hanging-indent:20.9pt,leading:4pt,entry-spacing:4pt)
+     }
+   }
  }
  if (g("title_zh"),g("abstract_zh"),g("keywords_zh"),g("clc")).any(ok){
    set text(font:zh-serif+latin-serif,lang:"zh",size:9pt,top-edge:9pt,bottom-edge:0pt)

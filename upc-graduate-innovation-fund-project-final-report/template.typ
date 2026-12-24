@@ -68,7 +68,7 @@
   counter(page).update(1)
   h([一、预期成果与考核指标完成情况（与任务书对比填写）]);s("targets")
   br();h([二、研究内容执行情况（任务书主要研究内容完成情况，详细填写）]);s("body")
-  if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {render-bib(slots.bibliography)}
   br()
   let list(cs,head,data,n,rowh)={
     set text(size:10.5pt)

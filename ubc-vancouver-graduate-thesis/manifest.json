@@ -4,7 +4,10 @@
     "zh": "英属哥伦比亚大学温哥华校区研究生学位论文",
     "en": "University of British Columbia Vancouver Graduate Thesis"
   },
-  "description": {"zh": "适用于英属哥伦比亚大学温哥华校区硕士和博士学位论文。","en": "For master’s theses and doctoral dissertations at the University of British Columbia’s Vancouver campus."},
+  "description": {
+    "zh": "适用于英属哥伦比亚大学温哥华校区硕士和博士学位论文。",
+    "en": "For master’s theses and doctoral dissertations at the University of British Columbia’s Vancouver campus."
+  },
   "class": "thesis",
   "category": "thesis",
   "lang": "en-CA",
@@ -19,14 +22,17 @@
       "label": {
         "zh": "完整学位名称",
         "en": "Full official degree title"
-      }
+      },
+      "setup": true
     },
     "degree_program": {
       "type": "string",
       "label": {
-        "zh": "学生记录课程名称（不用院系字样；可依法省略）",
+        "zh": "学生记录课程名称",
         "en": "Graduate program (omit for eligible degrees)"
-      }
+      },
+      "setup": true,
+      "description": "Use the programme name in the student record, without department wording; omit if permitted."
     },
     "interdisciplinary_disciplines": {
       "type": "string",
@@ -40,7 +46,8 @@
       "label": {
         "zh": "送审或终稿实际提交英文年月",
         "en": "Month and year of examination or final submission"
-      }
+      },
+      "setup": true
     },
     "doctoral": {
       "type": "boolean",
@@ -48,15 +55,17 @@
         "zh": "博士论文委员会格式",
         "en": "Doctoral dissertation committee format"
       },
-      "default": false
+      "default": false,
+      "setup": true
     },
     "no_genai": {
       "type": "boolean",
       "label": {
-        "zh": "作者确认研究和写作均没有刻意使用生成式 AI",
+        "zh": "未使用生成式AI",
         "en": "Author confirms no deliberate generative AI use"
       },
-      "default": false
+      "default": false,
+      "description": "Confirm only if no deliberate generative AI was used in the research or writing."
     },
     "binding": {
       "type": "boolean",

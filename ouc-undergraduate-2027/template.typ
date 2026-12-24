@@ -117,13 +117,15 @@
   show table:set text(font:zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,leading:6pt,spacing:0pt)
   set table(stroke:none,align:center+horizon,inset:(x:4pt,y:3pt))
-  show figure.where(kind:table):f=>{
+  show figure.where(kind:table):f=>context{
+    let token=("ouc-table-start",f.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table:t=>{
       let h=t.children.at(0,default:none)
       if h!=none and h.func()==table.header and f.numbering!=none and not t.children.any(x=>x.func()==table.hline){
-        let repeat=context if here().page()>f.location().page(){
-          let n=counter(figure.where(kind:table)).at(f.location()).at(0,default:1)
-          align(right,text([续表 #numbering(f.numbering,n)],size:10.5pt))
+        let repeat=context{
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page(){let n=counter(figure.where(kind:table)).at(f.location()).at(0,default:1);align(right,text([续表 #numbering(f.numbering,n)],size:10.5pt));v(4pt)}
         }
         table(columns:t.columns,align:t.align,table.header(table.cell(colspan:t.columns.len(),stroke:none,inset:0pt,repeat),table.hline(stroke:1pt),
           ..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1pt))
@@ -166,9 +168,12 @@
       let h=heading(if title==none{[附录 #numbering("A",i)]}else{[附录 #numbering("A",i)　#title]},numbering:none)
       if tag==none{h}else{[#h#tag]}
     }
-    if not items.any(root){n=1;app(n,none)}
-    for x in items{
-      if root(x){n+=1;app(n,x.body,tag:x.at("label",default:none))}
+    let k=items.position(root);let prefix=if k!=none and k>0{items.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none);let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
+    if k==none{n=1;app(n,none)}
+    for x in (if k!=none{items.slice(k)}else{items}){
+      if root(x){n+=1;app(n,x.body,tag:x.at("label",default:none));if n==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){serial(q,1,"A-1")}}}
       else{serial(x,calc.max(1,n),"A-1")}
     }
   }

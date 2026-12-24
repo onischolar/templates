@@ -4,12 +4,13 @@
   show:oni-academic-defaults
   let get(k)=meta.at(k,default:"")
   let authors=if meta.is_blind{()}else{meta.authors}
-  let units=authors.map(a=>a.at("affiliation",default:"")).filter(u=>u!="").dedup()
+  let memberships(a)=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(u=>u!="").dedup()
+  let units=authors.map(memberships).flatten().dedup()
   let corr=if get("corresponding_author")!=""{authors.find(a=>a.name==get("corresponding_author"))}
     else{authors.find(a=>a.at("email",default:"")!="")}
   let named=authors.map(a=>{
-    let n=units.position(u=>u==a.at("affiliation",default:""))
-    [#a.name#if n!=none or a==corr{super((if n==none{""}else{numbering("a",n+1)})+(if a==corr{"*"}else{""}))}]
+    let n=memberships(a).map(u=>numbering("a",units.position(x=>x==u)+1)).join(",")
+    [#a.name#if n!="" or a==corr{super(n+(if a==corr{"*"}else{""}))}]
   }).join([, ])
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",columns:2,margin:(left:43.65pt,right:49.5pt,top:72.15pt,bottom:95pt),header:none,footer-descent:5pt,numbering:none,

@@ -51,15 +51,17 @@
         ).flatten()))))
     ]
   }
-  mid(tx(26pt,song,[目录]))
-  v(22pt)
-  show outline.entry:it=>context{
-    let l=it.element.location()
-    let n=counter(page).at(l).first()
-    no(tx(12pt,song,[#link(l,it.indented(it.prefix(),it.element.body+h(.4em)+box(width:1fr,repeat[·])+h(.4em)+str(n)))]))
+  context if query(heading.where(outlined:true)).len()>0 {
+    mid(tx(26pt,song,[目录]))
+    v(22pt)
+    show outline.entry:it=>context{
+      let l=it.element.location()
+      let n=counter(page).at(l).first()
+      no(tx(12pt,song,[#link(l,it.indented(it.prefix(),it.element.body+h(.4em)+box(width:1fr,repeat[·])+h(.4em)+str(n)))]))
+    }
+    outline(title:none,indent:1em)
+    br()
   }
-  outline(title:none,indent:1em)
-  br()
   set page(header:mid(blk(10.5pt,[#g("title")])),
     footer:context{mid(tx(10.5pt,song,str(counter(page).get().first())))})
   counter(page).update(1)

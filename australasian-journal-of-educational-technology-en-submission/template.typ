@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": latin-sans
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta: (:), slots: (:)) = {
@@ -33,7 +34,7 @@
   set list(indent:6.3mm,body-indent:4pt,tight:true)
   set enum(indent:6.3mm,body-indent:4pt,tight:true)
   show table:set par(leading:1.5pt,spacing:1.5pt)
-  set table(stroke:(_,y)=>(top:if y==0 {.45pt} else if y==1 {.35pt}),inset:(x:4pt,y:2pt))
+  set table(stroke:(_,y)=>(top:if y==0{.45pt},bottom:if y==0{.35pt}),inset:(x:4pt,y:2pt))
   show table:it=>block(width:auto,breakable:true,stroke:(bottom:.45pt),it)
   show figure.where(kind:table):set figure(supplement:[Table])
   show figure.where(kind:image):set figure(supplement:[Figure])
@@ -83,9 +84,35 @@
       for x in get("correspondence_details").split("\n").filter(x=>x!="") {par(x)}
     }
   }
-  if slots.bib_entries.len()>0 {
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {
     head([References])
+    slots.at("bib_manual", default: none)
     oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:36pt,leading:1.5pt,entry-spacing:1.5pt)
   }
-  if "appendix" in slots {slots.appendix}
+  if has(slots.at("appendix",default:none)) {
+    let k=counter("ajet-appendix")
+    let is-head(c)=c.func()==heading and c.fields().at("level",default:c.fields().at("depth",default:1))==1
+    let atoms=if slots.appendix.func()==[].func(){slots.appendix.children}else{(slots.appendix,)}
+    let total=atoms.filter(is-head).len()
+    let first=atoms.position(is-head)
+    let restart()={counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
+    let appnum(n)=numbering("A1",calc.max(1,k.get().first()),n)
+    restart()
+    set figure(numbering:appnum)
+    set math.equation(numbering:n=>[(#appnum(n))])
+    show heading.where(level:1): e=>{
+      k.step()
+      context {
+        if k.get().first()>1 {restart()}
+        let name=if total>1{[Appendix #k.display("A")]}else{[Appendix]}
+        head(if repr(e.body)=="[Appendix]"{name}else{[#name: #e.body]})
+      }
+    }
+    if first==none {head([Appendix]);slots.appendix}
+    else {
+      let prefix=atoms.slice(0,first)
+      if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+      atoms.at(first);prefix.join();atoms.slice(first+1).join()
+    }
+  }
 }

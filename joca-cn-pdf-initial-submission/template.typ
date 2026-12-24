@@ -13,7 +13,7 @@
   let kai=zh-kai
   let extra=(left:-35.5pt,right:-21.35pt)
   let mw=490pt
-  let units(a,k)=a.at(k,default:"").split(regex("[;；]")).filter(x=>x!="")
+  let units(a,key)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>if key=="affiliation_en"{u.at("name_en",default:"")}else{u.name})
   let uni=people.map(a=>units(a,"affiliation")).flatten().dedup()
   let middle(c,font:face,fs:9pt,weight:"regular",lead:7pt)=block(width:100%,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -144,6 +144,8 @@
   show table:set text(font:face,size:9pt)
   show table:set par(first-line-indent:0pt,leading:4pt,justify:false)
   show figure.where(kind:table):f=>{
+    let token=("joca-table-start",f.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     let parts=if f.body.func()==[].func(){f.body.children}else{()}
     let bil=f.caption!=none and parts.len()==2 and parts.first().func()==table
     show block.where(above:.35em):it=>if not bil or it.body.func()==align{it}
@@ -151,10 +153,10 @@
 
       let hd=t.children.at(0,default:none)
       if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let cont=table.cell(colspan:hd.children.len(),inset:0pt,context if f.caption!=none and here().page()>f.location().page(){
-          middle([表 #f.caption.counter.display(f.caption.numbering)（续） #f.caption.body],font:hei)
-        })
-        let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()==f.location().page(){
+        let cont=table.cell(colspan:hd.children.len(),inset:0pt,context {let anchor=query(metadata).find(x=>x.value==token);if f.caption!=none and anchor!=none and here().page()>anchor.location().page(){
+          middle([表 #f.caption.counter.display(f.caption.numbering)（续） #f.caption.body],font:hei);v(4pt)
+        }})
+        let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if query(metadata).any(x=>x.value==token and x.location().page()==here().page()){
           show block.where(above:.35em):it=>if it.body.func()!=align{
             context middle([Tab. #f.caption.counter.display(f.caption.numbering) #it.body],font:serif,weight:"bold",lead:4pt)
           }
@@ -181,7 +183,7 @@
   let tail(k,t)=if present(k){heading(t,numbering:none);s(k)}
   let data-tail(k,t)=if p(k)!=""{heading(t,numbering:none);p(k)}
   if not blind{tail("acknowledgements",[致谢])}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
     heading([参考文献],numbering:none)
     render-bib(slots.bibliography,size:7.5pt,leading:9.5pt,entry-spacing:9.5pt)
   }

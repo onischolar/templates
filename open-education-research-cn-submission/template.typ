@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -7,7 +8,7 @@
   let get(k)=meta.at(k,default:"")
   let has(k)=slots.at(k,default:[])!=[]
   let split(v)=if v=="" or v==none{()}else{v.split(regex("\\s*[；;]\\s*")).filter(x=>x!="")}
-  let au(a,k)=split(a.at(k,default:""))
+  let au(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if k=="affiliation"{"name"}else{"name_en"},default:""))
   let serif=(..latin-serif,..zh-serif)
   let sans=(..latin-sans,..zh-sans)
   let kai=(..latin-serif,..zh-kai)
@@ -106,9 +107,9 @@
       }
     }
   }
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     row([参考文献],font:kai,size:14pt,alignment:center,above:4pt)
     let refs=slots.bib_entries.enumerate().map(((i,e))=>e+(label:[\[#(i+1)\]],))
-    render-bib(oni-bib-default(mode:"hanging",entries:refs),size:10.5pt,leading:4pt,entry-spacing:4pt)
+    render-bib(slots.at("bib_manual", default: none)+oni-bib-default(mode:"hanging",entries:refs),size:10.5pt,leading:4pt,entry-spacing:4pt)
   }
 }

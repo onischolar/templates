@@ -18,11 +18,11 @@
       if lead==none{split(s)}else{(lead,)+units-of(s.slice(lead.len()+2))}
     }
   }
-  let units=authors.map(a=>units-of(a.at("affiliation",default:""))).flatten().dedup()
-  let fallback-units=authors.map(a=>split(a.at("affiliation_en",default:""))).flatten().dedup()
+  let units=authors.map(a=>a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()).flatten().dedup()
+  let fallback-units=authors.map(a=>a.at("affiliation_list",default:()).map(x=>x.at("name_en",default:"")).filter(x=>x!="")).flatten().dedup()
   let english-unit(u)=authors.map(a=>{
-    let i=units-of(a.at("affiliation",default:"")).position(v=>v==u)
-    if i==none{""}else{split(a.at("affiliation_en",default:"")).at(i,default:"")}
+    let i=a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup().position(v=>v==u)
+    if i==none{""}else{a.at("affiliation_list",default:()).find(x=>x.name==u).at("name_en",default:"")}
   }).find(x=>x!="")
   let frame(c,s:10.5pt,lang:"zh",face:serif)=block(breakable:true,{
     set text(font:face,size:s,lang:lang,top-edge:s,bottom-edge:0pt)
@@ -36,7 +36,7 @@
     let enabled=authors.filter(a=>a.at(key,default:"")!="")
     if enabled.len()>0{
       align(center,frame(enabled.map(a=>{
-        let connected=if en and units.len()==0{split(a.at("affiliation_en",default:""))}else{units-of(a.at("affiliation",default:""))}
+        let connected=if en and units.len()==0{a.at("affiliation_list",default:()).map(x=>x.at("name_en",default:"")).filter(x=>x!="")}else{a.at("affiliation_list",default:()).map(u=>u.name).filter(u=>u!="").dedup()}
         let marks=connected.dedup().map(u=>str(listed.position(v=>v==u)+1)).join(",")
         [#a.at(key)#if listed.len()>1 and marks!=""{super(marks)}]
       }).join(if en{", "}else{"，"}),s:if en{9pt}else{10pt},lang:if en{"en"}else{"zh"},face:if en{latin-serif}else{zh-fangsong}))

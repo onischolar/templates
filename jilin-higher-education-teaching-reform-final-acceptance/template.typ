@@ -1,5 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
  let named=not meta.is_blind
@@ -58,7 +64,7 @@
    background:align(center+horizon,rotate(-45deg,text(font:zh-sans,size:36pt,fill:luma(79%),[吉林省高等教育教学改革研究课题]))),
    header-ascent:0pt,
    footer:context align(center,tx(str(here().page()),9pt)),
-   footer-descent:0pt)
+   footer-descent:25pt)
  v(64pt)
  centerline([吉林省高等教育教学改革研究课题],22pt,f:zh-strong)
  v(17pt);centerline([结题验收书],22pt,f:zh-strong)
@@ -102,7 +108,7 @@
  heading([二、课题研究工作报告（1000—1500 字）])
  write-area({
   if have(s("body")){s("body")}
-  if slots.bib_entries.len() > 0 {oni-bib-default(mode:"hanging",entries:slots.bib_entries)}
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries)}
  },285pt,prompt:[内容和结构提示要点：1.研究成果概述；2.研究过程和活动；3.计划执行情况；4.主要变更情况。])
  br()
  heading([三、实践及推广应用情况（500—1000 字）])

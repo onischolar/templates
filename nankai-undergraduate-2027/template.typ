@@ -216,8 +216,8 @@
         let split=g("table_parts",d:(:)).at(cap,default:(:))
         let more=context if here().page()>f.location().page(){
           let k=counter(figure.where(kind:table)).at(f.location()).at(0,default:1)
-          align(right,[续表 #numbering(f.numbering,k)])
-        }else if split.at("incoming",default:"")!=""{align(right,[#split.incoming])}
+          align(right,[续表 #numbering(f.numbering,k)]);v(5pt,weak:false)
+        }else if split.at("incoming",default:"")!=""{align(right,[#split.incoming]);v(5pt,weak:false)}
         let exit=if split.at("outgoing",default:"")!=""{
           (table.footer(repeat:false,table.cell(colspan:t.columns.len(),stroke:none,align(right,[#split.outgoing]))),)
         }else{()}

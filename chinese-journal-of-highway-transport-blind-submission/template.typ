@@ -3,21 +3,14 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let cn=latin-serif+zh-serif
-  let sans=latin-serif+zh-sans
-  let fang=latin-serif+zh-fangsong
+  let sans=zh-strong
+  let fang=zh-fangsong
   let get(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
   let records=meta.at("affiliations",default:())
   let named=records.filter(r=>not repr(r).starts-with("\""))
-  let known=records.map(r=>if repr(r).starts-with("\""){r}else{r.name})
-  let units-of(s)={
-    if s==""{()}else if s in known{(s,)}else{
-      let prefix=known.sorted(key:u=>0-u.len()).find(u=>s.starts-with(u+", "))
-      if prefix==none{s.split(regex("[；;\\n]\\s*")).filter(u=>u!="")}else{(prefix,)+units-of(s.slice(prefix.len()+2))}
-    }
-  }
-  let belongs(a)=units-of(a.at("affiliation",default:"")).dedup()
+  let belongs(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(x=>x!="").dedup()
   let units=authors.map(belongs).flatten().dedup()
   let contacts=authors.filter(a=>a.at("corresponding",default:false)==true)
   let name-key(en)=if en{"name_en"}else{"name"}
@@ -39,8 +32,8 @@
       v(4pt)
       for (i,u) in units.enumerate(){
         let reg=named.find(r=>r.name==u and r.at("name_en",default:"")!="")
-        let alt=visible.find(a=>belongs(a)==(u,) and a.at("affiliation_en",default:"")!="")
-        let line=if not en{u}else if reg!=none{reg.name_en}else if alt!=none{alt.affiliation_en}else{""}
+        let alt=visible.map(a=>a.at("affiliation_list",default:())).flatten().find(v=>v.at("name",default:"")==u and v.at("name_en",default:"")!="")
+        let line=if not en{u}else if reg!=none{reg.name_en}else if alt!=none{alt.name_en}else{""}
         if line!=""{centered([#if units.len()>1{[#(i+1).#h(.25em)]}#line],size:if en{10.5pt}else{12pt},font:if en{latin-serif}else{cn})}
       }
     }
@@ -91,8 +84,8 @@
   })
   show heading:set text(font:sans,size:12pt)
   show heading.where(level:1):set text(size:14pt)
-  show heading.where(level:3):set text(font:latin-serif+zh-kai)
-  show heading.where(level:4):set text(font:latin-serif+zh-kai,size:10.5pt)
+  show heading.where(level:3):set text(font:zh-kai)
+  show heading.where(level:4):set text(font:zh-kai,size:10.5pt)
   show heading:set par(first-line-indent:0pt)
   show heading:set block(sticky:true,above:3.15pt,below:3.15pt)
   show heading.where(level:1):set block(above:15.15pt,below:9.15pt)
@@ -121,7 +114,7 @@
         let h=t.children.at(0,default:none)
         if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
           let count=h.children.len()
-          let cont=table.cell(colspan:count,inset:0pt,context if here().page()>f.location().page(){centered([续表 #n],size:9pt)})
+          let cont=table.cell(colspan:count,inset:0pt,context if here().page()>f.location().page(){centered([续表 #n],size:9pt);v(5pt,weak:false)})
           block(breakable:t.children.len()>count*8,table(columns:(1fr,)*count,align:t.align,
             table.header(cont,table.hline(stroke:.8pt),..h.children,table.hline(stroke:.45pt)),..t.children.slice(1),table.hline(stroke:.8pt)))
         }else{t}

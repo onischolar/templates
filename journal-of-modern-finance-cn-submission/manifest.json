@@ -1,0 +1,111 @@
+{
+  "id": "journal-of-modern-finance-cn-submission",
+  "name": {
+    "zh": "《现代金融研究》（原《金融论坛》）投稿稿",
+    "en": "Journal of Modern Finance Submission"
+  },
+  "description": {
+    "zh": "适用于《现代金融研究》（原《金融论坛》）金融理论与应用研究论文投稿。",
+    "en": "For theoretical and applied finance research manuscripts submitted to Journal of Modern Finance, formerly Finance Forum."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "reference": {
+    "label": "《现代金融研究》2025年第5期封三投稿体例（编辑部原稿约转载）",
+    "url": "https://eshukan.com/sci/scidisplayj.aspx?jid=7082"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%B0%E4%BB%A3%E9%87%91%E8%9E%8D%E7%A0%94%E7%A9%B6/%E7%8E%B0%E4%BB%A3%E9%87%91%E8%9E%8D%E7%A0%94%E7%A9%B6.csl",
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "具名信息首页独立；投稿正文不得含身份，匿名开关优先。",
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "final": {
+          "zh": "具名信息页及正文",
+          "en": "Named information page and manuscript"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名含义一致。"
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL code"
+      },
+      "description": "填写实际JEL代码。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author information"
+      },
+      "description": "每行 姓名｜职务职称或学位；稿约限4位作者，每人至多3项称谓。"
+    },
+    "contact_details": {
+      "type": "string",
+      "label": {
+        "zh": "通讯信息",
+        "en": "Contact details"
+      },
+      "description": "真实联系人、电话、通讯地址及邮编；仅作者信息页。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "真实项目全称及编号，选填。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献校订",
+        "en": "Reference corrections"
+      },
+      "description": "每行 引文键｜完整真实著录，用于补全所有作者、卷期与页码。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact_details",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

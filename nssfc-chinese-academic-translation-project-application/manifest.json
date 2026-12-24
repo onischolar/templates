@@ -1,0 +1,331 @@
+{
+  "id": "nssfc-chinese-academic-translation-project-application",
+  "name": {
+    "zh": "国家社科基金中华学术外译项目申请书正文",
+    "en": "National Social Science Fund Academic Translation Project Narrative"
+  },
+  "description": {
+    "zh": "适用于国家社科基金中华学术外译项目的成果简介、团队翻译或编辑组织、国外出版及宣传推广方案。",
+    "en": "For drafting summaries, translation or editing plans, overseas publishing plans, and promotion plans for the National Social Science Fund Academic Translation Project."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "全国哲学社会科学工作办公室2026年9月中华学术外译项目申报公告附件1",
+    "url": "https://www.nopss.gov.cn/n1/2026/0910/c431031-40796372.html"
+  },
+  "slotOrder": [
+    "body",
+    "team-plan",
+    "publisher-introduction",
+    "production-process",
+    "promotion-plan",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "applicant_org",
+      "publishing_org",
+      "press_contact",
+      "press_phone",
+      "press_email"
+    ],
+    "privateSlots": []
+  },
+  "params": {
+    "category": {
+      "type": "string",
+      "default": "book",
+      "label": {
+        "zh": "申报类别"
+      },
+      "options": [
+        "book",
+        "journal"
+      ],
+      "optionLabels": {
+        "book": {
+          "zh": "学术著作类",
+          "en": "Scholarly Books"
+        },
+        "journal": {
+          "zh": "学术期刊类",
+          "en": "Journal Articles"
+        }
+      },
+      "setup": true
+    },
+    "edition_language": {
+      "type": "string",
+      "label": {
+        "zh": "项目文版（例如英语版）"
+      },
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科分类"
+      },
+      "setup": true
+    },
+    "applicant_org": {
+      "type": "string",
+      "label": {
+        "zh": "申请人责任单位",
+        "en": "Applicant institution"
+      },
+      "setup": true,
+      "description": "申请人责任单位（没有填写时用实际第一作者单位）"
+    },
+    "publishing_org": {
+      "type": "string",
+      "label": {
+        "zh": "出版责任单位"
+      },
+      "setup": true
+    },
+    "chinese_press": {
+      "type": "string",
+      "label": {
+        "zh": "国外出版机构中文名称"
+      }
+    },
+    "foreign_press": {
+      "type": "string",
+      "label": {
+        "zh": "国外出版机构外文名称"
+      }
+    },
+    "country": {
+      "type": "string",
+      "label": {
+        "zh": "机构总部所在国家"
+      }
+    },
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "机构总部所在城市"
+      }
+    },
+    "press_address": {
+      "type": "string",
+      "label": {
+        "zh": "机构通讯地址"
+      }
+    },
+    "press_website": {
+      "type": "string",
+      "label": {
+        "zh": "机构网址"
+      }
+    },
+    "press_contact": {
+      "type": "string",
+      "label": {
+        "zh": "国外出版机构联系人"
+      }
+    },
+    "press_role": {
+      "type": "string",
+      "label": {
+        "zh": "联系人职务"
+      }
+    },
+    "press_department": {
+      "type": "string",
+      "label": {
+        "zh": "联系人部门"
+      }
+    },
+    "press_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系人电话"
+      }
+    },
+    "press_email": {
+      "type": "string",
+      "label": {
+        "zh": "联系人邮箱"
+      }
+    },
+    "print_run": {
+      "type": "string",
+      "label": {
+        "zh": "纸质预计发行量（册）"
+      }
+    },
+    "distributor": {
+      "type": "string",
+      "label": {
+        "zh": "发行商"
+      }
+    },
+    "print_markets": {
+      "type": "string",
+      "label": {
+        "zh": "纸质发行国家和地区"
+      }
+    },
+    "digital_platform": {
+      "type": "string",
+      "label": {
+        "zh": "数字发行平台"
+      }
+    },
+    "domestic_editor_count": {
+      "type": "string",
+      "label": {
+        "zh": "中国籍核心编委人数"
+      }
+    },
+    "foreign_editor_count": {
+      "type": "string",
+      "label": {
+        "zh": "外籍核心编委人数"
+      }
+    },
+    "lead_translator": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "申请人是否承担主译工作"
+      },
+      "options": [
+        "unset",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未填",
+          "en": "Not entered"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "native_translator": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "是否配备母语合作译者"
+      },
+      "options": [
+        "unset",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未填",
+          "en": "Not entered"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "native_reviewer": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "是否配备母语审校人员"
+      },
+      "options": [
+        "unset",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未填",
+          "en": "Not entered"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "member_1_assignment": {
+      "type": "string",
+      "label": {
+        "zh": "团队成员1：分工"
+      }
+    },
+    "member_1_country": {
+      "type": "string",
+      "label": {
+        "zh": "团队成员1：所在国家或地区"
+      }
+    },
+    "member_2_assignment": {
+      "type": "string",
+      "label": {
+        "zh": "团队成员2：分工"
+      }
+    },
+    "member_2_country": {
+      "type": "string",
+      "label": {
+        "zh": "团队成员2：所在国家或地区"
+      }
+    },
+    "member_3_assignment": {
+      "type": "string",
+      "label": {
+        "zh": "团队成员3：分工"
+      }
+    },
+    "member_3_country": {
+      "type": "string",
+      "label": {
+        "zh": "团队成员3：所在国家或地区"
+      }
+    },
+    "member_4_assignment": {
+      "type": "string",
+      "label": {
+        "zh": "团队成员4：分工"
+      }
+    },
+    "member_4_country": {
+      "type": "string",
+      "label": {
+        "zh": "团队成员4：所在国家或地区"
+      }
+    },
+    "member_5_assignment": {
+      "type": "string",
+      "label": {
+        "zh": "团队成员5：分工"
+      }
+    },
+    "member_5_country": {
+      "type": "string",
+      "label": {
+        "zh": "团队成员5：所在国家或地区"
+      }
+    }
+  }
+}

@@ -1,10 +1,9 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   let margin=(top:25.4mm,bottom:25.4mm,x:31.7mm)
   let sheet=(paper:"a4",margin:margin)
-  let face=latin-serif+zh-serif
-  let anonymous=meta.is_blind
+  let face=latin-serif+zh-serif;let anonymous=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let p(k)=if anonymous{""}else{g(k)}
   let names=if anonymous{()}else{meta.authors.map(x=>x.name)}
@@ -215,15 +214,14 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:table): f=>{
+  show figure.where(kind:table): f=>context{
+    let token=("sht-table-start",f.location());show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show figure.caption:set text(font:latin-serif.slice(0, -2) + zh-sans)
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续表）],n:10.5pt)
-        })
+        let repeat=table.cell(colspan:n,inset:0pt,context{let anchor=query(metadata).find(x=>x.value==token);if anchor!=none and here().page()>anchor.location().page() and f.numbering!=none{cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续表）],n:10.5pt);v(4pt)}})
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
@@ -235,24 +233,27 @@
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:0pt)
   set math.equation(supplement:[式],number-align:right)
   show math.equation:set par(leading:0pt)
-  show math.equation.where(block:true):it=>if ug or it.numbering==none{it}else{layout(area=>{let gap=(area.width - measure(math.equation(it.body,block:false)).width)/2 - 60pt;block(width:100%,{if gap>0pt{place(right+horizon,dx:-4.4em,line(length:gap,stroke:(paint:black,thickness:.45pt,dash:"dotted")))};it})})}
-
+  show math.equation.where(block:true):it=>if ug or it.numbering==none{it}else{layout(area=>{let gap=(area.width - measure(math.equation(it.body,block:false)).width)/2 - 60pt;
+    block(width:100%,{if gap>0pt{place(right+horizon,dx:-4.4em,line(length:gap,stroke:(paint:black,thickness:.45pt,dash:"dotted")))};
+    it})})}
   show footnote.entry:set text(font:face,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
   let reset()={
     counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
   }
   let series(items,appendix:false)={
-    let n=0
-    for x in items{
+    let n=0;let k=if appendix{items.position(root)}else{none}
+    let prefix=if k!=none and k>0{items.slice(0,k)}else{()};let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func();if anchored{anchor}
+    for x in (if k!=none{items.slice(k)}else{items}){
       if root(x){
         if n>0 or appendix{new()};reset();n+=1
         if appendix{
           [#metadata(n)<sht-app>]
           let h=heading([附录 #numbering("A",n)　#x.body],numbering:none)
-          let tag=x.at("label",default:none)
-          if tag==none{h}else{[#h#tag]}
+          let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]}
           counter(heading).update((n,0))
+          if n==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set figure(numbering:k=>numbering("A.1",1,k));set math.equation(numbering:k=>[（#numbering("A.1",1,k)）]);q}}
         }else{x}
       }else{
         let i=calc.max(1,n)
@@ -265,20 +266,20 @@
     }
   }
   series(body)
-  if slots.bib_entries.len()>0{
-    title([参考文献],if ug{oni-bib-default(entries:slots.bib_entries,leading:6pt,entry-spacing:0pt)}
+  if slots.bibliography not in (none,[]){
+    title([参考文献],{render-bib(slots.at("bib_manual", default: none),size:10.5pt,leading:6pt,entry-spacing:0pt)
+      if ug{oni-bib-default(entries:slots.bib_entries,leading:6pt,entry-spacing:0pt)}
       else{
-        let entries=slots.bib_entries
-        set text(size:10.5pt)
+        let entries=slots.bib_entries;set text(size:10.5pt)
         for lang in ("zh","ja","en","ru","other"){
           let rows=entries.filter(e=>if lang=="other"{not ("zh","ja","en","ru").contains(e.lang)}else{e.lang==lang})
           if rows.len()>0{oni-bib-default(mode:"hanging",entries:rows,hanging-indent:2em,leading:6pt,entry-spacing:0pt)}
         }
-      })
+      }})
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if not xs.any(root){series((heading([]),)+xs,appendix:true)}else{series(xs,appendix:true)}
+    if not xs.any(root){series((heading(depth:1,[]),)+xs,appendix:true)}else{series(xs,appendix:true)}
   }
   if ug and not anonymous and "publications" in slots{title([研究成果],slots.publications)}
   if not anonymous and "acknowledgements" in slots{title([致谢],slots.acknowledgements)}

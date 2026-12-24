@@ -29,42 +29,48 @@
       "label": {
         "zh": "学位代码",
         "en": "Degree code"
-      }
+      },
+      "setup": true
     },
     "security": {
       "type": "string",
       "label": {
-        "zh": "密级（公开填 GK，限制填 XZ）",
+        "zh": "密级",
         "en": "Security classification (GK or XZ)"
-      }
+      },
+      "description": "密级（公开填 GK，限制填 XZ）"
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "具名稿学号",
         "en": "Student number for named copy"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业名称",
         "en": "Discipline"
-      }
+      },
+      "setup": true
     },
     "research": {
       "type": "string",
       "label": {
         "zh": "研究方向",
         "en": "Research direction"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "具名稿指导教师",
         "en": "Supervisor for named copy"
-      }
+      },
+      "setup": true
     },
     "title_en": {
       "type": "string",
@@ -76,9 +82,11 @@
     "date": {
       "type": "string",
       "label": {
-        "zh": "封面日期（如二〇二六年十二月）",
+        "zh": "封面日期",
         "en": "Cover date"
-      }
+      },
+      "setup": true,
+      "description": "如二〇二六年十二月"
     },
     "ack_date": {
       "type": "string",
@@ -109,7 +117,8 @@
         "zh": "博士学位论文",
         "en": "Doctoral thesis"
       },
-      "default": false
+      "default": false,
+      "setup": true
     },
     "udc": {
       "type": "string",
@@ -121,38 +130,43 @@
     "blind_innovation": {
       "type": "string",
       "label": {
-        "zh": "博士盲审自评：限三项创新点，勿写作者及导师姓名",
+        "zh": "博士盲审自评",
         "en": "Doctoral blind self-assessment: up to three anonymized innovations"
-      }
+      },
+      "description": "博士盲审自评：限三项创新点，勿写作者及导师姓名"
     },
     "blind_results": {
       "type": "string",
       "label": {
-        "zh": "博士盲审自评：按序号、题名、刊物、发表、获奖、论文章节、备注填写，每项一行，各列用 | 分隔；请勿填作者姓名",
-        "en": "Doctoral blind assessment: one result per line, seven columns separated by |, no author names"
-      }
+        "zh": "盲审科研成果",
+        "en": "Anonymous research achievements"
+      },
+      "description": "博士盲审自评：按序号、题名、刊物、发表、获奖、论文章节、备注填写，每项一行，各列用 | 分隔；请勿填作者姓名"
     },
     "blind_limitations": {
       "type": "string",
       "label": {
-        "zh": "博士盲审自评：论文的不足，请勿填身份信息",
+        "zh": "博士盲审自评",
         "en": "Doctoral blind self-assessment: limitations, without identifying information"
-      }
+      },
+      "description": "博士盲审自评：论文的不足，请勿填身份信息"
     },
     "print_jacket": {
       "type": "boolean",
       "label": {
-        "zh": "只输出一页横向印刷护封（封底、书脊、封面）",
+        "zh": "印刷护封",
         "en": "Export only the one-sheet jacket for printing (back, spine, and front)"
       },
-      "default": false
+      "default": false,
+      "description": "只输出一页横向印刷护封（封底、书脊、封面）"
     },
     "college": {
       "type": "string",
       "label": {
         "zh": "印刷书脊：学院名称",
         "en": "Print spine: school or college"
-      }
+      },
+      "setup": true
     },
     "spine_year": {
       "type": "string",

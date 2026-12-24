@@ -10,7 +10,7 @@
   let get(k)=meta.at(k,default:"")
   let slot(k)=slots.at(k,default:[])
   let split(s)=if s in ("",none){()}else{s.split(regex("\\s*[；;]\\s*")).filter(x=>x!="")}
-  let aff(a,k)=split(a.at(k,default:""))
+  let aff(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if k=="affiliation"{"name"}else{"name_en"},default:""))
   let places=authors.map(a=>aff(a,"affiliation")).flatten().dedup()
   let tex(c,s:9pt,font:serif,pitch:15.6pt,adj:left,style:"normal")=align(adj,block({
     set text(font:font,size:s,style:style)
@@ -133,12 +133,13 @@
   show figure.where(kind:table):f=>{
     let body=f.body.at("children",default:())
     if f.caption!=none and body.len()==2 and body.first().func()==table{
-      block(breakable:true,{
+      let rendered=block(breakable:true,{
         f.caption
         {show block.where(above:.35em):b=>if b.body.func()!=align{translation(f,"Table",b.body,weight:true)};body.last()}
         body.first()
         {show block.where(above:.35em):b=>if b.body.func()==align{text(size:9pt,b.body)};body.last()}
       })
+      if f.scope=="parent" and f.placement!=none{place(top,scope:"parent",float:true,clearance:6pt,rendered)}else{rendered}
     }else{f}
   }
   set table(stroke:none,inset:(x:3pt,y:3pt))

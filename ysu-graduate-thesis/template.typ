@@ -10,8 +10,8 @@
   let level=if phd{"博士"}else{"硕士"}
   let kind=if professional{"专业"}else{"学术"}
   let face=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
-  let kai=latin-serif+zh-kai
+  let hei=zh-strong
+  let kai=zh-kai
   let geo=(paper:"a4",margin:(x:28mm,y:30mm))
   let next()=pagebreak(weak:true)
   let odd()={
@@ -223,7 +223,7 @@
           let a=ap.at(x).first()
           let i=counter(figure.where(kind:table)).at(x).first()
           let num=if a>0{numbering("A-1",a,i)}else{numbering("1-1",calc.max(1,ch.at(x).first()),i)}
-          v(11pt);align(center,[表 #num（续）])
+          v(11pt);block(width:100%,inset:(bottom:5pt),align(center,[表 #num（续）]))
         })
         table(columns:it.columns,rows:it.rows,inset:it.inset,align:it.align,
           table.header(continued,table.hline(stroke:1pt),..hdr.children,table.hline(stroke:.6pt)),
@@ -248,7 +248,7 @@
     }
   }
   let section(t,c)={next();v(22pt);heading(t,numbering:none);c}
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.bibliography!=none and slots.bibliography!=[]{
     section([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:11.5pt,entry-spacing:11.5pt))
   }
   if "appendix" in slots{
@@ -260,8 +260,10 @@
       for (j,k) in indexes.enumerate(){
         let a=j + 1
         next();v(22pt);ap.update(a);restart();counter(heading).update((a,0))
+        let prefix=if j==0{ax.slice(0,k)}else{()}
+
         heading([附录 #numbering("A",a)#h(1em)#ax.at(k).body],numbering:none)
-        render(ax.slice(k + 1,indexes.at(j + 1,default:ax.len())).map(sub),a,app:true)
+        render((prefix+ax.slice(k + 1,indexes.at(j + 1,default:ax.len()))).map(sub),a,app:true)
       }
     }
   }

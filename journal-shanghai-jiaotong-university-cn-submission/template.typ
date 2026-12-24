@@ -7,7 +7,10 @@
   let roman=zh-serif+latin-serif
   let hei=zh-sans+latin-serif
   let people=if meta.is_blind{()}else{meta.authors}
-  let units=people.map(a=>a.at("affiliation",default:"")).filter(u=>u!="").dedup()
+  let au-units(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="").dedup()
+  let registry=people.map(a=>a.affiliation_list).flatten()
+  let units=people.map(au-units).flatten().dedup()
+  let english-unit(u,fallback)={let a=registry.find(x=>x.name==u and x.at("name_en",default:"")!="");if a==none{fallback}else{a.name_en}}
   let pitch=31.2pt
   let body-leading=pitch - 10.5pt
   let mid(body,size,font:roman,italic:false)=align(center,block(width:100%,sticky:true,{
@@ -18,20 +21,20 @@
     set par(first-line-indent:0pt,leading:body-leading,spacing:body-leading,justify:true)
     [#strong(label)#value]
   })
-  let lab(a)=units.position(u=>u==a.at("affiliation",default:""))
+  let lab(a)=au-units(a).map(u=>str(units.position(x=>x==u)+1))
   let show-people(english:false)={
     let us=if english{
-      get("affiliations_en").split(regex("[;；]")).filter(u=>u!="")
+      units.enumerate().map(((i,u))=>english-unit(u,get("affiliations_en").split(regex("[;；]")).at(i,default:"")))
     }else{units}
     let match-units=us.len()==units.len() and us.len()>0
     let ps=if english{people.filter(a=>a.at("name_en",default:"")!="")}else{people}
     if ps.len()>0{
       mid(ps.map(a=>box([
         #if english{a.name_en}else{a.name}
-        #if match-units and lab(a)!=none{super(str(lab(a)+1))}
+        #if match-units and lab(a).len()>0{super(lab(a).join(","))}
       ])).join([，]),10.5pt,font:if english{latin-serif}else{roman},italic:english)
-      if match-units{
-        mid([（#us.enumerate().map(((i,u))=>[#str(i+1). #u]).join([；])）],10.5pt)
+      if match-units and us.any(u=>u!=""){
+        mid([（#us.enumerate().map(((i,u))=>if u!=""{[#str(i+1). #u]}).filter(x=>x!=none).join([；])）],10.5pt)
       }
     }
   }

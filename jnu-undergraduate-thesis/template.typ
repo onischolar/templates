@@ -130,13 +130,16 @@
   set table(stroke:none,align:center+horizon,inset:(x:3pt,y:4pt))
   show table:set text(font:face,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:4pt,justify:false)
-  show figure.where(kind:table):f=>{
+  show figure.where(kind:table):f=>context{
+    let token=("jnu-table-start",f.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let c=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular")
+        let c=table.cell(colspan:n,inset:0pt,context{
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page() and f.caption!=none and f.numbering!=none{cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],n:10.5pt,w:"regular");v(4pt)}
         })
         table(columns:(1fr,)*n,table.header(c,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -165,8 +168,13 @@
   }
   let chapters(items,app:false)={
     let j=0
+    let k=if app{items.position(h1)}else{none}
+    let prefix=if k!=none and k>0{items.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
     if app and not items.any(h1){j=1;new();heading([附录 A],numbering:none)}
-    for x in items{
+    for x in (if k!=none{items.slice(k)}else{items}){
       if h1(x){
         new();j+=1
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
@@ -175,6 +183,7 @@
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((j,0))
+          if j==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set heading(numbering:(..ns)=>numbering("A.1",..ns.pos()));q}}
         }else{x}
       }else{
         let k=if app{numbering("A",calc.max(1,j))}else{str(calc.max(1,j))}

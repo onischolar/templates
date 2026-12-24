@@ -34,15 +34,17 @@
     }
   }
 
+  let has-note(x)=if x==none{false}else if x.func()==footnote{true}else if x.has("children"){x.children.any(has-note)}else if x.has("body") and x.func() not in (text,raw){has-note(x.body)}else{false}
+  let reserve=if has-note(slots.body) or has-note(slots.at("appendix",default:none)){14pt}else{0pt}
   set document(title: meta.title, author: names)
-  set page(paper: "us-letter", margin: (left: if f("binding") { 1.25in } else { 1in }, right: 1in, top: 1in, bottom: 1in),
-    numbering: none, footer-descent: 0pt)
+  set page(paper: "us-letter", margin: (left: if f("binding") { 1.25in } else { 1in }, right: 1in, top: 1in, bottom: 1in+reserve),
+    numbering: none, footer-descent: reserve)
   set text(font: latin-serif + zh-serif, size: 12pt, lang: meta.lang_code, top-edge: 1em, bottom-edge: 0pt)
   set par(leading: 9pt, spacing: 15pt)
   show quote.where(block: true): set par(leading: 2pt)
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 0pt)
-  show heading: set text(font: latin-sans + zh-serif)
+  show heading: set text(font: latin-sans.slice(0, 3) + zh-serif)
   show heading.where(level: 1): set text(size: 18pt, weight: "bold")
   show heading.where(level: 2): set text(size: 14pt, weight: "bold")
   show figure.caption: set text(size: 11pt)

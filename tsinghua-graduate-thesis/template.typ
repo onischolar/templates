@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))=context{
   show:oni-academic-defaults
@@ -107,8 +108,7 @@
     let ap=query(<thu-appendix-start>).at(0,default:none)
     if ap!=none and where.page()>=ap.location().page() and x.level==1{[附录 #n]}else{n}
   }}
-  let page-at(m)=query(m).first().location().page()
-  let title-print(x)=[#if x.numbering!=none{[#prefix(x)#h(1em)]}#x.body]
+  let page-at(m)=query(m).first().location().page(); let title-print(x)=[#if x.numbering!=none{[#prefix(x)#h(1em)]}#x.body]
   let running(from,last:none)=context{
     let pn=here().page()
     if last==none or pn <= page-at(last){
@@ -126,17 +126,14 @@
   let toc()=context{
     let main=page-at(<thu-main>)
     for x in query(heading).filter(h=>h.outlined and h.level<=3){
-      let l=x.location();let n=counter(page).at(l).first()
-      let word=if x.level==1{hei}else{cn}
+      let l=x.location();let n=counter(page).at(l).first();let word=if x.level==1{hei}else{cn}
       block(width:100%,below:8pt,link(l,[
         #h((x.level - 1)*12pt)#text-at(title-print(x),f:word)#h(.5em)#box(width:1fr,repeat[.])#h(.5em)
         #text-at(numbering(if l.page() < main{"I"}else{"1"},n),f:latin)
       ]))
     }
   }
-  let fi=figure.where(kind:image)
-  let ta=figure.where(kind:table)
-  let front-last=<thu-front-last>
+  let fi=figure.where(kind:image); let ta=figure.where(kind:table); let front-last=<thu-front-last>
   set page(..bm,header:running(<thu-front>,last:front-last),header-ascent:8mm,footer:folio("I",last:front-last),footer-descent:8mm,numbering:none)
   counter(page).update(1);[#metadata(none)<thu-front>]
   let abstracts(x,k,l,en:false)={
@@ -211,17 +208,14 @@
     }
     f
   }
-  set math.equation(number-align:right)
-  show math.equation.where(block:true):set block(above:6pt,below:6pt)
-  let notes=counter(footnote)
-  let mark(n,pn)={
+  set math.equation(number-align:right); show math.equation.where(block:true):set block(above:6pt,below:6pt)
+  let notes=counter(footnote); let mark(n,pn)={
     let a=query(footnote)
     if n>0 and n<=a.len(){
       numbering("①",a.slice(0,n).filter(f=>f.location().page()==pn).len())
     }else{numbering("①",n)}
   }
-  set footnote(numbering:n=>context mark(n,here().page()))
-  set footnote.entry(indent:0pt)
+  set footnote(numbering:n=>context mark(n,here().page())); set footnote.entry(indent:0pt)
   show footnote.entry:x=>context{
     let l=x.note.location()
     block(width:100%,breakable:false,{
@@ -245,8 +239,10 @@
       set math.equation(supplement:[式],numbering:n=>[(#num(n,formula:true))])
       xs.join()
     }}
+    let nodes=src.at("children",default:(src,)); let top(x)=x.func()==heading and x.at("depth",default:1)==1 and x.at("outlined",default:true)
+    if ap{let k=nodes.position(top);if k==none{nodes=(heading(level:1)[],)+nodes}else if k>0{let a=nodes.slice(0,k);let mark=a.enumerate().filter(((_,x))=>repr(x.func())=="context").map(x=>x.first()).last(default:none);let anchor=if mark!=none{(a.at(mark),)}else{()};let intro=if mark!=none{a.slice(0,mark)+a.slice(mark+1)}else{a};nodes=anchor+(nodes.at(k),)+intro+nodes.slice(k+1)}}
     let xs=()
-    for x in src.at("children",default:(src,)){
+    for x in nodes{
       if x.func()==heading and x.at("depth",default:1)==1 and x.at("outlined",default:true){
         render(xs);xs=();br()
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
@@ -260,13 +256,14 @@
     br();sec([参考文献])
     set text(size:10.5pt,top-edge:1em,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt,justify:false)
+    slots.at("bib_manual", default: none)
     for e in slots.bib_entries{
       block(width:100%,breakable:false,above:3pt,below:5.5pt,{
         if e.target!=none{[#metadata(none)#label(e.target)]}
         if e.label==none{e.body}else{grid(columns:(auto,1fr),column-gutter:10.5pt,e.label,e.body)}
       })
     }
-  }
+  }else if slots.at("bibliography",default:none) not in (none,[]){br();sec([参考文献]);set text(size:10.5pt,top-edge:1em,bottom-edge:0pt);set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt,justify:false);slots.bibliography}
   if s("appendix")!=[]{
     br();[#metadata(none)<thu-appendix-start>]
     chapters(s("appendix"),ap:true)

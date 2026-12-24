@@ -46,9 +46,10 @@
   if part!=[]{heading(numbering:none,label);part}
  }
  s("body")
- if s("bib_entries")!=[] and s("bib_entries").len() > 0{
+ if slots.at("bibliography",default:none) not in (none,[],[ ]){
   heading(numbering:none,[参考文献])
-  oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:12pt,entry-spacing:12pt)
+  slots.at("bib_manual", default: none)
+  if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:12pt,entry-spacing:12pt)}
  }
  let ap=s("appendix")
  let private-material=if blind{[]}else{s("identity-materials")}

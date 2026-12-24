@@ -9,13 +9,7 @@
   let ns=if anonymous{()}else{meta.authors.map(a=>a.name)}
   let author=ns.join("、")
   let human=true
-  let chapter(..xs)={
-    let levels=xs.pos()
-    if levels.len()==1{
-      if human{[第 #levels.first() 章]}else{[第#numbering("一",levels.first())章]}
-    }else if human{numbering("1.1",..levels)}
-    else{numbering(if levels.len()==2{"1"}else{"1.1"},..levels.slice(1))}
-  }
+  let chapter(..xs)={let levels=xs.pos();if levels.len()==1{[第 #levels.first() 章]}else{numbering("1.1",..levels)}}
   let root(x)=x.func()==heading and x.depth==1
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
   let split-caption(c)={
@@ -35,14 +29,14 @@
   })
   let leaf(c)=page(..sheet,header:none,footer:none,numbering:none,{set par(spacing:0pt);c})
   let stamp(loc)={
-    let start=query(<njau-body>).at(0,default:none)
-    let front=query(<njau-abstract>).at(0,default:none)
+    let start=query(<njau-body>).at(0,default:none);let front=query(<njau-abstract>).at(0,default:none)
     if start!=none and loc.page()>=start.location().page(){"1"}
     else if front!=none and loc.page()>=front.location().page(){"I"}
     else{"i"}
   }
-  let folio=context align(if calc.odd(here().page()){right}else{left},
-    text(counter(page).display(stamp(here())),size:10.5pt,font:face))
+  let blank(pg)=query(<njau-before>).zip(query(<njau-after>)).any(((a,b))=>a.location().page() < pg and pg < b.location().page())
+  let folio=context if not blank(here().page()){align(if calc.odd(here().page()){right}else{left},
+    text(counter(page).display(stamp(here())),size:10.5pt,font:face))}
   show:oni-academic-defaults
   set document(title:meta.title,author:ns)
   set text(font:face,size:12pt,top-edge:1em,bottom-edge:0pt)
@@ -127,20 +121,19 @@
     set par(first-line-indent:0pt,leading:5pt,spacing:0pt,justify:false)
     align(if l==1{center}else{left},block(above:6pt,below:8pt,sticky:true,it))
   }
-  let new()=pagebreak(weak:true)
-  let recto()=pagebreak(weak:true,to:"odd")
+  let new()=pagebreak(weak:true);let recto()={ [#metadata(none)<njau-before>];pagebreak(weak:true,to:"odd");[#metadata(none)<njau-after>] }
   let title(t,c,listed:true)={new();heading(t,numbering:none,outlined:listed);c}
   let kw(tag,x,sep,f,gap)=if x.len()>0{
     v(gap);block({set par(first-line-indent:0pt,justify:false);text(tag,font:f,size:14pt,weight:"bold");x.join(sep)})
   }
   let body=nodes(slots.body)
-  let header=context {
+  let header=context if not blank(here().page()) {
     set par(spacing:0pt)
-    let hs=query(heading.where(level:1))
-    let a=query(<njau-appendices>).at(0,default:none)
+    let hs=query(heading.where(level:1));let a=query(<njau-appendices>).at(0,default:none)
     let recent=hs.filter(x=>x.location().page()<=here().page()).at(-1,default:none)
     let h=if a!=none and a.location().page()<=here().page() and (recent==none or recent.location().page() < a.location().page()){query(heading.where(level:2,numbering:none).after(a.location())).filter(x=>x.location().page()<=here().page()).at(-1,default:recent)}else{recent}
-    let lead=if h==none{[目录]}else if h.numbering==none{h.body}else{
+    let start=query(<njau-body>).first(default:none);let body-nohead=start!=none and here().page()>=start.location().page() and (h==none or h.location().page() < start.location().page())
+    let lead=if body-nohead{meta.title}else if h==none{[目录]}else if h.numbering==none{h.body}else{
       [#numbering(h.numbering,..counter(heading).at(h.location()))　#h.body]
     }
     cen(if calc.odd(here().page()){lead}else{meta.title},n:10.5pt);v(2pt);line(length:100%,stroke:.45pt)
@@ -168,7 +161,6 @@
         }
       },listed:false)}
     }
-    new()
   }
   if "abstract" in slots or "abstract-en" in slots or "symbols" in slots{
     recto();counter(page).update(1);[#metadata(none)<njau-abstract>]
@@ -214,7 +206,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,font:zh-sans,w:"bold")
+          block(above:0pt,below:0pt,inset:(bottom:6pt),cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,font:zh-sans,w:"bold"))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.2pt),..h.children,
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
@@ -237,17 +229,19 @@
     if j<=20{("①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters()).at(j - 1)}else{str(j)}
   })
   let series(xs,app:false)={
-    let i=0
-    for x in xs{
+    let i=0;let first=if app{xs.position(root)}else{none}
+    for (idx,x) in xs.enumerate(){
+      if first!=none and idx < first{continue}
       if root(x){
-        recto()
-        i+=1
+        recto();i+=1
         if not human or app{counter(math.equation).update(0)}
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)
         if app{
+          let prefix=if idx==first{xs.slice(0,idx)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           let h=heading([附录 #numbering("A",i)　#x.body],level:2,numbering:none)
-          let tag=x.at("label",default:none)
-          if tag==none{h}else{[#h#tag]}
+          let tag=x.at("label",default:none);if tag==none{h}else{[#h#tag]}
+          {set math.equation(numbering:k=>[（#numbering("A-1",i,k)）]);set figure(numbering:k=>numbering("A-1",i,k));prefix.join()}
         }else{x}
       }else{
         let j=calc.max(i,1)
@@ -276,7 +270,7 @@
     let content=if human{
       oni-bib-default(mode:"hanging",entries:ordered.enumerate().map(((i,e))=>(..e,label:[\[#(i + 1)\]])))
     }else{oni-bib-default(mode:"hanging",entries:ordered)}
-    recto();title([参考文献],render-bib(content,size:10.5pt,leading:9.5pt,entry-spacing:0pt))
+    recto();title([参考文献],render-bib(slots.at("bib_manual", default: none)+if ordered.len()>0{content}else{[]},size:10.5pt,leading:9.5pt,entry-spacing:0pt))
   }
   if "appendix" in slots{
     recto();[#metadata(none)<njau-appendices>];let xs=nodes(slots.appendix)

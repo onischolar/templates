@@ -1,5 +1,6 @@
+
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   let kind="grad"
   let grad=kind=="grad";let sce=kind=="sce";let ug=not grad
@@ -88,10 +89,16 @@
         [同时授权北京万方数据股份有限公司和中国学术期刊（光盘版）电子杂志社将本学位论文收录到《中国学位论文全文数据库》和《中国优秀博硕士学位论文全文数据库》中全文发表，并通过网络向社会公众提供信息服务，同意按“章程”规定享受相关权益。]
         v(12pt);txt([学位论文作者签名（手写）：　　　　　导师签名（手写）：#linebreak()签字日期：　　年　月　日　　　　　签字日期：　　年　月　日])
         v(12pt)
-        table(columns:(auto,1fr,auto,1fr,auto,1fr),inset:3pt,stroke:.4pt,
-          [论文题目],table.cell(colspan:5,ct),[姓名],name,[学号],p("student_id"),[论文级别],degree,
-          [院/系/所],p("department"),[专业],table.cell(colspan:3,g("major")),
-          [E_mail],table.cell(colspan:5,p("author_email")),[备注],table.cell(colspan:5,g("confidentiality")))
+        {
+          set par(first-line-indent:0pt,leading:3pt,spacing:0pt,justify:false)
+          let cell(c,span:1)=table.cell(colspan:span,align:left+top,c)
+          let tick(on)=box(width:9pt,height:9pt,stroke:.5pt,align(center,if on{text([√],size:9pt,fill:black)}))
+          let sid=p("student_id").clusters().chunks(6).map(x=>x.join()).join(sym.zws)
+          table(columns:(87fr,112fr,51fr,132fr,98fr,161fr),inset:3pt,stroke:.4pt,align:center+horizon,
+            [论文题目],cell(ct,span:5),[姓名],cell(name),[学号],cell(sid),[论文级别],cell([博士#tick(doc)　硕士#tick(not doc)]),
+            [院/系/所],cell(p("department"),span:2),[专业],cell(g("major"),span:2),
+            [E_mail],cell(p("author_email"),span:5),cell([备注：#g("confidentiality")],span:6))
+        }
         txt([□公开　□保密（向校学位办申请获批准为“保密”，　　 年　月后公开）],n:10.5pt)
       }else{
         v(10pt);txt([本学位论文属于：　保密□，在　年解密后适用本授权书。#linebreak()　　　　　　　　不保密□。#linebreak()（请在以上相应方框内打“√”）])
@@ -167,13 +174,15 @@
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
-  show figure.where(kind:table): f=>{
+  show figure.where(kind:table): f=>context{
+    let token=("ncu-table-start",f.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     set text(size:if grad{9pt/.85}else{12pt})
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){cen([续表],n:10.5pt)})
+        let repeat=table.cell(colspan:n,inset:0pt,context{let anchor=query(metadata).find(x=>x.value==token);if anchor!=none and here().page()>anchor.location().page(){cen([续表],n:10.5pt);v(4pt)}})
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
@@ -193,7 +202,12 @@
   let reset()={counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
   let series(items,app:false)={
     let n=0
-    for x in items{
+    let k=if app{items.position(root)}else{none}
+    let prefix=if k!=none and k>0{items.slice(0,k)}else{()}
+    let anchor=prefix.last(default:none)
+    let anchored=anchor!=none and anchor.func()==(context {}).func()
+    if anchored{anchor}
+    for x in (if k!=none{items.slice(k)}else{items}){
       if root(x){
         if n>0 or app{new()}
         reset();n+=1
@@ -203,6 +217,7 @@
           let l=x.at("label",default:none)
           if l==none{h}else{[#h#l]}
           counter(heading).update((n,0))
+          if n==1{for q in (if anchored{prefix.slice(0,-1)}else{prefix}){set figure(numbering:k=>numbering("A1",1,k));set math.equation(numbering:k=>[（#numbering("A1",1,k)）]);q}}
         }else{
           [#metadata([#chapter(n)#h(.5em)#x.body])<ncu-head>]
           x
@@ -224,13 +239,14 @@
     },key:[致谢])
   }
   if grad{thanks()}
-  if slots.bib_entries.len()>0{section(h-bib,{
+  if slots.bibliography not in (none,[]){section(h-bib,{
     set text(font:face,size:if grad{10.5pt}else{12pt})
-    oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:if grad{2em}else{1.5em},leading:if grad{5.5pt}else{12pt*.35},entry-spacing:0pt)
+    render-bib(slots.at("bib_manual", default: none),leading:if grad{5.5pt}else{12pt*.35},entry-spacing:0pt,hanging-indent:if grad{2em}else{1.5em})
+    if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries,mode:"hanging",hanging-indent:if grad{2em}else{1.5em},leading:if grad{5.5pt}else{12pt*.35},entry-spacing:0pt)}
   })}
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    series(if xs.any(root){xs}else{(heading([]),)+xs},app:true)
+    series(if xs.any(root){xs}else{(heading(depth:1,[]),)+xs},app:true)
   }
   if ug{thanks()}
   if grad and not blind and "publications" in slots{section([攻读学位期间的研究成果],{

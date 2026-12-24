@@ -1,7 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
- show figure.where(kind:image): it=>context {let step=text.size + par.leading; if it.placement==none {block(above:step,below:step,breakable:false,it)}
- else {set place(clearance:calc.max(step.to-absolute(),place.clearance.to-absolute()));it}}
+ show figure.where(kind:image): set block(above:15.6pt,below:15.6pt)
+  show figure.where(kind:image): set place(clearance:15.6pt)
  show:oni-academic-defaults
  let a=if meta.is_blind{()}else{meta.authors}
  let f(k)=meta.at(k,default:none)
@@ -21,8 +21,7 @@
  let us=raw.map(x=>x.name).filter(p).dedup()
  let n(u)=str(us.position(x=>x==u)+1)
  let tr(u)={
-  let q=raw.find(x=>x.name==u and p(x.at("name_en",default:none)))
-  if q!=none{q.name_en}
+  let q=raw.find(x=>x.name==u and p(x.at("name_en",default:none)));if q!=none{q.name_en}
  }
  let authors(en:false)={
   let xx=if en{a.filter(x=>p(x.at("name_en",default:none)))}else{a}
@@ -31,9 +30,7 @@
   let face=if en{latin-serif}else{zh-sans}
   if xx.len()>0{
    let names=xx.map(x=>{
-    let nums=exact(x).filter(u=>u in shown)
-    let indices=nums.map(n)
-    let mark=indices.join(",")
+    let mark=exact(x).filter(u=>u in shown).map(n).join(",")
     [#if en{x.name_en}else{x.name}#if p(mark){super(mark)}]
    }).join(if en{", "}else{"，"})
    lline(names,10.5pt,face,above:4pt,below:7pt)
@@ -43,15 +40,14 @@
    lline([( #group )],9pt,if en{latin-serif}else{font},below:9pt)
   }
  }
- let ecaps=(:)
- if p(f("captions_en")){
-  for ln in f("captions_en").split("\n"){
-   let q=ln.split("=")
-   if q.len()>1 and p(q.first()){ecaps.insert(q.first(),q.slice(1).join("="))}
-  }
+ let key-lines(key)={
+  let pairs=if p(f(key)){f(key).split("\n").map(ln=>ln.split("="))}else{()}
+  pairs.filter(v=>v.len()>1 and p(v.first())).fold((:),(out,v)=>{out.insert(v.first(),v.slice(1).join("="));out})
  }
+ let ecaps=key-lines("captions_en")
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(paper:"a4",margin:(x:59.55pt,y:72pt),header:none,footer:none,numbering:none)
+ set columns(gutter:21.2pt)
+ set page(columns:2,paper:"a4",margin:(x:59.55pt,y:72pt),header:none,footer:none,numbering:none)
  set text(font:font,size:z,top-edge:z,bottom-edge:0pt,lang:"zh")
  set par(first-line-indent:(amount:21pt,all:true),leading:g,spacing:g,justify:true)
  let hs=(counter("epc-h1"),counter("epc-h2"),counter("epc-h3"),counter("epc-h4"))
@@ -113,6 +109,7 @@
   let vals=keys.map(f)
   if vals.all(p){range(4).map(i=>labels.at(i)+text(vals.at(i))).join(if en{[ ]}else{[]})}
  }
+ place(top,scope:"parent",float:true,clearance:7pt,{
  if not meta.is_blind{
   field([基金项目：],f("funding"),spacing:20.7pt)
   field([Funding: ],f("funding_en"),en:true,spacing:20.7pt)
@@ -132,25 +129,20 @@
   field([ABSTRACT: ],if p(ae){ae}else{s("abstract-en")},en:true)
   if meta.keywords_en_list.len()>0{field([KEYWORDS: ],meta.keywords_en_list.join("; "),en:true)}
  }
- v(7pt)
- let rr=(:)
- if p(f("translated_refs")){
-  for ln in f("translated_refs").split("\n"){
-   let v=ln.split("=")
-   if v.len()>1 and p(v.first()){rr.insert(v.first(),v.slice(1).join("="))}
-  }
- }
- columns(2,gutter:21.2pt,{
+ })
+ let rr=key-lines("translated_refs")
+ {
   s("body")
   if not meta.is_blind{
    field([致谢：],s("acknowledgements"))
    field([作者贡献：],f("contributions"))
   }
-  if slots.bib_entries.len()>0{
+  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
    lline([参考文献],10.5pt,zh-sans,above:7pt,below:5pt,weight:"bold")
    {
     set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:4.8pt,spacing:4.8pt,justify:false)
+    slots.at("bib_manual",default:none)
     for e in slots.bib_entries{
      let tr=if e.lang=="zh" and e.key!=""{rr.at(e.key,default:none)}
      block(width:100%,below:4.8pt,{
@@ -185,25 +177,15 @@
    let seq=s("appendix")
    let atoms=if seq.has("children"){seq.children}else{(seq,)}
    let is-title(el)=el!=none and el.func()==heading and el.at("depth",default:1)==1
-   let meaningful(el)={
-    let kind=repr(el.func())
-    if kind=="sequence"{el.children.any(meaningful)}
-    else if kind=="text"{el.text.match(regex("\\S"))!=none}
-    else{kind not in ("space","parbreak","context")}
-   }
-   let ix=1
-   let chunk=()
-   let title=none
-   let anchor=[]
-   let later=[]
+   let ix=1; let chunk=(); let title=none
+   let anchor=[]; let later=[]
    for (j,el) in atoms.enumerate(){
     if is-title(el){
-     if chunk.any(meaningful) or p(title){
+     if p(title){
       display-app(ix,anchor,title,chunk.join())
-      ix+=1
-      anchor=later
-     }else{anchor=chunk.join()+later}
-     chunk=()
+      ix+=1; chunk=()
+     }
+     anchor=later
      later=[]
      title=el
     }else if is-title(atoms.at(j+1,default:none)) and repr(el.func())=="context"{
@@ -214,5 +196,5 @@
    }
    if chunk.len()>0 or p(title){display-app(ix,anchor,title,chunk.join())}
   }
- })
+ }
 }

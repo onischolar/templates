@@ -1,0 +1,111 @@
+{
+  "id": "pratacultural-science-cn-submission",
+  "name": {
+    "zh": "《草业科学》投稿稿",
+    "en": "Pratacultural Science Submission"
+  },
+  "description": {
+    "zh": "适用于《草业科学》中文研究论文和综述投稿。",
+    "en": "For Chinese-language research articles and reviews submitted to Pratacultural Science."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%94%9F%E6%80%81%E5%AD%A6%E6%8A%A5/%E7%94%9F%E6%80%81%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《草业科学》官方论文撰写要求",
+    "url": "https://www.integrativebiology.ac.cn/cykx/CN/column/column373.shtml"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写实际中图分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "真实项目名称及编号；匿名稿隐藏。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、简要身份和电子邮箱；匿名稿隐藏。"
+    },
+    "reference_text": {
+      "type": "string",
+      "label": {
+        "zh": "中文文献英文对照",
+        "en": "English reference translations"
+      },
+      "description": "每行“引文键｜对应英文著录”，仅填写真实英文对照；自动补语言说明。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名及电子邮箱，匿名稿隐藏。"
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名审稿",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "外审双盲；具名稿显示身份与基金。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

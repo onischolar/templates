@@ -154,10 +154,10 @@
       let hd=it.children.at(0,default:none)
       if hd!=none and hd.func()==table.header and not it.children.any(x=>x.func()==table.hline){
         let cols=hd.children.len()
-        let continued=table.cell(colspan:cols,inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none and fg.numbering!=none{
+        let continued=table.cell(colspan:cols,inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none and fg.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           let n=numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))
           centered([#choose([续表],[Table]) #n #h(.5em)#fg.caption.body#if en{[ (continued)]}],n:10.5pt,font:f,weight:"regular")
-        })
+        })})
         table(columns:(1fr,)*cols,table.header(continued,table.hline(stroke:1.5pt),..hd.children,table.hline(stroke:1pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
       }else{it}
     }
@@ -183,7 +183,7 @@
       numbered(body.slice(j,idx.at(i+1,default:body.len())),str(i+1))
     }
   }
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.at("bibliography",default:none) not in (none,[]){
     section(choose([参考文献],[References]),render-bib(slots.bibliography,size:12pt,leading:3.6pt,entry-spacing:3.6pt,hanging-indent:6mm))
   }
   if "appendix" in slots{
@@ -192,9 +192,20 @@
     let title(a,c)=[#choose([附录],[Appendix ])#a#h(.8em)#c]
     if jj.len()==0{section(title("A",[]),numbered(seq,"A"))}
     else{
+      let anchor(j)={
+        let k=seq.slice(0,j).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+        if k!=none and seq.at(k).func()==(context []).func(){k}else{j}
+      }
       for (i,j) in jj.enumerate(){
         let a=numbering("A",i+1)
-        section(title(a,seq.at(j).body),numbered(seq.slice(j+1,jj.at(i+1,default:seq.len())),a))
+        let at=anchor(j)
+        let end=if i + 1 < jj.len() {anchor(jj.at(i+1))}else{seq.len()}
+        let payload=seq.slice(j+1,end)
+        if i==0{payload=seq.slice(0,at)+payload}
+        next()
+        seq.slice(at,j).join()
+        h1(title(a,seq.at(j).body))
+        numbered(payload,a)
       }
     }
   }

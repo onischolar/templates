@@ -1,0 +1,87 @@
+{
+  "id": "thompson-rivers-masters-thesis",
+  "name": {
+    "zh": "汤姆森河大学硕士学位论文",
+    "en": "Thompson Rivers University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于汤姆森河大学的硕士学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for master’s theses at Thompson Rivers University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Thompson Rivers University current Thesis Style Guide and official Appendix A samples",
+    "url": "https://www.tru.ca/research/graduate-studies/resources-for-graduate-students/thesis-style-guide.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "nomenclature",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "",
+      "description": "Enter the complete approved master’s degree title, including program if part of the degree.",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "完成月份",
+        "en": "Completion month"
+      },
+      "default": "",
+      "description": "Enter the month of completion shown on the title page.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "完成年份",
+        "en": "Completion year"
+      },
+      "default": "",
+      "description": "Enter the four-digit year.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "default": "",
+      "description": "Enter the full names of the committee members, one per line."
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "主题",
+        "en": "Subject"
+      },
+      "default": "",
+      "description": "Enter a brief PDF metadata subject."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "committee"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

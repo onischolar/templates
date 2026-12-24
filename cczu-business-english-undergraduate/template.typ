@@ -144,18 +144,26 @@
     }
     block(below:10pt,f)
   }
-  let chart(f)={
-    show table:t=>{
-      let row=t.children.at(0,default:none)
-      if row!=none and row.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        let r=table.cell(colspan:row.children.len(),inset:0pt,context if here().page() > f.location().page() and f.caption!=none{
-          cen([Table #number(ts,counter(ts).at(f.location()).first()) #f.caption.body (continued)],n:10.5pt,f:face,w:"regular")
+  let chart(f)=context{
+    let t=f.body.fields().at("children",default:(f.body,)).first()
+    let hd=t.fields().at("children",default:()).first(default:none)
+    if hd==none or hd.func()!=table.header or t.children.any(x=>x.func()==table.hline){f}else{
+      let cols=t.columns.len();let width=160mm;let rows=1+calc.ceil((t.children.len()-1)/cols)
+      set table(stroke:(_,y)=>(bottom:if y==0{.6pt}else if y==rows - 1{1.5pt}else{none}))
+      let idx=query(ts).position(g=>g.location()==f.location());let mark=label("cczu-table-first-"+str(if idx==none{0}else{idx}))
+      show figure.caption: cap=>[#metadata(none)#mark#cap]
+      show table.cell: cell=>context{
+        let header-row=cell.y==0;let loc=query(mark).at(0,default:none);let first-page=if loc==none{f.location().page()}else{loc.location().page()}
+        let continued=header-row and here().page()>first-page and f.caption!=none and f.numbering!=none
+        let caption=if continued{block(width:width,above:0pt,below:0pt,cen([Table #number(ts,counter(ts).at(f.location()).first()) #f.caption.body (continued)],n:10.5pt,f:face,w:"regular"))}else{[]}
+        let gap=if continued{measure(caption,width:width).height+8pt}else{0pt}
+        block(width:width/cols,above:0pt,below:0pt,{
+          if header-row and cell.x==0{if continued{place(top+left,pdf.artifact(caption))};place(top+left,dy:gap - 3pt,line(length:width,stroke:1.5pt))}
+          if continued{v(gap,weak:false)};cell
         })
-        table(columns:t.columns,table.header(r,table.hline(stroke:1.5pt),..row.children,table.hline(stroke:.6pt)),
-          ..t.children.slice(1),table.hline(stroke:1.5pt))
-      }else{t}
+      }
+      f
     }
-    f
   }
   show figure.where(kind:table):f=>{
     if f.caption==none or f.body.func()!=[].func(){chart(f)}
@@ -176,7 +184,7 @@
   set math.equation(numbering:n=>[(#number(es,n))],number-align:right)
   show footnote.entry:set par(leading:0pt)
   show footnote.entry:set text(font:face,size:9pt)
-  set footnote(numbering:n=>context{
+  set footnote(numbering:n=>{
     let all=query(footnote)
     let current=all.at(n - 1,default:none)
     let i=if current==none{n}else{all.slice(0,calc.min(n,all.len())).filter(x=>x.location().page()==current.location().page()).len()}
@@ -201,7 +209,10 @@
           cen(pre(k));cen(k.body,n:14pt)
         }
       }
-      a
+      let xs=kids(a);let k=xs.position(x=>x.func()==heading and x.depth==1)
+      let prefix=xs.slice(0,k);let mark=prefix.enumerate().filter(((_,x))=>x.func()==(context []).func()).map(x=>x.first()).last(default:none)
+      let anchor=if mark==none{()}else{(prefix.at(mark),)};let intro=if mark==none{prefix}else{prefix.slice(0,mark)+prefix.slice(mark+1)}
+      (anchor+(xs.at(k),)+intro+xs.slice(k+1)).join()
     }
   }
   [#metadata(none)<cczu-end>]

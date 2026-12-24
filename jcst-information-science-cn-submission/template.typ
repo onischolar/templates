@@ -44,7 +44,7 @@
     let key=if en{"name_en"}else{"name"}
     let aff=if en{"affiliation_en"}else{"affiliation"}
     let who=authors.filter(a=>a.at(key,default:"")!="")
-    let addresses=who.map(a=>a.at(aff,default:"")).filter(u=>u!="").dedup()
+    let addresses=who.map(a=>a.at("affiliation_list",default:()).map(u=>if en{let n=u.at("name_en",default:"");if n in (none,""){u.name}else{n}}else{u.name})).flatten().dedup()
     if who.len()>0{
       centered(who.map(a=>a.at(key)).join(if en{", "}else{"　"}),size:if en{11pt}else{14pt},font:if en{latin-serif}else{kai})
     }

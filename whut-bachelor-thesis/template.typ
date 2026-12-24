@@ -9,7 +9,7 @@
   let sans=zh-sans+latin-sans
   let sheet=(paper:"a4",margin:(left:25mm,right:20mm,top:25mm,bottom:20mm))
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}
-  let top-heading(x)=x.func()==heading and x.depth==1
+  let top-heading(x)=x.func()==heading and {let lv=x.fields().at("level",default:auto);if lv==auto{x.fields().at("depth",default:1)==1}else{lv==1}}
   let body=nodes(slots.body)
   let new()=pagebreak(weak:true)
   let cen(c,size:18pt,font:sans,weight:"regular")=align(center,block({
@@ -117,7 +117,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let continued=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],size:12pt,font:face)
+          block(above:0pt,below:0pt,inset:(bottom:6pt),cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location())) #f.caption.body（续）],size:12pt,font:face))
         })
         table(columns:(1fr,)*n,table.header(continued,table.hline(stroke:1pt),..h.children,table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1pt))
@@ -128,15 +128,20 @@
   set math.equation(supplement:[式],number-align:right)
   let chapters(items,appendix:false)={
     let i=0
-    for x in items{
+    let first=if appendix{items.position(top-heading)}else{none}
+    for (idx,x) in items.enumerate(){
+      if first!=none and idx < first{continue}
       if top-heading(x){
         new();i+=1
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
         if appendix{
+          let prefix=if idx==first{items.slice(0,idx)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           let h=heading([附录 #numbering("A",i)#h(.5em)#x.body],numbering:none)
           let a=x.at("label",default:none)
           if a==none{h}else{[#h#a]}
           counter(heading).update((i,0))
+          {let k=numbering("A",i);set figure(numbering:m=>k+str(m));set math.equation(numbering:m=>"（"+k+str(m)+"）");prefix.join()}
         }else{x}
       }else{
         let n=calc.max(1,i)

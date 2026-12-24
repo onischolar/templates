@@ -90,7 +90,8 @@
   }
   let running(fixed: none) = context {
     let p = here().page()
-    let roots = query(heading.where(level: 1, outlined: true)).filter(h => h.location().page() <= p)
+    let start=query(<fudan-fit-body-start>).first(default:none)
+    let roots = query(heading.where(level: 1, outlined: true)).filter(h => h.location().page() <= p and (start==none or h.location().page()>=start.location().page()))
     let txt = if fixed != none { fixed } else if roots.len() > 0 {
       let h = roots.last()
       if h.numbering == none { h.body }
@@ -102,10 +103,12 @@
   set page(paper: "a4", margin: margins, header: running(fixed: [目录]), footer: footer("I"),
     header-ascent: 0.05cm, footer-descent: 0.8cm)
   counter(page).update(1)
-  heading(numbering: none)[目　录]
-  show outline.entry: set par(first-line-indent: 0pt)
-  show outline.entry: set text(font: zh-serif, size: 12pt)
-  outline(title: none, depth: 3, indent: 1em)
+  context if query(heading.where(outlined:true)).len()>0 {
+    heading(numbering:none,outlined:false)[目　录]
+    show outline.entry: set par(first-line-indent:0pt)
+    show outline.entry: set text(font:zh-serif,size:12pt)
+    outline(title:none,depth:3,indent:1em)
+  }
   if "abstract" in slots {
     pagebreak(weak: true)
     set page(header: running(fixed: [摘要]))
@@ -126,10 +129,11 @@
   }
   if "symbols" in slots { section([符号与缩略语], slots.symbols) }
 
-  pagebreak(weak: true, to: "odd")
+  pagebreak(weak: true)
   set page(header: running(), footer: footer("1"))
   counter(page).update(1)
   counter(heading).update(0)
+  [#metadata(none)<fudan-fit-body-start>]
   let content(doc, appendix: false) = {
     set heading(numbering: (..v) => {
       let ns = v.pos()
@@ -148,16 +152,21 @@
     }
     for node in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
       if node.func() == heading and node.at("depth", default: 1) == 1 and node.at("outlined", default: true) {
-        render(pending, ch)
+        let first-appendix = appendix and ch == 0
+        let prefix = if first-appendix {pending} else {()}
+        if not first-appendix{render(pending,ch)}
         pending = ()
         ch += 1
         pagebreak(weak: true)
         counter(figure.where(kind: image)).update(0)
         counter(figure.where(kind: table)).update(0)
         counter(math.equation).update(0)
+        if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
         node
+        if prefix.len()>0{render(prefix,ch)}
       } else { pending.push(node) }
     }
+    if appendix and ch==0{pagebreak(weak:true);counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);heading(level:1)[];ch=1}
     render(pending, ch)
   }
   content(slots.body)

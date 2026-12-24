@@ -7,7 +7,7 @@
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let names = authors.map(a => a.name)
-  let split-aff(a) = a.affiliation.split("; ").filter(s => s != "")
+  let split-aff(a) = a.at("affiliation_list",default:()).map(u=>{let n=u.at("name",default:"");let x=authors.map(a=>a.at("affiliation_list",default:())).flatten().find(v=>v.at("name",default:"")==n and v.at("name_en",default:"") not in ("",none));if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
   let affs = authors.map(split-aff).flatten().dedup()
   let author-notes = authors.filter(a => a.at("note", default: "") != "")
   let cors = authors.filter(a => a.at("corresponding", default: false))

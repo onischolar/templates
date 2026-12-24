@@ -1,0 +1,241 @@
+{
+  "id": "jotmi-en-submission",
+  "name": {
+    "zh": "Journal of Technology Management & Innovation 投稿稿",
+    "en": "Journal of Technology Management & Innovation Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Technology Management & Innovation 的匿名英文投稿正文和独立署名页。",
+    "en": "Anonymous manuscript and separate title page for Journal of Technology Management & Innovation."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JOTMI Author Guidelines and official Word templates",
+    "url": "https://www.jotmi.org/index.php/GT/about/submissions"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出",
+        "en": "Output"
+      },
+      "default": "preview",
+      "options": [
+        "preview",
+        "manuscript",
+        "title-page"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "本地总览",
+          "en": "Local preview"
+        },
+        "manuscript": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "title-page": {
+          "zh": "署名页",
+          "en": "Title page"
+        }
+      },
+      "setup": true,
+      "description": "Local preview is not a submission file. Prepare files separately."
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "使用AI",
+        "en": "AI use"
+      },
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      },
+      "description": "Make an explicit declaration."
+    },
+    "author_emails": {
+      "type": "string",
+      "label": {
+        "zh": "机构邮箱",
+        "en": "Institutional emails"
+      },
+      "default": "",
+      "description": "Exact author name | institutional email, one per line."
+    },
+    "author_orcids": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "default": "",
+      "description": "Exact author name | ORCID, one per line."
+    },
+    "author_addresses": {
+      "type": "string",
+      "label": {
+        "zh": "邮寄地址",
+        "en": "Postal addresses"
+      },
+      "default": "",
+      "description": "Exact author name | postal address and ROR if applicable."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "default": "",
+      "description": ""
+    },
+    "correspondence_email": {
+      "type": "string",
+      "label": {
+        "zh": "通讯邮箱",
+        "en": "Correspondence email"
+      },
+      "default": "",
+      "description": ""
+    },
+    "credit": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "default": "",
+      "description": "Role | Author initials, one per line. Use the exact CRediT role labels."
+    },
+    "ai_tools": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具",
+        "en": "AI tools and versions"
+      },
+      "default": "",
+      "description": ""
+    },
+    "ai_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "使用目的",
+        "en": "Purpose"
+      },
+      "default": "",
+      "description": ""
+    },
+    "ai_tasks": {
+      "type": "string",
+      "label": {
+        "zh": "执行任务",
+        "en": "Tasks performed"
+      },
+      "default": "",
+      "description": ""
+    },
+    "ai_sections": {
+      "type": "string",
+      "label": {
+        "zh": "相关章节",
+        "en": "Sections affected"
+      },
+      "default": "",
+      "description": ""
+    },
+    "ai_oversight": {
+      "type": "string",
+      "label": {
+        "zh": "人工核验",
+        "en": "Human verification"
+      },
+      "default": "",
+      "description": ""
+    },
+    "ai_prohibited": {
+      "type": "string",
+      "label": {
+        "zh": "禁用事项",
+        "en": "Prohibited uses"
+      },
+      "default": "",
+      "description": "Complete the required confirmation truthfully."
+    },
+    "ai_narrative": {
+      "type": "string",
+      "label": {
+        "zh": "AI详述",
+        "en": "AI narrative"
+      },
+      "default": "",
+      "description": "Enter the actual 75–150 word AI narrative."
+    },
+    "ai_responsibility": {
+      "type": "string",
+      "label": {
+        "zh": "责任声明",
+        "en": "Responsibility statement"
+      },
+      "default": "",
+      "description": "Enter the actual authors' responsibility statement."
+    },
+    "ai_brief": {
+      "type": "string",
+      "label": {
+        "zh": "AI简述",
+        "en": "Brief AI disclosure"
+      },
+      "default": "",
+      "description": "Enter a non-identifying brief statement for the anonymous manuscript."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_emails",
+      "author_orcids",
+      "author_addresses",
+      "corresponding_author",
+      "correspondence_email",
+      "credit",
+      "ai_tools",
+      "ai_purpose",
+      "ai_tasks",
+      "ai_sections",
+      "ai_oversight",
+      "ai_prohibited",
+      "ai_narrative",
+      "ai_responsibility"
+    ],
+    "privateSlots": [
+      "biography"
+    ]
+  }
+}

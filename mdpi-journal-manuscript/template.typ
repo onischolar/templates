@@ -5,7 +5,8 @@
   show: oni-academic-defaults
   let names = if meta.is_blind { () } else { meta.authors.map(a => a.name) }
   let authors = if meta.is_blind { () } else { meta.authors }
-  let units = authors.map(a => a.at("affiliation", default: "")).filter(x => x != "").dedup()
+  let membership(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
+  let units = authors.map(membership).flatten().dedup()
   let contacts = authors.filter(a => a.at("corresponding", default: false) and a.at("email", default: "") != "")
   let value(k) = meta.at(k, default: "")
   let journal = value("journal_name")
@@ -48,8 +49,7 @@
     if authors.len() > 0 {
       v(7pt)
       text(size: 10pt, weight: "bold", authors.map(a => {
-        let aff = a.at("affiliation", default: "")
-        let markers = if aff == "" { [] } else { str(units.position(x => x == aff) + 1) }
+        let markers = if membership(a).len()==0{[]}else{membership(a).map(u=>str(units.position(x=>x==u)+1)).join(",")}
         let suffix = if a.at("corresponding", default: false) { if markers == [] { text("*") } else { text(",*") } } else { [] }
         [#a.name#super([#markers#suffix])]
       }).join([, ]))
@@ -82,7 +82,7 @@
       set par.line(numbering: none)
       v(12pt)
       for (i, unit) in units.enumerate() {
-        let email-list = authors.filter(a => a.at("affiliation", default: "") == unit and a.at("email", default: "") != "").map(a => a.email).dedup()
+        let email-list = authors.filter(a => unit in membership(a) and a.at("email", default: "") != "").map(a => a.email).dedup()
         grid(columns: (14pt, 1fr), super(str(i + 1)), [#unit#if email-list.len() > 0 [; #email-list.join("; ")]])
       }
       for a in contacts {

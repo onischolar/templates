@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -65,7 +65,7 @@
    [#metadata(it.body)#nt]
    context {
     let p=query(nt).map(n=>n.value).dedup().position(n=>n==it.body)
-    if p!=none{super([#if slots.bib_entries.len()>0{[注]}#(p+1)])}
+    if p!=none{super([#if (slots.at("bibliography",default:none) not in (none,[],[ ])){[注]}#(p+1)])}
    }
   }
   slots.body
@@ -75,12 +75,12 @@
   set par(leading:5pt,spacing:5pt,justify:false,first-line-indent:0pt)
   context {
    let notes=query(nt).map(n=>n.value).dedup()
-   if notes.len()>0 or slots.bib_entries.len()>0{
+   if notes.len()>0 or (slots.at("bibliography",default:none) not in (none,[],[ ])){
     section[注释]
     for (i,n) in notes.enumerate(){
-     block(above:3pt,below:3pt,[#if slots.bib_entries.len()>0{[注]}#("["+str(i+1)+"] ")#n])
+     block(above:3pt,below:3pt,[#if (slots.at("bibliography",default:none) not in (none,[],[ ])){[注]}#("["+str(i+1)+"] ")#n])
     }
-    if slots.bib_entries.len()>0{render-bib(slots.bibliography)}
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])){render-bib(slots.bibliography)}
    }
   }
   if named{

@@ -1,10 +1,11 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      set block(above: step, below: step);it
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -44,7 +45,7 @@
    #pad(top:10.1pt,x:5.4pt)[
     #block(above:0pt,below:0pt,sticky:true,text(tracking:1.6pt,tx([开题答辩记录（教师提问与学生回答情况）])))
     #slots.body
-    #if slots.bib_entries.len()>0 {block(sticky:true,[参考文献]);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)}
+    #if (slots.at("bibliography",default:none) not in (none,[],[ ])) {block(sticky:true,[参考文献]);({render-bib((slots.at("bib_manual", default: none)), leading:3.6pt, entry-spacing:3.6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)}})}
     #if "appendix" in slots {slots.appendix}
    ]
    #v(1fr)

@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -89,9 +90,9 @@
    txt([根据《常州大学本科生创新实践成果替代毕业论文（设计）管理办法（试行）》第 #"______" 条第 #"______" 款；或《药学院 生物与食品工程学院本科生创新创业成果替代毕业设计（论文）实施办法（试行）》第 #"______" 条第 #"______" 款。#linebreak()具体条件：#"______"；见刊/获奖/授权/结题/落地采纳：#"______"；级别：#"______"；质量与水平：#"______"。])
   }
   if slots.body!=[] {parbreak();slots.body}
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
    block(sticky:true,txt([参考文献],b:true))
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)
+   ({render-bib(slots.at("bib_manual",default:none), leading:5pt, entry-spacing:5pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)}})
   }
   if "appendix" in slots {slots.appendix}
  }

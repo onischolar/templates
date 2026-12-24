@@ -5,7 +5,7 @@
   show figure.where(kind: image): it => context {
     let step = 18pt
     if it.placement == none {
-      block(above: step, below: 12pt, breakable: false, it)
+      block(above: step, below: 12pt, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -134,9 +134,9 @@
       block(width:100%,record)
     }
   }
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     heading[References]
     set text(size:9pt,top-edge:9pt)
-    oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.8pt,entry-spacing:4pt)
+    {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.8pt,entry-spacing:4pt)}}
   }
 }

@@ -1,0 +1,198 @@
+{
+  "id": "unb-graduate-thesis",
+  "name": {
+    "zh": "新不伦瑞克大学硕博学位论文",
+    "en": "University of New Brunswick Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于新不伦瑞克大学硕士及博士学位论文。",
+    "en": "For master’s and doctoral manuscripts at University of New Brunswick."
+  },
+  "params": {
+    "work": {
+      "type": "string",
+      "label": {
+        "zh": "文种",
+        "en": "Work type"
+      },
+      "options": [
+        "thesis",
+        "dissertation",
+        "report"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        },
+        "report": {
+          "zh": "硕士报告",
+          "en": "Master’s report"
+        }
+      },
+      "default": "thesis",
+      "setup": true
+    },
+    "folio-alignment": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page numbers"
+      },
+      "options": [
+        "center",
+        "right"
+      ],
+      "optionLabels": {
+        "center": {
+          "zh": "居中",
+          "en": "Centered"
+        },
+        "right": {
+          "zh": "居右",
+          "en": "Right"
+        }
+      },
+      "default": "center"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "submission-date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "setup": true
+    },
+    "graduation-year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Graduation year"
+      },
+      "setup": true
+    },
+    "previous-degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学历",
+        "en": "Prior degrees"
+      },
+      "description": "Enter one item per line."
+    },
+    "academic-unit": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Academic unit"
+      },
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter one item per line.",
+      "setup": true
+    },
+    "board-chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Board chair"
+      },
+      "description": "Enter one item per line.",
+      "setup": true
+    },
+    "examining-board": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Examining board"
+      },
+      "description": "Enter one item per line.",
+      "setup": true
+    },
+    "external-examiner": {
+      "type": "string",
+      "label": {
+        "zh": "校外评阅人",
+        "en": "External examiner"
+      },
+      "description": "Enter one item per line.",
+      "setup": true
+    },
+    "front-quote": {
+      "type": "string",
+      "label": {
+        "zh": "卷首引语",
+        "en": "Front quotation"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "symbols-title": {
+      "type": "string",
+      "label": {
+        "zh": "术语表标题",
+        "en": "Symbols title"
+      }
+    },
+    "bibliography-title": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献标题",
+        "en": "Bibliography heading"
+      }
+    }
+  },
+  "lang": "en-CA",
+  "category": "thesis",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of New Brunswick Graduate Thesis and Dissertation format guidelines",
+    "url": "https://www.unb.ca/gradstudies/current/resources/regulations-and-guidelines/thesis_preparation.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "previous-degrees",
+      "supervisors",
+      "board-chair",
+      "examining-board",
+      "external-examiner",
+      "dedication",
+      "front-quote"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

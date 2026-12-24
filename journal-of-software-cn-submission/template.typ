@@ -5,10 +5,12 @@
   let g(k)=meta.at(k,default:"")
   let p(k)=if b{""}else{g(k)}
   let authors=if b{()}else{meta.authors}
-  let units=authors.map(a=>a.affiliation).filter(x=>x!="").dedup()
+  let orgs=authors.map(a=>a.affiliation_list).flatten()
+  let units=orgs.map(u=>u.name).filter(x=>x!="").dedup()
+  let english-unit(u)={let a=orgs.find(x=>x.name==u and x.at("name_en",default:"")!="");if a==none{""}else{a.name_en}}
   let all-en=p("authors_en").split("\n")
   let homes-en=p("affiliations_en").split("\n")
-  let song=latin-serif+zh-serif;let hei=latin-serif+zh-sans
+  let song=latin-serif+zh-serif;let hei=zh-strong
   let font(c,size:9pt,face:song,weight:"regular")=text(c,size:size,font:face,weight:weight,top-edge:1em,bottom-edge:0pt)
   let row(c,size:9pt,face:song,lead:5pt,weight:"regular")=block(width:100%,{
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -17,16 +19,18 @@
   let names(en:false)=authors.enumerate().map(((i,a))=>{
     let name=if en{all-en.at(i,default:"")}else{a.name}
     if name!=""{
-      [#name#if a.affiliation!=""{super(str(units.position(x=>x==a.affiliation) + 1))}]
+      let idx=a.affiliation_list.map(u=>units.position(x=>x==u.name)).filter(x=>x!=none).map(x=>str(x + 1)).dedup().join(",")
+      [#name#if idx!=""{super(idx)}]
     }else{[]}
   }).filter(x=>x!=[]).join([, #h(.5em)])
   let affiliations(en:false)={
     for (i,u) in units.enumerate(){
-      let label=if en{homes-en.at(i,default:"")}else{u}
+      let supplied=homes-en.at(i,default:"")
+      let label=if en{if supplied!=""{supplied}else{english-unit(u)}}else{u}
       if label!=""{row(super(str(i + 1)) + [(#label)],size:if en{7.5pt}else{8pt},face:if en{latin-serif}else{song},lead:4pt)}
     }
   }
-  let abstract(label,content,size:9pt,base:14.25pt,face:latin-serif+zh-kai)={
+  let abstract(label,content,size:9pt,base:14.25pt,face:zh-kai)={
     set text(font:face,size:size,top-edge:1em,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:base - size,spacing:base - size,justify:true)
     let tagged=font(label,size:size,face:if face==latin-serif{latin-serif}else{hei},weight:"bold")
@@ -35,7 +39,7 @@
   }
   let keyrow(label,keys,en:false)=if keys.len()>0{
     row([#font(label,size:if en{7.5pt}else{9pt},face:if en{latin-serif}else{hei},weight:"bold")#h(.85em)#keys.join("; ")],
-      size:if en{7.5pt}else{9pt},face:if en{latin-serif}else{latin-serif+zh-kai},lead:4pt)
+      size:if en{7.5pt}else{9pt},face:if en{latin-serif}else{zh-kai},lead:4pt)
   }
   let header= context {
     let n=counter(page).get().first()
@@ -65,7 +69,7 @@
   let project=p("funding")
   row([#meta.title#if project!=""{footnote([基金项目: #project],numbering:"*")}],size:14pt,face:hei,lead:5pt,weight:"bold")
   if authors.len()>0{
-    v(8pt);row(names(),size:12pt,face:latin-serif+zh-fangsong,lead:4pt)
+    v(8pt);row(names(),size:12pt,face:zh-fangsong,lead:4pt)
     v(8pt);affiliations()
     if p("corresponding_name")!="" or p("corresponding_email")!="" {
       row([通讯作者: #p("corresponding_name")#if p("corresponding_email")!=""{[, E-mail: #p("corresponding_email")]}],size:8pt,lead:4pt)
@@ -113,10 +117,11 @@
   let bib=slots.at("bib_entries",default:())
   let translations=g("reference_translation").split("\n").map(line=>line.split("｜")).filter(x=>x.len()==2)
   let pair(e)=translations.find(r=>r.first()==e.key)
-  if bib.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[]) {
     block(sticky:true,row([References:],size:9pt,face:latin-serif,weight:"bold"))
     {
       set text(size:8pt)
+      {set par(first-line-indent:0pt,leading:4pt,spacing:4pt);slots.at("bib_manual", default: none)}
       oni-bib-default(entries:bib.map(e=>{
         let t=pair(e)
         if e.lang=="zh" and t!=none{e.insert("body",text(t.last(),font:latin-serif))}

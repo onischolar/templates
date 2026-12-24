@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -7,7 +8,7 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let cn=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   let plain(c,fs:12pt,pitch:23.4pt,font:cn,weight:"regular",style:"normal",edge:left,hang:0pt)=if c not in ([],none,""){
     block(width:100%,{
       set text(font:font,size:fs,weight:weight,style:style,top-edge:1em,bottom-edge:0pt)
@@ -18,13 +19,8 @@
   let note(tag,k,en:false,private:false)=if m(k)!="" and (not private or not blind){
     plain([#strong(tag)#m(k)],font:if en{latin-serif}else{cn})
   }
-  let registry=meta.at("affiliations",default:())
-  let unit-names=registry.map(x=>x.name)
-  let split(s)=if s==""{()}else if s in unit-names{(s,)}else{
-    let first=unit-names.sorted(key:x=>-x.len()).find(x=>s.starts-with(x+", "))
-    if first==none{s.split(regex("[;；] *")).filter(x=>x!="")}else{(first,)+split(s.slice(first.len()+2))}
-  }
-  let units(a)=split(a.at("affiliation",default:""))
+  let registry=authors.map(a=>a.affiliation_list).flatten()
+  let units(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="")
   let us=authors.map(units).flatten().dedup()
   let bylines(en:false)=if authors.len()>0{
     let nn=if en{"name_en"}else{"name"}
@@ -41,12 +37,7 @@
     if nnames.len()>0{plain(nnames.join(if en{", "}else{"，"}),font:cn,edge:center)}
     for (i,u) in us.enumerate(){
       let provided=registry.find(x=>x.name==u and x.at("name_en",default:"")!="")
-      let txt=if not en{u}else if provided!=none{provided.name_en}else{
-        authors.map(a=>{
-          let ix=units(a).position(x=>x==u)
-          if ix==none{""}else{a.at("affiliation_en",default:"").split(regex("[;；] *")).at(ix,default:"")}
-        }).find(x=>x!="")
-      }
+      let txt=if not en{u}else if provided!=none{provided.name_en}else{""}
       if txt not in ("",none){plain([#(i+1). #txt],font:if en{latin-serif}else{cn},style:"normal")}
     }
   }
@@ -118,14 +109,16 @@
   let records(k,n)=m(k).split("
 ").map(x=>x.split("｜")).filter(x=>x.len()==2 and x.first()==str(n))
   let num(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
+  show figure.where(kind:image):set block(breakable:true)
   show figure.where(kind:image):f=>{
-    show figure.caption.where(position:bottom):c=>context {
+    show grid:g=>block(breakable:false,sticky:true,g)
+    show figure.caption.where(position:bottom):c=>context block(width:100%,breakable:true,{
       for r in records("figure_notes",num(f)){plain(r.last(),edge:center)}
-      show block.where(above:.35em):v=>if v.body.func()==align{v}else if not old{
+      show block.where(above:.35em):v=>if v.body.func()==align{v} else if not old{
         plain([Fig. #num(f) #v.body],edge:center)
       }
       c
-    }
+    })
     f
   }
   show figure.where(kind:table):f=>{
@@ -153,8 +146,9 @@
     note([生成式人工智能使用声明：],"aigc")
     note([利益冲突声明：],"conflict")
   }
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     block(sticky:true,plain([参考文献],weight:if old{"regular"}else{"bold"},edge:center))
+    render-bib(slots.at("bib_manual", default: none),leading:step - fs,entry-spacing:step - fs)
     oni-bib-default(entries:slots.bib_entries,leading:step - fs,entry-spacing:step - fs)
   }
 }

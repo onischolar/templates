@@ -9,8 +9,8 @@
   let a=ns.join("、")
   let face=latin-serif+zh-serif
   let hei=latin-sans+zh-sans
-  let kai=latin-serif+zh-kai
-  let fang=latin-serif+zh-fangsong
+  let kai=zh-kai
+  let fang=zh-fangsong
   let typ=if g("design")==true{"设计"}else{"论文"}
   let geo=(paper:"a4",margin:(top:25mm,bottom:25mm,left:25mm,right:20mm))
   let new()=pagebreak(weak:true)
@@ -122,9 +122,9 @@
       let hd=i.children.at(0,default:none)
       if hd==none or hd.func()!=table.header or i.children.any(x=>x.func()==table.hline){i}
       else{
-        let more=table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()>f.location().page(){
+        let more=table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()>f.location().page(){block(width:100%,inset:(bottom:5pt),{
           if f.numbering!=none{c([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt)}
-        })
+        })})
         table(columns:i.columns,inset:i.inset,align:i.align,table.header(more,table.hline(stroke:1pt),..hd.children,table.hline(stroke:.75pt)),
           ..i.children.slice(1),table.hline(stroke:1pt))
       }
@@ -143,10 +143,14 @@
       let sub=counter("scu-adult-appendix")
       let app(x)=if x.func()==heading and x.depth==1{sub.step();heading(context [附录 #sub.display("1")　#x.body],numbering:none)}
         else if x.func()==heading{heading(x.body,level:x.depth,outlined:false,numbering:none)}else{x}
-      new();xs.map(app).join()
+      let k=starts.first()
+      let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
+      let adjusted=xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1)
+      new();adjusted.map(app).join()
     }
   }
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:8pt,entry-spacing:8pt))}
+  if slots.at("bibliography",default:none) not in (none,[]){sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:8pt,entry-spacing:8pt))}
   if not b and "acknowledgements" in slots{sec([致谢],text(slots.acknowledgements,font:fang))}
   if not b and p("ai_pdf")!=""{new();oni-embed-pdf-pages(p("ai_pdf"))}
 }

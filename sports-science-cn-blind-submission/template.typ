@@ -7,7 +7,7 @@
   let has(k)=slots.at(k,default:[])!=[]
   let get(k)=meta.at(k,default:"")
   let split(v)=if v=="" or v==none{()}else{v.split(regex("\\s*[；;]\\s*")).filter(x=>x!="")}
-  let au(a,k)=split(a.at(k,default:""))
+  let au(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if k=="affiliation_en"{"name_en"}else{"name"},default:""))
   let serif=(..latin-serif,..zh-serif)
   let sans=(..latin-sans,..zh-sans)
   let kai=(..latin-serif,..zh-kai)
@@ -82,7 +82,7 @@
 
   slots.body
   if has("notes"){printed([注释],font:sans,weight:"bold",above:6pt,keep:true);slots.notes}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[],[ ]){
     printed([参考文献],font:sans,weight:"bold",above:8pt,below:4pt,keep:true)
     render-bib(slots.bibliography,size:10.5pt,leading:5pt,entry-spacing:5pt)
   }

@@ -111,9 +111,10 @@
   }
  }
  if present(slot("appendix")){H[附录];slot("appendix")}
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[],[ ]){
   H[参考文献：]
   set par(first-line-indent:0pt,hanging-indent:0pt)
+  {set par(first-line-indent:0pt,hanging-indent:0pt);(slots.at("bib_manual", default: none))}
   for (j,e) in slots.bib_entries.sorted(key:e=>e.at("order",default:e.index)).enumerate(){
    block(width:100%,breakable:true,below:6.1pt,{
     if e.target!=none{[#metadata(none)#label(e.target)]}

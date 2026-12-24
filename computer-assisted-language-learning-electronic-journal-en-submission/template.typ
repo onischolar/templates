@@ -100,7 +100,7 @@
  let ack=if named{s("acknowledgements")}else{p("blind_ack")}
  if ok(ack){H([Acknowledgments]);B(ack)}
  let bib=slots.at("bib_entries",default:())
- if bib.len()>0{H([References]);oni-bib-default(mode:"hanging",entries:bib,hanging-indent:24pt,leading:3.6pt,entry-spacing:9.6pt)}
+ if bib.len()>0 or slots.at("bibliography",default:none) not in (none,[],[ ]){H([References]);{set par(first-line-indent:0pt,hanging-indent:24pt,leading:3.6pt,spacing:9.6pt);slots.at("bib_manual",default:none)};if bib.len()>0{oni-bib-default(mode:"hanging",entries:bib,hanging-indent:24pt,leading:3.6pt,entry-spacing:9.6pt)}}
  if ok(s("appendix")){H([Appendix]);s("appendix")}
  if named and ok(p("author_biodata")){H([Biodata]);B(emph(p("author_biodata")))}
 }

@@ -141,7 +141,9 @@
   })
   let layout(xs,appendix:false)={
     let chapter=0
-    for x in xs{
+    let first=if appendix{xs.position(root)}else{none}
+    for (idx,x) in xs.enumerate(){
+      if first!=none and idx < first{continue}
       if root(x){
         if chapter>0{weak()}
         chapter+=1
@@ -154,9 +156,11 @@
       set figure(numbering:i=>numbering(fmt,j,i))
       set math.equation(numbering:i=>[(#numbering(fmt,j,i))])
       if appendix and root(x){
+        let prefix=if idx==first{xs.slice(0,idx)}else{()}
+
         let a=heading([附录 #j　#x.body],numbering:none)
         let l=x.at("label",default:none)
-        if l==none{a}else{[#a#l]}
+        if l==none{a}else{[#a#l]};prefix.join()
       }else{x}
     }
   }

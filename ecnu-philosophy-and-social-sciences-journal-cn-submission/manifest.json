@@ -1,0 +1,103 @@
+{
+  "id": "ecnu-philosophy-and-social-sciences-journal-cn-submission",
+  "name": {
+    "zh": "《华东师范大学学报（哲学社会科学版）》中文投稿稿",
+    "en": "Journal of East China Normal University, Humanities and Social Sciences — Chinese Manuscript"
+  },
+  "description": {
+    "zh": "适用于《华东师范大学学报（哲学社会科学版）》的中文学术论文投稿。",
+    "en": "For Chinese-language research submissions to Journal of East China Normal University (Humanities and Social Sciences)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E8%91%97%E8%80%85%E2%80%94%E5%87%BA%E7%89%88%E5%B9%B4%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E8%91%97%E8%80%85%E2%80%94%E5%87%BA%E7%89%88%E5%B9%B4%EF%BC%89.csl",
+  "reference": {
+    "label": "华东师范大学学报期刊社哲学社会科学版投稿须知与文献引证技术规范",
+    "url": "https://www.xb.ecnu.edu.cn/69/d9/c27902a289241/page.htm"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      }
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "作者姓名对应的职务、研究方向和其他真实简介"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "省部级及以上基金的完整名称及编号"
+    },
+    "postal_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "作者通讯地址及邮编，需注明所属作者"
+    },
+    "phone_number": {
+      "type": "string",
+      "label": {
+        "zh": "作者电话",
+        "en": "Author phone"
+      },
+      "description": "作者真实联系电话，需注明所属作者"
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export content"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "author-info"
+      ],
+      "setup": true,
+      "optionLabels": {
+        "manuscript": {
+          "zh": "论文稿",
+          "en": "Manuscript"
+        },
+        "author-info": {
+          "zh": "独立作者及基金信息页",
+          "en": "Separate author and funding page"
+        }
+      },
+      "description": "作者信息按官方要求另页；具名可另导出该页"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "postal_address",
+      "phone_number"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

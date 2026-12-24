@@ -63,7 +63,7 @@
  }
  show figure.where(kind:image):it=>context {
    let step=text.size + par.leading
-   if it.placement==none {block(above:step,below:step,breakable:false,it)}
+   if it.placement==none {block(above:step,below:step,it)}
    else {set place(clearance:calc.max(step.to-absolute(),place.clearance.to-absolute()));it}
  }
  show figure.where(kind:image):set figure(supplement:[图])
@@ -117,7 +117,7 @@
   let e=named-en.map(a=>a.affiliation_list.map(u=>u.at("name_en",default:none))).flatten().filter(ok).dedup()
   if e.len()>0{cent(e.join("; "),face:latin-serif,below:5pt)}
   set text(font:latin-serif,lang:"en")
-  field("Abstract:",s("abstract-en"))
+  block(sticky:meta.keywords_en_list.len()>0,field("Abstract:",s("abstract-en")))
   if meta.keywords_en_list.len()>0{field("Keywords:",meta.keywords_en_list.join("; "))}
  }
 }

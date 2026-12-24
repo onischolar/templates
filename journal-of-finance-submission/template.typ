@@ -34,7 +34,7 @@
     if c.kind==table{block(width:100%,sticky:true,{align(center,lab);align(center,strong(c.body))})}
     else{block(width:100%,[#lab#if lab!=[]{[. ]}#c.body])}
   }
-  set table(stroke:(_,y)=>if y<=1{(top:.5pt)}else{none},inset:(x:3pt,y:3pt))
+  set table(stroke:(_,y)=>(top:if y==0{.5pt},bottom:if y==0{.5pt}),inset:(x:3pt,y:3pt))
   show table:set text(size:12pt)
   show table:t=>block(breakable:true,stroke:(bottom:.5pt),t)
   show raw.where(block:true):oni-raw-block
@@ -43,7 +43,7 @@
     set par(first-line-indent:0pt,leading:12pt)
     align(center,text(meta.title,size:16pt,weight:"bold"))
     if people.len()>0{
-      let units=people.map(a=>a.at("affiliation",default:"")).filter(u=>u!="").dedup()
+      let units=people.map(a=>a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()).flatten().dedup()
       let note=(units.join("; "),slots.at("author-note",default:none),slots.at("acknowledgements",default:none),slots.at("funding",default:none)).filter(x=>x!=none and x!="" and x!=[]).join(parbreak())
       align(center,[#people.map(a=>a.name).join(", ",last:if people.len()==2{" and "}else{", and "})#if note!=[]{footnote(note,numbering:"*");counter(footnote).update(0)}])
     }
@@ -60,6 +60,9 @@
   if start!=none and lower(body.at(start).body.at("text",default:""))=="introduction"{
     let tag=body.at(start).at("label",default:none)
     body.slice(0,start).join()
+    // Keep the semantic heading target for the manuscript line anchor; the journal omits its printed label.
+    {show heading: _=>box(width:0pt,height:0pt);heading(level:1,numbering:none,outlined:false,bookmarked:false,[Introduction])}
+    counter(heading).update(0)
     if tag!=none{[#metadata(none)#tag]}
     let rest=body.slice(start+1)
     let boundary=rest.enumerate().find(((i,x))=>x.func()==parbreak and rest.slice(0,i).any(y=>y.has("text") and y.text.match(regex("\\S"))!=none))
@@ -99,7 +102,7 @@
       }
     }
   }
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
     pagebreak(weak:true)
     heading(numbering:none)[REFERENCES]
     render-bib(slots.bibliography,size:12pt,leading:12pt,entry-spacing:12pt)

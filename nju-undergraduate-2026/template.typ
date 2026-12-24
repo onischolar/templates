@@ -89,7 +89,9 @@
       ]
     }
   }
-  let foot(n) = context { align(center, text(font: latin-serif, size: 10.5pt, counter(page).display(n))) }
+  let blank-front(p) = (query(<nju-recto-tail>).any(e=>e.location().page()==p - 1) and
+    query(<nju-recto-start>).any(e=>e.location().page()==p + 1))
+  let foot(n) = context { if blank-front(here().page()){return}; align(center, text(font: latin-serif, size: 10.5pt, counter(page).display(n))) }
   set page(paper: "a4", margin: margins, header: none, footer: foot("I"))
   counter(page).update(1)
   if "abstract" in slots {
@@ -115,7 +117,9 @@
   show outline.entry: set text(font: zh-serif, size: 12pt)
   show outline.entry.where(level: 1): set text(font: zh-sans, size: 14pt)
   outline(title: none, depth: 3, indent: 1em)
+  [#metadata(none)<nju-recto-tail>]
   pagebreak(weak: true, to: "odd")
+  [#metadata(none)<nju-recto-start>]
   set page(footer: foot("1"))
   counter(page).update(1)
   counter(heading).update(0)
@@ -135,7 +139,13 @@
       set math.equation(numbering: n => [(#seq(n))], supplement: [式])
       items.join()
     }
-    for node in (if doc.func() == [].func() { doc.children } else { (doc,) }) {
+    let xs=if doc.func()==[].func(){doc.children}else{(doc,)}
+    if appendix {
+      let k=xs.position(x=>x.func()==heading and x.at("depth",default:1)==1 and x.at("outlined",default:true))
+      if k==none{xs=(heading([]),)+xs}
+      else if k>0{let pre=xs.slice(0,k);let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()};xs=anchor+(xs.at(k),)+pre+xs.slice(k+1)}
+    }
+    for node in xs {
       if node.func() == heading and node.at("depth", default: 1) == 1 and node.at("outlined", default: true) {
         render(pending, ch)
         pending = ()

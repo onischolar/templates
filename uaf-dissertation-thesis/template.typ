@@ -57,7 +57,7 @@
     f
   }
   show figure.where(kind:image): it=>context {
-    if it.placement==none {block(above:9.4pt,below:9.4pt,breakable:false,it)} else {it}
+    if it.placement==none {block(above:9.4pt,below:9.4pt,it)} else {it}
   }
   set math.equation(numbering:n=>[(Eq. #chapter.get().#n)],supplement:[Equation])
   show ref: r=>context {

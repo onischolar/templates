@@ -1,0 +1,112 @@
+{
+  "id": "auditing-research-cn-submission",
+  "name": {
+    "zh": "审计研究 投稿论文",
+    "en": "Auditing Research Submission"
+  },
+  "description": {
+    "zh": "适用于《审计研究》中文学术论文投稿。",
+    "en": "For Chinese research manuscripts submitted to Auditing Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "reference": {
+    "label": "《审计研究》2026年投稿须知（第6期）；中国审计学会2026年第6期目录摘要样式",
+    "url": "https://sjyz.cbpt.cnki.net/portal/journal/portal/client/paper/313659587109d9a92cf4edfd378839eb"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "与中文题名对应。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "无副题留空。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "项目正式名称及编号，投稿系统作者信息用；匿名稿隐去。"
+    },
+    "postal_addresses": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Postal addresses"
+      },
+      "description": "按作者顺序，每行一个通讯地址。"
+    },
+    "postal_codes": {
+      "type": "string",
+      "label": {
+        "zh": "邮政编码",
+        "en": "Postal codes"
+      },
+      "description": "按作者顺序，每行一个邮政编码。"
+    },
+    "phones": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Phone numbers"
+      },
+      "description": "按作者顺序，每行一个联系电话。"
+    },
+    "submission_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "投稿声明",
+        "en": "Submission declaration"
+      },
+      "description": "按编辑部要求如实声明意识形态、保密、专投及学术道德事项；匿名稿不得含可识别个人的信息。"
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用说明",
+        "en": "AI use disclosure"
+      },
+      "description": "实际使用AI时填工具、版本、开发者、环节、过程及贡献；未使用留空，匿名隐去身份。"
+    },
+    "ai_fragments": {
+      "type": "string",
+      "label": {
+        "zh": "AI生成内容",
+        "en": "AI-generated text"
+      },
+      "description": "每行填AI辅助生成的原文连续片段，完全一致才标红。不自动识别；勿用AI生成核心内容。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "postal_addresses",
+      "postal_codes",
+      "phones"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "abstract-en",
+    "acknowledgements"
+  ]
+}

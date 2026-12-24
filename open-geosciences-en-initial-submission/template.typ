@@ -92,9 +92,9 @@
    if ok(v){H(head);B(v)}
  }
  if named and ok(s("declaration")){H([Author’s Statements]);s("declaration")}
- if slots.at("bib_entries",default:()).len()>0{
+ if slots.bibliography not in (none,[],[ ]){
    H([References])
-   oni-bib-default(mode:"grid",entries:slots.bib_entries,hanging-indent:22pt,leading:lead,entry-spacing:lead)
+   {slots.at("bib_manual", default: none);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,hanging-indent:22pt,leading:lead,entry-spacing:lead)}}
  }
  if ok(s("figures")) or ok(s("tables")) or ok(s("figure-captions")){
    H([Figure legends and table captions])

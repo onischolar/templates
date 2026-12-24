@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -148,11 +149,11 @@
     extra([Declaration of competing interest],g("competing_interests"))
     extra([Declaration of generative AI in scientific writing],g("ai_declaration"))
   }
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(level:1,numbering:none,[References])
     {
       set par(first-line-indent:0pt,justify:false,leading:lead,spacing:lead+6pt,hanging-indent:21pt)
-      oni-bib-default(mode:"hanging",hanging-indent:21pt,entries:slots.bib_entries,leading:lead,entry-spacing:lead+6pt)
+      ({render-bib(slots.at("bib_manual", default: none), hanging-indent:21pt, leading:lead, entry-spacing:lead+6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",hanging-indent:21pt,entries:slots.bib_entries,leading:lead,entry-spacing:lead+6pt)}})
     }
   }
 }

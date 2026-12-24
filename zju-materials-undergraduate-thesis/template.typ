@@ -8,13 +8,20 @@
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
   let safe(k)=if blind{""}else{g(k)}
-  let cn=(..latin-serif,..zh-fangsong)
+  let cn=zh-fangsong
   let paper=(paper:"a4",margin:(x:31.75mm,y:25.4mm))
-  let odd=()=>pagebreak(to:"odd",weak:true)
+  let odd()={
+    [#metadata(none)<zju-recto-tail>]
+    pagebreak(to:"odd",weak:true)
+    [#metadata(none)<zju-recto-start>]
+  }
+  let recto-blank(p)=(query(<zju-recto-tail>).any(e=>e.location().page()==p - 1) and
+    query(<zju-recto-start>).any(e=>e.location().page()==p + 1) and
+    not query(<zju-recto-start>).any(e=>e.location().page()==p))
   let tx(c,size:12pt,b:false)=text(c,font:cn,size:size,weight:if b{"bold"}else{"regular"})
   let title(c,size:16pt)=align(center,tx(c,size:size,b:true))
   let field(c)=block(width:100%,inset:(bottom:2pt),stroke:(bottom:.45pt),align(center,tx(c,size:16pt)))
-  let folio(n,odd-only:false)=context if not odd-only or calc.odd(here().page()){
+  let folio(n,odd-only:false)=context if not recto-blank(here().page()) and (not odd-only or calc.odd(here().page())){
     align(center,text(counter(page).display(n),font:latin-serif,size:10.5pt))
   }
   let tag(on)=box(width:9pt,height:9pt,stroke:.4pt,align(center+horizon,if on{[×]}else{[]}))
@@ -80,8 +87,13 @@
   set par(first-line-indent:0pt)
   v(1fr);title([第一部分],size:26pt);v(15pt);title([毕业论文（设计）],size:26pt);v(1fr)
   odd()
-  let hdr=context align(if calc.odd(here().page()){right}else{left},tx(if calc.odd(here().page()){meta.title}else{[浙江大学本科生毕业论文（设计）]},size:9pt))
-  set page(..paper,header:hdr,footer:folio("1"),numbering:"1")
+  let hdr=context{
+    if recto-blank(here().page()){return}
+    set par(first-line-indent:0pt,spacing:0pt,leading:1pt)
+    align(if calc.odd(here().page()){right}else{left},tx(if calc.odd(here().page()){meta.title}else{[浙江大学本科生毕业论文（设计）]},size:9pt))
+    v(2pt);line(length:100%,stroke:.72pt)
+  }
+  set page(..paper,header:hdr,header-ascent:0pt,footer:folio("1"),numbering:"1")
   counter(page).update(1)
   set par(first-line-indent:(amount:2em,all:true))
   let num(..n)={
@@ -114,7 +126,7 @@
     }
     if has("body"){s("body")}
   }
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if slots.bibliography not in (none,[]){
     odd();heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:10.5pt,entry-spacing:10.5pt)
   }
   if has("appendix"){odd();heading([附录],numbering:none);counter(heading).update(0);set heading(numbering:"A.1");s("appendix")}

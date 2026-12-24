@@ -38,7 +38,7 @@
   })
   v(8pt)
   slots.body
-  if slots.at("bib_entries", default: ()).len() > 0 and "bibliography" in slots {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) and "bibliography" in slots {
     heading(numbering: none)[参考文献]
     render-bib(slots.bibliography, size: 10.5pt, leading: 5.25pt, entry-spacing: 5.25pt)
   }

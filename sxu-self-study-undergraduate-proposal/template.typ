@@ -37,7 +37,7 @@
     block({set par(first-line-indent:0pt);label})
     if data==none {v(min)} else {context {let h=measure(data,width:440pt).height;data;if h < min {v(min - h)}}}
   })
-  let bib=if slots.at("bib_entries",default:()).len()>0 {
+  let bib=if slots.bibliography not in (none,[]) {
     render-bib(slots.bibliography,size:10.5pt,leading:9pt,entry-spacing:9pt)
   } else {none}
   cell([选题目的和意义：],s("purpose"),262pt)

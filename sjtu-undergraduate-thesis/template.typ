@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -10,7 +11,7 @@
   let names-en=authors.map(a=>a.at("name_en",default:a.name))
   let side=g("manuscript_language",d:"zh")=="en"
   let serif=if side{latin-serif+zh-serif}else{zh-serif+latin-serif}
-  let sans=if side{latin-serif+zh-sans}else{zh-sans+latin-sans}
+  let sans=if side{zh-strong}else{zh-sans+latin-sans}
   let sheet=(paper:"a4",margin:(left:30mm,right:25mm,top:28mm,bottom:26mm),numbering:none)
   let titlebar=[上海交通大学学位论文]
   let block-title(c,size:16pt)=align(center,text(font:sans,weight:"bold",size:size,c))
@@ -183,7 +184,7 @@
   }
   if slots.bibliography not in (none,[]) {
     section(if side{[REFERENCES]}else{[参考文献]},
-      oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt))
+      {render-bib(slots.at("bib_manual", default: none),leading:6pt,entry-spacing:6pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:6pt,entry-spacing:6pt)}})
   }
   if visible and take("acknowledgements")!=[] {
     section(if side{[ACKNOWLEDGEMENTS]}else{[致谢]},take("acknowledgements"))

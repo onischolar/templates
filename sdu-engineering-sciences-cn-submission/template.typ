@@ -109,9 +109,9 @@
  slots.body
  if present(slot("appendix")){H[附录];slot("appendix")}
  if named and present(slot("acknowledgements")){field("致谢：",slot("acknowledgements"))}
- if slots.bib_entries.len()>0{
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
   H[参考文献：]
   set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:8pt,entry-spacing:8pt,hanging-indent:18pt)
+  slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:8pt,entry-spacing:8pt,hanging-indent:18pt)
  }
 }

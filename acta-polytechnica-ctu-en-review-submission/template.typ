@@ -1,3 +1,5 @@
+#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif,latin-sans
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -126,10 +128,10 @@
     if "symbols" in slots {headingtext([List of symbols],level:2);slots.symbols}
     if not blind and "acknowledgements" in slots {headingtext([Acknowledgements],level:2);slots.acknowledgements}
     if filled(get("declarations")) and not blind {headingtext([Statements and Declarations],level:2);get("declarations")}
-    if slots.bib_entries.len()>0 {
+    if (slots.bibliography not in (none,[])) {
       headingtext([References],level:2)
       set text(size:8.97pt,top-edge:8.97pt)
-      oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:2pt,entry-spacing:2pt)
+      render-bib(slots.at("bib_manual", default: none), leading: 2pt, entry-spacing: 2pt);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:2pt,entry-spacing:2pt)}
     }
     if "appendix" in slots {
       headingtext([#strong[A.] Appendices])

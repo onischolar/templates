@@ -20,23 +20,28 @@
     "doctoral": {
       "type": "boolean",
       "label": {
-        "zh": "博士学位论文（不选为硕士）",
+        "zh": "博士学位论文",
         "en": "Doctoral dissertation (otherwise master’s thesis)"
-      }
+      },
+      "setup": true,
+      "description": "博士学位论文（不选为硕士）"
     },
     "professional": {
       "type": "boolean",
       "label": {
-        "zh": "专业学位（不选为学术学位）",
+        "zh": "专业学位封面",
         "en": "Professional degree (otherwise academic degree)"
-      }
+      },
+      "setup": true,
+      "description": "专业学位（不选为学术学位）"
     },
     "equivalent": {
       "type": "boolean",
       "label": {
         "zh": "同等学力人员",
         "en": "Equivalent academic standing"
-      }
+      },
+      "setup": true
     },
     "print_spine": {
       "type": "boolean",
@@ -48,44 +53,52 @@
     "title_en": {
       "type": "string",
       "label": {
-        "zh": "英文题名（按规范输入实词首字母大写）",
+        "zh": "英文题名",
         "en": "English title (capitalize significant words)"
-      }
+      },
+      "setup": true,
+      "description": "英文题名（按规范输入实词首字母大写）"
     },
     "subtitle": {
       "type": "string",
       "label": {
-        "zh": "中文副题名（不含前导破折号）",
+        "zh": "中文副题名",
         "en": "Chinese subtitle without initial dash"
-      }
+      },
+      "description": "中文副题名（不含前导破折号）"
     },
     "subtitle_en": {
       "type": "string",
       "label": {
-        "zh": "英文副题名（不含前导冒号）",
+        "zh": "英文副标题",
         "en": "English subtitle without initial colon"
-      }
+      },
+      "description": "英文副题名（不含前导冒号）"
     },
     "degree_cn": {
       "type": "string",
       "label": {
-        "zh": "申请学位（如工学博士、机械硕士）",
+        "zh": "申请学位",
         "en": "Degree title in Chinese"
-      }
+      },
+      "setup": true,
+      "description": "申请学位（如工学博士、机械硕士）"
     },
     "degree_en": {
       "type": "string",
       "label": {
-        "zh": "英文申请学位类别（如 Engineering）",
+        "zh": "学位英文名称",
         "en": "Degree field in English, e.g. Engineering"
-      }
+      },
+      "description": "英文申请学位类别（如 Engineering）"
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "学科专业",
         "en": "Discipline in Chinese"
-      }
+      },
+      "setup": true
     },
     "major_en": {
       "type": "string",
@@ -99,21 +112,24 @@
       "label": {
         "zh": "所属学院",
         "en": "School in Chinese"
-      }
+      },
+      "setup": true
     },
     "college_en": {
       "type": "string",
       "label": {
-        "zh": "英文学院名称，不加 School of",
+        "zh": "学院英文名",
         "en": "School name in English, without School of"
-      }
+      },
+      "description": "英文学院名称，不加 School of"
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "导师姓名",
         "en": "Supervisor name"
-      }
+      },
+      "setup": true
     },
     "advisor_rank": {
       "type": "string",
@@ -125,9 +141,10 @@
     "advisor_en": {
       "type": "string",
       "label": {
-        "zh": "英文导师姓名与职称（如 Professor Jane Li）",
+        "zh": "导师英文名及职称",
         "en": "Supervisor title and name in English"
-      }
+      },
+      "description": "英文导师姓名与职称（如 Professor Jane Li）"
     },
     "coadvisor": {
       "type": "string",
@@ -153,67 +170,77 @@
     "type_cn": {
       "type": "string",
       "label": {
-        "zh": "专业学位论文类型（例如工程设计型）",
+        "zh": "论文类型",
         "en": "Professional thesis type in Chinese"
-      }
+      },
+      "description": "专业学位论文类型（例如工程设计型）"
     },
     "classification": {
       "type": "string",
       "label": {
-        "zh": "中图分类号（两项以分号隔开）",
+        "zh": "主题分类",
         "en": "Chinese Library Classification (semicolon-separated)"
-      }
+      },
+      "description": "中图分类号（两项以分号隔开）"
     },
     "udc": {
       "type": "string",
       "label": {
-        "zh": "UDC 号（两项以分号隔开）",
+        "zh": "UDC 号",
         "en": "UDC classification (semicolon-separated)"
-      }
+      },
+      "description": "UDC 号（两项以分号隔开）"
     },
     "security": {
       "type": "string",
       "label": {
-        "zh": "密级（留空为公开）",
+        "zh": "密级",
         "en": "Confidentiality (blank means public)"
-      }
+      },
+      "description": "密级（留空为公开）"
     },
     "defense_date": {
       "type": "string",
       "label": {
-        "zh": "答辩年月（如 2027 年 6 月）",
+        "zh": "答辩年月",
         "en": "Defense month and year"
-      }
+      },
+      "description": "答辩年月（如 2027 年 6 月）"
     },
     "submitted": {
       "type": "string",
       "label": {
-        "zh": "提交年月（如 2027 年 6 月）",
+        "zh": "投稿或提交日期",
         "en": "Submission month and year in Chinese"
-      }
+      },
+      "description": "提交年月（如 2027 年 6 月）",
+      "setup": true
     },
     "submitted_en": {
       "type": "string",
       "label": {
-        "zh": "英文提交年月（如 June 2027）",
+        "zh": "英文提交年月",
         "en": "Submission month and year in English"
-      }
+      },
+      "description": "英文提交年月（如 June 2027）"
     },
     "declaration_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的官方原创性及使用授权 PDF",
+        "zh": "原创声明与授权PDF",
         "en": "Signed official originality and authorization PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的官方原创性及使用授权 PDF"
     },
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校官方封皮（已填写的 PDF 首页）",
+        "zh": "封面PDF",
         "en": "Completed official cover sheet (first PDF page)"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校官方封皮（已填写的 PDF 首页）"
     },
     "author_en": {
       "type": "string",
@@ -225,16 +252,18 @@
     "figures_en": {
       "type": "string",
       "label": {
-        "zh": "博士图英文题名（按全文图顺序每行一条；此项与稿件内英文题名二选一）",
-        "en": "Doctoral English figure captions in document order, one per line; use this or inline English captions"
-      }
+        "zh": "英文图题",
+        "en": "English figure captions"
+      },
+      "description": "博士图英文题名（按全文图顺序每行一条；此项与稿件内英文题名二选一）"
     },
     "tables_en": {
       "type": "string",
       "label": {
-        "zh": "博士表英文题名（按全文表顺序每行一条；此项与稿件内英文题名二选一）",
-        "en": "Doctoral English table captions in document order, one per line; use this or inline English captions"
-      }
+        "zh": "英文表题",
+        "en": "English table captions"
+      },
+      "description": "博士表英文题名（按全文表顺序每行一条；此项与稿件内英文题名二选一）"
     }
   },
   "review": {

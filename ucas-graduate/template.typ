@@ -133,10 +133,12 @@
       ])
     }
   }
+  let blank(p)=query(<ucas-odd-before>).enumerate().any(((i,b))=>{let a=query(<ucas-odd-after>).at(i,default:none);a!=none and b.location().page() < p and p < a.location().page()})
+  let odd()={ [#metadata(none)<ucas-odd-before>];pagebreak(weak:true,to:"odd");[#metadata(none)<ucas-odd-after>] }
   let header = context {
     let p = here().page()
     let roots = query(heading.where(level: 1)).filter(h => h.location().page() <= p)
-    if roots.len() > 0 {
+    if roots.len() > 0 and not blank(p) {
       let h = roots.last()
       let english = title-en != "" and h.body == [ABSTRACT]
       let heading-text = if h.numbering == none { h.body }
@@ -148,15 +150,15 @@
   }
   let foot(style, outside: false) = context {
     let pos = if outside { if calc.odd(here().page()) { right } else { left } } else { center }
-    align(pos, text(font: latin-serif, size: 9pt, counter(page).display(style)))
+    if not blank(here().page()){align(pos, text(font: latin-serif, size: 9pt, counter(page).display(style)))}
   }
   let section(title, body, listed: true) = {
-    pagebreak(weak: true, to: "odd")
+    odd()
     v(24pt)
     heading(numbering: none, outlined: listed, title)
     body
   }
-  pagebreak(weak: true, to: "odd")
+  odd()
   set page(paper: "a4", margin: margins, header: header, footer: foot("I"), header-ascent: 0.54cm, footer-descent: 0.78cm)
   counter(page).update(1)
   if "abstract" in slots {
@@ -170,7 +172,7 @@
     }
   }
   if "abstract-en" in slots {
-    pagebreak(weak: true, to: "odd")
+    odd()
     set text(font: latin-serif, lang: "en")
     show heading: set text(font: latin-serif)
     v(24pt)
@@ -196,7 +198,7 @@
     }
   }
   if "symbols" in slots { section([符号说明], slots.symbols, listed: false) }
-  pagebreak(weak: true, to: "odd")
+  odd()
   set page(footer: foot("1", outside: true))
   counter(page).update(1)
   counter(heading).update(0)
@@ -204,6 +206,12 @@
     let nodes = if doc.func() == [].func() { doc.children } else { (doc,) }
     let is-chapter(node) = node.func() == heading and node.at("depth", default: 1) == 1 and node.at("outlined", default: true)
     let appendix-count = if appendix { nodes.filter(is-chapter).len() } else { 0 }
+    let first=nodes.position(is-chapter)
+    if appendix and first!=none and first>0{
+      let intro=nodes.slice(0,first)
+      let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()}
+      nodes=anchor+(nodes.at(first),)+intro+nodes.slice(first+1)
+    }
     set heading(numbering: (..v) => {
       let ns = v.pos()
       if ns.len() == 1 {
@@ -216,6 +224,7 @@
     })
     let pending = ()
     let ch = 0
+    if appendix and first==none{heading([附录],numbering:none);ch=1}
     let render(items, idx) = {
       let seq(n) = if idx == 0 { str(n) } else { numbering("1-1", idx, n) }
       show figure.where(kind: image): set figure(supplement: if appendix { [附图] } else { [图] }, numbering: seq)
@@ -242,7 +251,7 @@
     section([参考文献], render-bib(slots.bibliography, size: 12pt, leading: 5.4pt, entry-spacing: 5.4pt, hanging-indent: 2em))
   }
   if "appendix" in slots {
-    pagebreak(weak: true, to: "odd")
+    odd()
     counter(heading).update(0)
     content(slots.appendix, appendix: true)
   }

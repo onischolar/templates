@@ -1,5 +1,5 @@
 #import "/__oni__/prelude.typ": *
-#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
  let m(k,d:"")={let v=meta.at(k,default:d);if v==none{d}else{v}}
  let s(k)=slots.at(k,default:[])
@@ -7,7 +7,7 @@
  let authors=if blind{()}else{m("authors",d:()).map(a=>a.at("name",default:"")).filter(n=>n!="")}
  let team=if blind{""}else{m("team_name")}
  let song=(..zh-serif,..latin-serif).dedup()
- let hei=(..zh-sans,..latin-serif).dedup()
+ let hei=zh-strong
  let kai=(..zh-kai,..latin-serif).dedup()
  set document(title:m("title",d:""))
  set page(paper:"a4",margin:(top:25.4mm,bottom:25.4mm,left:31.75mm,right:31.75mm),header:counter(footnote).update(0),footer:none)
@@ -17,7 +17,6 @@
  show footnote.entry:set text(font:song,size:10.5pt,top-edge:10.5pt)
  set footnote.entry(indent:0pt)
  show raw.where(block:true):oni-raw-block
- show regex("[A-Za-z0-9]+"):it=>text(font:latin-serif,it)
  let ht(n,b)=text(font:hei,size:n,top-edge:n,weight:"bold",b)
  let hd(..ns)={
   let ns=ns.pos();let n=ns.last()
@@ -69,9 +68,10 @@
   ]
  }
  s("body")
- if s("bib_entries")!=[] and s("bib_entries").len()>0{
+ if s("bibliography") not in (none,[]){
   heading(numbering:none,[参考文献])
-  oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:8pt,entry-spacing:8pt)
+  render-bib(slots.at("bib_manual", default: none),leading:8pt,entry-spacing:8pt)
+  if s("bib_entries").len()>0{oni-bib-default(mode:"hanging",entries:s("bib_entries"),leading:8pt,entry-spacing:8pt)}
  }
  let ap=s("appendix")
  if ap!=[]{

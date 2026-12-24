@@ -1,0 +1,136 @@
+{
+  "id": "miami-ohio-graduate-thesis",
+  "name": {
+    "zh": "迈阿密大学（俄亥俄州）硕博学位论文",
+    "en": "Miami University (Ohio) Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于俄亥俄州迈阿密大学硕士及博士学位论文。由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for Miami University (Ohio) master’s theses and doctoral dissertations."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Miami University Graduate School formatting and current Word templates",
+    "url": "https://miamioh.edu/graduate-school/student-resources/theses-dissertations.html"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree level"
+      },
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body line spacing"
+      },
+      "default": "single",
+      "options": [
+        "single",
+        "one-and-half"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "one-and-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the department name without the “Department of” prefix.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Degree year"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "readers": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Readers"
+      },
+      "description": "Enter one reader name per line. The advisor/director and non-department representative have separate fields.",
+      "setup": true
+    },
+    "graduate-representative": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院代表",
+        "en": "Graduate School representative"
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "readers",
+      "graduate-representative"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

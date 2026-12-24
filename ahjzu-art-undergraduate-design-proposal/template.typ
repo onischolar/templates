@@ -50,7 +50,7 @@
   frame({hd([一、选题依据]);if has("rationale"){s("rationale")}else{v(14mm)}})
   frame({hd([二、设计思路阐述]);if has("design-approach"){s("design-approach")};s("body")})
   frame({hd([三、研究方案]);if has("plan"){s("plan")}else{v(14mm)}})
-  if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  if has("bibliography") and slots.at("bibliography",default:none) not in (none,[]){
     hd([参考文献]);render-bib(s("bibliography"),size:10.5pt,leading:6pt,entry-spacing:6pt)
   }
   if has("appendix"){hd([附页]);counter(heading).update(0);{set heading(numbering:"A.1");s("appendix")}}

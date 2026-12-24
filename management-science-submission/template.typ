@@ -54,7 +54,7 @@
     let lab=if c.numbering==none{[]}else{strong([#c.supplement #c.counter.display(c.numbering)])}
     block(sticky:c.kind == table,width:100%,[#lab #c.body])
   }
-  set table(stroke:(_,y)=>if y<=1{(top:.5pt)}else{none},inset:(x:3pt,y:3pt))
+  set table(stroke:(_,y)=>(top:if y==0{.5pt}else{none},bottom:if y==0{.5pt}else{none}),inset:(x:3pt,y:3pt))
   show table:set text(size:10pt)
   show table:set par(first-line-indent:0pt,leading:3pt)
   show table:t=>block(breakable:true,stroke:(bottom:.5pt),t)
@@ -69,8 +69,8 @@
     if named{
       for a in people{
         block(above:5pt,below:2pt,text(font:latin-sans,size:11pt,weight:"bold",a.name))
-        let m=a.at("email",default:"");let u=a.at("affiliation",default:"")
-        if u!="" or m!=""{block(text(size:9pt,[#u#if u!="" and m!=""{[, ]}#if m!=""{link("mailto:"+m,m)}]))}
+        let m=a.at("email",default:"");let u=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup().join("; ")
+        if u not in (none,"",[]) or m not in (none,"",[]){block(text(size:9pt,[#u#if u not in (none,"",[]) and m not in (none,"",[]){[, ]}#if m not in (none,"",[]){link("mailto:"+m,m)}]))}
       }
       if "author-note" in slots{slots.at("author-note")}
     }
@@ -102,7 +102,7 @@
   }
   section([Data and code availability],"data-and-code-availability")
   if named{section([Acknowledgments],"acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
     heading(numbering:none)[References]
     render-bib(slots.bibliography,size:10pt,leading:4pt)
   }

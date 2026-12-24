@@ -7,24 +7,33 @@
   let pv(k)=if blind{""}else{g(k)}
   let aa=if blind{()}else{meta.authors}
   let zh=(..latin-serif,..zh-serif)
-  let fangsong=(..latin-serif,..zh-fangsong)
+  let fangsong=zh-fangsong
   let ens=latin-serif
+  // The author editor exposes the structured affiliation list.  Number and
+  // deduplicate its true names; legacy explicitly supplied rows are fallback only.
   let unit-rows=pv("author_units").split("\n")
+  let all-units=aa.map(a=>a.at("affiliation_list",default:())).flatten()
   let rows=aa.enumerate().map(((i,a))=>{
+    let actual=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(x=>x not in ("",none)).dedup()
     let v=unit-rows.at(i,default:"")
-    if v!=""{v.split("｜").filter(s=>s!="")}else if a.affiliation!=""{(a.affiliation,)}else{()}
+    if actual.len()>0{actual}else if v!=""{v.split("｜").filter(s=>s!="").dedup()}else{()}
   })
   let units=rows.flatten().dedup()
   let en-auth=pv("authors_en").split("\n")
   let en-units=pv("units_en").split("\n")
+  let legacy-units=unit-rows.map(v=>v.split("｜").filter(x=>x!="")).flatten().dedup()
+  let translated(u,i)={
+    let actual=all-units.find(x=>x.at("name",default:"")==u and x.at("name_en",default:"") not in (none,""))
+    if actual!=none{actual.name_en}else if legacy-units.len()==0{en-units.at(i,default:"")}else if u in legacy-units{en-units.at(legacy-units.position(x=>x==u),default:"")}else{""}
+  }
   let people(en:false)=aa.enumerate().map(((i,a))=>{
-    let n=if en{en-auth.at(i,default:"")}else{a.name}
+    let n=if en{let n=a.at("name_en",default:"");if n not in ("",none){n}else{en-auth.at(i,default:"")}}else{a.name}
     let ids=rows.at(i).map(r=>str(units.position(x=>x==r)+1)).join(",")
     if n!=""{[#n]}else{[]}
   }).filter(x=>x!=[]).join(if en{[, ]}else{[，]})
   let affiliations(en:false)={
     let data=units.enumerate().map(((i,u))=>{
-      let v=if en{en-units.at(i,default:"")}else{u}
+      let v=if en{translated(u,i)}else{u}
       if v==""{[]}else [#v]
     }).filter(x=>x!=[])
     if data.len()>0{[(#data.join([；]))]}else{[]}
@@ -55,7 +64,7 @@
       if units.len()>0{row(affiliations(),size:10.5pt,step:14pt,font:zh,centred:true)}
     }
     if has("abstract"){field([摘要：],slots.abstract,size:10.5pt,step:14pt,font:zh)}
-    if meta.keywords_list.len()>0{field([关键词：],meta.keywords_list.join("，"),size:10.5pt,step:15.75pt,font:(..latin-serif,..zh-kai))}
+    if meta.keywords_list.len()>0{field([关键词：],meta.keywords_list.join("，"),size:10.5pt,step:15.75pt,font:zh-kai)}
     let tags=(("classification",[中图分类号：]),("document_code",[文献标识码：])).filter(((k,n))=>g(k)!="")
     if tags.len()>0{row(tags.map(((k,n))=>[#n#g(k)]).join(h(.6em)),size:10.5pt,step:14pt)}
     if not blind and g("doi")!=""{row([DOI：#g("doi")],size:10.5pt,step:14pt,font:ens)}
@@ -65,8 +74,8 @@
   let english={
     if g("title_en")!=""{v(6pt);row(g("title_en"),size:12pt,step:16pt,font:ens,w:"bold",centred:true)}
     if g("subtitle_en")!=""{row([——#g("subtitle_en")],size:10.5pt,step:14pt,font:ens,w:"bold",centred:true)}
-    if pv("authors_en")!=""{row(people(en:true),size:10.5pt,step:14.5pt,font:ens,w:"bold",centred:true)}
-    if pv("units_en")!=""{row(affiliations(en:true),size:7.5pt,step:11pt,font:ens,centred:true)}
+    if people(en:true)!=[]{row(people(en:true),size:10.5pt,step:14.5pt,font:ens,w:"bold",centred:true)}
+    if affiliations(en:true)!=[]{row(affiliations(en:true),size:7.5pt,step:11pt,font:ens,centred:true)}
     if has("abstract-en"){field([Abstract: ],slots.at("abstract-en"),size:7.5pt,step:11pt,font:ens,head:ens)}
     if meta.keywords_en_list.len()>0{field([Key words: ],meta.keywords_en_list.join("; "),size:7.5pt,step:11pt,font:ens,head:ens)}
   }

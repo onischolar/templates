@@ -20,9 +20,10 @@
     "humanities": {
       "type": "boolean",
       "label": {
-        "zh": "文史类章节用「一、」「（一）」「1.」；关闭为理工类数字层级",
-        "en": "Use humanities chapter numbering; off for STEM numbering"
-      }
+        "zh": "文史社科编号",
+        "en": "Humanities"
+      },
+      "description": "文史类章节用「一、」「（一）」「1.」；关闭为理工类数字层级"
     },
     "design_report": {
       "type": "boolean",
@@ -41,9 +42,10 @@
     "chapter_numbers": {
       "type": "boolean",
       "label": {
-        "zh": "图、表和公式按章编号（默认全文连续）",
-        "en": "Restart figure, table, and equation labels each chapter"
-      }
+        "zh": "图表公式章编号",
+        "en": "Chapter numbers"
+      },
+      "description": "图、表和公式按章编号（默认全文连续）"
     },
     "cover_pdf": {
       "type": "string",
@@ -73,57 +75,65 @@
       "label": {
         "zh": "学院",
         "en": "School or college"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业",
         "en": "Major"
-      }
+      },
+      "setup": true
     },
     "class_name": {
       "type": "string",
       "label": {
         "zh": "班级",
         "en": "Class"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "导师姓名",
         "en": "Supervisor name"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "论文或设计提交日期",
         "en": "Thesis or project submission date"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号（封面和封里）",
         "en": "Student number (cover and evaluation sheet)"
-      }
+      },
+      "setup": true
     },
     "body_word_count": {
       "type": "string",
       "label": {
-        "zh": "封里填写正文字数（留空则不印数值）",
-        "en": "Body word count for the evaluation sheet"
-      }
+        "zh": "正文字数",
+        "en": "Body word count"
+      },
+      "description": "封里填写正文字数（留空则不印数值）"
     },
     "evaluation_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校要求的封里评语表 PDF 首页",
-        "en": "Official inner evaluation sheet PDF, first page"
+        "zh": "评语表PDF",
+        "en": "Evaluation PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校要求的封里评语表 PDF 首页"
     }
   },
   "slotOrder": [

@@ -26,6 +26,10 @@
   show heading: set text(size:10.9pt,weight:"bold")
   show heading.where(level:3): set text(size:10pt,style:"italic")
   show heading.where(level:4): set text(size:10pt,weight:"regular",style:"italic")
+  show figure.where(kind:image): f => {
+    show grid: g => block(breakable: false, sticky: true, g)
+    f
+  }
   show figure.where(kind:table): set figure.caption(position:top)
   show figure.caption: set align(center)
   set figure.caption(separator:[. ])
@@ -35,8 +39,8 @@
   show regex("[!-~]{55,}"): x=>x.text.clusters().chunks(10).map(y=>y.join("")).join(sym.zws)
   block(sticky:true,below:10pt,text(size:14.3pt,weight:"bold",meta.title))
   for a in authors {
-    let u=a.at("affiliation",default:"")
-    block(below:2pt)[#text(size:12pt,upper(a.name))#if a.at("corresponding",default:false){super("*")}#if u!=""{[, #u]}]
+    let u=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup().join("; ")
+    block(below:2pt)[#text(size:12pt,upper(a.name))#if a.at("corresponding",default:false){super("*")}#if u!=none and u!=""{[, #u]}]
   }
   if "abstract" in slots or parts.any(((k,v))=>k in slots) {
     block(above:9pt,below:7pt,{
@@ -50,8 +54,8 @@
   if authors.len()>0 {
     let notes=authors.map(a=>{
       let m=a.at("email",default:"")
-      let u=a.at("affiliation",default:"")
-      if m!="" or u!=""{[#a.name#if m!=""{[, #link("mailto:"+m,m)]}#if u!=""{[, #u]}]}
+      let u=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup().join("; ")
+      if m!="" or u!=none and u!=""{[#a.name#if m!=""{[, #link("mailto:"+m,m)]}#if u!=none and u!=""{[, #u]}]}
     }).filter(v=>v!=none)
     if authors.any(a=>a.at("corresponding",default:false)) or notes.len()>0 or "author-notes" in slots {
       block(above:8pt,below:7pt,{
@@ -71,7 +75,7 @@
         if k in slots { heading(numbering:none,v);slots.at(k) }
       }
     }
-    if slots.bib_entries.len()>0 { heading(numbering:none)[References];render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt) }
+    if (slots.at("bibliography",default:none) not in (none,[],[ ])) { heading(numbering:none)[References];render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt) }
     if "appendix" in slots { set heading(numbering:"A.1");heading(numbering:none)[Appendix];slots.appendix }
   }
   let check=if meta.is_blind{g("blind_checklist_pdf")}else{g("checklist_pdf")}

@@ -10,7 +10,7 @@
   set par(first-line-indent: 0pt, justify: false, leading: 5pt, spacing: 8pt)
   block(sticky: true, below: 10pt, text(font: latin-sans, size: 17pt, weight: "bold", meta.title))
   if authors.len() > 0 {
-    let unit(a) = a.at("affiliation", default: "")
+    let unit(a) = a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup().join("; ")
     for u in authors.map(unit).dedup() {
       let members = authors.filter(a => unit(a) == u)
       let names = members.map(a => [#a.name#if a in contacts { super("*") }]).join(", ")
@@ -43,14 +43,14 @@
   set figure.caption(separator: [ | ])
   set table(inset: (x: 2pt, y: 3pt))
   show table: set text(size: 10pt)
-  show figure.where(kind: image): f => block(breakable: false, f)
-  show figure.where(kind: "oni-subfigure"): f => block(breakable: false, f)
+  show figure.where(kind: image): f => block(f)
+  show figure.where(kind: "oni-subfigure"): f => {show grid: g => block(breakable:false,sticky:true,g);f}
   show regex("[!-~]{50,}"): s => s.text.clusters().chunks(9).map(x => x.join("")).join(sym.zws)
   slots.body
   section("methods", [Methods])
   section("data-availability", [Data availability], level: 2)
   section("code-availability", [Code availability], level: 2)
-  if slots.bib_entries.len() > 0 {
+  if slots.at("bibliography",default:none) not in (none,[]){
     heading(numbering: none, outlined: false)[References]
     render-bib(slots.bibliography, size: 10pt, leading: 4pt, entry-spacing: 3pt)
   }

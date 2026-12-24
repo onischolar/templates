@@ -7,7 +7,8 @@
   let g(k)=meta.at(k,default:"")
   let p(k)=if b{""}else{g(k)}
   let aa=if b{()}else{meta.authors}
-  let units=aa.map(a=>a.affiliation).filter(a=>a!="").dedup()
+  let all-units=aa.map(a=>a.affiliation_list).flatten()
+  let units=all-units.map(u=>u.name).filter(n=>n!="").dedup()
   let en-names=p("authors_en").split("\n")
   let en-units=p("affiliations_en").split("\n")
   let corr=aa.find(a=>a.name==p("corresponding_author"))
@@ -28,12 +29,13 @@
       font:if en{latin-serif}else{zh-serif},indent:21pt)
   }
   let nn(en:false)=aa.enumerate().map(((i,a))=>{
-    let name=if en{en-names.at(i,default:"")}else{a.name}
-    let u=units.position(x=>x==a.affiliation)
-    if name!=""{[#name#super([#if u!=none{str(u+1)}#if corr!=none and a==corr{[\*]}])]}else{[]}
+    let name=if en{if a.at("name_en",default:"")!=""{a.name_en}else{en-names.at(i,default:"")}}else{a.name}
+    let ids=a.affiliation_list.map(u=>str(units.position(x=>x==u.name)+1)).dedup().join(",")
+    if name!=""{[#name#super([#if ids!=""{ids}#if corr!=none and a==corr{[\*]}])]}else{[]}
   }).filter(x=>x!=[]).join(if en{[, ]}else{[，]})
   let affiliations(en:false)=units.enumerate().map(((i,u))=>{
-    let name=if en{en-units.at(i,default:"")}else{u}
+    let eu=all-units.find(x=>x.name==u and x.at("name_en",default:"")!="")
+    let name=if en{if eu!=none{eu.name_en}else{en-units.at(i,default:"")}}else{u}
     if name!=""{[#(i+1)#if en{[. ]}else{[．]}#name]}else{[]}
   }).filter(x=>x!=[]).join(if en{[; ]}else{[；]})
   let front={
@@ -123,18 +125,12 @@
     let tr=g("reference_translation").split("\n").map(x=>x.split("｜")).filter(x=>x.len()==2)
     let body=slots.bibliography
     if tr.len()>0 and bb.len()>0{
-      let mode="plain"
-      let ps=if body.func()==[].func(){body.children}else{(body,)}
-      let match=("plain","grid","hanging").find(m=>ps.contains(oni-bib-default(mode:m,entries:bb)))
-      if match!=none{
-        let i=ps.position(x=>x==oni-bib-default(mode:match,entries:bb))
-        let translated=bb.map(e=>{
+      let translated=bb.map(e=>{
           let pair=tr.find(k=>k.first()==e.key)
           if e.lang=="zh" and pair!=none{e.insert("body",[#e.body#linebreak()#text(pair.last(),font:latin-serif)])}
           e
         })
-        body=ps.slice(0,i).join()+oni-bib-default(mode:match,entries:translated)+ps.slice(i+1).join()
-      }
+      body=(slots.at("bib_manual", default: []) + oni-bib-default(mode:"grid",entries:translated))
     }
     render-bib(body,size:7.5pt,leading:8.1pt,entry-spacing:0pt)
   }

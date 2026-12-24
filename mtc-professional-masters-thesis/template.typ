@@ -24,8 +24,13 @@
   set par(first-line-indent:(amount:2em,all:true),leading:21pt,spacing:21pt)
   let tags=(( [专业学位类别],get("discipline")),([领 域 名 称],get("field")),([研 究 方 向],get("research")))
   let names-rows=(([姓　　　名],names.join("、")),([学　　　号],field("student_id")),([指 导 教 师],field("mentor")),([合 作 导 师],field("co_mentor")))
-  let rows(fields)=align(center,grid(columns:(135pt,205pt),align:left+horizon,row-gutter:12pt,
-    ..fields.map(((k,c))=>(text(k,size:14pt,font:zh-sans),block(width:100%,stroke:(bottom:.5pt),text(c,size:14pt)))).flatten()))
+  let rows(fields)=context {
+    set par(first-line-indent:0pt,leading:5pt,spacing:0pt,justify:false)
+    let long=fields.any(((k,c))=>measure(text(c,size:14pt)).width>205pt)
+    // Preserve original compact rows for normal values; permit long fields to use available cover width.
+    align(center,grid(columns:(135pt,if long{270pt}else{205pt}),align:left+top,row-gutter:if long{8pt}else{12pt},
+      ..fields.map(((k,c))=>(text(k,size:14pt,font:zh-sans),block(width:100%,stroke:(bottom:.5pt),text(c,size:14pt)))).flatten()))
+  }
   page(..sheet,{
     set par(first-line-indent:0pt)
     v(23pt)
@@ -55,11 +60,15 @@
     page(..sheet,{
       set par(first-line-indent:0pt)
       grid(columns:(1fr,1fr),align:left+horizon,[分类号　#get("ccl")  UDC　#get("udc")],[密级　#get("security")  学校代码　10639])
-      v(42pt);align(center,text([绵阳师范学院],size:24pt,font:zh-sans))
-      v(25pt);align(center,text([专业硕士学位论文],size:31.8pt,font:zh-sans))
-      v(43pt);align(center,text(meta.title,size:22pt,font:zh-sans))
-      v(49pt);rows((..names-rows,..tags,([培养单位名称],field("school"))))
-      v(25pt);align(center,field("date"))
+      context {
+        let info=(..names-rows,..tags,([培养单位名称],field("school")))
+        let packed=info.any(((k,c))=>measure(text(c,size:14pt)).width>205pt) or measure(text(meta.title,size:22pt)).width>430pt
+        v(if packed{22pt}else{42pt});align(center,text([绵阳师范学院],size:24pt,font:zh-sans))
+        v(if packed{15pt}else{25pt});align(center,text([专业硕士学位论文],size:31.8pt,font:zh-sans))
+        v(if packed{30pt}else{43pt});align(center,text(meta.title,size:22pt,font:zh-sans))
+        v(if packed{30pt}else{49pt});rows(info)
+        v(if packed{17pt}else{25pt});align(center,field("date"))
+      }
     })
     page(..sheet,{
       set text(font:latin-serif,size:16pt)

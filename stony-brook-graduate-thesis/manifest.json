@@ -1,0 +1,226 @@
+{
+  "id": "stony-brook-graduate-thesis",
+  "name": {
+    "zh": "石溪大学硕士及博士学位论文",
+    "en": "Stony Brook University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于石溪大学硕士及博士学位论文。",
+    "en": "For graduate theses and doctoral dissertations at Stony Brook University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Stony Brook University Thesis and Dissertation Guidelines (June 2026)",
+    "url": "https://www.stonybrook.edu/grad/academics/student-resources/graduation-information/dissertation-and-thesis-submission.html"
+  },
+  "params": {
+    "body-spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body spacing"
+      },
+      "default": "single",
+      "setup": true,
+      "options": [
+        "double",
+        "single"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      }
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      }
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Degree month"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "setup": true
+    },
+    "advisor-department": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Advisor affiliation"
+      },
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      }
+    },
+    "chair-department": {
+      "type": "string",
+      "label": {
+        "zh": "主席单位",
+        "en": "Chair affiliation"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "One member per line: name | title or affiliation | optional role. Put outside members last."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院长",
+        "en": "Graduate dean"
+      }
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献辞",
+        "en": "Dedication"
+      }
+    },
+    "illustrations": {
+      "type": "string",
+      "label": {
+        "zh": "插图清单",
+        "en": "Illustrations"
+      }
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "缩写清单",
+        "en": "Abbreviations"
+      }
+    },
+    "preface": {
+      "type": "string",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      }
+    },
+    "vita": {
+      "type": "string",
+      "label": {
+        "zh": "个人简历",
+        "en": "Vita"
+      }
+    },
+    "index": {
+      "type": "string",
+      "label": {
+        "zh": "索引",
+        "en": "Index"
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "setup": true,
+      "options": [
+        "phd",
+        "ma",
+        "ms",
+        "mfa"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "博士",
+          "en": "PhD"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "MA"
+        },
+        "ms": {
+          "zh": "理学硕士",
+          "en": "MS"
+        },
+        "mfa": {
+          "zh": "艺术硕士",
+          "en": "MFA"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor-department",
+      "chair",
+      "chair-department",
+      "committee",
+      "dean",
+      "dedication",
+      "preface",
+      "vita"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

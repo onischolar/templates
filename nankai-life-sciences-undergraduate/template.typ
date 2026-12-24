@@ -220,10 +220,10 @@
       if h!=none and h.func()==table.header and f.numbering!=none and not t.children.any(x=>x.func()==table.hline){
         let cap=if f.caption==none{""}else{f.caption.body.at("text",default:"")}
         let split=g("table_parts",d:(:)).at(cap,default:(:))
-        let more=context if here().page()>f.location().page(){
+        let more=context if here().page()>f.location().page(){block(width:100%,inset:(bottom:5pt),{
           let k=counter(figure.where(kind:table)).at(f.location()).at(0,default:1)
           align(right,[续表 #numbering(f.numbering,k)])
-        }else if split.at("incoming",default:"")!=""{align(right,[#split.incoming])}
+        })}else if split.at("incoming",default:"")!=""{block(width:100%,inset:(bottom:5pt),align(right,[#split.incoming]))}
         let exit=if split.at("outgoing",default:"")!=""{
           (table.footer(repeat:false,table.cell(colspan:t.columns.len(),stroke:none,align(right,[#split.outgoing]))),)
         }else{()}

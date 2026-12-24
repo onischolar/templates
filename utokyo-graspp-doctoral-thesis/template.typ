@@ -92,7 +92,13 @@
   if "appendix" in slots{
     let d=slots.appendix
     let run=if d.func()==[].func(){d.children}else{(d,)}
-    let root(x)=x.func()==heading and x.depth==1
+    let root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
+    let k=run.position(root)
+    if k!=none and k>0{
+      let pre=run.slice(0,k)
+      let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
+      run=anchor+(run.at(k),)+pre+run.slice(k+1)
+    }
     let app(n,t)={
       pagebreak(weak:true)
       let name=if ja{[付録]}else{[Appendix]}

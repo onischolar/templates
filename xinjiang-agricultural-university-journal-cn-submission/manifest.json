@@ -44,23 +44,26 @@
     "authors_en": {
       "type": "string",
       "label": {
-        "zh": "英文署名，每行一人，按作者顺序",
+        "zh": "作者英文姓名",
         "en": "English author names, one per line in author order"
-      }
+      },
+      "description": "英文署名，每行一人，按作者顺序"
     },
     "author_units": {
       "type": "string",
       "label": {
-        "zh": "作者的完整单位（含省、市、邮编）；每行一作者，一人有多个单位用竖线｜分隔",
-        "en": "Full affiliations with location and postal code. One author per line; split multiple affiliations with ｜"
-      }
+        "zh": "作者单位",
+        "en": "Author affiliations"
+      },
+      "description": "仅旧稿缺单位时用：每行一作者，完整单位含省市邮编；多单位以｜分隔。"
     },
     "units_en": {
       "type": "string",
       "label": {
-        "zh": "英文单位（含城市、邮编、国家），按照中文单位去重编号每行对应一个",
-        "en": "English affiliations with city, postal code and country, one per numbered Chinese affiliation"
-      }
+        "zh": "英文单位",
+        "en": "English affiliations"
+      },
+      "description": "优先使用作者栏已选单位；仅旧稿未提供相应单位时使用本项。英文单位（含城市、邮编、国家），按照中文单位去重编号每行对应一个"
     },
     "classification": {
       "type": "string",
@@ -79,9 +82,10 @@
     "correspondence": {
       "type": "string",
       "label": {
-        "zh": "通信作者简介和电子邮箱，仅一人",
+        "zh": "通信联系方式",
         "en": "Corresponding author biography and email"
-      }
+      },
+      "description": "通信作者简介和电子邮箱，仅一人"
     },
     "funding": {
       "type": "string",
@@ -107,9 +111,10 @@
     "corresponding_author_no": {
       "type": "string",
       "label": {
-        "zh": "通信作者在署名中的序号（从 1 开始），为该作者印 *",
-        "en": "Corresponding author’s position in the author list (starting at 1), marked with an asterisk"
-      }
+        "zh": "通信作者序号",
+        "en": "Corresponding author number"
+      },
+      "description": "通信作者在署名中的序号（从 1 开始），为该作者印 *"
     }
   }
 }

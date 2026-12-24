@@ -4,7 +4,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -91,6 +91,11 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table):set block(breakable:true)
+ show figure.where(kind:table):f=>{
+  if f.placement==none{block(width:100%,breakable:true,{if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)};show block:set block(breakable:true);f.body})}else{f}
+ }
+ show figure.caption.where(position:top):set block(sticky:true)
  show figure.where(kind:table):set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
  set figure.caption(separator:h(.5em))
  show figure.caption:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
@@ -120,10 +125,10 @@
  }
  slots.body
  if named and "acknowledgements" in slots {section[致谢];slots.acknowledgements}
- if slots.bib_entries.len()>0 {
+ if slots.at("bibliography",default:none) not in (none,[]) {
    section[参考文献]
    show "et al.":v=>emph(v)
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)
+   { {set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:4.5pt,entry-spacing:4.5pt)}}
  }
  if "appendix" in slots {section[附录];slots.appendix}
 }

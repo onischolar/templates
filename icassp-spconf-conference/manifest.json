@@ -1,13 +1,53 @@
 {
-  "id":"icassp-spconf-conference",
-  "name":{"zh":"IEEE ICASSP 双栏论文","en":"IEEE ICASSP Two-Column Manuscript"},
-  "description":{"zh":"适用于采用标准双栏版式的 IEEE ICASSP 会议投稿。","en":"For manuscripts submitted to IEEE ICASSP using its standard two-column layout."},
-  "class":"article","category":"journal","lang":"en-US","citationStyle":"ieee",
-  "reference":{"label":"IEEE ICASSP 2027 official paper kit","url":"https://cmsworkshops.com/ICASSP2027/TempDev/papers/paper_kit.php"},
-  "slotOrder":["abstract","body","appendix","acknowledgements","bibliography"],
-  "params":{
-    "a4":{"type":"boolean","default":false,"label":{"zh":"用 A4 纸（不选为 US Letter）","en":"Use A4 paper instead of US Letter"}},
-    "wide_figures":{"type":"boolean","default":false,"label":{"zh":"将插图跨两栏排版","en":"Span illustrations across both columns"}}
+  "id": "icassp-spconf-conference",
+  "name": {
+    "zh": "IEEE ICASSP 双栏论文",
+    "en": "IEEE ICASSP Two-Column Manuscript"
   },
-  "review":{"privateSlots":["acknowledgements","funding","author-contact"]}
+  "description": {
+    "zh": "适用于采用标准双栏版式的 IEEE ICASSP 会议投稿。",
+    "en": "For manuscripts submitted to IEEE ICASSP using its standard two-column layout."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "IEEE ICASSP 2027 official paper kit",
+    "url": "https://cmsworkshops.com/ICASSP2027/TempDev/papers/paper_kit.php"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "funding",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "params": {
+    "a4": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "用 A4 纸",
+        "en": "Use A4 paper instead of US Letter"
+      },
+      "description": "Enter Use A4 paper instead of US Letter."
+    },
+    "wide_figures": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "将插图跨两栏排版",
+        "en": "Span illustrations across both columns"
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-contact"
+    ]
+  }
 }

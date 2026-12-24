@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
@@ -66,7 +67,8 @@
    grid(columns:(auto,1fr),gutter:15pt,align:(left,right),move(dx:8pt,pp),move(dx:6.7pt,dy:-2.4pt,gtext([电子元件与材料],13.5pt,zh-sans)))
   })
  }
- set page(paper:"a4",margin:(x:51pt,top:85.05pt,bottom:62.35pt),header-ascent:13.05pt,header:mast,footer:none,numbering:none)
+ set page(paper:"a4",margin:(x:51pt,top:85.05pt,bottom:62.35pt),header-ascent:13.05pt,header:mast,footer:none,numbering:none,columns:2)
+ set columns(gutter:21.2pt)
  set text(font:font,size:z,top-edge:z,bottom-edge:0pt,lang:"zh")
  set par(first-line-indent:(amount:21pt,all:true),leading:g,spacing:g,justify:true)
  let hs=(counter("epc-h1"),counter("epc-h2"),counter("epc-h3"),counter("epc-h4"))
@@ -93,6 +95,15 @@
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table): f => {
+   if f.scope == "parent" { f }
+   else {
+     if f.caption != none { block(width:100%,sticky:true,below:f.gap,align(center,f.caption)) }
+     set align(center)
+     show block:set block(breakable:true)
+     f.body
+   }
+ }
  show figure.caption:x=>context {
   let idx=x.counter.get().at(0,default:1)
   let tab=x.kind==table
@@ -121,12 +132,22 @@
   set par(first-line-indent:0pt,leading:space,spacing:space,justify:true)
   block(width:100%,pad(x:26.7pt,par([#if en{strong(label)}else{lab(label)}#arg])))
  }
- v(45.5pt)
- pad(x:5.7pt,lline(meta.title,20pt,zh-sans,below:14pt))
- authors()
- if p(s("abstract")){field([摘  要：],s("abstract"))}
- if meta.keywords_list.len()>0{field([关键词：],meta.keywords_list.join("；"))}
- field([中图分类号：],f("clc"))
+ place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,{
+  v(45.5pt)
+  pad(x:5.7pt,lline(meta.title,20pt,zh-sans,below:14pt))
+  authors()
+  if p(s("abstract")){field([摘  要：],s("abstract"))}
+  if meta.keywords_list.len()>0{field([关键词：],meta.keywords_list.join("；"))}
+  field([中图分类号：],f("clc"))
+  if p(f("title_en")) or p(s("abstract-en")) or meta.keywords_en_list.len()>0{
+   v(9pt)
+   if p(f("title_en")){lline(f("title_en"),13pt,latin-serif,below:12pt,weight:"bold")}
+   authors(en:true)
+   if p(s("abstract-en")){field([Abstract: ],s("abstract-en"),en:true,space:6.55pt)}
+   if meta.keywords_en_list.len()>0{field([Keywords: ],meta.keywords_en_list.join("; "),en:true,space:6.55pt)}
+  }
+  v(5pt)
+ }))
  if not meta.is_blind{
   let val=((([基金项目：]),f("funding")),(([收稿日期：]),f("received")),(([通信作者：]),f("correspondence")),(([第一作者：]),f("first_author")))
   let notes=val.filter(q=>p(q.last())).map(q=>[#q.first()#q.last()])
@@ -135,22 +156,15 @@
    counter(footnote).update(0)
   }
  }
- if p(f("title_en")) or p(s("abstract-en")) or meta.keywords_en_list.len()>0{
-  v(9pt)
-  if p(f("title_en")){lline(f("title_en"),13pt,latin-serif,below:12pt,weight:"bold")}
-  authors(en:true)
-  if p(s("abstract-en")){field([Abstract: ],s("abstract-en"),en:true,space:6.55pt)}
-  if meta.keywords_en_list.len()>0{field([Keywords: ],meta.keywords_en_list.join("; "),en:true,space:6.55pt)}
- }
- v(5pt)
- columns(2,gutter:21.2pt,{
+ {
   s("body")
   if p(s("appendix")){block(sticky:true,above:7pt,below:6pt,gtext([附录],11.5pt,zh-sans));s("appendix")}
   if not meta.is_blind and p(s("acknowledgements")){s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
    block(sticky:true,above:7pt,below:6pt,gtext([参考文献],11.5pt,zh-sans))
    set text(size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
    set par(first-line-indent:0pt,leading:7.5pt,spacing:7.5pt,justify:false)
+   slots.at("bib_manual", default: none)
    for e in slots.bib_entries{
     block(width:100%,below:6.25pt,{
      if e.target!=none{[#metadata(none)#label(e.target)]}
@@ -158,5 +172,5 @@
     })
    }
   }
- })
+ }
 }

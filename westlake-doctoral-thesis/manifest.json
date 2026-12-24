@@ -29,28 +29,33 @@
       "label": {
         "zh": "学号（仅具名封面）",
         "en": "Student ID for the named covers"
-      }
+      },
+      "setup": true
     },
     "school": {
       "type": "string",
       "label": {
-        "zh": "培养单位：理学院、工学院、生命科学学院、医学院，或填其他批准培养单位",
-        "en": "School name in Chinese; choose the School of Science, Engineering, Life Sciences, Medicine, or another approved school"
-      }
+        "zh": "培养单位",
+        "en": "School"
+      },
+      "setup": true,
+      "description": "培养单位：理学院、工学院、生命科学学院、医学院，或填其他批准培养单位"
     },
     "school_en": {
       "type": "string",
       "label": {
-        "zh": "其他批准培养单位的英文名（四个学院自动对应）",
-        "en": "English school name for other approved schools; the four standard schools are translated automatically"
-      }
+        "zh": "英文培养单位",
+        "en": "School in English"
+      },
+      "description": "其他批准培养单位的英文名（四个学院自动对应）"
     },
     "discipline": {
       "type": "string",
       "label": {
         "zh": "学科名称（中文）",
         "en": "Discipline in Chinese"
-      }
+      },
+      "setup": true
     },
     "discipline_en": {
       "type": "string",
@@ -64,7 +69,8 @@
       "label": {
         "zh": "指导教师姓名（中文）",
         "en": "Supervisor name in Chinese"
-      }
+      },
+      "setup": true
     },
     "advisor_en": {
       "type": "string",
@@ -76,31 +82,36 @@
     "degree_date": {
       "type": "string",
       "label": {
-        "zh": "封面日期（中文，如二〇二六年十二月）",
+        "zh": "学位授予日期",
         "en": "Cover date in Chinese, for example 二〇二六年十二月"
-      }
+      },
+      "setup": true,
+      "description": "封面日期（中文，如二〇二六年十二月）"
     },
     "degree_date_en": {
       "type": "string",
       "label": {
-        "zh": "封面日期（英文，如 December, 2026）",
+        "zh": "英文封面日期",
         "en": "Cover date in English, for example December, 2026"
-      }
+      },
+      "description": "封面日期（英文，如 December, 2026）"
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "已签署的独创性声明与版权使用授权书（同页 PDF）",
+        "zh": "原创性与授权声明PDF",
         "en": "Signed originality declaration and copyright authorization on one PDF page"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已签署的独创性声明与版权使用授权书（同页 PDF）"
     },
     "candidate_en": {
       "type": "string",
       "label": {
-        "zh": "英文封面研究生姓名（需使用不同于文稿署名的英文拼写时填）",
-        "en": "Candidate name as it should appear on the English cover, if different from the manuscript name"
-      }
+        "zh": "英文姓名",
+        "en": "Candidate name in English"
+      },
+      "description": "英文封面研究生姓名（需使用不同于文稿署名的英文拼写时填）"
     }
   }
 }

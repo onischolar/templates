@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
@@ -52,6 +53,16 @@
  show figure.where(kind:table):set figure(supplement:[表],gap:4pt)
  show figure.where(kind:image):set figure(supplement:[图],gap:4pt)
  show figure.where(kind:table):set figure.caption(position:top)
+ show figure.where(kind:table):g=>{
+  let t=if g.body.func()==table{g.body}else if g.body.func()==[].func(){g.body.children.find(x=>x.func()==table)}else{none}
+  if t!=none and t.children.len()<=1+t.columns.len()*3{g}else{
+   block(width:100%,breakable:true,{
+    if g.caption!=none{block(sticky:true,above:0pt,below:g.gap,g.caption)}
+    show block:set block(breakable:true)
+    g.body
+   })
+  }
+ }
  show figure.caption:x=>context{
   block(width:100%,sticky:x.kind==table,above:6pt,below:5pt,{
    set par(first-line-indent:0pt,justify:false,leading:5.15pt,spacing:5.15pt)
@@ -101,10 +112,11 @@
  }
  if present(s("appendix")){block(sticky:true,above:8pt,below:5pt,fs([附录],10.5pt,font:sans,w:"bold"));s("appendix")}
  if not meta.is_blind and present(s("acknowledgements")){s("acknowledgements")}
- if slots.bib_entries.len()>0{
+ if slots.bibliography not in (none,[],[ ]){
   block(sticky:true,above:10pt,below:9pt,fs([参考文献：],7.5pt,font:sans,w:"bold"))
   set text(font:serif,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
   set par(first-line-indent:0pt,justify:false,leading:10.9pt,spacing:10.9pt)
+  {slots.at("bib_manual", default: none)}
   for e in slots.bib_entries{
    let er=refs.at(e.key,default:none)
    block(width:100%,breakable:false,{

@@ -61,7 +61,7 @@
     span(field([四、本课题的特色与创新之处],s("innovation"),112pt)),
     span({
       strong([五、参考文献]);v(6pt)
-      if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+      if slots.bibliography not in (none,[]){
         render-bib(s("bibliography"),size:10.5pt,leading:7pt,entry-spacing:7pt)
       }else{v(99pt)}
     }))

@@ -1,0 +1,103 @@
+{
+  "id": "asm-journals-submission",
+  "name": {
+    "zh": "美国微生物学会（ASM）系列期刊投稿稿",
+    "en": "American Society for Microbiology Journals Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Antimicrobial Agents and Chemotherapy; Applied and Environmental Microbiology; ASM Animal Microbiology; ASM Food Microbiology; Clinical Microbiology Reviews; Infection and Immunity; Journal of Bacteriology; Journal of Clinical Microbiology; Journal of Virology; mBio; Microbiology and Molecular Biology Reviews; Microbiology Spectrum; mSphere; mSystems 的研究与综述投稿稿。",
+    "en": "Research and review submission manuscript for Antimicrobial Agents and Chemotherapy; Applied and Environmental Microbiology; ASM Animal Microbiology; ASM Food Microbiology; Clinical Microbiology Reviews; Infection and Immunity; Journal of Bacteriology; Journal of Clinical Microbiology; Journal of Virology; mBio; Microbiology and Molecular Biology Reviews; Microbiology Spectrum; mSphere; mSystems."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-society-for-microbiology",
+  "reference": {
+    "label": "ASM official Writing Your Paper and shared LaTeX sample v5 (current 2026-12-23)",
+    "url": "https://journals.asm.org/writing-your-paper"
+  },
+  "params": {
+    "abstract_heading": {
+      "type": "string",
+      "label": {
+        "zh": "摘要标题",
+        "en": "Abstract heading"
+      },
+      "description": "Use Summary for review papers in Clinical Microbiology Reviews and Microbiology and Molecular Biology Reviews; Abstract for other papers.",
+      "options": [
+        "ABSTRACT",
+        "SUMMARY"
+      ],
+      "optionLabels": {
+        "ABSTRACT": {
+          "zh": "摘要",
+          "en": "Abstract"
+        },
+        "SUMMARY": {
+          "zh": "综述摘要",
+          "en": "Summary"
+        }
+      },
+      "default": "ABSTRACT",
+      "setup": true
+    },
+    "corresponding_index": {
+      "type": "number",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author’s position in the author list, starting at 1.",
+      "setup": true
+    },
+    "co_corresponding_index": {
+      "type": "number",
+      "label": {
+        "zh": "共同通讯作者",
+        "en": "Co-corresponding author"
+      },
+      "description": "Optional additional corresponding author’s position in the author list."
+    },
+    "present_address": {
+      "type": "string",
+      "label": {
+        "zh": "现地址",
+        "en": "Present address"
+      },
+      "description": "Present address details for authors whose affiliations changed after the study."
+    },
+    "author_notes": {
+      "type": "string",
+      "label": {
+        "zh": "作者说明",
+        "en": "Author notes"
+      },
+      "description": "Equal contributions, order of co-first authors, co-senior authors, or other author notes."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "importance",
+    "body",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "clinical-trials",
+    "ethics-approval",
+    "funding",
+    "conflicts-of-interest",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "appendix",
+    "author-biographies"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_index",
+      "co_corresponding_index",
+      "present_address",
+      "author_notes"
+    ]
+  }
+}

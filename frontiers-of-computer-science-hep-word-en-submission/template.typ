@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif, latin-sans
 #import "/__oni__/bib.typ": oni-bib-default
 
@@ -51,14 +52,23 @@
   show figure.where(kind:table):set figure.caption(position:top)
   set figure(gap:5pt)
   show figure:it=>context {
-    if it.scope=="parent" and it.placement!=none {pagebreak(weak:true);it}
+    if it.scope=="parent" and it.placement!=none {it;place.flush()}
     else if it.kind==image and measure(it.body).width>249.25pt {
-      pagebreak(weak:true);place(top+center,scope:"parent",float:true,it)
+      place(top+center,scope:"parent",float:true,it);place.flush()
     } else {it}
+  }
+  show figure.where(kind:table): f => {
+    if f.scope=="parent" and f.placement!=none { f; place.flush() }
+    else {
+      if f.caption!=none {block(width:100%,sticky:true,below:f.gap,align(left,f.caption))}
+      set align(center)
+      show block:set block(breakable:true)
+      f.body
+    }
   }
   show figure.caption:it=>{
     set par(justify:false,first-line-indent:0pt,leading:2.2pt,spacing:2.2pt)
-    if it.kind == image { block(width:100%,align(left,to([#strong[#it.supplement #it.counter.display(it.numbering)] #it.body],s:8pt))) } else { align(left,to([#strong[#it.supplement #it.counter.display(it.numbering)] #it.body],s:8pt)) }
+    if it.kind == image { block(width:100%,align(left,to([#strong[#it.supplement #it.counter.display(it.numbering)] #it.body],s:8pt))) } else { block(width:100%,sticky:true,align(left,to([#strong[#it.supplement #it.counter.display(it.numbering)] #it.body],s:8pt))) }
   }
   show table:set text(size:8pt,top-edge:8pt,bottom-edge:0pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:2.2pt,spacing:2.2pt)
@@ -129,12 +139,12 @@
     }
   }
   if "appendix" in slots {slots.appendix}
-  if slots.bib_entries.len()>0 {
+  if (slots.bibliography not in (none,[])) {
     hd([References])
     {
       set text(size:8pt,top-edge:8pt,bottom-edge:0pt)
       set par(first-line-indent:0pt,justify:false,leading:2pt,spacing:2pt)
-      oni-bib-default(entries:slots.bib_entries,mode:"grid",leading:2pt,entry-spacing:2pt)
+      render-bib(slots.at("bib_manual", default: none), leading: 2pt, entry-spacing: 2pt);if slots.bib_entries.len()>0{oni-bib-default(entries:slots.bib_entries,mode:"grid",leading:2pt,entry-spacing:2pt)}
     }
   }
 }

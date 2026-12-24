@@ -22,57 +22,65 @@
       "label": {
         "zh": "学院全称",
         "en": "School or college"
-      }
+      },
+      "setup": true
     },
     "advisor": {
       "type": "string",
       "label": {
         "zh": "指导教师姓名",
         "en": "Supervisor name"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "本科专业名称",
         "en": "Major"
-      }
+      },
+      "setup": true
     },
     "finish_date": {
       "type": "string",
       "label": {
         "zh": "完成日期（年、月、日）",
         "en": "Completion date (year, month and day)"
-      }
+      },
+      "setup": true
     },
     "statement_pdf": {
       "type": "string",
       "label": {
-        "zh": "签署后的诚信承诺（单页 PDF）",
-        "en": "Signed academic integrity pledge (one PDF page)"
+        "zh": "诚信承诺PDF",
+        "en": "Integrity declaration PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "上传本人签署的单页诚信承诺 PDF。"
     },
     "student_class": {
       "type": "string",
       "label": {
         "zh": "班级全称",
         "en": "Class or cohort name"
-      }
+      },
+      "setup": true
     },
     "pledge_date": {
       "type": "string",
       "label": {
-        "zh": "诚信承诺签署日期（留空则手填）",
-        "en": "Pledge signature date (leave blank to fill by hand)"
-      }
+        "zh": "承诺签署日期",
+        "en": "Pledge signing date"
+      },
+      "description": "诚信承诺签署日期，留空则手填。"
     },
     "compact_tables": {
       "type": "boolean",
@@ -85,10 +93,12 @@
     "mechanics_layout": {
       "type": "boolean",
       "label": {
-        "zh": "机械工程与力学学院版（目录与摘要共用大写罗马页码）",
-        "en": "Mechanical Engineering and Mechanics layout (uppercase Roman folios across contents and abstracts)"
+        "zh": "机械学院版",
+        "en": "Mechanics layout"
       },
-      "default": false
+      "default": false,
+      "setup": true,
+      "description": "机械工程与力学学院版（目录与摘要共用大写罗马页码）"
     }
   },
   "review": {

@@ -35,7 +35,7 @@
   set text(font: latin-serif + zh-serif, size: 12pt, top-edge: 1em, bottom-edge: 0pt, lang: meta.lang_code)
   set par(leading: 6pt, spacing: 8pt)
   middle({
-    set text(font: latin-sans + zh-serif, size: 20pt)
+    set text(font: latin-sans.slice(0, 3) + zh-serif, size: 20pt)
     set par(leading: 4pt, spacing: 8pt)
     v(.5fr)
     block(text(size: 30pt, meta.title))
@@ -137,8 +137,8 @@
       }
     }
     let ordinary = refs.filter(e => not split(e))
-    if ordinary.len() > 0 {
-      sect("References", render-bib(oni-bib-default(mode: "hanging", entries: ordinary)))
+    if ordinary.len() > 0 or slots.at("bib_manual",default:none) not in (none,[]) {
+      sect("References", {render-bib(slots.at("bib_manual",default:none));render-bib(oni-bib-default(mode: "hanging", entries: ordinary))})
     }
   } else if "bibliography" in slots { sect("References", render-bib(slots.bibliography)) }
   if "appendix" in slots { sect("Appendices", slots.appendix) }

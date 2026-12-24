@@ -17,23 +17,27 @@
   set document(title:meta.title,author:names)
   set text(font:f,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(leading:11.4pt,spacing:11.4pt,first-line-indent:(amount:2em,all:true),justify:true)
-  let cover={
+  let cover=context {
     set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
-    v(72pt)
-    align(center,image("mark.png",width:240pt))
-    v(43pt)
-    align(center,image("degree.png",width:370pt))
-    v(if str(meta.title).clusters().len()>35{29pt}else{44pt})
-    align(center,image("emblem.png",width:184pt))
-    v(if str(meta.title).clusters().len()>35{3pt}else{11pt})
     let line(x,s:if stem{16pt}else{14pt})=block(width:100%,inset:(bottom:2.5pt),stroke:(bottom:1.4pt),align(center,t(x,s:s,font:cn,w:"bold")))
     let fields=(
       ([题　　目：],meta.title),([论文研究方向：],g("direction")),([学　　院：],[继续教育学院]),
       ([校外教学点：],private("teaching_point")),([专　　业：],g("major")),([学　　号：],private("student_id")),
       ([姓　　名：],names.join("、")),([指导教师：],private("advisor")),([完成日期：],private("month")),
     )
-    align(center,block(width:410pt,grid(columns:(113pt,1fr),row-gutter:11pt,align:left+horizon,
-      ..fields.enumerate().map(((i,p))=>(t(p.at(0),s:if stem or i==0{16pt}else{14pt},font:cn,w:"bold"),line(p.at(1),s:if i==0{16pt}else if i==8{12pt}else if stem{16pt}else{14pt}))).flatten())))
+    let details=block(width:410pt,grid(columns:(113pt,1fr),row-gutter:11pt,align:left+horizon,
+      ..fields.enumerate().map(((i,p))=>(t(p.at(0),s:if stem or i==0{16pt}else{14pt},font:cn,w:"bold"),line(p.at(1),s:if i==0{16pt}else if i==8{12pt}else if stem{16pt}else{14pt}))).flatten()))
+    let excess=calc.max(0pt,measure(details,width:410pt).height - 257pt)
+    let top=calc.max(28pt,72pt - excess)
+    let more=calc.max(0pt,excess - 44pt)
+    v(top)
+    align(center,image("mark.png",width:240pt))
+    v(calc.max(8pt,43pt - more))
+    align(center,image("degree.png",width:370pt))
+    v(calc.max(5pt,(if str(meta.title).clusters().len()>35{29pt}else{44pt}) - calc.max(0pt,more - 35pt)))
+    align(center,image("emblem.png",width:184pt))
+    v(if str(meta.title).clusters().len()>35{3pt}else{11pt})
+    align(center,details)
   }
   if private("cover_pdf")!=""{oni-embed-pdf-pages(private("cover_pdf"),pages:(1,))}
   else{page(paper:"a4",margin:0pt,numbering:none,header:none,footer:none,cover)}
@@ -146,7 +150,7 @@
         let cols=hd.children.len()
         let continued=table.cell(colspan:cols,inset:0pt,context if here().page()>fg.location().page() and fg.caption!=none and fg.numbering!=none{
           let n=numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))
-          ct([续表 #n #h(.5em)#fg.caption.body],s:10.5pt,font:f,w:"regular")
+          block(above:0pt,below:0pt,inset:(bottom:6pt),ct([续表 #n #h(.5em)#fg.caption.body],s:10.5pt,font:f,w:"regular"))
         })
         table(columns:(1fr,)*cols,table.header(continued,table.hline(stroke:.6pt),..hd.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:.6pt))
       }else{it}
@@ -192,7 +196,7 @@
   if "conclusion" in slots{
     next();special([结论与建议]);slots.conclusion
   }
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     next();special([参考文献])
     render-bib(slots.bibliography,size:10.5pt,leading:9.9pt,entry-spacing:9.9pt)
   }

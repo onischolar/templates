@@ -67,11 +67,11 @@
   plain(strong[Acknowledgements],above:9pt,below:3pt)
   get("acknowledgements")
  }
- if slots.bib_entries.len()>0{
+ if slots.at("bibliography",default:none) not in (none,[]){
   pagebreak(weak:true)
   plain(strong[References],below:4pt)
   set par(first-line-indent:0pt)
-  oni-bib-default(mode:"hanging",hanging-indent:18pt,entries:slots.bib_entries)
+  { {set par(first-line-indent:0pt,hanging-indent:18pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",hanging-indent:18pt,entries:slots.bib_entries)}}
  }
  if yes(get("appendix")){
   if get("appendix_labels_provided")!=true{plain(strong[Appendix],above:9pt)}

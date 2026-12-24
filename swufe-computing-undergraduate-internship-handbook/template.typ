@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  // Put the lower rule on the header row so it repeats with the header.
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
   let get(k)=meta.at(k,default:"")
@@ -24,16 +25,17 @@
   set par(first-line-indent:0pt,leading:10pt,spacing:10pt)
   page(..sheet,{
     align(left,move(dx:-25.5pt,image("official-wordmark.png",width:154.3pt)))
-    v(77pt);cent([西南财经大学],26pt)
+    let long-cover=(field("school"),field("major"),field("student_id"),field("organization"),names.join("、")).any(x=>x!=none and str(x).len()>14)
+    v(if long-cover{48pt}else{77pt});cent([西南财经大学],26pt)
     v(32pt);cent([本科学生实习报告],26pt)
-    v(53pt)
+    v(if long-cover{35pt}else{53pt})
     let pairs=(([所在学院：],field("school")),([所在专业：],field("major")),([学生姓名：],names.join("、")),([学生学号：],field("student_id")),([实习单位：],field("organization")))
     {
       set text(size:24pt)
-      grid(columns:(121pt,1fr),row-gutter:34pt,align:left+horizon,
+      grid(columns:(121pt,1fr),row-gutter:if long-cover{27pt}else{34pt},align:left+horizon,
         ..pairs.map(((t,c))=>(t,block(width:100%,stroke:(bottom:.6pt),c))).flatten())
     }
-    v(39pt)
+    v(if long-cover{28pt}else{39pt})
     align(center,[2026年9月印制])
   })
   set page(..sheet)

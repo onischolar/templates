@@ -1,0 +1,87 @@
+{
+  "id": "shanxi-archives-cn-submission",
+  "name": {
+    "zh": "山西档案投稿稿",
+    "en": "Shanxi Archives Submission"
+  },
+  "description": {
+    "zh": "适用于《山西档案》投稿，支持具名稿和仅含题名、正文及参考文献的盲审稿。",
+    "en": "For Shanxi Archives manuscripts, supporting a named submission and an anonymized review version."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《山西档案》编辑部2023年12月来稿体例及2024年1月答疑",
+    "url": "https://eshukan.com/sci/scidisplayj.aspx?jid=9689&jtype=0"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名相应的英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写真实中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "按文献种类填写真实标识码。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写立项单位、项目名称和编号，至多两项。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写各作者真实出生年、籍贯、性别、职称、单位及研究方向。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact information"
+      },
+      "description": "填写通信作者详细地址、电话、邮箱。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference correction"
+      },
+      "description": "每行引用键=完整真实题录，不含编号。非英语国外文献按实际英文译文填写。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -55,7 +55,7 @@
     show regex("\\S{30,}"):m=>m.text.clusters().chunks(8).map(cs=>cs.join()).join(sym.zws)
     l
   }
-  let unit(a)=a.at("affiliation",default:"")
+  let unit(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup().join("; ")
   let units=authors.map(unit).dedup()
   let by-unit(u)=align(center,block(width:100%,{
     set text(size:12pt)
@@ -84,7 +84,6 @@
       place(top+left,scope:"parent",float:true,clearance:0pt,block(width:100%,front))
     }
   }
-  if not blind and "funding" in slots{footnote(numbering:n=>[],slots.funding);counter(footnote).update(0)}
   if "abstract" in slots{
     block(width:100%,sticky:true,below:6pt,align(center,strong[ABSTRACT]))
     block(breakable:true,{set par(first-line-indent:(amount:15pt,all:true));slots.abstract})
@@ -97,8 +96,12 @@
   }
   slots.body
   if "appendix" in slots{heading[Appendix];slots.appendix}
-  if not blind and "acknowledgements" in slots{heading[Acknowledgments];slots.acknowledgements}
-  if slots.bib_entries.len()>0{
+  if not blind and ("acknowledgements" in slots or "funding" in slots){
+    heading[Acknowledgments]
+    if "acknowledgements" in slots{slots.acknowledgements}
+    if "funding" in slots{if "acknowledgements" in slots{parbreak()};slots.funding}
+  }
+  if slots.at("bibliography",default:none) not in (none,[]){
     heading[References]
     render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:1pt)
   }

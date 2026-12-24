@@ -28,15 +28,16 @@
     block(width:100%,below:7pt,byline.join(", "))
     if not support{
       if "dedication" in slots{block(below:6pt,emph(slots.dedication))}
-      let ua=people.map(a=>a.at("affiliation",default:"")).filter(u=>u!="").dedup()
+      let membership(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
+      let ua=people.map(membership).flatten().dedup()
       if "author-addresses" in slots{block(width:100%,below:7pt,slots.at("author-addresses"))}
       else{
         for u in ua{
-          let p=people.filter(a=>a.at("affiliation",default:"")==u)
+          let p=people.filter(a=>u in membership(a))
           let emails=p.filter(a=>is-cor(a)).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
           block(width:100%,below:4pt,text(size:10pt,[#p.map(a=>initialed(a.name)).join(", ")#linebreak()#u#if emails.len()>0{[#linebreak()E-mail: #emails.map(e=>link("mailto:"+e,e)).join([; ])]}]))
         }
-        let other=people.filter(a=>a.at("affiliation",default:"")=="" and is-cor(a)).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
+        let other=people.filter(a=>membership(a).len()==0 and is-cor(a)).map(a=>a.at("email",default:"")).filter(e=>e!="").dedup()
         if other.len()>0{block(width:100%,below:4pt,text(size:10pt,[E-mail: #other.map(e=>link("mailto:"+e,e)).join([; ])]))}
       }
     }

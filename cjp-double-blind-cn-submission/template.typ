@@ -6,7 +6,7 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let cn=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   let plain(c,fs:10.5pt,pitch:23.4pt,font:cn,weight:"regular",style:"normal",edge:left,hang:0pt)=if c not in ([],none,""){
     block(width:100%,{
       set text(font:font,size:fs,weight:weight,style:style,top-edge:1em,bottom-edge:0pt)
@@ -17,13 +17,8 @@
   let note(tag,k,en:false,private:false)=if m(k)!="" and (not private or not blind){
     plain([#strong(tag)#m(k)],font:if en{latin-serif}else{cn})
   }
-  let registry=meta.at("affiliations",default:())
-  let unit-names=registry.map(x=>x.name)
-  let split(s)=if s==""{()}else if s in unit-names{(s,)}else{
-    let first=unit-names.sorted(key:x=>-x.len()).find(x=>s.starts-with(x+", "))
-    if first==none{s.split(regex("[;；] *")).filter(x=>x!="")}else{(first,)+split(s.slice(first.len()+2))}
-  }
-  let units(a)=split(a.at("affiliation",default:""))
+  let registry=authors.map(a=>a.at("affiliation_list",default:())).flatten()
+  let units(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(v=>v not in ("",none)).dedup()
   let us=authors.map(units).flatten().dedup()
   let bylines(en:false)=if authors.len()>0{
     let nn=if en{"name_en"}else{"name"}
@@ -34,12 +29,7 @@
     if all.len()>0{plain(all.join(if en{", "}else{"，"}),font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
     for (i,u) in us.enumerate(){
       let provided=registry.find(x=>x.name==u and x.at("name_en",default:"")!="")
-      let txt=if not en{u}else if provided!=none{provided.name_en}else{
-        authors.map(a=>{
-          let ix=units(a).position(x=>x==u)
-          if ix==none{""}else{a.at("affiliation_en",default:"").split(regex("[;；] *")).at(ix,default:"")}
-        }).find(x=>x!="")
-      }
+      let txt=if not en{u}else if provided!=none{provided.name_en}else{""}
       if txt not in ("",none){plain([#if us.len()>1{[#(i+1). ]}#txt],font:if en{latin-serif}else{cn},style:if en{"italic"}else{"normal"})}
     }
     note(if en{[Corresponding author: ]}else{[通信作者：]},if en{"correspondence_en"}else{"correspondence"},en:en,private:true)
@@ -144,7 +134,7 @@
   }
   note([利益冲突　],"conflict_blind")
   note([作者贡献声明　],"contributions_blind")
-  if slots.bib_entries.len()>0{
+  if slots.bibliography not in (none,[]){
     block(sticky:true,plain([参考文献],fs:12pt,weight:"bold",edge:center))
     render-bib(slots.bibliography,size:9pt,leading:14.4pt,entry-spacing:14.4pt)
   }
@@ -188,10 +178,18 @@
         }
         figure([#mark#body],kind:table,caption:if fig.caption==none{none}else{fig.caption.body},supplement:[表],placement:none)
       }else{
-        figure([#mark#body],kind:image,caption:if fig.caption==none{none}else{fig.caption.body},supplement:[图],placement:none)
+        let extra=rows("figure_notes",n)
+        show grid:g=>block(sticky:true,breakable:false,g)
+        show figure.where(kind:image):set block(breakable:true)
+        show figure.caption.where(position:bottom):c=>context block(width:100%,breakable:true,{
+          c
+          for x in extra{plain(x.last(),fs:9pt,pitch:14.4pt)}
+        })
+        figure([#mark#body],kind:image,caption:if fig.caption==none{none}else{fig.caption.body},
+          supplement:[图],placement:none)
+        if fig.caption==none{for x in extra{plain(x.last(),fs:9pt,pitch:14.4pt)}}
       }
-      let extra=rows(if tab{"table_notes"}else{"figure_notes"},n)
-      for x in extra{plain(x.last(),fs:9pt,pitch:14.4pt)}
+      if tab{for x in rows("table_notes",n){plain(x.last(),fs:9pt,pitch:14.4pt)}}
     }
   }
 }

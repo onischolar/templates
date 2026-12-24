@@ -147,7 +147,7 @@ SOFTWARE.
     block({text(tag,weight:"bold",font:if cn{hei}else{latin-serif});text(ks.join(sep),font:if cn{zh-fangsong}else{latin-serif})})
   }
   if headings.len()>0 or "abstract" in slots or "abstract-en" in slots{
-    set page(..params,header:none,footer:folio("I"),footer-descent:0pt,numbering:none)
+    set page(..params,header:none,footer:folio("I"),footer-descent:12pt,numbering:none)
     counter(page).update(1)
     contents();contents(en:true)
     if "abstract" in slots{
@@ -165,7 +165,7 @@ SOFTWARE.
     if "abbreviations" in slots{br();label-title([缩略语表],[List of Abbreviations]);slots.abbreviations}
     br()
   }
-  set page(..params,header:mainhdr,header-ascent:8pt,footer:folio("1"),footer-descent:0pt,numbering:none)
+  set page(..params,header:mainhdr,header-ascent:8pt,footer:folio("1"),footer-descent:12pt,numbering:none)
   set par(first-line-indent:(amount:2em,all:true),justify:true,leading:7.5pt,spacing:7.5pt)
   [#metadata(none)<jufe-body>]
   counter(page).update(1)
@@ -192,9 +192,9 @@ SOFTWARE.
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(x=>x.func()==table.hline){
         let n=h.children.len()
-        let more=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
+        let more=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{block(width:100%,inset:(bottom:5pt),{
           align(right,text(size:10.5pt,[续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))]))
-        })
+        })})
         table(columns:(1fr,)*n,table.header(more,table.hline(stroke:1.25pt),..h.children,table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.25pt))
       }else{it}
     }

@@ -22,8 +22,7 @@
       "label": {
         "zh": "英文题名",
         "en": "English title"
-      },
-      "setup": true
+      }
     },
     "degree_type": {
       "type": "string",
@@ -78,8 +77,7 @@
       "label": {
         "zh": "评阅论文编号",
         "en": "Review manuscript number"
-      },
-      "setup": true
+      }
     },
     "supervisor": {
       "type": "string",
@@ -94,8 +92,7 @@
       "label": {
         "zh": "导师英文姓名",
         "en": "Supervisor name in English"
-      },
-      "setup": true
+      }
     },
     "deposit_date": {
       "type": "string",
@@ -108,10 +105,11 @@
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校正式封面和版权页，合成两页 PDF 后填写附件名",
-        "en": "Filename of the two-page PDF containing the official cover and copyright page"
+        "zh": "封面PDF",
+        "en": "Cover PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校正式封面和版权页，合成两页 PDF 后填写附件名"
     },
     "doctoral": {
       "type": "boolean",
@@ -123,9 +121,11 @@
     "blind_cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "院系正式匿名封面 PDF 附件文件名，可留空",
-        "en": "Filename of the institution-approved blind cover PDF, if supplied"
-      }
+        "zh": "匿名封面PDF",
+        "en": "Blind cover PDF"
+      },
+      "kind": "asset-pdf",
+      "description": "可上传院系正式匿名封面 PDF；未提供则使用模板排版。"
     }
   },
   "review": {

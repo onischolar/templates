@@ -166,9 +166,13 @@
     counter(heading).update(0)
     set heading(numbering:app)
     show heading.where(level:1):it=>{reset();it}
-    let a=parts(slots.appendix)
-    if not a.any(captioned){heading([附录],numbering:none)}
-    slots.appendix
+    let a=parts(slots.appendix);let k=a.position(captioned)
+    if k==none{heading([附录],numbering:none)}else{
+      let last=a.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if last!=none and a.at(last).func()==(context []).func(){last}else{k}
+      a=a.slice(at,k)+(a.at(k),)+a.slice(0,at)+a.slice(k+1)
+    }
+    a.join()
     appmode.update(false)
   }
   if has("acknowledgements") and not meta.is_blind{heading([谢　　辞],numbering:none);slots.acknowledgements}

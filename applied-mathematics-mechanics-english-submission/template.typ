@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": latin-serif
 
 #let oni-template(meta: (:), slots: (:)) = {
   let g(k)=meta.at(k,default:"")
@@ -54,7 +59,7 @@
     if ap.at(l) {numbering("(A1)",counter(heading).at(l).at(0,default:1),r)}
     else {numbering("(1)",r)}
   }
-  set math.equation(numbering:r=>context {eq(here(),r)},number-align:right)
+  set math.equation(numbering:r=>eq(here(),r),number-align:right)
   show heading.where(level:1):it=>{
     context {if ap.get() {counter(math.equation).update(0)}}
     it
@@ -131,12 +136,12 @@
   if not blind and "acknowledgements" in slots {
     block(width:100%,above:10pt,[#strong[Acknowledgements]#h(.8em)#slots.acknowledgements])
   }
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(level:1,numbering:none,[References])
     {
       set text(font:sr,size:8.97pt,top-edge:8.97pt)
       set par(first-line-indent:0pt,justify:true,leading:1.99pt,spacing:1.99pt)
-      oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:1.99pt,entry-spacing:1.99pt)
+      manual-and-structured-bib(slots,mode:"grid",entries:slots.bib_entries,leading:1.99pt,entry-spacing:1.99pt)
     }
   }
   if "appendix" in slots {

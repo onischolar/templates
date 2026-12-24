@@ -1,0 +1,96 @@
+{
+  "id": "chinese-classics-and-culture-cn-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "name": {
+    "zh": "《中国典籍与文化》投稿稿",
+    "en": "Chinese Classics & Culture Submission"
+  },
+  "description": {
+    "zh": "适用于《中国典籍与文化》中文文史与文献学论文投稿。",
+    "en": "For Chinese research manuscripts submitted to Chinese Classics & Culture."
+  },
+  "reference": {
+    "label": "主办方北大中文系2025年第1期刊载文稿技术规范及现行投稿须知",
+    "url": "https://chinese.pku.edu.cn/xsyj/xsqk/da6dfa47c7b543018fa83637753a54e7.htm"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%96%E7%95%8C%E5%8E%86%E5%8F%B2/%E4%B8%96%E7%95%8C%E5%8E%86%E5%8F%B2.csl",
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写正式基金项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填50字左右作者学历、职称等实际简介，具名稿另页。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact information"
+      },
+      "description": "填写通讯地址、邮编、电话和电子邮件，匿名稿隐藏。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。"
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "setup": true,
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名审稿",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "description": "匿名稿隐藏身份，具名稿将身份信息另页列出。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ]
+}

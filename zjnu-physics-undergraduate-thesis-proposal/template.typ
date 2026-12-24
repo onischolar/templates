@@ -50,7 +50,7 @@
     ..rows.map(((h,k,v_))=>span(field(h,k,min:v_))),
     span({
       hdr(l([七、主要参考文献],[Ⅶ. Main References]))
-      if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+      if has("bibliography"){
         render-bib(s("bibliography"),size:10.5pt,leading:6pt,entry-spacing:6pt)
       }else{v(22pt)}
     },edge:if meta.is_blind{(left:.65pt,right:.65pt,bottom:.65pt)}else{(left:.65pt,right:.65pt)}),

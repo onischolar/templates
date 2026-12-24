@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
  let named=not meta.is_blind
@@ -53,7 +58,7 @@
   v(4pt)
   frame(align(center,[答辩教师（签名） #linefield("",40pt)　　　日期 #d("review_date",private:true)]))
  }
- if slots.body!=[] or slots.bib_entries.len()>0 or slots.at("appendix",default:[])!=[] {
+ if slots.body!=[] or (slots.at("bibliography",default:none) not in (none,[],[ ])) or slots.at("appendix",default:[])!=[] {
   pagebreak(weak:true)
   set page(flipped:false,margin:54pt)
   set heading(numbering:"1.1")
@@ -63,9 +68,9 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   slots.body
-  if slots.bib_entries.len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
    block(sticky:true,[参考文献])
-   oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)
+   manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries,leading:3.6pt,entry-spacing:3.6pt)
   }
   slots.at("appendix",default:[])
  }

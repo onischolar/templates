@@ -66,7 +66,7 @@
  show heading.where(level:2):set text(font:bold,size:10.5pt,weight:"regular")
  show heading.where(level:3):set text(font:font,size:10.5pt,weight:"regular")
  show heading.where(level:4):set text(font:font,size:10.5pt,weight:"regular")
- set table(stroke:(x,y)=>if y==0 or y==1{(top:.5pt)}else{none},inset:(x:4pt,y:3pt),align:center)
+ set table(stroke:(x,y)=>(top:if y==0{.5pt}else{none},bottom:if y==0{.5pt}else{none}),inset:(x:4pt,y:3pt),align:center)
  show table:it=>block(stroke:(bottom:.5pt),space(9pt,14pt,it))
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
@@ -102,9 +102,9 @@
  {
   set par(first-line-indent:0pt,justify:false,leading:9pt,spacing:9pt)
   if named and ok(s("acknowledgements")){head[致谢];s("acknowledgements")}
-  if slots.bib_entries.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[]){
    head[参考文献：]
-   space(9pt,18pt,oni-bib-default(mode:"hanging",entries:slots.bib_entries))
+   space(9pt,18pt,{ {set par(first-line-indent:0pt);slots.at("bib_manual", default: none)};if slots.at("bib_entries",default:()).len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries)}})
   }
   if ok(m("title_en")) or ok(s("abstract-en")) or meta.keywords_en_list.len()>0{
    if ok(m("title_en")){align(center,block(sticky:true,above:6pt,below:5pt,text(font:latin-serif,size:15pt,weight:"bold",m("title_en"))))}

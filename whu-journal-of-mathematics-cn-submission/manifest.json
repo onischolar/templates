@@ -1,24 +1,123 @@
 {
-  "id":"whu-journal-of-mathematics-cn-submission",
-  "name":{"zh":"《数学杂志》（武汉大学）中文投稿稿","en":"Journal of Mathematics (Wuhan University) Chinese submission"},
-  "description":{"zh":"适用于武汉大学等单位主办的《数学杂志》中文投稿稿。","en":"For Chinese-language submissions to the Journal of Mathematics co-sponsored by Wuhan University."},
-  "class":"article",
-  "category":"journal",
-  "lang":"zh-CN",
-  "citationStyle":"gb-t-7714-2015-numeric",
-  "reference":{"label":"《数学杂志》投稿须知及中英文模板","url":"https://sxzz.whu.edu.cn/sxzz/ch/common_item.aspx?menu_id=20120428142122001&parent_id=20120428114816001"},
-  "params":{
-    "title_en":{"type":"string","label":{"zh":"与中文题目对应的英文题目（全大写显示）","en":"English title corresponding to the Chinese title (rendered in capitals)"}},
-    "authors_en":{"type":"string","label":{"zh":"作者英文姓名，姓前名后，按顺序每行一人","en":"English author names, surname first, one per line in author order"}},
-    "affiliations_en":{"type":"string","label":{"zh":"普通作者单位字段：按去重编号每行填写英文单位（到部门）、地址、国家","en":"For ordinary affiliation fields, one English unique institution, department and address per number"}},
-    "institution_rows":{"type":"string","label":{"zh":"多单位作者时填写，一单位一行，含院系、所在地和邮编","en":"For multiple affiliations, one unique Chinese institution, department and postcode per line"}},
-    "institution_rows_en":{"type":"string","label":{"zh":"多单位作者时按相同编号逐行填写英文单位及地址","en":"For multiple affiliations, one English institution and address per line in matching order"}},
-    "author_affiliation_codes":{"type":"string","label":{"zh":"仅在填写多单位列表时需要，按作者顺序每行填单位序号，如「1,2」或「2」","en":"For explicit multiple institutions: each author's ordered unit numbers, e.g. 1,2 or 2, one row per author"}},
-    "msc":{"type":"string","label":{"zh":"MR (2010) 主题分类号，多个用分号分隔","en":"2010 Mathematics Subject Classification codes separated by semicolons"}},
-    "clc":{"type":"string","label":{"zh":"中图分类号","en":"Chinese Library Classification code"}},
-    "funding":{"type":"string","label":{"zh":"首页基金项目及编号","en":"First-page funding and grant numbers"}},
-    "author_bio":{"type":"string","label":{"zh":"第一作者简介（出生时间、性别、民族、籍贯、职称、研究方向和邮箱）","en":"First-author biography (birth year, gender, ethnicity where applicable, hometown, title, field and email)"}}
+  "id": "whu-journal-of-mathematics-cn-submission",
+  "name": {
+    "zh": "《数学杂志》（武汉大学）中文投稿稿",
+    "en": "Journal of Mathematics (Wuhan University) Chinese submission"
   },
-  "slotOrder":["abstract","body","acknowledgements","bibliography","abstract-en","appendix"],
-  "review":{"privateFields":["authors_en","affiliations_en","institution_rows","institution_rows_en","author_affiliation_codes","funding","author_bio"],"privateSlots":["acknowledgements","biography","publications"]}
+  "description": {
+    "zh": "适用于武汉大学等单位主办的《数学杂志》中文投稿稿。",
+    "en": "For Chinese-language submissions to the Journal of Mathematics co-sponsored by Wuhan University."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《数学杂志》投稿须知及中英文模板",
+    "url": "https://sxzz.whu.edu.cn/sxzz/ch/common_item.aspx?menu_id=20120428142122001&parent_id=20120428114816001"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title corresponding to the Chinese title (rendered in capitals)"
+      },
+      "description": "与中文题目对应的英文题目（全大写显示）"
+    },
+    "authors_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文姓名",
+        "en": "English author names, surname first, one per line in author order"
+      },
+      "description": "作者英文姓名，姓前名后，按顺序每行一人"
+    },
+    "affiliations_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文单位",
+        "en": "English affiliations"
+      },
+      "description": "普通作者单位字段：按去重编号每行填写英文单位（到部门）、地址、国家"
+    },
+    "institution_rows": {
+      "type": "string",
+      "label": {
+        "zh": "单位列表",
+        "en": "Institutions"
+      },
+      "description": "多单位作者时填写，一单位一行，含院系、所在地和邮编"
+    },
+    "institution_rows_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文单位列表",
+        "en": "English institutions"
+      },
+      "description": "多单位作者时按相同编号逐行填写英文单位及地址"
+    },
+    "author_affiliation_codes": {
+      "type": "string",
+      "label": {
+        "zh": "单位序号",
+        "en": "Affiliation numbers"
+      },
+      "description": "仅在填写多单位列表时需要，按作者顺序每行填单位序号，如「1,2」或「2」"
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC分类号",
+        "en": "2010 Mathematics Subject Classification codes separated by semicolons"
+      },
+      "description": "MR (2010) 主题分类号，多个用分号分隔"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "Chinese Library Classification code"
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "首页基金项目及编号",
+        "en": "First-page funding and grant numbers"
+      }
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "Author biography"
+      },
+      "description": "第一作者简介（出生时间、性别、民族、籍贯、职称、研究方向和邮箱）"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "authors_en",
+      "affiliations_en",
+      "institution_rows",
+      "institution_rows_en",
+      "author_affiliation_codes",
+      "funding",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography",
+      "publications"
+    ]
+  }
 }

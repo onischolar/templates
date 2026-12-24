@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -107,11 +108,16 @@
   {
    set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:4pt)
    if named and filled(q("acknowledgements")) and q("acknowledgements")!=[]{section[致谢];q("acknowledgements")}
-   if slots.bib_entries.len()>0{
+   if slots.bibliography not in (none,[],[ ]){
     section[参考文献：]
     set text(font:basis,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
     let ordered=slots.bib_entries.filter(e=>e.lang=="zh")+slots.bib_entries.filter(e=>e.lang!="zh")
-    oni-bib-default(mode:"hanging",entries:ordered)
+    {
+      slots.at("bib_manual", default: none)
+      if slots.bib_entries.len()>0 {
+        oni-bib-default(mode:"hanging",entries:ordered)
+      }
+    }
    }
    if filled(m("title_en")){align(center,block(sticky:true,above:10pt,below:6pt,text(font:latin-serif,size:14pt,top-edge:14pt,bottom-edge:0pt,weight:"bold",m("title_en"))))}
    if named{names(en:true)}

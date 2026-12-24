@@ -22,21 +22,25 @@
       "label": {
         "zh": "专业全称",
         "en": "Full name of the major"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
-        "zh": "学号（自学考试填准考证号）",
+        "zh": "学号",
         "en": "Student ID or self-study examination ID"
-      }
+      },
+      "setup": true,
+      "description": "自学考试填准考证号"
     },
     "supervisor": {
       "type": "string",
       "label": {
         "zh": "指导教师",
         "en": "Supervisor"
-      }
+      },
+      "setup": true
     },
     "study_track": {
       "type": "string",
@@ -48,21 +52,39 @@
         "网络教育",
         "成人教育",
         "自学考试"
-      ]
+      ],
+      "setup": true,
+      "optionLabels": {
+        "网络教育": {
+          "zh": "网络教育",
+          "en": "Online education"
+        },
+        "成人教育": {
+          "zh": "成人教育",
+          "en": "Adult education"
+        },
+        "自学考试": {
+          "zh": "自学考试",
+          "en": "Self-study examination"
+        }
+      }
     },
     "study_center": {
       "type": "string",
       "label": {
-        "zh": "校外教学点（自学考试不填）",
-        "en": "Off-campus study center (leave blank for self-study)"
-      }
+        "zh": "校外教学点",
+        "en": "Off-campus teaching site"
+      },
+      "setup": true,
+      "description": "校外教学点（自学考试不填）"
     },
     "phone": {
       "type": "string",
       "label": {
         "zh": "联系电话",
         "en": "Telephone"
-      }
+      },
+      "setup": true
     }
   },
   "review": {

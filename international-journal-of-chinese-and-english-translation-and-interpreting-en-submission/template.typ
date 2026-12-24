@@ -123,11 +123,10 @@
       if has(ak){ak}
     }
     let bs=slots.at("bib_entries",default:())
-    if bs.len()>0 or "bibliography" in slots{
+    if bs.len()>0 or has(slots.at("bibliography",default:none)){
       label("References")
       set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
-      if bs.len()>0{oni-bib-default(mode:"hanging",entries:bs,hanging-indent:.5in,leading:2pt,entry-spacing:7pt)}
-      else{slots.bibliography}
+      slots.at("bib_manual", default: none);oni-bib-default(mode:"hanging",entries:bs,hanging-indent:.5in,leading:2pt,entry-spacing:7pt)
     }
     if has(slots.at("appendix",default:none)){
       set heading(numbering:none)

@@ -124,7 +124,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face,w:"regular")
+          block(inset:(bottom:5pt),cen([续表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))],n:10.5pt,f:face,w:"regular"))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1pt),..h.children.map(x=>strong(x)),
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1pt))
@@ -141,7 +141,7 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt)
   let series(xs,ap:false)={
     let j=0
-    if ap and not xs.any(root){heading([附录],numbering:none);j=1}
+    if ap and not xs.any(root){heading([附录],numbering:none);j=1;counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)}
     for x in xs{
       if root(x){
         new();j+=1
@@ -168,5 +168,15 @@
     section([参考文献],render-bib(slots.bibliography,size:if mech{12pt}else{10.5pt},leading:if mech{6pt}else{5.25pt},entry-spacing:0pt))
   }
   if not blind and "acknowledgements" in slots{section([致　谢],slots.acknowledgements)}
-  if "appendix" in slots{new();series(nodes(slots.appendix),ap:true)}
+  if "appendix" in slots{
+    new()
+    let xs=nodes(slots.appendix)
+    let first=xs.position(root)
+    if first==none{series(xs,ap:true)}
+    else{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      series((xs.at(first),)+intro+xs.slice(first+1),ap:true)
+    }
+  }
 }

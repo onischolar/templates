@@ -1,0 +1,88 @@
+{
+  "id": "imod-stc-seed-grant-new-project-proposal-2026-27",
+  "name": {
+    "zh": "IMOD研究中心种子基金新项目申请书",
+    "en": "IMOD STC Seed Grant New Project Proposal"
+  },
+  "description": {
+    "zh": "适用于IMOD研究中心种子基金新项目申请。",
+    "en": "Research proposal for new IMOD Science and Technology Center seed projects."
+  },
+  "category": "report",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "IMOD Seed Proposal Year 6 official call and submission requirements",
+    "url": "https://imod-stc.org/wp-content/uploads/2026/03/IMOD-Call-for-Seed-Proposals_2026_YR6.pdf"
+  },
+  "slotOrder": [
+    "trainees",
+    "alignment",
+    "abstract",
+    "body",
+    "impact",
+    "approach",
+    "bibliography",
+    "scope",
+    "budget",
+    "budget-justification"
+  ],
+  "params": {
+    "pi_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "负责人职称",
+        "en": "PI Position"
+      }
+    },
+    "pi_phone": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "负责人电话",
+        "en": "PI Phone"
+      }
+    },
+    "pi_address": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "负责人地址",
+        "en": "PI Address"
+      }
+    },
+    "copi_count": {
+      "type": "number",
+      "default": 0,
+      "label": {
+        "zh": "共同负责人数量",
+        "en": "Co-PI Count"
+      },
+      "description": "List the PI first, followed by Co-PIs and then collaborators."
+    },
+    "other_positions": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "共同研究者职称",
+        "en": "Co-investigator Positions"
+      },
+      "description": "One position per line, in the same order as the Co-PIs and collaborators (excluding the PI).Keep an empty line for any position not entered."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "pi_title",
+      "pi_phone",
+      "pi_address",
+      "other_positions"
+    ],
+    "privateSlots": [
+      "trainees",
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

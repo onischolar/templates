@@ -9,7 +9,7 @@
   let a=ns.join("、")
   let face=latin-serif+zh-serif
   let hei=latin-sans+zh-sans
-  let kai=latin-serif+zh-kai
+  let kai=zh-kai
   let geo=(paper:"a4",margin:(x:27mm,top:41mm,bottom:35mm))
   let new()=pagebreak(weak:true)
   let odd()={
@@ -91,6 +91,7 @@
     })
   }
   let body=pieces(slots.body)
+  if b and not ("abstract" in slots or "abstract-en" in slots or "symbols" in slots or body.any(chapter)){clean([])}
   set page(..geo,header:headline,header-ascent:14mm,footer:fol("I"),footer-descent:24.7mm,numbering:"I")
   counter(page).update(1)
   let abstract(t,x,en:false)={
@@ -168,7 +169,7 @@
       if hd==none or hd.func()!=table.header or it.children.any(x=>x.func()==table.hline){it}
       else{
         let cont=table.cell(colspan:hd.children.len(),inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          c([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt)
+          block(inset:(bottom:5pt),c([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt))
         })
         table(columns:it.columns,align:it.align,inset:it.inset,
           table.header(cont,table.hline(stroke:1.5pt),..hd.children,table.hline(stroke:.75pt)),
@@ -200,7 +201,7 @@
     }
   }
   let sec(t,x)={new();heading(t,numbering:none);x}
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) and "bibliography" in slots{
     sec(bib-en.at(0),render-bib(slots.bibliography,size:10.5pt,leading:6pt,entry-spacing:6pt))
   }
   if "appendix" in slots{
@@ -211,8 +212,10 @@
       let appnum(..n)=if n.pos().len()==1{[附录 #numbering("A",..n.pos())]}else{numbering("A.1",..n.pos())}
       for (i,j) in st.enumerate(){
         let sub(x)=if x.func()==heading{heading(x.body,level:x.depth,numbering:appnum)}else{x}
-        let a=if i==0{0}else{j}
-        new();render(xs.slice(a,st.at(i+1,default:xs.len())).map(sub),i+1,app:true)
+        let intro=if i==0{xs.slice(0,j)}else{()}
+        new()
+        if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+        render(((xs.at(j),)+intro+xs.slice(j+1,st.at(i+1,default:xs.len()))).map(sub),i+1,app:true)
       }
     }
   }

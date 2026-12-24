@@ -15,7 +15,7 @@
   let fs=(..latin-serif,..zh-fangsong)
   let journal=[中国科学: 物理学 力学 天文学]
   let circle(n)=numbering("①",n)
-  let units-of(a,k)=a.at(k,default:"").split(regex("\\s*[；;]\\s*")).filter(u=>u!="")
+  let units-of(a,k)=a.at("affiliation_list",default:()).filter(u=>u.at("name",default:"")!="").map(u=>u.at(if k=="affiliation_en"{"name_en"}else{"name"},default:""))
   let units=authors.map(a=>units-of(a,"affiliation")).flatten().dedup()
   let textline(c,s:10pt,font:serif,gap:5pt,weight:"regular")=block(breakable:true,{
     set text(font:font,size:s,weight:weight)

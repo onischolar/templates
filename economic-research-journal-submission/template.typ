@@ -88,8 +88,8 @@
       let first=t.children.at(0,default:none)
       if first!=none and first.func()==table.header{
         let n=first.children.len()
-        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){
-          cen([续表 #if f.caption!=none{f.caption.counter.display(f.numbering)}])})
+        let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page(){block(width:100%,inset:(bottom:5pt),{
+          cen([续表 #if f.caption!=none{f.caption.counter.display(f.numbering)}])})})
         table(columns:(1fr,)*n,align:t.at("align",default:auto),table.header(repeat,..first.children),..t.children.slice(1))
       }else{t}
     }
@@ -119,6 +119,7 @@
   slots.body
   if slots.bib_entries.len()>0{
     v(12pt);plain(fmt([参考文献],s:10.5pt,w:"bold"));v(4pt)
+    {set text(font:face,size:7.5pt);set par(first-line-indent:(amount:2em,all:true),leading:4pt,justify:true);slots.at("bib_manual", default: none)}
     for e in slots.bib_entries{
       block(width:100%,breakable:true,below:4pt,{
         set text(font:if e.lang=="zh"{face}else{latin-serif},size:7.5pt)
@@ -126,7 +127,7 @@
         [#par(e.body)#if e.target!=none{label(e.target)}]
       })
     }
-  }
+  }else if slots.at("bibliography",default:none) not in (none,[]){v(12pt);plain(fmt([参考文献],s:10.5pt,w:"bold"));v(4pt);set text(font:face,size:7.5pt);set par(first-line-indent:(amount:2em,all:true),leading:4pt,justify:true);slots.bibliography}
   if "appendix" in slots{
     v(10pt);cen(fmt([附录],s:14pt,w:"bold"))
     counter(figure.where(kind:image)).update(0)

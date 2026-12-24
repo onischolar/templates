@@ -4,10 +4,12 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+
+  // Put the lower rule on the header row so it repeats with the header.
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
   let names = authors.map(a => a.name)
-  let split-aff(a) = a.affiliation.split("; ").filter(s => s != "")
+  let split-aff(a) = a.affiliation_list.map(u=>u.name).filter(x=>x!="")
   let affs = authors.map(split-aff).flatten().dedup()
   let author-notes = authors.filter(a => a.at("note", default: "") != "")
   let cors = authors.filter(a => a.at("corresponding", default: false))

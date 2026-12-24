@@ -1,0 +1,18 @@
+{
+ "id":"njxzc-graduate-course-paper",
+ "name":{"zh":"南京晓庄学院研究生课程论文（报告）","en":"Nanjing Xiaozhuang University Graduate Course Paper"},
+ "description":{"zh":"适用于南京晓庄学院研究生课程论文、报告和案例分析。","en":"For graduate course papers, reports and case analyses at Nanjing Xiaozhuang University."},
+ "class":"article","category":"report","lang":"zh-CN","citationStyle":"gb-t-7714-2015-numeric",
+ "reference":{"label":"南京晓庄学院2026—2027学年第一学期研究生课程考核通知附件3","url":"https://yjsc.njxzc.edu.cn/48/34/c9483a149556/page.htm"},
+ "params":{
+ "academic_year":{"type":"string","label":{"zh":"学年","en":"Academic year"},"setup":true},
+ "term":{"type":"string","label":{"zh":"学期","en":"Semester"},"options":["一","二"],"optionLabels":{"一":{"zh":"第一学期","en":"First semester"},"二":{"zh":"第二学期","en":"Second semester"}},"setup":true},
+ "course":{"type":"string","label":{"zh":"课程名称","en":"Course"},"setup":true},
+ "teacher":{"type":"string","label":{"zh":"教师姓名","en":"Instructor"},"setup":true},
+ "student_id":{"type":"string","label":{"zh":"学号","en":"Student ID"},"setup":true},
+ "discipline":{"type":"string","label":{"zh":"专业领域","en":"Field"},"setup":true},
+ "paper_language":{"type":"string","label":{"zh":"论文语言","en":"Paper language"},"options":["zh","en"],"optionLabels":{"zh":{"zh":"中文","en":"Chinese"},"en":{"zh":"英文","en":"English"}},"default":"zh","setup":true,"description":"英文课程论文须经任课教师同意。"}
+ },
+ "slotOrder":["abstract","body","bibliography","appendix"],
+ "review":{"privateFields":["teacher","student_id","discipline"],"privateSlots":["acknowledgements","author-bio","funding"]}
+}

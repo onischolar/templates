@@ -132,9 +132,7 @@
   show figure.caption:set text(font:face,size:9pt,weight:"bold")
   show figure.caption:set par(first-line-indent:0pt,leading:3pt)
   show figure.caption:set align(center)
-  show figure.where(kind:image):f=>{
-    if f.placement!=none{f}else{block(below:13pt,f)}
-  }
+  show figure.where(kind:image,placement:none):set block(below:13pt)
   set table(stroke:none,inset:(x:2pt,y:3pt),align:center+horizon)
   show table:set text(font:face,size:8pt)
   show table:set par(first-line-indent:0pt,leading:2pt)

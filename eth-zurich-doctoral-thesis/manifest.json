@@ -1,14 +1,71 @@
 {
-  "id":"eth-zurich-doctoral-thesis","class":"thesis","category":"thesis","lang":"en-US","citationStyle":"apa",
-  "name":{"zh":"苏黎世联邦理工学院 ETH 博士学位论文","en":"ETH Zurich Doctoral Thesis"},
-  "description":{"zh": "适用于苏黎世联邦理工学院博士学位论文。","en": "For doctoral theses at ETH Zurich."},
-  "reference":{"label":"ETH Zurich Doctoral Thesis and Appendices 2–3","url":"https://ethz.ch/students/en/doctorate/doctoral-thesis-examination.html"},
-  "params":{
-    "dissertation_number":{"type":"string","label":{"zh":"考试注册后赋予的论文编号（未知留空）","en":"Assigned thesis number; leave blank if not yet known"}},
-    "birth_date":{"type":"string","label":{"zh":"出生日期，日.月.年","en":"Date of birth, dd.mm.yyyy"}},
-    "acceptance_year":{"type":"string","label":{"zh":"院系正式接受年份","en":"Department Conference acceptance year"}},
-    "cover_language":{"type":"string","label":{"zh":"题名页语言：en 或 de","en":"Title-page language: en or de"}},
-    "german_degree_form":{"type":"string","label":{"zh":"德语称谓：Doktorin 或 Doktor","en":"German degree form: Doktorin or Doktor"}}
+  "id": "eth-zurich-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "苏黎世联邦理工学院 ETH 博士学位论文",
+    "en": "ETH Zurich Doctoral Thesis"
   },
-  "review":{"privateSlots":["examiners","curriculum-vitae","dedication","acknowledgements"]}
+  "description": {
+    "zh": "适用于苏黎世联邦理工学院博士学位论文。",
+    "en": "For doctoral theses at ETH Zurich."
+  },
+  "reference": {
+    "label": "ETH Zurich Doctoral Thesis and Appendices 2–3",
+    "url": "https://ethz.ch/students/en/doctorate/doctoral-thesis-examination.html"
+  },
+  "params": {
+    "dissertation_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Assigned thesis number; leave blank if not yet known"
+      },
+      "setup": true,
+      "description": "Assigned thesis number; leave blank if not yet known"
+    },
+    "birth_date": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期，日.月.年",
+        "en": "Date of birth, dd.mm.yyyy"
+      },
+      "setup": true
+    },
+    "acceptance_year": {
+      "type": "string",
+      "label": {
+        "zh": "院系正式接受年份",
+        "en": "Department Conference acceptance year"
+      },
+      "setup": true
+    },
+    "cover_language": {
+      "type": "string",
+      "label": {
+        "zh": "题名页语言：en 或 de",
+        "en": "Title-page language: en or de"
+      },
+      "setup": true
+    },
+    "german_degree_form": {
+      "type": "string",
+      "label": {
+        "zh": "德语称谓",
+        "en": "German degree form: Doktorin or Doktor"
+      },
+      "setup": true,
+      "description": "German degree form: Doktorin or Doktor"
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "examiners",
+      "curriculum-vitae",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
 }

@@ -50,7 +50,7 @@
     declaration([东南大学毕业（设计）论文独创性声明], "本人声明所呈交的毕业（设计）论文是我个人在导师指导下进行的研究工作及取得的研究成果。尽我所知，除了文中特别加以标注和致谢的地方外，论文中不包含其他人已经发表或撰写过的研究成果，也不包含为获得东南大学或其它教育机构的学位或证书而使用过的材料。与我一同工作的同志对本研究所做的任何贡献均已在论文中作了明确的说明并表示了谢意。", [论文作者签名：], [日期：　　　年　　月　　日], top: 47mm)
     declaration([东南大学毕业（设计）论文使用授权声明], "东南大学有权保留本人所送交毕业（设计）论文的复印件和电子文档，可以采用影印、缩印或其他复制手段保存论文。本人电子文档的内容和纸质论文的内容相一致。除在保密期内的保密论文外，允许论文被查阅和借阅，可以公布（包括刊登）论文的全部或部分内容。论文的公布（包括刊登）授权东南大学教务处办理。", [论文作者签名：\ 日期：　　年　　月　　日], [导师签名：\ 日期：　　年　　月　　日])
   }
-  set page(paper: "a4", margin: margins, header: none, footer: folio("I"), numbering: "I", footer-descent: 0pt)
+  set page(paper: "a4", margin: margins, header: none, footer: folio("I"), numbering: "I", footer-descent: 12pt)
   counter(page).update(1)
   let signed-ai = protected("signed_ai_pdf")
   if signed-ai != "" { for n in get("signed_ai_pages", default: (1,)) { page(margin: 0pt, header: none, footer: none, image("/" + signed-ai, page: n, width: 100%, height: 100%)) } }
@@ -107,7 +107,7 @@
       else if header.func() == table.header and t.numbering != none {
         let cont = context if here().page() > t.location().page() {
           let n = counter(figure.where(kind: table)).at(t.location()).first()
-          align(right, [续表 #numbering(t.numbering, n)])
+          {align(right, [续表 #numbering(t.numbering, n)]);v(5pt)}
         }
         table(columns: tbl.columns, align: tbl.align, table.header(
           table.cell(colspan: tbl.columns.len(), inset: 0pt, cont), table.hline(stroke: 1pt), ..header.children, table.hline(stroke: 0.6pt)
@@ -139,10 +139,14 @@
     if app and not nodes.any(roots) { heading(numbering: none, [附录 A]); idx = 1; if not serial { reset() } }
     for n in nodes {
       if roots(n) {
-        piece(part, calc.max(1, idx)); part = (); idx += 1
+        let prefix = if app and idx == 0 { part } else { () }
+        if not app or idx > 0 { piece(part, calc.max(1, idx)) }
+        part = (); idx += 1
         pagebreak(weak: true); v(21pt)
+        if prefix.len() > 0 and repr(prefix.last().func()) == "context" { prefix.pop() }
         if not serial { reset() }
         heading(numbering: none, if app { [附录 #numbering("A", idx) #n.body] } else { [第#numbering("一", idx)章 #n.body] })
+        part = prefix
       } else { part.push(n) }
     }
     piece(part, calc.max(1, idx))

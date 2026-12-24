@@ -54,7 +54,7 @@
   }))
   show table:set text(size:8pt)
   show table:set par(first-line-indent:0pt,leading:2pt)
-  set table(inset:(x:2pt,y:2pt))
+  set table(inset:(x:2pt,y:2pt),stroke:(_,y)=>(top:if y==0{.9pt}else{none},bottom:if y==0{.5pt}else{none}))
   show footnote.entry:set text(size:8pt)
   show footnote.entry:set par(first-line-indent:0pt)
   show link:l=>{
@@ -111,5 +111,8 @@
   if not blind and "competing-interests" in slots{heading(numbering:none)[Competing Interests];slots.at("competing-interests")}
   if not blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgment];slots.acknowledgements}
   if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:1.2pt)}
-  if "appendix" in slots{heading(numbering:none)[Appendix];run(slots.appendix)}
+  if "appendix" in slots and slots.appendix!=[]{
+    let appendix={heading(numbering:none)[Appendix];run(slots.appendix)}
+    context if measure(appendix,width:(width - gutter)/2).height < height/3{block(breakable:false,appendix)}else{appendix}
+  }
 }

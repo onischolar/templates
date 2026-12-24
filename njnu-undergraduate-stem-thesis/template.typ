@@ -101,7 +101,7 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let repeat=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt,f:face)
+          block(above:0pt,below:0pt,inset:(bottom:6pt),cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt,f:face))
         })
         table(columns:(1fr,)*n,table.header(repeat,table.hline(stroke:1.5pt),..h.children.map(x=>strong(x)),
           table.hline(stroke:.5pt)),..it.children.slice(1),table.hline(stroke:1.5pt))
@@ -130,14 +130,19 @@
   let series(xs,appendix:false)={
     let j=0
     if appendix and not xs.any(root){new();reset();j=1;heading(ap-title("A",[]),numbering:none)}
-    for x in xs{
+    let first=if appendix{xs.position(root)}else{none}
+    for (idx,x) in xs.enumerate(){
+      if first!=none and idx < first{continue}
       if root(x){
         new();reset();j+=1
         if appendix{
+          let prefix=if idx==first{xs.slice(0,idx)}else{()}
+          if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
           let h=heading(ap-title(numbering("A",j),x.body),numbering:none)
           let tag=x.at("label",default:none)
           if tag==none{h}else{[#h#tag]}
           counter(heading).update((j,0))
+          {set heading(numbering:(..xs)=>numbering("A.1",..xs.pos()));set figure(numbering:i=>numbering("A1",j,i));set math.equation(numbering:i=>[(#numbering("A.1",j,i))]);prefix.join()}
         }else{x}
       }else{
         let k=calc.max(1,j)

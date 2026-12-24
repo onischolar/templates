@@ -3,18 +3,7 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
-  let units-raw = meta.at("affiliations", default: ()).map(x =>
-    if repr(x).starts-with("\"") { x } else { x.name })
-  let expand(u) = {
-    if u == "" { () }
-    else if u in units-raw { (u,) }
-    else {
-      let k = units-raw.sorted(key: x => 0 - x.len()).find(x => u.starts-with(x + ", "))
-      if k == none { u.split(regex(";\\s*")).filter(x => x != "") }
-      else { (k,) + expand(u.slice(k.len() + 2)) }
-    }
-  }
-  let affiliations(a) = expand(a.at("affiliation", default: "")).dedup()
+  let affiliations(a) = a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()
   let units = authors.map(affiliations).flatten().dedup()
   let n(u) = str(units.position(x => x == u) + 1)
   let contacts = authors.filter(a => a.at("corresponding", default: false))
@@ -24,7 +13,24 @@
   let show-part(k, title) = {
     if k in slots { heading(outlined: false, title); slots.at(k) }
   }
-  let parts = (("abstract-objective", "Objective"), ("abstract-design", "Design"), ("abstract-setting", "Setting"), ("abstract-participants", "Participants"), ("abstract-interventions", "Interventions"), ("abstract-outcomes", "Main outcome measures"), ("abstract-results", "Results"), ("abstract-conclusions", "Conclusions"), ("abstract-registration", "Trial registration"))
+  let parts = (("abstract-objective",
+     "Objective"),
+     ("abstract-design",
+     "Design"),
+     ("abstract-setting",
+     "Setting"),
+     ("abstract-participants",
+     "Participants"),
+     ("abstract-interventions",
+     "Interventions"),
+     ("abstract-outcomes",
+     "Main outcome measures"),
+     ("abstract-results",
+     "Results"),
+     ("abstract-conclusions",
+     "Conclusions"),
+     ("abstract-registration",
+     "Trial registration"))
   let summary = (("synopsis-known", "What is already known on this topic"), ("synopsis-adds", "What this study adds"))
   let show-summary() = {
     if summary.any(((k, name)) => k in slots) {
@@ -50,7 +56,7 @@
   show table: set text(size: 10.5pt)
   show table: set par(leading: 10.5pt, first-line-indent: 0pt)
   set math.equation(numbering: "(1)")
-  show figure.where(kind: image): f => block(breakable: false, f)
+  show figure.where(kind: image): f => block(f)
   show regex("[!-~]{56,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
   block(sticky: true, below: 12pt, text(size: 15pt, weight: "bold", meta.title))
   if authors.len() > 0 {
@@ -92,7 +98,7 @@
     show-part("acknowledgements", [Acknowledgments])
     show-part("competing-interests", [Disclosure])
   }
-  if slots.bib_entries.len() > 0 {
+  if slots.at("bibliography",default:none) not in (none,[]){
     heading(outlined: false)[References]
     render-bib(slots.bibliography, size: 12pt, leading: 12pt, entry-spacing: 7pt)
   }

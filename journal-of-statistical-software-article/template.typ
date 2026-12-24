@@ -56,7 +56,7 @@
   }
   show figure.caption: set par(justify: false)
   show figure.caption: set block(above: 5pt)
-  show figure.where(kind: image): f => block(breakable: false, f)
+  show figure.where(kind: image): f => block(f)
   set table(inset: (x: 3pt, y: 3pt))
   show raw.where(block: true): set text(size: 10pt)
   set footnote(numbering: "1")
@@ -75,7 +75,8 @@
     for group in authors.chunks(2) {
       grid(columns: (1fr,) * group.len(), gutter: 11pt, align: center + top, ..group.map(a => block({
         strong(text(size: 12pt, a.name))
-        if a.affiliation != "" { parbreak(); text(size: base, a.affiliation) }
+        if (a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")).len()>0 { parbreak();
+ text(size: base, (a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")).join("; ")) }
       })))
       v(7pt)
     }
@@ -102,7 +103,7 @@
     slots.at("acknowledgements", default: [])
     slots.at("funding", default: [])
   }
-  if slots.bib_entries.len() > 0 {
+  if slots.bibliography not in (none,[],[ ]) {
     heading(numbering: none, outlined: false)[References]
     render-bib(slots.bibliography, size: base, leading: 2.6pt, entry-spacing: 5pt)
   }
@@ -120,7 +121,8 @@
       for a in contacts {
         block(below: 5pt, {
           a.name
-          if a.affiliation != "" { linebreak(); a.affiliation }
+          if (a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")).len()>0 { linebreak();
+ (a.at("affiliation_list",default:()).map(x=>if x.at("name_en",default:"")!=""{x.name_en}else{x.at("name",default:"")}).filter(x=>x!="")).join("; ") }
           let email = a.at("email", default: "")
           if email != "" { linebreak(); [E-mail: #link("mailto:" + email, email)] }
         })

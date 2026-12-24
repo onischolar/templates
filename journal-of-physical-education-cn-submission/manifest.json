@@ -1,0 +1,128 @@
+{
+  "id": "journal-of-physical-education-cn-submission",
+  "name": {
+    "zh": "体育学刊投稿稿",
+    "en": "Journal of Physical Education Submission"
+  },
+  "description": {
+    "zh": "适用于《体育学刊》中文体育科学论文双盲投稿，含中英文摘要、三级标题、三线表与圈码篇后注。",
+    "en": "Chinese submissions to Journal of Physical Education with bilingual front matter, numbered headings, three-rule tables and circled endnotes."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "《体育学刊》现行来稿格式与撰写要求（修订版）",
+    "url": "https://tyxk.scnu.edu.cn/tougaoxuzhi/geshiyaoqiu/"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "仅填有正式编号的项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、出生年、性别、职称、学历、研究方向和邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写真实通信作者姓名。"
+    },
+    "reference_override": {
+      "type": "string",
+      "label": {
+        "zh": "修订题录",
+        "en": "Reference correction"
+      },
+      "description": "每行引用键=完整真实题录，不含编号。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "由编辑完成，未分配可留空。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写准确文献标识码。"
+    },
+    "mode": {
+      "type": "string",
+      "default": "review",
+      "options": [
+        "review",
+        "final"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名审稿",
+          "en": "Anonymous review"
+        },
+        "final": {
+          "zh": "具名稿",
+          "en": "Named manuscript"
+        }
+      },
+      "label": {
+        "zh": "稿件模式",
+        "en": "Manuscript mode"
+      },
+      "setup": true,
+      "description": "投稿默认匿名；软件匿名开关优先。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "只填写编辑部确认的收稿日期。"
+    },
+    "article_no": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "只填已正式分配的文章编号。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

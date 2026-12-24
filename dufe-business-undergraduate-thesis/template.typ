@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
@@ -66,7 +67,7 @@
       place(top,dy:29.5pt,block(width:100%,mid(tx(htext,z:10.5pt,b:true))+v(2pt)+line(length:100%,stroke:1.2pt)+v(.8pt)+line(length:100%,stroke:.4pt)))
     }
   }
-  let footer=context place(bottom,dy:-49pt,block(width:100%,mid(tx(folio(here().page()),z:10.5pt,f:latin-serif))))
+  let footer=context place(bottom,dy:-15pt,block(width:100%,mid(tx(folio(here().page()),z:10.5pt,f:latin-serif))))
   set page(header:header,footer:footer,header-ascent:0pt,footer-descent:0pt)
   let ht(l,z:16pt,f:zh-sans,top:57pt)={
     v(top)
@@ -100,7 +101,7 @@
     let vals=counter(heading).at(it.location())
     [#numbering(hn,..vals)]
   }
-  if m("toc",d:true)!=false{
+  context if m("toc",d:true)!=false and query(heading).any(h=>h.outlined and h.level<=2){
     mark("toc",[目录])
     ht([目　录])
     show outline.entry:e=>context{
@@ -172,6 +173,8 @@
     section("refs",[主要参考文献])
     let entries=slots.at("bib_entries",default:())
     if entries.len()>0{
+      let manual=slots.at("bib_manual", default: none)
+      if has(manual){render-bib(manual,size:12pt,leading:10pt,entry-spacing:10pt);parbreak()}
       let is-cn=e=>e.at("lang",default:"")=="zh"
       let seq=entries.filter(is-cn)+entries.filter(e=>not is-cn(e)).sorted(key:e=>e.at("order",default:e.index))
       for (i,e) in seq.enumerate(){[#if e.target!=none {[#metadata(none)#label(e.target)]}#(i + 1).#h(.25em)#e.body];parbreak()}

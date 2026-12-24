@@ -15,9 +15,12 @@
     pagebreak(weak:true,to:"odd")
     [#metadata(none)<tju-ge-after>]
   }
-  let blank-page(p)=query(<tju-ge-before>).zip(query(<tju-ge-after>)).any(((a,b))=>a.location().page() < p and p < b.location().page())
   let parts(x)=if x.func()==[].func(){x.children}else{(x,)}
   let chapter(x)=x.func()==heading and x.depth==1
+  let blank-page(p)=query(<tju-ge-before>).zip(query(<tju-ge-after>)).any(((a,b))=>
+    (a.location().page() < p and p < b.location().page()) or
+    (calc.even(p) and a.location().page()==p and b.location().page()==p+1
+      and not ("abstract" in slots or "abstract-en" in slots) and not parts(slots.body).any(chapter)))
   let clean(x)=page(..geo,header:none,footer:none,numbering:none,x)
   let c(x,n:12pt,font:face,weight:"regular")=align(center,{
     set par(first-line-indent:0pt,leading:7pt,spacing:7pt,justify:false)
@@ -131,7 +134,7 @@
       else{
         let cont=table.cell(colspan:hdr.children.len(),inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
           let sel=figure.where(kind:table)
-          c([表 #numbering(fg.numbering,..counter(sel).at(fg.location()))（续）],n:10.5pt)
+          c([表 #numbering(fg.numbering,..counter(sel).at(fg.location()))（续）],n:10.5pt);v(5pt,weak:false)
         })
         table(columns:it.columns,align:it.align,inset:it.inset,
           table.header(cont,table.hline(stroke:1pt),..hdr.children,table.hline(stroke:.65pt)),
@@ -160,7 +163,7 @@
     }
   }
   let sec(t,x)={new();heading(t,numbering:none);x}
-  if slots.at("bib_entries",default:()).len()>0 and "bibliography" in slots{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]){
     sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:5pt,entry-spacing:8pt))
   }
   if "appendix" in slots{
@@ -171,8 +174,9 @@
       for (i,j) in st.enumerate(){
         let subsection(x)=if chapter(x){heading([附录 #numbering("A",i+1)　#x.body],numbering:none)}
           else if x.func()==heading{heading(x.body,level:x.depth,outlined:false,numbering:none)}else{x}
-        let start=if i==0{0}else{j}
-        let p=xs.slice(start,st.at(i+1,default:xs.len())).map(subsection)
+        let prefix=if i==0{xs.slice(0,j)}else{()}
+        let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
+        let p=(anchor+(xs.at(j),)+prefix+xs.slice(j+1,st.at(i+1,default:xs.len()))).map(subsection)
         new();render(p,i+1,app:true)
       }
     }

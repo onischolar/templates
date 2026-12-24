@@ -1,3 +1,4 @@
+
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -96,13 +97,11 @@
     let ack=slots.at("acknowledgements",default:none)
     if part=="final" and not anon and has(ack){head("Acknowledgement");ack;parbreak()}
     let rr=slots.at("bib_entries",default:())
-    if rr.len()>0 or "bibliography" in slots{
+    if rr.len()>0 or slots.at("bibliography",default:none) not in (none,[],[ ]){
       head("References")
+      set par(first-line-indent:0pt,leading:1.8pt,spacing:6pt)
+      slots.at("bib_manual", default: none)
       if rr.len()>0{oni-bib-default(mode:"hanging",entries:rr,hanging-indent:10mm,leading:1.8pt,entry-spacing:6pt)}
-      else{
-        set par(first-line-indent:0pt,leading:1.8pt,spacing:6pt)
-        slots.bibliography
-      }
     }
     if has(slots.at("appendix",default:none)){slots.appendix}
   }

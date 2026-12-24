@@ -62,13 +62,14 @@
   show footnote.entry: set text(size: 7pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 1pt)
   show link: it => { show regex("\\S{45,}"): x => x.text.clusters().chunks(10).map(c => c.join()).join(sym.zws); it }
-  let units = authors.map(a => a.at("affiliation", default: "")).dedup()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.at("name",default:"")}).filter(x=>x!="").dedup().join("; ")
+  let units = authors.map(units-of).dedup()
   let front = {
     align(center, block(below: 10pt, text(font: latin-sans, size: 17.2pt, weight: "bold", title)))
     let cards = units.map(unit => align(center, block({
       set text(size: 10pt)
       set par(first-line-indent: 0pt, justify: false, spacing: 2pt, leading: 2pt)
-      let people = authors.filter(a => a.at("affiliation", default: "") == unit)
+      let people = authors.filter(a => units-of(a) == unit)
       for a in people { text(size: 12pt, a.name); linebreak() }
       if unit != "" and unit != none { unit }
       let mails = people.map(a => a.at("email", default: "")).filter(x => x != "" and x != none)
@@ -129,7 +130,7 @@
     counter(heading).update(0)
     run(slots.appendix)
   }
-  if slots.at("bibliography", default: []) != [] {
+  if slots.at("bibliography", default: none) not in (none,[]) {
     heading(numbering: none, [References])
     render-bib(slots.bibliography, size: 7pt, leading: 1pt, entry-spacing: 0pt)
   }

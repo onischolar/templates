@@ -4,7 +4,10 @@
     "zh": "华南理工大学学术型硕士学位论文",
     "en": "South China University of Technology academic master thesis"
   },
-  "description": {"zh": "适用于华南理工大学学术学位硕士论文。","en": "For academic master’s theses at South China University of Technology."},
+  "description": {
+    "zh": "适用于华南理工大学学术学位硕士论文。",
+    "en": "For academic master’s theses at South China University of Technology."
+  },
   "class": "thesis",
   "category": "thesis",
   "lang": "zh-CN",
@@ -19,35 +22,40 @@
       "label": {
         "zh": "所在学院",
         "en": "School"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "学科专业",
         "en": "Major"
-      }
+      },
+      "setup": true
     },
     "submitted": {
       "type": "string",
       "label": {
         "zh": "论文提交日期",
         "en": "Submitted"
-      }
+      },
+      "setup": true
     },
     "adviser": {
       "type": "string",
       "label": {
         "zh": "指导教师",
         "en": "Adviser"
-      }
+      },
+      "setup": true
     },
     "title_en": {
       "type": "string",
       "label": {
         "zh": "英文题目",
         "en": "English title"
-      }
+      },
+      "setup": true
     },
     "author_en": {
       "type": "string",
@@ -68,7 +76,8 @@
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     },
     "classification": {
       "type": "string",
@@ -89,7 +98,8 @@
       "label": {
         "zh": "申请学位",
         "en": "Degree"
-      }
+      },
+      "setup": true
     },
     "defence_date": {
       "type": "string",
@@ -141,7 +151,8 @@
       "label": {
         "zh": "单盲具名送审",
         "en": "Review copy (single-blind, named)"
-      }
+      },
+      "setup": true
     },
     "duplex_print": {
       "type": "boolean",
@@ -153,23 +164,26 @@
     "department_label": {
       "type": "string",
       "label": {
-        "zh": "所在学院（双盲封面按校方样本保留）",
+        "zh": "封面学院称谓",
         "en": "Public school/department label on review cover"
-      }
+      },
+      "description": "所在学院（双盲封面按校方样本保留）"
     },
     "humanities": {
       "type": "boolean",
       "label": {
         "zh": "人文社科标题序号",
         "en": "Humanities heading sequence"
-      }
+      },
+      "setup": true
     },
     "inline_citations": {
       "type": "boolean",
       "label": {
         "zh": "正文引文按平排模式",
         "en": "Inline citation mode"
-      }
+      },
+      "setup": true
     },
     "second_adviser": {
       "type": "string",
@@ -223,9 +237,10 @@
     "endnotes": {
       "type": "boolean",
       "label": {
-        "zh": "篇末注（默认页末注）",
-        "en": "Endnotes instead of page footnotes"
-      }
+        "zh": "篇末注",
+        "en": "Endnotes"
+      },
+      "description": "默认页末注。"
     },
     "approved_english": {
       "type": "boolean",

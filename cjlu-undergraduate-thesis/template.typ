@@ -17,8 +17,21 @@
     text(c,size:size,font:font,weight:weight,top-edge:1em,bottom-edge:0pt)
   }))
   let leaf(x)=page(..pg,header:none,footer:none,numbering:none,x)
-  let field(rows,cover:false)=grid(columns:(43mm,1fr,36mm,1fr),column-gutter:5pt,row-gutter:if cover{10pt}else{7pt},align:left+top,
-    ..rows.map(r=>r).flatten())
+  // The source cover uses paired underlined values. Preserve the pairs for
+  // ordinary values, but allow an unusually long real value the whole row.
+  let field(rows,cover:false)=context{
+    let c1=if cover{32mm}else{36mm}
+    let c2=if cover{32mm}else{26mm}
+    let avail=(155mm - c1 - c2 - 15pt)/2
+    let val(x)=block(width:100%,stroke:(bottom:.45pt),inset:(bottom:2pt),align(left,x))
+    let cells=rows.map(r=>{
+      let (k1,v1,k2,v2)=r
+      if measure(v1,width:avail).height>2.55*text.size or measure(v2,width:avail).height>2.55*text.size{
+        (k1,grid.cell(colspan:3,val(v1)),k2,grid.cell(colspan:3,val(v2)))
+      }else{(k1,val(v1),k2,val(v2))}
+    }).flatten()
+    grid(columns:(c1,1fr,c2,1fr),column-gutter:5pt,row-gutter:if cover{10pt}else{7pt},align:left+top,..cells)
+  }
   show:oni-academic-defaults
   set document(title:title,author:names)
   set text(font:serif,size:12pt,top-edge:12pt,bottom-edge:0pt)
@@ -42,9 +55,9 @@
     v(30pt);names-block();v(.8fr);title-block();v(.95fr)
     set text(size:18pt)
     field((
-      ([学生姓名：],author,[学号：],g("student_id")),
-      ([学生专业：],g("major"),[班级：],g("class_group")),
-      ([二级学院：],g("department"),[指导教师：],advisor),
+      ([学生姓名],author,[学号],g("student_id")),
+      ([学生专业],g("major"),[班级],g("class_group")),
+      ([二级学院],g("department"),[指导教师],advisor),
     ),cover:true)
     v(.8fr);q([中国计量大学],18pt);v(9pt);q(g("date"),18pt);v(6pt)
   })
@@ -66,10 +79,10 @@
     v(42pt);names-block();v(.7fr);title-block();v(.77fr)
     set text(size:14pt)
     field((
-      ([作　者：],author,[学号：],g("student_id")),
-      ([申请学位：],deg,[指导教师：],advisor),
-      ([学科专业：],g("major"),[培养单位：],[中国计量大学]),
-      ([答辩委员会主席：],g("chair"),[评阅人：],g("reviewer")),
+      ([作　者],author,[学号],g("student_id")),
+      ([申请学位],deg,[指导教师],advisor),
+      ([学科专业],g("major"),[培养单位],[中国计量大学]),
+      ([答辩委员会主席],g("chair"),[评阅人],g("reviewer")),
     ))
     v(.63fr);q(g("date"),14pt);v(12pt)
   })
@@ -201,7 +214,11 @@
   let is-chapter(x)=x.func()==heading and x.depth==1
   let chaptered(xs,app:false)={
     let j=0
-    for x in parts(xs){
+    let items=parts(xs)
+    let k=if app{items.position(is-chapter)}else{none}
+    let prefix=if k!=none and k>0{items.slice(0,k)}else{()}
+
+    for x in (if k!=none{items.slice(k)}else{items}){
       if is-chapter(x){
         if j>0{n()}
         j+=1
@@ -209,6 +226,7 @@
         counter(figure.where(kind:table)).update(0)
         counter(math.equation).update(0)
         x
+        if app and j==1{for q in prefix{set figure(numbering:i=>numbering("A.1",1,i));set math.equation(numbering:i=>[(#numbering("A.1",1,i))]);q}}
       }else{
         let k=calc.max(1,j)
         let f=if app{"A.1"}else{"1.1"}

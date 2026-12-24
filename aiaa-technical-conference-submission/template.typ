@@ -56,7 +56,7 @@
   show figure.caption: set align(center)
   set table(inset: (x: 3pt, y: 3pt))
   show table: set text(size: 9.5pt)
-  show figure.where(kind: image): f => block(breakable: false, f)
+  show figure.where(kind:image):set block(above: 10pt + leading, below: 10pt + leading)
   show regex("[!-~]{58,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
   align(center, {
     set par(first-line-indent: 0pt, leading: 3pt)
@@ -92,7 +92,7 @@
     }
   }
   part("data-availability", [Data Availability])
-  if slots.bib_entries.len() > 0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     heading(numbering: none, outlined: false)[References]
     render-bib(slots.bibliography, size: if journal { 10pt } else { 9pt }, leading: 3pt, entry-spacing: 3pt)
   }

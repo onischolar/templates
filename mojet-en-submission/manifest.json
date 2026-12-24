@@ -1,0 +1,194 @@
+{
+  "id": "mojet-en-submission",
+  "name": {
+    "zh": "Malaysian Online Journal of Educational Technology 投稿稿",
+    "en": "Malaysian Online Journal of Educational Technology Submission"
+  },
+  "description": {
+    "zh": "适用于 Malaysian Online Journal of Educational Technology 的投稿稿，含匿名正文与独立署名页。",
+    "en": "Anonymous manuscript and separate title page for Malaysian Online Journal of Educational Technology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Current MOJET submission guidelines and two official Word templates",
+    "url": "https://mojet.net/index.php/mojet/guideliness"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "输出",
+        "en": "Output"
+      },
+      "default": "preview",
+      "options": [
+        "preview",
+        "manuscript",
+        "title-page"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "总览",
+          "en": "Local preview"
+        },
+        "manuscript": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "title-page": {
+          "zh": "署名页",
+          "en": "Title page"
+        }
+      },
+      "setup": true,
+      "description": "Use the overview for proofreading. Submit the editable files separately as specified by the journal."
+    },
+    "academic_titles": {
+      "type": "string",
+      "label": {
+        "zh": "职称",
+        "en": "Academic titles"
+      },
+      "default": "",
+      "description": "Each line: exact author name | title."
+    },
+    "expertise": {
+      "type": "string",
+      "label": {
+        "zh": "专业领域",
+        "en": "Expertise"
+      },
+      "default": "",
+      "description": "Each line: exact author name | expertise."
+    },
+    "author_emails": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮件",
+        "en": "Email addresses"
+      },
+      "default": "",
+      "description": "Each line: exact author name | email."
+    },
+    "author_orcids": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "default": "",
+      "description": "Each line: exact author name | ORCID."
+    },
+    "postal_addresses": {
+      "type": "string",
+      "label": {
+        "zh": "邮寄地址",
+        "en": "Postal addresses"
+      },
+      "default": "",
+      "description": "Each line: exact author name | address."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "default": "",
+      "description": "Exact full name."
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI声明",
+        "en": "Generative AI disclosure"
+      },
+      "default": "",
+      "description": "Actual declaration only."
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethical approval"
+      },
+      "default": "",
+      "description": "Actual declaration only."
+    },
+    "conflicts": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "default": "",
+      "description": "Actual declaration only."
+    },
+    "consent": {
+      "type": "string",
+      "label": {
+        "zh": "发表同意",
+        "en": "Consent for publication"
+      },
+      "default": "",
+      "description": "Actual declaration only."
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性",
+        "en": "Data availability"
+      },
+      "default": "",
+      "description": "Actual declaration only."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      },
+      "default": "",
+      "description": "Actual declaration only."
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "default": "",
+      "description": "Actual declaration only."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "academic_titles",
+      "expertise",
+      "author_emails",
+      "author_orcids",
+      "postal_addresses",
+      "corresponding_author",
+      "ai_disclosure",
+      "ethics",
+      "conflicts",
+      "consent",
+      "data_availability",
+      "funding",
+      "contributions"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -38,7 +38,10 @@
   let ys(x,y)=for (i,v) in ([年],[月],[日]).enumerate() {tx(x+i*30,y,v)}
   let date-line(y)={
     for (i,(x,w)) in ((177,35),(225.95,28.05),(267.95,21),(330.95,42),(387,27.95),(429,27.95)).enumerate(){
-      col(x,y,w,p(("from_year","from_month","from_day","to_year","to_month","to_day").at(i)))
+      let key=("from_year","from_month","from_day","to_year","to_month","to_day").at(i)
+      let val=meta.at(key,default:0)
+      let valid=val!=none and val==calc.floor(val) and (if calc.rem(i,3)==0 {val>=1000 and val<=9999}else if calc.rem(i,3)==1 {val>=1 and val<=12}else{val>=1 and val<=31})
+      col(x,y,w,if named and valid{str(int(val))}else{""})
     }
     for (x,t) in ((212.04,[年]),(254.04,[月]),(288.96,[日----]),(372.96,[年]),(414.96,[月]),(456.96,[日])){tx(x,y,t,size:14pt)}
   }
@@ -90,7 +93,7 @@
       v(7.95pt)
       b
       let bib=slots.at("bib_entries",default:())
-      if bib.len()>0 {oni-bib-default(entries:bib)}
+      if slots.bibliography not in (none,[],[ ]) {slots.at("bib_manual",default:none);oni-bib-default(entries:bib)}
       get("appendix")
     }
     block(height:85pt,above:0pt,below:0pt,breakable:false,[])

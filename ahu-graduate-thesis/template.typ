@@ -175,7 +175,7 @@
       if r!=none and r.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=r.children.len()
         let cont=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.numbering!=none{
-          cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt)
+          block(width:100%,inset:(bottom:5pt),cen([表 #numbering(f.numbering,..counter(figure.where(kind:table)).at(f.location()))（续）],n:10.5pt))
         })
         table(columns:(1fr,)*n,table.header(cont,table.hline(stroke:1pt),..r.children.map(strong),table.hline(stroke:.5pt)),
           ..it.children.slice(1),table.hline(stroke:1pt))

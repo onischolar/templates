@@ -118,7 +118,7 @@
   frame(written(w,663pt,{
     block(sticky:true,[研究工作总结简介（研究的重点和难点；任务完成情况；主要改革成果和实践效果；特色及创新点；成果水平和实际推广应用价值等）])
     ss("body")
-    if slots.bib_entries.len()>0 {render-bib(slots.bibliography)}
+    if slots.at("bibliography",default:none) not in (none,[]) {render-bib(slots.bibliography)}
   }))
   if not b {
     pagebreak(weak:true)

@@ -47,7 +47,7 @@
    align(center,block(above:6pt,below:5pt,authors.map(a=>a.name).join("　")))
    let e=authors.map(a=>a.at("name_en",default:none)).filter(has)
    if e.len()>0{align(center,block(above:4.5pt,below:6pt,text(font:latin-serif,e.join(", "))))}
-   field("工作单位：",authors.map(a=>[ #a.name#if a.affiliation_list.len()>0{[：#a.affiliation_list.map(u=>u.name).dedup().join("；")]}]).join("；"))
+   field("工作单位：",authors.filter(a=>a.affiliation_list.len()>0).map(a=>[#a.name：#a.affiliation_list.map(u=>u.name).dedup().join("；")]).join("；"))
   }
   field("通信地址：",f("address"))
   field("联系电话：",f("phone"))
@@ -58,19 +58,27 @@
  }
  if not title-only{
   if named{pagebreak(weak:true)}
-  {
+  set page(columns:2)
+  set columns(gutter:10mm)
+  let front={
    set par(leading:4.5pt,spacing:4.5pt,first-line-indent:0pt)
    header(meta.title)
    field("摘要：",S("abstract"))
    if meta.keywords_list.len()>0{field("关键词：",meta.keywords_list.join("；"))}
-  }
   v(5pt)
-  columns(2,gutter:10mm)[
+  }
+  place(top,scope:"parent",float:true,clearance:0pt,block(width:100%,front))
+  [
    #{
-    show footnote:it=>{
-     [#metadata(it.body)#nt]
+    set footnote(numbering:nota)
+    show figure.where(scope:"parent"):f=>{
+  show footnote:n=>[#metadata(n.location()) <mue-float-note>#n]
+  f
+ }
+ show footnote:it=>{
+     [#metadata((it.body,it.location()))#nt]
      context{
-      let p=query(nt).map(n=>n.value).dedup().position(n=>n==it.body)
+      let p=query(nt).map(n=>n.value.first()).dedup().position(n=>n==it.body)
       if p!=none{super(nota(p+1))}
      }
     }
@@ -80,14 +88,18 @@
    #{
     set par(leading:4.5pt,spacing:4.5pt,first-line-indent:0pt)
     context{
-     let notes=query(nt).map(n=>n.value).dedup()
-     if notes.len()>0{sec[注释];for (i,n) in notes.enumerate(){block(above:4.5pt,below:4.5pt,[#nota(i+1) #n])}}
+     let notes=query(nt)
+     let floats=query(<mue-float-note>).map(n=>n.value)
+     let items=notes.map(n=>n.value.first()).dedup()
+     let ordinary=notes.filter(n=>n.value.last() not in floats).map(n=>n.value.first()).dedup()
+     if ordinary.len()>0{sec[注释];for n in ordinary{block(above:4.5pt,below:4.5pt,[#nota(items.position(x=>x==n)+1) #n])}}
     }
-    if slots.bib_entries.len()>0{sec[参考文献];render-bib(slots.bibliography)}
+    if slots.at("bibliography",default:none) not in (none,[]){sec[参考文献];render-bib(slots.bibliography)}
    }
   ]
   if has(S("abstract-en")){
    pagebreak(weak:true)
+   set page(columns:1)
    set text(font:latin-serif,lang:"en")
    set par(leading:4.5pt,spacing:4.5pt,first-line-indent:0pt,justify:false)
    if has(f("title_en")){header(f("title_en"),sz:13pt,face:latin-serif)}

@@ -169,7 +169,16 @@
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
-    if xs.any(is-chapter){series(xs,appendix:true)}else{section([附录],slots.appendix)}
+    let first=xs.position(is-chapter)
+    if first==none{
+      advance();heading([附录],numbering:none)
+      counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
+      series(xs,appendix:true)
+    }else{
+      let intro=xs.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      series((xs.at(first),)+intro+xs.slice(first+1),appendix:true)
+    }
   }
   if not blind and "publications" in slots{section([攻读博士学位期间取得的研究成果],slots.publications)}
   if not blind and "acknowledgements" in slots{section([致谢],slots.acknowledgements,listed:false)}

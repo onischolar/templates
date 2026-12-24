@@ -20,10 +20,11 @@
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "已填写的学校统一印制封面 PDF",
-        "en": "Completed official cover PDF"
+        "zh": "统一印制封面",
+        "en": "Official cover PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "上传已填写的学校统一印制封面 PDF。"
     },
     "statement_pdf": {
       "type": "string",
@@ -44,38 +45,43 @@
     "ai_pdf": {
       "type": "string",
       "label": {
-        "zh": "学校要求的 AI 使用报备表 PDF",
+        "zh": "AI声明PDF",
         "en": "Required AI-use declaration PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "学校要求的 AI 使用报备表 PDF"
     },
     "review_number": {
       "type": "string",
       "label": {
         "zh": "匿名送审题名页所需学号",
         "en": "Student number required for the anonymous title page"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "具名题名页编号（学号）",
         "en": "Student number for the named title page"
-      }
+      },
+      "setup": true
     },
     "cover_date": {
       "type": "string",
       "label": {
         "zh": "封面提交日期（中文数字）",
         "en": "Submission date in Chinese numerals for the cover"
-      }
+      },
+      "setup": true
     },
     "date": {
       "type": "string",
       "label": {
         "zh": "中文题名页日期",
         "en": "Date for the Chinese title page"
-      }
+      },
+      "setup": true
     },
     "date_en": {
       "type": "string",
@@ -89,21 +95,24 @@
       "label": {
         "zh": "学生类别（全日制、非全日制等）",
         "en": "Student category (full-time, part-time, etc.)"
-      }
+      },
+      "setup": true
     },
     "college": {
       "type": "string",
       "label": {
         "zh": "培养学院",
         "en": "School or college"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "学科专业或专业学位领域",
         "en": "Discipline or professional degree field"
-      }
+      },
+      "setup": true
     },
     "major_en": {
       "type": "string",
@@ -117,7 +126,8 @@
       "label": {
         "zh": "导师姓名（封面请含职称）",
         "en": "Supervisor name (include title for the cover)"
-      }
+      },
+      "setup": true
     },
     "coadvisor": {
       "type": "string",
@@ -199,23 +209,26 @@
     "figures_en": {
       "type": "string",
       "label": {
-        "zh": "英文图题，按图序逐行填写",
-        "en": "English figure captions, one per line"
-      }
+        "zh": "英文图题",
+        "en": "English figure captions"
+      },
+      "description": "按图序逐行填写。"
     },
     "tables_en": {
       "type": "string",
       "label": {
-        "zh": "英文表题，按表序逐行填写",
-        "en": "English table captions, one per line"
-      }
+        "zh": "英文表题",
+        "en": "English table captions"
+      },
+      "description": "按表序逐行填写。"
     },
     "table_units": {
       "type": "string",
       "label": {
-        "zh": "整表计量单位，按表序逐行填写",
-        "en": "Whole-table units, one per line"
-      }
+        "zh": "整表计量单位",
+        "en": "Table measurement units"
+      },
+      "description": "按表序逐行填写。"
     }
   },
   "slotOrder": [

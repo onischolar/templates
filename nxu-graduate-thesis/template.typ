@@ -103,6 +103,7 @@
     let v=query(<nxu-body>).at(0,default:none)
     v!=none and l.page()>=v.location().page()
   }
+  let empty-front=not ("abstract" in slots or "abstract-en" in slots or bs.any(ch) or g("illustration_lists")==true or g("symbols")!="")
   let header=context{
     let loc=here()
     let prev=query(heading.where(level:1)).filter(x=>x.location().page()<=loc.page()).at(-1,default:none)
@@ -111,7 +112,7 @@
     ]}
     let a=query(<nxu-front-end>).at(0,default:none)
     let b=query(<nxu-body>).at(0,default:none)
-    if a==none or b==none or b.location().page()!=loc.page()+1 or a.location().page()==loc.page(){
+    if a==none or b==none or b.location().page()!=loc.page()+1 or (a.location().page()==loc.page() and not empty-front){
     block(width:100%,inset:(bottom:1.2pt),stroke:(bottom:.45pt),{
       set text(font:face,size:10.5pt)
       set par(first-line-indent:0pt,justify:false,leading:3pt)
@@ -122,7 +123,7 @@
     let pos=here().page()
     let a=query(<nxu-front-end>).at(0,default:none)
     let b=query(<nxu-body>).at(0,default:none)
-    if k=="1" or a==none or b==none or b.location().page()!=pos+1 or a.location().page()==pos{
+    if k=="1" or a==none or b==none or b.location().page()!=pos+1 or (a.location().page()==pos and not empty-front){
       centered(counter(page).display(k),n:9pt,f:latin-serif,w:"regular")
     }
   }
@@ -213,8 +214,10 @@
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
         let cont=table.cell(colspan:n,inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
-          centered([表 #nu（续）],n:9pt)
-          if en!=""{centered([Table #nu (continued)],n:9pt,f:latin-serif)}
+          block(inset:(bottom:5pt),{
+            centered([表 #nu（续）],n:9pt)
+            if en!=""{centered([Table #nu (continued)],n:9pt,f:latin-serif)}
+          })
         })
         table(columns:(1fr,)*n,table.header(cont,table.hline(stroke:1.3pt),..h.children,table.hline(stroke:.6pt)),
           ..it.children.slice(1),table.hline(stroke:1.3pt))
@@ -247,10 +250,12 @@
     else{
       for (v,k) in i.enumerate(){
         new();let n=numbering("A",v + 1)
+        let intro=if v==0{s.slice(0,k)}else{()}
+
         sec([附录 #n#h(1em)#s.at(k).body])
         counter(heading).update((v + 1,0))
         set heading(numbering:(..z)=>numbering("A.1",..z.pos()))
-        group(s.slice(k + 1,i.at(v + 1,default:s.len())),n)
+        group(intro+s.slice(k + 1,i.at(v + 1,default:s.len())),n)
       }
     }
   }

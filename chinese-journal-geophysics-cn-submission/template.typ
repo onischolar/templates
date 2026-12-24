@@ -1,3 +1,5 @@
+#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show: oni-academic-defaults
@@ -9,18 +11,8 @@
     set par(first-line-indent:0pt,leading:lead,spacing:0pt,justify:false)
     b
   }))
-  let parts(s)=s.split(regex("[;；\\n]\\s*")).filter(x=>x!="")
-  let registry=meta.at("affiliations",default:()).filter(a=>not repr(a).starts-with("\""))
-  let registered=registry.map(a=>a.name)
-  let normalize-units(s)={
-    if s==""{()}
-    else if s in registered{(s,)}
-    else{
-      let first=registered.sorted(key:u=>0-u.len()).find(u=>s.starts-with(u+", "))
-      if first==none{parts(s)}else{(first,)+normalize-units(s.slice(first.len()+2))}
-    }
-  }
-  let a-units(a)=normalize-units(a.at("affiliation",default:""))
+  let registry=authors.map(a=>a.affiliation_list).flatten()
+  let a-units(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="")
   let units=authors.map(a-units).flatten().dedup()
   let tag(i)=str(i+1)
   let people(en:false)={
@@ -35,12 +27,8 @@
       v(5pt)
       for (i,u) in units.enumerate(){
         let shown=if en{
-          let vals=ns.map(a=>{
-            let k=a-units(a).position(x=>x==u)
-            if k!=none{parts(a.at("affiliation_en",default:"")).at(k,default:"")}else{""}
-          }).filter(v=>v!="")
-          let loc=registry.find(x=>x.at("name",default:"")==u and x.at("name_en",default:"")!="")
-          if loc==none{vals.at(0,default:"")}else{loc.name_en}
+          let loc=registry.find(x=>x.name==u and x.at("name_en",default:"")!="")
+          if loc==none{""}else{loc.name_en}
         }else{u}
         if shown!=""{center-line(if en{[#tag(i) #shown]}else{[#tag(i) #shown]},font:if en{latin-serif}else{cn},size:12pt)}
       }
@@ -123,11 +111,12 @@
     slots.acknowledgements
   }
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0{
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     heading(numbering:none,outlined:false)[参考文献]
     {
       set text(size:10.5pt)
       set par(leading:8.1pt,spacing:8.1pt,first-line-indent:(amount:21pt,all:true))
+      render-bib(slots.at("bib_manual", default: none),size:10.5pt,leading:8.1pt,entry-spacing:8.1pt)
       for e in bib{block(width:100%,{if e.target!=none{[#metadata(none)#label(e.target)]};e.body})}
     }
   }

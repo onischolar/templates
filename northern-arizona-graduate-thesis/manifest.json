@@ -1,0 +1,141 @@
+{
+  "id": "northern-arizona-graduate-thesis",
+  "name": {
+    "zh": "北亚利桑那大学学位论文",
+    "en": "Northern Arizona University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于北亚利桑那大学传统硕博学位论文。OniScholar 制作的非官方模板。",
+    "en": "An unofficial template by OniScholar for traditional graduate theses and dissertations at Northern Arizona University."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ETD Format Checklist Guide",
+    "url": "https://in.nau.edu/wp-content/uploads/sites/320/ETD-Format-Checklist-Guide.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "setup": true,
+      "default": "doctoral",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "setup": true
+    },
+    "committee-chair": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "主席",
+        "en": "Committee chair"
+      },
+      "description": "Separate names with semicolons; include official credentials as appropriate.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "委员",
+        "en": "Committee"
+      },
+      "description": "Separate names with semicolons; include official credentials as appropriate.",
+      "setup": true
+    },
+    "dedication": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "献词",
+        "en": "Dedication"
+      }
+    },
+    "preface": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "前言",
+        "en": "Preface"
+      }
+    },
+    "references-title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "书目标题",
+        "en": "References title"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "committee-chair",
+      "committee",
+      "dedication"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

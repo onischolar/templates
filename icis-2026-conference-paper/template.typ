@@ -3,6 +3,8 @@
 
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+
+  // Put the lower rule on the header row so it repeats with the header.
   let blind = meta.is_blind
   let authors = if blind { () } else { meta.authors.filter(a => a.name != "") }
   let identity(a, k) = a.at(k, default: "")
@@ -33,10 +35,10 @@
   if authors.len() > 0 {
     let units = ()
     for a in authors {
-      let aff = identity(a, "affiliation")
+      let aff = a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup().join("\n")
       let address = identity(a, "address")
       let last = units.at(-1, default: none)
-      if last != none and aff != "" and aff == last.aff and address == last.address {
+      if last != none and aff not in (none, "") and aff == last.aff and address == last.address {
         let idx = units.len() - 1
         units.at(idx).names.push(a.name)
         let mail = identity(a, "email")
@@ -50,7 +52,7 @@
       set par(first-line-indent: 0pt, justify: false, leading: 4pt, spacing: 4pt)
       set text(size: 13pt)
       for n in u.names { block(text(weight: "bold", n)) }
-      if u.aff != "" { block(u.aff) }
+      if u.aff not in (none, "") { block(u.aff) }
       if u.address != "" { block(u.address) }
       for e in u.emails { block(e) }
     }))

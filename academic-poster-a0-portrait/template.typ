@@ -6,7 +6,8 @@
   let authors = if meta.is_blind { () } else { meta.authors }
   let ink = rgb("#172E47")
   let muted = rgb("#426179")
-  let units = authors.map(a => a.at("affiliation", default: "")).filter(x => x != "").dedup()
+  let units-of(a)=a.at("affiliation_list",default:()).map(u=>u.at("name",default:"")).filter(u=>u!="").dedup()
+  let units=authors.map(units-of).flatten().dedup()
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a0", margin: 30mm, columns: 3)
   set columns(gutter: 18mm)

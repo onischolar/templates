@@ -44,7 +44,7 @@
     span({
       hdr(l([四、主要参考资料],[IV. References]))
       if has("reading"){s("reading")}
-      if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+      if has("bibliography") and slots.at("bibliography",default:none) not in (none,[]){
         render-bib(s("bibliography"),size:10.5pt,leading:6pt,entry-spacing:6pt)
       }else if not has("reading"){v(l(130pt,58pt))}
     }),

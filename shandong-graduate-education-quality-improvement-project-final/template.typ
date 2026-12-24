@@ -52,7 +52,16 @@
   v(121pt*q)
   pad(left:84pt,right:14pt,{
    set text(size:14pt)
-   for (i,(k,x)) in (([项目名称：],safe(meta.title,231pt)),([项目编号：],safe(p("project_code"),231pt)),([单位名称：],safe(unit,231pt)),([项目类别：],[#check(kind,"课程")　#check(kind,"案例库")　#check(kind,"教改")]),([项目级别：],[#check(level,"校级")　#check(level,"省级")]),([项目负责人：],safe(n(lead),231pt)),([联系电话：],safe(p("phone"),231pt)),([E-mail:],safe(p("email"),231pt)),([验收日期：],if p("exam_date")==""{[年　月　日]}else{safe(p("exam_date"),231pt)})).enumerate(){
+   for (i,(k,x)) in (
+     ([项目名称：],safe(meta.title,231pt)),
+     ([项目编号：],safe(p("project_code"),231pt)),
+     ([单位名称：],safe(unit,231pt)),
+     ([项目类别：],[#check(kind,"课程")　#check(kind,"案例库")　#check(kind,"教改")]),
+     ([项目级别：],[#check(level,"校级")　#check(level,"省级")]),
+     ([项目负责人：],safe(n(lead),231pt)),
+     ([联系电话：],safe(p("phone"),231pt)),
+     ([E-mail:],safe(p("email"),231pt)),
+     ([验收日期：],if p("exam_date")==""{[年　月　日]}else{safe(p("exam_date"),231pt)})).enumerate(){
     field(k,x,i < 8)
     v((if i < 5{19pt}else{15pt})*q)
    }
@@ -80,7 +89,7 @@
    block(sticky:true,below:6pt,align(center)[项 目 实 施 工 作 报 告])
    block(sticky:true,below:6pt,align(center)[（项目完成情况、组织实施办法、改革创新手段、项目团队建设情况、主要结论、研究中存在的问题和今后的研究方向等）])
    if payload("body")==[]{hcell(247pt,[])}else{body(payload("body"))}
-   if slots.bib_entries.len() > 0{render-bib(slots.bibliography)}
+   if slots.bibliography not in (none,[],[ ]){render-bib(slots.bibliography)}
  })
  pagebreak(weak:true)
  table(columns:(80pt,59pt,77pt,83pt,66pt,1fr),stroke:.55pt,inset:(x:4pt,y:3pt),align:center+horizon,

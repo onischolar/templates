@@ -101,12 +101,18 @@
   show table:set text(font:face,size:10.5pt)
   show table:set par(first-line-indent:0pt,leading:2.6pt,justify:false)
   show figure.where(kind:table):fg=>context{
+    let token=("dlmu-table-start",fg.location())
+    show figure.caption.where(position:top):cap=>block(width:100%,sticky:true,{metadata(token);cap})
     show table:it=>{
       let h=it.children.at(0,default:none)
       if h!=none and h.func()==table.header and not it.children.any(k=>k.func()==table.hline){
         let n=h.children.len()
-        let cont=table.cell(colspan:n,inset:0pt,context if here().page()>fg.location().page() and fg.numbering!=none{
-          centered([表 #numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))（续）],n:10.5pt,w:"regular")
+        let cont=table.cell(colspan:n,inset:0pt,context{
+          let anchor=query(metadata).find(x=>x.value==token)
+          if anchor!=none and here().page()>anchor.location().page() and fg.numbering!=none{
+            centered([表 #numbering(fg.numbering,..counter(figure.where(kind:table)).at(fg.location()))（续）],n:10.5pt,w:"regular")
+            v(4pt)
+          }
         })
         table(columns:(1fr,)*n,table.header(cont,table.hline(stroke:1.2pt),..h.children,table.hline(stroke:.6pt)),..it.children.slice(1),table.hline(stroke:1.2pt))
       }else{it}
@@ -147,7 +153,13 @@
     else{
       for (i,k) in ix.enumerate(){
         end();let n=numbering("A",i + 1)
-        sec([附录#n#h(1em)#xs.at(k).body]);render(xs.slice(k + 1,ix.at(i + 1,default:xs.len())),n)
+        let prefix=if i==0 and k>0{xs.slice(0,k)}else{()}
+        let anchor=prefix.last(default:none)
+        let anchored=anchor!=none and anchor.func()==(context {}).func()
+        if anchored{anchor}
+        sec([附录#n#h(1em)#xs.at(k).body])
+        for q in (if anchored{prefix.slice(0,-1)}else{prefix}){q}
+        render(xs.slice(k + 1,ix.at(i + 1,default:xs.len())),n)
       }
     }
   }

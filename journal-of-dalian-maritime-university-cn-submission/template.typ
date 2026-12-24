@@ -1,3 +1,5 @@
+#import "/__oni__/bib.typ": oni-bib-default
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
  show:oni-academic-defaults
@@ -52,7 +54,8 @@
   }
  }
  set document(title:meta.title,author:a.map(x=>x.name))
- set page(paper:"a4",margin:(x:65.2pt,y:70.9pt),header:none,footer:none,numbering:none)
+ set page(paper:"a4",margin:(x:65.2pt,y:70.9pt),header:none,footer:none,numbering:none,columns:2)
+ set columns(gutter:21.25pt)
  set text(font:song,lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
  set par(first-line-indent:(amount:21pt,all:true),leading:11.65pt,spacing:11.65pt,justify:true)
  let hc=(counter("dlmu-h1"),counter("dlmu-h2"),counter("dlmu-h3"),counter("dlmu-h4"))
@@ -74,6 +77,14 @@
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:table): f=>context {
+   if f.placement==none and measure(f.body,width:300pt).height>210pt{
+     block(width:100%,breakable:true,{
+       if f.caption!=none{block(sticky:true,above:0pt,below:f.gap,f.caption)}
+       {show block:set block(breakable:true);f.body}
+     })
+   }else{f}
+ }
  show figure:q=>context{
   let k=(if q.kind==table{"表"}else{"图"})+str(counter(figure.where(kind:q.kind)).get().first())
   let w=f("wide_floats")
@@ -116,6 +127,7 @@
    v(12.3pt)
   }
  }
+ place(top,scope:"parent",float:true,clearance:0pt,{
  if not meta.is_blind{private-matter()}
  if meta.is_blind or not (p(f("received")) or p(f("revised")) or p(f("funding")) or bio.keys().len()>0){v(14pt)}
  linebox(meta.title,18pt,ft:zh-sans,w:"bold",ctr:true,sticky:true)
@@ -130,15 +142,18 @@
  data([Abstract: ],s("abstract-en"),enmode:true,g:5pt,b:9pt)
  if meta.keywords_en_list.len()>0{data([Key words: ],meta.keywords_en_list.join("; "),enmode:true,g:5pt,b:10pt)}
  v(10pt)
- columns(2,gutter:21.25pt,{
+ })
+ {
   s("body")
   if p(s("appendix")){linebox([附录],10.5pt,ft:fang,a:7pt,sticky:true);s("appendix")}
   if not meta.is_blind and p(s("acknowledgements")){linebox([致谢],10.5pt,ft:fang,a:7pt,sticky:true);s("acknowledgements")}
- })
- if slots.bib_entries.len()>0{
+ }
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])){
+  set page(columns:1)
   linebox([参考文献（References）：],12pt,ft:black,w:"bold",a:10pt,b:6pt,sticky:true)
   set text(size:9pt,font:song,top-edge:9pt,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
+  render-bib(slots.at("bib_manual", default: none))
   for e in slots.bib_entries{
    let e2=if e.lang=="zh"{bibt.at(e.key,default:none)}
    if e.target!=none{[#metadata(none)#label(e.target)]}

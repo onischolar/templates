@@ -113,10 +113,11 @@
    }
   }
  }
- if slots.bib_entries.len()>0{
+ if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]){
   fixed([参考文献],10.5pt,ff:zh-serif,w:"bold",a:24pt,b:8pt,sticky:true)
   set text(font:font,size:8pt,top-edge:8pt,bottom-edge:0pt)
   set par(first-line-indent:0pt,justify:false,leading:5.7pt,spacing:5.7pt)
+    slots.at("bib_manual",default:none)
   for e in slots.bib_entries{
    if e.target!=none{[#metadata(none)#label(e.target)]}
    pad(left:13pt,par({h(-13pt);if e.label!=none{e.label};e.body}))

@@ -68,9 +68,10 @@
     field("中图分类号：",value("clc"))
   }
   display(slots.body)
-  if slots.bib_entries.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     section([参考文献])
     show:display.with(size:12pt,pitch:18pt,indent:0pt,just:false)
+    {set par(first-line-indent:0pt,hanging-indent:1.25em);slots.at("bib_manual", default: none)}
     for e in slots.bib_entries.filter(e=>e.lang!="zh")+slots.bib_entries.filter(e=>e.lang=="zh") {
       block(width:100%,inset:(left:1.25em),below:4pt,{
         set par(first-line-indent:(amount:-1.25em,all:true))

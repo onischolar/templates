@@ -209,7 +209,7 @@
       if h!=none and h.func()==table.header and not x.children.any(q=>q.func()==table.hline){
         let n=x.columns.len()
         let r=table.cell(colspan:n,inset:0pt,context if here().page()>f.location().page() and f.caption!=none{
-          cen([表 #fmt(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:10.5pt)
+          block(above:0pt,below:0pt,inset:(bottom:6pt),cen([表 #fmt(ts,counter(ts).at(f.location()).first()) #f.caption.body（续）],n:10.5pt))
         })
         table(columns:x.columns,table.header(r,table.hline(stroke:1pt),..h.children,table.hline(stroke:.55pt)),..x.children.slice(1),table.hline(stroke:1pt))
       }else{x}
@@ -237,13 +237,17 @@
   if has("appendix"){
     br();let xs=kids(slots.appendix);let k=0
     if not xs.any(root){[#metadata(none)<yzu-app>];sec([附录],n:14pt)}
-    for x in xs{
+    let first=xs.position(root)
+    for (idx,x) in xs.enumerate(){
+      if first!=none and idx < first{continue}
       if root(x){
         if k>0{br()};k+=1;[#metadata(none)<yzu-app>]
+        let prefix=if idx==first{xs.slice(0,idx)}else{()}
+        if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
         let mark=heading([附录 #k　#x.body],numbering:none,outlined:true)
         show heading:it=>block(width:100%,sticky:true,below:22pt,{cen([附录 #k],n:14pt,w:"bold");cen(x.body,n:14pt,w:"bold")})
         let tag=x.at("label",default:none)
-        if tag==none{mark}else{[#mark#tag]}
+        if tag==none{mark}else{[#mark#tag]};{set text(size:10.5pt);prefix.join()}
       }else{set text(size:10.5pt);x}
     }
   }

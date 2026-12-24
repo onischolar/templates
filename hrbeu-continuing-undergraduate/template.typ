@@ -185,8 +185,13 @@
   if profile.ack-before-appendix{ack()}
   if "appendix" in slots{
     let content=nodes(slots.appendix)
-    if not content.any(root){section(profile.appendix-title,[]);reset()}
-    series(content,appendix:true)
+    let first=content.position(root)
+    if first==none{section(profile.appendix-title,[]);reset();series(content,appendix:true)}
+    else{
+      let intro=content.slice(0,first)
+      if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
+      series((content.at(first),)+intro+content.slice(first+1),appendix:true)
+    }
   }
   if not profile.ack-before-appendix{ack()}
 }

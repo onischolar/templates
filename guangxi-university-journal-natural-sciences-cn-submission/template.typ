@@ -1,5 +1,16 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual = slots.at("bib_manual", default: none)
+  if manual != none {
+    set par(first-line-indent: 0pt)
+    set par(hanging-indent: hanging-indent) if mode == "hanging"
+    set par(leading: leading) if leading != auto
+    set par(spacing: entry-spacing) if entry-spacing != auto
+    manual
+  }
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
 #let oni-template(meta:(:),slots:(:))={
  let a=if meta.is_blind {()}else{meta.authors}
  let get(d,k)=d.at(k,default:none)
@@ -84,11 +95,11 @@
  slots.body
  if "acknowledgements" in slots and not meta.is_blind {pane(strong[致谢],above:8pt,below:3pt,sticky:true);slots.acknowledgements}
  if "appendix" in slots {pane(strong[附录],above:8pt,below:3pt,sticky:true);slots.appendix}
- if slots.bib_entries.len()>0 {
+ if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
   set text(font:zh-serif,size:9pt,top-edge:9pt)
   set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   pane(fs([参考文献],s:9pt),above:8pt,below:4pt,sticky:true)
-  oni-bib-default(mode:"hanging",entries:slots.bib_entries)
+  manual-and-structured-bib(slots,mode:"hanging",entries:slots.bib_entries)
  }
  {
   set par(first-line-indent:0pt,justify:false,leading:5.25pt,spacing:5.25pt)

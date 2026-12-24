@@ -121,7 +121,7 @@
     let refs=slots.bib_entries
     let ordered=refs.filter(x=>x.lang=="zh")+refs.filter(x=>x.lang!="zh")
     let labeled=ordered.enumerate().map(((i,r))=>(..r,label:[［#(i + 1)］]))
-    title([参考文献],render-bib(oni-bib-default(mode:"hanging",entries:labeled),size:12pt,leading:10pt,entry-spacing:10pt))
+    title([参考文献],render-bib(slots.at("bib_manual", default: none)+if labeled.len()>0{oni-bib-default(mode:"hanging",entries:labeled)}else{[]},size:12pt,leading:10pt,entry-spacing:10pt))
   }
   let declaration=[中央财经大学本科毕业论文（设计）原创性声明]
   if not anonymous{
@@ -148,12 +148,16 @@
     new();let n=0
     let xs=nodes(slots.appendix)
     if not xs.any(root){heading([附录一],numbering:none)}
-    for x in xs{
+    let first=xs.position(root)
+    for (idx,x) in xs.enumerate(){
+      if first!=none and idx < first{continue}
       if root(x){
         if n>0{new()}
+        let prefix=if idx==first{xs.slice(0,idx)}else{()}
+
         n+=1;let h=heading([附录#numbering("一",n)：#x.body],numbering:none)
         let tag=x.at("label",default:none)
-        if tag==none{h}else{[#h#tag]}
+        if tag==none{h}else{[#h#tag]};prefix.join()
       }else{x}
     }
   }

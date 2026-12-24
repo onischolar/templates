@@ -106,6 +106,7 @@
     let e=slots.bib_entries.sorted(key:x=>x.at("order",default:x.index))
     if e.len()==0{render-bib(slots.bibliography,size:12pt,leading:9pt,entry-spacing:9pt,hanging-indent:2em)}
     else{
+      {set par(first-line-indent:0pt,hanging-indent:2em,leading:9pt,spacing:9pt); (slots.at("bib_manual", default: none))}
       let es=(e.filter(x=>x.lang!="zh")+e.filter(x=>x.lang=="zh"))
       oni-bib-default(mode:"hanging",entries:es.enumerate().map(((i,x))=>x+(label:[\[#(i+1)\]],)),leading:9pt,entry-spacing:9pt)
     }
@@ -114,8 +115,15 @@
     let c=slots.appendix
     let out=if c.func()==[].func(){c.children}else{(c,)}
     let is-h(x)=x.func()==heading and x.depth==1
-    if not out.any(is-h){pagebreak(weak:true);sec([附录])}
-    for x in out {if is-h(x){pagebreak(weak:true);sec([附录：#x.body])}else{x}}
+    let first=out.position(is-h)
+    if first==none{pagebreak(weak:true);sec([附录]);out.join()}
+    else{
+      let pre=out.slice(0,first)
+      pagebreak(weak:true)
+      if pre.len()>0 and repr(pre.last().func())=="context"{pre.pop()}
+      sec([附录：#out.at(first).body]);pre.join()
+      for x in out.slice(first+1){if is-h(x){pagebreak(weak:true);sec([附录：#x.body])}else{x}}
+    }
   }
   if not blind and "publications" in slots {pagebreak(weak:true);sec([攻读硕士学位期间科研成果]);slots.publications}
 }

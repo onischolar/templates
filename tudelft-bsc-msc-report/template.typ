@@ -104,7 +104,8 @@
   if "abstract-en" in slots{plain([Abstract]);slots.at("abstract-en");new()}
   if not blind and ("preface" in slots or "acknowledgements" in slots){
     plain([Preface])
-    if "preface" in slots{slots.preface}else{slots.acknowledgements}
+    if "preface" in slots{slots.preface}
+    if "acknowledgements" in slots{if "preface" in slots{parbreak()};slots.acknowledgements}
     if name!=""{v(6pt);c(emph(name),to:right)}
     if p("preface_date")!=""{c(emph(p("preface_date")),to:right)}
     new()
@@ -135,6 +136,13 @@
     let xs=if a.func()==[].func(){a.children}else{(a,)}
     let root(x)=x.func()==heading and x.depth==1
     if not xs.any(root){heading[Appendix]}
+    else{
+      let first=xs.position(root)
+      let prefix=xs.slice(0,first)
+      let k=prefix.enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
+      let at=if k!=none and prefix.at(k).func()==(context []).func(){k}else{first}
+      xs=prefix.slice(at)+(xs.at(first),)+prefix.slice(0,at)+xs.slice(first+1)
+    }
     for x in xs{if root(x){new()};x}
   }
   if slots.bibliography not in (none,[]){

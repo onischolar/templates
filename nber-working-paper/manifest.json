@@ -1,0 +1,17 @@
+{
+ "id":"nber-working-paper","name":{"zh":"NBER 工作论文","en":"NBER Working Paper"},
+ "description":{"zh":"适用于美国国家经济研究局（NBER）工作论文准备稿；已有正式编号的作者也可选择系列封面。","en":"Working-paper manuscript for the National Bureau of Economic Research (NBER), with an optional series cover for an already assigned working-paper number."},
+ "class":"article","category":"journal","lang":"en-US","citationStyle":"apa",
+ "reference":{"label":"NBER Working Papers, disclosure policy and issued working paper 35027 (2026)","url":"https://www.nber.org/papers"},
+ "params":{
+  "series_stage":{"type":"string","label":{"zh":"稿件阶段","en":"Paper stage"},"description":"Select issued only if NBER has already assigned a working-paper number.","options":["draft","issued"],"optionLabels":{"draft":{"zh":"准备稿","en":"Draft"},"issued":{"zh":"正式编号稿","en":"Assigned series cover"}},"default":"draft","setup":true},
+  "working_paper_number":{"type":"string","label":{"zh":"工作论文编号","en":"Working paper number"},"description":"Enter the numeric identifier actually assigned by NBER, without a prefix. Leave blank for drafts."},
+  "issue_date":{"type":"string","label":{"zh":"日期","en":"Date"},"description":"Enter the actual draft or issue month and year."},
+  "revision_date":{"type":"string","label":{"zh":"修订日期","en":"Revision date"},"description":"Enter the actual revision date, if applicable."},
+  "jel_codes":{"type":"string","label":{"zh":"JEL 分类","en":"JEL codes"},"description":"Enter the applicable Journal of Economic Literature classification codes."},
+  "rights_notice":{"type":"string","label":{"zh":"版权声明","en":"Copyright notice"},"description":"Enter the actual rights notice for the issued paper, if applicable."},
+  "body_paper":{"type":"string","label":{"zh":"正文纸型","en":"Body paper size"},"description":"Select the paper size for the author manuscript after the front matter.","options":["a4","us-letter"],"optionLabels":{"a4":{"zh":"A4","en":"A4"},"us-letter":{"zh":"Letter","en":"US Letter"}},"default":"a4","setup":true}
+ },
+ "slotOrder":["abstract","body","ethics","data-availability","code-availability","funding","competing-interests","acknowledgements","bibliography","appendix"],
+ "review":{"privateFields":["working_paper_number","rights_notice"],"privateSlots":["funding","competing-interests","acknowledgements"]}
+}

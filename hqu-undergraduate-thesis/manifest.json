@@ -20,67 +20,103 @@
     "cover_pdf": {
       "type": "string",
       "label": {
-        "zh": "定稿必填：教务处2027届境内或境外对应版，填妥后导出单页A4正封面PDF",
-        "en": "Required for final copies: the completed official 2027 domestic or overseas front cover as one A4 PDF page"
+        "zh": "学校封面 PDF",
+        "en": "School cover PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "定稿必填：教务处2027届境内或境外对应版，填妥后导出单页A4正封面PDF"
     },
     "integrity_pdf": {
       "type": "string",
       "label": {
-        "zh": "已亲笔签署的校方诚信承诺书PDF（第一页）",
-        "en": "Official signed integrity declaration (PDF, first page)"
+        "zh": "诚信承诺书PDF",
+        "en": "Integrity declaration PDF"
       },
-      "kind": "asset-pdf"
+      "kind": "asset-pdf",
+      "description": "已亲笔签署的校方诚信承诺书PDF（第一页）。"
     },
     "heading_scheme": {
       "type": "string",
       "label": {
-        "zh": "按学院指定输入题序格式：1 一、；2 第一章／一、；3 第一章／第一节；4 1.／1.1（默认4）",
-        "en": "Heading numbering scheme selected by the college: enter 1, 2, 3 or 4 (default 4)"
-      }
+        "zh": "题序格式",
+        "en": "Heading numbering"
+      },
+      "setup": true,
+      "description": "按学院指定的题序格式选择。",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "一、",
+          "en": "Chinese numerals"
+        },
+        "2": {
+          "zh": "第一章／一、",
+          "en": "Chapter / Chinese numeral"
+        },
+        "3": {
+          "zh": "第一章／第一节",
+          "en": "Chapter / Section"
+        },
+        "4": {
+          "zh": "1.／1.1",
+          "en": "Decimal"
+        }
+      },
+      "default": "4"
     },
     "subtitle": {
       "type": "string",
       "label": {
-        "zh": "中文副标题（如有）",
-        "en": "Chinese subtitle, if any"
-      }
+        "zh": "中文副标题",
+        "en": "Chinese subtitle"
+      },
+      "description": "如有则填写。"
     },
     "title_en": {
       "type": "string",
       "label": {
-        "zh": "英文摘要页的英文题目",
-        "en": "English title for the English abstract page"
-      }
+        "zh": "英文题目",
+        "en": "English title"
+      },
+      "setup": true,
+      "description": "英文摘要页的英文题目。"
     },
     "author_en": {
       "type": "string",
       "label": {
         "zh": "作者英文姓名",
         "en": "Author’s English name"
-      }
+      },
+      "setup": true
     },
     "college": {
       "type": "string",
       "label": {
         "zh": "学院全称",
         "en": "Full college name"
-      }
+      },
+      "setup": true
     },
     "major": {
       "type": "string",
       "label": {
         "zh": "专业全称",
         "en": "Full degree subject"
-      }
+      },
+      "setup": true
     },
     "student_id": {
       "type": "string",
       "label": {
         "zh": "学号",
         "en": "Student number"
-      }
+      },
+      "setup": true
     }
   },
   "review": {

@@ -17,26 +17,24 @@
     text(t,size:size,font:font,weight:weight)
   })
   if named {
-    align(center,image("cover-mark.png",width:75.8mm))
-    v(28mm)
-    centred([专科毕业报告],38pt,song,weight:"regular")
-    v(46mm)
-    align(center,block(width:116mm,{
-      set text(font:song,size:16pt,weight:"bold")
-      set par(first-line-indent:0pt,justify:false)
-      [论文题目：#meta.title]
-    }))
-    v(19mm)
-    align(center,block(width:87mm,{
-      set text(font:song,size:14pt,weight:"bold")
-      set par(first-line-indent:0pt,justify:false)
-      let line(t)=block(width:100%,stroke:(bottom:.4pt),inset:(bottom:2pt),t)
-      grid(columns:(30mm,1fr),row-gutter:4mm,
-        [姓　　名：],line(names.map(x=>box(x)).join([、])),[专　　业：],line(m("major")),[年　　级：],line(m("grade")),
-        [层　　次：],line([高起专]),[学习中心：],line(m("centre")),[完成时间：],line(text(m("date"),size:12pt,weight:"regular")))
-    }))
-    v(9mm)
-    centred([北京师范大学继续教育与教师培训学院],14pt,song)
+    context {
+      let title-block=block(width:116mm,{
+        set text(font:song,size:16pt,weight:"bold");set par(first-line-indent:0pt,justify:false)
+        [论文题目：#meta.title]
+      })
+      let info=block(width:87mm,{
+        set text(font:song,size:14pt,weight:"bold");set par(first-line-indent:0pt,justify:false)
+        let line(t)=block(width:100%,stroke:(bottom:.4pt),inset:(bottom:2pt),t)
+        grid(columns:(30mm,1fr),row-gutter:4mm,
+          [姓　　名：],line(names.join([、])),[专　　业：],line(m("major")),[年　　级：],line(m("grade")),
+          [层　　次：],line([高起专]),[学习中心：],line(m("centre")),[完成时间：],line(text(m("date"),size:12pt,weight:"regular")))
+      })
+      let excess=calc.max(0pt,measure(title-block,width:116mm).height + measure(info,width:87mm).height - 240pt)
+      align(center,image("cover-mark.png",width:75.8mm,alt:"北京师范大学校名"));v(28mm)
+      centred([专科毕业报告],38pt,song,weight:"regular")
+      v(calc.max(12mm,46mm - excess));align(center,title-block);v(19mm);align(center,info);v(9mm)
+      centred([北京师范大学继续教育与教师培训学院],14pt,song)
+    }
     pagebreak(weak:true)
   }
   centred(meta.title,16pt,hei)

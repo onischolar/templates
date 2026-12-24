@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": latin-serif
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
@@ -40,7 +41,7 @@
     else if it.level==3 {strong(emph(it))} else {emph(it)}
   })
   set math.equation(numbering:"(1)",number-align:right+bottom)
-  set table(stroke:(_,y)=>(top:if y<=1 {.55pt}),inset:(x:4pt,y:3pt))
+  set table(stroke:(_,y)=>(top:if y==0 {.55pt},bottom:if y==0 {.55pt}),inset:(x:4pt,y:3pt))
   show table:it=>block(breakable:true,stroke:(bottom:.55pt),it)
   show table:set par(justify:false,first-line-indent:0pt,leading:5pt,spacing:5pt)
   show figure.where(kind:table):set figure(supplement:[Table])
@@ -90,9 +91,9 @@
   if not blind and has(get("funding_statement")) {band([Funding]);get("funding_statement");parbreak()}
   notes()
   if "appendix" in slots {slots.appendix}
-  if slots.bib_entries.len()>0 {
+  if (slots.bibliography not in (none,[])) {
     band([References])
-    oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:.5in,leading:leading,entry-spacing:leading)
+    render-bib(slots.at("bib_manual", default: none), leading: leading, entry-spacing: leading, hanging-indent: .5in);if slots.bib_entries.len()>0{oni-bib-default(mode:"hanging",entries:slots.bib_entries,hanging-indent:.5in,leading:leading,entry-spacing:leading)}
   }
   if not blind and "biography" in slots {band([Author bio]);slots.biography}
   else if not blind and has(get("author_bio")) {band([Author bio]);get("author_bio")}

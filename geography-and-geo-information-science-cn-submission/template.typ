@@ -3,7 +3,7 @@
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
-      block(above: step, below: step, breakable: false, it)
+      block(above: step, below: step, it)
     } else {
       set place(clearance: calc.max(step.to-absolute(), place.clearance.to-absolute()))
       it
@@ -98,10 +98,11 @@
   v(10pt)
   slots.body
   if named and "acknowledgements" in slots {section([致谢]);slots.acknowledgements}
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[]){
     section([参考文献])
     show:flow(sz:7.5pt,pitch:12pt,indent:0pt,just:false)
     set par(hanging-indent:16pt)
+    slots.at("bib_manual",default:none)
     for e in slots.bib_entries {
       block(width:100%,breakable:true,below:4.5pt,{
         if e.target!=none {[#metadata(none)#label(e.target)]}

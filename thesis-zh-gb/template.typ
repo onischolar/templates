@@ -120,8 +120,8 @@
 
   set table(
     stroke: (x, y) => (
-      top: if y == 0 { 0.9pt + luma(20) } else if y == 1 { 0.5pt + luma(20) } else { 0pt },
-      bottom: 0pt,
+      top: if y == 0 { 0.9pt + luma(20) },
+      bottom: if y == 0 { 0.5pt + luma(20) },
       left: 0pt,
       right: 0pt
     ),
@@ -188,6 +188,7 @@
     oni-embed-pdf-pages(meta.statement_pdf, pages: meta.at("statement_pages", default: (1,)))
   }
 
+  let blank-page(p)=twoside and query(<gb-thesis-tail>).any(q=>q.location().page()==p - 1) and query(<gb-thesis-start>).any(q=>q.location().page()==p + 1) and not query(<gb-thesis-start>).any(q=>q.location().page()==p)
   set page(
     paper: "a4",
     margin: if twoside {
@@ -197,6 +198,7 @@
     number-align: center,
     header: none,
     footer: context {
+      if blank-page(here().page()) {return}
       set align(center)
       set text(font: zh-serif, size: small-size)
       counter(page).display()
@@ -243,11 +245,18 @@
       pagebreak(weak: true)
     }
   }
-  let chapter-break() = pagebreak(weak: true, to: if twoside { "odd" })
+  let chapter-break() = {
+    if twoside {
+      [#metadata(none)<gb-thesis-tail>]
+      pagebreak(weak:true,to:"odd")
+      [#metadata(none)<gb-thesis-start>]
+    } else { pagebreak(weak:true) }
+  }
   chapter-break()
   counter(heading).update(0)
   set page(numbering: "1", header: context {
     let p = here().page()
+    if blank-page(p) {return}
     let chapters = query(heading.where(level: 1, outlined: true)).filter(h => h.location().page() <= p)
     if chapters.len() > 0 { align(center, text(size: small-size, chapters.last().body)) }
   })
@@ -263,7 +272,17 @@
   }
   if "appendix" in slots {
     chapter-break()
-    oni-chapter-numbering(appendix: true, chapter-break: chapter-break, slots.appendix)
+    show heading.where(level:1):set heading(numbering:n=>[附录 #numbering("A",n)])
+    let ap = slots.appendix
+    let seq = if ap.func() == [].func() { ap.children } else { (ap,) }
+    let first = seq.position(x => x.func() == heading and x.at("depth", default: 1) == 1 and x.at("outlined", default:true))
+    if first == none {
+      oni-chapter-numbering(appendix:true, chapter-break:chapter-break, heading(depth:1,[]) + ap)
+    } else {
+      let prefix = seq.slice(0,first)
+      if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
+      oni-chapter-numbering(appendix:true, chapter-break:chapter-break, seq.at(first) + prefix.join() + seq.slice(first+1).join())
+    }
   }
   if not blind and "acknowledgements" in slots { section([致谢], slots.acknowledgements) }
   if not blind and "publications" in slots { section([攻读学位期间的研究成果], slots.publications) }

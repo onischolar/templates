@@ -3,18 +3,8 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
-  let units-raw = meta.at("affiliations", default: ()).map(x =>
-    if repr(x).starts-with("\"") { x } else { x.name })
-  let expand(u) = {
-    if u == "" { () }
-    else if u in units-raw { (u,) }
-    else {
-      let k = units-raw.sorted(key: x => 0 - x.len()).find(x => u.starts-with(x + ", "))
-      if k == none { u.split(regex(";\\s*")).filter(x => x != "") }
-      else { (k,) + expand(u.slice(k.len() + 2)) }
-    }
-  }
-  let affiliations(a) = expand(a.at("affiliation", default: "")).dedup()
+  let raw=authors.map(a=>a.at("affiliation_list",default:())).flatten()
+  let affiliations(a)=a.at("affiliation_list",default:()).map(u=>{let key=u.at("name",default:"");let v=raw.find(x=>x.at("name",default:"")==key and x.at("name_en",default:"") not in ("",none));if v!=none{v.name_en}else{key}}).filter(v=>v not in ("",none)).dedup()
   let units = authors.map(affiliations).flatten().dedup()
   let n(u) = str(units.position(x => x == u) + 1)
   let contacts = authors.filter(a => a.at("corresponding", default: false))
@@ -68,7 +58,7 @@
   set table(inset: (x: 2pt, y: 3pt))
   show figure.where(kind: image): f => {
     show regex("\\([a-z]\\)"): token => strong(upper(token.text))
-    block(breakable: false, f)
+    block(f)
   }
   show regex("[!-~]{52,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
   if not supplement-only {
@@ -103,7 +93,7 @@
       }
       if k == "results" { slots.body }
     }
-    if slots.bib_entries.len() > 0 {
+    if slots.bibliography not in (none,[]){
       heading(level: 1, outlined: false)[References]
       render-bib(slots.bibliography, size: 12pt, leading: 1.8pt, entry-spacing: 6pt)
     }

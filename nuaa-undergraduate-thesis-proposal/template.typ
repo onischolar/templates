@@ -48,7 +48,7 @@
     grid(columns:(0pt,1fr),align:left+top,box(width:0pt,height:m),content)
   }
   let signed(c)=block(width:100%,breakable:false,align(right,[#c 　　　 年　　月　　日]))
-  let refs()=if has("bibliography") and slots.at("bib_entries",default:()).len()>0{
+  let refs()=if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     render-bib(s("bibliography"),size:10.5pt,leading:8pt,entry-spacing:8pt)
   }
 

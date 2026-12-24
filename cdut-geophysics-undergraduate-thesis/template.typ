@@ -200,7 +200,7 @@
       if r!=none and r.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let sel=figure.where(kind:table)
         let repeat=table.cell(colspan:r.children.len(),inset:0pt,context if here().page() > f.location().page() and f.caption!=none{
-          cen([表 #id(sel,counter(sel).at(f.location()).first()) #f.caption.body（续）],n:10.5pt)
+          block(width:100%,inset:(bottom:5pt),cen([表 #id(sel,counter(sel).at(f.location()).first()) #f.caption.body（续）],n:10.5pt))
         })
         table(columns:t.columns,table.header(repeat,table.hline(stroke:1pt),..r.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:1pt))
       }else{t}

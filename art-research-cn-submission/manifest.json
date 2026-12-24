@@ -1,0 +1,127 @@
+{
+  "id": "art-research-cn-submission",
+  "name": {
+    "zh": "美术研究 投稿论文",
+    "en": "Art Research Submission"
+  },
+  "description": {
+    "zh": "适用于中央美术学院学报《美术研究》的美术史、艺术理论与评论论文投稿。",
+    "en": "For art history, art theory, and criticism manuscripts submitted to Art Research, the journal of the Central Academy of Fine Arts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "中央美术学院《美术研究》常设专栏征稿启事（2016年第2期、2026投稿信息）；2026年第1期实际刊文",
+    "url": "https://rwxy.hznu.edu.cn/c/2026-01-19/3172592.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "如提供英文题名则显示在文末英文信息。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "需要副题时填写，无需自带破折号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author information"
+      },
+      "description": "作者身份、学位、工作单位、邮编等；具名稿文末显示。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "课题及基金正式名称、编号；仅具名稿显示。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "联系地址、邮编、电话、邮箱；具名稿显示。"
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "options": [
+        "none",
+        "chinese"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "chinese": {
+          "zh": "中文序号",
+          "en": "Chinese numerals"
+        }
+      },
+      "default": "none",
+      "setup": true,
+      "description": "按文章安排选择；原刊美术史文章常用不编号小标题，部分理论文章用一、（一）层次。"
+    },
+    "text_columns": {
+      "type": "string",
+      "label": {
+        "zh": "正文栏数",
+        "en": "Text columns"
+      },
+      "options": [
+        "two",
+        "three"
+      ],
+      "optionLabels": {
+        "two": {
+          "zh": "两栏",
+          "en": "Two columns"
+        },
+        "three": {
+          "zh": "三栏",
+          "en": "Three columns"
+        }
+      },
+      "default": "two",
+      "setup": true,
+      "description": "原刊常见两栏及三栏；宽图表可设置通栏。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "abstract-en"
+  ]
+}

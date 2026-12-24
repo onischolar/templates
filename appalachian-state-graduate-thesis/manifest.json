@@ -1,0 +1,163 @@
+{
+  "id": "appalachian-state-graduate-thesis",
+  "name": {
+    "zh": "阿巴拉契亚州立大学硕博学位论文",
+    "en": "Appalachian State University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于阿巴拉契亚州立大学硕士及博士学位论文。由 OniScholar 制作的非官方模板。",
+    "en": "An unofficial OniScholar template for Appalachian State University master’s theses and doctoral dissertations."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Appalachian State Graduate Thesis and Dissertation Handbook, 2026–27",
+    "url": "https://docs.google.com/document/d/1rZSY-as89rAr4gMjLLwWwNuyP6_kzfoB/edit"
+  },
+  "params": {
+    "degree-level": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree level"
+      },
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "default": "doctoral",
+      "setup": true
+    },
+    "table-list": {
+      "type": "boolean",
+      "label": {
+        "zh": "表目录",
+        "en": "List of Tables"
+      },
+      "default": true
+    },
+    "figure-list": {
+      "type": "boolean",
+      "label": {
+        "zh": "图目录",
+        "en": "List of Figures"
+      },
+      "default": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目",
+        "en": "Doctoral program"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学系",
+        "en": "Department"
+      },
+      "setup": true
+    },
+    "degree-date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral month and year"
+      },
+      "setup": true
+    },
+    "copyright-year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      }
+    },
+    "credentials": {
+      "type": "string",
+      "label": {
+        "zh": "既往学历",
+        "en": "Academic degrees"
+      },
+      "description": "Separate items with semicolons or new lines."
+    },
+    "committee-chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      }
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Separate items with semicolons or new lines."
+    },
+    "department-head": {
+      "type": "string",
+      "label": {
+        "zh": "负责人",
+        "en": "Department head or program director"
+      },
+      "setup": true
+    },
+    "graduate-dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate dean"
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "foreword",
+    "ai-disclosure",
+    "body",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "credentials",
+      "committee-chair",
+      "committee",
+      "department-head",
+      "graduate-dean"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

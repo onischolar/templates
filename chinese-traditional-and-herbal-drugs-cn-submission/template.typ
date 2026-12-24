@@ -1,5 +1,10 @@
-#import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
+#let manual-and-structured-bib(slots, mode:"grid",entries:(),hanging-indent:2em,leading:auto,entry-spacing:auto)={
+  let manual=slots.at("bib_manual", default: none)
+  {set par(first-line-indent:0pt);set par(hanging-indent:hanging-indent) if mode=="hanging";set par(leading:leading) if leading!=auto;set par(spacing:entry-spacing) if entry-spacing!=auto;manual}
+  if entries.len()>0{oni-bib-default(mode:mode,entries:entries,hanging-indent:hanging-indent,leading:leading,entry-spacing:entry-spacing)}
+}
+#import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   let old=false
   let blind=meta.is_blind
@@ -7,7 +12,7 @@
   let m(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
   let cn=latin-serif+zh-serif
-  let hei=latin-serif+zh-sans
+  let hei=zh-strong
   let plain(c,fs:10.5pt,pitch:18pt,font:cn,weight:"regular",style:"normal",edge:left,hang:0pt)=if c not in ([],none,""){
     block(width:100%,{
       set text(font:font,size:fs,weight:weight,style:style,top-edge:1em,bottom-edge:0pt)
@@ -118,14 +123,16 @@
   let records(k,n)=m(k).split("
 ").map(x=>x.split("｜")).filter(x=>x.len()==2 and x.first()==str(n))
   let num(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
+  show figure.where(kind:image):set block(breakable:true)
   show figure.where(kind:image):f=>{
-    show figure.caption.where(position:bottom):c=>context {
+    show grid:g=>block(breakable:false,sticky:true,g)
+    show figure.caption.where(position:bottom):c=>context block(width:100%,breakable:true,{
       for r in records("figure_notes",num(f)){plain(r.last(),edge:center)}
       show block.where(above:.35em):v=>if v.body.func()==align{v}else if not old{
         plain([Fig. #num(f) #v.body],edge:center)
       }
       c
-    }
+    })
     f
   }
   show figure.where(kind:table):f=>{
@@ -175,8 +182,8 @@
     note([生成式人工智能使用声明：],"aigc")
     note([利益冲突声明：],"conflict")
   }
-  if slots.bib_entries.len()>0{
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])){
     block(sticky:true,plain([参考文献],weight:if old{"regular"}else{"bold"},edge:center))
-    oni-bib-default(entries:slots.bib_entries,leading:step - fs,entry-spacing:step - fs)
+    manual-and-structured-bib(slots,entries:slots.bib_entries,leading:step - fs,entry-spacing:step - fs)
   }
 }

@@ -26,8 +26,10 @@
       style:if level==2 { "italic" } else { "normal" },c)
   })
   set document(title:meta.title,author:authors.map(nm))
-  set page(paper:"us-letter",margin:(left:72pt,right:72pt,top:90pt,bottom:72pt),
-    header-ascent:42.4pt,footer-descent:2.75pt,
+  let has-note(x)=if x==none{false}else if x.func()==footnote{true}else if x.has("children"){x.children.any(has-note)}else if x.has("body") and x.func() not in (text,raw){has-note(x.body)}else{false}
+  let reserve=if has-note(slots.body) or has-note(slots.at("appendix",default:none)){14pt}else{0pt}
+  set page(paper:"us-letter",margin:(left:72pt,right:72pt,top:90pt,bottom:72pt+reserve),
+    header-ascent:42.4pt,footer-descent:2.75pt+reserve,
     header:context {
       let p=counter(page).get().first()
       set text(font:latin-sans,size:9pt,top-edge:9pt,bottom-edge:0pt)
@@ -98,14 +100,14 @@
     if not blind and filled(value) {sec(title);value}
   }
   if not blind and "acknowledgements" in slots {sec([Acknowledgments]);slots.acknowledgements}
-  if slots.bib_entries.len()>0 {
+  if slots.bibliography not in (none,[],[ ]) {
     sec([References])
-    oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:2pt,entry-spacing:6pt)
+    {slots.at("bib_manual",default:none);if slots.bib_entries.len()>0{oni-bib-default(mode:"grid",entries:slots.bib_entries,leading:2pt,entry-spacing:6pt)}}
   }
   context {
     set par(leading:5pt,spacing:5pt,first-line-indent:0pt,justify:false)
     set figure.caption(position:top)
-    set table(stroke:(_,y)=>(top:if y in (0,1) { .5pt }),inset:(x:4pt,y:3pt))
+    set table(stroke:(_,y)=>(top:if y == 0 { .5pt },bottom:if y == 0 { .5pt }),inset:(x:4pt,y:3pt))
     show table:it=>block(breakable:true,stroke:(bottom:.5pt),it)
     for k in (image,table) {
       let sel=figure.where(kind:k)

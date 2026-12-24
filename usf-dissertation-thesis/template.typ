@@ -91,7 +91,7 @@
     }
   }
   show figure.where(kind:image): f=>context{
-    if f.placement==none {block(above:15.6pt,below:15.6pt,breakable:false,f)} else {f}
+    if f.placement==none {block(above:15.6pt,below:15.6pt,f)} else {f}
   }
 
   // The title page starts two inches below the top edge and is unnumbered.
@@ -164,7 +164,9 @@
     part([List of Abbreviations],{
       if abbr.len()>0 {
         set table(stroke:none,inset:(_,y)=>(
-          top:if y==0 {0pt} else if y==1 {15.6pt} else {1.8pt},
+          top: if y == 0 { 0pt }
+            else if y == 1 { 15.6pt }
+            else { 1.8pt },
           bottom:if y==abbr.len() {3pt} else {0pt},
           left:0pt,right:0pt))
         show table.cell: set par(leading:1.8pt,spacing:1.8pt,first-line-indent:0pt)
@@ -199,16 +201,15 @@
     s("body")
   }
   let bibliography=slots.at("bib_entries",default:())
-  if bibliography.len()>0 {
+  if bibliography.len()>0 or s("bibliography") not in (none,[],[ ]) {
     part([References],{
+      render-bib(slots.at("bib_manual",default:none),size:12pt,leading:1.8pt,entry-spacing:15.6pt,hanging-indent:36pt)
       for e in bibliography {
         block(breakable:false,above:15.6pt,below:15.6pt,
           oni-bib-default(mode:if e.label==none {"hanging"} else {"grid"},
             entries:(e,),leading:1.8pt,entry-spacing:15.6pt,hanging-indent:36pt))
       }
     })
-  } else if s("bibliography")!=none and s("bibliography")!=[] {
-    part([References],render-bib(s("bibliography"),size:12pt,leading:1.8pt,entry-spacing:15.6pt,hanging-indent:36pt))
   }
   let appendices=counter("usf-appendix")
   for k in ("appendix","appendix-b","appendix-c") {

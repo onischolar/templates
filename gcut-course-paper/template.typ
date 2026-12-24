@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  // Put the lower rule on the header row so it repeats with the header.
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
   let get(k)=meta.at(k,default:"")
@@ -64,7 +65,7 @@
     if title-en!=""{cent(title-en,18pt)}
     if "abstract-en" in slots{[#b([[Abstract]]) #slot("abstract-en")];parbreak()}
     let kw=meta.keywords_en_list.join("; ")
-    if kw!=""{[#b([[Keywords]]) #kw]}
+    if meta.keywords_en_list.len()>0{[#b([[Keywords]]) #kw]}
   })
   set page(..sheet)
   set text(size:12pt)

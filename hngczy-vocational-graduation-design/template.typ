@@ -51,12 +51,14 @@
       let tn(x)=flat(ts(x,size:10.5pt))
       let full(x)=table.cell(colspan:3,tn(x))
       let row(x,y)=(tn(x),full(y))
+      context {
+      let form(pad-y)={
       c-mid(bk(school))
       v(9pt)
       c-mid(bk([#m("cohort")届毕业生毕业设计任务书]))
       v(16pt)
       table(
-        columns:(88pt,1.2fr,98pt,1fr),inset:8pt,stroke:.5pt,
+        columns:(88pt,1.2fr,98pt,1fr),inset:(x:8pt,y:pad-y),stroke:.5pt,
         tn([姓 名]),tn(names.join("、")),tn([学 号]),tn(m("student_id")),
         tn([专 业]),tn(major),tn([指导教师（校内、校外）]),tn([#m("supervisor") #m("company_supervisor")]),
         ..row([毕业设计题目],title),..row([成果类型],[☑方案设计类　□产品设计类　□工艺设计类]),
@@ -73,6 +75,14 @@
         tn([教研室意见]),block(height:65pt,align(bottom,tn([签名（章）：#linebreak()年　月　日]))),
         tn([二级学院审核]),block(height:65pt,align(bottom,tn([签章：#linebreak()年　月　日]))),
       )
+      }
+      let width=210mm - 31.7mm - 25mm
+      let available=297mm - 2*25.4mm
+      let normal=measure(block(width:width,form(8pt))).height
+      let compact=measure(block(width:width,form(4pt))).height
+      let pad-y=if normal>available and normal>compact{4pt+4pt*calc.clamp((available - compact)/(normal - compact),0,1)}else{8pt}
+      form(pad-y)
+      }
       br()
     }
   }

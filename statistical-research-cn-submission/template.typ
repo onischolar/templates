@@ -1,3 +1,4 @@
+#import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
@@ -122,8 +123,10 @@
   if "appendix" in slots{heading(numbering:none)[附录];slots.appendix}
   if not meta.is_blind and "acknowledgements" in slots{heading(numbering:none)[致谢];slots.acknowledgements}
   let bib=slots.at("bib_entries",default:())
-  if bib.len()>0{
+  let manual=slots.at("bib_manual", default: none)
+  if bib.len()>0 or manual not in (none,[],[ ]){
     heading(numbering:none)[参考文献]
+    if manual not in (none,[],[ ]){set text(font:zh-fangsong+latin-serif,size:7.5pt);set par(first-line-indent:0pt,hanging-indent:2em,leading:4pt,spacing:4pt);manual}
     for (i,e) in bib.enumerate(){
       block(width:100%,below:4pt,{
         set text(font:if e.lang=="zh"{zh-fangsong+latin-serif}else{latin-serif},size:7.5pt)

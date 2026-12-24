@@ -1,0 +1,85 @@
+{
+  "id": "jurnal-bisnis-teori-dan-implementasi-en-submission",
+  "name": {
+    "zh": "JBTI 英文投稿模板",
+    "en": "JBTI English Submission"
+  },
+  "description": {
+    "zh": "适用于 Jurnal Bisnis: Teori dan Implementasi 英文研究论文。",
+    "en": "English research submissions to Jurnal Bisnis: Teori dan Implementasi."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JBTI Author Guidelines",
+    "url": "https://journal.umy.ac.id/index.php/bti/ag"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "setup": true,
+      "default": "manuscript",
+      "label": {
+        "zh": "稿件输出",
+        "en": "Manuscript output"
+      },
+      "options": [
+        "manuscript",
+        "front-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正文",
+          "en": "Manuscript"
+        },
+        "front-page": {
+          "zh": "补充信息页",
+          "en": "Front page"
+        }
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      }
+    },
+    "research_approach": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "研究方法",
+        "en": "Research approach"
+      }
+    },
+    "corresponding_author": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      }
+    },
+    "email": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email"
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "email"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

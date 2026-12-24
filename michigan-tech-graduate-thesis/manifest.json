@@ -1,0 +1,246 @@
+{
+  "id": "michigan-tech-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "密歇根理工大学博士／硕士学位论文",
+    "en": "Michigan Tech Dissertation & Thesis"
+  },
+  "description": {
+    "zh": "适用于密歇根理工大学博士学位论文和硕士学位论文。OniScholar 非官方模板。",
+    "en": "For Michigan Technological University doctoral dissertations and master’s theses. An unofficial template by OniScholar."
+  },
+  "reference": {
+    "label": "Michigan Tech Guide to Preparing a Dissertation, Thesis, or Report (2024 Summer Revision)",
+    "url": "https://www.mtu.edu/gradschool/policies-procedures/theses-dissertations/pdfs/guide.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose the degree document.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士学位论文",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士学位论文",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Controls regular body and heading spacings; title, approval, captions, table text, contents and footnotes retain their separate formatting.",
+      "default": "single",
+      "setup": true,
+      "options": [
+        "single",
+        "one_half",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "one_half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "academic_unit_type": {
+      "type": "string",
+      "label": {
+        "zh": "单位类型",
+        "en": "Academic unit type"
+      },
+      "description": "Choose College only if it has no departments.",
+      "default": "department",
+      "setup": true,
+      "options": [
+        "department",
+        "college"
+      ],
+      "optionLabels": {
+        "department": {
+          "zh": "系",
+          "en": "Department"
+        },
+        "college": {
+          "zh": "学院",
+          "en": "College"
+        }
+      }
+    },
+    "masters_degree": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学位",
+        "en": "Master’s degree"
+      },
+      "description": "Official full degree name; applies only to the thesis option.",
+      "setup": true,
+      "default": "Master of Science"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "学位项目",
+        "en": "Degree program"
+      },
+      "description": "Official program name, without In.",
+      "setup": true
+    },
+    "academic_unit": {
+      "type": "string",
+      "label": {
+        "zh": "学术单位",
+        "en": "Academic unit"
+      },
+      "description": "Department or college name without Department of / College of.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "First advisor or co-advisor.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Second co-advisor, if applicable."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "One full name per line; exclude advisor(s)."
+    },
+    "unit_head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任／院长",
+        "en": "Chair / Dean"
+      },
+      "description": "Enter department chair or college dean as applicable.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Completion year"
+      },
+      "description": "Year the final document was completed.",
+      "setup": true
+    },
+    "copyright_holder": {
+      "type": "string",
+      "label": {
+        "zh": "版权所有者",
+        "en": "Copyright holder"
+      },
+      "description": "Leave blank when the author is the copyright holder."
+    },
+    "show_lists": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "图表目录",
+        "en": "Lists of figures and tables"
+      },
+      "description": "Show corresponding lists when the manuscript contains numbered captions."
+    },
+    "appendix_title": {
+      "type": "string",
+      "label": {
+        "zh": "附录 A 标题",
+        "en": "Appendix A title"
+      },
+      "description": "Optional appendix title."
+    },
+    "appendix_b_title": {
+      "type": "string",
+      "label": {
+        "zh": "附录 B 标题",
+        "en": "Appendix B title"
+      },
+      "description": "Optional appendix title."
+    },
+    "appendix_c_title": {
+      "type": "string",
+      "label": {
+        "zh": "附录 C 标题",
+        "en": "Appendix C title"
+      },
+      "description": "Optional appendix title."
+    },
+    "appendix_d_title": {
+      "type": "string",
+      "label": {
+        "zh": "附录 D 标题",
+        "en": "Appendix D title"
+      },
+      "description": "Optional appendix title."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "author-contribution",
+    "acknowledgements",
+    "definitions",
+    "abbreviations",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "appendix-b",
+    "appendix-c",
+    "appendix-d"
+  ],
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor",
+      "committee",
+      "unit_head",
+      "copyright_holder"
+    ],
+    "privateSlots": [
+      "dedication",
+      "author-contribution",
+      "acknowledgements"
+    ]
+  }
+}

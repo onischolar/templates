@@ -87,10 +87,11 @@
   slots.body
   if named and "acknowledgements" in slots {section([致谢]);slots.acknowledgements}
   if "appendix" in slots {section([附录]);slots.appendix}
-  if slots.bib_entries.len()>0 {
+  if slots.at("bibliography",default:none) not in (none,[],[ ]) {
     section([参考文献])
     show:flow(sz:10.5pt,pitch:16pt,indent:0pt,just:false)
     set par(hanging-indent:20pt)
+    {slots.at("bib_manual", default: none)}
     for e in slots.bib_entries {
       block(width:100%,breakable:true,below:5.5pt,{
         if e.target!=none {[#metadata(none)#label(e.target)]}

@@ -66,7 +66,7 @@
     }
     slots.body
   }
-  if slots.at("bib_entries",default:()).len()>0 {
+  if (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     pagebreak(weak:true);heading(numbering:none)[参考文献]
     render-bib(slots.bibliography,size:11pt,leading:7pt,entry-spacing:7pt)
   }
