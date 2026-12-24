@@ -9,7 +9,8 @@ OniScholar up to 0.18: it leaves out the templates whose manifest says they `req
 
 OniScholar offers an update when a version is newer than the installed one. The version is the
 date of the template's last change, with a counter for further changes on that day: 2026.12.22,
-then 2026.12.22.2. Moving a folder is not a change. Verified templates ship with the app and keep the version
+then 2026.12.22.2. Moving a folder is not a change, nor is a commit whose subject starts with 文案: it only
+rewords descriptions, which the catalog shows without an update. Verified templates ship with the app and keep the version
 they declare.
 """
 import hashlib
@@ -32,13 +33,16 @@ assert len(ids) == len(manifests), "two templates have the same id"
 
 # A moved file has the status R100, and only its neighbours that really changed are listed as A or M.
 log = subprocess.run(
-    ["git", "-c", "core.quotePath=false", "log", "--format=@%cd", "--date=format-local:%Y.%-m.%-d", "--name-status",
+    ["git", "-c", "core.quotePath=false", "log", "--format=%x01%cd %s", "--date=format-local:%Y.%-m.%-d", "--name-status",
      "-M100%", "--diff-filter=AMD"],
     cwd=root, env={**os.environ, "TZ": "UTC"}, capture_output=True, text=True, check=True,
 ).stdout
 changes = {}
-for commit in log.split("@")[1:]:
-    day, *files = commit.split("\n")
+for commit in log.split("\x01")[1:]:
+    subject, *files = commit.split("\n")
+    day, _, title = subject.partition(" ")
+    if title.startswith("文案"):
+        continue
     for folder in {part for file in files for part in file.split("\t")[-1].split("/")[:-1] if part in ids}:
         changes.setdefault(folder, []).append(day)
 
