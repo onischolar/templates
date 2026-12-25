@@ -128,7 +128,7 @@
     if en { numbering("1.1", ..ns) }
     else if ns.len() == 1 { [第#numbering("一", x)章] }
     else if ns.len() == 2 { [第#numbering("一", x)節] }
-    else if ns.len() == 3 { [#numbering("壹", x)、] }
+    else if ns.len() == 3 { [#numbering("壹", x).replace("贰","貳").replace("叁","參").replace("陆","陸")、] }
     else if ns.len() == 4 { [#numbering("一", x)、] }
     else if ns.len() == 5 { [(#numbering("一", x))] }
     else { numbering("1.", x) }

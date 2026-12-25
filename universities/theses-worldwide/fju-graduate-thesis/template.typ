@@ -170,7 +170,7 @@
       if n.len()==1{[Chapter #n.first()]}else{numbering("1.1",..n)}
     }else if n.len()==1{[第#numbering("一",n.last())章]}
     else if n.len()==2{[第#numbering("一",n.last())節]}
-    else{numbering(("壹、","一、","（一）","1.").at(calc.min(n.len()-3,3)),n.last())}
+    else{numbering(("壹、","一、","（一）","1.").at(calc.min(n.len()-3,3)),n.last()).replace("贰","貳").replace("叁","參").replace("陆","陸")}
   },supplement:if en{[Chapter]}else{[章]})
   {
     let top(e)=e.func()==heading and e.fields().at("depth",default:e.fields().at("level",default:1))==1

@@ -220,7 +220,7 @@
     let n=ns.pos()
     if n.len()==1{if en{[Chapter #n.first() ]}else{[第#numbering("一",n.first())章　]}}
     else if not en and g("heading-style",d:"decimal")=="chinese"{
-      if n.len()==2{[第#numbering("一",n.last())節　]}else if n.len()==3{numbering("壹、",n.last())}else if n.len()==4{numbering("一、",n.last())}else if n.len()==5{numbering("（一）",n.last())}else{numbering("1.",n.last())}
+      if n.len()==2{[第#numbering("一",n.last())節　]}else if n.len()==3{numbering("壹、",n.last()).replace("贰","貳").replace("叁","參").replace("陆","陸")}else if n.len()==4{numbering("一、",n.last())}else if n.len()==5{numbering("（一）",n.last())}else{numbering("1.",n.last())}
     }else{numbering("1.1",..n)}
   },supplement:if en{[Chapter]}else{[章]})
   {

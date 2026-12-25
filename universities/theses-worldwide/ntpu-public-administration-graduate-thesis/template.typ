@@ -243,7 +243,7 @@
   show heading.where(level:2):set block(above:lead,below:lead,sticky:true)
   set heading(numbering:(..ns)=>{
     let n=ns.pos()
-    if en{numbering(("I.","A.","(A)","1.","(1)","a.","(a)").at(calc.min(n.len(),7)-1),n.last())}else if n.len()==1{[第#numbering("一",n.last())章　]}else if n.len()==2{[第#numbering("一",n.last())節　]}else{numbering(("壹、","一、","（一）","1.","(1)","a.","(a)").at(calc.min(n.len()-2,7)-1),n.last())}
+    if en{numbering(("I.","A.","(A)","1.","(1)","a.","(a)").at(calc.min(n.len(),7)-1),n.last())}else if n.len()==1{[第#numbering("一",n.last())章　]}else if n.len()==2{[第#numbering("一",n.last())節　]}else{numbering(("壹、","一、","（一）","1.","(1)","a.","(a)").at(calc.min(n.len()-2,7)-1),n.last()).replace("贰","貳").replace("叁","參").replace("陆","陸")}
   },supplement:if en{[Chapter]}else{[章]})
   {
     let top(e)=e.func()==heading and e.fields().at("depth",default:e.fields().at("level",default:1))==1
