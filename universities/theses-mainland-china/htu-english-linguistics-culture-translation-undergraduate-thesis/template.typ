@@ -22,7 +22,7 @@
   let margins=(x:31.7mm,y:25.4mm)
   let z=zh-serif.at(6)
   let sans=zh-sans.at(7)
-  let eng=(latin-serif.at(1),z)
+  let eng=latin-serif.slice(0,2) + (z,)
   let br()=pagebreak(weak:true)
   let no(x)={set par(first-line-indent:0pt,justify:false);x}
   let mid(x)=align(center,no(x))

@@ -1,0 +1,120 @@
+{
+  "id": "journal-of-shandong-university-philosophy-social-sciences-cn-submission",
+  "name": {
+    "zh": "山东大学学报（哲学社会科学版）投稿稿",
+    "en": "Journal of Shandong University (Philosophy and Social Sciences) Submission"
+  },
+  "description": {
+    "zh": "适用于《山东大学学报（哲学社会科学版）》研究论文投稿稿。",
+    "en": "Research manuscript for the Journal of Shandong University (Philosophy and Social Sciences)."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl",
+  "reference": {
+    "label": "山东大学学报（哲社版）2019现行投稿格式规范、2017实施细则及2026第6期",
+    "url": "https://www.journal.sdu.edu.cn/info/1461/3120.htm"
+  },
+  "params": {
+    "references_mode": {
+      "type": "string",
+      "label": {
+        "zh": "引注体例",
+        "en": "Citation format"
+      },
+      "description": "默认页下注；选文末参考文献时，同时在稿件设置选国标数字式。",
+      "options": [
+        "notes",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "notes": {
+          "zh": "页下注",
+          "en": "Footnotes"
+        },
+        "bibliography": {
+          "zh": "文末参考文献",
+          "en": "References"
+        }
+      },
+      "default": "notes",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "如有副题名，填写其内容，不必输入破折号。"
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文完整题名，含对应副题。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写编辑部需要的中图分类号，可多项。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确定的标志码。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目正式名称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、单位及职称职务、城市邮编与邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "received",
+      "funding",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

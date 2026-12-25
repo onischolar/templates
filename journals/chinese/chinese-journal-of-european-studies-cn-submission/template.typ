@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%BD%E9%99%85%E6%94%BF%E6%B2%BB%E7%A0%94%E7%A9%B6/%E5%9B%BD%E9%99%85%E6%94%BF%E6%B2%BB%E7%A0%94%E7%A9%B6.csl")
   show: oni-academic-defaults
   let v(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: [])
@@ -27,7 +28,7 @@
   show footnote.entry: set text(font: zh-serif, size: 9pt, top-edge: 9pt, bottom-edge: 0pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt, justify: true)
   let cite-targets = slots.at("bib_entries", default: ()).filter(e => e.at("target", default: none) != none).map(e => label(e.target))
-  show link: l => if l.dest in cite-targets { l.body } else { l }
+  show link: l => if not other-style and (l.dest in cite-targets) { l.body } else { l }
   let nfmt(..args) = {
     let vals = args.pos()
     let n = vals.last()
@@ -82,7 +83,10 @@
   set math.equation(numbering: "(1)", supplement: [式])
   s("body")
   if has("appendix") { heading(numbering: none)[附录]; s("appendix") }
-  if has("bib_manual") { s("bib_manual") }
+  let manual=slots.at("bib_manual",default:none)
+  let bibliography=slots.at("bibliography",default:none)
+  let show-bib=bibliography not in (none,[],[ ]) and (manual not in (none,[],[ ]) or other-style)
+  if show-bib {parbreak();bibliography}
   if v("title_en") != "" or has("abstract-en") or meta.keywords_en_list.len() > 0 {
     if v("title_en") != "" { single(v("title_en"), font: latin-serif, size: 14pt, weight: "bold", gap: 12pt) }
     let en-authors = authors.map(a => a.at("name_en", default: "")).filter(n => n not in (none, ""))

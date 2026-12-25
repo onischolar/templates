@@ -105,6 +105,15 @@
     back
   }
   let marker(t)=place(top+left,{show heading: hide; heading(t,numbering:none)})
+  let original-heading(x,body)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("numbering",none)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   set heading(numbering:(..v)=>{
     let i=v.pos()
     if i.len()==1{[第 #i.first() 章]}else{numbering("1.1",..i)}
@@ -254,7 +263,7 @@
   if "appendix" in slots{
     let ax=parts(slots.appendix)
     let indexes=chapter-start(ax)
-    let sub(x)=if x.func()==heading{heading(x.body,level:x.depth,numbering:"A.1")}else{x}
+    let sub(x)=if x.func()==heading{{set heading(numbering:"A.1");x}}else{x}
     if indexes.len()==0{ap.update(1);restart();section([附录 A],render(ax.map(sub),1,app:true))}
     else{
       for (j,k) in indexes.enumerate(){
@@ -262,7 +271,7 @@
         next();v(22pt);ap.update(a);restart();counter(heading).update((a,0))
         let prefix=if j==0{ax.slice(0,k)}else{()}
 
-        heading([附录 #numbering("A",a)#h(1em)#ax.at(k).body],numbering:none)
+        original-heading(ax.at(k),[附录 #numbering("A",a)#h(1em)#ax.at(k).body])
         render((prefix+ax.slice(k + 1,indexes.at(j + 1,default:ax.len()))).map(sub),a,app:true)
       }
     }

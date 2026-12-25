@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
  show:oni-academic-defaults
  let named=not meta.is_blind
  let authors=if named {meta.authors}else{()}
@@ -67,7 +68,7 @@
    show footnote:n=>context {
      let i=query(selector(<lx-authored-note>).before(here(),inclusive:false)).len()+1
      let b=n.body
-     let cited=b.func()==link and repr(b.dest).starts-with("<oni-ref-")
+     let cited=not other-style and b.func()==link and repr(b.dest).starts-with("<oni-ref-")
      let actual=(body:b,source:if cited {b.dest})
      [#metadata(actual)<lx-authored-note>#super(link(label("lx-note-"+str(i)),numbering("①",i)))]
    }
@@ -82,9 +83,13 @@
      let seen=()
      for (i,r) in records.enumerate() {
        let target=r.value.source
-       [#block(width:100%,breakable:true)[#if target!=none and target not in seen {[#metadata(none)#target]}#link(r.location(),numbering("①",i+1))#h(.5em)#r.value.body]#label("lx-note-"+str(i+1))]
+       [#block(width:100%,breakable:true)[#if not other-style and target!=none and target not in seen {[#metadata(none)#target]}#link(r.location(),numbering("①",i+1))#h(.5em)#r.value.body]#label("lx-note-"+str(i+1))]
        if target!=none {seen.push(target)}
      }
    }
  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
 }

@@ -2,7 +2,10 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
-  let g(k,d:"")=str(meta.at(k,default:d))
+  let g(k,d:"")={
+    let value=meta.at(k,default:d)
+    if value==none{if d==none{""}else{str(d)}}else{str(value)}
+  }
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[])
   let named=not meta.is_blind
@@ -246,7 +249,7 @@
   set footnote.entry(gap:12pt,clearance:18pt,separator:line(length:50%,stroke:.5pt),indent:0.6cm)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:2pt,spacing:2pt)
-  show quote.where(block:true):it=>block(inset:(x:1cm),{set text(size:10pt);set par(first-line-indent:0pt,leading:2pt,spacing:2pt);it.body})
+  show quote.where(block:true):it=>block(inset:(x:1cm),{set text(font:("Arial",)+latin-sans,size:10pt);set par(first-line-indent:0pt,leading:2pt,spacing:2pt);it.body})
   set math.equation(numbering:n=>[(#num(n))],supplement:[Denklem])
   {
     set heading(numbering:"1.1")

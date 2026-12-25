@@ -1,0 +1,22 @@
+{
+ "id":"studies-in-logic-submission",
+ "name":{"zh":"逻辑学研究中英文投稿","en":"Studies in Logic Chinese and English Submission"},
+ "description":{"zh":"适用于《逻辑学研究》中文或英文研究论文投稿及匿名评审稿。","en":"For Chinese- or English-language research submissions and anonymous review manuscripts to Studies in Logic."},
+ "class":"article","category":"journal","lang":"zh-CN","requires":"0.18.4",
+ "citationStyle":"association-for-computing-machinery",
+ "reference":{"label":"中山大学期刊下载中心2021中英文官方投稿样式（2022-09上传）及2026年第1、3期正式原刊","url":"https://studiesinlogic.sysu.edu.cn/zh-hans/download"},
+ "params":{
+  "subtitle":{"type":"string","label":{"zh":"副标题","en":"Subtitle"},"description":"填写副标题，不重复破折号。"},
+  "clc":{"type":"string","label":{"zh":"中图分类号","en":"CLC classification"},"description":"中文稿填写实际中图分类号。"},
+  "document_code":{"type":"string","label":{"zh":"文献标识码","en":"Document code"},"description":"填写文献类别，例如研究论文 A。"},
+  "funding":{"type":"string","label":{"zh":"基金项目","en":"Funding"},"description":"填写项目名称及实际基金编号。"},
+  "contact":{"type":"string","label":{"zh":"通信信息","en":"Contact details"},"description":"填写作者实际通讯信息。"},
+  "author_bio":{"type":"string","label":{"zh":"作者信息","en":"Author information"},"description":"按作者顺序填写必要的职称或补充信息。"},
+  "short_title":{"type":"string","label":{"zh":"短题名","en":"Running title"},"description":"长题名可填短题名，用于后续页页眉。"},
+  "chinese_title":{"type":"string","label":{"zh":"中文题名","en":"Chinese title"},"description":"English manuscripts: supply the Chinese title for the final abstract."},
+  "chinese_abstract":{"type":"string","label":{"zh":"中文摘要","en":"Chinese abstract"},"description":"English manuscripts: supply the actual Chinese abstract text."},
+  "chinese_authors":{"type":"string","label":{"zh":"中文作者名","en":"Chinese author names"},"description":"English manuscripts: supply the authors' actual names in Chinese."}
+ },
+ "review":{"privateFields":["funding","contact","author_bio","chinese_authors"],"privateSlots":["acknowledgements"]},
+ "slotOrder":["abstract","body","appendix","bibliography","abstract-en","notes","acknowledgements"]
+}

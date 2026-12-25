@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
  show: oni-academic-defaults
  set page(paper:"a4",margin:25.4mm,header:none,footer:none,numbering:none)
  set text(font:zh-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"zh")
@@ -34,7 +35,7 @@
   set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt)
   if p!=none{
    let before=query(selector(marks).before(p.location(),inclusive:false))
-   [#metadata(none)#key(p)#for t in p.value.refs.filter(a=>a not in before.map(b=>b.value.refs).flatten()){
+   [#metadata(none)#key(p)#for t in (if other-style {()} else {p.value.refs.filter(a=>a not in before.map(b=>b.value.refs).flatten())}){
     [#metadata(none)#t]
    }#link(p.location(),numbering("①",before.len()+1))#h(.5em)#note-body(e.note.body)]
   }else{note-body(e.note.body)}
@@ -98,6 +99,10 @@
   row([基金项目：],m("funding"))
   if "acknowledgements" in slots{slots.acknowledgements}
  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
  if ok(s("abstract-en")) or meta.keywords_en_list.len()>0 or ok(m("title_en")){
   v(7.5pt)
   set text(font:latin-serif,lang:"en")

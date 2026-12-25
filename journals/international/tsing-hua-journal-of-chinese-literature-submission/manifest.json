@@ -1,0 +1,121 @@
+{
+  "id": "tsing-hua-journal-of-chinese-literature-submission",
+  "name": {
+    "zh": "清華中文學報投稿論文",
+    "en": "Tsing Hua Journal of Chinese Literature Submission"
+  },
+  "description": {
+    "zh": "適用於國立清華大學《清華中文學報》中、英文研究論文投稿。",
+    "en": "For Chinese and English research manuscripts submitted to the Tsing Hua Journal of Chinese Literature."
+  },
+  "lang": "zh-TW",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E8%87%BA%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%B8%E5%A0%B1/%E8%87%BA%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%B8%E5%A0%B1.csl",
+  "reference": {
+    "label": "國立清華大學2024年6月撰稿格式、2026稿約及2026年第35期原刊",
+    "url": "https://cl.site.nthu.edu.tw/p/406-1401-61919%2Cr3773.php?Lang=zh-tw"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "輸出文件",
+        "en": "Document part"
+      },
+      "options": [
+        "manuscript",
+        "author-info"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名稿",
+          "en": "Anonymous manuscript"
+        },
+        "author-info": {
+          "zh": "作者資料附件",
+          "en": "Author information attachment"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": "主稿不印作者資料，另輸出作者資料頁。語言學稿引用設定選著者年，英文稿選MLA。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author positions"
+      },
+      "description": "依作者順序填服務單位與職稱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資料",
+        "en": "Contact details"
+      },
+      "description": "填通訊作者實際聯絡電郵。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "填實際項目名稱及批准號，僅作者資料附件顯示。"
+    },
+    "traditional_keys": {
+      "type": "string",
+      "label": {
+        "zh": "傳統文獻鍵",
+        "en": "Traditional source keys"
+      },
+      "description": "古籍自動列入，可補列其他傳統文獻引用鍵，空格分隔。"
+    },
+    "order_keys": {
+      "type": "string",
+      "label": {
+        "zh": "筆畫排序鍵",
+        "en": "Stroke order keys"
+      },
+      "description": "需要筆畫精確排序時，按順序填相應文獻引用鍵，空格分隔。"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "英文主稿時填中文譯題。"
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文主稿時填3到6個中文關鍵詞，以頓號分隔。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "notes",
+    "abstract-en",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

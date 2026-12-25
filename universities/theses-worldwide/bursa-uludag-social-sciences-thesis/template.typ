@@ -193,7 +193,7 @@
   set page(numbering:"1",footer:context align(center,counter(page).display("1")))
   counter(page).update(1)
   counter(heading).update(0)
-  set text(font:if g("body_font",d:"serif")=="sans"{latin-sans}else{latin-serif})
+  set text(font:if g("body_font",d:"serif")=="sans"{("Arial",)+latin-sans}else{latin-serif})
   set par(first-line-indent:0pt,leading:lead,spacing:lead+2*20.7pt,justify:true)
   set figure(numbering:"1",gap:6pt)
   show figure.where(kind:table):set figure(supplement:[Tablo])

@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   let blind=meta.is_blind
   let people=if blind{()}else{meta.authors}
   let value(k)={let a=meta.at(k,default:none);if a==none{""}else{str(a)}}
@@ -156,7 +160,7 @@
   if has("appendix"){
     heading([附录],numbering:none)
     for a in children(slots.appendix){
-      if a.func()==heading{heading(a.body,level:calc.max(2,a.depth),numbering:none)}else{a}
+      if a.func()==heading{keep-label(a,heading(a.body,level:calc.max(2,a.depth),numbering:none))}else{a}
     }
   }
   if not blind{

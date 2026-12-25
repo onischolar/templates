@@ -50,7 +50,7 @@
   }
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:25mm,numbering:none,header:none,footer:none)
-  set text(font:latin-sans,lang:"fr",region:"TN",size:11pt,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Tahoma",)+latin-sans,lang:"fr",region:"TN",size:11pt,top-edge:1em,bottom-edge:0pt)
   set par(leading:4pt,spacing:5pt,justify:false,first-line-indent:0pt)
   cover()
   next()

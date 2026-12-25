@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  show:oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a==none{d}else{a}}
  let s(k)={let a=slots.at(k,default:[]);if a==none{[]}else{a}}
@@ -47,7 +50,7 @@
   }
  }
  set page(paper:"us-letter",margin:1in,footer-descent:12pt,footer:move(dy:-8pt,prepage()))
- let head(t,level:1,outline:true)=heading(level:level,outlined:outline,supplement:[],numbering:none,t)
+ let head(t,level:1,outline:true,target:none)=labeled(heading(level:level,outlined:outline,supplement:[],numbering:none,t),target:target)
  show heading:e=>{
   let k=e.level
   block(width:100%,above:if k==1{0pt}else{12.2pt},below:12.2pt,sticky:true,row(e.body,a:if k==1{center}else{left},p:dp,b:true))
@@ -226,13 +229,13 @@
    if per-chapter{reset()}
    sub=(0,0,0,0,0)
       v(55.8pt)
-    head(x.body)
+    head(x.body,target:x.at("label",default:none))
   }else if k>1{
    let level=calc.min(k,6)
    sub.at(level - 2)+=1
    for j in range(level - 1,5){sub.at(j)=0}
    let number=((i,)+sub.slice(0,level - 1)).map(str).join(".")
-   head([#number #x.body],level:level)
+   head([#number #x.body],level:level,target:x.at("label",default:none))
   }else{if has(x){first=false};x}
  }
  if has(s("bibliography")){
@@ -244,12 +247,12 @@
   let starts=items.enumerate().filter(((_,x))=>lev(x)==1).map(((i,_))=>i)
   let groups=()
   let anchor-at(i)=if i > 0 and items.at(i - 1).func()==(context {}).func(){items.at(i - 1)}else{none}
-  if starts.len()==0{groups.push(([],items.join(),none))}else{for (i,j) in starts.enumerate(){
+  if starts.len()==0{groups.push(([],items.join(),none,none))}else{for (i,j) in starts.enumerate(){
     let anchor=anchor-at(j)
     let stop=starts.at(i+1,default:items.len())
     let end=if i + 1 < starts.len() and anchor-at(stop)!=none{stop - 1}else{stop}
     let prefix=if i==0{items.slice(0,if anchor==none{j}else{j - 1})}else{()}
-    groups.push((items.at(j).body,(prefix+items.slice(j+1,end)).join(),anchor))
+    groups.push((items.at(j).body,(prefix+items.slice(j+1,end)).join(),anchor,items.at(j).at("label",default:none)))
   }}
   for (j,g) in groups.enumerate(){
    flip()
@@ -262,8 +265,8 @@
    [#metadata(t)<usask-appendix>]
    if j==0{head([Appendices])}
    if g.at(2)!=none{g.at(2)}
-   head(t,level:2)
-   for x in parts(g.at(1)){if lev(x)>0{head(x.body,level:calc.max(2,lev(x)))}else{x}}
+   head(t,level:2,target:g.at(3))
+   for x in parts(g.at(1)){if lev(x)>0{head(x.body,level:calc.max(2,lev(x)),target:x.at("label",default:none))}else{x}}
   }
  }
 }

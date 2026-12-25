@@ -1,0 +1,136 @@
+{
+  "id": "bulletin-special-education-tw-submission",
+  "name": {
+    "zh": "特殊教育研究學刊投稿論文",
+    "en": "Bulletin of Special Education Submission"
+  },
+  "description": {
+    "zh": "適用於臺灣師大《特殊教育研究學刊》繁體中文及英文研究論文、文獻評論稿。",
+    "en": "For Traditional Chinese and English research articles and literature reviews submitted to the Bulletin of Special Education."
+  },
+  "lang": "zh-TW",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/pulipulichen/Zotero-Style-apa-7th-zh-Hant-TW@main/dist/apa-7th-zh_Hant-TW.csl",
+  "reference": {
+    "label": "臺灣師大特殊教育研究學刊2026年11月4日編委會決議撰稿體例及投稿須知",
+    "url": "https://bse.spe.ntnu.edu.tw/BSE/contents/contents.jsp?item=C3162BE1-A884-43D1-AB1F-52425F11FBCE"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件階段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "anonymous",
+        "accepted"
+      ],
+      "optionLabels": {
+        "anonymous": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "accepted": {
+          "zh": "錄用定稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "default": "anonymous",
+      "setup": true,
+      "description": "初稿全篇匿名；錄用稿英文摘要需1000至1200字。"
+    },
+    "title_note": {
+      "type": "string",
+      "label": {
+        "zh": "篇題附註",
+        "en": "Title note"
+      },
+      "description": "填實際篇題附註；匿名稿勿含可辨識身分資料。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author position"
+      },
+      "description": "錄用後填作者單位及職銜。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "錄用後填研究計畫名稱及編號。"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文篇名",
+        "en": "Chinese title"
+      },
+      "description": "英文來稿的繁體中文題名。"
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文來稿填繁體中文關鍵詞，最多五個。"
+    },
+    "order_keys": {
+      "type": "string",
+      "label": {
+        "zh": "書目排序鍵",
+        "en": "Bibliography order keys"
+      },
+      "description": "依筆劃及字母填排序鍵；錄用稿中文文獻附作者實填英譯。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通訊作者",
+        "en": "Corresponding author"
+      },
+      "description": "錄用稿填通訊作者姓名。"
+    },
+    "position": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author position"
+      },
+      "description": "錄用稿填各作者實際職稱。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "contact",
+      "funding",
+      "author_bio",
+      "title_note",
+      "corresponding",
+      "position"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "body",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "notes",
+    "ai-disclosure",
+    "acknowledgements"
+  ]
+}

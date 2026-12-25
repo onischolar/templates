@@ -127,6 +127,7 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   set figure(gap:4pt)
+  show figure.where(kind:table):set figure(gap:6pt)
   set figure.caption(separator:h(.5em))
   show figure.caption:set align(center)
   show figure.caption:set text(font:hei,size:9pt,weight:"bold")
@@ -154,7 +155,7 @@
       let hd=t.children.at(0,default:none)
       if hd!=none and hd.func()==table.header and not t.children.any(x=>x.func()==table.hline){
         let cont=table.cell(colspan:hd.children.len(),inset:0pt,context {let anchor=query(metadata).find(x=>x.value==token);if f.caption!=none and anchor!=none and here().page()>anchor.location().page(){
-          middle([表 #f.caption.counter.display(f.caption.numbering)（续） #f.caption.body],font:hei);v(4pt)
+          middle([表 #f.caption.counter.display(f.caption.numbering)（续） #f.caption.body],font:hei);v(6pt)
         }})
         let trans=if bil{table.cell(colspan:hd.children.len(),inset:0pt,context if query(metadata).any(x=>x.value==token and x.location().page()==here().page()){
           show block.where(above:.35em):it=>if it.body.func()!=align{

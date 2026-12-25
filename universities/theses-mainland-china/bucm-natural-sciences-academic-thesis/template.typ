@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let phd=g("doctoral")==true
@@ -162,7 +168,7 @@
       for x in xs{
         if x.func()==heading and x.at("depth",default:1)==1{
           i+=1
-          sec([附录 #i　#x.body],[])
+          new();labelled-heading(x,heading([附录 #i　#x.body],numbering:none,outlined:true))
         }else{x}
       }
     }

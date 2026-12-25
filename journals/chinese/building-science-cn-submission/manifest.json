@@ -1,0 +1,88 @@
+{
+  "id": "building-science-cn-submission",
+  "name": {
+    "zh": "建筑科学投稿稿",
+    "en": "Building Science Submission"
+  },
+  "description": {
+    "zh": "适用于《建筑科学》建筑结构、建筑环境及可持续建筑等中文学术论文投稿。",
+    "en": "A Chinese-language submission layout for research articles in Building Science."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "建筑科学编辑部投稿信息汇录及作者公开原刊",
+    "url": "https://eshukan.com/sci/scidisplayj.aspx?jid=4092&jtype=0"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写适用的文献标志码。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、职称、学位、主要方向和联系方式。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、职称及邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

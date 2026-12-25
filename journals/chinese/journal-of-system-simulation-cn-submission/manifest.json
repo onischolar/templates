@@ -1,0 +1,130 @@
+{
+  "id": "journal-of-system-simulation-cn-submission",
+  "name": {
+    "zh": "系统仿真学报投稿稿",
+    "en": "Journal of System Simulation Submission"
+  },
+  "description": {
+    "zh": "适用于《系统仿真学报》研究论文、综述及学术快报投稿稿。",
+    "en": "Research articles, reviews and brief papers submitted to the Journal of System Simulation."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "编辑部现行投稿须知、官方2021批注模板和2026期刊",
+    "url": "https://manu57.magtech.com.cn/journalx_xtfz/basicinfo/viewHtmlFile.action?id=8"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写本刊分类号 TP391.9 和其他对应分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确认的文献标志码。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编排定稿时填写正式文章编号，初投稿可不填。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "填写已分配的正式 DOI，初稿可空。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revision date"
+      },
+      "description": "填写编辑部确认的修回日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、生年、性别、民族、学历、职称、研究方向及邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、生年、性别、民族、学历、职称、研究方向及邮箱。"
+    },
+    "originality_statement": {
+      "type": "string",
+      "label": {
+        "zh": "原创性声明",
+        "en": "Originality statement"
+      },
+      "description": "填写作者本人确认的原创性及署名声明。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "received",
+      "revised"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

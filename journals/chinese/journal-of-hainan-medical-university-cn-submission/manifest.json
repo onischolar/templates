@@ -1,0 +1,140 @@
+{
+  "id": "journal-of-hainan-medical-university-cn-submission",
+  "name": {
+    "zh": "海南医科大学学报投稿稿",
+    "en": "Journal of Hainan Medical University Submission"
+  },
+  "description": {
+    "zh": "适用于《海南医科大学学报》（原《海南医学院学报》）医学研究论文、综述和病例报告等投稿稿。",
+    "en": "Chinese-language research, review and case report submissions to the Journal of Hainan Medical University."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "海南医科大学期刊官网现行投稿须知及2026年第22期原刊",
+    "url": "https://journals.muhn.edu.cn/jhmu/site/menu/20220831095934001"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "从中国图书馆分类法填写对应的分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写该稿件适用的文献标识码。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称及编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "Funding in English"
+      },
+      "description": "填写基金对应的英文名称和项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写出生年、性别、籍贯、职称、学位及邮箱等。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写出生年、性别、籍贯、职称、学位及邮箱等。"
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "填写作者固定电话或手机。"
+    },
+    "contact_email": {
+      "type": "string",
+      "label": {
+        "zh": "联系邮箱",
+        "en": "Contact email"
+      },
+      "description": "填写作者有效电子邮箱。"
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics statement"
+      },
+      "description": "填写适用伦理审批及知情同意情况。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "填写实际利益冲突声明。"
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "填写各作者实际完成的工作。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "author_bio",
+      "corresponding_bio",
+      "contact_phone",
+      "contact_email",
+      "contributions"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

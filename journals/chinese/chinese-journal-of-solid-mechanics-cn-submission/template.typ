@@ -66,6 +66,7 @@
   place(top,scope:"parent",float:true,clearance:8pt,front)
   if notes.len()>0{footnote(numbering:_=>[],notes.join(linebreak()))}
   set figure(numbering:"1",gap:4pt)
+  show figure.where(kind:table):set figure(gap:6pt)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:image):set figure.caption(position:bottom)

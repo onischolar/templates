@@ -1,5 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA.csl")
+  let emit-auto = other-style and slots.bib_entries.len() > 0
   show:oni-academic-defaults
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
@@ -39,7 +41,7 @@
   }).filter(has).join(if en{[; ]}else{[；]})
   // The current editor's rules put citations in page footnotes, not a second bibliography.
   let targets=slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
-  show link:it=>if it.dest in targets{it.body}else{it}
+  show link:it=>if not other-style and it.dest in targets{it.body}else{it}
   let star(_)=text("*")
   let blank(_)=text("")
   let circ(n)=if n<=20{str.from-unicode(9311+n)}else if n<=35{str.from-unicode(12860+n)}else if n<=50{str.from-unicode(12941+n)}else{str(n)}
@@ -108,6 +110,7 @@
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   s("body")
   if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if emit-auto{parbreak();slots.at("bibliography",default:none)}
   if named and has(s("acknowledgements")){row([致谢：#s("acknowledgements")],above:pitch/2)}
   if has(g("title_en")){row(g("title_en"),size:14pt,p:19pt,font:latin-serif,weight:"bold",pos:center,above:pitch/2,below:pitch/2,sticky:true)}
   if authors.len()>0 and has(names(en:true)){row(names(en:true),size:12pt,p:16pt,font:latin-serif,pos:center,below:4pt,sticky:true)}

@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
   let get(k, default: "") = meta.at(k, default: default)
   let protected(k) = if meta.is_blind { "" } else { get(k) }
   let author = if meta.is_blind { "" } else { meta.authors.map(a => a.name).join("、") }
@@ -145,7 +151,7 @@
         pagebreak(weak: true); v(21pt)
         if prefix.len() > 0 and repr(prefix.last().func()) == "context" { prefix.pop() }
         if not serial { reset() }
-        heading(numbering: none, if app { [附录 #numbering("A", idx) #n.body] } else { [第#numbering("一", idx)章 #n.body] })
+        labelled-heading(n,heading(numbering: none, if app { [附录 #numbering("A", idx) #n.body] } else { [第#numbering("一", idx)章 #n.body] }))
         part = prefix
       } else { part.push(n) }
     }

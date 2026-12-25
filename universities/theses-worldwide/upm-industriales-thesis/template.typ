@@ -115,12 +115,13 @@
     grid(columns:(195mm,27mm,197mm),column-gutter:0pt,align:left+top,back,spine,front)
     next()
   } else {
+    set text(font:("Book Antiqua",) + latin-serif)
     cl([UNIVERSIDAD POLITÉCNICA DE MADRID],size:16pt,bold:true)
     cl(schoolname,size:14pt)
     v(6mm)
     if has("university-logo"){align(center,art("university-logo",42mm))}else{v(42mm)}
     v(8mm)
-    cl(title,size:24pt,bold:true)
+    cl(text(font:("Century",) + latin-serif,title),size:24pt,bold:true)
     v(24mm)
     cl([TESIS DOCTORAL],size:24pt,bold:true)
     cl([Presentada para optar al título de Doctor por:],size:16pt)
@@ -137,7 +138,7 @@
     v(18mm)
     if program!=""{cl([Doctorado en #program],size:16pt,bold:true)}
     v(10mm)
-    cl(title,size:24pt,bold:true)
+    cl(text(font:("Century",) + latin-serif,title),size:24pt,bold:true)
     v(12mm)
     cl([TESIS DOCTORAL],size:24pt,bold:true)
     cl([Presentada para optar al título de Doctor por:],size:16pt)
@@ -157,6 +158,7 @@
   set text(font:bodyfont,size:sz)
   set par(leading:lead,spacing:if phd{lead+6pt}else{lead+pitch},justify:true)
   if phd {
+    set text(font:("Century",) + latin-serif)
     set par(leading:lead,spacing:lead+6pt,justify:false)
     grid(columns:(auto,1fr),column-gutter:4mm,row-gutter:6pt,align:left+top,
       [Título:],title,

@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+
   show:oni-academic-defaults
   let named=not meta.is_blind
   let names=if named{meta.authors.map(a=>a.name)}else{()}
@@ -149,7 +150,7 @@
     skip()
     heading([附录],numbering:none)
     counter(heading).update(0)
-    set heading(numbering:n=>[附录 #n：])
+    set heading(numbering:(..ns)=>if ns.pos().len()==1{[附录 #ns.pos().first()：]}else{numbering("1.1",..ns.pos())})
     show heading.where(level:1):it=>block(sticky:true,above:8pt,below:6pt,context text(font:sans,weight:"bold")[#counter(heading).display(it.numbering)#it.body])
     take("appendix")
   }

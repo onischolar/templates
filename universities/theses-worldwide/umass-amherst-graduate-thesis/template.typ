@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -165,7 +169,7 @@
        let lead=if app and h==none and groups.len()==0{payload}else{()}
        if h!=none{groups.push((h,payload))}
        payload=(if marker==none{()}else{(marker,)})+lead
-       h=e.body
+       h=e
      }else{payload.push(e)}
    }
    if h!=none or payload.len()>0{groups.push((h,payload))}
@@ -180,7 +184,7 @@
      v(71.2pt,weak:false)
      ctl(strong([CHAPTER #str(i+1)]))
      v(12pt,weak:false)
-     {show heading:set block(above:0pt,below:15.6pt,sticky:true);head(upper(h))}
+     {show heading:set block(above:0pt,below:15.6pt,sticky:true);keep-label(h,head(upper(h.body)))}
    }
    payload.join()
  }
@@ -194,7 +198,7 @@
      let prefix=if all-parts.len()>1 {[APPENDIX #numbering("A",i+1)]}else{[APPENDIX]}
      v(34.8pt,weak:false)
      if marker!=none{marker}
-     head(if h==none {prefix}else{[#prefix: #upper(h)]})
+     keep-label(h,head(if h==none {prefix}else{[#prefix: #upper(h.body)]}))
      show heading.where(level:2): set heading(outlined:false)
      show heading.where(level:3): set heading(outlined:false)
      show heading.where(level:4): set heading(outlined:false)

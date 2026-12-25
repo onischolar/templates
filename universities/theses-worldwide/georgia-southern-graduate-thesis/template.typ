@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -41,7 +44,7 @@
    let scale=if air>0pt {calc.min(1,calc.max(0,(648pt - ink)/air))}else{1}
    for (gap,node) in items{if gap>0pt{v(gap*scale,weak:false)};node}
  }
- let front-head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
+ let front-head(c,listed:true,target:none)=labeled(heading(c,level:1,numbering:none,outlined:listed,bookmarked:true),target:target)
  span(lines((upper(title),[by],upper(author))))
  if chair!="" {v(43.2pt,weak:false);span([Under the Direction of #chair])}
  v(26.8pt,weak:false)
@@ -186,7 +189,7 @@
  for (i,(h,anchor,body)) in parts(s("body")).enumerate(){
    if i>0{flip()}
    anchor.join()
-   if h!=none{front-head([CHAPTER #(i+1)#linebreak()#upper(h.body)])}
+   if h!=none{front-head([CHAPTER #(i+1)#linebreak()#upper(h.body)],target:h.at("label",default:none))}
    body.join()
  }
  if (slots.at("bibliography", default: none) not in (none, [], [ ])){
@@ -202,7 +205,7 @@
      let title=if h==none {prefix}else{
        if lower(h.body.fields().at("text",default:"")).starts-with("appendix"){h.body}else{[#prefix#linebreak()#upper(h.body)]}
      }
-     front-head(title)
+     front-head(title,target:if h==none{none}else{h.at("label",default:none)})
      body.join()
    }
  }

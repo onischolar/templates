@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
   let g(k, default: "") = meta.at(k, default: default)
   let blind = meta.is_blind
   let single = not blind and g("single_blind") == true
@@ -235,7 +241,7 @@
       }
     }
   }
-  let body-section(c,b) = {pagebreak(weak:true);tick(c);v(9pt);heading(c,numbering:none);b}
+  let body-section(c,b,original:none) = {pagebreak(weak:true);tick(c);v(9pt);let h=heading(c,numbering:none);if original==none{h}else{labelled-heading(original,h)};b}
   let layout(doc, app:false) = {
     let humanity=g("humanities")==true and not app
     let items=if doc.func()==[].func(){doc.children}else{(doc,)}
@@ -261,7 +267,7 @@
         if app and i==0{if anchored{anchor}}else{put(run,calc.max(1,i))};run=();let concluding=not app and plain(x.body)=="结论"
         if not concluding {i+=1}
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
-        body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[])
+        body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[],original:x)
         if app and i==1{put(if anchored{first-prefix.slice(0,-1)}else{first-prefix},1)}
       } else {run.push(x)}
     }

@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   let lang="humanities"
   let en=lang=="english"
   let hum=lang=="humanities"
@@ -191,7 +206,7 @@
         let prefix=if i==0{seq.slice(0,j)}else{()}
         next()
         if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-        h1(title(a,seq.at(j).body))
+        rehead(seq.at(j),title(a,seq.at(j).body))
         numbered(prefix+seq.slice(j+1,jj.at(i+1,default:seq.len())),a)
       }
     }

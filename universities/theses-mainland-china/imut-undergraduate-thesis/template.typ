@@ -2,6 +2,12 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
   show: oni-academic-defaults
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
@@ -16,10 +22,10 @@
     let p = n.pos()
     if p.len() == 1 { [第#numbering("一", p.first())章] } else { numbering("1.1", ..p) }
   }
-  let heading-only(label, size: 18pt, center-title: true, listed: false, font: sans) = {
+  let heading-only(label, size: 18pt, center-title: true, listed: false, font: sans, original:none) = {
     show heading: set text(font: font, size: size, weight: "bold")
     show heading: set align(if center-title { center } else { left })
-    heading(numbering: none, outlined: listed)[#label]
+    if original==none{heading(numbering: none, outlined: listed)[#label]}else{labelled-heading(original,heading(numbering: none, outlined: listed)[#label])}
   }
   let section(label, y, center-title: true, listed: true) = {
     if y != none {
@@ -160,10 +166,10 @@
     let app=s("appendix")
     let xs=app.at("children",default:(app,))
     let starts=xs.enumerate().filter(p=>p.last().func()==heading and p.last().depth==1).map(p=>p.first())
-    let render(n,title,body,anchor:none)={
+    let render(n,title,body,anchor:none,original:none)={
       pagebreak(weak:true)
       if anchor!=none{anchor}
-      heading-only([附录 #numbering("A",n) #title],listed:true)
+      heading-only([附录 #numbering("A",n) #title],listed:true,original:original)
       let nr(i)=numbering("A1",n,i)
       counter(figure.where(kind:image)).update(0)
       counter(figure.where(kind:table)).update(0)
@@ -180,7 +186,7 @@
         let last=prefix.last(default:none)
         let anchored=last!=none and last.func()==(context {}).func()
         let body=(if anchored{prefix.slice(0,-1)}else{prefix})+xs.slice(k+1,starts.at(i+1,default:xs.len()))
-        render(i+1,xs.at(k).body,body,anchor:if anchored{last}else{none})
+        render(i+1,xs.at(k).body,body,anchor:if anchored{last}else{none},original:xs.at(k))
       }
     }
   }

@@ -1,0 +1,123 @@
+{
+  "id": "journal-of-chongqing-university-natural-science-cn-submission",
+  "name": {
+    "zh": "《重庆大学学报》投稿稿",
+    "en": "Journal of Chongqing University Submission"
+  },
+  "description": {
+    "zh": "适用于重庆大学学报自然科学综合类研究论文投稿。",
+    "en": "Natural science research manuscripts submitted to Journal of Chongqing University."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "重庆大学期刊社2025年投稿要求及2026年第4期官方原刊",
+    "url": "https://journals.cqu.edu.cn/__local/3/26/3B/1FF49AD5F309AF9B09FC03D267E_E77B9DFD_BD08A.pdf#page=1"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名对应的英文。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的实际收稿日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称及编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "Funding in English"
+      },
+      "description": "填写真实基金英文名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写生年、职称、学位、研究方向及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、职称及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写通信联系人实际联系信息。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用的中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写实际标志码。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "已有编辑部编号时填写。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received",
+      "funding",
+      "funding_en",
+      "author_bio",
+      "correspondence",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

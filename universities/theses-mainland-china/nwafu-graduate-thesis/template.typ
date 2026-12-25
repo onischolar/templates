@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta: (:), slots: (:)) = {
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   let g(k) = meta.at(k,default:"")
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
@@ -265,8 +269,8 @@
         anchor+(xs.at(k),)+pre+xs.slice(k+1)
       }else{xs}
       for x in xs{
-        if chapter(x){i+=1;next();v(40pt);app.update(i);zero();counter(heading).update((i,0));heading([附录#numbering("A",i)#h(1em)#x.body],numbering:none)}
-        else if x.func()==heading{heading(x.body,level:x.at("depth",default:x.at("level",default:1)),numbering:"A.1")}
+        if chapter(x){i+=1;next();v(40pt);app.update(i);zero();counter(heading).update((i,0));keep-label(x,heading([附录#numbering("A",i)#h(1em)#x.body],numbering:none))}
+        else if x.func()==heading{keep-label(x,heading(x.body,level:x.at("depth",default:x.at("level",default:1)),numbering:"A.1"))}
         else{x}
       }
     }

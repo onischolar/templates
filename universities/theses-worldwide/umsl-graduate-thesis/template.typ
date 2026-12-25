@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  let m(k,d:"")={let a=meta.at(k,default:d);if a in ("",none){d}else{a}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -46,7 +51,7 @@
    set par(first-line-indent:0pt,leading:if compact{.85pt}else{1.8pt},spacing:1.8pt,justify:false)
    c
  }))
- let listed(c,entry:true)=heading(c,level:1,outlined:entry,numbering:none,bookmarked:true)
+ let listed(c,entry:true,source:none)=preserve-heading(source,heading(c,level:1,outlined:entry,numbering:none,bookmarked:true))
  set heading(numbering:none)
  show heading:set text(size:12pt,weight:"bold")
  show heading:set par(first-line-indent:0pt,justify:false,leading:spacing)
@@ -161,7 +166,7 @@
  for (i,(h,c,binding)) in chapters(s("body")).enumerate(){
    if i>0{flip()}
    binding
-   if h!=none{listed(h.body)}
+   if h!=none{listed(h.body,source:h)}
    c.join()
  }
  if slots.at("bib_entries",default:()).len()>0 or has("bibliography"){
@@ -173,7 +178,7 @@
      flip()
      binding
      let a=[Appendix #numbering("A",i+1)]
-     listed(if h==none{a}else{[#a: #h.body]})
+     listed(if h==none{a}else{[#a: #h.body]},source:h)
      c.join()
    }
  }

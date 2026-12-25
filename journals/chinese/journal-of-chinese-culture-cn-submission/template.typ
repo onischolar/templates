@@ -1,5 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA.csl")
+  let emit-auto = other-style and slots.bib_entries.len()>0
   show: oni-academic-defaults
   let named=not meta.is_blind
   let au=if named{meta.authors}else{()}
@@ -49,7 +51,7 @@
   show heading:set block(sticky:true,above:8pt,below:8pt)
   // Current 2026 published instructions use page-local round parentheses, not the old 2023 circled numbers.
   let targets=slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
-  show link:it=>if it.dest in targets{it.body}else{it}
+  show link:it=>if not other-style and it.dest in targets{it.body}else{it}
   set footnote(numbering:n=>context{
     let all=query(footnote)
     let mark=all.find(f=>counter(footnote).at(f.location()).first()==n)
@@ -77,7 +79,7 @@
   if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
   if named and has(s("acknowledgements")){row([致谢：#s("acknowledgements")])}
   let manual=s("bib_manual")
-  if has(manual){footnote(manual)}
+  if emit-auto{parbreak();slots.at("bibliography",default:none)}else if has(manual){footnote(manual)}
   if has(g("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0{
     row(g("title_en"),font:latin-serif,size:14pt,pitch:21pt,weight:"bold",where:center,
       above:14pt,below:10pt,sticky:true)

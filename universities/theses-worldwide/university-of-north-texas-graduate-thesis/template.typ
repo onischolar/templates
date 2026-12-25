@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -38,7 +41,7 @@
  let terminal(c)=if c.fields().at("text",default:"").ends-with("."){c}else{[#c.]}
  show heading.where(level:5):h=>strong(terminal(h.body)) + [ ]
  show heading.where(level:6):h=>strong(emph(terminal(h.body))) + [ ]
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed)
+ let head(c,listed:true,target:none)=labeled(heading(c,level:1,numbering:none,outlined:listed),target:target)
  let flush(c,leading:1.8pt)={
    set par(first-line-indent:0pt,leading:leading,spacing:leading,justify:false)
    c
@@ -173,7 +176,7 @@
    if i>0{flip()}
    let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
    if anchor {c.first()}
-   if h!=none{head([CHAPTER #str(i+1)#linebreak()#upper(h.body)])}
+   if h!=none{head([CHAPTER #str(i+1)#linebreak()#upper(h.body)],target:h.at("label",default:none))}
    oni-run-in-headings((if anchor {c.slice(1)}else{c}).join(),levels:(5,6))
  }
  if has("appendix"){
@@ -183,7 +186,7 @@
      let tag=[APPENDIX #numbering("A",i+1)]
      let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
      if anchor {c.first()}
-     head(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]})
+     head(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]},target:if h==none{none}else{h.at("label",default:none)})
      let body=if anchor {c.slice(1)}else{c}
      if body.any(y=>y.func() not in (parbreak,metadata,(context []).func()) and y not in ([],[ ])){flip();oni-run-in-headings(body.join(),levels:(5,6))}
    }

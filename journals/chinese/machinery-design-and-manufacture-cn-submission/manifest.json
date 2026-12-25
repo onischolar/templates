@@ -1,0 +1,100 @@
+{
+  "id": "machinery-design-and-manufacture-cn-submission",
+  "name": {
+    "zh": "机械设计与制造投稿稿",
+    "en": "Machinery Design & Manufacture Submission"
+  },
+  "description": {
+    "zh": "适用于《机械设计与制造》学术研究与工程应用论文投稿。",
+    "en": "Research and engineering application submissions to Machinery Design & Manufacture."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5/%E6%B0%B4%E5%88%A9%E6%B0%B4%E8%BF%90%E5%B7%A5%E7%A8%8B%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《机械设计与制造》官网稿约、官网下载中心论文模板及2026年第6期征稿范围",
+    "url": "https://jsyz.cbpt.cnki.net/portal/journal/portal/client/news/JSYZ_0a96be87-490b-49ff-90aa-bee7b5d1b2cc"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中国图书馆分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写至少一个资助项目全称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "作者最多4位；填写姓名、出生年、籍贯、性别、职称、学位及研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者联系方式",
+        "en": "First author contact"
+      },
+      "description": "填写第一作者电话和电子邮箱；学生请另在简介中注明导师。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写文献标志码，如 A。"
+    },
+    "funding_proof": {
+      "type": "string",
+      "label": {
+        "zh": "基金证明说明",
+        "en": "Funding evidence"
+      },
+      "description": "填写基金证明材料名称，实际证明另附于文末或投稿附件。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "funding-proof"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "received",
+      "funding_proof"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding-proof"
+    ]
+  }
+}

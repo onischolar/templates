@@ -1,0 +1,73 @@
+{
+  "id": "journal-of-macro-quality-research-cn-submission",
+  "name": {
+    "zh": "宏观质量研究投稿",
+    "en": "Journal of Macro-quality Research Submission"
+  },
+  "description": {
+    "zh": "适用于《宏观质量研究》学术研究论文投稿及匿名评审稿。",
+    "en": "For scholarly research articles and anonymous review submissions to the Journal of Macro-quality Research."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "reference": {
+    "label": "武汉大学质量院《宏观质量研究》征稿启事、参考文献索引及附录体例",
+    "url": "https://www.iqds.whu.edu.cn/info/1114/7101.htm"
+  },
+  "params": {
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author information"
+      },
+      "description": "填全部作者学术经历、单位及研究方向。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Correspondence address"
+      },
+      "description": "填联系人通信地址及邮编。"
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Phone"
+      },
+      "description": "填可联系编辑的电话号码。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "正式项目名称及批准编号；多项用分号分隔。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "phone",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ]
+}

@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:),slots: (:)) = {
+
   show:oni-academic-defaults
   let named=not meta.is_blind
   let names=if named { meta.authors.map(a=>a.name) } else { () }
@@ -193,7 +194,7 @@
     next()
     toc-item([附录])
     counter(heading).update(0)
-    set heading(numbering:n=>[附录#n])
+    set heading(numbering:(..ns)=>if ns.pos().len()==1{[附录#ns.pos().first()]}else{numbering("1.1",..ns.pos())})
     show heading.where(level:1): h => {
       chapter-no.update(0)
       counter(figure.where(kind:image)).update(0)

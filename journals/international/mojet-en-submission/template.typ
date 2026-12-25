@@ -16,12 +16,12 @@
     let item=values(k).find(p=>p.first()==name)
     if item!=none{item.last()}else{default}
   }
-  let txt(c,size:11pt,font:latin-sans,lead:3.5pt,a:left)={
+  let txt(c,size:11pt,font:("Calibri",)+latin-sans,lead:3.5pt,a:left)={
     set text(font:font,size:size,fill:black,lang:"en",top-edge:1em,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
     align(a,c)
   }
-  let line(c,size:11pt,font:latin-sans,lead:3.5pt,a:left,above:3.5pt,below:3.5pt,keep:false)=block(width:100%,above:above,below:below,sticky:keep,
+  let line(c,size:11pt,font:("Calibri",)+latin-sans,lead:3.5pt,a:left,above:3.5pt,below:3.5pt,keep:false)=block(width:100%,above:above,below:below,sticky:keep,
     txt(c,size:size,font:font,lead:lead,a:a))
   if named{
     page(paper:"a4",margin:(x:25mm,top:27.45pt,bottom:46pt),{
@@ -29,7 +29,7 @@
         block(width:100%,height:69pt,stroke:.45pt+black,
           align(center+horizon,image("title-brand.png",width:214.8pt,alt:"MOJET"))),
         block(width:100%,height:69pt,stroke:.45pt+black,fill:luma(242),
-          align(center+horizon,text(font:latin-sans,size:14pt,weight:"bold")[MOJET TITLE PAGE])))
+          align(center+horizon,text(font:("Calibri",)+latin-sans,size:14pt,weight:"bold")[MOJET TITLE PAGE])))
       brand
       v(27.1pt)
       line(strong(meta.title),size:14pt,font:latin-serif,a:center,keep:true)
@@ -78,24 +78,24 @@
   if mode!="title-page" or meta.is_blind{
     let first=<mojet-first-page>
     let hdr=block(width:100%,height:15.15pt,{
-      set text(font:latin-sans,size:10pt,weight:"bold",top-edge:1em,bottom-edge:0pt)
+      set text(font:("Calibri",)+latin-sans,size:10pt,weight:"bold",top-edge:1em,bottom-edge:0pt)
       place(top+left,image("manuscript-brand.jpg",width:52.8pt,alt:"MOJET"))
       place(top+left,dx:65.45pt,dy:1.1pt,[Malaysian Online Journal of Educational Technology])
     })
     let folio=context{
       let start=query(first).first().location().page()
       block(width:100%,height:19.35pt,fill:gray,{
-        set text(font:latin-sans,size:10pt,weight:"bold",top-edge:1em,bottom-edge:0pt)
+        set text(font:("Calibri",)+latin-sans,size:10pt,weight:"bold",top-edge:1em,bottom-edge:0pt)
         place(top+left,dx:253.85pt,dy:3.1pt,str(if mode=="preview" and named{here().page()}else{here().page() - start + 1}))
         place(top+left,dx:418.81pt,dy:3.1pt,emph([www.mojet.net]))
       })
     }
     page(paper:"a4",margin:(x:20mm,top:61.45pt,bottom:76pt),header-ascent:22.3pt,header:hdr,footer-descent:17.7pt,footer:folio,{
       [#metadata(none)#first]
-      set text(font:latin-sans,size:11pt,fill:black,lang:"en",top-edge:1em,bottom-edge:0pt)
+      set text(font:("Calibri",)+latin-sans,size:11pt,fill:black,lang:"en",top-edge:1em,bottom-edge:0pt)
       set par(first-line-indent:(amount:28.35pt,all:true),leading:2.45pt,spacing:8.45pt,justify:true)
       block(width:354.7pt,inset:(x:0pt,y:17.25pt),fill:gray,below:15.75pt,sticky:true,
-        txt(strong(meta.title),size:18pt,lead:6.5pt))
+        txt(strong(meta.title),size:18pt,font:("Trebuchet MS",)+latin-sans,lead:6.5pt))
       if present(s("abstract")) or meta.at("keywords_list",default:()).len()>0{
         block(width:340.15pt,breakable:true,fill:gray,stroke:.45pt+black,inset:(x:5.7pt,y:6pt),below:12pt,{
           if present(s("abstract")){

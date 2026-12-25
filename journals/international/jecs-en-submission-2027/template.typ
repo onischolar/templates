@@ -13,10 +13,10 @@
   let blue=rgb("#32618e")
   let quiet=rgb("#5a6472")
   let ink=rgb("#222222")
-  let sans=latin-sans
+  let sans=("Noto Sans",)+latin-sans
   let article=g("article_type")
   let running=g("running_title")
-  let row(c,size:10pt,font:latin-serif,fill:black,lead:6.35pt,a:left,above:3pt,below:3pt,keep:false)=block(width:100%,above:above,below:below,sticky:keep,{
+  let row(c,size:10pt,font:("Noto Serif",)+latin-serif,fill:black,lead:6.35pt,a:left,above:3pt,below:3pt,keep:false)=block(width:100%,above:above,below:below,sticky:keep,{
     set text(size:size,font:font,fill:fill)
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
     align(a,c)
@@ -113,7 +113,7 @@
     show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
     c
   }
-  set text(font:latin-serif,lang:"en",size:10pt,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Noto Serif",)+latin-serif,lang:"en",size:10pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:6.35pt,spacing:12.35pt,justify:true)
   if cover{
     framed({

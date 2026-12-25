@@ -1,5 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   show:oni-academic-defaults
   let blind=meta.is_blind
   let people=if blind{()}else{meta.authors}
@@ -102,7 +107,7 @@
   show raw.where(block:true):oni-raw-block
   show link:l=>{
     show regex("\\S{37,}"):x=>x.text.clusters().chunks(10).map(v=>v.join()).join(sym.zws)
-    l.body
+    l
   }
   set math.equation(numbering:"(1)",number-align:end,supplement:[式])
   show figure.where(kind:image):set figure(supplement:[图],numbering:"1")
@@ -146,15 +151,13 @@
   if intro{
     nodes.slice(0,i).join()
     let introductory=nodes.at(i)
-    if introductory.at("label",default:none)!=none{[#metadata(none)#introductory.label]}
-    heading(depth:1,numbering:none,outlined:false)[引　言]
+    preserve-heading(introductory,heading(depth:1,numbering:none,outlined:false,[引　言]))
     let rest=nodes.slice(i+1)
     let edge=rest.position(x=>x.func()==heading and x.depth==1)
     let split=if edge==none{rest.len()}else{edge}
     for q in rest.slice(0,split){
       if q.func()==heading{
-        if q.at("label",default:none)!=none{[#metadata(none)#q.label]}
-        heading(depth:q.depth,numbering:none,outlined:false,text(q.body,weight:"bold"))
+        preserve-heading(q,heading(depth:q.depth,numbering:none,outlined:false,text(q.body,weight:"bold")))
       }else{q}
     }
     rest.slice(split).join()

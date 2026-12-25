@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
  let s(k)={let x=slots.at(k,default:[]);if x==none{[]}else{x}}
@@ -39,7 +45,7 @@
   let k=phase.get()
   if k!=0{move(dy:-.8pt,row(counter(page).display(if k==1{"i"}else{"1"}),a:center))}
  })
- let head(t,level:1,outline:true)=heading(level:level,outlined:outline,supplement:[],numbering:none,t)
+ let head(t,level:1,outline:true,old:none)=tagged-h(old,heading(level:level,outlined:outline,supplement:[],numbering:none,t))
  let piece=state("manitoba-piece",0)
  show heading:e=>context{
   let k=e.level
@@ -178,8 +184,8 @@
   if k==1{
    if not first{flip()};first=false
    ii+=1
-   head([Chapter #numbering("I",ii): #x.body])
-  }else if k>1{head(x.body,level:k)}
+   head([Chapter #numbering("I",ii): #x.body],old:x)
+  }else if k>1{head(x.body,level:k,old:x)}
   else{if has(x){first=false};x}
  }
  piece.update(3)
@@ -188,22 +194,22 @@
   render-bib(s("bibliography"),size:12pt,leading:sp - 11.8pt,entry-spacing:gap,hanging-indent:36pt)
  }
  if has(s("appendix")){
-  let ttl=[]
+  let ttl=none
   let acc=[]
   let groups=();let started=false;let first-anchor=[]
   for x in parts(s("appendix")){
    if lev(x)==1{
     if started{groups.push((ttl,acc));acc=[]}else{let p=parts(acc);let k=p.enumerate().filter(((_,v))=>v.func()==(context []).func()).map(v=>v.first()).last(default:none);if k!=none{first-anchor=p.at(k);acc=(p.slice(0,k)+p.slice(k+1)).join([])}}
-    ttl=x.body;started=true
+    ttl=x;started=true
    }else{acc+=x}
   }
   if started or has(acc){groups.push((ttl,acc))}
   for (i,g) in groups.enumerate(){
    flip()
    let pre=[Appendix #numbering("A",i+1)]
-   let t=if has(g.first()){[#pre: #g.first()]}else{pre}
-   if i==0{first-anchor};head(t)
-   for el in parts(g.last()){if lev(el)>0{head(el.body,level:calc.max(2,lev(el)))}else{el}}
+   let t=if g.first()!=none{[#pre: #g.first().body]}else{pre}
+   if i==0{first-anchor};head(t,old:g.first())
+   for el in parts(g.last()){if lev(el)>0{head(el.body,level:calc.max(2,lev(el)),old:el)}else{el}}
   }
  }
 }

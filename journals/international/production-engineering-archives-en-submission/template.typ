@@ -15,7 +15,7 @@
  let ok(x)=x not in ("",none,[],[ ])
  let named=not meta.is_blind
  let authors=if named{meta.authors}else{()}
- let F=latin-serif.filter(f=>f=="Caladea")+latin-serif
+ let F=("Cambria",)+latin-serif
  let T(c,z:11pt,w:"regular",style:"normal")=text(c,font:F,size:z,weight:w,style:style,top-edge:z,bottom-edge:0pt,lang:"en")
  let B(c,above:0pt,below:0pt,sticky:false)=block(width:100%,above:above,below:below,sticky:sticky,c)
  let J=[Production Engineering Archives]

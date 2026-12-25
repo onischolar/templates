@@ -2,6 +2,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let p(k)=if blind{""}else{g(k)}
@@ -75,7 +80,7 @@
       if d==1{align(center,fmt(printed,n:n,f:heading-face,b:true))}
       else{pad(left:if d>=3{2em}else{0pt},fmt(printed,n:n,f:heading-face,b:true))})
   }
-  let sec(t,outline:true)=heading(t,numbering:none,outlined:outline)
+  let sec(t,outline:true,source:none)=preserve-heading(source,heading(t,numbering:none,outlined:outline))
   let contents()={
     ctr([目　录])
     show outline.entry:it=>{
@@ -175,7 +180,7 @@
         let anchor=intro.last(default:none)
         let anchored=anchor!=none and anchor.func()==(context {}).func()
         if anchored{anchor}
-        sec([附录 #prefix#h(.5em)#cs.at(i).body])
+        sec([附录 #prefix#h(.5em)#cs.at(i).body],source:cs.at(i))
         for q in (if anchored{intro.slice(0,-1)}else{intro}){q}
         counter(heading).update((a+1,0))
         set heading(numbering:(..ns)=>numbering("A.1",..ns.pos()))

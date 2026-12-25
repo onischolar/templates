@@ -1,0 +1,91 @@
+{
+  "id": "cultural-heritage-cn-submission",
+  "name": {
+    "zh": "文化遗产投稿论文",
+    "en": "Cultural Heritage Submission"
+  },
+  "description": {
+    "zh": "适用于中山大学主办的《文化遗产》投稿论文。",
+    "en": "For submissions to Cultural Heritage, published by Sun Yat-sen University."
+  },
+  "lang": "zh-CN",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "中山大学官方文化遗产栏目、2026年现刊及2025年第2期样刊",
+    "url": "https://cich.sysu.edu.cn/cultural-heritage"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写副标题，不重复破折号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填姓名、学历、职称、单位、研究方向、近期成果。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "填作者联系方式，不填身份证或银行账户。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填实际课题名称与项目编号。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填实际分类号，如 G122。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写实际文献标识码，如 A。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "notes",
+    "figures",
+    "tables",
+    "acknowledgements"
+  ]
+}

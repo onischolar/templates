@@ -51,7 +51,7 @@
     q.footnotes
   })
   set document(title:meta.title,author:if has(author){(author,)}else{()})
-  set text(font:latin-sans,size:12pt,lang:"es",region:"GT",top-edge:1em,bottom-edge:0pt,fill:black)
+  set text(font:("Arial",)+latin-sans,size:12pt,lang:"es",region:"GT",top-edge:1em,bottom-edge:0pt,fill:black)
   set par(first-line-indent:(amount:1.27cm,all:true),leading:lead,spacing:29.4pt,justify:true)
   set page(paper:"us-letter",binding:left,margin:(inside:4cm,outside:2.5cm,top:4cm,bottom:2.5cm),numbering:none,header:none,footer:none)
   {

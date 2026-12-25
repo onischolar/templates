@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let g(k)={let v=meta.at(k,default:none);if v==none{""}else{str(v)}}
   let yes(k)=meta.at(k,default:false)==true
   let blind=meta.is_blind
@@ -198,7 +203,7 @@
   if "appendix" in slots{
     section([附录],{
       for it in kids(slots.appendix){
-        if it.func()==heading{heading(it.body,level:calc.max(2,it.depth),numbering:none,outlined:false)}else{it}
+        if it.func()==heading{preserve-heading(it,heading(it.body,level:calc.max(2,it.depth),numbering:none,outlined:false))}else{it}
       }
     })
   }

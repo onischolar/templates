@@ -1,0 +1,144 @@
+{
+  "id": "journal-of-south-china-normal-university-social-science-edition-cn-submission",
+  "name": {
+    "zh": "《华南师范大学学报（社会科学版）》投稿稿",
+    "en": "Journal of South China Normal University (Social Science Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《华南师范大学学报（社会科学版）》人文社会科学学术论文投稿。",
+    "en": "Humanities and social science manuscripts for Journal of South China Normal University (Social Science Edition)."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《华南师范大学学报（社会科学版）》现行投稿指南、官方投稿Word模板与2020年7月征稿须知",
+    "url": "https://journal-s.scnu.edu.cn/tougaoxuzhi_skb"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的英文译名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "填写副题，不含破折号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助部门、项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写姓名、性别、学位、单位、职务及职称。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写通信地址、邮编、电话、传真及电子邮箱。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "已获编辑部收稿日期时填写，例如2026-11-05。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中国图书馆分类法分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部要求的文献标识码。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "已获编辑部分配时填写。"
+    },
+    "reference_mode": {
+      "type": "string",
+      "label": {
+        "zh": "文献列示",
+        "en": "Reference mode"
+      },
+      "description": "页下注模式须在引文设置另选综合性期刊注释样式；文末仅手录独立书目。",
+      "options": [
+        "numeric",
+        "notes"
+      ],
+      "optionLabels": {
+        "numeric": {
+          "zh": "顺序编码参考文献",
+          "en": "Numbered references"
+        },
+        "notes": {
+          "zh": "页下注及独立书目",
+          "en": "Footnotes and independent bibliography"
+        }
+      },
+      "default": "numeric"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

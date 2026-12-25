@@ -25,6 +25,7 @@
   set document(title: meta.title, author: names)
   set page(paper: "a4", margin: (x: 3.5cm, y: 4cm), numbering: none, header: none, footer: none)
   set text(font: latin-serif, lang: "ko", region: "KR", size: fs, top-edge: 1em, bottom-edge: 0pt, fill: black)
+  show regex("[\\p{Hangul}][\\p{Hangul}\\p{M}]*"): it => text(font:("신명조",)+latin-serif,it)
   set par(leading: lead, spacing: lead, first-line-indent: (amount: 2em, all: true), justify: true)
   let center-line(c, size: 16pt, weight: "bold") = align(center, {
     set text(size: size, weight: weight)

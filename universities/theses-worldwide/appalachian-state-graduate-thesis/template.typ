@@ -47,7 +47,9 @@
  show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none{link(r.target,r.element.body)}else{r}
  let single(c)={set par(justify:false,leading:1.8pt,spacing:1.8pt,first-line-indent:0pt);c}
  let ctl(c)=block(width:100%,above:0pt,below:0pt,align(center,single(if c=="" {box(height:12pt)}else{c})))
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
+
+ let preserve-heading(old, new) = { let tag=if old==none{none}else{old.at("label",default:none)}; if tag==none{new}else{[#new#tag]} }
+ let head(c,listed:true,source:none)=preserve-heading(source,heading(c,level:1,numbering:none,outlined:listed,bookmarked:true))
  let folio(style)=context align(center,box(counter(page).display(style)))
  let pre(c,listed:true)={
    v(82pt,weak:false)
@@ -192,7 +194,7 @@
      let title=entry.body
      let label="Chapter "+str(i+1)
      let actual=title.fields().at("text",default:"")
-     head(if actual.starts-with(label) {title}else{[#label: #title]})
+     head(if actual.starts-with(label) {title}else{[#label: #title]},source:entry)
    }
    oni-run-in-headings(payload.join())
  }
@@ -207,7 +209,7 @@
      flip()
      lead.join()
      let prefix=if all-parts.len()>1 {[Appendix #numbering("A",i+1)]}else{[Appendix]}
-     {show heading:set block(below:29.4pt,sticky:true);head(if entry==none {prefix}else{[#prefix: #entry.body]})}
+     {show heading:set block(below:29.4pt,sticky:true);head(if entry==none {prefix}else{[#prefix: #entry.body]},source:entry)}
      oni-run-in-headings(body.join())
    }
  }

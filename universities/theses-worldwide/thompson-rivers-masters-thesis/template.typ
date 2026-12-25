@@ -41,6 +41,15 @@
   let arabic=context align(right,counter(page).display("1"))
   set page(numbering:"i",margin:(top:1in,right:1in,bottom:102pt,left:1.25in),footer-descent:0pt,footer:roman)
   counter(page).update(2)
+  let original-heading(x,body)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("numbering",none)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   set heading(numbering:none)
   show heading: x=>{
     if x.level==1 and x.numbering!=none{pagebreak(weak:true)}
@@ -119,7 +128,12 @@
     show footnote.entry:it=>pad(bottom:15pt,it)
     show footnote.entry:set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
     if ok(s("body")){
-      set heading(numbering:(..n)=>if n.pos().len()==1{[CHAPTER #n.pos().first():]}else{[]})
+      set heading(numbering:(..n)=>[CHAPTER #n.pos().first():])
+      show heading.where(level:2):set heading(numbering:none)
+      show heading.where(level:3):set heading(numbering:none)
+      show heading.where(level:4):set heading(numbering:none)
+      show heading.where(level:5):set heading(numbering:none)
+      show heading.where(level:6):set heading(numbering:none)
       counter(heading).update(0)
       s("body")
     }
@@ -148,7 +162,7 @@
         if is-chapter(x){
           if i>0{pagebreak(weak:true)}
           i+=1
-          h(if count==1{[APPENDIX: #x.body]}else{[APPENDIX #numbering("A",i): #x.body]})
+          original-heading(x,if count==1{[APPENDIX: #x.body]}else{[APPENDIX #numbering("A",i): #x.body]})
         }else{x}
       }
     }

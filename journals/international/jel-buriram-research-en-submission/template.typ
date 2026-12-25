@@ -13,7 +13,7 @@
     if u==none {k} else {u.name_en}
   }
   let nm(a)=if have(a.at("name_en",default:"")) {a.name_en} else {a.name}
-  let ser=latin-serif.at(1)
+  let ser=latin-serif
   let pt10(c)={
     set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
     set par(leading:3.22pt,spacing:3.22pt,justify:false)

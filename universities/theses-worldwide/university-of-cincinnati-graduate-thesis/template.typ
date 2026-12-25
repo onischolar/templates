@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -150,7 +156,7 @@
        let carry=if last!=none and payload.at(last).func()==(context []).func(){payload.at(last)}else{none}
        if carry!=none {let removed=payload.remove(last)}
        if h!=none or payload.any(q=>q.func()!=parbreak and q not in ([],[ ])){groups.push((h,payload,anchor))}
-       h=e.body
+       h=e
        payload=()
        anchor=carry
      }else{payload.push(e)}
@@ -163,8 +169,8 @@
    a
    if h!=none{
      let label="Chapter "+str(i+1)
-     let actual=h.fields().at("text",default:"")
-     head(if actual.starts-with(label) {h}else{[#label: #h]})
+     let actual=h.body.fields().at("text",default:"")
+     labelled-heading(h,head(if actual.starts-with(label) {h.body}else{[#label: #h.body]}))
    }
    payload.join()
  }
@@ -185,7 +191,7 @@
      flip()
      a
      let prefix=[Appendix #numbering("A",i+1)]
-     {show heading:set block(below:15.6pt,sticky:true);head(if h==none {prefix}else{[#prefix: #h]})}
+     {show heading:set block(below:15.6pt,sticky:true);if h==none{head(prefix)}else{labelled-heading(h,head([#prefix: #h.body]))}}
      body.join()
    }
  }

@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
@@ -37,7 +38,7 @@
  show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
  let targets=slots.bib_entries.map(e=>e.target).filter(has).map(label)
- show link:l=>if l.dest in targets {l.body}else{l}
+ show link:l=>if not other-style and (l.dest in targets) {l.body}else{l}
  set heading(numbering:(..marks)=>{
   let n=marks.pos()
   let k=n.last()
@@ -95,6 +96,10 @@
  slots.body
  if has(s("appendix")) {s("appendix")}
  if shown and has(s("acknowledgements")) {info([致谢：],s("acknowledgements"))}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
  context {
   let akw=meta.keywords_en_list.len()>0
   let tail={

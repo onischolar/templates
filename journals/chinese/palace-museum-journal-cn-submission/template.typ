@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:), slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
   let named=meta.at("is_blind",default:false)!=true
   let has(x)=x not in (none,"",[],())
   let get(k)=meta.at(k,default:none)
@@ -58,7 +59,7 @@
   show footnote.entry:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   let tag=<palace-cite-note>
-  let cites(x)=if x.func()==link and repr(x.dest).starts-with("<oni-ref-"){(x.dest,)}
+  let cites(x)=if not other-style and (x.func()==link and repr(x.dest).starts-with("<oni-ref-")) {(x.dest,)}
     else if x.has("children"){x.children.map(cites).flatten().dedup()}
     else if x.has("body"){cites(x.body)}else{()}
   show footnote:n=>context{
@@ -67,7 +68,7 @@
   }
   show footnote.entry:e=>context{
     let hit=query(tag).find(x=>x.value.loc==e.note.location())
-    if hit!=none{
+    if not other-style and hit!=none{
       let used=query(selector(tag).before(hit.location(),inclusive:false)).map(x=>x.value.refs).flatten()
       for id in hit.value.refs.filter(k=>k not in used){[#metadata(none)#id]}
     }
@@ -106,6 +107,10 @@
     v(8pt)
     slot("body")
     if has(slot("appendix")){band([附录]);slot("appendix")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
     if named and has(slot("acknowledgements")){band([附记]);slot("acknowledgements")}
   }
 }

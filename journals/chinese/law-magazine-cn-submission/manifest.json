@@ -1,0 +1,82 @@
+{
+  "id": "law-magazine-cn-submission",
+  "name": {
+    "zh": "法学杂志投稿稿",
+    "en": "Law Magazine Submission"
+  },
+  "description": {
+    "zh": "适用于北京市法学会《法学杂志》法学专论、司法实践与改革等中文学术论文投稿。",
+    "en": "For scholarly submissions to Law Magazine, published by the Beijing Law Society."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89.csl",
+  "reference": {
+    "label": "北京市法学会2026-03-02《投稿须知》及2026年第4期原刊全文转载",
+    "url": "https://www.bjfxh.org.cn/bjfxh/453383/453501/453413/575016/index.html"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文一致的英文题名。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写出生年、性别、民族、出生地、单位及职称或职务。"
+    },
+    "postal_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact details"
+      },
+      "description": "填写通信地址、邮编、电话和电子邮箱。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目全称及编号。"
+    },
+    "show_contents": {
+      "type": "boolean",
+      "label": {
+        "zh": "目次",
+        "en": "Contents"
+      },
+      "description": "显示一级标题组成的目次；短稿可关闭。",
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "postal_contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

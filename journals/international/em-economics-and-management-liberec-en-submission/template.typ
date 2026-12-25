@@ -23,7 +23,7 @@
     let en=found.filter(u=>has(u.at("name_en",default:"")))
     if en.len()>0{en.first().name_en}else{k}
   }
-  let at(v,p:10pt,w:"regular",i:"normal")=text(font:latin-sans,size:p,top-edge:p,bottom-edge:0pt,weight:w,style:i,v)
+  let at(v,p:10pt,w:"regular",i:"normal")=text(font:("Arial",) + latin-sans,size:p,top-edge:p,bottom-edge:0pt,weight:w,style:i,v)
   let href(u,s)=link(u,s.replace(regex("[@._/+:-]"),m=>m.text+str(sym.zws)))
   let lead=1.55pt
   let h1=counter("em-main-section")
@@ -33,7 +33,7 @@
     header-ascent:0%,footer-descent:0%,
     header:place(top+left,dx:14.25pt,dy:19.3pt,at("E&M Economics and Management")),
     footer:context place(top+left,dx:25.15pt,dy:24.16pt,at(str(counter(page).get().first()),p:8pt)))
-  set text(font:latin-sans,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en")
+  set text(font:("Arial",) + latin-sans,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en")
   set par(justify:true,leading:lead,spacing:lead+1pt,first-line-indent:0pt)
   set par.line(numbering:n=>at(str(n),p:8pt),numbering-scope:"document",number-margin:left,number-clearance:10pt)
   block(width:100%,below:17.55pt,sticky:true,at(meta.title,p:16pt,w:"bold"))

@@ -1,0 +1,176 @@
+{
+  "id": "nccu-journal-of-public-administration-zh-submission",
+  "name": {
+    "zh": "公共行政學報投稿",
+    "en": "NCCU Journal of Public Administration Submission"
+  },
+  "description": {
+    "zh": "適用於國立政治大學《公共行政學報》中英文研究與評論論文投稿。",
+    "en": "For research articles and reviews in Chinese or English submitted to NCCU's Journal of Public Administration."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/pulipulichen/Zotero-Style-apa-7th-zh-Hant-TW@main/dist/apa-7th-zh_Hant-TW.csl",
+  "reference": {
+    "label": "政治大學《公共行政學報》2026投稿須知、2023年5月協同格式",
+    "url": "https://pa.nccu.edu.tw/PageDoc/Detail?fid=2496&id=570"
+  },
+  "params": {
+    "submission_part": {
+      "type": "string",
+      "label": {
+        "zh": "匯出內容",
+        "en": "Export part"
+      },
+      "options": [
+        "all",
+        "cover",
+        "manuscript"
+      ],
+      "optionLabels": {
+        "all": {
+          "zh": "完整校稿",
+          "en": "Complete draft"
+        },
+        "cover": {
+          "zh": "投稿封面",
+          "en": "Title page"
+        },
+        "manuscript": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        }
+      },
+      "default": "all",
+      "setup": true,
+      "description": "正式投稿可分別匯出封面和匿名正文。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件類型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究論文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "評論論文",
+          "en": "Review Article"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author positions"
+      },
+      "description": "依作者順序填寫職稱與所屬機構。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資訊",
+        "en": "Contact information"
+      },
+      "description": "填寫通訊作者姓名、地址、電話及電郵。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "研究經費",
+        "en": "Funding"
+      },
+      "description": "填寫研究計畫及資助資訊。"
+    },
+    "blind_confirmation": {
+      "type": "string",
+      "label": {
+        "zh": "匿名檢核",
+        "en": "Anonymity check"
+      },
+      "description": "確認正文已移除可能辨識作者身分之資訊後，填寫確認內容。"
+    },
+    "conflicts": {
+      "type": "string",
+      "label": {
+        "zh": "利益衝突",
+        "en": "Conflicts of interest"
+      },
+      "description": "依實際情況填寫利益衝突聲明。"
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具揭露",
+        "en": "AI disclosure"
+      },
+      "description": "依實際情況填寫AI工具名稱、版本、使用目的與具體情形。"
+    },
+    "copyright_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "著作權聲明",
+        "en": "Copyright declaration"
+      },
+      "description": "依實際情況填寫經全體作者確認的聲明。"
+    },
+    "chinese_title": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿填寫中文譯名。"
+    },
+    "chinese_abstract": {
+      "type": "string",
+      "label": {
+        "zh": "中文摘要",
+        "en": "Chinese abstract"
+      },
+      "description": "英文稿填寫中文摘要，500字內。"
+    },
+    "chinese_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿填寫五個中文關鍵詞。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding",
+      "blind_confirmation",
+      "conflicts",
+      "ai_disclosure",
+      "copyright_declaration"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract-en",
+    "acknowledgements"
+  ]
+}

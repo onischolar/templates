@@ -1,0 +1,16 @@
+{
+ "id":"dushu-cn-submission",
+ "name":{"zh":"读书投稿文稿","en":"Dushu Submission"},
+ "description":{"zh":"适用于三联书店《读书》杂志的书评、文化评论及思想随笔投稿。","en":"For book reviews, cultural criticism and essays submitted to Dushu magazine."},
+ "class":"article","category":"journal","lang":"zh-CN","requires":"0.18.4",
+ "citationStyle":"chicago-author-date",
+ "reference":{"label":"三联《读书》2026年数字刊及2026年编辑写作工作坊","url":"https://globalhistory.bfsu.edu.cn/info/1086/29873.htm"},
+ "params":{
+ "book_details":{"type":"string","label":{"zh":"评介书目","en":"Book details"},"description":"填写评介的书名、作者、出版社和出版年。"},
+ "author_bio":{"type":"string","label":{"zh":"作者简介","en":"Author biography"},"description":"填写作者简介及单位。"},
+ "contact":{"type":"string","label":{"zh":"通信信息","en":"Contact information"},"description":"填写通讯地址、邮编、电话。"},
+ "funding":{"type":"string","label":{"zh":"项目资助","en":"Funding"},"description":"如需注明则填写项目名称及编号。"}
+ },
+ "review":{"privateFields":["funding","author_bio","contact"],"privateSlots":["acknowledgements"]},
+ "slotOrder":["abstract","body","appendix","notes","bibliography","acknowledgements","abstract-en"]
+}

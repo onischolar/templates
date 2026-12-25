@@ -1,0 +1,143 @@
+{
+  "id": "journal-of-power-supply-cn-submission",
+  "name": {
+    "zh": "电源学报投稿稿",
+    "en": "Journal of Power Supply Submission"
+  },
+  "description": {
+    "zh": "适用于《电源学报》中文研究论文与综述投稿稿。",
+    "en": "Research articles and reviews for the Journal of Power Supply."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "中国电源学会正式征稿公告及科协平台2026年第4期现刊",
+    "url": "https://www.cpss.org.cn/Home/NewsDetail?categoryName=&colId=57bf9951-639b-4ff2-85e9-09e69085998a&newsid=8fe981ca-83db-4826-a39b-5a22e9accc9f"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中国图书馆分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确认的标志码。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "录用后填写确认的DOI，初稿可空。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "填写已确认的修回日期。"
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Accepted date"
+      },
+      "description": "填写编辑部确认的录用日期。"
+    },
+    "online_date": {
+      "type": "string",
+      "label": {
+        "zh": "首发日期",
+        "en": "Online publication date"
+      },
+      "description": "填写网络首发日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称与编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "Funding in English"
+      },
+      "description": "填写对应英文基金项目与编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写各作者姓名、出生年、会员、学位、职称、研究方向及邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、学位、职称、研究方向和邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "author-photo"
+  ],
+  "review": {
+    "privateFields": [
+      "received",
+      "revised",
+      "accepted",
+      "online_date",
+      "funding",
+      "funding_en",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-photo"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E9%98%BF%E6%8B%89%E4%BC%AF%E4%B8%96%E7%95%8C%E7%A0%94%E7%A9%B6/%E9%98%BF%E6%8B%89%E4%BC%AF%E4%B8%96%E7%95%8C%E7%A0%94%E7%A9%B6.csl")
   show:oni-academic-defaults
   show:oni-figures
   let s(k)=slots.at(k,default:none)
@@ -69,7 +70,7 @@
   let targets=slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
   {
     if funding{counter(footnote).update(0)}
-    show link:it=>if it.dest in targets{it.body}else{it}
+    show link:it=>if not other-style and (it.dest in targets) {it.body}else{it}
     set footnote(numbering:marker)
     show footnote:f=>context{
       let n=counter(footnote).at(f.location()).first()
@@ -98,7 +99,8 @@
       }
     }
   }
-  if has(s("bib_manual")){
-    render-bib(s("bib_manual"),size:10.5pt,leading:5pt,hanging-indent:2em)
-  }
+  let manual=slots.at("bib_manual",default:none)
+  let bibliography=slots.at("bibliography",default:none)
+  let show-bib=bibliography not in (none,[],[ ]) and (manual not in (none,[],[ ]) or other-style)
+  if show-bib {parbreak();render-bib(bibliography,size:10.5pt,leading:5pt,hanging-indent:2em)}
 }

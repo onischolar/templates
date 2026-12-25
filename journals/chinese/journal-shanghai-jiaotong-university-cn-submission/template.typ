@@ -80,32 +80,24 @@
   show heading.where(level:3):set text(font:roman,weight:"regular")
   show heading.where(level:4):set text(font:roman,weight:"regular")
   let run-structure(b,omit-intro:false)={
-    let skip=false
     let seq=b.at("children",default:(b,))
     let intro=omit-intro
-    for (i,x) in seq.enumerate(){
+    let normal=()
+    for x in seq {
       if x.func()==heading{
         let lv=x.at("level",default:x.at("depth",default:1))
         if intro and lv==1 and ([引言],[绪论],[导言]).contains(x.body){
-          if x.at("label",default:none)!=none{[#metadata(none)#x.label]}
+          {set heading(numbering:none,outlined:false);show heading:_=>[];x}
         }else if intro and lv>1{
-          heading(level:lv,numbering:none,x.body)
-          if x.at("label",default:none)!=none{[#metadata(none)#x.label]}
+          {set heading(numbering:none);x}
         }else{
-          let next=seq.slice(i+1).find(y=>y.func()!=parbreak)
-          if lv==3 and next!=none and next.func()!=heading and next.func()!=figure and next.func()!=table{
-            counter(heading).step(level:3)
-            if x.at("label",default:none)!=none{[#metadata(none)#x.label]}
-            context [#text(font:roman)[#counter(heading).display("1.1") #x.body]　]
-            skip=true
-          }else{x}
+          intro=false
+          normal.push(x)
         }
-        if lv==1 and not ([引言],[绪论],[导言]).contains(x.body){intro=false}
-      }else if not (skip and x.func()==parbreak){
-        x
-        skip=false
-      }
+      }else if intro{x}else{normal.push(x)}
     }
+    show heading.where(level:3): h=>context [#text(font:roman)[#numbering(h.numbering,..counter(heading).at(h.location())) #h.body]　]
+    if normal.len()>0{oni-run-in-headings(normal.join(),levels:(3,))}
   }
   set figure(gap:7pt)
   set figure.caption(separator:h(.6em))

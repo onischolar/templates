@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   let mpa=true
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
@@ -280,7 +284,7 @@
         let n=numbering("A",i + 1)
         let prefix=if i==0{xs.slice(0,k)}else{()}
         if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-        sec([附录#n#h(1em)#xs.at(k).body]);render(prefix+xs.slice(k + 1,ax.at(i + 1,default:xs.len())),n,app:true)
+        keep-label(xs.at(k),sec([附录#n#h(1em)#xs.at(k).body]));render(prefix+xs.slice(k + 1,ax.at(i + 1,default:xs.len())),n,app:true)
       }
     }
   }

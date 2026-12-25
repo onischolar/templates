@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
  show: oni-academic-defaults
  set page(paper:"a4",margin:(x:90pt,y:72pt),header:none,footer:none,numbering:none)
  set text(font:zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt,lang:"zh")
@@ -35,7 +36,7 @@
   set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
   if p!=none{
    let before=query(selector(marks).before(p.location(),inclusive:false)).map(x=>x.value.dest).flatten()
-   let first=p.value.dest.filter(x=>x not in before)
+   let first=if other-style {()} else {p.value.dest.filter(x=>x not in before)}
    f([#metadata(none)#fid(p)#for x in first{[#metadata(none)#x]}#link(p.location(),mark-number(p))#h(.45em)#note-body(e.note.body)],9pt)
   }
   else{f([#if id!=" "{[#{if id!=none{numbering(id,1)}}#h(.35em)]}#note-body(e.note.body)],9pt)}
@@ -105,4 +106,8 @@
   if ok(s("appendix")){mid(f([附录],14pt,bold:true));s("appendix")}
   if not meta.is_blind and "acknowledgements" in slots{slots.acknowledgements}
  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
 }

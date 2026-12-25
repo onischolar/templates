@@ -1,0 +1,96 @@
+{
+  "id": "studies-in-chinese-linguistics-en-submission",
+  "name": {
+    "zh": "中國語文研究投稿",
+    "en": "Studies in Chinese Linguistics Submission"
+  },
+  "description": {
+    "zh": "適用於《中國語文研究》英文語言學論文投稿及錄用稿。",
+    "en": "For English-language research manuscripts submitted to Studies in Chinese Linguistics."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "en",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "CUHK official current submission guidelines and De Gruyter Mouton journal style sheet",
+    "url": "https://www.cuhk.edu.hk/ics/clrc/english/pub_scl_style.html"
+  },
+  "citationStyle": "generic-style-rules-for-linguistics",
+  "params": {
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "Chinese title if available.",
+      "default": "",
+      "setup": false
+    },
+    "submission_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件類型",
+        "en": "Manuscript type"
+      },
+      "description": "Use anonymous submission for peer review; accepted version includes authors.",
+      "default": "anonymous",
+      "setup": true,
+      "options": [
+        "anonymous",
+        "accepted"
+      ],
+      "optionLabels": {
+        "anonymous": {
+          "zh": "雙匿名稿",
+          "en": "Anonymous submission"
+        },
+        "accepted": {
+          "zh": "錄用稿",
+          "en": "Accepted manuscript"
+        }
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "Enter actual grant name and number, for the accepted version.",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資料",
+        "en": "Contact information"
+      },
+      "description": "Enter actual author email and postal address, for the accepted version.",
+      "default": "",
+      "setup": false
+    },
+    "abstract_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文提要",
+        "en": "Chinese abstract"
+      },
+      "description": "Optional Chinese abstract, up to 250 characters.",
+      "default": "",
+      "setup": false
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "Optional Chinese keywords, separated by commas.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

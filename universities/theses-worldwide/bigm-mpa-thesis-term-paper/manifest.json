@@ -1,0 +1,115 @@
+{
+  "id": "bigm-mpa-thesis-term-paper",
+  "name": {
+    "zh": "孟加拉治理与管理学院公共事务硕士论文",
+    "en": "BIGM Master of Public Affairs Thesis and Term Paper"
+  },
+  "description": {
+    "zh": "适用于孟加拉治理与管理学院公共事务硕士学位论文及学期论文。OniScholar 社区模板。",
+    "en": "Master of Public Affairs theses and term papers at Bangladesh Institute of Governance and Management. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "BIGM Guidelines for Term Paper and Thesis, September 2025, sections 5–7",
+    "url": "https://bigm.edu.bd/public/backend/ckeditor_file/files/Term%20Paper%20and%20Thesis%282%29.pdf"
+  },
+  "slotOrder": [
+    "supervisor-recommendation",
+    "declaration",
+    "supervisor-declaration",
+    "supervisor-declaration-anonymous",
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "paper_type": {
+      "type": "string",
+      "default": "thesis",
+      "label": {
+        "zh": "论文类型",
+        "en": "Paper type"
+      },
+      "options": [
+        "thesis",
+        "term"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis (9 credits)"
+        },
+        "term": {
+          "zh": "学期论文",
+          "en": "Term paper (3 credits)"
+        }
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter your MPA programme, e.g. GPP or IER.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "setup": true
+    },
+    "omit_supervisor": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "隐藏导师姓名",
+        "en": "Omit supervisor name"
+      },
+      "description": "Enable for the two submission copies without the supervisor’s name.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "student_id",
+      "supervisor"
+    ],
+    "privateSlots": [
+      "declaration",
+      "supervisor-declaration",
+      "acknowledgements",
+      "supervisor-recommendation"
+    ]
+  }
+}

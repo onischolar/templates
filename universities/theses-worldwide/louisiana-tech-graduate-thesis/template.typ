@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
  let m(k,d:"")={let x=meta.at(k,default:d);if x in (none,""){d}else{x}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -45,10 +51,10 @@
  let flatten(c)=if c.has("children"){c.children.map(x=>if x.func()==linebreak{[ ]}else{x}).join()}else{c}
  let txt(c,leading:1.8pt)={set par(first-line-indent:0pt,leading:leading,spacing:leading,justify:false);c}
  let centered(c,leading:1.8pt)=block(width:100%,above:0pt,below:0pt,breakable:false,align(center,txt(c,leading:leading)))
- let top-section(c,listed:true)={
+ let top-section(c,listed:true,old:none)={
    [#metadata(none)<lt-first>]
    v(73pt,weak:false)
-   heading(c,level:1,outlined:listed,numbering:none)
+   tagged-h(old,heading(c,level:1,outlined:listed,numbering:none))
  }
  let attach-page(t,f,approval:false)={
    flip()
@@ -194,7 +200,7 @@
        }
        let lead=if app and h==none and all.len()==0{body}else{()}
        if h!=none or (not app and body.any(useful)){all.push((h,body))}
-       h=e.body;body=(if marker==none {()}else{(marker,)})+lead
+       h=e;body=(if marker==none {()}else{(marker,)})+lead
      }else{body.push(e)}
    }
    if h!=none or body.any(useful){all.push((h,body))}
@@ -217,7 +223,7 @@
    let n=str(i+1)
    let anchor=h!=none and a.len()>0 and a.first().func()==(context []).func()
    if anchor {a.first()}
-   if h!=none{top-section([CHAPTER #n#linebreak()#upper(h)])}
+   if h!=none{top-section([CHAPTER #n#linebreak()#upper(h.body)],old:h)}
    else if i==0{[#metadata(none)<lt-first>]}
    scope(n,if anchor {a.slice(1)}else{a})
  }
@@ -227,7 +233,7 @@
    flip()
    let anchor=h!=none and a.len()>0 and a.first().func()==(context []).func()
    if anchor {a.first()}
-   top-section(if h==none{[APPENDIX #n]}else{[APPENDIX #n#linebreak()#upper(h)]})
+   top-section(if h==none{[APPENDIX #n]}else{[APPENDIX #n#linebreak()#upper(h.body)]},old:h)
    let body=if anchor{a.slice(1)}else{a}
    if body.any(x=>x.func() not in (parbreak,metadata,(context []).func()) and x not in ([],[ ])){flip();scope(n,body)}
  }

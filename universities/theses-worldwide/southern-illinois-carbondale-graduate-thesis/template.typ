@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
  let m(k,d:"")={let a=meta.at(k,default:d);if a in ("",none){d}else{a}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -174,7 +180,7 @@
    if h!=none{
      let printed=heading([CHAPTER #str(i+1)#linebreak()#h.body],level:1,outlined:false,numbering:none)
      [#metadata([CHAPTER #str(i+1) – #h.body]) <siuc-toc-chapter>]
-     printed
+     tagged-h(h,printed)
    }
    section(str(i+1),c.join())
  }
@@ -189,7 +195,7 @@
      binding
      let letter=numbering("A",i+1)
      [#metadata(if h==none{[APPENDIX #letter]}else{[APPENDIX #letter – #h.body]}) <siuc-toc-appendix>]
-     heading(if h==none{[APPENDIX #letter]}else{[APPENDIX #letter#linebreak()#upper(h.body)]},level:1,outlined:false,numbering:none)
+     tagged-h(h,heading(if h==none{[APPENDIX #letter]}else{[APPENDIX #letter#linebreak()#upper(h.body)]},level:1,outlined:false,numbering:none))
      section(letter,c.join())
    }
  }

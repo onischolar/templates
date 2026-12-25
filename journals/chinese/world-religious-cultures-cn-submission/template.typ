@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   show: oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -38,7 +39,7 @@
     })
   }
   let cite-targets=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link:l=>if l.dest in cite-targets{l.body}else{l}
+  show link:l=>if not other-style and (l.dest in cite-targets) {l.body}else{l}
   let circ(n)=if n <= 20{numbering("①",n)}else{str(n)}
   let notes=(
     if not meta.is_blind and g("funding")!=""{g("funding")},
@@ -106,6 +107,10 @@
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   s("body")
   if has("appendix"){heading(numbering:none)[附录];s("appendix")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
   if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
     set text(font:latin-serif,size:10pt,lang:"en")
     if g("title_en")!=""{full(g("title_en"),font:latin-serif,fs:12pt,

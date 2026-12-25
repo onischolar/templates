@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   show:oni-academic-defaults
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none {d}else{x}}
   let s(k,d:[])={let x=slots.at(k,default:d);if x==none {d}else{x}}
@@ -198,22 +203,22 @@
     let first=nodes.position(x=>x.func()==heading and x.at("depth",default:1)==1)
     if first!=none and first>0 {let pre=nodes.slice(0,first);let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()};nodes=anchor+(nodes.at(first),)+pre+nodes.slice(first+1)}
     let chunks=()
-    let group-title=[]
+    let group-title=none
     let items=[]
     for x in nodes{
       if x.func()==heading and x.depth==1 {
-        if items!=[] or group-title!=[]{chunks.push((group-title,items))}
-        group-title=x.body
+        if items!=[] or group-title!=none{chunks.push((group-title,items))}
+        group-title=x
         items=[]
       }else{items+=x}
     }
-    if items!=[] or group-title!=[]{chunks.push((group-title,items))}
+    if items!=[] or group-title!=none{chunks.push((group-title,items))}
     let meaningful(c)=if c.has("children") {c.children.any(meaningful)} else if c.func() in (parbreak,metadata,heading,(context []).func()) or c==[ ] or c==[] {false} else if c.has("text") {c.text.match(regex("\\S"))!=none}else{true}
     chunks=chunks.filter(pair=>meaningful(pair.last()))
     for (i,pair) in chunks.enumerate() {
       let letter=numbering("A",i+1)
-      let label=if pair.first()==[] {[附录 #letter]}else{[附录 #letter #pair.first()]}
-      heading(level:1,numbering:none,label)
+      let label=if pair.first()==none {[附录 #letter]}else{[附录 #letter #pair.first().body]}
+      preserve-heading(pair.first(),heading(level:1,numbering:none,label))
       appendix-tag.update(letter)
       counter(figure.where(kind:table)).update(0)
       counter(figure.where(kind:image)).update(0)

@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   show:oni-academic-defaults
   show:oni-figures
   let s(k)=slots.at(k,default:none)
@@ -68,6 +69,10 @@
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   if has(s("body")){s("body")}
   if has(s("appendix")){s("appendix")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
   if has(p("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0{
     row(p("title_en"),size:15pt,font:latin-serif,bold:true,a:center,above:14pt)
     if has(s("abstract-en")){row([#strong[Abstract: ]#s("abstract-en")],font:latin-serif)}

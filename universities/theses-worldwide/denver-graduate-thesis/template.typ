@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   show: oni-academic-defaults
   let m(k, d: "") = { let v = meta.at(k, default: d); if v == none { d } else { v } }
   let s(k, d: []) = slots.at(k, default: d)
@@ -156,7 +161,7 @@
         n += 1
         let lab = [Chapter #spell(n)]
         // Capture outline label and object number in their defining chapter.
-        heading(level: 1, numbering: none, [#lab: #el.body])
+        preserve-heading(el,heading(level: 1, numbering: none, [#lab: #el.body]))
         [#metadata(lab)#chapmark]
         reset()
       } else { scope(calc.max(1, n), "1.1", el) }
@@ -181,7 +186,7 @@
         if top-level(el) {
           app += 1
           let lab = [Appendix #numbering("A", app)]
-          heading(level: 1, numbering: none, [#lab: #el.body])
+          preserve-heading(el,heading(level: 1, numbering: none, [#lab: #el.body]))
           [#metadata(lab)#chapmark]
           reset()
         } else { scope(calc.max(1, app), "A.1", el) }

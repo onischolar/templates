@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
   show: oni-academic-defaults
   let m(k,default:"")=meta.at(k,default:default)
   let s(k)=slots.at(k,default:[])
@@ -235,13 +241,13 @@
     let emit(xs,prefix)={
       fig.update(0);tbl.update(0);eq.update(0);let n(i)=prefix+"-"+str(i)
       show figure.where(kind:image):set figure(numbering:n);show figure.where(kind:table):set figure(numbering:n);set math.equation(numbering:i=>[（#n(i)）])
-      for e in xs{if e.func()==heading {heading(level:calc.max(2,e.level),numbering:none,e.body)}else{e}}
+      for e in xs{if e.func()==heading {labelled-heading(e,heading(level:calc.max(2,e.at("depth",default:2)),numbering:none,e.body))}else{e}}
     }
     if roots.len()==0{emit(all,"A")}else{
       let intro=all.slice(0,roots.first())
       for (i,k) in roots.enumerate(){if i>0{pg()};let prefix=numbering("A",i+1)
         if i==0 and intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
-        heading(level:2,numbering:none,[附录 #prefix #all.at(k).body]);let xs=all.slice(k+1,roots.at(i+1,default:all.len()))
+        labelled-heading(all.at(k),heading(level:2,numbering:none,[附录 #prefix #all.at(k).body]));let xs=all.slice(k+1,roots.at(i+1,default:all.len()))
         emit(if i==0{intro+xs}else{xs},prefix)
       }
     }

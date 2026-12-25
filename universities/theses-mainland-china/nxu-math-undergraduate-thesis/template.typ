@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let p(k)=if blind{""}else{g(k)}
@@ -44,7 +49,7 @@
       fmt(v,n:if d==2{14pt}else{12pt},f:if d < 4{zh-sans}else{face},w:if d < 4{"bold"}else{"regular"})
     })}
   }
-  let sec(t)=heading(t,numbering:none)
+  let sec(t,source:none)=preserve-heading(source,heading(t,numbering:none))
   if p("cover_pdf")!=""{pdf("cover_pdf")}
   else if not blind{leaf({
     v(36mm);centered([毕　业　论　文],n:32pt);v(13pt)
@@ -188,7 +193,7 @@
     else{
       for (n,v) in i.enumerate(){new();let prefix=if n==0{s.slice(0,v)}else{()};
 if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()};
-sec([附录#(n + 1)：#s.at(v).body]);group(prefix+s.slice(v + 1,i.at(n + 1,default:s.len())),numbering("A",n + 1))}
+sec([附录#(n + 1)：#s.at(v).body],source:s.at(v));group(prefix+s.slice(v + 1,i.at(n + 1,default:s.len())),numbering("A",n + 1))}
     }
   }
 }

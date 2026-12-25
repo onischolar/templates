@@ -107,6 +107,15 @@
   set page(..sheet,footer:folio("1"),footer-descent:9mm)
   if sample{counter(page).update(1)}
   [#metadata(none)<mae-body>]
+  let original-heading(x,body)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("numbering",none)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   set heading(numbering:(..ns)=>{
     let a=ns.pos()
     if a.len()==1{[Chapter #a.first()]}else{numbering("1.1",..a)}
@@ -140,7 +149,7 @@
     if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
     if k==none{front([Appendix A]);a+=1;reset()}
     for x in items.slice(if k==none{0}else{k}){
-      if root(x){a+=1;front([Appendix #numbering("A",a)#h(.5em)#x.body]);reset()
+      if root(x){a+=1;next();original-heading(x,[Appendix #numbering("A",a)#h(.5em)#x.body]);reset()
         if a==1{
           let key=numbering("A",a)
           set figure(numbering:k=>[#key.#k])

@@ -1,0 +1,99 @@
+{
+  "id": "nccu-philosophical-journal-submission",
+  "name": {
+    "zh": "國立政治大學哲學學報投稿論文",
+    "en": "National Chengchi University Philosophical Journal Submission"
+  },
+  "description": {
+    "zh": "適用於《國立政治大學哲學學報》的繁體中文及英文哲學論文投稿。",
+    "en": "For Traditional Chinese and English research submissions to the National Chengchi University Philosophical Journal."
+  },
+  "lang": "zh-TW",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "language",
+  "reference": {
+    "label": "政大哲學系2024年3月22日論文體例、中英文體例及2026年9月23日修訂投稿須知",
+    "url": "https://thinker.nccu.edu.tw/PageDoc/Detail?fid=11814&id=19927"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际项目名称及批准号。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通讯信息",
+        "en": "Contact details"
+      },
+      "description": "填写实际通信地址、电话和邮箱。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者學經歷",
+        "en": "Author qualifications"
+      },
+      "description": "填最高學歷與現職。"
+    },
+    "order_keys": {
+      "type": "string",
+      "label": {
+        "zh": "書目排序鍵",
+        "en": "Bibliography order"
+      },
+      "description": "依精確筆畫順序填引用鍵，以空格分隔。"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿填實際中文題名。"
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿填實際中文關鍵詞。"
+    },
+    "traditional_keys": {
+      "type": "string",
+      "label": {
+        "zh": "古籍引用鍵",
+        "en": "Classical source keys"
+      },
+      "description": "古籍需要另列時，以空格分隔實際引用鍵。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "body",
+    "appendix",
+    "figures",
+    "tables",
+    "bibliography",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "contact",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:), slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl")
   show: oni-academic-defaults
   let named=not meta.is_blind
   let authors=if named{meta.authors}else{()}
@@ -27,7 +28,7 @@
   // Native footnotes are the source-accurate citation input; the CSL fallback is not a replacement for manually formatted source-specific citations.
   // True page-based numbering applies both to manual notes and generated notes.
   let targets=slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
-  show link:it=>if it.dest in targets{it.body}else{it}
+  show link:it=>if not other-style and (it.dest in targets) {it.body}else{it}
   set footnote(numbering:n=>context{
     let all-notes=query(footnote)
     let mark=all-notes.find(f=>counter(footnote).at(f.location()).first()==n)
@@ -95,6 +96,10 @@
   v(8pt)
   slot("body")
   if p(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
   if named{
     if p(slot("acknowledgements")){heading(numbering:none)[致谢];slot("acknowledgements")}
     if not p(get("author_bio")) and authors.len()>0{

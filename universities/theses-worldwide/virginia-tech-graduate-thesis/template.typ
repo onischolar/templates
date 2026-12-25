@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:),slots: (:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let v=meta.at(k,default:d);if v==none{d}else{v}}
  let s(k)={let v=slots.at(k,default:[]);if v==none{[]}else{v}}
@@ -21,7 +27,7 @@
  let flip()=pagebreak(weak:true)
  let one(c)={set par(first-line-indent:0pt,leading:2.65pt,spacing:2.65pt,justify:false);c}
  let row(c)=block(width:100%,above:0pt,below:0pt,align(center,one(c)))
- let h1(c,listed:true)=align(center,heading(level:1,numbering:none,outlined:listed,c))
+ let h1(c,listed:true,original:none)=align(center,{let h=heading(level:1,numbering:none,outlined:listed,c);if original==none{h}else{labelled-heading(original,h)}})
  let lineset(..rows)={for (i,x) in rows.pos().enumerate(){if i!=0{v(2.65pt)};row(x)}}
  let folio(f)=context align(center,box(counter(page).display(f)))
  let margin=(left:90pt,right:90pt,top:72pt,bottom:72pt)
@@ -119,7 +125,7 @@
   let n=0
   if total==0{flip();h1([Appendix])}
   for x in all{
-   if top(x){flip();n+=1;let a=if total==1{[Appendix]}else{[Appendix #numbering("A",n)]};h1([#a: #x.body])}else{x}
+   if top(x){flip();n+=1;let a=if total==1{[Appendix]}else{[Appendix #numbering("A",n)]};h1([#a: #x.body],original:x)}else{x}
   }
  }
 }

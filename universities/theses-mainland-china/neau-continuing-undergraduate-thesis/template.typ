@@ -2,6 +2,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta: (:), slots: (:)) = {
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let p(k)=if blind{""}else{g(k)}
@@ -62,7 +67,7 @@
     block(sticky:true,width:100%,above:if d==1{9pt}else{4pt},below:if d==1{9pt}else{4pt},
       row(lab+actual,n:n,font:if actual==[Abstract]{latin-serif}else{hei},bold:true,centered:cent,indent:if d==1{0pt}else if d==2{n}else{2*n},pitch:calc.max(step,1.18*n)))
   }
-  let front-title(c)=heading(level:1,numbering:none,outlined:true,c)
+  let front-title(c,source:none)=preserve-heading(source,heading(level:1,numbering:none,outlined:true,c))
   let plot=figure.where(kind:image)
   let tab=figure.where(kind:table)
   set figure.caption(separator:h(1em))
@@ -95,7 +100,7 @@
         if k>0 or app{next()}
         reset()
         k+=1;run=()
-        if app{front-title([附录#numbering("A",k)#h(2em)#z.body])}else{z}
+        if app{front-title([附录#numbering("A",k)#h(2em)#z.body],source:z)}else{z}
       }else{run.push(z)}
     }
     if app and k==0{reset();front-title([附录A]);chapter(1,run,appendix:true)}

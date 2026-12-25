@@ -1,0 +1,96 @@
+{
+  "id": "shandong-social-sciences-cn-submission",
+  "name": {
+    "zh": "《山东社会科学》投稿稿",
+    "en": "Shandong Social Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《山东社会科学》的哲学社会科学研究论文投稿。",
+    "en": "Research manuscript submissions for Shandong Social Sciences."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "编辑部现行体例规范、2023标注稿件模板及2026年8月30日AI声明",
+    "url": "http://www.sdshkx.com/col/col261100/index.html"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "有副题时填写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金年度、名称、批准编号及成果说明。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、生年、职称、学位、单位及研究方向。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写地址、邮编、电话及邮箱。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "有栏目或编辑部要求时填写。"
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用说明",
+        "en": "AI use disclosure"
+      },
+      "description": "实际使用生成式AI时填写工具名称、版本及用途；未使用可留空。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

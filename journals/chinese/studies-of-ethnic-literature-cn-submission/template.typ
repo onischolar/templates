@@ -92,5 +92,9 @@
   if has(s("body")){s("body")}
   if has(s("appendix")){s("appendix")}
   // The journal requires citations as footnotes only. Explicit user-supplied manuscript material is not discarded.
-  if has(s("bib_manual")){render-bib(s("bib_manual"),size:10pt,leading:5pt,hanging-indent:1em)}
+  let manual=slots.at("bib_manual",default:none)
+  let bibliography=slots.at("bibliography",default:none)
+  let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
+  let show-bib=bibliography not in (none,[],[ ]) and (manual not in (none,[],[ ]) or other-style)
+  if show-bib {parbreak();render-bib(bibliography,size:10pt,leading:5pt,hanging-indent:1em)}
 }

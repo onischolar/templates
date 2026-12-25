@@ -1,0 +1,89 @@
+{
+  "id": "ntu-journal-of-geographical-science-zh-submission",
+  "name": {
+    "zh": "臺大地理學報投稿論文",
+    "en": "Journal of Geographical Science (NTU) Submission"
+  },
+  "description": {
+    "zh": "適用於國立臺灣大學出版《地理學報》的中文或英文研究論文與研究紀要投稿。",
+    "en": "For Chinese- or English-language research articles and research notes submitted to the Journal of Geographical Science published by National Taiwan University."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "annals-of-the-association-of-american-geographers",
+  "reference": {
+    "label": "國立臺灣大學《地理學報》論文規範（2023年12月修訂）",
+    "url": "https://www.geog.ntu.edu.tw/attachments/article/212/%E5%9C%B0%E7%90%86%E5%AD%B8%E5%A0%B1%E8%AB%96%E6%96%87%E8%A6%8F%E7%AF%84_202312.pdf"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "研究計畫",
+        "en": "Funding"
+      },
+      "description": "填寫計畫名稱及編號。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author positions"
+      },
+      "description": "填寫各作者中英文職稱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通訊作者",
+        "en": "Corresponding author"
+      },
+      "description": "填寫通訊作者姓名及聯絡方式。"
+    },
+    "chinese_title": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "Title in Chinese for an English manuscript."
+    },
+    "chinese_abstract": {
+      "type": "string",
+      "label": {
+        "zh": "中文摘要",
+        "en": "Chinese abstract"
+      },
+      "description": "Chinese translation of the abstract for an English manuscript."
+    },
+    "chinese_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵字",
+        "en": "Chinese keywords"
+      },
+      "description": "Chinese keywords for an English manuscript, separated by punctuation."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "notes",
+    "bibliography",
+    "acknowledgements",
+    "abstract-en"
+  ]
+}

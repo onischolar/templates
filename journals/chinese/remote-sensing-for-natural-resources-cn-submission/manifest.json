@@ -1,0 +1,142 @@
+{
+  "id": "remote-sensing-for-natural-resources-cn-submission",
+  "name": {
+    "zh": "自然资源遥感投稿稿",
+    "en": "Remote Sensing for Natural Resources Submission"
+  },
+  "description": {
+    "zh": "适用于《自然资源遥感》的研究论文投稿稿。",
+    "en": "Research article submissions to Remote Sensing for Natural Resources."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E7%82%8E%E6%80%A7%E8%82%A0%E7%97%85%E6%9D%82%E5%BF%97/%E4%B8%AD%E5%8D%8E%E7%82%8E%E6%80%A7%E8%82%A0%E7%97%85%E6%9D%82%E5%BF%97.csl",
+  "reference": {
+    "label": "编辑部2023年7月论文模板及现行投稿资料",
+    "url": "https://www.gtzyyg.com/submission-materials"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名意思一致的正式英文题名。",
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写论文适用中图分类号。"
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部规定的文献标识码。"
+    },
+    "article_id": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部分配后填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部分配后填写。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认收稿日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目正式名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、学位、职称、研究方向及电子邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "通信作者与第一作者不同时填写姓名、出生年、学位、职称、研究方向及电子邮箱。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "填写稿件修回日期；初稿可留空。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写可选副标题，未使用留空。"
+    },
+    "citation_text": {
+      "type": "string",
+      "label": {
+        "zh": "引用格式",
+        "en": "Citation format"
+      },
+      "description": "如需填写本稿中英文引用格式，未分配卷期页码时可留空。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "received_date",
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "revised_date",
+      "citation_text",
+      "doi",
+      "article_id"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

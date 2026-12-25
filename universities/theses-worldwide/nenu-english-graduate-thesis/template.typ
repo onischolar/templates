@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   let lang="english"
   let en=lang=="english"
   let hum=lang=="humanities"
@@ -224,7 +228,7 @@
         if i==0{payload=seq.slice(0,at)+payload}
         next()
         seq.slice(at,j).join()
-        h1(title(a,seq.at(j).body))
+        keep-label(seq.at(j),h1(title(a,seq.at(j).body)))
         numbered(payload,a)
       }
     }

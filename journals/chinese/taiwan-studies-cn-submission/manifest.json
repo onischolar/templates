@@ -1,0 +1,112 @@
+{
+  "id": "taiwan-studies-cn-submission",
+  "name": {
+    "zh": "台湾研究投稿论文",
+    "en": "Taiwan Studies Submission"
+  },
+  "description": {
+    "zh": "适用于中国社会科学院台湾研究所主办的《台湾研究》匿名投稿和录用定稿。",
+    "en": "For anonymous submissions and accepted manuscripts of Taiwan Studies."
+  },
+  "lang": "zh-CN",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "编辑部2025年4月征稿启事及2026年12月新官方期刊平台",
+    "url": "https://lsxb.ajcass.com/cn/sktwyj"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写副标题，不重复破折号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填作者姓名、单位、职称、邮编、研究方向。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "填通讯地址、电话和电子邮箱。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填实际课题名称与项目编号。"
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "options": [
+        "anonymous",
+        "author-page",
+        "accepted"
+      ],
+      "optionLabels": {
+        "anonymous": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "author-page": {
+          "zh": "作者信息页",
+          "en": "Author information"
+        },
+        "accepted": {
+          "zh": "录用定稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "default": "anonymous",
+      "setup": true,
+      "description": "匿名正文和作者信息页分别导出。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填实际中图分类号，如 D675.8。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "notes",
+    "figures",
+    "tables",
+    "acknowledgements"
+  ]
+}

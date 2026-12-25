@@ -18,7 +18,7 @@
   align(a,text(size:n,v))
  })
  set document(title:meta.title,author:authors.map(a=>a.name))
- set text(font:latin-sans,size:11pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
+ set text(font:("Arial",) + latin-sans,size:11pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
  set heading(numbering:none)
  show ref:it=>{let el=it.element;if it.form=="normal" and el!=none and el.func()==heading{link(it.target,el.body)}else{it}}
  set page(paper:"us-letter",margin:1in,background:context{

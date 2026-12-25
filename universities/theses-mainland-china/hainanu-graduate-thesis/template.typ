@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
@@ -222,9 +227,9 @@
       if it.func()==heading and it.depth==1{
         ix+=1;new();app.update(ix);reset-floats()
         counter(heading).update((ix,))
-        heading([附录 #numbering("A",ix)　#it.body],numbering:none)
+        preserve-heading(it,heading([附录 #numbering("A",ix)　#it.body],numbering:none))
       }else if it.func()==heading and it.depth>1{
-        heading(it.body,level:it.depth,numbering:(..ns)=>numbering("A.1",..ns.pos()))
+        preserve-heading(it,heading(it.body,level:it.depth,numbering:(..ns)=>numbering("A.1",..ns.pos())))
       }else{it}
     }
   }

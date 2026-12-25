@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
  let named=not meta.is_blind
  let authors=if named {meta.authors}else{()}
  let af(a)=a.at("affiliation_list",default:()).map(u=>u.name).filter(x=>x!="").dedup()
@@ -79,6 +80,10 @@
  v(9pt)
  slots.body
  if has(s("appendix")) {s("appendix")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
  if named {
   field([作者简介：],vmeta("author_biography"))
   field([通信地址：],vmeta("contact_address"))

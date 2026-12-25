@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -188,7 +189,7 @@
        let carry=if last!=none and payload.at(last).func()==(context []).func(){payload.at(last)}else{none}
        if carry!=none {let removed=payload.remove(last)}
        if h!=none or payload.any(q=>q.func()!=parbreak and q not in ([],[ ])){groups.push((h,payload,anchor))}
-       h=e.body
+       h=e
        payload=()
        anchor=carry
      }else{payload.push(e)}
@@ -205,7 +206,7 @@
   for (i,(h,payload,a)) in parts(chapters).enumerate(){
    if i>0{flip()}
    a
-   if h!=none{heading(h,level:1)}
+   if h!=none{h}
    payload.join()
   }
  }
@@ -232,7 +233,7 @@
    for (i,(h,body,a)) in groups.enumerate(){
      if i>0{flip()}
      a
-     heading(if h==none {[]}else{h},level:1)
+     if h==none {heading([],level:1)}else{h}
      body.join()
    }
  }

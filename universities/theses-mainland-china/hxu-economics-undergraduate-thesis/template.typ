@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
   show:oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let q(k)=k in slots
@@ -128,7 +134,7 @@
       content=a+(content.at(k),)+intro+content.slice(k+1)}
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
-      if is-root(t){a+=1;headline([附#numbering("A",a)#h(.6em)#t.body]);reset()}
+      if is-root(t){a+=1;new();tagged-h(t,heading([附#numbering("A",a)#h(.6em)#t.body],numbering:none));reset()}
       else{
         let f=numbering("A",calc.max(1,a))
         set figure(numbering:i=>[#f.#i])

@@ -78,6 +78,7 @@
   show heading:set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
   show heading:set block(above:5pt,below:5pt,sticky:true)
   set figure(numbering:"1",gap:4pt)
+  show figure.where(kind:table):set figure(gap:5.5pt)
   show figure:set block(above:pitch,below:pitch)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])

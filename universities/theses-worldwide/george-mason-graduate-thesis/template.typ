@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
  show:oni-academic-defaults
  let g(k,d:"")={let x=meta.at(k,default:d);if x in (none,""){d}else{x}}
  let s(k)={let x=slots.at(k,default:[]);if x==none{[]}else{x}}
@@ -17,11 +32,11 @@
  let flip()=pagebreak(weak:true)
  let flat(c,space:lead)={set par(first-line-indent:0pt,leading:space,spacing:space,justify:false);c}
  let row(c,a:center)=block(width:100%,above:0pt,below:0pt,align(a,text(size:11pt,flat(c,space:4pt))))
- let main(t,listed:true)={
+ let main(t,listed:true,source:none)={
   v(72pt)
-  align(center,heading(t,level:1,numbering:none,outlined:listed,bookmarked:true))
+  align(center,rehead(source,t,outlined:listed,bookmarked:true))
  }
- let begin(t,listed:true)={flip();main(t,listed:listed)}
+ let begin(t,listed:true,source:none)={flip();main(t,listed:listed,source:source)}
  let section(t,k,listed:false)=if s(k)!=[]{begin(t,listed:listed);s(k)}
  let folio(fmt)=context align(center,move(dy:-11.2pt,box(text(size:11pt,counter(page).display(fmt)))))
  set document(title:title,author:names)
@@ -109,7 +124,7 @@
  let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}
  let top(c)=c.func()==heading and {let l=c.fields().at("level",default:auto);if l==auto{c.fields().at("depth",default:1)==1}else{l==1}}
  set math.equation(numbering:"(1)")
- for x in seq(s("body")){if top(x){begin(x.body)}else{x}}
+ for x in seq(s("body")){if top(x){begin(x.body,source:x)}else{x}}
  if s("appendix")!=[]{
   let a=0
   let items=seq(s("appendix"))
@@ -118,7 +133,7 @@
 
   if k==none{a=1;begin([Appendix])}
   for x in items.slice(if k==none{0}else{k}){
-    if top(x){a+=1;begin([Appendix #numbering("A",a): #x.body]);if a==1{prefix.join()}}else{x}
+    if top(x){a+=1;begin([Appendix #numbering("A",a): #x.body],source:x);if a==1{prefix.join()}}else{x}
   }
  }
  if (slots.at("bibliography", default: none) not in (none, [], [ ])){

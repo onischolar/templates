@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   let g(k)=meta.at(k,default:"")
   let doctorate=false
   let professional=g("professional")==true
@@ -237,7 +252,7 @@
     for x in app{
       if root(x){
         idx+=1;new();[#metadata(none)<scau-app>]
-        title([附录 #numbering("A",idx)#h(1em)#x.body],listed:true)
+        rehead(x,[附录 #numbering("A",idx)#h(1em)#x.body])
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
       }else{x}
     }

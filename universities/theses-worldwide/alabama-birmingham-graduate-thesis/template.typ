@@ -20,7 +20,9 @@
  let flat(c,spacing:one)={set par(first-line-indent:0pt,leading:spacing,spacing:spacing,justify:false);c}
  let row(c)=block(width:100%,above:0pt,below:0pt,align(center,flat(c)))
  let folio(style)=context align(center,move(dy:11.4pt,box(counter(page).display(style))))
- let h1(t,listed:true)=align(center,heading(t,level:1,numbering:none,outlined:listed,bookmarked:true))
+
+ let preserve-heading(old, new) = { let tag=if old==none{none}else{old.at("label",default:none)}; if tag==none{new}else{[#new#tag]} }
+ let h1(t,listed:true,source:none)=align(center,preserve-heading(source,heading(t,level:1,numbering:none,outlined:listed,bookmarked:true)))
  let major(t,listed:true)={
   v(72pt)
   h1(t,listed:listed)
@@ -123,7 +125,7 @@
   if top(x){
    ch+=1;flip();chapter-number.update(ch);v(72pt)
    if not named{row([CHAPTER #ch])}
-   h1(upper(x.body));previous-heading=true
+   h1(upper(x.body),source:x);previous-heading=true
   }else if x.func()==heading{
    show heading:set block(above:if previous-heading{lead}else{43.2pt})
    x
@@ -151,7 +153,7 @@
   for x in items{
    if top(x){
     a+=1;flip();appendix-number.update(a);v(82pt)
-    row([APPENDIX #numbering("A",a)]);v(15.6pt);h1(upper(x.body));flip()
+    row([APPENDIX #numbering("A",a)]);v(15.6pt);h1(upper(x.body),source:x);flip()
    }else{x}
   }
  }

@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   show:oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let q(k)=k in slots
@@ -130,7 +145,7 @@
     if first==none{headline([附录 A]);a+=1;reset()}
     else if first>0{let intro=content.slice(0,first);let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()};content=anchor+(content.at(first),)+intro+content.slice(first + 1)}
     for t in content{
-      if is-root(t){a+=1;headline([附录 #numbering("A",a)#h(.6em)#t.body]);reset()}
+      if is-root(t){a+=1;new();rehead(t,[附录 #numbering("A",a)#h(.6em)#t.body]);reset()}
       else{
         let f=numbering("A",calc.max(1,a))
         set figure(numbering:i=>[#f#i])

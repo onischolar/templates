@@ -2,7 +2,10 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
-  let g(k,d:"")=str(meta.at(k,default:d))
+  let g(k,d:"")={
+    let v=meta.at(k,default:d)
+    str(if v==none{if d==none{""}else{d}}else{v})
+  }
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[])
   let named=not meta.is_blind

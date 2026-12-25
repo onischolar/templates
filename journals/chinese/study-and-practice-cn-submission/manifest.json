@@ -1,0 +1,122 @@
+{
+  "id": "study-and-practice-cn-submission",
+  "name": {
+    "zh": "《学习与实践》投稿稿",
+    "en": "Study and Practice Submission"
+  },
+  "description": {
+    "zh": "适用于《学习与实践》人文社会科学研究论文投稿。",
+    "en": "Humanities and social science research submissions to Study and Practice."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "2026年6月刊正式《稿约》",
+    "url": "https://xxys.cbpt.cnki.net/portal/journal/portal/client/paper/14dc4ef4041391bf5dae84ad7230c316"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的英文译名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "填写副题，不含破折号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助部门、项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写作者姓名、单位、职称、学历及研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写联系人通讯地址、邮编、电话、电子邮件。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供的实际收稿日期。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用《中图法》分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "编辑部提供时填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部已分配 DOI 时填写。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

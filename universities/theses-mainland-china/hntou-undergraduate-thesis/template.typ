@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   show:oni-academic-defaults
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
@@ -186,7 +201,7 @@
     let i=0
     let nodes=allnodes(x("appendix"))
     if not nodes.any(root){i+=1;tail([附录 #i])}
-    for a in nodes{if root(a){i+=1;tail([附录 #i　#a.body])}else{a}}
+    for a in nodes{if root(a){i+=1;mb();rehead(a,[附录 #i　#a.body])}else{a}}
   }
   if not blind and "acknowledgements" in slots{
     tail([致谢]); x("acknowledgements")

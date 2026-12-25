@@ -37,7 +37,7 @@
     q.footnotes
   })
   set document(title:meta.title,author:if named{(name,)}else{()})
-  set text(font:latin-sans,lang:tr("es","en"),region:tr("MX","US"),size:12pt,fill:black,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Arial",)+latin-sans,lang:tr("es","en"),region:tr("MX","US"),size:12pt,fill:black,top-edge:1em,bottom-edge:0pt)
   set par(leading:lead,spacing:lead,justify:true,first-line-indent:(amount:0pt,all:true))
   set page(paper:"us-letter",margin:(left:40mm,right:20mm,top:25mm,bottom:25mm),numbering:none)
   let emblem(k,alt)=if has(s(k)){

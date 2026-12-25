@@ -1,0 +1,106 @@
+{
+  "id": "chinese-journal-of-communication-research-tw-submission",
+  "name": {
+    "zh": "中華傳播學刊投稿",
+    "en": "Chinese Journal of Communication Research Submission"
+  },
+  "description": {
+    "zh": "適用於《中華傳播學刊》中文學術論文投稿。",
+    "en": "For research articles and reviews submitted to Chinese Journal of Communication Research."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "官方2021年2月修訂論文體例25頁",
+    "url": "http://cjctaiwan.org/word/959212021.pdf"
+  },
+  "citationStyle": "apa-6th-edition",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題名",
+        "en": "English title"
+      },
+      "description": "填寫對應英文題名。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author position"
+      },
+      "description": "填寫任職機構、職稱或學生身分。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "電子郵件",
+        "en": "Email"
+      },
+      "description": "填寫真實電子郵件。",
+      "default": "",
+      "setup": false
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "電話",
+        "en": "Telephone"
+      },
+      "description": "填寫實際電話。",
+      "default": "",
+      "setup": false
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通訊處",
+        "en": "Mailing address"
+      },
+      "description": "填寫實際通訊地址。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "填寫真實資助項目。",
+      "default": "",
+      "setup": false
+    },
+    "submission_part": {
+      "type": "string",
+      "label": {
+        "zh": "匯出內容",
+        "en": "Export part"
+      },
+      "description": "主稿須匿名；首頁資料另外匯出。",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "cover"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "cover": {
+          "zh": "作者首頁",
+          "en": "Separate cover"
+        }
+      }
+    }
+  }
+}

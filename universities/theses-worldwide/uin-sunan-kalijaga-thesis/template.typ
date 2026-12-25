@@ -166,7 +166,7 @@
   }
   summary()
   if phd and book{summary(ar:true);summary(en:true)}
-  if not ug and has(s("transliteration")){front([PEDOMAN TRANSLITERASI]);s("transliteration");next()}
+  if not ug and has(s("transliteration")){front([PEDOMAN TRANSLITERASI]);if not phd {text(font:("Times New Arabic",)+latin-serif,s("transliteration"))}else{s("transliteration")};next()}
   if named and has(s("acknowledgements")){front([KATA PENGANTAR]);s("acknowledgements");align(right,[Penulis]);next()}
   context if query(heading.where(outlined:true)).len()>1 {
     front([DAFTAR ISI])
@@ -187,7 +187,7 @@
   listing([DAFTAR GAMBAR],figure.where(kind:image,outlined:true))
   if has(s("symbols")){front([DAFTAR LAMBANG]);compact(s("symbols"));oddnext()}
   listing([DAFTAR LAMPIRAN],heading.where(supplement:[Lampiran]))
-  if ug and has(s("transliteration")){front([PEDOMAN TRANSLITERASI]);s("transliteration");next()}
+  if ug and has(s("transliteration")){front([PEDOMAN TRANSLITERASI]);if not phd {text(font:("Times New Arabic",)+latin-serif,s("transliteration"))}else{s("transliteration")};next()}
 
   set page(numbering:"1")
   counter(page).update(1)

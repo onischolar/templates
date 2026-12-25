@@ -1,6 +1,8 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl")
+  let emit-auto = other-style and slots.bib_entries.len()>0
   show: oni-academic-defaults
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
@@ -41,9 +43,12 @@
     line-row([#strong(tag)#value], font: if en { latin-serif } else { zh-serif }, en: en)
   }
   let targets = slots.bib_entries.filter(e => e.target != none).map(e => label(e.target))
-  show link: it => if it.dest in targets { it.body } else { it }
+  show link: it => if not other-style and it.dest in targets { it.body } else { it }
   set footnote(numbering: n => context {
-    let notes = query(footnote).filter(f => f.location().page() == here().page())
+    let all-notes = query(footnote)
+    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
+    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
+    let notes = all-notes.filter(f => f.location().page() == anchor-page)
     let start = if notes.len() > 0 { counter(footnote).at(notes.first().location()).first() } else { n }
     numbering("①", calc.max(1, n - start + 1))
   })
@@ -107,7 +112,7 @@
   if has(s("appendix")) { heading(numbering: none)[附录]; s("appendix") }
   if named and has(s("acknowledgements")) { field([致谢：], s("acknowledgements")) }
   if named { field([利益冲突：], g("conflict")); field([作者贡献：], g("contributions")) }
-  if has(s("bib_manual")) { footnote(s("bib_manual")) }
+  if emit-auto { parbreak(); slots.at("bibliography",default:none) } else if has(s("bib_manual")) { footnote(s("bib_manual")) }
   english-byline
   english-abstract
   if named { for n in notes { line-row(n) }; field([通信地址：], g("contact_address")); field([联系电话：], g("telephone")) }

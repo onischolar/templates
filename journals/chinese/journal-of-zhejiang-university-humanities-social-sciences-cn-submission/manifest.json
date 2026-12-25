@@ -1,0 +1,89 @@
+{
+  "id": "journal-of-zhejiang-university-humanities-social-sciences-cn-submission",
+  "name": {
+    "zh": "《浙江大学学报（人文社会科学版）》投稿稿",
+    "en": "Journal of Zhejiang University (Humanities and Social Sciences) Submission"
+  },
+  "description": {
+    "zh": "适用于《浙江大学学报（人文社会科学版）》研究论文投稿。",
+    "en": "Research manuscript submissions to the Journal of Zhejiang University (Humanities and Social Sciences)."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《浙江大学学报（人文社会科学版）》官网投稿指南、信息服务、2026年第11期现刊",
+    "url": "https://www.zjujournals.com/soc/CN/column/column81.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的英文译名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "填写副题，不含破折号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助部门、项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写姓名、ORCID、性别、学位、单位、职称及研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写通讯地址、邮编、联系电话及E-mail。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

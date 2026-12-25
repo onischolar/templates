@@ -1,0 +1,144 @@
+{
+  "id": "applied-laser-cn-submission",
+  "name": {
+    "zh": "应用激光投稿稿",
+    "en": "Applied Laser Submission"
+  },
+  "description": {
+    "zh": "适用于《应用激光》的学术研究与综述投稿稿。",
+    "en": "Research articles and reviews submitted to Applied Laser."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8C%96%E5%B7%A5%E8%BF%9B%E5%B1%95/%E5%8C%96%E5%B7%A5%E8%BF%9B%E5%B1%95.csl",
+  "reference": {
+    "label": "官网2025-09-02论文模版、现行投稿须知、2026年第6期正式征稿启事及原刊",
+    "url": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/yyjg/media/web/2025/09/02/%E8%AE%BA%E6%96%87%E6%A8%A1%E7%89%88.docx"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名含义一致的英文题名。",
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写论文适用中图分类号。"
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部规定的文献标识码。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部分配后填写。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认收稿日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目正式名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者姓名、性别、出生年、学历、职称、研究方向。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通信作者姓名、性别、出生年、学历、职称、研究方向及邮箱。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "填写稿件修回日期；初稿可留空。"
+    },
+    "author_email": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介邮箱",
+        "en": "Biography email"
+      },
+      "description": "填写文末简介所对应作者的邮箱，未填不显示。"
+    },
+    "innovation": {
+      "type": "string",
+      "label": {
+        "zh": "创新点说明",
+        "en": "Innovation statement"
+      },
+      "description": "分点填写本文的创新点。",
+      "setup": true
+    },
+    "advisor_bio": {
+      "type": "string",
+      "label": {
+        "zh": "导师简介",
+        "en": "Advisor biography"
+      },
+      "description": "填写导师姓名、出生年、学历、职称、研究方向及邮箱；无导师留空。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received_date",
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "revised_date",
+      "author_email",
+      "doi",
+      "advisor_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

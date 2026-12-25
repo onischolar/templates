@@ -1,6 +1,8 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl")
+  let emit-auto = other-style and slots.bib_entries.len() > 0
   show: oni-academic-defaults
   let has(x) = x not in (none, "", [], [ ])
   let field(k) = meta.at(k, default: "")
@@ -9,7 +11,7 @@
   let authors = if named { meta.authors } else { () }
   let lead = 5.25pt
   let targets = slots.at("bib_entries", default: ()).filter(e => e.at("target", default: none) != none).map(e => label(e.target))
-  show link: l => if l.dest in targets { l.body } else { l }
+  show link: l => if not other-style and l.dest in targets { l.body } else { l }
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 25.4mm, numbering: "1", number-align: bottom + center)
   set text(font: zh-serif, size: 10.5pt, lang: "zh", fill: black, top-edge: 1em, bottom-edge: 0pt)
@@ -76,7 +78,10 @@
     heading(numbering: none)[附录]
     s("appendix")
   }
-  if has(s("bib_manual")) {
+  if emit-auto {
+    parbreak()
+    slots.at("bibliography", default: none)
+  } else if has(s("bib_manual")) {
     footnote(s("bib_manual"))
   }
   if named and has(s("acknowledgements")) { info-line([致谢：], s("acknowledgements")) }

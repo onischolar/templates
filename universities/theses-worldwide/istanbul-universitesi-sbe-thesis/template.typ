@@ -11,7 +11,7 @@
   let doctoral = g("degree_type",d:"master") == "doctor"
   let degree = if doctoral {"DOKTORA TEZİ"} else {"YÜKSEK LİSANS TEZİ"}
   let sans = g("font_choice",d:"serif") == "sans"
-  let family = if sans {latin-sans} else {latin-serif}
+  let family = if sans {("Arial",)+latin-sans} else {latin-serif}
   let size = if sans {11pt} else {12pt}
   let pitch = if sans {19pt} else {20.7pt}
   let lead = pitch - size

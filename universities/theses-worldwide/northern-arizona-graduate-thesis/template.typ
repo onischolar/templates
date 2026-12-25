@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  let m(k,d:"")={let x=meta.at(k,default:d);if x in (none,""){d}else{x}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in (none,[])
@@ -37,7 +42,7 @@
  show heading.where(level:1):set align(center)
  show heading.where(level:2):set align(center)
  show heading.where(level:3):set align(left)
- let head(h,listed:true)=heading(h,level:1,outlined:listed,numbering:none)
+ let head(h,listed:true,source:none)=preserve-heading(source,heading(h,level:1,outlined:listed,numbering:none))
  context{
    let cs=chair.map(x=>[#x, #(if chair.len()>1{"Co-chair"}else{"Chair"})])
    let committee=if (cs+others).len()>0{center-lines(grouped(([Approved:],)+cs+others))}else{[]}
@@ -147,7 +152,7 @@
          j -= 1
        }
        if h!=none or body.any(useful){all.push((h,body))}
-       h=e.body;body=if marker==none {()}else{(marker,)}
+       h=e;body=if marker==none {()}else{(marker,)}
      }else{body.push(e)}
    }
    if h!=none or body.any(useful){all.push((h,body))}
@@ -157,7 +162,7 @@
    if i>0{flip()}
    let anchor=h!=none and a.len()>0 and a.first().func()==(context []).func()
    if anchor {a.first()}
-   if h!=none{head([CHAPTER #str(i+1): #upper(h)])}
+   if h!=none{head([CHAPTER #str(i+1): #upper(h.body)],source:h)}
    let numbering-fn(..v)=str(i+1)+"."+v.pos().slice(1).map(str).join(".")
    set heading(numbering:numbering-fn)
    (if anchor {a.slice(1)}else{a}).join()
@@ -179,7 +184,7 @@
      let n=numbering("A",i+1)
      let anchor=h!=none and a.len()>0 and a.first().func()==(context []).func()
      if anchor {a.first()}
-     head(if h==none{[APPENDIX #n]}else{[APPENDIX #n: #upper(h)]})
+     head(if h==none{[APPENDIX #n]}else{[APPENDIX #n: #upper(h.body)]},source:h)
      let numbering-fn(..v)=n+"."+v.pos().slice(1).map(str).join(".")
      set heading(numbering:numbering-fn)
      (if anchor {a.slice(1)}else{a}).join()

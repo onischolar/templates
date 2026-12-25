@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89.csl")
  show: oni-academic-defaults
  let authors=if meta.is_blind{()}else{meta.authors}
  let named-en=authors.filter(a=>a.at("name_en",default:"")!="")
@@ -30,7 +31,7 @@
  show footnote.entry:set text(font:song,size:7.5pt,top-edge:7.5pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:4.8pt,spacing:4.8pt)
  let targets=slots.bib_entries.map(e=>e.target).filter(ok).map(label)
- show link:l=>if l.dest in targets{l.body}else{l}
+ show link:l=>if not other-style and (l.dest in targets) {l.body}else{l}
  show heading:hd=>{
   set par(first-line-indent:0pt,justify:false)
   if hd.level==1{
@@ -113,6 +114,10 @@
    field([〔],[#f("funding")〕],indent:20pt)
   }
  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
  if ok(f("title_en")) or ok(s("abstract-en")) or meta.keywords_en_list.len()>0{
   v(23pt)
   if ok(f("title_en")){cent(f("title_en"),size:15pt,bold:true,face:latin-serif,below:12pt)}

@@ -13,7 +13,7 @@
   show figure.where(kind: "algorithm"): set block(above: 4pt, below: 4pt)
   set heading(numbering: "1.1.1")
   show heading: set block(sticky: true, above: 8pt, below: 4pt)
-  show heading: set text(font: latin-sans, size: 9pt, weight: "bold")
+  show heading: set text(font: ("Helvetica",) + latin-sans, size: 9pt, weight: "bold")
   show heading.where(level: 1): item => context {
     set par(first-line-indent: 0pt)
     block(sticky: true, above: 9pt, below: 5pt)[
@@ -32,7 +32,7 @@
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: image): set figure(supplement: [Fig.])
   set figure.caption(separator: [. ])
-  show figure.caption: set text(font: latin-sans, size: 8pt)
+  show figure.caption: set text(font: ("Helvetica",) + latin-sans, size: 8pt)
   show figure.caption: set par(first-line-indent: 0pt, justify: false, leading: 2pt)
   show figure.caption.where(position: bottom): set align(left)
   show figure.caption.where(position: bottom): it => block(width:100%,it)
@@ -50,11 +50,11 @@
     align(center, {
       set text(top-edge: 1em, bottom-edge: 0pt)
       set par(first-line-indent: 0pt, leading: 2pt)
-      text(font: latin-sans, size: 18pt, meta.title)
+      text(font: ("Helvetica",) + latin-sans, size: 18pt, meta.title)
     })
     if authors.len() > 0 {
       v(17pt)
-      align(center, text(font: latin-sans, size: 10pt,
+      align(center, text(font: ("Helvetica",) + latin-sans, size: 10pt,
         authors.enumerate().map(((i, a)) => {
           let degree = member.at(i, default: "")
           [#a.name#if degree in ("Member", "Student Member") { [, #emph[#degree, IEEE]] }]
@@ -68,7 +68,7 @@
       v(9pt)
       pad(x: .33in, {
         set par(first-line-indent: 0pt, leading: 2pt, justify: true)
-        set text(font: latin-sans, size: 8pt)
+        set text(font: ("Helvetica",) + latin-sans, size: 8pt)
         if "abstract" in slots { block(below: 6pt)[#strong[Abstract]—#slots.abstract] }
         if meta.keywords != "" { block[#strong[Index Terms]—#meta.keywords] }
       })

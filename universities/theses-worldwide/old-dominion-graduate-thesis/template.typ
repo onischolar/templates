@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -217,7 +223,7 @@
    if i>0{flip()}
    let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
    if anchor {c.first()}
-   if h!=none{head([CHAPTER #numbering("I",i+1)#linebreak()#upper(h.body)])}
+   if h!=none{labelled-heading(h,head([CHAPTER #numbering("I",i+1)#linebreak()#upper(h.body)]))}
    (if anchor {c.slice(1)}else{c}).join()
  }
  if slots.at("bib_entries",default:()).len()>0 or has("bibliography"){
@@ -230,7 +236,7 @@
      let tag=[APPENDIX #numbering("A",i+1)]
      let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
      if anchor {c.first()}
-     head(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]})
+     if h==none{head(tag)}else{labelled-heading(h,head([#tag#linebreak()#upper(h.body)]))}
      (if anchor {c.slice(1)}else{c}).join()
    }
  }

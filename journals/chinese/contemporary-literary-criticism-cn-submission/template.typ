@@ -72,7 +72,10 @@
   context {
     let notes=query(footnote)
     let manual=s("bib_manual")
-    if notes.len()>0 or has(manual) or has(s("notes")) or has(s("bibliography")) {
+    let bibliography=s("bibliography")
+    let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
+    let show-bib=has(bibliography) and (has(manual) or other-style)
+    if notes.len()>0 or has(s("notes")) or show-bib {
       front([注释：],face:zh-strong,size:11pt,weight:"bold",above:10pt,sticky:true)
       set text(font:zh-kai,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
       set par(first-line-indent:0pt,hanging-indent:1.5em,leading:5pt,spacing:5pt,justify:false)
@@ -82,7 +85,7 @@
         parbreak()
       }
       if has(s("notes")){s("notes")}
-      if notes.len()==0 and has(s("bibliography")){render-bib(s("bibliography"),leading:5pt,entry-spacing:5pt)}else if has(manual){manual}
+      if show-bib {parbreak();render-bib(bibliography,leading:5pt,entry-spacing:5pt)}
     }
   }
   if authors.len()>0 {

@@ -1,0 +1,97 @@
+{
+  "id": "german-studies-cn-submission",
+  "name": {
+    "zh": "德国研究投稿论文",
+    "en": "Deutschland-Studien Submission"
+  },
+  "description": {
+    "zh": "适用于《德国研究》学术论文投稿，支持中德或中英文摘要。",
+    "en": "For research article submissions to Deutschland-Studien with Chinese and German or English abstracts."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "同济大学《德国研究》投稿指南及2026年第2期原刊",
+    "url": "https://dgyj.tongji.edu.cn/tgzn/list.htm"
+  },
+  "params": {
+    "abstract_language": {
+      "type": "string",
+      "label": {
+        "zh": "外文摘要语种",
+        "en": "Abstract language"
+      },
+      "options": [
+        "en",
+        "de"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        }
+      },
+      "default": "en",
+      "setup": true,
+      "description": "选择外文摘要语种，外文题名、摘要和关键词均填该语种。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写科研项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写工作单位、职务、职称、城市和邮编。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写通信地址、邮编和电话号码。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写分类号，如 D801。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "notes",
+    "acknowledgements",
+    "abstract-en"
+  ]
+}

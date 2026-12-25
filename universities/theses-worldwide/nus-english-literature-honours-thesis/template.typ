@@ -83,6 +83,15 @@
   if q("preface"){front([Preface],listed:false);slots.preface}
   next();set page(..sheet,footer:folio("1"),footer-descent:13mm)
   counter(page).update(1);[#metadata(none)<nus-body>]
+  let original-heading(x,body)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("numbering",none)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   set heading(numbering:(..ns)=>{
     let a=ns.pos()
     if a.len()==1{[Chapter #a.first()]}else{numbering("1.1",..a)}
@@ -125,7 +134,7 @@
     }
     if not xs.any(root){front([Appendix A]);i+=1}
     for x in xs{
-      if root(x){i+=1;front([Appendix #numbering("A",i)#h(.5em)#x.body])}else{x}
+      if root(x){i+=1;next();original-heading(x,[Appendix #numbering("A",i)#h(.5em)#x.body])}else{x}
     }
   }
 }

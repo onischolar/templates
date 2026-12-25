@@ -65,7 +65,7 @@
   let body=if slots.body.func()==[].func(){slots.body.children}else{(slots.body,)}
   for c in body{
     if c.func()==heading and c.depth==1 and c.body in ([前言],[引言],[绪论],[小结],[结论]){
-      block(above:17pt,below:8pt,sticky:true,paint(c.body,n:12pt,f:zh-sans,w:"bold",l:22pt))
+      {show heading: it=>block(above:17pt,below:8pt,sticky:true,paint(it.body,n:12pt,f:zh-sans,w:"bold",l:22pt));set heading(numbering:none);c}
     }else{c}
   }
   if q("bibliography") not in ([],none){v(13pt);ce([参考文献],n:14pt,f:zh-sans,w:"bold",l:20pt);v(9pt)

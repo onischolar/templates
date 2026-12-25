@@ -40,7 +40,7 @@
   let base=12pt
   let lead=6pt
   let mf=latin-serif
-  let sf=latin-sans
+  let sf=("Arial",)+latin-sans
   set document(title:meta.title,author:if author!="" {(author,)}else{()})
   set text(font:mf,size:base,lang:tr("pt","en"),region:tr("BR","GB"),fill:black,top-edge:1em,bottom-edge:0pt)
   set par(leading:lead,spacing:lead,first-line-indent:(amount:1cm,all:true),justify:true)

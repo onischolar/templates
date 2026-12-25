@@ -1,0 +1,124 @@
+{
+  "id": "ccp-history-studies-cn-submission",
+  "name": {
+    "zh": "中共党史研究投稿稿",
+    "en": "Studies on the History of the Communist Party of China Submission"
+  },
+  "description": {
+    "zh": "适用于《中共党史研究》中文史学研究论文投稿。",
+    "en": "For research manuscripts submitted to Studies on the History of the Communist Party of China."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "《中共党史研究》2020年修订注释规范（官方党史部门2023年全文转载，2026年征稿沿用）",
+    "url": "https://nmgqq.com.cn/xueshuyanjiu/dangshiyanjiux/wenxianziliao/2023-08-30/421443.html"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "仅填一项课题，写课题类别、项目名和批准号；题注用星号。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者的姓名、学位、职称和研究方向。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写实际姓名、单位和联系邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写真实联系地址及邮编。",
+      "default": "",
+      "setup": false
+    },
+    "telephone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone number"
+      },
+      "description": "填写实际联系电话。",
+      "default": "",
+      "setup": false
+    },
+    "academic_rank": {
+      "type": "string",
+      "label": {
+        "zh": "职称",
+        "en": "Academic rank"
+      },
+      "description": "填写作者实际职称。",
+      "default": "",
+      "setup": false
+    },
+    "education": {
+      "type": "string",
+      "label": {
+        "zh": "学历",
+        "en": "Education"
+      },
+      "description": "填写作者实际学历。",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "abstract-en",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact_address",
+      "telephone",
+      "correspondence",
+      "academic_rank",
+      "education"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

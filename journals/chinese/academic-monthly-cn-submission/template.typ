@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl")
   show: oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -30,7 +31,7 @@
     })
   }
   let cite-targets=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link:l=>if l.dest in cite-targets{l.body}else{l}
+  show link:l=>if not other-style and (l.dest in cite-targets) {l.body}else{l}
   let foot=counter(footnote)
   set footnote(numbering:n=>context{
     let notes=query(footnote)
@@ -87,6 +88,10 @@
   if has("appendix"){heading(numbering:none)[附录];s("appendix")}
   if not meta.is_blind and g("funding")!=""{full([（#g("funding")）],size:9pt,where:center)}
   if not meta.is_blind and has("acknowledgements"){full([致谢：#s("acknowledgements")],size:9pt)}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
   if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
     if g("title_en")!=""{full(g("title_en"),font:latin-serif,size:14pt,weight:"bold",where:center,gap:10pt)}
     let ens=authors.map(a=>a.at("name_en",default:"")).filter(n=>n not in (none,""))

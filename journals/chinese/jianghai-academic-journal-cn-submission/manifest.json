@@ -1,0 +1,107 @@
+{
+  "id": "jianghai-academic-journal-cn-submission",
+  "name": {
+    "zh": "江海学刊投稿稿",
+    "en": "Jianghai Academic Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《江海学刊》哲学社会科学学术论文投稿稿。",
+    "en": "Humanities and social science research manuscripts for Jianghai Academic Journal."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%BA%BA%E6%B0%91%E5%87%BA%E7%89%88%E7%A4%BE/%E4%BA%BA%E6%B0%91%E5%87%BA%E7%89%88%E7%A4%BE.csl",
+  "reference": {
+    "label": "2026年第5期《注释体例》（2022年起每页脚注）、编辑部投稿须知",
+    "url": "https://www.ncpssd.cn/journal/details?gch=96994X"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "如需英文题名，填写对应译名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "按项目名称、编号及阶段性或最终成果填写完整说明。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写各作者的工作单位、职务、职称。"
+    },
+    "author_position": {
+      "type": "string",
+      "label": {
+        "zh": "职务职称",
+        "en": "Position and title"
+      },
+      "description": "填写作者职务及学术职称。"
+    },
+    "postal_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写详细地址及邮编。"
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "填写可联系的电话。"
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信者姓名、联系方式。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写标题的补充说明，无则留空。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "abstract-en",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "postal_contact",
+      "corresponding_info",
+      "contact_phone",
+      "author_position"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

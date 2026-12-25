@@ -97,9 +97,10 @@
     block(width: 100%, above: 12pt, below: lead, sticky: true, text(font: zh-strong, weight: "bold")[主要参考文献])
     set par(first-line-indent: 0pt, leading: lead, spacing: lead)
     if has(manual) { manual }
-    let sorted = refs.filter(e => e.lang == "zh").sorted(key: e => e.order) + refs.filter(e => e.lang != "zh").sorted(key: e => e.order)
+    let numbered = meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A6%EF%BC%88%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6%E7%B1%BB%EF%BC%89/%E6%B5%99%E6%B1%9F%E5%A4%A7%E5%AD%A6%EF%BC%88%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6%E7%B1%BB%EF%BC%89.csl") and refs.any(e=>e.label!=none)
+    let sorted = if numbered {refs}else{refs.filter(e => e.lang == "zh").sorted(key: e => e.order) + refs.filter(e => e.lang != "zh").sorted(key: e => e.order)}
     let ordered = sorted.enumerate().map(((i, e)) => {
-      e.label = [#str("[" + str(i + 1) + "]")]
+      if not numbered {e.label = [#str("[" + str(i + 1) + "]")]}
       e
     })
     if ordered.len() > 0 {

@@ -3,6 +3,7 @@
 
 #let oni-template(meta:(:),slots:(:))={
   let ar=meta.lang_code=="ar"
+  let face(a)=if a{("Simplified Arabic",)+latin-serif}else{latin-serif}
   let tr(en,a)=if ar{a}else{en}
   let continued=tr("Continued","يتبع")
   show: oni-academic-defaults.with(continued:(none,continued,continued),repeat-caption:true,table-align:if ar{right}else{left})
@@ -31,13 +32,13 @@
   let prelim(..ns)=if ar{ab(ns.pos().first())}else{numbering("I",ns.pos().first())}
   let margin(a)=(top:2.5cm,bottom:2.5cm,left:if a{2.5cm}else{3.5cm},right:if a{3.5cm}else{2.5cm})
   set document(title:meta.title,author:if has(author){(author,)}else{()})
-  set text(font:latin-serif,lang:if ar{"ar"}else{"en"},dir:if ar{rtl}else{ltr},size:size,fill:black,top-edge:1em,bottom-edge:0pt)
+  set text(font:face(ar),lang:if ar{"ar"}else{"en"},dir:if ar{rtl}else{ltr},size:size,fill:black,top-edge:1em,bottom-edge:0pt)
   set page(paper:"a4",margin:margin(ar),numbering:none)
   set par(first-line-indent:0pt,leading:lead,spacing:lead+12pt,justify:false)
   set align(if ar{right}else{left})
   let cl(c,bold:false)=block(width:100%,align(center,text(weight:if bold{"bold"}else{"regular"},c)))
   let cover(a,other:false)={
-    set text(font:latin-serif,lang:if a{"ar"}else{"en"},dir:if a{rtl}else{ltr},size:if a{13pt}else{12pt})
+    set text(font:face(a),lang:if a{"ar"}else{"en"},dir:if a{rtl}else{ltr},size:if a{13pt}else{12pt})
     set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
     let logo=s(if a{"logo-ar"}else{"logo-en"})
     if has(logo){
@@ -146,7 +147,7 @@
     if has(s("appendix")) and query(appheads).len()>0{front(tr("Appendices","قائمة الملاحق"),outline(title:none,target:appheads,depth:1),listed:false)}
   }
   let abs(body,a,other:false)={
-    set text(font:latin-serif,lang:if a{"ar"}else{"en"},dir:if a{rtl}else{ltr},size:if a{13pt}else{12pt})
+    set text(font:face(a),lang:if a{"ar"}else{"en"},dir:if a{rtl}else{ltr},size:if a{13pt}else{12pt})
     set align(if a{right}else{left})
     show heading:set align(if a{right}else{left})
     show heading:set text(size:if a{15pt}else{14pt})

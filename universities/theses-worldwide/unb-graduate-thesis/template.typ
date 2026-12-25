@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
  let s(k)={let x=slots.at(k,default:[]);if x==none{[]}else{x}}
@@ -49,7 +55,7 @@
    })
  let vals(k)=if blind{()}else{m(k).split(regex("\\s*\\n\\s*")).filter(z)}
  let mark(k,t)=metadata(("unb-entry",k,t))
- let head(t,k:"section")={mark(k,t);heading(level:1,outlined:false,numbering:none,supplement:[],t)}
+ let head(t,k:"section",original:none)={mark(k,t);let h=heading(level:1,outlined:false,numbering:none,supplement:[],t);if original==none{h}else{labelled-heading(original,h)}}
  set heading(numbering:none)
  show heading:e=>{
   let h=if e.level==1 {row(e.body,p:ps,b:true)}else{row(if e.level > 2{emph(e.body)}else{e.body},a:left,p:ps,b:true)}
@@ -225,8 +231,8 @@
   if k==1{
    if not first{flip()};first=false;c+=1
    let w=if lower(plain(x.body)).starts-with("chapter "){x.body}else{[Chapter #c: #x.body]}
-   head(w,k:"chapter")
-  }else if k > 1{heading(level:k,numbering:none,outlined:k<=3,supplement:[],x.body)}
+   head(w,k:"chapter",original:x)
+  }else if k > 1{labelled-heading(x,heading(level:k,numbering:none,outlined:k<=3,supplement:[],x.body))}
   else{if has(x){first=false};x}
  }
  if has(endnote){flip();head([Endnotes]);endnote}
@@ -244,16 +250,16 @@
    if lev(x)==1{
 
     if seen{groups.push((ttl,acc,anchor));acc=()}
-    ttl=x.body;anchor=[];seen=true
+    ttl=x;anchor=[];seen=true
    }else{acc.push(x)}
   }
   if seen or acc.len()>0{groups.push((ttl,acc,anchor))}
   for (i,(ttl,acc,anchor)) in groups.enumerate(){
    flip();anchor
    let prefix=if groups.len()==1{[Appendix]}else{[Appendix #numbering("A",i+1)]}
-   let t=if has(ttl){[#prefix: #ttl]}else{prefix}
-   head(t,k:"appendix")
-   for x in acc{if lev(x) > 0{heading(level:calc.max(2,lev(x)),numbering:none,outlined:false,supplement:[],x.body)}else{x}}
+   let t=if ttl.func()==heading{[#prefix: #ttl.body]}else{prefix}
+   head(t,k:"appendix",original:if ttl.func()==heading{ttl}else{none})
+   for x in acc{if lev(x) > 0{labelled-heading(x,heading(level:calc.max(2,lev(x)),numbering:none,outlined:false,supplement:[],x.body))}else{x}}
   }
  }
  if has(gloss){flip();head([Glossary]);gloss}

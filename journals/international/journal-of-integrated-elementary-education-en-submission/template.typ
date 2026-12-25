@@ -28,7 +28,7 @@
       set align(left + top)
       block(width: 210mm, height: 297mm, inset: (top: 51.5pt), {
         block(width: 100%, height: 62.3pt, fill: rgb("#DBEEF4"), inset: (left: 30mm, top: 8pt, right: 30mm), {
-          set text(font: latin-sans)
+          set text(font: ("Helvetica",) + latin-sans)
           set par(first-line-indent: 0pt, justify: false, leading: 1.8pt, spacing: 1.8pt)
           text(size: 17pt, weight: "bold", fill: rgb("#B0105C"))[Journal of Integrated]
           linebreak()
@@ -47,7 +47,7 @@
       v(2pt)
       align(if calc.rem(here().page(), 2)==0 { left } else { right }, text(size: 8pt, if calc.rem(here().page(), 2)==0 { [Journal of Integrated Elementary Education] } else { [#if ok(g("short_title")) {g("short_title")} #if named and people.len()>0 { [| #people.first().name] }] }))
     })
-  set text(font: latin-sans, lang: "en", size: 12pt, top-edge: 1em, bottom-edge: 0pt)
+  set text(font: ("Helvetica",) + latin-sans, lang: "en", size: 12pt, top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 10mm, all: true), leading: 3.85pt, spacing: 6.85pt, justify: true)
   set heading(numbering: (..ns) => {
     let all = ns.pos()

@@ -1,0 +1,124 @@
+{
+  "id": "taida-journal-of-art-history-submission",
+  "name": {
+    "zh": "國立臺灣大學美術史研究集刊投稿論文",
+    "en": "Taida Journal of Art History Submission"
+  },
+  "description": {
+    "zh": "適用於《國立臺灣大學美術史研究集刊》的繁體中文與英文學術論文投稿。",
+    "en": "For Traditional Chinese and English research article submissions to Taida Journal of Art History."
+  },
+  "lang": "zh-TW",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E7%A0%94%E9%99%A2%E8%BF%91%E4%BB%A3%E5%8F%B2%E7%A0%94%E7%A9%B6%E6%89%80%E9%9B%86%E5%88%8A/%E4%B8%AD%E7%A0%94%E9%99%A2%E8%BF%91%E4%BB%A3%E5%8F%B2%E7%A0%94%E7%A9%B6%E6%89%80%E9%9B%86%E5%88%8A.csl",
+  "reference": {
+    "label": "臺大藝術史研究所現行2024年12月19日更新稿約及撰稿格式",
+    "url": "https://arthistory.ntu.edu.tw/pub_01.html"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件階段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "anonymous",
+        "accepted"
+      ],
+      "optionLabels": {
+        "anonymous": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "accepted": {
+          "zh": "錄用定稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "default": "anonymous",
+      "setup": true
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author position"
+      },
+      "description": "錄用稿填服務單位及職稱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資料",
+        "en": "Contact details"
+      },
+      "description": "錄用稿填通訊地址、電話及電子郵件。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "錄用稿填實際基金計畫及編號。"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文篇名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿填繁體中文篇名。"
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿填繁體中文關鍵詞。"
+    },
+    "traditional_keys": {
+      "type": "string",
+      "label": {
+        "zh": "傳統文獻鍵",
+        "en": "Primary source keys"
+      },
+      "description": "填原典、檔案等引用鍵，以空格分隔。"
+    },
+    "order_keys": {
+      "type": "string",
+      "label": {
+        "zh": "書目排序鍵",
+        "en": "Bibliography order keys"
+      },
+      "description": "需要精確姓氏筆畫排序時，依序填引用鍵。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "body",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "figure-sources",
+    "notes",
+    "acknowledgements"
+  ]
+}

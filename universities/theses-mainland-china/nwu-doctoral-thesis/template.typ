@@ -73,6 +73,15 @@
   let app=counter("nwu-app")
   let chapt=counter("nwu-main-chapter")
   let chapter(x)=x.func()==heading and x.depth==1
+  let original-heading(x,body)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("numbering",none)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   set heading(numbering:(..nn)=>{let n=nn.pos();if n.len()==1{[第#numbering("一",n.first())章]}else{numbering("1.1",..n)}})
   show heading:it=>context{
     let size=(16pt,14pt,12pt,12pt).at(it.level - 1,default:12pt)
@@ -132,7 +141,7 @@
     if chapter(x){
       if seen{hard()};seen=true
       chapt.step();counter(math.equation).update(0)
-      if ("结论","总　结","总结").contains(plain(x.body)){heading(x.body,numbering:none)}else{x}
+      if ("结论","总　结","总结").contains(plain(x.body)){{set heading(numbering:none);x}}else{x}
     }else{x}
   }
   let section(h,c)={hard();heading(h,numbering:none);c}
@@ -149,8 +158,8 @@
       let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
       let i=0
       for x in anchor+(items.at(k),)+prefix+items.slice(k+1){
-        if chapter(x){i+=1;hard();app.update(i);counter(math.equation).update(0);counter(heading).update((i,0));heading([附录 #numbering("A",i) #x.body],numbering:none)}
-        else if x.func()==heading{heading(x.body,level:x.depth,numbering:"A.1")}
+        if chapter(x){i+=1;hard();app.update(i);counter(math.equation).update(0);counter(heading).update((i,0));original-heading(x,[附录 #numbering("A",i) #x.body])}
+        else if x.func()==heading{{set heading(numbering:"A.1");x}}
         else{x}
       }
     }

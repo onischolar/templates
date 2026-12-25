@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "chicago-notes-bibliography")
  show: oni-academic-defaults
  let authors=if meta.is_blind{()}else{meta.authors}
  let named-en=authors.filter(a=>a.at("name_en",default:"")!="")
@@ -30,7 +31,7 @@
  show footnote.entry:set text(font:song,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:3.6pt,spacing:3.6pt)
  let targets=slots.bib_entries.map(e=>e.target).filter(ok).map(label)
- show link:l=>if l.dest in targets{l.body}else{l}
+ show link:l=>if not other-style and (l.dest in targets) {l.body}else{l}
  show heading:hd=>{
   set par(first-line-indent:0pt,justify:false)
   if hd.level==1{
@@ -110,6 +111,10 @@
   set par(first-line-indent:0pt)
   for value in (f("funding"),s("acknowledgements")).filter(ok){par([﹝#value﹞])}
  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
  if ok(f("title_en")) or ok(s("abstract-en")) or meta.keywords_en_list.len()>0{
   v(12pt)
   if ok(f("title_en")){cent(f("title_en"),size:14pt,bold:true,face:latin-serif,below:7pt)}

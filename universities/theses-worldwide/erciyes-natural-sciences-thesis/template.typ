@@ -19,7 +19,7 @@
   let next()=pagebreak(weak:true)
   set document(title:meta.title,author:if show-name{meta.authors.map(a=>a.name)}else{()})
   set page(paper:"a4",margin:(left:4cm,right:2cm,top:3.5cm,bottom:2cm),numbering:none)
-  set text(font:if sans{latin-sans}else{latin-serif},size:font-size,lang:"tr",region:"TR",fill:black,top-edge:1em,bottom-edge:0pt)
+  set text(font:if sans{("Arial",)+latin-sans}else{latin-serif},size:font-size,lang:"tr",region:"TR",fill:black,top-edge:1em,bottom-edge:0pt)
   set par(justify:true,first-line-indent:0pt,leading:leading,spacing:leading+pitch)
   show link:set text(fill:black)
   let line-centre(c,sz:16pt,bold:true)=block(width:100%,above:0pt,below:0pt,{

@@ -1,0 +1,128 @@
+{
+  "id": "journal-of-huazhong-agricultural-university-cn-submission",
+  "name": {
+    "zh": "华中农业大学学报投稿稿",
+    "en": "Journal of Huazhong Agricultural University Submission"
+  },
+  "description": {
+    "zh": "适用于《华中农业大学学报》（自然科学版）的农业科学研究报告与综述投稿。",
+    "en": "Research and review submissions to Journal of Huazhong Agricultural University (Natural Sciences)."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B0%B4%E7%A7%91%E5%AD%A6%E8%BF%9B%E5%B1%95/%E6%B0%B4%E7%A7%91%E5%AD%A6%E8%BF%9B%E5%B1%95.csl",
+  "reference": {
+    "url": "https://qks.hzau.edu.cn/info/1054/1574.htm",
+    "label": "华中农业大学期刊社2020稿约和带版式的附件、2026官网现行征稿及作者指南"
+  },
+  "params": {
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部确认后填写，未确认留空。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目正式名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者的姓名、学位、职称、研究方向、电话及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、学位、职称、研究方向、电话及邮箱。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中图分类法分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "由编辑部确认后填写。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "由编辑部确认后填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "由编辑部确认后填写。"
+    },
+    "english_location": {
+      "type": "string",
+      "label": {
+        "zh": "英文信息位置",
+        "en": "English information position"
+      },
+      "description": "按官方附件二可置于中文信息之后；按正文投稿顺序可置于参考文献之后。",
+      "options": [
+        "front",
+        "end"
+      ],
+      "optionLabels": {
+        "front": {
+          "zh": "前置（官方格式附件）",
+          "en": "Front (sample form)"
+        },
+        "end": {
+          "zh": "文末（正文稿约）",
+          "en": "End (submission instructions)"
+        }
+      },
+      "default": "front",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

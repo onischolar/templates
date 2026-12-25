@@ -130,11 +130,13 @@
         let rank(e) = if e.lang in ("zh", "ja", "en", "ru") {
           ("zh", "ja", "en", "ru").position(l => l == e.lang) + 1
         } else { 5 }
-        for e in slots.bib_entries.sorted(key: rank) {
+        let numeric=slots.bib_entries.any(e=>e.label!=none)
+        let ordered=if numeric{slots.bib_entries}else{slots.bib_entries.sorted(key: rank)}
+        for e in ordered {
           let edit = exact.find(x => x.first() == e.key)
           let main = if edit != none { text(edit.last()) } else { e.body }
           block(width: 100%, {
-            [#main#if e.target != none { label(e.target) }]
+            [#if numeric and e.label!=none{e.label;h(.5em)}#main#if e.target != none { label(e.target) }]
           })
         }
       } else {

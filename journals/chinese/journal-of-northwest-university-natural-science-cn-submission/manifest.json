@@ -1,0 +1,123 @@
+{
+  "id": "journal-of-northwest-university-natural-science-cn-submission",
+  "name": {
+    "zh": "《西北大学学报（自然科学版）》投稿稿",
+    "en": "Journal of Northwest University (Natural Science Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《西北大学学报（自然科学版）》自然科学及相关交叉学科研究论文投稿。",
+    "en": "Research manuscripts for Journal of Northwest University (Natural Science Edition)."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF.csl",
+  "reference": {
+    "label": "西北大学官网现行投稿须知、2026年第2期及2025年官方原刊",
+    "url": "https://xdxbzk.nwu.edu.cn/zh/info/4046/"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文对应的英文题名。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "栏目",
+        "en": "Section"
+      },
+      "description": "填写实际栏目，例如自然地理、数学。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用分类号。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received"
+      },
+      "description": "填写编辑部实际收稿日期。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised"
+      },
+      "description": "填写实际修回日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助项目全称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者",
+        "en": "First author bio"
+      },
+      "description": "填写第一作者姓名、学位、职称、研究方向及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、学位、职称、研究方向及邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写实际联系方式。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "仅在编辑部提供实际 DOI 时填写。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received",
+      "revised",
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

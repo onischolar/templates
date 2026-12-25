@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let p(k)=if b{""}else{g(k)}
@@ -51,9 +66,9 @@
       ([Specialty],g("field_en")),([Department],g("department_en")),([Research Duration],g("duration_en"))),english:true)
     v(24mm);cen(g("date_en"),n:14pt,f:latin-serif);v(6mm)
   })
-  let section(body,en-name,listed:true,english:false,n:16pt)={
+  let section(body,en-name,listed:true,english:false,n:16pt,source:none)={
     show heading:it=>block(width:100%,sticky:true,inset:(top:24pt),below:18pt,cen(body,n:n,f:if english{latin-serif}else{black},w:"bold"))
-    heading([#body｜#en-name],numbering:none,outlined:listed)
+    rehead(source,[#body｜#en-name],outlined:listed)
   }
   let front-folio()=context cen(counter(page).display("I"),n:10.5pt,f:latin-serif)
   let rows(en:false)=context{
@@ -216,9 +231,7 @@
         [#metadata(none)<sxu-app>]
         let prefix=if idx==first{xs.slice(0,idx)}else{()}
         if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-        let ap-label=section([Appendix #numbering("A",ch) #dual(x.body,en:true)],[附录 #numbering("A",ch)　#dual(x.body)],english:true)
-        let lab=x.at("label",default:none)
-        if lab==none{ap-label}else{[#ap-label#lab]};prefix.join()
+        section([Appendix #numbering("A",ch) #dual(x.body,en:true)],[附录 #numbering("A",ch)　#dual(x.body)],english:true,source:x);prefix.join()
       }else{x}
     }
   }

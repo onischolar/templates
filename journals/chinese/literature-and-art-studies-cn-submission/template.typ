@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%8E%B0%E4%BB%A3%E6%96%87%E5%AD%A6%E7%A0%94%E7%A9%B6%E4%B8%9B%E5%88%8A/%E4%B8%AD%E5%9B%BD%E7%8E%B0%E4%BB%A3%E6%96%87%E5%AD%A6%E7%A0%94%E7%A9%B6%E4%B8%9B%E5%88%8A.csl")
   let authors=if meta.is_blind{()}else{meta.authors}
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -94,11 +95,15 @@
       let seen=()
       for n in ns{
         let (i,b)=n.value
-        let first=targets(b).filter(t=>t not in seen)
+        let first=if other-style {()} else {targets(b).filter(t=>t not in seen)}
         seen+=first
         par([#metadata(none)#ank(i)#for t in first{[#metadata(none)#t]}#link(n.location(),mark(i))#h(.35em)#unnest(b)])
       }
     }
+  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
   }
   if authors.len()>0{
     let units=authors.map(a=>a.affiliation_list).flatten().map(u=>u.name).filter(ok).dedup()

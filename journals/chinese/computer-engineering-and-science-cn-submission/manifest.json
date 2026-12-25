@@ -1,0 +1,117 @@
+{
+  "id": "computer-engineering-and-science-cn-submission",
+  "name": {
+    "zh": "计算机工程与科学投稿稿",
+    "en": "Computer Engineering & Science Submission"
+  },
+  "description": {
+    "zh": "适用于《计算机工程与科学》计算机科学研究论文及综述投稿稿。",
+    "en": "Computer science research papers and reviews for Computer Engineering & Science."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《计算机工程与科学》2026年刊内征文通知及2023年刊内具体投稿格式（公开转载）",
+    "url": "https://coaa.istic.ac.cn/openjournal/periodicalArticle/0120260303137107"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中国图书馆分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确认文献标识。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目正式名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者中文简介",
+        "en": "Chinese author biographies"
+      },
+      "description": "逐位填写姓名、性别、出生年月、籍贯、学位、职称、研究方向。"
+    },
+    "author_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "作者英文简介",
+        "en": "English author biographies"
+      },
+      "description": "逐位填写与中文简介对应的英文内容。"
+    },
+    "postal_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写中文通信地址、邮编、电话及邮箱。"
+    },
+    "postal_contact_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文通信地址",
+        "en": "English postal address"
+      },
+      "description": "填写与中文一致的英文通信地址和邮编。"
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名及联系电话、邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "author_bio_en",
+      "postal_contact",
+      "postal_contact_en",
+      "corresponding_info"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note"
+    ]
+  },
+  "class": "article"
+}

@@ -9,9 +9,9 @@
   let journal=get("journal_name")
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:(x:90pt,y:72pt),header-ascent:21pt,footer-descent:22pt,numbering:none,
-    header:if journal!=""{align(center,text(journal,font:latin-sans,size:12pt))}else{none},
-    footer:context align(center,text(font:latin-sans,size:12pt,str(counter(page).get().first()))))
-  set text(font:latin-sans,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
+    header:if journal!=""{align(center,text(journal,font:("Calibri",)+latin-sans,size:12pt))}else{none},
+    footer:context align(center,text(font:("Calibri",)+latin-sans,size:12pt,str(counter(page).get().first()))))
+  set text(font:("Calibri",)+latin-sans,size:12pt,lang:"en",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:36pt,leading:14.5pt,spacing:14.5pt,justify:false)
   set par.line(numbering:n=>text(font:latin-serif,size:7pt,str(n)),number-align:right,
     number-margin:left,number-clearance:9pt,numbering-scope:"document")
@@ -42,7 +42,7 @@
   }
   set heading(numbering:none)
   show heading:set block(above:12pt,below:12pt,sticky:true)
-  show heading:set text(font:latin-sans,size:12pt,weight:"regular")
+  show heading:set text(font:("Calibri",)+latin-sans,size:12pt,weight:"regular")
   show heading.where(level:1):e=>block(width:100%,sticky:true,upper(e.body))
   show heading.where(level:2):set text(weight:"bold")
   show heading.where(level:3):set text(style:"italic")

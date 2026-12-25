@@ -1,6 +1,8 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%B0%E4%BB%A3%E5%9B%BD%E9%99%85%E5%85%B3%E7%B3%BB/%E7%8E%B0%E4%BB%A3%E5%9B%BD%E9%99%85%E5%85%B3%E7%B3%BB.csl")
+  let emit-auto = other-style and slots.bib_entries.len()>0
   show: oni-academic-defaults
   let named = not meta.is_blind
   let authors = if named { meta.authors } else { () }
@@ -35,7 +37,7 @@
   show heading.where(level:4): set text(font:zh-serif,size:11pt)
   // The source uses footnotes only; suppress the engine’s links to the absent bibliography.
   let bibliography-targets = slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
-  show link: it => if it.dest in bibliography-targets { it.body } else { it }
+  show link: it => if not other-style and it.dest in bibliography-targets { it.body } else { it }
   set footnote(numbering: n => context {
     let notes = query(footnote).filter(f => f.location().page() == here().page())
     let start = if notes.len()>0 { counter(footnote).at(notes.first().location()).first() } else { n }
@@ -85,7 +87,7 @@
     slots.appendix
   }
   let manual = slots.at("bib_manual", default: none)
-  if manual != none and manual != [] { footnote(manual) }
+  if emit-auto { parbreak(); slots.at("bibliography",default:none) } else if manual != none and manual != [] { footnote(manual) }
   if named and "acknowledgements" in slots {
     heading(numbering:none)[致谢]
     slots.acknowledgements

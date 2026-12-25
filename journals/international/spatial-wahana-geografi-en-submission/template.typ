@@ -4,7 +4,7 @@
  set heading(numbering:"1.1.")
  show heading:hd=>context{
   let num=if hd.numbering==none{[]}else{[#counter(heading).display(hd.numbering) ]}
-  row(text(font:latin-sans,size:if hd.level==1{12pt}else{10.5pt},fill:if hd.level==1{purple}else{ink},if hd.level==3{emph(num+hd.body)}else{strong(num+hd.body)}),above:if hd.level==1{16pt}else if hd.level==2{11pt}else{8pt},below:if hd.level==1{6pt}else if hd.level==2{5pt}else{4pt},sticky:true)
+  row(text(font:("Arial",)+latin-sans,size:if hd.level==1{12pt}else{10.5pt},fill:if hd.level==1{purple}else{ink},if hd.level==3{emph(num+hd.body)}else{strong(num+hd.body)}),above:if hd.level==1{16pt}else if hd.level==2{11pt}else{8pt},below:if hd.level==1{6pt}else if hd.level==2{5pt}else{4pt},sticky:true)
  }
  show figure:set par.line(numbering:none)
  show table:set par.line(numbering:none)
@@ -14,9 +14,9 @@
  show figure.where(kind:table):set figure(supplement:if ind{[Tabel]}else{[Table]},numbering:"1")
  show figure.where(kind:table):set figure.caption(position:top)
  show figure.where(kind:table):set block(breakable:true)
- show figure.caption:c=>context row(text(font:latin-sans,size:9pt,[#strong[#c.supplement #c.counter.display(c.numbering).] #c.body]),above:5pt,below:10pt,sticky:c.kind==table)
+ show figure.caption:c=>context row(text(font:("Arial",)+latin-sans,size:9pt,[#strong[#c.supplement #c.counter.display(c.numbering).] #c.body]),above:5pt,below:10pt,sticky:c.kind==table)
  set table(stroke:(_,y)=>if y==0{(top:.7pt,bottom:.5pt)}else{none})
- show table:set text(font:latin-sans,size:9pt)
+ show table:set text(font:("Arial",)+latin-sans,size:9pt)
  show table:set par(first-line-indent:0pt,leading:1pt,justify:false)
  show table.cell:set align(left+top)
  set math.equation(numbering:"(1)")
@@ -37,7 +37,7 @@
  let u(a)=if ok(a.at("name_en",default:"")){a.name_en}else{a.name}
  let units=authors.map(a=>a.affiliation_list.map(u)).flatten().filter(ok).dedup()
  let nums(a)=a.affiliation_list.map(u).filter(x=>x in units).dedup().map(x=>str(units.position(y=>x==y)+1)).join(",")
- let sans(c,n:8.5pt,fill:ink)=text(font:latin-sans,size:n,fill:fill,c)
+ let sans(c,n:8.5pt,fill:ink)=text(font:("Arial",)+latin-sans,size:n,fill:fill,c)
  let small(c,s:8.5pt,f:muted)=sans(c,n:s,fill:f)
  let lbl(c)=sans(strong(c),n:8.5pt,fill:purple)
  let row(c,a:left,above:0pt,below:0pt,sticky:false,lead:1.65pt,j:false)=block(width:100%,sticky:sticky,above:above,below:below,{

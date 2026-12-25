@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))=context{
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -87,9 +91,9 @@
   }
   let hd(..ns)={let i=ns.pos();if i.len()==1{[第#numbering("一",i.first())章]}else{numbering("1.1",..i)}}
   let prefix(x)=if x.numbering==none{[]}else{context numbering(x.numbering,..counter(heading).at(x.location()))}
-  let sec(x,entry:true,f:hei)={
+  let sec(x,entry:true,f:hei,source:none)={
     show heading:z=>block(sticky:true,width:100%,above:0pt,below:20pt,c(z.body,n:16pt,f:f,w:"bold"))
-    heading(x,numbering:none,outlined:entry)
+    keep-label(source,heading(x,numbering:none,outlined:entry))
   }
   let folio(form)=context{
     let tail=query(<ybu-front-last>).last().location().page()
@@ -210,9 +214,8 @@
     for x in ordered{
       if x.func()==heading and x.depth==1{
         a+=1;br();[#metadata(none)<ybu-appendix>];counter(heading).update((0,))
-        let l=x.at("label",default:none)
         let h=if x.body==[]{[附录 #letter(a)]}else{[附录 #letter(a)　#x.body]}
-        if l==none{sec(h)}else{[#sec(h)#l]}
+        sec(h,source:x)
       }else if x.func()==heading and a>0{
         let ai=a
         show heading:set heading(numbering:(..n)=>letter(ai)+"."+numbering("1.1",..n.pos().slice(1)))

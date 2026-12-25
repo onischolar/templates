@@ -144,12 +144,13 @@
       // The author-date in-text style has no numeric callouts. Number the real
       // bibliography entries in the journal's foreign-before-Chinese surname order.
       let sorted=slots.bib_entries.sorted(key:e=>e.order)
-      let entries=sorted.filter(e=>e.lang!="zh")+sorted.filter(e=>e.lang=="zh")
+      let numeric=slots.bib_entries.any(e=>e.label!=none)
+      let entries=if numeric{slots.bib_entries}else{sorted.filter(e=>e.lang!="zh")+sorted.filter(e=>e.lang=="zh")}
       set text(size:9pt)
       set par(first-line-indent:0pt,justify:false,leading:4.5pt,spacing:4.5pt)
       for (i,e) in entries.enumerate(){
         grid(columns:(1.8em,1fr),column-gutter:.4em,align:left+top,
-          text("["+str(i+1)+"]"),
+          if numeric{e.label}else{text("["+str(i+1)+"]")},
           [#par(e.body)#if e.target!=none{label(e.target)}]
         )
       }

@@ -1,0 +1,134 @@
+{
+  "id": "manufacturing-technology-and-machine-tool-cn-submission",
+  "name": {
+    "zh": "制造技术与机床投稿稿",
+    "en": "Manufacturing Technology & Machine Tool Submission"
+  },
+  "description": {
+    "zh": "适用于《制造技术与机床》的研究论文、综述及工程实践投稿稿。",
+    "en": "Research articles, reviews and engineering practice for Manufacturing Technology & Machine Tool."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://www.zotero.org/styles/chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "2026年第9期编辑部正式投稿须知和同期原刊、官方稿件要求",
+    "url": "https://zjyc.cbpt.cnki.net/portal/journal/portal/client/paper/74e5ce0ea1bbcb86dc530e577c17695f"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名意思一致的正式英文题名。",
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写论文适用中图分类号。"
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部规定的文献标识码。"
+    },
+    "article_id": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部分配后填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部分配后填写。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认收稿日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目正式名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者姓名、性别、出生年、学历、职称、研究方向。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通信作者姓名、性别、出生年、学历、职称、研究方向及邮箱。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "填写稿件修回日期；初稿可留空。"
+    },
+    "author_email": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介邮箱",
+        "en": "Biography email"
+      },
+      "description": "填写文末简介所对应作者的邮箱，未填不显示。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received_date",
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "revised_date",
+      "author_email",
+      "doi",
+      "article_id"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

@@ -14,7 +14,7 @@
   let next()=pagebreak(weak:true)
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:(top:15mm,bottom:15mm,left:15mm,right:15mm),numbering:none,header:none,footer:none)
-  set text(font:latin-sans,lang:"fr",region:"FR",size:12pt,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Arial",)+latin-sans,lang:"fr",region:"FR",size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(leading:3pt,spacing:3pt,first-line-indent:0pt,justify:false)
   grid(columns:(1fr,1fr),gutter:6mm,align:left+top,
     text(size:16pt,weight:"bold",[UNIVERSITÉ DE LORRAINE]),
@@ -54,7 +54,7 @@
     if jurors.len()>0{
       jurors=jurors.sorted(key:x=>if x.first().starts-with("Directeur"){0}else if x.first().starts-with("Président"){1}else if x.first().starts-with("Rapporteur"){2}else if x.first().starts-with("Membre"){4}else{3})
       v(15pt)
-      text(font:latin-serif,weight:"bold",[Membres du jury :])
+      text(font:("Arial",)+latin-sans,weight:"bold",[Membres du jury :])
       v(5pt)
       set text(size:10pt,weight:"bold")
       grid(columns:(.22fr,.28fr,.50fr),column-gutter:4mm,row-gutter:7pt,align:left+top,

@@ -1,5 +1,8 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:), slots: (:)) = {
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   show: oni-academic-defaults
   let blind=meta.at("is_blind",default:false)
   let get(k)={let x=meta.at(k,default:"");if x == none{""}else{x}}
@@ -232,7 +235,7 @@
     let first=calc.max(1,int(meta.at("appendix_number",default:1)))
     let doc=use("appendix")
     let nodes=if doc.func()==[].func(){doc.children}else{(doc,)}
-    let group(n,head,marks,items)={
+    let group(n,head,marks,items,target:none)={
       app.update(n);clear();marks.join()
       {
         show heading: e=>{
@@ -242,12 +245,13 @@
           v(30pt)
         }
         let pair=if head==none{[附录 #n | Appendix #n]}else{[附录 #n　#heading-lang(head) | Appendix #n　#heading-lang(head,en:true)]}
-        heading(level:1,numbering:none,outlined:true,pair)
+        labeled(heading(level:1,numbering:none,outlined:true,pair),target:target)
       }
       show heading: e=>block(width:100%,above:7.5pt,below:7.5pt,sticky:true,text(font:zh-sans,size:14pt,heading-lang(e.body)))
       items.join()
     }
     let head=none
+    let target=none
     let marks=()
     let items=()
     let index=first
@@ -258,11 +262,11 @@
         while split>0 and separator(items.at(split - 1)) {split -= 1}
         let tail=items.slice(split)
         let data=items.slice(0,split)
-        if head!=none {group(index,head,marks,data);index += 1;items=()}else{items=data}
-        head=e.body;marks=tail
+        if head!=none {group(index,head,marks,data,target:target);index += 1;items=()}else{items=data}
+        head=e.body;marks=tail;target=e.at("label",default:none)
       }else{items.push(e)}
     }
-    group(index,head,marks,items)
+    group(index,head,marks,items,target:target)
     app.update(0)
   }
   if not blind and use("acknowledgements") != [] {back([致谢]);use("acknowledgements")}

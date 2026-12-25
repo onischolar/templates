@@ -28,7 +28,7 @@
   let work=if doctoral{[Tese]}else if pg{[Dissertação]}else{[Trabalho de Conclusão de Curso]}
   let qualification=if has(p("qualification")){p("qualification")}else if doctoral{"Doutor"}else if pg{"Mestre"}else{"Bacharel"}
   let school=[Universidade da Integração Internacional da Lusofonia Afro-Brasileira]
-  let family=if p("font_style",default:"serif")=="sans"{latin-sans}else{latin-serif}
+  let family=if p("font_style",default:"serif")=="sans"{("Arial",)+latin-sans}else{latin-serif}
   let lead=8.7pt
   let next()=pagebreak(weak:true)
   let c(body)=block(width:100%,align(center,body))

@@ -1,0 +1,170 @@
+{
+  "id": "georgian-technical-university-masters-thesis",
+  "name": {
+    "zh": "格鲁吉亚理工大学硕士论文",
+    "en": "Georgian Technical University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于格鲁吉亚理工大学硕士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses at Georgian Technical University in Georgian or the program language. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ka-GE",
+  "requires": "0.18.4",
+  "citationStyle": "nlm-citation-sequence-brackets-no-et-al",
+  "reference": {
+    "label": "Academic Council Resolution 01-05-04/133, Appendix 3 (14 August 2020; linked from current 2026 regulations), Master Thesis Instructions",
+    "url": "https://gtu.ge/pdf/forms-instructions/Masters-Degree-Regulations-Appendix-3-2021-Rules-of-execution.pdf"
+  },
+  "params": {
+    "paper_language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Thesis language"
+      },
+      "description": "Choose Georgian or English; Auto follows the manuscript language.",
+      "default": "auto",
+      "options": [
+        "auto",
+        "ka",
+        "en"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Auto"
+        },
+        "ka": {
+          "zh": "格鲁吉亚语",
+          "en": "ქართული"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official faculty name.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "硕士专业",
+        "en": "Master’s program"
+      },
+      "description": "Enter the official master’s programme name.",
+      "setup": true
+    },
+    "qualification_code": {
+      "type": "string",
+      "label": {
+        "zh": "专业代码",
+        "en": "Qualification code"
+      },
+      "description": "Enter the code from the university qualifications framework.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the defense month and year or full date, as required.",
+      "setup": true
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Enter the year of submission to the examination commission.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the full name for the signature page.",
+      "setup": true
+    },
+    "reviewer": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Reviewer"
+      },
+      "description": "Enter the appointed reviewer’s name."
+    },
+    "quality_head": {
+      "type": "string",
+      "label": {
+        "zh": "质量负责人",
+        "en": "Quality assurance head"
+      },
+      "description": "Enter the head of the faculty quality assurance service."
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "封面校徽",
+        "en": "Cover emblem"
+      },
+      "description": "Add your official university emblem with alt text in the cover-logo slot; leave the slot empty until supplied.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示已填校徽",
+          "en": "Show supplied emblem"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Hide"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "dedication",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "glossary",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "reviewer",
+      "quality_head"
+    ],
+    "privateSlots": [
+      "dedication",
+      "cover-logo",
+      "acknowledgements"
+    ]
+  }
+}

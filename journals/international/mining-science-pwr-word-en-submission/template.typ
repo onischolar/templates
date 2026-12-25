@@ -21,7 +21,7 @@
     if u==none {k} else {u.name_en}
   }
   let email(s)=link("mailto:"+s,s.replace(regex("[@._+-]"),m=>m.text+str(sym.zws)))
-  let font=latin-serif.at(3)
+  let font=("Book Antiqua",)+latin-serif
   let row(s,c,justify:false)={
     set text(font:font,size:s,top-edge:s,bottom-edge:0pt)
     set par(first-line-indent:0pt,spacing:13.65pt - s,leading:13.65pt - s,justify:justify)

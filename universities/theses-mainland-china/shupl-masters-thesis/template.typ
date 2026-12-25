@@ -161,6 +161,7 @@
     else if (l==4 and scheme) or (l==3 and not scheme){[（#num(n)）]}
     else{[#n.]}
   }
+
   set heading(numbering:section-label)
   show heading: it => context {
     let l=it.level
@@ -280,7 +281,7 @@
         set math.equation(numbering:n=>[(#ann(n))])
         show figure.where(kind:image):set figure(numbering:ann)
         show figure.where(kind:table):set figure(numbering:ann)
-        if item.func()==heading{head(calc.max(2,item.depth),item.body,false)}else{item}
+        if item.func()==heading{set heading(numbering:none,outlined:false,bookmarked:false);show heading: h=>head(calc.max(2,h.depth),h.body,false);item}else{item}
       }
     }
   }

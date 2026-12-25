@@ -1,5 +1,8 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   show:oni-academic-defaults
   let si=meta.at("output_part",default:"article")=="supporting"
   let people=if meta.is_blind{()}else{meta.authors}
@@ -149,15 +152,14 @@
   if x!=none and repr(nodes.at(x).body).match(regex("引言|前言|绪论"))!=none{
     let j=nodes.at(x).at("label",default:none)
     nodes.slice(0,x).join()
-    if j!=none{[#metadata(none)#j]}
+    if j!=none{{show heading:_=>none;labeled(heading(numbering:none,outlined:false,bookmarked:false,nodes.at(x).body),target:j)}}
     let rest=nodes.slice(x+1)
     let edge=rest.position(h1)
     let split=if edge==none{rest.len()}else{edge}
     for q in rest.slice(0,split){
       if q.func()==heading{
         let anchor=q.at("label",default:none)
-        if anchor!=none{[#metadata(none)#anchor]}
-        block(sticky:true,above:4pt,strong(q.body))
+        {show heading:h=>block(sticky:true,above:4pt,strong(h.body));labeled(heading(level:q.at("depth",default:1),numbering:none,outlined:false,bookmarked:false,q.body),target:anchor)}
       }else{q}
     }
     rest.slice(split).join()

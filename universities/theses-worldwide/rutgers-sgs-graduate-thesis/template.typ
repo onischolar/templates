@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:),slots: (:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let v=meta.at(k,default:d);if v==none{d}else{v}}
  let s(k)={let v=slots.at(k,default:[]);if v==none{[]}else{v}}
@@ -16,7 +21,7 @@
  let single(c)={set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt,justify:false);c}
  let flat(c)={set par(first-line-indent:0pt,justify:false);c}
  let row(c)=block(width:100%,above:0pt,below:0pt,align(center,flat(c)))
- let head(c,listed:true)=align(center,heading(level:1,numbering:none,outlined:listed,c))
+ let head(c,listed:true,source:none)=align(center,preserve-heading(source,heading(level:1,numbering:none,outlined:listed,c)))
  let part(c,k)=if s(k)!=[]{flip();head(c);s(k)}
  let foot=context align(center,box(counter(page).display("i")))
  let header=context align(right,box(counter(page).display("1")))
@@ -137,7 +142,7 @@
    if top(x){
     n+=1;flip()
     let a=if total==1{[Appendix]}else{[Appendix #numbering("A",n)]}
-    head([#a: #x.body])
+    head([#a: #x.body],source:x)
    }else{x}
   }
  }

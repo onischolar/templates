@@ -75,34 +75,22 @@
   }
   let nodes(x)=if x.has("children"){x.children}else{(x,)}
   let write-flow(items)={
-    let i=0
-    while i < items.len() {
-      let x=items.at(i)
-      i+=1
-      if x.func()==heading and x.depth>=3 {
-        let next=items.slice(i).position(b=>b.func()!=parbreak)
-        let j=if next==none{items.len()}else{i+next}
-        let end=items.slice(j).position(b=>b.func() in (parbreak,heading,figure,math.equation,list,enum))
-        let k=if end==none{items.len()}else{j+end}
-        let target=x.at("label",default:none)
-        block(above:13pt,{
-          set par(first-line-indent:0pt)
-          if target!=none{[#metadata(none)#target]}
-          if x.depth==3{text(style:"italic",x.body);[.—]}else{strong(x.body);[: ]}
-          items.slice(j,k).join()
-        })
-        i=k
-      }else{x}
-    }
+    show heading.where(level:3):set heading(numbering:none)
+    show heading.where(level:4):set heading(numbering:none)
+    show heading.where(level:5):set heading(numbering:none)
+    show heading.where(level:6):set heading(numbering:none)
+    show heading.where(level:3):h=>[#text(style:"italic",h.body).—]
+    show heading.where(level:4):h=>[#strong(h.body): ]
+    show heading.where(level:5):h=>[#strong(h.body): ]
+    show heading.where(level:6):h=>[#strong(h.body): ]
+    if items.len()>0{oni-run-in-headings(items.join(),levels:(3,4,5,6))}
   }
   let h1(x)=x.func()==heading and x.depth==1
   let body=nodes(slots.body)
   let start=body.position(x=>h1(x))
   if start!=none and lower(body.at(start).body.at("text",default:""))=="introduction"{
-    let tag=body.at(start).at("label",default:none)
     body.slice(0,start).join()
-    {show heading:_=>[];heading(depth:1,numbering:none,outlined:false,body.at(start).body)}
-    if tag!=none{[#metadata(none)#tag]}
+    {set heading(numbering:none,outlined:false);show heading:_=>[];body.at(start)}
     let rest=body.slice(start+1)
     let boundary=rest.enumerate().find(((i,x))=>x.func()==parbreak and rest.slice(0,i).any(y=>y.has("text") and y.text.match(regex("\\S"))!=none))
     let first=if boundary==none{none}else{boundary.at(0,default:none)}

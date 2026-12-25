@@ -1,0 +1,81 @@
+{
+  "id": "theoretical-exploration-cn-submission",
+  "name": {
+    "zh": "理论探索投稿稿",
+    "en": "Theoretical Exploration Submission"
+  },
+  "description": {
+    "zh": "适用于《理论探索》哲学、政治学、公共行政、经济及法治建设研究论文投稿。",
+    "en": "Research article submissions to Theoretical Exploration."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《理论探索》2020-04-27官方稿件格式要求",
+    "url": "https://llts.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中国图书馆分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目来源、项目名称、项目编号及主持人。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写各作者出生年、性别、籍贯、二级单位、职称、学位、研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写邮编、详细通讯地址、手机或固定电话、电子信箱。"
+    },
+    "innovation": {
+      "type": "string",
+      "label": {
+        "zh": "文章创新点",
+        "en": "Innovations"
+      },
+      "description": "如需另附创新点，逐条简要填写。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "notes",
+    "bibliography",
+    "abstract-en",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "zhejiang-academic-journal-cn-submission",
+  "name": {
+    "zh": "《浙江学刊》投稿稿",
+    "en": "Zhejiang Academic Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《浙江学刊》人文学术与社会科学论文投稿。",
+    "en": "Humanities and social science research submissions to Zhejiang Academic Journal."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "编辑部现行《浙江学刊》征稿启事",
+    "url": "https://zjxk.cbpt.cnki.net/EditorAN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的英文译名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "填写副题，不含破折号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助部门、项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写姓名、性别、学位、单位、职务及职称。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写通信地址、邮编、电话、传真及电子邮箱。"
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写作者通信地址与邮政编码。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact",
+      "address"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

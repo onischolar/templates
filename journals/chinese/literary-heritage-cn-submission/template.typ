@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   show: oni-academic-defaults
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: [])
@@ -46,7 +47,7 @@
     })
   }
   let cite-targets = slots.bib_entries.filter(e => e.at("target", default: none) != none).map(e => label(e.target))
-  show link: l => if l.dest in cite-targets { l.body } else { l }
+  show link: l => if not other-style and (l.dest in cite-targets) { l.body } else { l }
   let bio = if authors.len() == 0 { "" } else if g("author_bio") != "" { g("author_bio") } else {
     authors.map(a => [#a.name#if a.affiliation_list.len() > 0 {
       [，#a.affiliation_list.map(u => u.name).dedup().join("；")]
@@ -117,6 +118,10 @@
   set math.equation(numbering: "(1)", number-align: right, supplement: [式])
   s("body")
   if has("appendix") { heading(numbering: none)[附录]; s("appendix") }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
   if has-bio {
     block(width: 100%, above: pitch, text(font: zh-fangsong, size: size)[\[作者简介\] #bio])
   }

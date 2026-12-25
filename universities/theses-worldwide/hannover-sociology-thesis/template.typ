@@ -19,7 +19,7 @@
   let h0(t, listed: true) = heading(level: 1, numbering: none, outlined: listed, t)
   set document(title: meta.title, author: if named {meta.authors.map(a => a.name)} else {()})
   set page(paper: "a4", margin: (left: 25mm, right: 25mm, top: 30mm, bottom: 30mm), numbering: none)
-  set text(font: if sans {latin-sans} else {latin-serif}, lang: "de", region: "DE", size: body-size, top-edge: 1em, bottom-edge: 0pt)
+  set text(font: if sans {("Arial",)+latin-sans} else {latin-serif}, lang: "de", region: "DE", size: body-size, top-edge: 1em, bottom-edge: 0pt)
   set par(justify: true, leading: lead, spacing: 6pt)
   {
     set text(font: if doctor {latin-serif} else {latin-sans}, size: 12pt)

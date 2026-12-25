@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%BD%E9%99%85%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6/%E5%9B%BD%E9%99%85%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6.csl")
   show:oni-academic-defaults
   show:oni-figures.with(layout:parts=>{
     let captions=block(width:100%,sticky:parts.above,align(center,[#parts.words#parts.captions]))
@@ -99,6 +100,10 @@
   if has(s("body")){s("body")}
   if has(s("appendix")){s("appendix")}
   if not meta.is_blind and has(s("acknowledgements")){row([致谢：#s("acknowledgements")])}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
   if has(p("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0{
     row(p("title_en"),size:15pt,font:latin-serif,bold:true,a:center,above:14pt)
     if authors.len()>0{

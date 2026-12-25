@@ -1,0 +1,98 @@
+{
+  "id": "journal-of-shanghai-university-social-science-edition-cn-submission",
+  "name": {
+    "zh": "《上海大学学报（社会科学版）》投稿稿",
+    "en": "Journal of Shanghai University (Social Sciences Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《上海大学学报（社会科学版）》人文社会科学研究论文投稿。",
+    "en": "Humanities and social science research submissions to Journal of Shanghai University (Social Sciences Edition)."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%A7%91%E5%AD%A6%E4%B8%8E%E7%A4%BE%E4%BC%9A/%E7%A7%91%E5%AD%A6%E4%B8%8E%E7%A4%BE%E4%BC%9A.csl",
+  "reference": {
+    "label": "编辑部现行《投稿须知》",
+    "url": "https://www.jsus.shu.edu.cn/CN/column/column19.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的英文译名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "填写副题，不含破折号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助部门、项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写姓名、生年、性别、籍贯、职称、学位、研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写通信地址、邮编、电话、传真及电子邮箱。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供的实际收稿日期。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "ntu-journal-of-chinese-literature-tw-submission",
+  "name": {
+    "zh": "臺大中文學報投稿論文",
+    "en": "Bulletin of the Department of Chinese Literature, NTU Submission"
+  },
+  "description": {
+    "zh": "適用於《臺大中文學報》的繁體中文文史研究論文匿名投稿。",
+    "en": "For anonymous Traditional Chinese research article submissions to the Bulletin of the Department of Chinese Literature, NTU."
+  },
+  "lang": "zh-TW",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E8%87%BA%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%B8%E5%A0%B1/%E8%87%BA%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%B8%E5%A0%B1.csl",
+  "reference": {
+    "label": "臺大中文學報114學年度6月新版撰稿格式及113學年度第五次系務會議修正稿約",
+    "url": "https://www.cl.ntu.edu.tw/web/academic/journal.jsp?lang=tw"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件階段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "anonymous",
+        "accepted"
+      ],
+      "optionLabels": {
+        "anonymous": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "accepted": {
+          "zh": "錄用定稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "default": "anonymous",
+      "setup": true
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author position"
+      },
+      "description": "錄用稿填作者服務單位及職稱。"
+    },
+    "author_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文職稱",
+        "en": "English position"
+      },
+      "description": "錄用稿填英文服務單位及職銜。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資料",
+        "en": "Contact details"
+      },
+      "description": "錄用稿填實際通訊資料。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "錄用稿填實際研究計畫名稱及編號。"
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "頁眉短題",
+        "en": "Running title"
+      },
+      "description": "篇名過長時填簡短頁眉。"
+    },
+    "traditional_keys": {
+      "type": "string",
+      "label": {
+        "zh": "傳統文獻鍵",
+        "en": "Primary source keys"
+      },
+      "description": "填古籍、檔案等引用鍵，以空格分隔。"
+    },
+    "order_keys": {
+      "type": "string",
+      "label": {
+        "zh": "書目排序鍵",
+        "en": "Bibliography order keys"
+      },
+      "description": "依傳統文獻時代與近人著作姓氏筆畫填排序引用鍵。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "author_bio_en",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "selected-bibliography",
+    "notes",
+    "acknowledgements"
+  ]
+}

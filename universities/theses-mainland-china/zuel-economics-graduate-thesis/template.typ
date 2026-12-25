@@ -2,6 +2,12 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
   show:oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let blind=meta.is_blind
@@ -193,11 +199,11 @@
     new();named([在读期间科研成果])
     set text(size:10.5pt);set par(leading:8pt,spacing:8pt);slots.publications
   }
-  let ap(n,t)={
+  let ap(n,t,old:none)={
     new()
     let a=numbering("A",n)
     [#metadata(a)<zuel-econ-appendix>]
-    named(if t==[]{[附录 #a]}else{[附录 #a　#t]})
+    tagged-h(old,named(if t==[]{[附录 #a]}else{[附录 #a　#t]}))
   }
   if "appendix" in slots{
     let xs=nodes(slots.appendix)
@@ -209,7 +215,7 @@
       if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
       xs=(xs.at(first),)+prefix+xs.slice(first+1)
     }
-    for x in xs{if is-root(x){n+=1;ap(n,x.body)}else{x}}
+    for x in xs{if is-root(x){n+=1;ap(n,x.body,old:x)}else{x}}
   }
   if not blind and "acknowledgements" in slots{
     new();named([致谢]);set text(font:zh-fangsong);slots.acknowledgements

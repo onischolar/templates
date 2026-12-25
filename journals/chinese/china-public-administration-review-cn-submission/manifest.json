@@ -1,0 +1,18 @@
+{
+ "id":"china-public-administration-review-cn-submission",
+ "name":{"zh":"公共管理评论投稿论文","en":"China Public Administration Review Submission"},
+ "description":{"zh":"适用于《公共管理评论》中文学术论文投稿，支持稿件信息、匿名正文、英文信息及审稿人推荐分件导出。","en":"For China Public Administration Review submissions, with separate manuscript-information, anonymous text, English summary and reviewer-recommendation parts."},
+ "class":"article","category":"journal","lang":"zh-CN","requires":"0.18.4",
+ "citationStyle":"https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E8%AF%84%E8%AE%BA/%E5%85%AC%E5%85%B1%E7%AE%A1%E7%90%86%E8%AF%84%E8%AE%BA.csl",
+ "reference":{"label":"《公共管理评论》2024-02-19官方投稿指南及2026年第2期正式原刊","url":"https://gogl.cbpt.cnki.net/portal/journal/portal/client/news/gogl_0a96be87-490b-49ff-90aa-bee7b5d1b2cc"},
+ "params":{
+ "submission_part":{"type":"string","label":{"zh":"导出内容","en":"Export part"},"options":["all","info","manuscript","english","reviewers"],"optionLabels":{"all":{"zh":"完整校稿","en":"Complete draft"},"info":{"zh":"稿件信息","en":"Manuscript information"},"manuscript":{"zh":"匿名正文","en":"Anonymous manuscript"},"english":{"zh":"英文信息","en":"English information"},"reviewers":{"zh":"审稿人推荐","en":"Reviewer recommendations"}},"default":"all","setup":true,"description":"正式投稿时按要求分别导出四个文件；匿名正文不显示身份信息。"},
+ "funding":{"type":"string","label":{"zh":"资助信息","en":"Funding"},"description":"填写项目名称与编号。"},
+ "author_bio":{"type":"string","label":{"zh":"作者简介","en":"Author biography"},"description":"填写各位作者的职称、学历及工作单位。"},
+ "contact":{"type":"string","label":{"zh":"通讯信息","en":"Contact information"},"description":"填写通讯作者通信地址、电话和邮箱。"},
+ "recommended_reviewers":{"type":"string","label":{"zh":"推荐审稿人","en":"Recommended reviewers"},"description":"至少3位；每行填写姓名、职称、单位和电子邮箱，遵循学术回避。"},
+ "excluded_reviewers":{"type":"string","label":{"zh":"回避审稿人","en":"Excluded reviewers"},"description":"至多3位；每行填写姓名、职称和单位，可留空。"}
+ },
+ "review":{"privateFields":["funding","author_bio","contact","recommended_reviewers","excluded_reviewers"],"privateSlots":["acknowledgements"]},
+ "slotOrder":["abstract","body","appendix","bibliography","abstract-en","acknowledgements"]
+}

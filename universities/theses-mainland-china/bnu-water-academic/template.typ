@@ -171,7 +171,7 @@
       chapter(calc.max(1,i),run);run=();i+=1
       pagebreak(weak:true);counter(math.equation).update(0)
       mark([第#i#[]章　#x.body])
-      heading(x.body,numbering:(..nums)=>[第#i#[]章])
+      {set heading(numbering:(..nums)=>[第#i#[]章]);x}
     } else {run.push(x)}
   }
   chapter(calc.max(1,i),run)
@@ -194,7 +194,7 @@
       if e.func()==heading and e.depth==1 and e.at("outlined",default:true){
         parte(calc.max(1,curr),run);run=();curr+=1
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
-        heading([#e.body],numbering:(..nums)=>[附录 #numbering("A",curr)])
+        {set heading(numbering:(..nums)=>[附录 #numbering("A",curr)]);e}
       }else{run.push(e)}
     }
     parte(calc.max(1,curr),run)

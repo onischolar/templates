@@ -79,6 +79,7 @@
   show figure:set block(above:6pt,below:6pt)
   show figure.where(scope:"parent"):f=>{f;place.flush()}
   set figure(gap:4pt)
+  show figure.where(kind:table):set figure(gap:6pt)
   show figure.where(kind:image):set figure(supplement:[图],numbering:"1")
   show figure.where(kind:table):set figure(supplement:[表],numbering:"1")
   show figure.where(kind:table):set figure.caption(position:top)

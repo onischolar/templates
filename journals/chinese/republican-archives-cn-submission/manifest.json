@@ -1,0 +1,89 @@
+{
+  "id": "republican-archives-cn-submission",
+  "name": {
+    "zh": "民国档案投稿论文",
+    "en": "Republican Archives Submission"
+  },
+  "description": {
+    "zh": "适用于《民国档案》史论、档案史料研究及相关学术论文投稿。",
+    "en": "For research manuscripts submitted to Republican Archives."
+  },
+  "lang": "zh-CN",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "中国第二历史档案馆《民国档案》投稿须知及注释规定",
+    "url": "https://www.shac.net.cn/mgdazz/tgxz/"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写副标题，不重复破折号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填年龄、学历、工作单位、职称；研究生填专业及研究方向。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "填写实际电话、邮箱、详细通讯地址、邮政编码。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称、批准号及批准或结项日期。"
+    },
+    "title_note": {
+      "type": "string",
+      "label": {
+        "zh": "题名说明",
+        "en": "Title note"
+      },
+      "description": "填写题名或内容的补充说明，作为首页脚注。"
+    },
+    "citation_note": {
+      "type": "string",
+      "label": {
+        "zh": "资料说明",
+        "en": "Archival source note"
+      },
+      "description": "档案号、卷号及页码等特殊来源说明可按编辑部格式填写。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "notes",
+    "acknowledgements"
+  ]
+}

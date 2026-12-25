@@ -1,0 +1,120 @@
+{
+  "id": "oilfield-chemistry-cn-submission",
+  "name": {
+    "zh": "油田化学投稿稿",
+    "en": "Oilfield Chemistry Submission"
+  },
+  "description": {
+    "zh": "适用于《油田化学》研究论文、简报及综述投稿。",
+    "en": "Research articles, short reports and reviews submitted to Oilfield Chemistry."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "四川大学《油田化学》现行投稿指南及2023年官方论文模板",
+    "url": "https://ythx.scu.edu.cn/ythx/site/menu/20131026095520001"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写省部级及以上项目正式名称和编号；无基金留空。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、职称、最高学历学校专业年份、研究方向及联系地址。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写非第一作者通讯联系人的简介、固定电话、手机及邮箱。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写《中图法》分类号。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确定的收稿日期。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revision date"
+      },
+      "description": "填写编辑部确定的修订日期。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确认的文献标志码。"
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "录用日期",
+        "en": "Acceptance date"
+      },
+      "description": "填写编辑部确定的录用日期。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "填写编辑部指定的DOI；未确定留空。"
+    },
+    "osid": {
+      "type": "string",
+      "label": {
+        "zh": "OSID",
+        "en": "OSID"
+      },
+      "description": "填写开放科学资源服务标识码；未确定留空。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

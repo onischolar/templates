@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib,oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   show:oni-academic-defaults
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -144,7 +149,7 @@
     for node in (if doc.func()==[].func(){doc.children}else{(doc,)}){
       if node.func()==heading and node.at("depth",default:1)==1{
         pagebreak(weak:true)
-        if node.body in ([绪论],[引言],[引论],[结论],[结语]){heading(node.body,numbering:none)}else{node}
+        if node.body in ([绪论],[引言],[引论],[结论],[结语]){preserve-heading(node,heading(node.body,numbering:none))}else{node}
       }else{normalize(node)}
     }
   }

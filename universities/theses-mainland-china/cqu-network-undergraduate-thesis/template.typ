@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   show:oni-academic-defaults
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -95,7 +99,7 @@
     sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:12.5pt,entry-spacing:12.5pt))
   }
   if "appendix" in slots{
-    let special(x)=if x.func()==heading{heading(x.body,level:calc.max(2,x.depth),numbering:none,outlined:false)}else{x}
+    let special(x)=if x.func()==heading{keep-label(x,heading(x.body,level:calc.max(2,x.depth),numbering:none,outlined:false))}else{x}
     sec([附录],parts(slots.appendix).map(special).join())
   }
   if not b{

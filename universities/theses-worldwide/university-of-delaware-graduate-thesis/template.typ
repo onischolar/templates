@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -36,7 +39,7 @@
  show heading.where(level:5):set align(left)
  let single(c)={set par(justify:false,leading:1.8pt,spacing:1.8pt,first-line-indent:0pt);c}
  let ctl(c)=block(width:100%,above:0pt,below:0pt,align(center,single(c)))
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
+ let head(c,listed:true,target:none)=labeled(heading(c,level:1,numbering:none,outlined:listed,bookmarked:true),target:target)
  let decimal=m("heading-style",d:"decimal")=="decimal"
  let major(c,listed:true)={v(72pt,weak:false);head(c,listed:listed)}
  let folio(style)=context align(center,move(dx:-18pt,box(counter(page).display(style))))
@@ -166,7 +169,7 @@
    if top(x){
      ch+=1;flip();chapter-id.update(ch);reset()
      v(72pt,weak:false);ctl([Chapter #ch]);v(15.6pt,weak:false)
-     {show heading:set block(above:0pt,below:15.6pt,sticky:true);head(upper(x.body))}
+     {show heading:set block(above:0pt,below:15.6pt,sticky:true);head(upper(x.body),target:x.at("label",default:none))}
      if decimal {counter(heading).update((ch,))}
    }else{
      let n=calc.max(1,ch)
@@ -194,7 +197,7 @@
      if top(x){
        n+=1;flip();appendix-id.update(n);reset()
        v(72pt,weak:false);ctl(if count>1{[Appendix #numbering("A",n)]}else{[Appendix]});v(15.6pt,weak:false)
-       {show heading:set block(above:0pt,below:15.6pt,sticky:true);head(upper(x.body))}
+       {show heading:set block(above:0pt,below:15.6pt,sticky:true);head(upper(x.body),target:x.at("label",default:none))}
        if n==1{
          let a=n
          set figure(numbering:k=>numbering("A.1",a,k))

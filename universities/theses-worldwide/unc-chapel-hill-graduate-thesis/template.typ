@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  show: oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a==none{d}else{a}}
  let s(k)={let a=slots.at(k,default:[]);if a==none{[]}else{a}}
@@ -18,7 +21,7 @@
  let flip()=pagebreak(weak:true)
  let single(c)={set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt,justify:false);c}
  let row(c)=block(width:100%,above:0pt,below:0pt,align(center,single(c)))
- let head(c,listed:true)=align(center,heading(level:1,numbering:none,outlined:listed,c))
+ let head(c,listed:true,target:none)=align(center,labeled(heading(level:1,numbering:none,outlined:listed,c),target:target))
  let part(c,k,special:false)=if s(k)!=[]{flip();if special{v(81.9pt)};head(c,listed:not special);if special{v(13.5pt)};s(k)}
  let folio(fmt)=context align(center,move(dx:(72pt - margin) / 2,box(counter(page).display(fmt))))
  set document(title:title,author:names)
@@ -98,7 +101,7 @@
  let ch=0
  for x in seq(s("body")){
   if top(x){
-   flip();v(81.9pt);ch+=1;head([CHAPTER #ch: #upper(x.body)])
+   flip();v(81.9pt);ch+=1;head([CHAPTER #ch: #upper(x.body)],target:x.at("label",default:none))
   }else{x}
  }
  if s("appendix")!=[]{
@@ -116,7 +119,7 @@
    if top(x){
     flip(); n+=1
     let tag=if total<=1{[APPENDIX]}else{[APPENDIX #n]}
-    head([#tag: #upper(x.body)]);v(13.5pt)
+    head([#tag: #upper(x.body)],target:x.at("label",default:none));v(13.5pt)
    }else{x}
   }
  }

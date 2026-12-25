@@ -1,0 +1,114 @@
+{
+  "id": "academics-cn-submission",
+  "name": {
+    "zh": "《学术界》投稿稿",
+    "en": "Academics Submission"
+  },
+  "description": {
+    "zh": "适用于《学术界》哲学社会科学研究论文投稿。",
+    "en": "Research article submissions to Academics."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "《学术界》征稿指要、引证格式（北京大学中文系图书馆收录）及2025年第8期原刊",
+    "url": "https://lib.chinese.pku.edu.cn/journal/156545"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的英文译名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "填写副题，不含破折号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助部门、项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写各作者姓名、单位、职称、学位和研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "联系人",
+        "en": "Contact person"
+      },
+      "description": "填写姓名及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写联系人通讯地址、邮编、电话、电子邮件。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部提供的实际收稿日期。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部已分配 DOI 时填写。"
+    },
+    "column": {
+      "type": "string",
+      "label": {
+        "zh": "栏目",
+        "en": "Section"
+      },
+      "description": "已确定栏目时填写，如学者专论。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

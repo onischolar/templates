@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let g(k)=str(meta.at(k,default:""))
   let blind=meta.is_blind
   let private(k)=if blind{""}else{g(k)}
@@ -272,9 +277,9 @@
     for it in appendix{
       if it.func()==heading and it.depth==1{
         ix+=1;new();app.update(ix);reset();counter(heading).update((ix,))
-        heading([附录 #numbering("A",ix)　#it.body],numbering:none)
+        preserve-heading(it,heading([附录 #numbering("A",ix)　#it.body],numbering:none))
       }else if it.func()==heading{
-        heading(it.body,level:it.depth,numbering:(..ns)=>numbering("A.1",..ns.pos()))
+        preserve-heading(it,heading(it.body,level:it.depth,numbering:(..ns)=>numbering("A.1",..ns.pos())))
       }else{it}
     }
   }
@@ -289,7 +294,7 @@
         while track.len() < d{track.push(0)}
         track=track.slice(0,d);track.at(d - 1)=track.at(d - 1) + 1
         let marker=numbering(if d==1{"1."}else{"1.1"},..track)
-        heading([#marker #it.body],level:d + 1,numbering:none)
+        preserve-heading(it,heading([#marker #it.body],level:d + 1,numbering:none))
       }else{it}
     }
   }

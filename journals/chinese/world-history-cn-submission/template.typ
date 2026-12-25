@@ -1,6 +1,8 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
+  let emit-auto = other-style and slots.bib_entries.len()>0
   show: oni-academic-defaults
   show: oni-figures
   let p(k)=meta.at(k,default:"")
@@ -32,7 +34,10 @@
     pagebreak()
   }
   set footnote(numbering:n=>context{
-    let notes=query(footnote).filter(f=>f.location().page()==here().page())
+    let all-notes = query(footnote)
+    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
+    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
+    let notes = all-notes.filter(f => f.location().page() == anchor-page)
     let start=if notes.len()>0{counter(footnote).at(notes.first().location()).first()}else{n}
     numbering("①",calc.max(1,n - start + 1))
   })
@@ -73,7 +78,7 @@
   if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
   if has(p("statement")){row([#strong[声明：]#p("statement")])}
   let manual=slots.at("bib_manual",default:none)
-  if manual!=none and manual!=[]{footnote(manual)}
+  if emit-auto{parbreak();slots.at("bibliography",default:none)}else if manual not in (none,[],[ ]){footnote(manual)}
   {
     set text(font:latin-serif,lang:"en")
     if has(p("title_en")){row(p("title_en"),font:latin-serif,size:14pt,weight:"bold",pos:center,above:10pt,sticky:true)}

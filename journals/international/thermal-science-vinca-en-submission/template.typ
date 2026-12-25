@@ -25,7 +25,7 @@
   let email(s)=link("mailto:"+s,s.replace(regex("[@._+-]"),m=>m.text+str(sym.zws)))
   let n=11pt
   let lead=5pt
-  let font=latin-serif.at(1)
+  let font=latin-serif
   let row(body)=text(font:font,size:n,top-edge:n,bottom-edge:0pt,body)
   set document(title:meta.title,author:aa.map(name))
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:center+bottom,

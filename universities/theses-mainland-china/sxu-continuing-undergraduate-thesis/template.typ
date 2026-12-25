@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let p(k)=if b{""}else{g(k)}
@@ -24,9 +30,9 @@
     ..xs.map(((k,v))=>(text(k,font:s,size:16pt),
       block(width:100%,inset:(bottom:2pt),stroke:(bottom:.5pt),text(v,size:16pt,font:s)))).flatten())))
   let fol(form,shift:0pt,down:0pt)=context align(center,move(dx:shift,dy:down,text(counter(page).display(form),font:latin-serif,size:10.5pt)))
-  let section(t,above:0pt,below:15.75pt)={
+  let section(t,above:0pt,below:15.75pt,original:none)={
     show heading:it=>block(width:100%,sticky:true,inset:(top:above),below:below,cent(it.body,n:15pt,f:hei,w:"bold"))
-    heading(t,numbering:none,outlined:true)
+    let h=heading(t,numbering:none,outlined:true);if original==none{h}else{labelled-heading(original,h)}
   }
   let abtag(c)=heading(c,numbering:none,outlined:true)
   let abstract-row(t,txt,f:zh-kai)=block({
@@ -151,9 +157,7 @@
         let prefix=if idx==first{xs.slice(0,idx)}else{()}
         if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
         let label=if roots.len()==1{[附录　#x.body]}else{[附录 #numbering("A",n)　#x.body]}
-        let t=section(label)
-        let lab=x.at("label",default:none)
-        if lab==none{t}else{[#t#lab]};prefix.join()
+        section(label,original:x);prefix.join()
       }else{x}
     }
   }

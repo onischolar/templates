@@ -1,0 +1,106 @@
+{
+  "id": "journal-of-hebei-agricultural-university-cn-submission",
+  "requires": "0.18.4",
+  "name": {
+    "zh": "《河北农业大学学报》投稿稿",
+    "en": "Journal of Hebei Agricultural University Submission"
+  },
+  "description": {
+    "zh": "适用于《河北农业大学学报》的农业科学研究论文、研究简报及综述投稿。",
+    "en": "Research articles, short communications and reviews for Journal of Hebei Agricultural University."
+  },
+  "lang": "zh-CN",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "url": "https://opaj.napstic.cn/periodicalArticle/0120260900903015",
+    "label": "2026年第3期编辑部《征稿简则》公开著录，2025年第5期全文公开转载与近期原刊著录"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名对应的英文译名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者姓名、出生年、性别或民族、籍贯、学位、职称、研究方向及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、简介及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写详细通信地址、邮政编码、电话号码与电子邮箱。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部实际收稿日期。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "如 TP273。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写稿件实际文献标志码。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

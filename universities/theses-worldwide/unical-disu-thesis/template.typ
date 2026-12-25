@@ -16,7 +16,7 @@
   let signatures=p("signature_lines",d:true)
   let pnrr=phd and has(p("pnrr_decree"))
   set document(title:meta.title,author:authors)
-  set text(font:latin-serif,size:12pt,lang:if en{"en"}else{"it"},top-edge:1em,bottom-edge:0pt)
+  set text(font:if phd{latin-serif}else{("Goudy Old Style",)+latin-serif},size:12pt,lang:if en{"en"}else{"it"},top-edge:1em,bottom-edge:0pt)
   set page(paper:"a4",margin:if phd{20mm}else{25mm},numbering:none,header:none,footer:none)
   set par(leading:6pt,spacing:6pt,first-line-indent:0pt,justify:false)
   let c(b,size:12pt,weight:"regular")=block(width:100%,align(center,text(size:size,weight:weight,b)))
@@ -90,7 +90,7 @@
     if output!="cover" or not phd{
       pagebreak(weak:true)
       set page(margin:(left:30mm,right:25mm,top:25mm,bottom:25mm),numbering:none)
-      set text(size:12pt)
+      set text(font:latin-serif,size:12pt)
       set par(justify:true,leading:6pt,spacing:6pt,first-line-indent:10mm)
       set heading(numbering:"1.1")
       show heading:set text(size:12pt,weight:"bold")

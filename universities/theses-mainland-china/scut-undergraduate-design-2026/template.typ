@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   let g(k, default: "") = meta.at(k, default: default)
   let review = meta.is_blind
   let full = [华南理工大学学士学位论文]
@@ -193,7 +197,7 @@
       }
     }
   }
-  let body-section(c,b) = {pagebreak(weak:true);tick(c);v(9pt);heading(c,numbering:none);b}
+  let body-section(c,b,source:none) = {pagebreak(weak:true);tick(c);v(9pt);keep-label(source,heading(c,numbering:none));b}
   let layout(doc, app:false) = {
     let humanity=g("humanities")==true and not app
     let items=if doc.func()==[].func(){doc.children}else{(doc,)}
@@ -227,7 +231,7 @@
         let concluding=not app and plain(x.body)=="结论"
         if not concluding {i+=1}
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
-        body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[])
+        body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[],source:x)
       } else {run.push(x)}
     }
     put(run,calc.max(1,i))

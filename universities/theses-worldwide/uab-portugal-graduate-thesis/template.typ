@@ -14,7 +14,7 @@
   let fs=12pt
   let lead=fs * .725
   let single=fs * .15
-  let font=if font-choice=="sans12"{latin-sans}else{latin-serif}
+  let font=if font-choice=="sans12"{("Arial",)+latin-sans}else{latin-serif}
   let next()=pagebreak(weak:true)
   let phase=state("uab-phase",0)
   let marker=metadata("uab-blank")

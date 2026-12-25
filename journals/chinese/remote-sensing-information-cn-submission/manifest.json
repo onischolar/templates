@@ -1,0 +1,115 @@
+{
+  "id": "remote-sensing-information-cn-submission",
+  "name": {
+    "zh": "《遥感信息》投稿稿",
+    "en": "Remote Sensing Information Submission"
+  },
+  "description": {
+    "zh": "适用于《遥感信息》的遥感、地理信息及相关地球科学研究和综述论文投稿。",
+    "en": "Research and review manuscripts for Remote Sensing Information."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "编辑部现行投稿须知及官方《遥感信息》论文模板（2022年修订）",
+    "url": "https://ygxx.cbpt.cnki.net/EditorAN/PromptPageInfo.aspx?c=3&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的对应英文译名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用的分类号，可多选。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写实际文献标志码。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写实际收稿日期。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revised date"
+      },
+      "description": "填写实际修回日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写研究基金名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者姓名、性别、出生年、职称、学位、研究方向及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、职称、研究方向及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact details"
+      },
+      "description": "填写实际通信信息。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received",
+      "revised",
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

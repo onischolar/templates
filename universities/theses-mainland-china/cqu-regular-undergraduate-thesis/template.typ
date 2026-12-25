@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   show:oni-academic-defaults
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -149,8 +152,8 @@
     let xs=items(slots.appendix);let st=starts(xs)
     if st.len()==0{sec([附录 A],render(xs,1,ap:true))}
     else{for (i,j) in st.enumerate(){
-      let sub(x)=if chap(x){heading([附录#numbering("A",i+1)：#x.body],numbering:none)}
-        else if x.func()==heading{heading(x.body,level:x.depth,outlined:false,numbering:none)}else{x}
+      let sub(x)=if chap(x){labeled(heading([附录#numbering("A",i+1)：#x.body],numbering:none),target:x.at("label",default:none))}
+        else if x.func()==heading{labeled(heading(x.body,level:x.depth,outlined:false,numbering:none),target:x.at("label",default:none))}else{x}
       let a=xs.slice(j,st.at(i+1,default:xs.len()))
       let prefix=if i==0 and j>0{xs.slice(0,j)}else{()}
       let anchor=prefix.last(default:none)

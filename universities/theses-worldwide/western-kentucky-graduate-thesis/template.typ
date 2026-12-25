@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -35,7 +38,7 @@
  show heading.where(level:1):set align(center)
  show heading.where(level:2):set text(weight:"regular")
  show heading.where(level:3):set text(style:"italic")
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed)
+ let head(c,listed:true,target:none)=labeled(heading(c,level:1,numbering:none,outlined:listed),target:target)
  let flush(c,leading:1.8pt)={
    set par(first-line-indent:0pt,leading:leading,spacing:leading,justify:false)
    c
@@ -212,7 +215,7 @@
      let tag=[APPENDIX #numbering("A",i+1)]
      let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
      if anchor {c.first()}
-     head(if h==none{tag}else{[#tag#linebreak()#h.body]})
+     head(if h==none{tag}else{[#tag#linebreak()#h.body]},target:if h==none{none}else{h.at("label",default:none)})
      (if anchor {c.slice(1)}else{c}).join()
    }
  }

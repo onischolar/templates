@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  show:oni-academic-defaults
  let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
  let s(k)={let x=slots.at(k,default:[]);if x==none{[]}else{x}}
@@ -73,7 +76,7 @@
   if p in (1,2){move(dy:-16.5pt,row(counter(page).display(if p==1{"i"}else{"1"})))}
  })
  set heading(numbering:none)
- let head(t,level:1,outline:true,mark:[])=heading(level:level,outlined:outline,supplement:mark,numbering:none,t)
+ let head(t,level:1,outline:true,mark:[],target:none)=labeled(heading(level:level,outlined:outline,supplement:mark,numbering:none,t),target:target)
  show heading: e=>{
   let tag=e.supplement
   let mark=tag!=[] and tag!=none and tag!=auto
@@ -235,7 +238,7 @@
    let t=plain(x.body).replace(regex("^\\s+|\\s+$"),"")
    let explicit=t.match(regex("^(?:[0-9]+|[IVXLCDM]+)\\.\\s+")) 
    let body=if explicit==none{x.body}else{text(t.slice(explicit.end))}
-   head(body,mark:text(numbering(style,n)))
+   head(body,mark:text(numbering(style,n)),target:x.at("label",default:none))
   }else if k > 1{
    let d=calc.min(7,k)
    idx.at(d - 2)+=1
@@ -243,7 +246,7 @@
    let tag=if nc{text(((str(calc.max(1,n)),)+idx.slice(0,d - 1).map(str)).join("."))}else{[]}
    let div=plain(x.body).replace(regex("^\\s+|\\s+$"),"")
    let repeated=div.match(regex("^[0-9]+(?:\\.[0-9]+)+\\.?\\s+"))
-   head(if repeated==none{x.body}else{text(div.slice(repeated.end))},level:d,mark:tag,outline:d<=3)
+   head(if repeated==none{x.body}else{text(div.slice(repeated.end))},level:d,mark:tag,outline:d<=3,target:x.at("label",default:none))
   }else{
    if has(x){first=false}
    x
@@ -254,12 +257,12 @@
   let starts=items.enumerate().filter(((_,x))=>lev(x)==1).map(((i,_))=>i)
   let groups=()
   let anchor-at(i)=if i > 0 and items.at(i - 1).func()==(context {}).func(){items.at(i - 1)}else{none}
-  if starts.len()==0{groups.push(([],items.join(),none))}else{for (i,j) in starts.enumerate(){
+  if starts.len()==0{groups.push(([],items.join(),none,none))}else{for (i,j) in starts.enumerate(){
     let anchor=anchor-at(j)
     let stop=starts.at(i+1,default:items.len())
     let end=if i + 1 < starts.len() and anchor-at(stop)!=none{stop - 1}else{stop}
     let prefix=if i==0{items.slice(0,if anchor==none{j}else{j - 1})}else{()}
-    groups.push((items.at(j).body,(prefix+items.slice(j+1,end)).join(),anchor))
+    groups.push((items.at(j).body,(prefix+items.slice(j+1,end)).join(),anchor,items.at(j).at("label",default:none)))
   }}
   if groups.len() > 0{
    flip()
@@ -271,10 +274,10 @@
     counter(figure.where(kind:table)).update(0)
     counter(figure.where(kind:image)).update(0)
     if g.at(2)!=none{g.at(2)}
-    if has(g.first()){head([APPENDIX #a – #g.first()],level:2,outline:false)}
+    if has(g.first()){head([APPENDIX #a – #g.first()],level:2,outline:false,target:g.at(3))}
     else{head([APPENDIX #a],level:2,outline:false)}
     for x in parts(g.at(1)){
-     if lev(x) > 0{head(x.body,level:calc.max(3,lev(x)),outline:false)}else{x}
+     if lev(x) > 0{head(x.body,level:calc.max(3,lev(x)),outline:false,target:x.at("label",default:none))}else{x}
     }
    }
   }

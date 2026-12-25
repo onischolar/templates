@@ -1,0 +1,89 @@
+{
+  "id": "journal-of-optoelectronics-laser-cn-submission",
+  "name": {
+    "zh": "光电子·激光投稿稿",
+    "en": "Journal of Optoelectronics & Laser Submission"
+  },
+  "description": {
+    "zh": "适用于《光电子·激光》的学术研究论文和研究快报投稿稿。",
+    "en": "Research articles and short communications for the Journal of Optoelectronics·Laser."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B%E7%90%86%E8%AE%BA%E4%B8%8E%E5%AE%9E%E8%B7%B5/%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B%E7%90%86%E8%AE%BA%E4%B8%8E%E5%AE%9E%E8%B7%B5.csl",
+  "reference": {
+    "label": "天津理工大学编辑部2022投稿模板公告、2026第37卷第10期正式原刊及编辑部投稿须知",
+    "url": "https://xkbjb.tjut.edu.cn/info/1059/1503.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名一致的英文题名。",
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用中图分类号。"
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写适用标志码。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金项目名称及批准号。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通信作者姓名、出生年、性别、籍贯、职称、学历、研究方向及邮箱。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "corresponding_bio",
+      "received_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

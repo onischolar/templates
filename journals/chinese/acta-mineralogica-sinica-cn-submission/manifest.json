@@ -1,0 +1,88 @@
+{
+  "id": "acta-mineralogica-sinica-cn-submission",
+  "name": {
+    "zh": "矿物学报投稿稿",
+    "en": "Acta Mineralogica Sinica Submission"
+  },
+  "description": {
+    "zh": "适用于《矿物学报》矿物学研究论文、综述等投稿。",
+    "en": "Research articles and reviews submitted to Acta Mineralogica Sinica."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "中国科学院地球化学研究所《矿物学报》官方征稿简则及附录参考文献格式（2017）",
+    "url": "https://www.gyig.ac.cn/xscbw/xsqk/201710/W020171027384342703986.pdf"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目正式名称及编号，与英文基金对应。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、性别、出生年、学位、职称、研究专业及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及电子邮箱。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写《中图法》分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确定的文献标识码。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的日期。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

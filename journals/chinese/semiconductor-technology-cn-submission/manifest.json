@@ -1,0 +1,143 @@
+{
+  "id": "semiconductor-technology-cn-submission",
+  "name": {
+    "zh": "《半导体技术》投稿稿",
+    "en": "Semiconductor Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《半导体技术》的材料、器件、工艺和集成电路等研究与综述论文投稿。",
+    "en": "Research and review manuscripts for Semiconductor Technology."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "编辑部公开论文模板（附件2024年3月修订）及主办院现行2023年投稿指南",
+    "url": "https://bdtj.cbpt.cnki.net/EditorE2N/PromptPageInfo.aspx?c=3&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的对应英文译名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用的分类号，可多选。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写实际文献标志码。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写实际收稿日期。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revised date"
+      },
+      "description": "填写实际修回日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写研究基金名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者姓名、出生年、性别、籍贯、学历、职称与研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、学位、职称、研究方向及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact details"
+      },
+      "description": "填写作者实际通信地址、邮编、固定和移动电话及邮箱。"
+    },
+    "eeacc": {
+      "type": "string",
+      "label": {
+        "zh": "EEACC分类号",
+        "en": "EEACC code"
+      },
+      "description": "填写国际电子技术分类号。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部提供时填写实际文章编号。"
+    },
+    "advisor_bio": {
+      "type": "string",
+      "label": {
+        "zh": "导师简介",
+        "en": "Supervisor biography"
+      },
+      "description": "第一作者为在校学生时填写导师实际简介。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "author-photo-1"
+  ],
+  "review": {
+    "privateFields": [
+      "received",
+      "revised",
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact",
+      "article_number",
+      "advisor_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-photo-1"
+    ]
+  }
+}

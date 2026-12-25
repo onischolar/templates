@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   show:oni-academic-defaults
 
   // Put the lower rule on the header row so it repeats with the header.
@@ -140,7 +145,7 @@
     show figure.where(kind:table):set figure(numbering:n=>numbering("A.1",1,n))
     let items=parts(slots.appendix)
     let subsection(x)=if x.func()==heading{
-      heading(x.body,level:calc.max(2,x.depth+1),outlined:false,numbering:none)
+      preserve-heading(x,heading(x.body,level:calc.max(2,x.depth+1),outlined:false,numbering:none))
     }else{x}
     section([附录],items.map(subsection).join())
   }

@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors.map(a=>a.name)}
@@ -275,8 +279,8 @@
     for x in rows{
       if x.func()==heading and x.depth==1{
         new()
-        if x.body==[索引]{title([索　引])}
-        else{i+=1;[#metadata(none)<gxu-app-mark>];title([附录 #numbering("A",i) #x.body])}
+        if x.body==[索引]{keep-label(x,title([索　引]))}
+        else{i+=1;[#metadata(none)<gxu-app-mark>];keep-label(x,title([附录 #numbering("A",i) #x.body]))}
       }else{x}
     }
   }

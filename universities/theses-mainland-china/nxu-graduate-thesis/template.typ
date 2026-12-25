@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let p(k)=if blind{""}else{g(k)}
@@ -252,7 +258,7 @@
         new();let n=numbering("A",v + 1)
         let intro=if v==0{s.slice(0,k)}else{()}
 
-        sec([附录 #n#h(1em)#s.at(k).body])
+        tagged-h(s.at(k),sec([附录 #n#h(1em)#s.at(k).body]))
         counter(heading).update((v + 1,0))
         set heading(numbering:(..z)=>numbering("A.1",..z.pos()))
         group(intro+s.slice(k + 1,i.at(v + 1,default:s.len())),n)

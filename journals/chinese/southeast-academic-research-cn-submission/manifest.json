@@ -1,0 +1,90 @@
+{
+  "id": "southeast-academic-research-cn-submission",
+  "name": {
+    "zh": "东南学术投稿稿",
+    "en": "Southeast Academic Research Submission"
+  },
+  "description": {
+    "zh": "适用于《东南学术》哲学社会科学研究论文投稿稿。",
+    "en": "Chinese-language humanities and social science manuscript submissions to Southeast Academic Research."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E8%91%97%E8%80%85%E2%80%94%E5%87%BA%E7%89%88%E5%B9%B4%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E8%91%97%E8%80%85%E2%80%94%E5%87%BA%E7%89%88%E5%B9%B4%EF%BC%89.csl",
+  "reference": {
+    "label": "编辑部2021-01-11现行线上投稿须知及2026年第6期合作期刊信息",
+    "url": "https://dnxsh.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写准确完整的英文题名。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者学位、职称、研究方向及其他必要学术信息。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写课题或基金名称和项目编号。"
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Contact telephone"
+      },
+      "description": "填写负责稿件沟通的电话。"
+    },
+    "contact_email": {
+      "type": "string",
+      "label": {
+        "zh": "联系邮箱",
+        "en": "Contact email"
+      },
+      "description": "填写负责稿件沟通的电子邮箱。"
+    },
+    "postal_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写通信地址及邮政编码。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact_phone",
+      "contact_email",
+      "postal_contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

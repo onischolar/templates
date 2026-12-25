@@ -1,0 +1,73 @@
+{
+  "id": "world-socialism-studies-cn-submission",
+  "name": {
+    "zh": "世界社会主义研究投稿论文",
+    "en": "World Socialism Studies Submission"
+  },
+  "description": {
+    "zh": "适用于《世界社会主义研究》的理论研究论文投稿。",
+    "en": "For research article submissions to World Socialism Studies."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E9%A9%AC%E5%85%8B%E6%80%9D%E4%B8%BB%E4%B9%89%E7%A0%94%E7%A9%B6/%E9%A9%AC%E5%85%8B%E6%80%9D%E4%B8%BB%E4%B9%89%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "《世界社会主义研究》编辑部2026年选题参考与投稿须知（官方公众号转载）",
+    "url": "https://www.eshukan.net/topic/detail/130815"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填实际副标题，不重复破折号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填项目类别、名称和批准号，篇名后加星号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "本刊作者不超过两位；填单位、职称和研究方向。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "填邮寄地址、电话和电子邮箱。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "notes",
+    "abstract-en",
+    "acknowledgements"
+  ],
+  "class": "article"
+}

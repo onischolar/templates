@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta: (:), slots: (:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
  show:oni-academic-defaults
  let get(k,default:"")=meta.at(k,default:default)
  let has(k)=slots.at(k,default:none) not in (none,[],[ ],"")
@@ -53,7 +54,7 @@
   let replacement=corrected.find(v=>v.first()==number)
   block(breakable:true,inset:(bottom:12pt),{
    if replacement!=none and mark!=none and mark.value.links.len()==1{
-    show link:l=>if repr(l.dest).starts-with("<oni-ref-"){note-format(replacement.last())}else{l}
+    show link:l=>if not other-style and (repr(l.dest).starts-with("<oni-ref-")) {note-format(replacement.last())}else{l}
     e
    }else{e}
   })
@@ -105,6 +106,10 @@
  slots.at("body",default:[])
  if has("appendix"){heading(numbering:none)[附录];slots.appendix}
  if has("long-abstract"){heading(numbering:none)[内容提要（长版）];slots.at("long-abstract")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
  if named{
   if has("acknowledgements"){field([致谢：],slots.acknowledgements)}
   if get("author_info") not in ("",none){field([作者简介：],get("author_info"))}

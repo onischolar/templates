@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   let level=if meta.at("degree",default:"academic")=="doctoral"{"博士"}else{"硕士"}
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -138,7 +141,7 @@
         counter(math.equation).update(0)
         if appendix{
           if k==0 and intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
-          mark([附录 #numbering("A",n) #h.body]);heading([附录 #numbering("A",n) #h.body],numbering:none)
+          mark([附录 #numbering("A",n) #h.body]);labeled(heading([附录 #numbering("A",n) #h.body],numbering:none),target:h.at("label",default:none))
         }else{mark(h.body);h}
         let tail=xs.slice(i+1,main.at(k+1,default:xs.len()))
         unit(if appendix and k==0{intro+tail}else{tail},n)

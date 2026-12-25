@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
  show:oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a==none{d}else{a}}
  let s(k)={let a=slots.at(k,default:[]);if a==none{[]}else{a}}
@@ -222,13 +226,13 @@
    chapter.update(i)
    if per-chapter{reset()}
    sub=(0,0,0,0,0)
-   head(x.body)
+   keep-label(x,head(x.body))
   }else if k>1{
    let level=calc.min(k,6)
    sub.at(level - 2)+=1
    for j in range(level - 1,5){sub.at(j)=0}
    let number=((i,)+sub.slice(0,level - 1)).map(str).join(".")
-   head([#number #x.body],level:level)
+   keep-label(x,head([#number #x.body],level:level))
   }else{if has(x){first=false};x}
  }
  if has(s("bibliography")) or slots.at("bib_entries",default:()).len()>0{
@@ -248,11 +252,11 @@
     let carry=if last!=none and acc.at(last).func()==(context []).func(){acc.at(last)}else{none}
     if carry!=none{let removed=acc.remove(last)}
     if ttl!=none{groups.push((ttl,acc,mark));acc=()}
-    ttl=x.body;mark=carry
+    ttl=x;mark=carry
    }else{acc.push(x)}
   }
-  if ttl!=none or acc.any(has){groups.push((if ttl==none{[]}else{ttl},acc,mark))}
-  if has(disclosure){groups.push(([Generative AI Disclosure],parts(disclosure),none))}
+  if ttl!=none or acc.any(has){groups.push((ttl,acc,mark))}
+  if has(disclosure){groups.push((heading([Generative AI Disclosure]),parts(disclosure),none))}
   if groups.len()>1{flip();head([Appendices])}
   for (j,g) in groups.enumerate(){
    flip()
@@ -261,13 +265,14 @@
    chapter.update(0)
    if per-chapter{reset()}
       let pre=if groups.len()==1{[Appendix]}else{[Appendix #a]}
-   let t=if groups.len()==1{pre}else if has(g.first()){[#pre: #g.first()]}else{pre}
+   let topic=if g.first()==none{[]}else{g.first().body}
+    let t=if groups.len()==1{pre}else if has(topic){[#pre: #topic]}else{pre}
    [#metadata(t)<uic-appendix>]
    let ap-level=if groups.len()>1{2}else{1}
    g.at(2)
-   head(t,level:ap-level)
-   if groups.len()==1 and has(g.first()){head(g.first(),level:2,outline:false)}
-   for x in g.at(1){if lev(x)>0{head(x.body,level:calc.max(ap-level+1,lev(x)))}else{x}}
+   if groups.len()>1 or not has(topic){keep-label(g.first(),head(t,level:ap-level))}else{head(t,level:ap-level)}
+    if groups.len()==1 and has(topic){keep-label(g.first(),head(topic,level:2,outline:false))}
+   for x in g.at(1){if lev(x)>0{keep-label(x,head(x.body,level:calc.max(ap-level+1,lev(x))))}else{x}}
   }
   }
  }

@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%8E%A2%E7%B4%A2%E4%B8%8E%E4%BA%89%E9%B8%A3/%E6%8E%A2%E7%B4%A2%E4%B8%8E%E4%BA%89%E9%B8%A3.csl")
   show:oni-academic-defaults
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
@@ -89,7 +90,7 @@
   }
   context{
     let ns=query(<tsyzm-note>)
-    let manual=(slots.at("bib_manual", default: none))
+    let manual=if other-style {none} else {slots.at("bib_manual", default: none)}
     if ns.len()>0 or has(manual){
       block(width:100%,sticky:true,above:12pt,below:6pt,text(font:sans,size:9pt,weight:"bold")[注释：])
       set text(font:zh-kai,size:8pt,top-edge:8pt,bottom-edge:0pt)
@@ -109,7 +110,7 @@
           let members=if grp==none{(n,)}else{grp.ids.map(i=>ns.find(m=>m.value.first()==i))}
           used+=members.map(m=>m.value.first())
           let all-targets=members.map(m=>targets(m.value.last())).flatten().dedup()
-          let first=all-targets.filter(t=>t not in seen)
+          let first=if other-style {()} else {all-targets.filter(t=>t not in seen)}
           seen+=first
           par([
             #for m in members{[#metadata(none)#ank(m.value.first())]}
@@ -123,6 +124,10 @@
       if has(manual){manual}
       })
     }
+  }
+  if other-style and (slots.bib_entries.len()>0 or slots.at("bib_manual",default:none) not in (none,[],[ ])) {
+    parbreak()
+    slots.at("bibliography", default: none)
   }
   if aa.len()>0{
     let mail=if has(g("contact_email")){g("contact_email")}else{aa.map(a=>a.at("email",default:"")).filter(has).dedup().join("；")}

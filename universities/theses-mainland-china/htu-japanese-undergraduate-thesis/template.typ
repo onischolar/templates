@@ -1,15 +1,16 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  show regex("[\\p{Latin}\\p{Nd}][\\p{Latin}\\p{Nd}\\p{M}]*"): set text(font:latin-serif)
   show:oni-academic-defaults
   let signed=not meta.is_blind
   let names=if signed {meta.authors.map(a=>a.name)} else {()}
   let get(k)=meta.at(k,default:"")
   let priv(k)=if signed {get(k)} else {""}
   let skip()=pagebreak(weak:true)
-  let face=zh-serif+latin-serif
+  let face=("MS Mincho",)+zh-serif+latin-serif
   // Fixed Chinese front matter retains the Chinese faces in the shared stack.
-  let cn-face=face.filter(f=>f not in cjk-faces.ja.serif)
+  let cn-face=(zh-serif+latin-serif).filter(f=>f not in cjk-faces.ja.serif)
   let cn-sans=zh-sans.filter(f=>f not in cjk-faces.ja.sans)
   let m=(x:90pt,top:96pt,bottom:53pt)
   let centered(t,z:16pt,f:face)=align(center,text(font:f,size:z,weight:"bold",t))

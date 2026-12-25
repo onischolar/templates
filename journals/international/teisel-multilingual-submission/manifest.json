@@ -1,0 +1,248 @@
+{
+  "id": "teisel-multilingual-submission",
+  "name": {
+    "zh": "TEISEL 多语种期刊投稿",
+    "en": "TEISEL Multilingual Article Submission"
+  },
+  "description": {
+    "zh": "适用于《Tecnologías para la investigación en segundas lenguas》（TEISEL）西班牙语、加泰罗尼亚语、英语及其他语言的投稿稿件。",
+    "en": "Submission manuscript for TEISEL: Tecnologías para la investigación en segundas lenguas, in Spanish, Catalan, English or other research languages."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "es-ES",
+  "requires": "0.18.4",
+  "citationStyle": "apa-no-initials",
+  "reference": {
+    "label": "TEISEL editor’s 2027 submissions notice and University of Barcelona/Ghent institutional repository published examples (2022, 2024); current submission site inaccessible",
+    "url": "https://todoele.net/tablon-de-anuncios/peticion-de-contribuciones-teisel-tecnologias-para-la-investigacion-en-segundas"
+  },
+  "params": {
+    "output_type": {
+      "type": "string",
+      "label": {
+        "zh": "输出类型",
+        "en": "Document"
+      },
+      "description": "The anonymous article and the separate author details document are uploaded separately.",
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "author-details"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿稿件",
+          "en": "Manuscript"
+        },
+        "author-details": {
+          "zh": "作者信息页",
+          "en": "Author details"
+        }
+      },
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Contribution type"
+      },
+      "description": "Articles are reviewed anonymously; book or resource reviews may be submitted with authors.",
+      "default": "research",
+      "options": [
+        "research",
+        "resource",
+        "review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "resource": {
+          "zh": "技术资源论文",
+          "en": "Tools and resources"
+        },
+        "review": {
+          "zh": "书评或资源评论",
+          "en": "Review"
+        }
+      },
+      "setup": true
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语题名",
+        "en": "Título en español"
+      },
+      "description": "Enter the Spanish title when the manuscript is in another language."
+    },
+    "title_ca": {
+      "type": "string",
+      "label": {
+        "zh": "加泰语题名",
+        "en": "Títol en català"
+      },
+      "description": "Enter the Catalan title if supplied; the editorial team may prepare it."
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title if the manuscript is in a different language."
+    },
+    "title_study": {
+      "type": "string",
+      "label": {
+        "zh": "研究语言题名",
+        "en": "Title in studied language"
+      },
+      "description": "Enter the title in a language studied other than English, Spanish or Catalan."
+    },
+    "study_language": {
+      "type": "string",
+      "label": {
+        "zh": "研究语言",
+        "en": "Studied language"
+      },
+      "description": "Enter the name of the additional language studied, e.g. Français."
+    },
+    "study_lang_code": {
+      "type": "string",
+      "label": {
+        "zh": "研究语言代码",
+        "en": "Studied language code"
+      },
+      "description": "Select the studied language for local text typography; Auto follows the manuscript language.",
+      "default": "auto",
+      "options": [
+        "auto",
+        "fr",
+        "de",
+        "pt",
+        "it",
+        "es",
+        "ca",
+        "en",
+        "zh",
+        "ja",
+        "ko",
+        "ar",
+        "ru"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Auto"
+        },
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "pt": {
+          "zh": "葡语",
+          "en": "Portuguese"
+        },
+        "it": {
+          "zh": "意大利语",
+          "en": "Italian"
+        },
+        "es": {
+          "zh": "西语",
+          "en": "Spanish"
+        },
+        "ca": {
+          "zh": "加泰语",
+          "en": "Catalan"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "zh": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "ja": {
+          "zh": "日语",
+          "en": "Japanese"
+        },
+        "ko": {
+          "zh": "韩语",
+          "en": "Korean"
+        },
+        "ar": {
+          "zh": "阿语",
+          "en": "Arabic"
+        },
+        "ru": {
+          "zh": "俄语",
+          "en": "Russian"
+        }
+      }
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西语关键词",
+        "en": "Palabras clave"
+      },
+      "description": "Enter 3–5 Spanish keywords separated by semicolons."
+    },
+    "keywords_ca": {
+      "type": "string",
+      "label": {
+        "zh": "加泰语关键词",
+        "en": "Paraules clau"
+      },
+      "description": "Enter 3–5 Catalan keywords separated by semicolons."
+    },
+    "keywords_study": {
+      "type": "string",
+      "label": {
+        "zh": "研究语言关键词",
+        "en": "Keywords in studied language"
+      },
+      "description": "Enter 3–5 keywords in the additional studied language."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the corresponding author’s name if applicable."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "abstract-ca",
+    "abstract-study",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-note",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note"
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "chicago-notes-bibliography")
  show: oni-academic-defaults
  let a=if meta.is_blind{()}else{meta.authors}
  let ok(t)=t!=none and t!="" and t!=[]
@@ -22,7 +23,7 @@
  set footnote.entry(separator:line(length:27%,stroke:.45pt),clearance:8pt,gap:6pt,indent:0pt)
  show footnote.entry:set text(font:(latin-serif,zh-serif).flatten(),size:9pt,top-edge:9pt,bottom-edge:0pt)
  show footnote.entry:set par(leading:7pt,spacing:7pt,first-line-indent:0pt)
- show link:l=>if l.dest in targets{l.body}else{l}
+ show link:l=>if not other-style and (l.dest in targets) {l.body}else{l}
  set heading(numbering:(..p)=>numbering(("一、","（一）","1.","（1）").at(calc.min(p.pos().len()-1,3)),p.pos().last()))
  show heading:hd=>block(width:100%,sticky:true,above:13pt,below:13pt,text(font:if hd.level==1{zh-sans}else{zh-serif},size:12pt,weight:"bold",hd))
  show quote.where(block:true):q=>block(width:100%,inset:(left:24pt,right:24pt),q.body)
@@ -68,6 +69,10 @@
  }
  slots.body
  if ok(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
  let english={
   set text(font:latin-serif,lang:"en")
   if ok(f("title_en")){title(f("title_en"),16pt,zh-sans)}

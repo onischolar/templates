@@ -112,11 +112,12 @@
     row([参考文献],font:zh-strong,size:9pt,above:12pt,below:4pt,sticky:true)
     set text(font:zh-kai,size:9pt,top-edge:9pt,bottom-edge:0pt)
     let overrides=g("reference_text").split("\n").map(l=>l.split("｜")).filter(l=>l.len()==2 and has(l.last()))
-    let ordered=entries.sorted(key:e=>(if e.lang=="zh"{0}else{1},e.at("order",default:e.index)))
+    let numeric=entries.any(e=>e.label!=none)
+    let ordered=if numeric{entries}else{entries.sorted(key:e=>(if e.lang=="zh"{0}else{1},e.at("order",default:e.index)))}
     let exact=ordered.map(e=>{
       let o=overrides.find(x=>x.first()==e.key)
       if o!=none{e.insert("body",text(o.last()))}
-      e.insert("label",none)
+      if not numeric{e.insert("label",none)}
       e
     })
     if has(manual){render-bib(manual,size:9pt,leading:4.5pt)}

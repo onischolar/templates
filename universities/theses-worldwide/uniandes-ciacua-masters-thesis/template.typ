@@ -15,10 +15,10 @@
   let lead = 4.7pt
   let pitch = 15.7pt
   let next() = pagebreak(weak: true)
-  let coverline(c, size: 14pt) = block(width: 100%, above: 0pt, below: 0pt, align(center, text(font: latin-serif, size: size, weight: "bold", c)))
+  let coverline(c, size: 14pt) = block(width: 100%, above: 0pt, below: 0pt, align(center, text(font: ("Cambria",) + latin-serif, size: size, weight: "bold", c)))
   let front(c, outlined: false) = {
     show heading: h => h.body
-    block(width: 100%, above: 0pt, below: 18pt, sticky: true, align(center, text(font: latin-serif, size: 14pt, weight: "bold", fill: blue, heading(level: 1, numbering: none, outlined: outlined, upper(c)))))
+    block(width: 100%, above: 0pt, below: 18pt, sticky: true, align(center, text(font: ("Cambria",) + latin-serif, size: 14pt, weight: "bold", fill: blue, heading(level: 1, numbering: none, outlined: outlined, upper(c)))))
   }
   let logo(k, w, h) = {
     if has(k) {
@@ -29,7 +29,7 @@
     }
   }
   set document(title: meta.title, author: authors)
-  set text(font: latin-sans, size: 11pt, lang: "es", region: "CO", fill: black, top-edge: 1em, bottom-edge: 0pt)
+  set text(font: ("Calibri",) + latin-sans, size: 11pt, lang: "es", region: "CO", fill: black, top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: 0pt, justify: true, leading: lead, spacing: 10pt)
   show link: set text(fill: black)
   set page(paper: "us-letter", margin: (x: 30mm, y: 25mm), header: none, footer: none, numbering: none)
@@ -66,7 +66,7 @@
     next()
   }
   let header() = context {
-    set text(font: latin-serif, size: 9pt)
+    set text(font: ("Cambria",) + latin-serif, size: 9pt)
     set par(justify: false, leading: 1.5pt, spacing: 0pt)
     let title = field("running_title", fallback: meta.title)
     let words = title.split(" ")
@@ -86,7 +86,7 @@
     line(length: 100%, stroke: .5pt)
   }
   let foot(fmt) = context {
-    set text(font: latin-sans, size: 11pt)
+    set text(font: ("Calibri",) + latin-sans, size: 11pt)
     set par(justify: false, leading: 2pt, spacing: 0pt)
     line(length: 100%, stroke: .5pt)
     grid(columns: (1fr, auto, 1fr), align: (left+top, center+top, right+top), column-gutter: 6pt,
@@ -148,24 +148,24 @@
   show heading.where(level: 1): h => {
     next()
     block(width: 100%, above: 12pt, below: 18pt, sticky: true, {
-      set text(font: latin-serif, size: 14pt, weight: "bold", fill: blue)
+      set text(font: ("Cambria",) + latin-serif, size: 14pt, weight: "bold", fill: blue)
       set par(justify: false, leading: 4pt)
       [#num(h) #upper(h.body)]
     })
   }
   show heading.where(level: 2): h => block(width: 100%, above: 15pt, below: 6pt, sticky: true, {
-    set text(font: latin-serif, size: 13pt, weight: "bold", fill: blue2)
+    set text(font: ("Cambria",) + latin-serif, size: 13pt, weight: "bold", fill: blue2)
     set par(justify: false, leading: 4pt)
     [#num(h) #h.body]
   })
   show heading.where(level: 3): h => block(width: 100%, above: 12pt, below: 6pt, sticky: true, {
-    set text(font: latin-serif, size: 11pt, weight: "bold", fill: blue2)
+    set text(font: ("Cambria",) + latin-serif, size: 11pt, weight: "bold", fill: blue2)
     set par(justify: false, leading: 4pt)
     [#num(h) #h.body]
   })
-  show heading.where(level: 4): set text(font: latin-serif, size: 11pt, weight: "bold", fill: blue2)
+  show heading.where(level: 4): set text(font: ("Cambria",) + latin-serif, size: 11pt, weight: "bold", fill: blue2)
   show heading.where(level: 4): set block(above: 8pt, below: 6pt, sticky: true)
-  show heading.where(level: 5): set text(font: latin-serif, size: 11pt, weight: "bold")
+  show heading.where(level: 5): set text(font: ("Cambria",) + latin-serif, size: 11pt, weight: "bold")
   show heading.where(level: 5): set block(above: 8pt, below: 6pt, sticky: true)
   set figure(numbering: "1", gap: 5pt)
   show figure.where(kind: image): set figure(supplement: [Figura])
@@ -198,7 +198,7 @@
       counter(figure.where(kind: image)).update(0)
       counter(figure.where(kind: table)).update(0)
       counter(math.equation).update(0)
-      block(width: 100%, above: 12pt, below: 18pt, sticky: true, text(font: latin-serif, size: 14pt, weight: "bold", fill: blue, [#num(h). #h.body]))
+      block(width: 100%, above: 12pt, below: 18pt, sticky: true, text(font: ("Cambria",) + latin-serif, size: 14pt, weight: "bold", fill: blue, [#num(h). #h.body]))
     }
     show figure.where(kind: image): set figure(numbering: n => [#counter(heading).get().first().#n])
     show figure.where(kind: table): set figure(numbering: n => [#counter(heading).get().first().#n])

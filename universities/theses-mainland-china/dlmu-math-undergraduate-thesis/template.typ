@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let p(k)=if blind{""}else{g(k)}
@@ -157,7 +161,7 @@
         let anchor=prefix.last(default:none)
         let anchored=anchor!=none and anchor.func()==(context {}).func()
         if anchored{anchor}
-        sec([附录#n#h(1em)#xs.at(k).body])
+        keep-label(xs.at(k),sec([附录#n#h(1em)#xs.at(k).body]))
         for q in (if anchored{prefix.slice(0,-1)}else{prefix}){q}
         render(xs.slice(k + 1,ix.at(i + 1,default:xs.len())),n)
       }

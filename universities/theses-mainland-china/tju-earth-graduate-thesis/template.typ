@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   show:oni-academic-defaults
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -172,8 +176,8 @@
     if st.len()==0{sec([附录 A],render(xs,1,app:true))}
     else{
       for (i,j) in st.enumerate(){
-        let subsection(x)=if chapter(x){heading([附录 #numbering("A",i+1)　#x.body],numbering:none)}
-          else if x.func()==heading{heading(x.body,level:x.depth,outlined:false,numbering:none)}else{x}
+        let subsection(x)=if chapter(x){keep-label(x,heading([附录 #numbering("A",i+1)　#x.body],numbering:none))}
+          else if x.func()==heading{keep-label(x,heading(x.body,level:x.depth,outlined:false,numbering:none))}else{x}
         let prefix=if i==0{xs.slice(0,j)}else{()}
         let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{(prefix.pop(),)}else{()}
         let p=(anchor+(xs.at(j),)+prefix+xs.slice(j+1,st.at(i+1,default:xs.len()))).map(subsection)

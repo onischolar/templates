@@ -31,7 +31,7 @@
     #kind apresentada #if unit != "" { [à #unit da] } else { [à] } Universidade Estadual de Campinas (UNICAMP) como parte dos requisitos exigidos para a obtenção do título de #degree#if val("degree_name") != "" { [ em #val("degree_name")] }#if val("area") != "" { [ na área de #val("area")] }.
   ]
   set document(title: meta.title, author: authors)
-  set text(font: if val("family", default: "serif") == "sans" { latin-sans } else { latin-serif }, size: size, lang: "pt", region: "BR", fill: black, top-edge: 1em, bottom-edge: 0pt)
+  set text(font: if val("family", default: "serif") == "sans" { ("Arial",)+latin-sans } else { latin-serif }, size: size, lang: "pt", region: "BR", fill: black, top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 2cm, all: true), leading: leading, spacing: leading, justify: true)
   show link: set text(fill: black)
   set page(paper: "a4", margin: (left: 3cm, top: 3cm, right: 2cm, bottom: 2cm), header: none, footer: none, numbering: none)

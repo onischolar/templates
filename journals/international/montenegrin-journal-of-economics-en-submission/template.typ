@@ -13,7 +13,7 @@
   let lead=1.65pt
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:1in,header:none,footer:none)
-  set text(font:latin-sans,size:11pt,top-edge:11pt,bottom-edge:0pt,lang:"en")
+  set text(font:("Franklin Gothic Book",)+latin-sans,size:11pt,top-edge:11pt,bottom-edge:0pt,lang:"en")
   set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
   set heading(numbering:none)
   let title=get("title")

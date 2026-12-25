@@ -26,7 +26,7 @@
   let next() = pagebreak(weak: true)
   set document(title: meta.title, author: names)
   set page(paper: "a4", margin: (top: 4cm, bottom: 3.5cm, x: 3.5cm), header: none, footer: none)
-  set text(font: latin-serif, lang: "ko", region: "KR", size: 11pt, top-edge: 1em, bottom-edge: 0pt, fill: black)
+  set text(font: ("신명조",)+latin-serif, lang: "ko", region: "KR", size: 11pt, top-edge: 1em, bottom-edge: 0pt, fill: black)
   set par(leading: 11pt, spacing: 11pt, first-line-indent: (amount: 1.5em, all: true), justify: true)
   let textline(c, size: 16pt, alignment: center) = align(alignment, {
     set text(size: size)
@@ -172,7 +172,7 @@
   if "abstract-en" in slots {
     next()
     {
-      set text(lang: "en", region: "US")
+      set text(font:latin-serif,lang: "en", region: "US")
       {
         show heading.where(level: 1): set text(size: 14pt)
         align(center, heading(numbering: none, [Abstract]))

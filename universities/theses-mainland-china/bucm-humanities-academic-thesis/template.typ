@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let phd=g("doctoral")==true
@@ -71,7 +76,7 @@
     set par(first-line-indent:0pt,leading:4pt,spacing:0pt,justify:false)
     align(if l<=2{center}else{left},block(above:6pt,below:6pt,sticky:true,it))
   }
-  let sec(t,c,listed:true)={new();heading(t,numbering:none,outlined:listed);c}
+  let sec(t,c,listed:true,source:none)={new();preserve-heading(source,heading(t,numbering:none,outlined:listed));c}
   let kw(t,x,sep)=if x.len()>0{v(12pt);block({set par(first-line-indent:0pt);[#strong(t)#x.join(sep)]})}
   set page(..paper,header:none,footer:none,numbering:none)
   if "abstract" in slots{sec([摘　要],{slots.abstract;kw([关键词：],meta.keywords_list,"；")},listed:false)}
@@ -131,7 +136,7 @@
       chapter-just-started=x.depth==1
     }else if x.func()!=parbreak and x.func()!=(context []).func() and x not in ([],[ ]){chapter-just-started=false}
     if x.func()==heading and x.depth==1 and (x.body==[结语] or x.body==[结论]){
-      heading([结　语],numbering:none)
+      preserve-heading(x,heading([结　语],numbering:none))
     }else{x}
   }
   if "conclusion" in slots{sec([结　语],slots.conclusion)}
@@ -189,7 +194,7 @@
       for x in xs{
         if x.func()==heading and x.depth==1{
           i+=1
-          sec([附录 #i　#x.body],[])
+          sec([附录 #i　#x.body],[],source:x)
         }else{x}
       }
     }

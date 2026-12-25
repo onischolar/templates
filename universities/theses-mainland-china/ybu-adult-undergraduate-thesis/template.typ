@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
   let g(k)=meta.at(k,default:"")
   let has(k)=k in slots
   let people=if meta.is_blind{()}else{meta.authors.map(p=>p.name)}
@@ -146,8 +152,8 @@
     if captioned(x){
       let r=plaintext(x.body)
       let t=if r==none{""}else{r.replace(regex("\s"),"")}
-      if t=="引言"{heading([引　　言],numbering:none)}
-      else if t=="结论"{heading([结　　论],numbering:none)}
+      if t=="引言"{tagged-h(x,heading([引　　言],numbering:none))}
+      else if t=="结论"{tagged-h(x,heading([结　　论],numbering:none))}
       else{reset();x}
     }else{x}
   }

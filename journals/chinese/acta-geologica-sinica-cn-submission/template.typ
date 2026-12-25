@@ -1,6 +1,9 @@
 #import "/__oni__/bib.typ": oni-bib-default
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -59,14 +62,14 @@ if x!=""{[#super(str(i+1))#x]}}).filter(x=>x!=none)
   for x in body.at("children",default:(body,)){
     if x.func()==heading and x.body==[引言]{
       let target=x.at("label",default:none)
-      if target!=none{[#metadata(none)#target]}
+      if target!=none{ {show heading: _=>none; labeled(heading(numbering:none,outlined:false,bookmarked:false,x.body),target:target)} }
     }
     else{x}
   }
   if s("appendix")!=[]{heading(numbering:none)[附录];s("appendix")}
   if not meta.is_blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}
   let refs=slots.at("bib_entries",default:())
-  let bk(k,entries,manual:[])=if entries.len()>0 or manual!=[]{
+  let bk(k,entries,manual:[])=if entries.len()>0 or manual not in (none,[],[ ]){
     heading(numbering:none,k)
     {set text(size:10.5pt);set par(first-line-indent:0pt,hanging-indent:2em,leading:5pt,spacing:5pt);manual}
     for e in entries{
@@ -78,9 +81,16 @@ if x!=""{[#super(str(i+1))#x]}}).filter(x=>x!=none)
       })
     }
   }
-  bk([References],refs.filter(e=>e.lang=="en"))
-  let other=refs.filter(e=>e.lang!="en")
-  bk([参考文献],("zh","ja","ko","ru").map(l=>other.filter(e=>e.lang==l)).flatten() + other.filter(e=>e.lang not in ("zh","ja","ko","ru")),manual:slots.at("bib_manual", default: none))
+  let numbered=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9C%B0%E8%B4%A8%E5%AD%A6%E6%8A%A5/%E5%9C%B0%E8%B4%A8%E5%AD%A6%E6%8A%A5.csl") and refs.any(e=>e.label!=none)
+  if numbered {
+    heading(numbering:none)[参考文献]
+    {set text(size:10.5pt);set par(first-line-indent:0pt,hanging-indent:2em,leading:5pt,spacing:5pt);slots.at("bib_manual",default:none)}
+    {set text(size:10.5pt);oni-bib-default(mode:"hanging",entries:refs,leading:5pt,entry-spacing:5pt,hanging-indent:2em)}
+  }else{
+    bk([References],refs.filter(e=>e.lang=="en"))
+    let other=refs.filter(e=>e.lang!="en")
+    bk([参考文献],("zh","ja","ko","ru").map(l=>other.filter(e=>e.lang==l)).flatten() + other.filter(e=>e.lang not in ("zh","ja","ko","ru")),manual:slots.at("bib_manual", default: none))
+  }
   if s("endnotes")!=[]{heading(numbering:none)[注释];s("endnotes")}
   if g("title_en")!="" or s("abstract-en")!=[]{
     pagebreak(weak:true)

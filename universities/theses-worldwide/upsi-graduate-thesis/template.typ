@@ -11,7 +11,7 @@
   let tr(m,e)=if ms{m}else{e}
   let deg=get("degree",d:"master-research")
   let doctor=deg in ("phd","edd","psy")
-  let font=if get("font_style",d:"serif12")=="sans11"{latin-sans}else{latin-serif}
+  let font=if get("font_style",d:"serif12")=="sans11"{("Arial",)+latin-sans}else{latin-serif}
   let fs=if get("font_style",d:"serif12")=="sans11"{11pt}else{12pt}
   let single=fs*.15
   let double=fs*1.3

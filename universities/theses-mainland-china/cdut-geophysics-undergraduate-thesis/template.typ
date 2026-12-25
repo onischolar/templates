@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let master=false
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -137,7 +142,7 @@
     if l==1{block(above:20pt,below:30pt,sticky:true,cen([#label#it.body],n:size))}
     else{block(above:7pt,below:4pt,sticky:true,align(left,text([#label#it.body],font:black,size:size,weight:"bold")))}
   }
-  let title(t,listed:true)=heading(t,numbering:none,outlined:listed)
+  let title(t,listed:true,source:none)=preserve-heading(source,heading(t,numbering:none,outlined:listed))
   let toc=context{
     for e in query(heading).filter(x=>x.outlined and x.level <= 4){
       let pre=if e.numbering==none or e.body==[结论]{[]}else{[#numbering(e.numbering,..counter(heading).at(e.location()))#h(1em)]}
@@ -218,7 +223,7 @@
     let idx=0
     if not headings{new();[#metadata(none)<cdut-app>];title([附录 A]);counter(heading).update((1,))}
     for x in a{
-      if x.func()==heading and x.depth==1{idx+=1;new();[#metadata(none)<cdut-app>];title([附录 #numbering("A",idx) #x.body]);counter(heading).update((idx,))}
+      if x.func()==heading and x.depth==1{idx+=1;new();[#metadata(none)<cdut-app>];title([附录 #numbering("A",idx) #x.body],source:x);counter(heading).update((idx,))}
       else{set heading(numbering:"A.1");x}
     }
   }

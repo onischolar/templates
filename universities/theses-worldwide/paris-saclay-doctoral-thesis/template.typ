@@ -21,16 +21,16 @@
   let stripe()={
     place(top+left,rect(width:34mm,height:297mm,fill:plum,stroke:none))
     place(bottom+left,dx:10mm,dy:-16mm,
-      rotate(-90deg,reflow:true,text(font:latin-sans,size:16pt,fill:white,[THÈSE DE DOCTORAT])))
+      rotate(-90deg,reflow:true,text(font:("Open Sans",)+latin-sans,size:16pt,fill:white,[THÈSE DE DOCTORAT])))
     if named and g("nnt")!=""{
       place(bottom+left,dx:24mm,dy:-16mm,
-        rotate(-90deg,reflow:true,text(font:latin-sans,size:9pt,fill:white,[NNT : #g("nnt")])))
+        rotate(-90deg,reflow:true,text(font:("Open Sans",)+latin-sans,size:9pt,fill:white,[NNT : #g("nnt")])))
     }
   }
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:(top:15mm,bottom:15mm,left:48mm,right:12mm),
     numbering:none,header:none,footer:none,background:stripe())
-  set text(font:latin-sans,lang:"fr",region:"FR",size:11pt,top-edge:1em,bottom-edge:0pt,fill:black)
+  set text(font:("Open Sans",)+latin-sans,lang:"fr",region:"FR",size:11pt,top-edge:1em,bottom-edge:0pt,fill:black)
   set par(leading:3pt,spacing:3pt,first-line-indent:0pt,justify:true)
   align(left,text(size:20pt,weight:"bold",fill:plum,[Université Paris-Saclay]))
   v(24mm)
@@ -101,7 +101,7 @@
     next()
   }
   set page(margin:(top:30mm,bottom:30mm,x:25mm),numbering:"1",footer:context align(center,counter(page).display("1")),footer-descent:7mm)
-  set text(font:latin-sans,size:11pt)
+  set text(font:("Open Sans",)+latin-sans,size:11pt)
   set par(leading:3.5pt,spacing:3.5pt,first-line-indent:(amount:1em,all:true),justify:true)
   set heading(numbering:"1.1")
   show heading:set text(size:17pt,weight:"regular",fill:plum)

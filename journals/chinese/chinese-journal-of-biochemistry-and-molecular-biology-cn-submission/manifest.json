@@ -1,0 +1,153 @@
+{
+  "id": "chinese-journal-of-biochemistry-and-molecular-biology-cn-submission",
+  "name": {
+    "zh": "中国生物化学与分子生物学报投稿稿",
+    "en": "Chinese Journal of Biochemistry and Molecular Biology Submission"
+  },
+  "description": {
+    "zh": "适用于《中国生物化学与分子生物学报》中文研究、综述及教育与教学论文投稿。",
+    "en": "Chinese-language research, reviews and education manuscripts submitted to Chinese Journal of Biochemistry and Molecular Biology."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "url": "https://ccj.pku.edu.cn/journal/Richtext?jid=99784&type=TGXZ",
+    "label": "主办北京大学正式投稿规范（2021年4月修订）、2025年第7期教育原刊和近期稿约"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写省部级及以上项目正式名称和编号；无基金留空。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写《中图法》分类号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、出生年、性别、学位、职称和邮箱。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确定的收稿日期。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅编辑部已确认后填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "由编辑部确认后填写。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件栏目",
+        "en": "Article section"
+      },
+      "options": [
+        "research",
+        "education"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究和综述",
+          "en": "Research and review"
+        },
+        "education": {
+          "zh": "教育与教学",
+          "en": "Education and teaching"
+        }
+      },
+      "default": "research",
+      "description": "研究稿图表题用英文；教育稿按刊载样例提供中英图表题。",
+      "setup": true
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "填写与中文内容对应的英文，或编辑部确认的日期；无则留空。"
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "接受日期",
+        "en": "Accepted date"
+      },
+      "description": "填写与中文内容对应的英文，或编辑部确认的日期；无则留空。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "Funding (English)"
+      },
+      "description": "填写与中文内容对应的英文，或编辑部确认的日期；无则留空。"
+    },
+    "correspondence_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文通信信息",
+        "en": "Correspondence (English)"
+      },
+      "description": "填写与中文内容对应的英文，或编辑部确认的日期；无则留空。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "funding",
+      "funding_en",
+      "correspondence_en"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

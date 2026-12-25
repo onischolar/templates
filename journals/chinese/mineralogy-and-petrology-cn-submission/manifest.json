@@ -1,0 +1,152 @@
+{
+  "id": "mineralogy-and-petrology-cn-submission",
+  "name": {
+    "zh": "矿物岩石投稿稿",
+    "en": "Mineralogy and Petrology Submission"
+  },
+  "description": {
+    "zh": "适用于《矿物岩石》的研究论文及综述投稿稿。",
+    "en": "Research articles and reviews for Mineralogy and Petrology."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "reference": {
+    "label": "成都理工大学现行《矿物岩石》投稿指南和2026年第46卷第1期原刊",
+    "url": "https://kwys.cdut.edu.cn/submission-guidelines"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名意思一致的正式英文题名。",
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写论文适用中图分类号。"
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部规定的文献标识码。"
+    },
+    "article_id": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部分配后填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部分配后填写。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认收稿日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目正式名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、学位、职称、研究方向及电子邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "通信作者与第一作者不同时填写姓名、出生年、学位、职称、研究方向及电子邮箱。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "填写稿件修回日期；初稿可留空。"
+    },
+    "citation_text": {
+      "type": "string",
+      "label": {
+        "zh": "引用格式",
+        "en": "Citation format"
+      },
+      "description": "如需填写本稿中英文引用格式，未分配卷期页码时可留空。"
+    },
+    "author_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者简介",
+        "en": "English first-author biography"
+      },
+      "description": "填写第一作者英文简介，包括姓名、性别、年龄、职称、专业及研究方向。"
+    },
+    "online_url": {
+      "type": "string",
+      "label": {
+        "zh": "网络首发地址",
+        "en": "Online first URL"
+      },
+      "description": "填写已分配的网络首发链接，初稿可不填。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "received_date",
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "revised_date",
+      "citation_text",
+      "doi",
+      "article_id",
+      "author_bio_en",
+      "online_url"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

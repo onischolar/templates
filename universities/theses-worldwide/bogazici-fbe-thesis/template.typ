@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+
   show: oni-academic-defaults
   let g(k,d:"")=str(meta.at(k,default:d))
   let s(k)=slots.at(k,default:none)
@@ -211,7 +212,7 @@
   if has("appendix"){
     next()
     counter(heading).update(0)
-    set heading(numbering:n=>[APPENDIX #numbering("A",n):])
+    set heading(numbering:(..ns)=>if ns.pos().len()==1{[APPENDIX #numbering("A",ns.pos().first()):]}else{numbering("A.1",..ns.pos())})
     show heading.where(level:1):h=>{
       next()
       v(17.5pt,weak:false)

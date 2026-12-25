@@ -74,7 +74,7 @@
   show heading.where(level:3):set block(above:5.1pt,below:5.1pt)
   set math.equation(numbering:"(1)",number-align:right)
   show figure.where(kind:image):set figure(supplement:[图],gap:2pt)
-  show figure.where(kind:table):set figure(supplement:[表],gap:2pt)
+  show figure.where(kind:table):set figure(supplement:[表],gap:5.5pt)
   show figure.where(kind:table):set figure.caption(position:top)
   show figure:set block(above:5.1pt,below:5.1pt)
   set figure.caption(separator:h(.5em))

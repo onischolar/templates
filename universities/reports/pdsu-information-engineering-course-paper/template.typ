@@ -76,6 +76,7 @@
   if meta.is_blind {fixed(meta.title);if sub!="" {fixed(sub,size:14pt)}}
   {
     set text(tracking:2.17pt)
+    show regex("[\\p{Latin}\\p{N}]+(?:[\\p{Zs}’'._-][\\p{Latin}\\p{N}]+)*"): set text(tracking:0pt)
     slots.body
   }
   if "appendix" in slots {

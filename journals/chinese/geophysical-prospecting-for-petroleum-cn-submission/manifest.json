@@ -1,0 +1,90 @@
+{
+  "id": "geophysical-prospecting-for-petroleum-cn-submission",
+  "name": {
+    "zh": "《石油物探》投稿稿",
+    "en": "Geophysical Prospecting for Petroleum Submission"
+  },
+  "description": {
+    "zh": "适用于《石油物探》的研究论文和综述投稿，采用编辑部单栏稿件版式。",
+    "en": "Single-column research and review submissions for Geophysical Prospecting for Petroleum."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF/%E5%8E%9F%E5%AD%90%E8%83%BD%E7%A7%91%E5%AD%A6%E6%8A%80%E6%9C%AF.csl",
+  "reference": {
+    "label": "《石油物探》编辑部2025年1月论文格式模板及2025年3月投稿指南",
+    "url": "https://www.geophysics.cn/download-center"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名相对应的英文。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写出生年、性别、职称、学位、研究方向及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、职称、研究方向及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact details"
+      },
+      "description": "填写实际通信信息。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称和批准编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金项目",
+        "en": "Funding in English"
+      },
+      "description": "填写对应的英文基金名称与批准编号。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "correspondence",
+      "contact",
+      "funding",
+      "funding_en"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

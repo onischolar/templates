@@ -1,0 +1,88 @@
+{
+  "id": "management-journal-cn-submission",
+  "name": {
+    "zh": "管理学刊投稿稿",
+    "en": "Journal of Management Submission"
+  },
+  "description": {
+    "zh": "适用于《管理学刊》经济学、管理学研究论文投稿。",
+    "en": "Economics and management research manuscripts submitted to Journal of Management."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《管理学刊》投稿须知及格式样文与编校标准（2023修订）",
+    "url": "https://xxxy.cbpt.cnki.net/EditorIN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写省部级及以上项目正式名称和编号；无基金留空。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "按作者顺序写姓名、出生年、性别、民族（汉族可省）、籍贯、学位、单位职称及研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信地址、电话及电子邮箱，仅具名信息页显示。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写《中图法》分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确认的文献标志码。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article ID"
+      },
+      "description": "填写编辑部指定的文章编号，未知留空。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

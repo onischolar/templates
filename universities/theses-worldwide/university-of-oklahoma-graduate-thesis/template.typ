@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -168,7 +172,7 @@
      let title=if h==none {prefix}else{
        if lower(h.body.fields().at("text",default:"")).starts-with("appendix"){h.body}else{[#prefix: #h.body]}
      }
-     heading(title,level:1)
+     keep-label(h,heading(title,level:1))
      body.join()
    }
  }

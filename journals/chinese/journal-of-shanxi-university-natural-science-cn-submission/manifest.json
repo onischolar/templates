@@ -1,0 +1,126 @@
+{
+  "id": "journal-of-shanxi-university-natural-science-cn-submission",
+  "name": {
+    "zh": "山西大学学报（自然科学版）投稿论文",
+    "en": "Journal of Shanxi University (Natural Science Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《山西大学学报（自然科学版）》研究论文、综述和研究简报投稿。",
+    "en": "For research articles, reviews and short communications submitted to the Journal of Shanxi University (Natural Science Edition)."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "山西大学学报官方CNKI投稿须知（现行网络投稿）及2026年第4期正式原刊",
+    "url": "https://sxdr.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "english_position": {
+      "type": "string",
+      "label": {
+        "zh": "英文摘要位置",
+        "en": "English abstract position"
+      },
+      "description": "默认按近期刊样置于正文前；如采用旧校站指南，选文末。",
+      "setup": false,
+      "default": "front",
+      "options": [
+        "front",
+        "end"
+      ],
+      "optionLabels": {
+        "front": {
+          "zh": "正文前",
+          "en": "Before main text"
+        },
+        "end": {
+          "zh": "参考文献后",
+          "en": "After references"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写副标题，系统添加破折号。",
+      "setup": false
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English subtitle"
+      },
+      "description": "填写英文副标题。",
+      "setup": false
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写对应中国图书馆分类号。",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "例如 A。",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及批准号。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写主要作者出生年、籍贯、学历、单位及研究方向。",
+      "setup": false
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名与邮箱。",
+      "setup": false
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact information"
+      },
+      "description": "填写通讯地址、邮编、联系电话。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

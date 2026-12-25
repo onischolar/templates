@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
  show:oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a==none{d}else{a}}
  let s(k)={let a=slots.at(k,default:[]);if a==none{[]}else{a}}
@@ -14,7 +18,7 @@
  let two(c)={set par(first-line-indent:0pt,leading:b,spacing:b,justify:false);c}
  let row(c)=block(width:100%,above:0pt,below:0pt,align(center,one(c)))
  let flip()=pagebreak(weak:true)
- let ph(t,listed:true)=align(center,heading(level:1,numbering:none,outlined:listed,t))
+ let ph(t,listed:true,source:none)=align(center,keep-label(source,heading(level:1,numbering:none,outlined:listed,t)))
  let part(t,c,listed:true)={ph(t,listed:listed);c;flip()}
  let lines(x)=x.split("\n").map(str.trim).filter(z=>z!="")
  let chair=if blind{""}else{m("chair")}
@@ -132,7 +136,7 @@
     n+=1;flip()
     if appendix {start-appendix(n)}
     let p=if appendix{if nodes.filter(top).len()==1{[Appendix:]}else{[Appendix #numbering("A",n):]}}else{[Chapter #n:]}
-    ph(strong([#p #x.body]))
+    ph(strong([#p #x.body]),source:x)
     i+=1
    }else{
     let end=i+1

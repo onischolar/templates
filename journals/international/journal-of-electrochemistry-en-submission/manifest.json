@@ -1,0 +1,205 @@
+{
+  "id": "journal-of-electrochemistry-en-submission",
+  "name": {
+    "zh": "《电化学（中英文）》英文投稿稿",
+    "en": "Journal of Electrochemistry Submission"
+  },
+  "description": {
+    "zh": "适用于《电化学（中英文）》的英文研究论文、综述、快报、观点和研究亮点稿件投稿。",
+    "en": "English-language Article, Review, Communication, Perspective and Highlight submissions to Journal of Electrochemistry."
+  },
+  "lang": "en-US",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%98%86%E6%98%8E%E5%8C%BB%E7%A7%91%E5%A4%A7%E5%AD%A6/%E6%98%86%E6%98%8E%E5%8C%BB%E7%A7%91%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "Current author guidelines and official manuscript templates (Article, Review, Communication, Perspective, Highlight)",
+    "url": "https://jelectrochem.xmu.edu.cn/journal/author_guidelines.html"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the official manuscript type; Review and Perspective use numbered headings.",
+      "options": [
+        "article",
+        "review",
+        "communication",
+        "perspective",
+        "highlight"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "研究论文",
+          "en": "Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "communication": {
+          "zh": "快报",
+          "en": "Communication"
+        },
+        "perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "highlight": {
+          "zh": "研究亮点",
+          "en": "Highlight"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "dedication": {
+      "type": "string",
+      "label": {
+        "zh": "献词",
+        "en": "Dedication"
+      },
+      "description": "Enter the dedication if the article has one."
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "Enter correspondence emails if they are not already included in the author details."
+    },
+    "equal_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "共同贡献",
+        "en": "Equal contribution"
+      },
+      "description": "Enter the actual statement identifying authors who contributed equally."
+    },
+    "supporting_info": {
+      "type": "string",
+      "label": {
+        "zh": "补充材料",
+        "en": "Supporting information"
+      },
+      "description": "Describe the supporting information or provide its link if available."
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助信息",
+        "en": "Funding"
+      },
+      "description": "State the actual funding sources and grant numbers, including whether funding was received."
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "description": "State competing interests or explicitly declare that there are none."
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性",
+        "en": "Data availability"
+      },
+      "description": "Describe where the data are available or give the repository link."
+    },
+    "author_contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "Specify the actual contribution of each author."
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "description": "Enter the actual approval or exemption statement when applicable."
+    },
+    "consent_participate": {
+      "type": "string",
+      "label": {
+        "zh": "参与同意",
+        "en": "Consent to participate"
+      },
+      "description": "Enter actual participant consent information when applicable."
+    },
+    "consent_publish": {
+      "type": "string",
+      "label": {
+        "zh": "发表同意",
+        "en": "Consent to publish"
+      },
+      "description": "Enter actual consent for publication if required."
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题名",
+        "en": "Chinese title"
+      },
+      "description": "Enter the Chinese title for the translated metadata at the end."
+    },
+    "authors_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文作者",
+        "en": "Chinese authors"
+      },
+      "description": "Enter the Chinese author names, with affiliation letters if required."
+    },
+    "affiliations_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文单位",
+        "en": "Chinese affiliations"
+      },
+      "description": "Enter the Chinese institution names and addresses in the article order."
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词",
+        "en": "Chinese keywords"
+      },
+      "description": "Enter three to five Chinese keywords separated by semicolons."
+    }
+  },
+  "slotOrder": [
+    "frontispiece",
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "graphical-abstract",
+    "abstract-zh"
+  ],
+  "review": {
+    "privateFields": [
+      "dedication",
+      "correspondence",
+      "equal_contribution",
+      "funding",
+      "author_contributions",
+      "authors_zh",
+      "affiliations_zh"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

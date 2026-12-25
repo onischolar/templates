@@ -17,7 +17,7 @@
   let programme=g("programme")
   let previous=g("previous_degree")
   let date=g("date")
-  let family=if g("font",default:"serif")=="sans" {latin-sans}else{latin-serif}
+  let family=if g("font",default:"serif")=="sans" {("Arial",)+latin-sans}else{latin-serif}
   let sz=if g("font",default:"serif")=="sans" {10pt}else{11pt}
   let lead=if g("spacing",default:"1.5")=="1.5" {sz/2}else{0pt}
   let note=sz - 1pt

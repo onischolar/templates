@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   show:oni-academic-defaults
   let g(k,d:"")={
     let x=meta.at(k,default:d)
@@ -190,7 +194,7 @@
         if chapters(x){
           if n>0{pagebreak(weak:true)}
           n+=1
-          h0([APPENDIX #numbering("A",n): #x.body])
+          keep-label(x,h0([APPENDIX #numbering("A",n): #x.body]))
         }else{x}
       }
     }

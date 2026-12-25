@@ -74,6 +74,15 @@
   },outlined:false)
   if s("symbols")!=[]{section([符号说明],{set text(size:10.5pt,top-edge:1em,bottom-edge:0pt);set par(leading:5.5pt,spacing:5.5pt);s("symbols")},outlined:false)}
   pagebreak(weak:true);set page(numbering:"1",footer:footer("1"));counter(page).update(1)
+  let original-heading(x,body)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("numbering",none)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   set heading(numbering:(..ns)=>if ns.pos().len()==1{[第 #ns.pos().first() 章]}else{numbering("1.1",..ns.pos())})
   show figure.caption:set align(center)
   show figure.caption:set text(size:10.5pt)
@@ -107,7 +116,7 @@
         counter(math.equation).update(0)
         let prefix=if k==0 and appendix{xs.slice(0,i)}else{()}
         if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-        if appendix{mark([附录 #numbering("A",n) #h.body]);heading([附录 #numbering("A",n) #h.body],numbering:none)}
+        if appendix{mark([附录 #numbering("A",n) #h.body]);original-heading(h,[附录 #numbering("A",n) #h.body])}
         else{mark([第 #n 章　#h.body]);h}
         unit(prefix+xs.slice(i+1,main.at(k+1,default:xs.len())),n)
       }

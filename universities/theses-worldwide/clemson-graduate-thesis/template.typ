@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  show: oni-academic-defaults
  let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
  let s(k)={let x=slots.at(k,default:[]);if x==none{[]}else{x}}
@@ -14,7 +17,7 @@
  let one(c)={set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt,justify:false);c}
  let row(c)=block(width:100%,above:0pt,below:0pt,align(center,one(c)))
  let flip()=pagebreak(weak:true)
- let h1(c,listed:true)=align(center,heading(level:1,numbering:none,outlined:listed,c))
+ let h1(c,listed:true,target:none)=align(center,labeled(heading(level:1,numbering:none,outlined:listed,c),target:target))
  let part(t,k)=if s(k)!=[]{h1(t);s(k);flip()}
  let folio= context align(center,move(dy:-0.6pt,box(counter(page).display(if roman and not query(<clemson-body>).any(x=>x.location().page()<=here().page()){"i"}else{"1"}))))
  set document(title:title,author:names)
@@ -85,16 +88,16 @@
  let reset()={counter(tabs).update(0);counter(imgs).update(0);counter(eq).update(0)}
  let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}
  let top(c)=c.func()==heading and {let l=c.fields().at("level",default:auto);if l==auto{c.fields().at("depth",default:1)==1}else{l==1}}
- let chapter(n,c)={
+ let chapter(n,c,target:none)={
   let words=("ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE","TEN","ELEVEN","TWELVE")
   block(sticky:true,above:0pt,below:29.4pt,{
    set par(leading:lead,spacing:lead,first-line-indent:0pt)
-   h1([CHAPTER #words.at(n - 1, default:str(n))#linebreak()#upper(c)])
+   h1([CHAPTER #words.at(n - 1, default:str(n))#linebreak()#upper(c)],target:target)
   })
  }
  let ch=0
  for x in seq(s("body")){
-  if top(x){ch+=1;flip();reset();chapter(ch,x.body)}
+  if top(x){ch+=1;flip();reset();chapter(ch,x.body,target:x.at("label",default:none))}
   else{
    let n=calc.max(1,ch)
    set figure(numbering:k=>numbering("1.1",n,k))
@@ -112,7 +115,7 @@
   if first==none{app=1;h1([Appendix A])}
   else if first>0{let pre=nodes.slice(0,first);let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()};nodes=anchor+(nodes.at(first),)+pre+nodes.slice(first+1)}
   for x in nodes{
-   if top(x){if app>0{flip()};app+=1;reset();h1([Appendix #numbering("A",app): #x.body])}
+   if top(x){if app>0{flip()};app+=1;reset();h1([Appendix #numbering("A",app): #x.body],target:x.at("label",default:none))}
    else{
     let n=calc.max(1,app)
     set figure(numbering:k=>numbering("A.1",n,k))

@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   show:oni-academic-defaults
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -117,7 +121,7 @@
   for c in pieces{
     if first and c.func()==heading and c.depth==1{
       first=false
-      if c.body in ([引言],[前言],[绪论],[Introduction]){heading(c.body,numbering:none)}else{c}
+      if c.body in ([引言],[前言],[绪论],[Introduction]){keep-label(c,heading(c.body,numbering:none))}else{c}
     }else{c}
   }
   if has("appendix"){heading([附录],numbering:none);slots.appendix}

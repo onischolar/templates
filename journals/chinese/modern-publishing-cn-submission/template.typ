@@ -2,6 +2,8 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E5%8D%8A%E8%A7%92%E7%AC%A6%E5%8F%B7%EF%BC%8C%E5%A7%93%E5%90%8D%E4%B8%8D%E5%A4%A7%E5%86%99%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89.csl")
+  let emit-auto = other-style and slots.bib_entries.len()>0
   show: oni-academic-defaults
   let has(x) = x not in (none, "", [], [ ])
   let get(k) = meta.at(k, default: "")
@@ -124,7 +126,7 @@
   let head(t) = block(width: 100%, above: 12pt, below: lead, sticky: true, text(font: zh-strong, weight: "bold", t))
   context {
     let collected = query(<mp-note>)
-    if collected.len() > 0 or has(slot("bib_manual")) {
+    if collected.len() > 0 or (not emit-auto and has(slot("bib_manual"))) {
       head([注释：])
       set text(font: zh-serif, size: 10.5pt)
       set par(first-line-indent: 0pt, hanging-indent: 18pt, leading: 5pt, spacing: 5pt)
@@ -133,9 +135,10 @@
         [#metadata(none)#anchor(i)#link(n.location(), mark(i)) #n.value.content]
         parbreak()
       }
-      if has(slot("bib_manual")) { render-bib(slot("bib_manual"), size: 10.5pt, leading: 5pt, entry-spacing: 5pt) }
+      if not emit-auto and has(slot("bib_manual")) { render-bib(slot("bib_manual"), size: 10.5pt, leading: 5pt, entry-spacing: 5pt) }
     }
   }
+  if emit-auto { parbreak(); slots.at("bibliography", default: none) }
   if named {
     field([作者简介：], get("author_bio"), family: zh-kai)
     if has(get("contact")) { field([联系方式：], get("contact")) }

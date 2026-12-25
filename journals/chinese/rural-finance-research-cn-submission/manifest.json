@@ -1,0 +1,88 @@
+{
+  "id": "rural-finance-research-cn-submission",
+  "name": {
+    "zh": "农村金融研究投稿稿",
+    "en": "Rural Finance Research Submission"
+  },
+  "description": {
+    "zh": "适用于《农村金融研究》农村金融、农业经济、商业银行及相关研究投稿。",
+    "en": "Research submissions to Rural Finance Research."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%BD%E9%99%85%E9%87%91%E8%9E%8D%E7%A0%94%E7%A9%B6/%E5%9B%BD%E9%99%85%E9%87%91%E8%9E%8D%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "url": "https://ncjr.cbpt.cnki.net/EditorH3N/PromptPageInfo.aspx?c=1&t=v",
+    "label": "现行官网投稿须知及2026年第1期17–29页真实原刊"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写省部级及以上项目正式名称和编号；无基金留空。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写《中图法》分类号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写作者姓名、工作单位、职称或学位及个人简介。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信地址、邮编、手机号及电子邮箱。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅编辑部已确认后填写。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "由编辑部确认后填写。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "correspondence",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

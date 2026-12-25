@@ -58,8 +58,11 @@
   if slots.bibliography not in (none,[],[ ]) {
     heading[参考文献]
     {(slots.at("bib_manual", default: none));
-      if slots.bib_entries.len()>0{oni-bib-default(mode: "hanging", 
-        entries: slots.bib_entries.sorted(key: e => e.at("order", default: e.index)).enumerate().map(((i,e)) => (..e, label: text("[" + str(i + 1) + "]"))))}}
+      if slots.bib_entries.len()>0{
+        let numbered=meta.at("style",default:none) not in (none,"","gb-t-7714-2025-note") and slots.bib_entries.any(e=>e.label!=none)
+        let entries=if numbered {slots.bib_entries}else{slots.bib_entries.sorted(key: e => e.at("order", default: e.index)).enumerate().map(((i,e)) => (..e, label: text("[" + str(i + 1) + "]")))}
+        oni-bib-default(mode: "hanging",entries:entries)
+      }}
   }
   if "appendix" in slots { heading(numbering: none)[附录]; slots.appendix }
   if named {

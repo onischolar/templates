@@ -76,7 +76,7 @@
   }
   if "abstract-en" in slots{
     if not first{new()}
-    if meta.title_en!=""{cen(meta.title_en,f:latin-sans);v(14pt)}
+    if meta.at("title_en",default:"")!=""{cen(meta.at("title_en",default:""),f:latin-sans);v(14pt)}
     cen([Abstract],n:14pt,f:latin-sans);v(14pt)
     {set text(font:latin-sans,size:10.5pt,lang:"en");slots.at("abstract-en")}
     kw([Key Words: ],meta.keywords_en_list,"; ",f:latin-sans,n:10.5pt)

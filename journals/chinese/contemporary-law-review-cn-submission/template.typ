@@ -81,7 +81,11 @@
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   if has(s("body")){s("body")}
   if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
-  if has(s("bib_manual")){s("bib_manual")}
+  let manual=slots.at("bib_manual",default:none)
+  let bibliography=slots.at("bibliography",default:none)
+  let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89.csl")
+  let show-bib=bibliography not in (none,[],[ ]) and (manual not in (none,[],[ ]) or other-style)
+  if show-bib {parbreak();bibliography}
   if has(p("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0{
     let english=block(width:100%,{
       row(p("title_en"),size:12pt,font:latin-serif,bold:true,a:center,above:14pt,sticky:true)

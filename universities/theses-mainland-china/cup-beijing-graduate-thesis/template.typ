@@ -79,6 +79,17 @@
     else if l==5{"①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".clusters().at(n - 1,default:str(n))}
     else{numbering("a.",n)}
   }
+  let original-heading(x,body,level:none,numbering:none)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-depth=fields.remove("depth",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("level",if level==none{x.depth}else{level})
+    fields.insert("numbering",numbering)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   set heading(numbering:chapter)
   show heading:set text(font:latin-sans+zh-sans,size:12pt,top-edge:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false,leading:5pt,spacing:5pt)
@@ -172,7 +183,7 @@
       if seen or fore!=[] or s("introduction")!=[]{new()}
       seen=true
       if c.body in ([绪论],[引言],[前言]) and i==0 and fore==[] and s("introduction")==[]{
-        mark(intro,body:true);heading(intro,numbering:none)
+        mark(intro,body:true);original-heading(c,intro)
       }else{
         i+=1;mark([第#(i)章　#c.body],body:true);reset();c
       }
@@ -188,7 +199,7 @@
     else{
       let i=0
       for c in a{
-        if chap(c){i+=1;reset();part([附录#numbering("A",i)　#c.body],[],body:true)}
+        if chap(c){i+=1;reset();new();mark([附录#numbering("A",i)　#c.body],body:true);original-heading(c,[附录#numbering("A",i)　#c.body])}
         else{nums(c,i,app:true)}
       }
     }

@@ -94,7 +94,11 @@
   if has(body) { body }
   if has(s("appendix")) { heading(numbering: none)[附录]; s("appendix") }
   if named and has(s("acknowledgements")) { front([致谢：#s("acknowledgements")]) }
-  if has(s("bib_manual")) { s("bib_manual") }
+  let manual=slots.at("bib_manual",default:none)
+  let bibliography=slots.at("bibliography",default:none)
+  let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%BD%E9%99%85%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6/%E5%9B%BD%E9%99%85%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6.csl")
+  let show-bib=bibliography not in (none,[],[ ]) and (manual not in (none,[],[ ]) or other-style)
+  if show-bib {parbreak();bibliography}
   if has(m("title_en")) {
     front(m("title_en"), font: latin-serif, size: 14pt, weight: "bold", where: center, sticky: true)
   }

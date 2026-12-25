@@ -56,7 +56,7 @@
     pb()
   }
   if has("abstract-en"){
-    v(10mm);ctitle(meta.title_en,font:latin-serif);v(10pt);ctitle([Abstract],size:14pt,font:latin-serif);v(11pt)
+    v(10mm);if g("title_en")!=""{ctitle(g("title_en"),font:latin-serif);v(10pt)};ctitle([Abstract],size:14pt,font:latin-serif);v(11pt)
     {set text(font:latin-serif);s("abstract-en")}
     if meta.keywords_en_list.len()>0{parbreak();[*Key words:* #meta.keywords_en_list.join("; ")]}
     pb()

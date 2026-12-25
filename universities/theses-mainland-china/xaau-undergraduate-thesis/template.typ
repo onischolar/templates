@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   show:oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let q(k)=k in slots
@@ -36,7 +39,7 @@
   let nodes(x)=if x.func()==[].func(){x.children}else{(x,)}
   let is-root(x)=x.func()==heading and x.depth==1
   let body=nodes(slots.body)
-  let headline(c,listed:true)={new();heading(c,numbering:none,outlined:listed)}
+  let headline(c,listed:true,target:none)={new();labeled(heading(c,numbering:none,outlined:listed),target:target)}
   let ftr=context cen(counter(page).display("1"),n:10.5pt,f:latin-serif)
   set page(..sheet,header:none,footer:context cen(counter(page).display("I"),n:10.5pt,f:latin-serif),footer-descent:7.5mm)
   counter(page).update(1)
@@ -146,7 +149,7 @@
     }
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
-      if is-root(t){a+=1;headline([附录 #numbering("A",a)#h(.6em)#t.body]);reset()}
+      if is-root(t){a+=1;headline([附录 #numbering("A",a)#h(.6em)#t.body],target:t.at("label",default:none));reset()}
       else{
         let f=numbering("A",calc.max(1,a))
         set figure(numbering:i=>[#f#i])

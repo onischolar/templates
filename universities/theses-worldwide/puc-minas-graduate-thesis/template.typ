@@ -20,7 +20,7 @@
   let city=g("city",default:"Belo Horizonte")
   let year=g("year")
   let school="Pontifícia Universidade Católica de Minas Gerais"
-  let font=if g("family",default:"serif")=="sans" {latin-sans}else{latin-serif}
+  let font=if g("family",default:"serif")=="sans" {("Arial",)+latin-sans}else{latin-serif}
   let lead=6pt
   let next()=pagebreak(weak:true)
   let c(t)=block(width:100%,align(center,t))

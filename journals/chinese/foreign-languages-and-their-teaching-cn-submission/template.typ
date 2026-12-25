@@ -88,8 +88,9 @@
     // The journal's author-year in-text citations use a separately numbered
     // bibliography, with foreign-language references preceding Chinese.
     let entries=slots.bib_entries
-    let sorted=entries.filter(e=>e.lang!="zh")+entries.filter(e=>e.lang=="zh")
-    let numbered=sorted.enumerate().map(((i,e))=>{e.insert("label",[#text("["+str(i+1)+"]")]);e})
+    let numeric=entries.any(e=>e.label!=none)
+    let sorted=if numeric{entries}else{entries.filter(e=>e.lang!="zh")+entries.filter(e=>e.lang=="zh")}
+    let numbered=sorted.enumerate().map(((i,e))=>{if not numeric{e.insert("label",[#text("["+str(i+1)+"]")])};e})
     set text(font:zh-serif,size:9pt)
     oni-bib-default(entries:numbered,leading:5pt)
   }

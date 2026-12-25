@@ -89,7 +89,12 @@
   slot("body")
   if signed and has(slot("acknowledgements")){front([致谢：#slot("acknowledgements")])}
   if has(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
-  if has(slot("bib_manual")){footnote(slot("bib_manual"))}
+  let manual=slots.at("bib_manual",default:none)
+  let bibliography=slots.at("bibliography",default:none)
+  let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9B%BD%E9%99%85%E6%94%BF%E6%B2%BB%E7%A0%94%E7%A9%B6/%E5%9B%BD%E9%99%85%E6%94%BF%E6%B2%BB%E7%A0%94%E7%A9%B6.csl")
+  let show-bib=bibliography not in (none,[],[ ]) and (manual not in (none,[],[ ]) or other-style)
+  if show-bib and (other-style or slots.bib_entries.len()>0){parbreak();bibliography}
+  else if manual not in (none,[],[ ]) {footnote(manual)}
   if has(get("title_en")) or has(slot("abstract-en")) or meta.keywords_en_list.len()>0{
     centered(get("title_en"),font:latin-serif,size:13pt,weight:"bold",above:8pt)
     let en=authors.map(a=>a.at("name_en",default:"")).filter(has)

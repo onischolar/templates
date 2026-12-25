@@ -134,6 +134,14 @@
         }
       ]))
   }
+  // A printed appendix heading has two lines; a reference is a single inline label.
+  let inline-heading(c)=if c.func()==linebreak{[ ]}else if c.has("children"){c.children.map(inline-heading).join()}else{c}
+  show ref.where(supplement:auto,form:"normal"): it=>context{
+    let e=it.element
+    if e!=none and e.func()==heading and e.numbering==none and e.body.has("children") and e.body.children.any(c=>c.func()==linebreak) {
+      link(it.target,inline-heading(e.body))
+    }else{it}
+  }
   let list-lines(k)=context{
     let figs=query(figure.where(kind:k)).filter(f=>f.caption!=none); let es=query(<sdust-caption-en>); let ctr=counter(figure.where(kind:k))
     let row(f,c,prefix)={
@@ -260,7 +268,12 @@
       if root(x){
         a+=1;br();let n=numbering("A",a);reset()
         let prefix=if idx==first{xs.slice(0,idx)}else{()};if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-        let title=[附录 #n#linebreak()#x.body];mark(title,[Appendix #n]); let h=heading(title,numbering:none);let tag=x.at("label",default:none)
+        let name=x.body
+        // Authors may include the appendix prefix themselves. Apply the official prefix only once.
+        if name.func()==text and name.has("text"){
+          name=text(name.text.replace(regex("^附[录錄]\s*[A-ZＡ-Ｚ0-9一二三四五六七八九十]+[：:、.．\s　]*"),""))
+        }
+        let title=[附录 #n#linebreak()#name];mark(title,[Appendix #n]); let h=heading(title,numbering:none);let tag=x.at("label",default:none)
         if tag==none{h}else{[#h#tag]};for y in prefix{emit(n,y)}
       }else{emit(numbering("A",calc.max(1,a)),x)}
     }

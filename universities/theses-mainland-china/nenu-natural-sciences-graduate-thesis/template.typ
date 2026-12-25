@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let lang="natural-sciences"
   let en=lang=="english"
   let hum=lang=="humanities"
@@ -95,7 +100,7 @@
     if d==1 {v(48pt);centered(title,n:fs,font:family);v(24pt)}
     else{block(width:100%,sticky:true,above:if d<=3{6pt}else{0pt},below:0pt,t(title,n:fs,font:family,weight:if d==3{"bold"}else{"regular"}))}
   }
-  let h1(c,listed:true)=heading(c,numbering:none,outlined:listed)
+  let h1(c,listed:true,source:none)=preserve-heading(source,heading(c,numbering:none,outlined:listed))
   let kids(doc)=if doc.func()==[].func(){doc.children}else{(doc,)}
   let section(c,doc)={next();h1(c);doc}
   set page(..page-base,numbering:"I",header:none,footer:foil("I"),footer-descent:10pt)
@@ -204,7 +209,7 @@
         if i==0{payload=seq.slice(0,at)+payload}
         next()
         seq.slice(at,j).join()
-        h1(title(a,seq.at(j).body))
+        h1(title(a,seq.at(j).body),source:seq.at(j))
         numbered(payload,a)
       }
     }

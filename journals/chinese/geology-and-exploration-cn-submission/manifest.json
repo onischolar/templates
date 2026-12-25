@@ -1,0 +1,145 @@
+{
+  "id": "geology-and-exploration-cn-submission",
+  "name": {
+    "zh": "地质与勘探投稿稿",
+    "en": "Geology and Exploration Submission"
+  },
+  "description": {
+    "zh": "适用于《地质与勘探》地质科学、矿产勘查和相关研究论文投稿。",
+    "en": "Research submissions to Geology and Exploration."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%9F%BF%E4%BA%A7%E5%8B%98%E6%9F%A5/%E7%9F%BF%E4%BA%A7%E5%8B%98%E6%9F%A5.csl",
+  "reference": {
+    "url": "https://dzykt.ijournals.cn/dzyktcn/news/view/20250813151249001",
+    "label": "2025-08-13现行官方投稿指南、第62卷第5期2026原刊"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写省部级及以上项目正式名称和编号；无基金留空。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写《中图法》分类号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者",
+        "en": "First author"
+      },
+      "description": "填写第一作者出生年、性别、学历、专业、职称、研究方向及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者出生年、性别、学历、专业、职称、研究方向及邮箱。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确定的收稿日期。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "仅编辑部已确认后填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "由编辑部确认后填写。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "栏目",
+        "en": "Section"
+      },
+      "description": "如研究论著、综述或风险评估，编辑部确认后填写。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "改回日期",
+        "en": "Revised date"
+      },
+      "description": "编辑部确认后填写。"
+    },
+    "references_mode": {
+      "type": "string",
+      "label": {
+        "zh": "英文文献表",
+        "en": "English references"
+      },
+      "description": "追加译条用references-en栏目；完整模式须填全部外文和中文译条。",
+      "options": [
+        "append",
+        "complete"
+      ],
+      "optionLabels": {
+        "append": {
+          "zh": "自动外文＋手录译条",
+          "en": "Automatic foreign + translated entries"
+        },
+        "complete": {
+          "zh": "完整手录英文表",
+          "en": "Complete English list"
+        }
+      },
+      "default": "append"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "references-en",
+    "notes",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "correspondence",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

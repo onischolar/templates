@@ -1,0 +1,170 @@
+{
+  "id": "journal-of-east-china-university-of-science-and-technology-natural-science-cn-submission",
+  "name": {
+    "zh": "《华东理工大学学报（自然科学版）》投稿稿",
+    "en": "Journal of East China University of Science and Technology Submission"
+  },
+  "description": {
+    "zh": "适用于《华东理工大学学报（自然科学版）》研究论文、研究快报、综述、热点述评和工艺创新投稿。",
+    "en": "Research articles, communications, reviews, perspectives and process innovation submissions to Journal of East China University of Science and Technology."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "官网现行《华理学报来稿的版式要求》（2024年4月23日修订）",
+    "url": "https://journal.ecust.edu.cn/xiazaizhuanqu"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的完整英文翻译。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、生年、性别、籍贯、职称及研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、生年、职称、研究方向及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写通信联系人实际联系信息。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "有副题时填写。"
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题",
+        "en": "English subtitle"
+      },
+      "description": "有中文副题时填写其英文译文。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用的《中国图书馆分类法》分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "如编辑部已提供，填写实际标识码。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "投稿日期",
+        "en": "Submission date"
+      },
+      "description": "填写实际提交日期，例如 2026-11-05。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部已分配 DOI 时填写。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "选择投稿栏目；研究快报和工艺创新会在首页标明。",
+      "default": "research",
+      "options": [
+        "research",
+        "communication",
+        "review",
+        "perspective",
+        "innovation"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "communication": {
+          "zh": "研究快报",
+          "en": "Research communication"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "perspective": {
+          "zh": "热点述评",
+          "en": "Perspective"
+        },
+        "innovation": {
+          "zh": "工艺创新",
+          "en": "Process innovation"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "abstract-en",
+    "bibliography",
+    "graphical-abstract"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact",
+      "received"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

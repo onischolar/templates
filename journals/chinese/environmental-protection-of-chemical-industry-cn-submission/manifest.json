@@ -1,0 +1,88 @@
+{
+  "id": "environmental-protection-of-chemical-industry-cn-submission",
+  "name": {
+    "zh": "化工环保投稿稿",
+    "en": "Environmental Protection of Chemical Industry Submission"
+  },
+  "description": {
+    "zh": "适用于《化工环保》环保学术研究、进展综述及技术论文投稿稿。",
+    "en": "Environmental research, reviews and technical articles submitted to Environmental Protection of Chemical Industry."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "2025年第1期编辑部《化工环保》投稿须知及2026年正式期刊",
+    "url": "https://opaj.napstic.cn/periodical/hghb"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中图分类号，如 X703。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写标识码，如 A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助项目全称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、出生年、籍贯、学位、职称及联系方式。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通信作者姓名及联系方式。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

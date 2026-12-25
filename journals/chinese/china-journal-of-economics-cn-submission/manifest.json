@@ -1,0 +1,95 @@
+{
+  "id": "china-journal-of-economics-cn-submission",
+  "name": {
+    "zh": "经济学报投稿论文",
+    "en": "China Journal of Economics Submission"
+  },
+  "description": {
+    "zh": "适用于《经济学报》中文投稿、录用稿及在线附录。",
+    "en": "For Chinese manuscripts, accepted papers and online appendices of the China Journal of Economics."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E8%91%97%E8%80%85-%E5%87%BA%E7%89%88%E5%B9%B4%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E8%91%97%E8%80%85-%E5%87%BA%E7%89%88%E5%B9%B4%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "《经济学报》刊用稿体例（2026-12-09）",
+    "url": "https://tsjj.cbpt.cnki.net/portal/journal/portal/client/download/TSJJ_54253c13-816a-4cda-85b4-048f7444fa78?title=%E4%B8%8B%E8%BD%BD%E4%B8%AD%E5%BF%83"
+  },
+  "params": {
+    "appendix_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "附图表编号",
+        "en": "Appendix Numbering"
+      },
+      "options": [
+        "shared",
+        "section"
+      ],
+      "optionLabels": {
+        "shared": {
+          "zh": "统一A编号",
+          "en": "Combined A numbering"
+        },
+        "section": {
+          "zh": "按附录编号",
+          "en": "Number by appendix"
+        }
+      },
+      "default": "shared",
+      "description": "正文分别引图表选A；独立在线附录另建稿件，跨文件引用写文字。"
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL Classification"
+      },
+      "description": "填写三个二级分类号，例如 E00，E01，M41。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding Author"
+      },
+      "description": "填写通讯作者的姓名，须与作者列表一致。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者身份",
+        "en": "Author Details"
+      },
+      "description": "逐一填写作者身份、职称或研究方向。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "本研究受项目全称（项目批准号 XXX）的资助。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "corresponding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "abstract-en",
+    "appendix",
+    "acknowledgements"
+  ]
+}

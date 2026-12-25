@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -31,7 +32,7 @@
     })
   }
   let cite-targets=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link:l=>if l.dest in cite-targets{l.body}else{l}
+  show link:l=>if not other-style and (l.dest in cite-targets) {l.body}else{l}
   set footnote(numbering:"①")
   set footnote.entry(separator:line(length:40%,stroke:.35pt),gap:3pt,clearance:9pt)
   show footnote.entry:set text(font:zh-serif,size:7.8pt,top-edge:7.8pt,bottom-edge:0pt)
@@ -89,6 +90,10 @@
   }
   s("body")
   if has("appendix"){heading(numbering:none)[附录];s("appendix")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
   if not meta.is_blind{
     let info=authors.map(a=>[
       #a.name#if a.affiliation_list.len()>0{[：#a.affiliation_list.map(u=>u.name).dedup().join("；")]}

@@ -1,0 +1,145 @@
+{
+  "id": "gansu-social-sciences-cn-submission",
+  "name": {
+    "zh": "《甘肃社会科学》投稿稿",
+    "en": "Gansu Social Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《甘肃社会科学》人文社会科学研究论文投稿。",
+    "en": "Humanities and social science research submissions to Gansu Social Sciences."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "编辑部《甘肃社会科学》用稿规范（2023年10月20日，现行投稿指南）",
+    "url": "https://gssh.cbpt.cnki.net/portal/journal/portal/client/news/GSSH_0a96be87-490b-49ff-90aa-bee7b5d1b2cc"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的完整英文翻译。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写最多两项基金名称及编号，用分号分隔。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写各作者姓名、生年、性别、民族、籍贯、学位、单位及职称。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、职称及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写收刊人、电话、电邮、详细地址及邮编。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用的中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写实际标志码。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "有副题时填写。"
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题",
+        "en": "English subtitle"
+      },
+      "description": "有中文副题时填写其英文译文。"
+    },
+    "unit_marking": {
+      "type": "string",
+      "label": {
+        "zh": "单位编号",
+        "en": "Affiliation markers"
+      },
+      "description": "不同学校用数字；同一学校不同二级单位用小写字母。",
+      "default": "numeric",
+      "options": [
+        "numeric",
+        "letter"
+      ],
+      "optionLabels": {
+        "numeric": {
+          "zh": "数字编号",
+          "en": "Numerals"
+        },
+        "letter": {
+          "zh": "字母编号",
+          "en": "Lower-case letters"
+        }
+      }
+    },
+    "common_institution": {
+      "type": "string",
+      "label": {
+        "zh": "共同一级单位",
+        "en": "Shared parent institution"
+      },
+      "description": "字母编号时填写共同学校名；各作者单位只填二级单位及地址。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact",
+      "common_institution"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

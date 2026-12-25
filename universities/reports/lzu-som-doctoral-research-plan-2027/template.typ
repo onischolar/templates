@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   show:oni-academic-defaults
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k,d:[])={let x=slots.at(k,default:d);if x==none{d}else{x}}
@@ -88,7 +93,7 @@
     if top(x){
       if has(current){blocks.push((current,part))}
       else {intro=part}
-      current=x.body;part=[]
+      current=x;part=[]
     }else{part+=x}
   }
   if has(current){blocks.push((current,part))}
@@ -98,19 +103,21 @@
     if i>=blocks.len() and not (i==0 and keep(intro)) {
       block(width:100%,above:20pt,below:8pt,inset:(left:24pt),fmt([#numbering("一、",i+1)#label],w:"bold"))
     }else{
-      heading(level:1,numbering:none,[#numbering("一、",i+1)#label])
+      let source=if i < blocks.len(){blocks.at(i).first()}else{none}
+      let norm-source=if source==none{""}else{source.body.fields().at("text",default:"").replace(regex("^[一二三四五六1-6]+[、.．]\\s*"),"")}
+      preserve-heading(if norm-source==label{source}else{none},heading(level:1,numbering:none,[#numbering("一、",i+1)#label]))
       if i==0 and keep(intro){intro}
       if i < blocks.len() {
         let p=blocks.at(i)
-        let body=p.first()
+        let body=p.first().body
         let norm=body.fields().at("text",default:"").replace(regex("^[一二三四五六1-6]+[、.．]\\s*"),"")
-        if norm!=label{heading(level:2,numbering:none,body)}
+        if norm!=label{preserve-heading(p.first(),heading(level:2,numbering:none,body))}
         if keep(p.last()){p.last()}
       }
     }
   }
   for block in blocks.slice(calc.min(6,blocks.len())){
-    heading(level:2,numbering:none,block.first())
+    preserve-heading(block.first(),heading(level:2,numbering:none,block.first().body))
     block.last()
   }
   if has(bib) {

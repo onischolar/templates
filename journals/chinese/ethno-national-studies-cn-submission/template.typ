@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   show:oni-academic-defaults
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
@@ -62,7 +63,7 @@
   set footnote(numbering:restart)
   set footnote.entry(gap:5pt,indent:0pt,clearance:12pt,separator:line(length:96pt,stroke:.4pt))
   let native=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link:l=>if l.dest in native{l.body}else{l}
+  show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
   show footnote.entry:e=>context{
     let loc=e.note.location()
     let n=counter(footnote).at(loc).first()
@@ -206,6 +207,10 @@
   }
   if not blind{
     if has("acknowledgements"){notes(s("acknowledgements"))}
+  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
   }
   if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
     if g("title_en")!=""{row(g("title_en"),fs:14pt,font:latin-serif,weight:"bold",where:center,gap:pitch)}

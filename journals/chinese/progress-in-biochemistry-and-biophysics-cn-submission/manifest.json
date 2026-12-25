@@ -1,0 +1,209 @@
+{
+  "id": "progress-in-biochemistry-and-biophysics-cn-submission",
+  "name": {
+    "zh": "生物化学与生物物理进展投稿稿",
+    "en": "Progress in Biochemistry and Biophysics Submission"
+  },
+  "description": {
+    "zh": "适用于《生物化学与生物物理进展》研究报告、综述与专论等中文和英文投稿及修改稿。",
+    "en": "Chinese and English research and review manuscripts for Progress in Biochemistry and Biophysics."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "url": "https://www.pibb.ac.cn/pibbcn/site/menu/26",
+    "label": "编辑部2025年10月官方双类Word模板、2026年11月投稿声明及当前初投稿和修改稿规范"
+  },
+  "params": {
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "投稿阶段",
+        "en": "Manuscript stage"
+      },
+      "description": "初投稿附编辑部签署声明；修改稿另附逐条答复。",
+      "options": [
+        "initial",
+        "revision"
+      ],
+      "optionLabels": {
+        "initial": {
+          "zh": "初投稿",
+          "en": "Initial submission"
+        },
+        "revision": {
+          "zh": "修改稿",
+          "en": "Revision"
+        }
+      },
+      "default": "initial",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "中文综述图表题双语；研究或其他类型的主图表题与内容填写英文。",
+      "options": [
+        "review",
+        "research"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "综述与专论",
+          "en": "Review"
+        },
+        "research": {
+          "zh": "研究报告及其他",
+          "en": "Research and other"
+        }
+      },
+      "default": "review",
+      "setup": true
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿件的中文篇名。中文稿件不填此项。"
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿件填写中文关键词，使用分号分隔。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "中文基金",
+        "en": "Funding (Chinese)"
+      },
+      "description": "填写资助项目名称和编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "Funding (English)"
+      },
+      "description": "填写与中文基金对应的官方英文名称及编号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "中文通信信息",
+        "en": "Correspondence (Chinese)"
+      },
+      "description": "填写通信作者姓名、电话和邮箱。"
+    },
+    "correspondence_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文通信信息",
+        "en": "Correspondence (English)"
+      },
+      "description": "填写通信作者英文姓名、电话和邮箱。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "仅在编辑部通知后填写。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revision date"
+      },
+      "description": "仅在编辑部通知后填写。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中文稿件或中文摘要对应的学科分类号。"
+    },
+    "other_info": {
+      "type": "string",
+      "label": {
+        "zh": "中文附注",
+        "en": "Other notes (Chinese)"
+      },
+      "description": "填写需要在中文摘要页注明的其他论文信息。"
+    },
+    "other_info_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文附注",
+        "en": "Other notes (English)"
+      },
+      "description": "填写与中文附注对应的英文信息。"
+    },
+    "supplements": {
+      "type": "string",
+      "label": {
+        "zh": "补充材料清单",
+        "en": "Supplementary files"
+      },
+      "description": "列出另外上传的补充材料实际文件名，并在正文相应引用。"
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "接受日期",
+        "en": "Accepted date"
+      },
+      "description": "编辑部通知接受日期后填写。"
+    },
+    "publication_date": {
+      "type": "string",
+      "label": {
+        "zh": "发布日期",
+        "en": "Available online"
+      },
+      "description": "编辑部填写的正式在线发布日期，未确认留空。"
+    }
+  },
+  "slotOrder": [
+    "submission-statement",
+    "response-to-reviewers",
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "graphical-abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "correspondence",
+      "correspondence_en",
+      "other_info",
+      "other_info_en"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "submission-statement",
+      "response-to-reviewers"
+    ]
+  }
+}

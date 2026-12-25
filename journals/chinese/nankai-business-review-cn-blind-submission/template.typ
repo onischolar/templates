@@ -2,6 +2,10 @@
 #import "/__oni__/bib.typ": render-bib
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   let blind=meta.at("is_blind",default:meta.at("mode",default:"review")=="review")
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
@@ -70,9 +74,10 @@
     let body=s("body")
     for x in body.at("children",default:(body,)){
       if x.func()==heading and (x.body==[引言] or x.body==[绪论]){
-        let id=x.at("label",default:none)
-        if id!=none{[#metadata(none)#id]}
-        block(above:8pt,below:6pt,sticky:true,strong(x.body))
+        {
+          show heading:h=>block(above:8pt,below:6pt,sticky:true,strong(h.body))
+          keep-label(x,heading(level:1,numbering:none,x.body))
+        }
       }else{x}
     }
     if not blind and s("acknowledgements")!=[]{heading(numbering:none)[致谢];s("acknowledgements")}

@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  show:oni-academic-defaults
  let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
  let s(k)={let x=slots.at(k,default:[]);if x==none{[]}else{x}}
@@ -44,7 +47,7 @@
   }
  })
  set heading(numbering:none)
- let head(t,level:1,outline:true)=heading(level:level,outlined:outline,supplement:[],numbering:none,t)
+ let head(t,level:1,outline:true,target:none)=labeled(heading(level:level,outlined:outline,supplement:[],numbering:none,t),target:target)
  show heading:e=>context{
   let k=e.level
   let h=if k==1{row(text(size:14pt,e.body),a:center,b:true,p:dp)}else{row(if k>=3{emph(e.body)}else{e.body},b:true,p:dp)}
@@ -180,8 +183,8 @@
   let k=lev(x)
   if k==1{
    if not first{flip()};first=false
-   head(x.body)
-  }else if k>1{head(x.body,level:k)}
+   head(x.body,target:x.at("label",default:none))
+  }else if k>1{head(x.body,level:k,target:x.at("label",default:none))}
   else{if has(x){first=false};x}
  }
  if has(s("bibliography")){
@@ -198,16 +201,15 @@
     let stop=starts.at(i+1,default:items.len())
     let end=stop
     let prefix=if i==0{items.slice(0,if anchor==none{j}else{j - 1})}else{()}
-    groups.push((items.at(j).body,(prefix+items.slice(j+1,end)).join(),anchor))
+    groups.push((items.at(j).body,(prefix+items.slice(j+1,end)).join(),items.at(j).at("label",default:none)))
   }}
   for (i,g) in groups.enumerate(){
    flip()
    let pre=[Appendix #numbering("A",i+1)]
    let t=if has(g.first()){[#pre: #g.first()]}else{pre}
    [#metadata(t)<carleton-appendix>]
-   if g.at(2)!=none{g.at(2)}
-   head(t)
-   for el in parts(g.at(1)){if lev(el)>0{head(el.body,level:calc.max(2,lev(el)))}else{el}}
+   head(t,target:g.at(2))
+   for el in parts(g.at(1)){if lev(el)>0{head(el.body,level:calc.max(2,lev(el)),target:el.at("label",default:none))}else{el}}
   }
  }
 }

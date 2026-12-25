@@ -2,6 +2,21 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
@@ -121,8 +136,8 @@
       let pre=out.slice(0,first)
       pagebreak(weak:true)
       if pre.len()>0 and repr(pre.last().func())=="context"{pre.pop()}
-      sec([附录：#out.at(first).body]);pre.join()
-      for x in out.slice(first+1){if is-h(x){pagebreak(weak:true);sec([附录：#x.body])}else{x}}
+      rehead(out.at(first),[附录：#out.at(first).body]);pre.join()
+      for x in out.slice(first+1){if is-h(x){pagebreak(weak:true);rehead(x,[附录：#x.body])}else{x}}
     }
   }
   if not blind and "publications" in slots {pagebreak(weak:true);sec([攻读硕士学位期间科研成果]);slots.publications}

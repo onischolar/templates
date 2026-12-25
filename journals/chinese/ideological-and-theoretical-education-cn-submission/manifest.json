@@ -1,0 +1,121 @@
+{
+  "id": "ideological-and-theoretical-education-cn-submission",
+  "name": {
+    "zh": "《思想理论教育》投稿稿",
+    "en": "Ideological and Theoretical Education Submission"
+  },
+  "description": {
+    "zh": "适用于《思想理论教育》思想政治教育及德育研究论文投稿，含独立作者信息页。",
+    "en": "Research submissions for Ideological and Theoretical Education, including a separate author-information page."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "上海市教育科学研究院《思想理论教育》投稿指南、2020高校转载及2026年第2期实际原刊",
+    "url": "https://www.cnsaes.org.cn/news?id=2399&orgId=34"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名、项目名、编号和负责人。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者姓名、单位、职称或研究领域。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者实际姓名及邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "填写实际通信地址、邮编及电话。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用的中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写适用的文献标识码。"
+    },
+    "author_sheet": {
+      "type": "string",
+      "label": {
+        "zh": "作者信息页",
+        "en": "Author information page"
+      },
+      "default": "separate",
+      "options": [
+        "separate",
+        "inline"
+      ],
+      "optionLabels": {
+        "separate": {
+          "zh": "独立信息页",
+          "en": "Separate page"
+        },
+        "inline": {
+          "zh": "正文首页",
+          "en": "On first page"
+        }
+      },
+      "description": "按编辑部审稿要求默认独立信息页；选择正文首页用于具名稿。",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "abstract-en",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

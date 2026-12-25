@@ -136,12 +136,14 @@
       else if "body" in f {plain(f.body)}
       else {""}
     }
-    let items=entries.map(e=>{
+    let numbered=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%A4%8D%E7%89%A9%E4%BF%9D%E6%8A%A4%E5%AD%A6%E6%8A%A5/%E6%A4%8D%E7%89%A9%E4%BF%9D%E6%8A%A4%E5%AD%A6%E6%8A%A5.csl") and entries.any(e=>e.label!=none)
+    let modified=entries.map(e=>{
       let o=overrides.find(x=>x.first()==e.key)
       if o!=none{e.insert("body",text(o.last()))}
-      e.insert("label",none)
+      if not numbered {e.insert("label",none)}
       e
-    }).sorted(key:e=>lower(plain(e.body)))
+    })
+    let items=if numbered {modified}else{modified.sorted(key:e=>lower(plain(e.body)))}
     set text(size:9pt)
     set par(justify:false)
     render-bib(slots.at("bib_manual", default: none),size:9pt,leading:4.5pt,entry-spacing:4.5pt)

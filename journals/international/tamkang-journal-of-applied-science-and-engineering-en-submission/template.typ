@@ -19,7 +19,7 @@
   let corr=authors.filter(a=>a.at("corresponding",default:false)==true)
   let email(s)=link("mailto:"+s,s.replace(regex("[@._+-]"),m=>m.text+str(sym.zws)))
   let lead=15.6pt
-  let face=latin-serif.at(1)
+  let face=latin-serif
   let at(body,size)=text(font:face,size:size,top-edge:size,bottom-edge:0pt,body)
   set document(title:meta.title,author:authors.map(name))
   set text(font:face,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"en")

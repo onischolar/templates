@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -36,10 +39,10 @@
  show heading.where(level:5):set align(left)
  let single(b)={set par(first-line-indent:0pt,justify:false,leading:1.8pt,spacing:1.8pt);b}
  let centerline(b)=block(width:100%,above:0pt,below:0pt,align(center,single(if b=="" {box(height:12pt)}else{b})))
- let heading-page(c,listed:true)=heading(c,outlined:listed,level:1,numbering:none,bookmarked:true)
- let initial-header(c,listed:true)={
+ let heading-page(c,listed:true,target:none)=labeled(heading(c,outlined:listed,level:1,numbering:none,bookmarked:true),target:target)
+ let initial-header(c,listed:true,target:none)={
    v(3pt,weak:false)
-   heading-page(c,listed:listed)
+   heading-page(c,listed:listed,target:target)
  }
  let cover(abstract-cover:false)=context {
    let previous=if blind {()}else{m("previous-degrees",d:"").split(";").map(x=>x.replace(regex("^\\s+|\\s+$"),"")).filter(x=>x!="")}
@@ -129,7 +132,7 @@
    for n in nodes{
      if top(n) {
        if h!=none or body.any(q=>q.func()!=parbreak and q not in ([],[ ]) and q.func()!=metadata and q.func()!=(context []).func()) {groups.push((h,body))}
-       h=n.body
+       h=n
        body=()
      }else{body.push(n)}
    }
@@ -148,7 +151,7 @@
  }
  for (i,(h,body)) in parts(s("body")).enumerate(){
    if i>0 {flip()}
-   if h!=none {initial-header([Chapter #str(i+1) - #h])}
+   if h!=none {initial-header([Chapter #str(i+1) - #h.body],target:h.at("label",default:none))}
    scoped(body,i+1)
  }
  if (slots.at("bibliography", default: none) not in (none, [], [ ])) {
@@ -160,7 +163,7 @@
    for (i,(h,body)) in parts(s("appendix")).enumerate(){
      flip()
      let l=numbering("A",i+1)
-     initial-header(if h==none {[Appendix #l]} else {[Appendix #l - #h]})
+     initial-header(if h==none {[Appendix #l]} else {[Appendix #l - #h.body]},target:if h==none{none}else{h.at("label",default:none)})
      scoped(body,i+1,app:true)
    }
  }

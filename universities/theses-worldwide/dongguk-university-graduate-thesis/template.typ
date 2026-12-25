@@ -22,7 +22,7 @@
   let next()=pagebreak(weak:true)
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:(x:40mm,y:55mm),numbering:none,header:none,footer:none)
-  set text(font:latin-serif,lang:"ko",region:"KR",size:size,top-edge:1em,bottom-edge:0pt,fill:black)
+  set text(font:("신명조",)+latin-serif,lang:"ko",region:"KR",size:size,top-edge:1em,bottom-edge:0pt,fill:black)
   set par(leading:lead,spacing:lead,first-line-indent:(amount:1em,all:true),justify:true)
   let c(x,z:16pt)=block(width:100%,{
     set text(size:z,weight:"bold")

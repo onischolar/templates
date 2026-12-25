@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
  let s(k)={let x=slots.at(k,default:[]);if x==none{[]}else{x}}
@@ -193,8 +199,8 @@
   if k==1{
    if not first{flip()};first=false;n+=1
    let t=if lower(plain(x.body)).starts-with("chapter "){x.body}else{[Chapter #n: #x.body]}
-   head(t)
-  }else if k > 1{head(x.body,level:k)}
+   labelled-heading(x,head(t))
+  }else if k > 1{labelled-heading(x,head(x.body,level:k))}
   else{if has(x){first=false};x}
  }
  if has(s("bibliography")){
@@ -211,15 +217,15 @@
    if lev(x)==1{
 
     if seen{groups.push((ttl,acc,anchor));acc=()}
-    ttl=x.body;anchor=[];seen=true
+    ttl=x;anchor=[];seen=true
    }else{acc.push(x)}
   }
   if seen or acc.len()>0{groups.push((ttl,acc,anchor))}
   for (i,(ttl,acc,anchor)) in groups.enumerate(){
    flip();anchor
    let pre=[Appendix #numbering("A",i+1)]
-   if has(ttl){head([#pre: #ttl])}else{head(pre)}
-   for el in acc{if lev(el) > 0{head(el.body,level:calc.max(2,lev(el)))}else{el}}
+   if ttl.func()==heading{labelled-heading(ttl,head([#pre: #ttl.body]))}else{head(pre)}
+   for el in acc{if lev(el) > 0{labelled-heading(el,head(el.body,level:calc.max(2,lev(el))))}else{el}}
   }
  }
 }

@@ -1,0 +1,139 @@
+{
+  "id": "journal-of-university-of-chinese-academy-of-sciences-submission",
+  "name": {
+    "zh": "《中国科学院大学学报（中英文）》投稿稿",
+    "en": "Journal of University of Chinese Academy of Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《中国科学院大学学报（中英文）》的中英文研究论文、简报和综述投稿。",
+    "en": "Chinese- and English-language research, brief reports and reviews for the Journal of University of Chinese Academy of Sciences."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E5%A4%A7%E5%AD%A6%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%89/%E4%B8%AD%E5%9B%BD%E7%A7%91%E5%AD%A6%E9%99%A2%E5%A4%A7%E5%AD%A6%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%89.csl",
+  "reference": {
+    "label": "中国科学院官方征稿简则及2026年第43卷现刊",
+    "url": "https://cib.cas.cn/xwdt/tzgg/tzgg/202408/W020160112594587615699.pdf"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名对应的英文。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的实际收稿日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称及编号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、职称及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写通信联系人实际联系信息。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用的中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写实际标志码。"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文译题",
+        "en": "Chinese title"
+      },
+      "description": "英文主稿填写对应中文题名。"
+    },
+    "authors_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文作者",
+        "en": "Chinese authors"
+      },
+      "description": "英文主稿填写作者对应中文姓名，顺序一致。"
+    },
+    "affiliations_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文单位",
+        "en": "Chinese affiliations"
+      },
+      "description": "英文主稿填写中文单位、城市和邮编，顺序对应。"
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文关键词",
+        "en": "Chinese keywords"
+      },
+      "description": "英文主稿填写对应中文关键词，用分号分隔。"
+    },
+    "abstract_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文摘要",
+        "en": "Chinese abstract"
+      },
+      "description": "英文主稿填写对应的中文摘要全文。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received",
+      "funding",
+      "correspondence",
+      "contact",
+      "authors_zh",
+      "affiliations_zh"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
   let g(k)=str(meta.at(k,default:""))
   let opt(k)=meta.at(k,default:false)==true
   let blind=meta.is_blind
@@ -226,7 +232,7 @@
   for it in body{
     if it.func()==heading and it.depth==1{
       if not first and not humanities{new()}
-      if plain-top.contains(plain(it.body)){heading(it.body,numbering:none)}
+      if plain-top.contains(plain(it.body)){labelled-heading(it,heading(it.body,numbering:none))}
       else{chapter.step();if not humanities{reset()};it}
       first=false
     }else{it}
@@ -246,9 +252,9 @@
     }
     for x in sec.slice(if k==none{0}else{k}){
       if root(x){
-        a+=1;new();app.update(a);reset();counter(heading).update((a,));heading([附录 #numbering("A",a)　#x.body],numbering:none)
+        a+=1;new();app.update(a);reset();counter(heading).update((a,));labelled-heading(x,heading([附录 #numbering("A",a)　#x.body],numbering:none))
         if a==1{prefix.join()}
-      }else if x.func()==heading{heading(x.body,level:x.depth,numbering:(..ns)=>numbering("A.1",..ns.pos()))}else{x}
+      }else if x.func()==heading{labelled-heading(x,heading(x.body,level:x.depth,numbering:(..ns)=>numbering("A.1",..ns.pos())))}else{x}
     }
   }
 }

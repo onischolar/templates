@@ -15,7 +15,8 @@
   let h0(t,listed:true)=heading(level:1,numbering:none,outlined:listed,t)
   set document(title:meta.title,author:if named {meta.authors.map(a=>a.name)} else {()})
   set page(paper:"a4",margin:30mm,numbering:none)
-  set text(font:if ja {zh-serif} else {latin-serif},size:12pt,lang:if ja {"ja"} else {"en"},region:if ja {"JP"} else {"GB"},top-edge:1em,bottom-edge:0pt)
+  set text(font:if ja {("MS Mincho",)+zh-serif} else {latin-serif},size:12pt,lang:if ja {"ja"} else {"en"},region:if ja {"JP"} else {"GB"},top-edge:1em,bottom-edge:0pt)
+  show regex("[\\p{Latin}\\p{Nd}][\\p{Latin}\\p{Nd}\\p{M}]*"): it => text(font:latin-serif,it)
   set par(leading:lead,spacing:lead,justify:true,first-line-indent:(amount:if ja {12pt} else {11pt},all:true))
   {
     set par(justify:false,first-line-indent:0pt,leading:8pt,spacing:0pt)

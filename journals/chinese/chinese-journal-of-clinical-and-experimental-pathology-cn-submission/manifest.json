@@ -1,0 +1,182 @@
+{
+  "id": "chinese-journal-of-clinical-and-experimental-pathology-cn-submission",
+  "name": {
+    "zh": "临床与实验病理学杂志投稿稿",
+    "en": "Chinese Journal of Clinical and Experimental Pathology Submission"
+  },
+  "description": {
+    "zh": "适用于《临床与实验病理学杂志》论著、短篇论著、综述、专家论坛、述评、技术与方法及病例报道投稿稿。",
+    "en": "Original articles, brief reports, reviews, expert forums, editorials, methods and case reports for the Chinese Journal of Clinical and Experimental Pathology."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "2025年5月16日编辑部现行投稿须知及七类官方格式示例",
+    "url": "https://www.cjcep.com/#/FixedBody?ItemId=30"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "按投稿栏目选择相应稿件类型。",
+      "default": "research",
+      "options": [
+        "research",
+        "brief",
+        "review",
+        "forum",
+        "comment",
+        "method",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Original article"
+        },
+        "brief": {
+          "zh": "短篇论著",
+          "en": "Brief article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "forum": {
+          "zh": "专家论坛",
+          "en": "Expert forum"
+        },
+        "comment": {
+          "zh": "述评",
+          "en": "Editorial"
+        },
+        "method": {
+          "zh": "技术与方法",
+          "en": "Methods"
+        },
+        "case": {
+          "zh": "病例报道",
+          "en": "Case report"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中图分类号，如 R36。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确认的标志码。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "录用后填写已经分配的DOI，初稿可空。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目全称及编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文基金",
+        "en": "Funding in English"
+      },
+      "description": "填写对应英文基金名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者实际简介。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓氏、职称及邮箱。"
+    },
+    "corresponding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文通信作者",
+        "en": "Corresponding author in English"
+      },
+      "description": "填写对应英文姓名及邮箱。"
+    },
+    "ethics_statement": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics statement"
+      },
+      "description": "填写实际伦理审批和知情同意情况。"
+    },
+    "conflict_statement": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "填写真实利益冲突说明。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "figures",
+    "figure-legends",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "author_bio",
+      "corresponding_bio",
+      "corresponding_en",
+      "ethics_statement"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

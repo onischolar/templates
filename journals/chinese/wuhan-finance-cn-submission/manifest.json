@@ -1,0 +1,73 @@
+{
+  "id": "wuhan-finance-cn-submission",
+  "name": {
+    "zh": "武汉金融投稿稿",
+    "en": "Wuhan Finance Submission"
+  },
+  "description": {
+    "zh": "适用于《武汉金融》经济与金融研究论文投稿。",
+    "en": "Economics and finance research manuscripts for Wuhan Finance."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《武汉金融》CNKI官网投稿须知（作者中心现行全文）",
+    "url": "https://yhqy.cbpt.cnki.net/EditorD2N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中国图书馆分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写规范的资助项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、性别、籍贯、出生年月、学历、职称及工作单位。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写联系电话、详细邮寄地址和电子邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "notes",
+    "bibliography",
+    "abstract-en",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

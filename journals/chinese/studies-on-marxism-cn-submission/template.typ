@@ -15,7 +15,10 @@
   set text(font:zh-serif,size:12pt,lang:"zh",top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
   set footnote(numbering:n=>context {
-    let notes=query(footnote).filter(f=>f.location().page()==here().page())
+    let all-notes = query(footnote)
+    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
+    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
+    let notes = all-notes.filter(f => f.location().page() == anchor-page)
     let start=if notes.len()>0 {counter(footnote).at(notes.first().location()).first()}else{n}
     numbering("①",calc.max(1,n - start + 1))
   })

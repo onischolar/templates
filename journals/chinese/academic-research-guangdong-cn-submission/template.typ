@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl")
  show:oni-academic-defaults
  let a=if meta.is_blind{()}else{meta.authors}
  let f(k)=meta.at(k,default:none)
@@ -36,7 +37,7 @@
   })
  }
  let tar=slots.bib_entries.map(x=>x.target).filter(p).map(label)
- show link:x=>if x.dest in tar{x.body}else{x}
+ show link:x=>if not other-style and (x.dest in tar) {x.body}else{x}
  show figure.where(kind:table):set figure(supplement:[表])
  show figure.where(kind:image):set figure(supplement:[图])
  show figure.where(kind:table):set figure.caption(position:top)
@@ -93,6 +94,10 @@
  s("body")
  if p(s("appendix")){centered([附录],12pt,w:"bold");s("appendix")}
  if not meta.is_blind and p(s("acknowledgements")){s("acknowledgements")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
  if p(f("title_en")) or p(s("abstract-en")) or meta.keywords_en_list.len()>0 or p(f("jel")){
   v(15pt)
   if p(f("title_en")){centered(f("title_en"),16pt,font:en,after:11pt)}

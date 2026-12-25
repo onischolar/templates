@@ -18,7 +18,7 @@
   set page(paper: if published {"a5"} else {"a4"}, margin: if published {(left: 20mm, right: 18mm, top: 20mm, bottom: 18mm)} else {(left: 25mm, right: 25mm, top: 25mm, bottom: 20mm)}, numbering: none)
   let sz = if published {10pt} else {11pt}
   let lead = sz * .5
-  set text(font: latin-sans, lang: "de", region: "DE", size: sz, top-edge: 1em, bottom-edge: 0pt)
+  set text(font: ("Arial",) + latin-sans, lang: "de", region: "DE", size: sz, top-edge: 1em, bottom-edge: 0pt)
   set par(justify: true, leading: lead, spacing: 4pt, first-line-indent: (amount: 10mm, all: true))
   {
     set par(justify: false, first-line-indent: 0pt, leading: 4pt, spacing: 5pt)
@@ -71,7 +71,7 @@
     next()
   }
   set heading(numbering: "1.1", supplement: [Abschnitt])
-  show heading: set text(font: latin-sans, size: sz, weight: "bold")
+  show heading: set text(font: ("Arial",) + latin-sans, size: sz, weight: "bold")
   show heading: set block(sticky: true, above: 12pt, below: 9pt)
   show heading: set par(first-line-indent: 0pt)
   show heading.where(level: 1): set text(size: sz + 2pt)

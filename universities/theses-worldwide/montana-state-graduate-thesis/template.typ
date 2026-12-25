@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
  show:oni-academic-defaults
  let g(k,d:"")={let x=meta.at(k,default:d);if x in ("",none){d}else{x}}
  let s(k)=slots.at(k,default:[])
@@ -18,7 +24,7 @@
  let single(c,indent:0pt,space:1.8pt)={set par(first-line-indent:indent,leading:1.8pt,spacing:space,justify:false);c}
  let centered(c)=block(width:100%,above:0pt,below:0pt,align(center,single(c)))
  let folio(fmt)=context align(center,numbering(fmt,if fmt=="i"{here().page() - 1}else{counter(page).get().first()}))
- let heading-line(t,listed:true)=align(center,heading(t,level:1,numbering:none,outlined:listed,bookmarked:true))
+ let heading-line(t,listed:true,original:none)=align(center,{let h=heading(t,level:1,numbering:none,outlined:listed,bookmarked:true);if original==none{h}else{labelled-heading(original,h)}})
  let part(t,c,listed:false)={
   show heading:set block(above:0pt,below:25.8pt,sticky:true)
   heading-line(t,listed:listed);c;flip()
@@ -239,12 +245,12 @@
   }
   oni-run-in-headings(spaced,levels:(4,))
  }
- let divider(t,subtitle:none,anchor:none)={
+ let divider(t,subtitle:none,anchor:none,original:none)={
   flip()
   v(220.8pt,weak:false)
   if anchor!=none{anchor}
   show heading:set par(leading:25.8pt,first-line-indent:0pt)
-  heading-line(if subtitle!=none{[#t#linebreak()#subtitle]}else{t})
+  heading-line(if subtitle!=none{[#t#linebreak()#subtitle]}else{t},original:original)
   flip()
  }
  if (slots.at("bibliography", default: none) not in (none, [], [ ])){
@@ -267,7 +273,7 @@
     let lab=if multiple{[APPENDIX #numbering("A",i)]}else{[APPENDIX]}
     let prefix=if idx==first{nodes.slice(0,idx)}else{()}
     let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}else{none}
-    divider(lab,subtitle:upper(x.body),anchor:anchor)
+    divider(lab,subtitle:upper(x.body),anchor:anchor,original:x)
     {show heading:set heading(outlined:false);prefix.join()}
    }else{
     show heading:set heading(outlined:false)

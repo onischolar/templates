@@ -22,6 +22,17 @@
   show outline.entry: e=>block(width:100%,above:0pt,below:1.6pt,breakable:false,single(e))
   outline(title:none,target:c,depth:depth,indent:16pt)
  }
+ let original-heading(x,body)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-body=fields.remove("body")
+    let old-depth=fields.remove("depth",default:none)
+    fields.insert("level",2)
+    fields.insert("numbering",none)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
  let head(c,level:2,listed:true)=align(center,heading(level:level,numbering:none,outlined:listed,c))
  let special(c,level:2)=row(heading(level:level,numbering:none,outlined:false,c))
  let series(g,..rows)={
@@ -148,7 +159,7 @@
    if top(x){
     n+=1;flip()
     let a=if count==1{[Appendix]}else{[Appendix #numbering("A",n)]}
-    head([#a: #x.body])
+    align(center,original-heading(x,[#a: #x.body]))
    }else{ {set heading(offset:1,numbering:none);x} }
   }
  }

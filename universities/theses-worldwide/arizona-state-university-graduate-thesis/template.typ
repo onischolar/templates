@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  show:oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a==none{d}else{a}}
  let s(k)={let a=slots.at(k,default:[]);if a==none{[]}else{a}}
@@ -19,7 +22,7 @@
  let one(c)={set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt,justify:false);c}
  let two(c)={set par(first-line-indent:0pt,leading:gap,spacing:gap,justify:false);c}
  let row(c,dbl:false)=block(width:100%,above:0pt,below:0pt,align(center,if dbl{two(c)}else{one(c)}))
- let phead(c,listed:true)=align(center,heading(level:1,numbering:none,outlined:listed,c))
+ let phead(c,listed:true,target:none)=align(center,labeled(heading(level:1,numbering:none,outlined:listed,c),target:target))
  let part(t,c,listed:true)={phead(t,listed:listed);c;flip()}
  let folio(n)=context align(center,move(dy:0pt,box(counter(page).display(n))))
  let lines(x)=x.split("\n").map(str.trim).filter(z=>z!="")
@@ -135,7 +138,7 @@
  for x in seq(s("body")){
   if top(x){
    c+=1;flip();[#metadata(none)#group-label]
-   phead(if chapter-mode{[#c. #upper(x.body)]}else{upper(x.body)})
+   phead(if chapter-mode{[#c. #upper(x.body)]}else{upper(x.body)},target:x.at("label",default:none))
   }else{x}
  }
  if s("endnotes")!=[]{flip();phead([NOTES]);one(s("endnotes"))}
@@ -152,7 +155,7 @@
    let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}else{[]}
    for x in a.slice(first) {
     if top(x){
-     n+=1;flip();if n==1{anchor};[#metadata([#numbering("A",n). #upper(x.body)])#app-label];phead([APPENDIX #numbering("A",n)#linebreak()#upper(x.body)])
+     n+=1;flip();if n==1{anchor};[#metadata([#numbering("A",n). #upper(x.body)])#app-label];phead([APPENDIX #numbering("A",n)#linebreak()#upper(x.body)],target:x.at("label",default:none))
      v(0pt);flip();if n==1{prefix.join()}
     }else{x}
    }

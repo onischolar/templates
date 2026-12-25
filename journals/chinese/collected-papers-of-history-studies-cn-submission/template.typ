@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "chicago-notes-bibliography")
  show: oni-academic-defaults
  let a=if meta.is_blind{()}else{meta.authors}
  let ok(x)=x!=none and x!="" and x!=[]
@@ -29,7 +30,7 @@
  set footnote.entry(separator:line(length:25%,stroke:.4pt),clearance:7pt,gap:5.7pt,indent:14.6pt)
  show footnote.entry:set par(leading:5.7pt,spacing:5.7pt,first-line-indent:0pt)
  show footnote.entry:set text(font:(latin-serif,zh-serif).flatten(),size:7.8pt,top-edge:7.8pt,bottom-edge:0pt)
- show link:l=>if l.dest in targets{l.body}else{l}
+ show link:l=>if not other-style and (l.dest in targets) {l.body}else{l}
  set heading(numbering:(..seq)=>{
   let p=seq.pos()
   let n=if p.len()==1{p.first()-off}else{p.last()}
@@ -83,6 +84,10 @@
  }
  slots.body
  if ok(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
  {
   set text(font:latin-serif,size:10.3pt,top-edge:10.3pt,bottom-edge:0pt,lang:"en")
   set par(leading:6.4pt,spacing:6.4pt,first-line-indent:0pt)

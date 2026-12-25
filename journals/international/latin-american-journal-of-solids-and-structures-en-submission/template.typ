@@ -25,7 +25,7 @@
  let kw=meta.at("keywords_list",default:())
  set document(title:meta.title,author:aa.map(a=>a.name))
  set page(paper:"a4",margin:(x:15mm,y:25mm))
- set text(font:latin-sans,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt,lang:"en")
+ set text(font:("Calibri",)+latin-sans,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt,lang:"en")
  set par(first-line-indent:(amount:21.25pt,all:true),leading:2.3pt,spacing:2.3pt,justify:true)
  let f(x,s:10.5pt)=text(size:s,top-edge:s,bottom-edge:0pt,x)
  let p(x,a:0pt,z:0pt,k:false)=block(width:100%,above:a,below:z,sticky:k,x)

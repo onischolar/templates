@@ -2,6 +2,12 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
   let value(k)={let v=meta.at(k,default:none);if v==none{""}else{str(v)}}
   let blind=meta.is_blind
   let visible(k)=if blind{""}else{value(k)}
@@ -96,7 +102,7 @@
   if "appendix" in slots{section([附录],{
     let nodes=if slots.appendix.func()==[].func(){slots.appendix.children}else{(slots.appendix,)}
     for x in nodes{
-      if x.func()==heading{heading(x.body,level:calc.max(2,x.depth),outlined:false,numbering:none)}else{x}
+      if x.func()==heading{tagged-h(x,heading(x.body,level:calc.max(2,x.depth),outlined:false,numbering:none))}else{x}
     }
   })}
   if not blind{

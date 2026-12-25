@@ -93,6 +93,7 @@
   show heading.where(level:3):set text(font:cn,size:9.3pt,weight:"regular")
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:3pt)
+  show figure.where(kind:table):set figure(gap:5.5pt)
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   set figure.caption(separator:h(.4em))

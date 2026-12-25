@@ -89,6 +89,15 @@
     let a=ns.pos()
     if a.len()==1{str(a.first())}else{numbering("1.1",..a)}
   }
+  let original-heading(x,body)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("numbering",none)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   set heading(numbering:chapter-n)
   show heading:it=>context{
     let lev=it.level;let s=(15pt,14pt,12pt).at(lev - 1,default:12pt)
@@ -194,7 +203,7 @@
     if it.func()==heading and it.depth==1{
       if chapter-seen{new()}
       let t=plain(it.body)
-      if title-only.contains(t){heading(it.body,numbering:none)}else{if not whole{reset()};it}
+      if title-only.contains(t){{set heading(numbering:none);it}}else{if not whole{reset()};it}
       chapter-seen=true
     }else{it}
   }
@@ -214,8 +223,8 @@
     }
     for x in sec{
       if x.func()==heading and x.depth==1{
-        a+=1;new();app.update(a);reset();counter(heading).update((a,));heading([附录 #numbering("A",a)　#x.body],numbering:none)
-      }else if x.func()==heading{heading(x.body,level:x.depth,numbering:(..ns)=>numbering("A.1",..ns.pos()))}else{x}
+        a+=1;new();app.update(a);reset();counter(heading).update((a,));original-heading(x,[附录 #numbering("A",a)　#x.body])
+      }else if x.func()==heading{{set heading(numbering:(..ns)=>numbering("A.1",..ns.pos()));x}}else{x}
     }
   }
   if not blind and "acknowledgements" in slots{finish([致　　谢],slots.acknowledgements)}

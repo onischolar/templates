@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%A4%96%E4%BA%A4%E8%AF%84%E8%AE%BA/%E5%A4%96%E4%BA%A4%E8%AF%84%E8%AE%BA.csl")
   show: oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -41,7 +42,7 @@
     }
   }
   let cite-targets=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link:l=>if l.dest in cite-targets{l.body}else{l}
+  show link:l=>if not other-style and (l.dest in cite-targets) {l.body}else{l}
   set footnote(numbering:restart)
   set footnote.entry(separator:line(length:25%,stroke:.4pt),gap:2.5pt,clearance:9pt)
   show footnote.entry:set text(font:zh-serif,size:7.28pt,top-edge:1em,bottom-edge:0pt)
@@ -100,6 +101,10 @@
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   s("body")
   if has("appendix"){heading(numbering:none)[附录];s("appendix")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
   if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
     set text(font:latin-serif,size:9.7pt,top-edge:1em,bottom-edge:0pt)
     if g("title_en")!=""{full(g("title_en"),font:latin-serif,size:12pt,weight:"bold",where:left,gap:12pt)}

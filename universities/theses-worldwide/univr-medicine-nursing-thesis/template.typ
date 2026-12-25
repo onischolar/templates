@@ -15,7 +15,7 @@
   let author=authors.join(", ")
   let fs=if ba{11pt}else{12pt}
   let lead=fs*.5
-  let bodyfont=if not med and p("body_font",d:"serif")=="sans"{latin-sans}else{latin-serif}
+  let bodyfont=if not med and p("body_font",d:"serif")=="sans"{("Arial",)+latin-sans}else{latin-serif}
   set document(title:meta.title,author:authors)
   set text(font:latin-serif,size:12pt,lang:if en{"en"}else{"it"},top-edge:1em,bottom-edge:0pt)
   set page(paper:"a4",margin:25mm,numbering:none,header:none,footer:none)

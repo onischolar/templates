@@ -24,7 +24,7 @@
   let mail(s) = link("mailto:" + s, s.replace(regex("[@._+-]"), m => m.text + str(sym.zws)))
   set document(title: meta.title, author: a.map(nm))
   set page(paper: "a4", margin: 1in)
-  set text(font: latin-serif.at(1), size: 12pt, top-edge: 12pt, bottom-edge: 0pt, lang: "en")
+  set text(font: latin-serif, size: 12pt, top-edge: 12pt, bottom-edge: 0pt, lang: "en")
   set par(leading: 1.8pt, spacing: 1.8pt, first-line-indent: 0pt)
   let band(c) = block(width: 100%, sticky: true, above: 12pt, below: 5pt, align(center, strong(upper(c))))
   show heading: h => if h.level == 1 {band(h.body)} else {

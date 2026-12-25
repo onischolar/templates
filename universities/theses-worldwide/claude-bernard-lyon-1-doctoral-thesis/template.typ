@@ -20,7 +20,7 @@
   })
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:(top:15mm,bottom:20mm,x:15mm),numbering:none,header:none,footer:none)
-  set text(font:latin-sans,lang:"fr",region:"FR",size:12pt,top-edge:1em,bottom-edge:0pt,fill:black)
+  set text(font:("Inter",)+latin-sans,lang:"fr",region:"FR",size:12pt,top-edge:1em,bottom-edge:0pt,fill:black)
   set par(leading:lead,spacing:calc.max(4pt,lead),first-line-indent:(amount:1em,all:true),justify:true)
   align(left,text(size:15pt,weight:"bold",[Université Claude Bernard Lyon 1]))
   v(13mm)

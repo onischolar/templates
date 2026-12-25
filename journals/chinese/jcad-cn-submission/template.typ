@@ -117,6 +117,7 @@
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)
   set figure(gap:3pt)
+  show figure.where(kind:table):set figure(gap:6pt)
   set figure.caption(separator:h(.5em))
   show figure.caption:set align(center)
   show figure.caption:set text(font:face,size:9pt)

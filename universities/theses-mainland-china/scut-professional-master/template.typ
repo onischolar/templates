@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   let g(k, default: "") = meta.at(k, default: default)
   let blind = meta.is_blind
   let single = not blind and g("single_blind") == true
@@ -228,7 +243,7 @@
       }
     }
   }
-  let body-section(c,b) = {pagebreak(weak:true);tick(c);v(9pt);heading(c,numbering:none);b}
+  let body-section(c,b,source:none) = {pagebreak(weak:true);tick(c);v(9pt);rehead(source,c);b}
   let layout(doc, app:false) = {
     let humanity=g("humanities")==true and not app
     let items=if doc.func()==[].func(){doc.children}else{(doc,)}
@@ -261,8 +276,8 @@
           let title=[附录 #i　#x.body]
           pagebreak(weak:true);tick(title);v(9pt)
           if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-          heading(title,numbering:none);put(prefix,i)
-        }else{body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[])}
+          rehead(x,title);put(prefix,i)
+        }else{body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[],source:x)}
       } else {run.push(x)}
     }
     put(run,calc.max(1,i))

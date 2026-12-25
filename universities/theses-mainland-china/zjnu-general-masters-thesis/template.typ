@@ -2,6 +2,21 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   show: oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let blind=meta.is_blind
@@ -180,11 +195,11 @@
     pagebreak(weak:true);chapter([参考文献])
     render-bib(slots.bibliography,size:10.5pt,leading:6pt,entry-spacing:6pt,hanging-indent:2em)
   }
-  let app(n,t)={
+  let app(n,t,source:none)={
     pagebreak(weak:true)
     let a=numbering("A",n)
     [#metadata(a)<zjnu-master-app>]
-    chapter(if t==[]{[附录 #a]}else{[附录 #a　#t]})
+    rehead(source,if t==[]{[附录 #a]}else{[附录 #a　#t]})
   }
   if "appendix" in slots {
     let xs=nodes(slots.appendix);let k=xs.position(is-root);if k!=none{let p=xs.slice(0,k);
@@ -193,7 +208,7 @@ let a=if j==none{()}else{(p.at(j),)};let intro=if j==none{p}else{p.slice(0,j)+p.
 xs=a+(xs.at(k),)+intro+xs.slice(k+1)}
     let n=0
     if not xs.any(is-root){n+=1;app(n,[])}
-    for x in xs { if is-root(x){n+=1;app(n,x.body)}else{x} }
+    for x in xs { if is-root(x){n+=1;app(n,x.body,source:x)}else{x} }
   }
   if not blind {
     if "acknowledgements" in slots {pagebreak(weak:true);chapter([致谢]);slots.acknowledgements}

@@ -13,7 +13,7 @@
   let tr(a,b)=if en{b}else{a}
   let named=not meta.is_blind
   let names=if named{meta.authors.map(a=>a.name)}else{()}
-  let font=if not research and p("typeface",d:"serif")=="sans"{latin-sans}else{latin-serif}
+  let font=if not research and p("typeface",d:"serif")=="sans"{("Arial",)+latin-sans}else{latin-serif}
   let margin=(left:30mm,right:if research{10mm}else{15mm},top:20mm,bottom:if research{25mm}else{20mm})
   let gap=10.15pt
   set document(title:meta.title,author:names)

@@ -20,7 +20,7 @@
   })
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:(top:20mm,bottom:25mm,x:25mm),numbering:none,header:none,footer:none)
-  set text(font:latin-sans,lang:"fr",region:"FR",size:12pt,top-edge:1em,bottom-edge:0pt,fill:black)
+  set text(font:("Brandon Grotesque Regular",)+latin-sans,lang:"fr",region:"FR",size:12pt,top-edge:1em,bottom-edge:0pt,fill:black)
   set par(leading:lead,spacing:lead,first-line-indent:(amount:1em,all:true),justify:true)
   v(8mm)
   c([UNIVERSITÉ PARIS 1 PANTHÉON-SORBONNE],z:18pt,w:"bold")

@@ -1,0 +1,82 @@
+{
+  "id": "process-equipment-and-piping-cn-submission",
+  "name": {
+    "zh": "化工设备与管道投稿稿",
+    "en": "Process Equipment & Piping Submission"
+  },
+  "description": {
+    "zh": "适用于《化工设备与管道》的学术研究和综述投稿稿。",
+    "en": "Research and review manuscripts for Process Equipment & Piping."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "编辑部2020年正式投稿指南及2025稿约公开转载",
+    "url": "https://m.fx361.com/news/2020/0108/14415964.html"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文一致的英文题名。",
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用中图分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写正式项目名称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、职称、学位、研究方向。"
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact information"
+      },
+      "description": "填写作者实际电话及电子邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "symbols",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_info"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

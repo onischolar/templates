@@ -3,6 +3,12 @@
 
 
 #let oni-template(meta: (:), slots: (:)) = {
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
   show: oni-academic-defaults
   let head = meta.at("running_head", default: "")
   let run = upper(if head == "" { meta.title } else { head }).clusters()
@@ -130,7 +136,8 @@
         (visible.first().func()==figure and visible.first().kind in (image,table))
         or repr(visible.first()).starts-with("styled(child: context()")
       )
-      heading[Appendix#if n>1{[ #letter]}]
+      let appendix-heading=heading[Appendix#if n>1{[ #letter]}]
+      if breaks.len()>0 { labelled-heading(pieces.at(breaks.at(i)),appendix-heading) } else { appendix-heading }
       if breaks.len()>0{align(center,strong(pieces.at(breaks.at(i)).body))}
       counter(figure.where(kind:image)).update(0)
       counter(figure.where(kind:table)).update(0)

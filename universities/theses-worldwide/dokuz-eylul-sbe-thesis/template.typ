@@ -22,7 +22,7 @@
   let ord(n)=("BİRİNCİ","İKİNCİ","ÜÇÜNCÜ","DÖRDÜNCÜ","BEŞİNCİ","ALTINCI","YEDİNCİ","SEKİZİNCİ","DOKUZUNCU","ONUNCU").at(n - 1,default:str(n)+".")
   let next()=pagebreak(weak:true)
   set document(title:meta.title,author:if named{meta.authors.map(a=>a.name)}else{()})
-  set text(font:if sans{latin-sans}else{latin-serif},lang:"tr",size:size,fill:black,top-edge:1em,bottom-edge:0pt)
+  set text(font:if sans{("Arial",)+latin-sans}else{latin-serif},lang:"tr",size:size,fill:black,top-edge:1em,bottom-edge:0pt)
   set page(paper:"a4",margin:(top:3cm,bottom:3cm,left:4cm,right:2.5cm),numbering:none)
   set par(leading:lead,spacing:lead,first-line-indent:(amount:1.25cm,all:true),justify:true)
   let center-text(c,sz:size,weight:"bold")=block(width:100%,above:0pt,below:0pt,{

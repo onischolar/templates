@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let blind=meta.is_blind
   let s(k)=slots.at(k,default:[])
   let p(k)=if blind{""}else{meta.at(k,default:"")}
@@ -60,7 +65,7 @@
       block(sticky:true,above:if d==2{24pt}else{12pt},below:6pt,text([#pre#it.body],font:theme,size:fs,weight:"bold"))
     }
   }
-  let end(t,list:true)=heading(t,numbering:none,outlined:list)
+  let end(t,list:true,source:none)=preserve-heading(source,heading(t,numbering:none,outlined:list))
   let keywords(t,v,sep)=if v.len()>0{
     block({set par(first-line-indent:0pt); [#strong(t)#v.join(sep)]})
   }
@@ -141,7 +146,7 @@
     }
     if pos==none{next();app-index.step();reset();end([附录 A]);counter(heading).update((1,))}
     for k in a{
-      if ch(k){i+=1;next();app-index.step();reset();end([附录 #numbering("A",i)　#k.body]);counter(heading).update((i,))}
+      if ch(k){i+=1;next();app-index.step();reset();end([附录 #numbering("A",i)　#k.body],source:k);counter(heading).update((i,))}
       else{set heading(numbering:"A.1");k}
     }
   }

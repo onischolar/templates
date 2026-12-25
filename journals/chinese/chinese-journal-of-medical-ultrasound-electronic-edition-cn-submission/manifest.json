@@ -1,0 +1,72 @@
+{
+  "id": "chinese-journal-of-medical-ultrasound-electronic-edition-cn-submission",
+  "name": {
+    "zh": "中华医学超声杂志（电子版）投稿稿",
+    "en": "Chinese Journal of Medical Ultrasound (Electronic Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《中华医学超声杂志（电子版）》论著与综述投稿稿件。",
+    "en": "Research articles and reviews submitted to Chinese Journal of Medical Ultrasound (Electronic Edition)."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A.csl",
+  "reference": {
+    "label": "中华医学超声杂志（电子版）官网稿约（2020-11-24）",
+    "url": "https://chaosheng.cma-cmc.com.cn/CN/column/column42328.shtml"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金正式名称及编号；没有基金可留空。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、通讯地址及邮箱。"
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理与知情同意",
+        "en": "Ethics and consent"
+      },
+      "description": "涉及人体研究时按真实批准及知情同意情况填写。"
+    },
+    "submission_number": {
+      "type": "string",
+      "label": {
+        "zh": "稿件编号",
+        "en": "Manuscript number"
+      },
+      "description": "修改稿填写编辑部已有编号；首次投稿留空。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography",
+    "figures"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "china-petroleum-machinery-cn-submission",
+  "name": {
+    "zh": "石油机械投稿稿",
+    "en": "China Petroleum Machinery Submission"
+  },
+  "description": {
+    "zh": "适用于《石油机械》研究论文与综述投稿稿。",
+    "en": "Research papers and reviews for China Petroleum Machinery."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《石油机械》2026版投稿须知（2026-05-15）及2026版官方论文模板（2025-12-10）",
+    "url": "https://www.syjxzz.com.cn/info/22254?lang=zh"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中国图书馆分类号，如TE。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确认的文献标识码。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "录用后填写编辑部确认的DOI。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写省部级以上基金项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、性别、出生年、学历、职称、职务、工作、地址、电话、邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、职称与邮箱。"
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "涉密声明",
+        "en": "Confidentiality statement"
+      },
+      "description": "确认后填写未涉密或已按要求脱密的说明。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "confidentiality"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

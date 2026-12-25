@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
  let s(k)={let x=slots.at(k,default:[]);if x==none{[]}else{x}}
@@ -49,7 +54,7 @@
   }
  })
  set heading(numbering:none)
- let head(t,level:1,outline:true)=heading(level:level,outlined:outline,supplement:[],numbering:none,t)
+ let head(t,level:1,outline:true,source:none)=preserve-heading(source,heading(level:level,outlined:outline,supplement:[],numbering:none,t))
  let chapter=state("windsor-chapter",0)
  let section=state("windsor-heading-form",0)
  show heading:e=>context{
@@ -177,8 +182,8 @@
   if k==1{
    if not first{flip()};first=false;n+=1
    chapter.update(n)
-   head(x.body)
-  }else if k>1{head(x.body,level:k)}
+   head(x.body,source:x)
+  }else if k>1{head(x.body,level:k,source:x)}
   else{if has(x){first=false};x}
  }
  section.update(3)
@@ -187,18 +192,18 @@
   render-bib(s("bibliography"),size:12pt,leading:sp - 11.8pt,entry-spacing:gap,hanging-indent:36pt)
  }
  if has(s("appendix")){
-  let ttl=[]
+  let ttl=none
   let acc=[]
   let groups=()
   for x in parts(s("appendix")){
    if lev(x)==1{
     if has(acc){groups.push((ttl,acc))}
-    ttl=x.body;acc=[]
+    ttl=x;acc=[]
    }else{acc+=x}
   }
   if has(acc){groups.push((ttl,acc))}
   let first-anchor=none
-  if groups.len()>1 and not has(groups.first().first()) and has(groups.at(1).first()){
+  if groups.len()>1 and groups.first().first()==none and groups.at(1).first()!=none{
    let intro=parts(groups.remove(0).last())
    if intro.len()>0 and repr(intro.last().func())=="context"{first-anchor=intro.pop()}
    let (h,b)=groups.first()
@@ -210,10 +215,10 @@
     if i>0{flip()}
     if i==0 and first-anchor!=none{first-anchor}
     let pre=[Appendix #numbering("A",i+1)]
-    let t=if has(g.first()){[#pre: #g.first()]}else{pre}
+    let t=if g.first()!=none{[#pre: #g.first().body]}else{pre}
     [#metadata(t)<windsor-appendix>]
-    head(t,level:2)
-    for el in parts(g.last()){if lev(el)>0{head(el.body,level:calc.max(3,lev(el)))}else{el}}
+    head(t,level:2,source:g.first())
+    for el in parts(g.last()){if lev(el)>0{head(el.body,level:calc.max(3,lev(el)),source:el)}else{el}}
    }
   }
  }

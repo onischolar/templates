@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   show:oni-academic-defaults
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -140,14 +144,20 @@
     set text(size:10.5pt)
     if starts.len()==0{sec([附录 1],slots.appendix)}
     else{
-      let sub=counter("scu-adult-appendix")
-      let app(x)=if x.func()==heading and x.depth==1{sub.step();heading(context [附录 #sub.display("1")　#x.body],numbering:none)}
-        else if x.func()==heading{heading(x.body,level:x.depth,outlined:false,numbering:none)}else{x}
       let k=starts.first()
       let last=xs.slice(0,k).enumerate().filter(((_,x))=>x not in ([],[ ]) and x.func()!=parbreak).map(x=>x.first()).last(default:none)
       let at=if last!=none and xs.at(last).func()==(context []).func(){last}else{k}
       let adjusted=xs.slice(at,k)+(xs.at(k),)+xs.slice(0,at)+xs.slice(k+1)
-      new();adjusted.map(app).join()
+      new()
+      let n=0
+      for x in adjusted {
+        if x.func()==heading and x.depth==1 {
+          n+=1
+          keep-label(x,heading([附录 #n　#x.body],numbering:none))
+        } else if x.func()==heading {
+          keep-label(x,heading(x.body,level:x.depth,outlined:false,numbering:none))
+        } else {x}
+      }
     }
   }
   if slots.at("bibliography",default:none) not in (none,[]){sec([参考文献],render-bib(slots.bibliography,size:12pt,leading:8pt,entry-spacing:8pt))}

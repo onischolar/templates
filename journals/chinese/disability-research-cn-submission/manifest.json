@@ -1,0 +1,108 @@
+{
+  "id": "disability-research-cn-submission",
+  "name": {
+    "zh": "残疾人研究投稿论文",
+    "en": "Disability Research Submission"
+  },
+  "description": {
+    "zh": "适用于《残疾人研究》理论研究、实践探索、统计调查等学术论文和报告投稿。",
+    "en": "For research articles and reports submitted to Disability Research."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "中国残联《残疾人研究》2025–2026官方投稿要求及2025年第5期编辑部稿约",
+    "url": "https://www.cdpf.org.cn/ywpd/llyj/gzdt1/98ee7a1addbc488f8f5aa2bc5ddfe927.htm"
+  },
+  "params": {
+    "intro_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "首章编号",
+        "en": "First heading number"
+      },
+      "description": "有独立引言时从0开始；无引言时首章从1开始。",
+      "setup": true,
+      "default": "zero",
+      "options": [
+        "zero",
+        "one"
+      ],
+      "optionLabels": {
+        "zero": {
+          "zh": "0（引言）",
+          "en": "0 (Introduction)"
+        },
+        "one": {
+          "zh": "1（无引言）",
+          "en": "1 (No introduction)"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写副标题；中文文题一般不超过25字。",
+      "setup": false
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副标题",
+        "en": "English subtitle"
+      },
+      "description": "填写与中文对应的英文副标题。",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称编号，多项用阿拉伯数字编号及分号分隔。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写各作者的工作单位、科室、省市邮编、职称、学位及研究方向。",
+      "setup": false
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact information"
+      },
+      "description": "填写第一作者电话、邮箱、收刊详细地址和邮编。",
+      "setup": false
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名和邮箱。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

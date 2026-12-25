@@ -1,0 +1,81 @@
+{
+  "id": "journal-of-synthetic-crystals-cn-submission",
+  "name": {
+    "zh": "人工晶体学报投稿稿",
+    "en": "Journal of Synthetic Crystals Submission"
+  },
+  "description": {
+    "zh": "适用于《人工晶体学报》研究论文、研究快报和综合评述投稿。",
+    "en": "Research articles, rapid communications and reviews submitted to Journal of Synthetic Crystals."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《人工晶体学报》官方投稿平台（2024征稿简则及投稿须知）",
+    "url": "https://rgjtxb.jtxb.cn"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目正式名称及编号，与英文基金对应。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、出生年月、学位、职称和研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及电子邮箱。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写《中图法》分类号。"
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "填写第一作者与通信作者的真实ORCID（有则填）。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "orcid"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

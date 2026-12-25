@@ -28,7 +28,7 @@
   set par(justify: true, leading: lead, spacing: lead, first-line-indent: (amount: size, all: true))
   if synopsis {
     set page(margin: (top: 20mm, bottom: 20mm, left: 25mm, right: 25mm), numbering: "1", footer: context align(center, counter(page).display("1")), footer-descent: 5mm)
-    set text(font: zh-serif, lang: "ja", region: "JP", size: 10pt)
+    set text(font: ("MS Mincho",)+zh-serif, lang: "ja", region: "JP", size: 10pt)
     set par(justify: true, leading: 4.55pt, spacing: 4.55pt, first-line-indent: (amount: 10pt, all: true))
     set heading(numbering: none)
     show heading: set text(size: 12pt)

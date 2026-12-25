@@ -104,6 +104,7 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure:set block(above:5.5pt,below:5.5pt)
   set figure(gap:4pt)
+  show figure.where(kind:table):set figure(gap:6pt)
   set figure.caption(separator:h(.6em))
   show figure.caption:set text(font:zh-serif,size:9pt,weight:"regular",top-edge:9pt,bottom-edge:0pt)
   show figure.caption.where(kind:table):set text(font:zh-strong)

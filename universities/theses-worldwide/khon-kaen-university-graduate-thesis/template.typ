@@ -44,7 +44,7 @@
   show: oni-academic-defaults.with(continued:(none,continuation,continuation),repeat-caption:true,mark-first:false)
   set document(title:meta.title,author:if has(candidate){(candidate,)}else{()})
   // Graduate handbook 2569 (2026), 2.4: TH Sarabun New throughout a Thai thesis; an English one may use Times New Roman.
-  set text(font:tr(("TH Sarabun New","TH SarabunPSK"),())+latin-serif,size:fs,top-edge:fs,bottom-edge:0pt,lang:tr("th","en"),region:tr("TH","GB"),fill:black)
+  set text(font:if en{latin-serif}else{("TH Sarabun New",)+latin-serif},size:fs,top-edge:fs,bottom-edge:0pt,lang:tr("th","en"),region:tr("TH","GB"),fill:black)
   set page(paper:"a4",margin:(left:1.5in,right:1in,top:1.5in,bottom:1in),header:none,footer:none,numbering:none,header-ascent:1in)
   set par(first-line-indent:(amount:1.25cm,all:true),leading:lead,spacing:lead,justify:true)
   let logo()={

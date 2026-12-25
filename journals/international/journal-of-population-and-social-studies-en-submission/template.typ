@@ -41,16 +41,18 @@
   if main{pagebreak()}
  }
  if main{
+  let has-body=slots.body not in (none,"",[],[ ]) or get("bibliography") not in (none,"",[],[ ]) or get("appendix") not in (none,"",[],[ ])
   let abstract=get("abstract")
-  if yes(abstract) or kw.len()>0{
+  if yes(meta.title) or yes(abstract) or kw.len()>0{
    centered(meta.title,sticky:true)
    if yes(abstract){
     centered([Abstract],sticky:true)
     abstract
    }
    if kw.len()>0{p([#emph[Keywords:] #kw.join(", ")])}
-   pagebreak()
+   if has-body{pagebreak()}
   }
+  if has-body{
   set page(footer:context{
    let hits=query(<jpss-body-start>)
    if hits.len()>0{
@@ -78,5 +80,6 @@
    }
    context if measure(a,width:210mm - 2in).height < 140mm{block(breakable:false,a)}else{a}
   }
+   }
  }
 }

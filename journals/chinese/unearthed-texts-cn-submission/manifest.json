@@ -1,0 +1,99 @@
+{
+  "id": "unearthed-texts-cn-submission",
+  "name": {
+    "zh": "出土文献投稿论文",
+    "en": "Unearthed Texts Submission"
+  },
+  "description": {
+    "zh": "适用于《出土文献》研究论文、学术史和书评等稿件投稿。",
+    "en": "For research articles, historiographical studies and reviews submitted to Unearthed Texts."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "清华大学《出土文献》2025-08-19征稿启事及2025第3期原刊文章、2026第4期",
+    "url": "https://www.ctwx.tsinghua.edu.cn/info/1072/3384.htm"
+  },
+  "params": {
+    "note_place": {
+      "type": "string",
+      "label": {
+        "zh": "注释位置",
+        "en": "Note position"
+      },
+      "setup": true,
+      "default": "end",
+      "description": "正文方括号编号连续；可选文末集中注释或当页页下注释。",
+      "options": [
+        "end",
+        "foot"
+      ],
+      "optionLabels": {
+        "end": {
+          "zh": "文末注",
+          "en": "Endnotes"
+        },
+        "foot": {
+          "zh": "页下注",
+          "en": "Footnotes"
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写副标题，不含破折号。",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目全称与编号。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者职称、学历等。",
+      "setup": false
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact information"
+      },
+      "description": "填写通讯地址、邮编、电话和邮箱。",
+      "setup": false
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写必要的通信作者联系信息。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ]
+}

@@ -1,6 +1,8 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6%EF%BC%88%E4%BA%BA%E6%96%87%E7%A4%BE%E7%A7%91%EF%BC%89/%E6%B8%85%E5%8D%8E%E5%A4%A7%E5%AD%A6%EF%BC%88%E4%BA%BA%E6%96%87%E7%A4%BE%E7%A7%91%EF%BC%89.csl")
+  let emit-auto = other-style and slots.bib_entries.len()>0
   show:oni-academic-defaults
   show:oni-figures.with(layout:p=>{
     let caps=block(width:100%,sticky:p.above,above:if p.above{0pt}else{4pt},below:if p.above{4pt}else{0pt},{
@@ -102,9 +104,9 @@
   if has(s("body")){s("body")}
   if has(s("appendix")){s("appendix")}
   if not meta.is_blind and has(s("acknowledgements")){row([#strong[致谢：]#s("acknowledgements")],size:10.5pt)}
-  if has(s("bib_manual")) or (meta.at("reference_list",default:false)==true and has(s("bibliography"))){
+  if emit-auto or has(s("bib_manual")) or (meta.at("reference_list",default:false)==true and has(s("bibliography"))){
     row([参考文献：],font:zh-strong,bold:true,size:10.5pt,sticky:true)
-    render-bib(if has(s("bib_manual")){s("bib_manual")}else{s("bibliography")},size:10.5pt,leading:5.25pt,hanging-indent:2em)
+    render-bib(if emit-auto{s("bibliography")}else if has(s("bib_manual")){s("bib_manual")}else{s("bibliography")},size:10.5pt,leading:5.25pt,hanging-indent:2em)
   }
   row(f("title_en"),font:latin-serif,size:15pt,bold:true,a:center,sticky:true)
   row(authorline(en:true),font:latin-serif,size:12pt,a:center,sticky:true)

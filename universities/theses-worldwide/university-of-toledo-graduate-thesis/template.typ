@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
@@ -184,20 +190,21 @@
    if h!=none or payload.len()>0{groups.push((h,lead,payload))}
    groups
  }
- let top-title(prefix,t)={
+ let top-title(prefix,t,original:none)={
+   let titled(c)={let h=major(c);if original==none{h}else{labelled-heading(original,h)}}
    if def {
      v(46pt,weak:false)
      {
        show heading:set text(size:22pt,top-edge:1em)
        show heading:set par(leading:51pt)
-       major([#prefix#linebreak()#t])
+       titled([#prefix#linebreak()#t])
      }
      v(43pt,weak:false)
    }else{
      v(if apa{13.2pt}else{17pt},weak:false)
-     if apa{align(center,major([#prefix#linebreak()#t]))}
+     if apa{align(center,titled([#prefix#linebreak()#t]))}
      else {
-       {show heading:set par(leading:19.6pt);align(center,major([#prefix#linebreak()#t]))}
+       {show heading:set par(leading:19.6pt);align(center,titled([#prefix#linebreak()#t]))}
        v(15.3pt,weak:false)
      }
    }
@@ -221,7 +228,7 @@
    anchor.join()
    let n=i+1
    let label=if def{str(n)}else{words(n)}
-   if h!=none{top-title([Chapter #label],h.body)}
+   if h!=none{top-title([Chapter #label],h.body,original:h)}
    if def{
      counter(heading).update((n,))
      set heading(numbering:"1.1")
@@ -237,7 +244,7 @@
      flip()
      anchor.join()
      let label=numbering("A",i+1)
-     top-title([Appendix #label],if h==none{[Supplementary Material]}else{h.body})
+     top-title([Appendix #label],if h==none{[Supplementary Material]}else{h.body},original:h)
      if def{
        counter(heading).update((1,))
        set heading(numbering:(..v)=>{let a=v.pos().slice(1);if a.len()==0{label}else{label+"."+a.map(str).join(".")}})

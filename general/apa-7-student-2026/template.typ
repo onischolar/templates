@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   show: oni-academic-defaults
   let m(k,d:"")=meta.at(k,default:d)
   let title=meta.title
@@ -103,7 +118,7 @@
         (visible.first().func()==figure and visible.first().kind in (image,table))
         or repr(visible.first()).starts-with("styled(child: context()")
       )
-      heading[Appendix#if n>1{[ #letter]}]
+      rehead(if breaks.len()>0{pieces.at(breaks.at(i))}else{none},[Appendix#if n>1{[ #letter]}])
       if breaks.len()>0{align(center,strong(pieces.at(breaks.at(i)).body))}
       counter(figure.where(kind:image)).update(0)
       counter(figure.where(kind:table)).update(0)

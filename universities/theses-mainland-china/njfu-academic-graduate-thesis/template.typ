@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   let get(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let doctorate=get("doctoral")==true
@@ -234,7 +249,7 @@
       let anchor=intro.last(default:none)
       let anchored=anchor!=none and anchor.func()==(context {}).func()
       if anchored{anchor}
-      sec([附录 #n#h(1em)#s.at(k).body])
+      rehead(s.at(k),[附录 #n#h(1em)#s.at(k).body])
       for q in (if anchored{intro.slice(0,-1)}else{intro}){q}
       counter(heading).update((v + 1,0))
       set heading(numbering:(..z)=>numbering("A.1",..z.pos()))

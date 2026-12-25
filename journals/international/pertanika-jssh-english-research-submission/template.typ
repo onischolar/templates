@@ -14,7 +14,7 @@
     if u==none {k} else {u.name_en}
   }
   let email(x)=link("mailto:"+x,x.replace(regex("[@._+-]"),m=>m.text+str(sym.zws)))
-  let sr=latin-serif.at(1)
+  let sr=latin-serif
   let rt=if have(get("running_title")) {get("running_title")} else {meta.title}
   set document(title:meta.title,author:aa.map(nm))
   set page(paper:"a4",margin:25.4mm,numbering:"1",number-align:right,

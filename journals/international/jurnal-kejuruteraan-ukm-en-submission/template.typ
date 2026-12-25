@@ -20,7 +20,7 @@
     place(bottom,dy:-51.8pt,block(width:100%,align(right,text(size:12pt,top-edge:12pt,bottom-edge:0pt,counter(page).display("1")))))
   })
   set columns(gutter:35.4pt)
-  set text(font:latin-serif.at(1),size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en")
+  set text(font:latin-serif,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en")
   set par(justify:true,leading:1.55pt,spacing:1.55pt,first-line-indent:28.35pt)
   let band(c,level:1) = block(width:100%,sticky:true,above:10pt,below:6pt,{
     set par(first-line-indent:0pt,justify:false)

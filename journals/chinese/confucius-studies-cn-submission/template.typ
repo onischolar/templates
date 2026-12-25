@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   show: oni-academic-defaults
   show: oni-figures
   let p(k)=meta.at(k,default:"")
@@ -77,7 +78,11 @@
   if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
   if has(p("statement")){row([#strong[声明：]#p("statement")])}
   let manual=slots.at("bib_manual",default:none)
-  if manual!=none and manual!=[]{footnote(manual)}
+  if not other-style and manual!=none and manual!=[]{footnote(manual)}
+  if other-style and (slots.bib_entries.len()>0 or slots.at("bib_manual",default:none) not in (none,[],[ ])) {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
   {
     set text(font:latin-serif,lang:"en")
     if has(p("title_en")){row(p("title_en"),font:latin-serif,size:14pt,weight:"bold",pos:center,above:9pt,sticky:true)}

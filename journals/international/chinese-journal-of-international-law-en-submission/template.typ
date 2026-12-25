@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": latin-serif
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://www.zotero.org/styles/oscola")
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
@@ -22,7 +23,7 @@
     if preferred==none {k} else {preferred.name_en}
   }
   let mail(e)=link("mailto:"+e,e.replace(regex("[@._+-]"),m=>m.text+str(sym.zws)))
-  let fontset=latin-serif
+  let fontset=("Garamond",) + latin-serif
   let body-size=11.5pt
   let pitch=13.95pt
   let raw-head=get("short_title")
@@ -69,7 +70,7 @@
     })
   }
   let targets=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link: it=>if it.dest in targets {it.body} else {it}
+  show link: it=>if not other-style and (it.dest in targets) {it.body} else {it}
   block(width:100%,below:pitch,sticky:true,align(center,meta.title))
   if authors.len()>0 {
     let private-notes=()
@@ -96,4 +97,8 @@
   }
   slots.body
   if "appendix" in slots {slots.appendix}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
 }

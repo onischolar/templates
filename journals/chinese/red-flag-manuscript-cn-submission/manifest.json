@@ -1,0 +1,80 @@
+{
+  "id": "red-flag-manuscript-cn-submission",
+  "name": {
+    "zh": "红旗文稿投稿",
+    "en": "Red Flag Manuscript Submission"
+  },
+  "description": {
+    "zh": "适用于《红旗文稿》的理论文章、学术讨论和评论稿件投稿。",
+    "en": "For theoretical essays, scholarly discussions and commentaries submitted to Red Flag Manuscript."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "求是网《红旗文稿》2026年第23期正式文章及编辑部投稿声明",
+    "url": "https://www.qstheory.cn/20261211/9bdc759f0a4046578ffb75f95e3faa29/c.html"
+  },
+  "params": {
+    "column": {
+      "type": "string",
+      "label": {
+        "zh": "拟投栏目",
+        "en": "Proposed section"
+      },
+      "description": "如理论讨论、评论；未定可留空。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "文章如有副标题可填写。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author information"
+      },
+      "description": "填写实际作者所属单位、职务或研究方向，置于文末。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "供编辑联系的实际通讯地址、电话或邮箱。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "如需标明基金资助，填写项目名称及编号。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements",
+    "abstract-en"
+  ]
+}

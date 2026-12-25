@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors.map(a=>a.name)}
@@ -193,7 +208,7 @@
         new();[#metadata(none)<gxu-app-mark>]
         let prefix=if idx==first{rows.slice(0,idx)}else{()}
         if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-        title([附录 #x.body]);prefix.join()
+        rehead(x,[附录 #x.body]);prefix.join()
       }else{x}
     }
   }

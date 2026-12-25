@@ -2,6 +2,9 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   show: oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let blind=meta.is_blind
@@ -82,7 +85,7 @@
       text(font:zh-sans,weight:"bold",size:(15pt,14pt,12pt).at(lv - 2,default:12pt))[#prefix(hd)#hd.body]
     })}
   }
-  let chapter(x)=heading(x,numbering:none)
+  let chapter(x,target:none)=labeled(heading(x,numbering:none),target:target)
   if "abstract" in slots {
     centered(meta.title,b:14pt)
     centered([摘　要],s:15pt,b:14pt)
@@ -166,11 +169,11 @@
     pagebreak(weak:true);chapter([参考文献])
     render-bib(slots.bibliography,size:10.5pt,leading:6pt,entry-spacing:6pt,hanging-indent:2em)
   }
-  let app(n,t)={
+  let app(n,t,target:none)={
     pagebreak(weak:true)
     let a=numbering("A",n)
     [#metadata(a)<zjnu-mpa-app>]
-    chapter(if t==[]{[附录 #a]}else{[附录 #a　#t]})
+    chapter(if t==[]{[附录 #a]}else{[附录 #a　#t]},target:target)
   }
   if "appendix" in slots {
     let xs=nodes(slots.appendix)
@@ -182,7 +185,7 @@
         let last=prefix.last(default:none)
         let anchored=last!=none and last.func()==(context {}).func()
         if anchored{last}
-        app(i+1,xs.at(k).body)
+        app(i+1,xs.at(k).body,target:xs.at(k).at("label",default:none))
         (if anchored{prefix.slice(0,-1)}else{prefix}).join()
         xs.slice(k+1,starts.at(i+1,default:xs.len())).join()
       }

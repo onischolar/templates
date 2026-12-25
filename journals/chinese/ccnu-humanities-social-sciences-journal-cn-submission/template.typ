@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
  show: oni-academic-defaults
  let authors=if meta.is_blind{()}else{meta.authors}
  let named-en=authors.filter(a=>a.at("name_en",default:"")!="")
@@ -30,7 +31,7 @@
  show footnote.entry:set text(font:song,size:8.25pt,top-edge:8.25pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:3.8pt,spacing:3.8pt)
  let targets=slots.bib_entries.map(e=>e.target).filter(ok).map(label)
- show link:l=>if l.dest in targets{l.body}else{l}
+ show link:l=>if not other-style and (l.dest in targets) {l.body}else{l}
  show heading:hd=>{
   set par(first-line-indent:0pt,justify:false)
   if hd.level==1{
@@ -120,6 +121,10 @@
  slots.body
  if ok(s("appendix")){cent(lab([附录]),size:11.16pt,above:10pt,below:6pt);s("appendix")}
  if not meta.is_blind and ok(s("acknowledgements")){field(lab("致谢"),s("acknowledgements"),indent:20.95pt)}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
  if ok(f("title_en")) or ok(s("abstract-en")) or meta.keywords_en_list.len()>0{
   v(21pt)
   if ok(f("title_en")){cent(f("title_en"),size:14.75pt,bold:true,face:latin-serif,below:9pt)}

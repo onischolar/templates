@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
   show:oni-academic-defaults
   let two=meta.at("manuscript_kind",default:"research")=="commentary"
   let face=(..latin-serif,..zh-serif)
@@ -66,12 +67,12 @@
     let loc=e.note.location()
     set text(font:(..latin-serif,..zh-fangsong),size:10.5pt)
     set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt)
-    show link:l=>if l.dest in native{l.body}else{l}
+    show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
     block([#link(loc,mark(foot.at(loc).first(),loc.page()))#h(.55em)#e.note.body])
   }
   let flatten(b)={
     if b.func()==footnote{flatten(b.body)}
-    else if b.func()==link and b.dest in native{flatten(b.body)}
+    else if not other-style and (b.func()==link and b.dest in native) {flatten(b.body)}
     else if b.func()==[].func(){b.children.map(flatten).join()}
     else if b.func()==par{par(flatten(b.body))}
     else{b}
@@ -94,10 +95,14 @@
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   let core()={
-    show link:l=>if l.dest in native{l.body}else{l}
+    show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
     notes(slots.body)
     if "appendix" in slots{heading([附录],numbering:none);notes(slots.appendix)}
   }
   v(7pt)
   core()
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
 }

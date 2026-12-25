@@ -67,6 +67,7 @@
     let p=ns.pos()
     if p.len()==1{[第#numbering("一",p.first())章]}else{numbering("1.1",..p.slice(1))}
   }
+
   set heading(numbering:chapter-label)
   show heading:it=>{
     let l=it.level
@@ -169,7 +170,16 @@
     set text(size:10.5pt);set par(leading:9.5pt,spacing:9.5pt)
     explicit([附　　录],{
       for c in nodes(slots.at("appendix",default:[])){
-        if c.func()==heading{heading(c.body,level:calc.min(c.at("depth",default:1)+1,4),numbering:none)}
+        if c.func()==heading{{
+          let fields=c.fields()
+          let tag=fields.remove("label",default:none)
+          let old-depth=fields.remove("depth",default:none)
+          fields.insert("level",calc.min(c.depth+1,4))
+          fields.insert("numbering",none)
+          let body=fields.remove("body")
+          let hd=heading(..fields,body)
+          if tag!=none{[#hd#tag]}else{hd}
+        }}
         else{c}
       }
       if "appendix-references" in slots{heading([附录参考文献],level:2,numbering:none);slots.at("appendix-references")}

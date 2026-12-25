@@ -15,7 +15,7 @@
   let joint=g("partner")!=""
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:(top:if joint{18mm}else{22mm},bottom:22mm,left:26mm,right:26mm),numbering:none,header:none,footer:none)
-  set text(font:latin-sans,lang:"fr",region:"FR",size:12pt,weight:"bold",top-edge:1em,bottom-edge:0pt)
+  set text(font:("Arial Narrow",)+latin-sans,lang:"fr",region:"FR",size:12pt,weight:"bold",top-edge:1em,bottom-edge:0pt)
   set par(leading:4pt,spacing:4pt,first-line-indent:0pt,justify:false)
   align(center,{
     text(size:18pt,fill:rgb("#e94249"),[THÈSE POUR OBTENIR LE GRADE DE DOCTEUR#linebreak()DE L’UNIVERSITÉ DE MONTPELLIER])

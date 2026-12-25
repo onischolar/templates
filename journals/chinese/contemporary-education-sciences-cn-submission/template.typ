@@ -55,6 +55,12 @@
     if named and has(g("author_bio")){summary([#text(font:zh-strong)[作者简介：]#g("author_bio")])}
   }
   place(top,scope:"parent",float:true,front)
+  // Body notes are collected in endnotes; do not repeat them underneath full-width figures.
+  show: oni-figures.with(layout:p=>{
+    if p.above {p.caption; p.body} else {p.body; p.caption}
+    if p.translated!=none {block(above:.35em,p.translated)}
+    if p.note!=none {block(above:.35em,align(left,text(size:.85em,p.note)))}
+  })
   {
     show footnote:n=>note-show(n)
     let hnum(..n)={

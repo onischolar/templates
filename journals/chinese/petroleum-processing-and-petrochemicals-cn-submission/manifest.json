@@ -1,0 +1,81 @@
+{
+  "id": "petroleum-processing-and-petrochemicals-cn-submission",
+  "name": {
+    "zh": "《石油炼制与化工》投稿稿",
+    "en": "Petroleum Processing and Petrochemicals Submission"
+  },
+  "description": {
+    "zh": "适用于《石油炼制与化工》研究报告及综述稿件投稿。",
+    "en": "Research reports and review submissions for Petroleum Processing and Petrochemicals."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AD%A6%E6%8A%A5/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《石油炼制与化工》编辑部现行征稿简则第2条",
+    "url": "http://www.sylzyhg.com/CN/column/column9.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写职称、学位、专业及成果，不超过50字。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写联系人姓名。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写电话、地址、邮编及电子邮箱。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及批准编号。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "correspondence",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

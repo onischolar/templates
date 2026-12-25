@@ -35,7 +35,7 @@
       align(center,text(font:latin-sans,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt,[Japan Concrete Institute]))
     },
     footer:context {align(center,fmt(counter(page).display("1"),size:10.5pt))})
-  set text(font:latin-serif,size:9.5pt,top-edge:9.5pt,bottom-edge:0pt,lang:"en")
+  set text(font:("Garamond",)+latin-serif,size:9.5pt,top-edge:9.5pt,bottom-edge:0pt,lang:"en")
   set document(title:meta.title,author:names.map(nm))
   set par(justify:false,first-line-indent:(amount:14.2pt,all:false),leading:line-gap,spacing:line-gap)
   set par.line(numbering:n=>fmt(str(n),size:10.5pt),numbering-scope:"document",number-margin:left,number-clearance:15.2pt)

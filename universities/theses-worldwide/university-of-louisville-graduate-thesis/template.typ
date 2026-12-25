@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -34,8 +39,8 @@
  show heading.where(level:2):set align(center)
  show heading.where(level:3):set align(center)
  show heading.where(level:4):set text(weight:"bold")
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
- let start(c,listed:true,gap:15.6pt)={v(72pt,weak:false);show heading:set block(below:gap,sticky:true);head(c,listed:listed)}
+ let head(c,listed:true,source:none)=preserve-heading(source,heading(c,level:1,numbering:none,outlined:listed,bookmarked:true))
+ let start(c,listed:true,gap:15.6pt,source:none)={v(72pt,weak:false);show heading:set block(below:gap,sticky:true);head(c,listed:listed,source:source)}
  let span(c,step:13.8pt)=block(width:100%,above:0pt,below:0pt,{
    set par(leading:step - 12pt,spacing:1.8pt,first-line-indent:0pt)
    align(center,c)
@@ -172,7 +177,7 @@
  for (i,(h,anchor,content)) in parts(s("body")).enumerate(){
    if i>0{flip()}
    anchor.join()
-   if h!=none{start(upper(h.body),gap:43.2pt)}
+   if h!=none{start(upper(h.body),gap:43.2pt,source:h)}
    content.join()
  }
  if (slots.at("bibliography", default: none) not in (none, [], [ ])){
@@ -186,7 +191,7 @@
      anchor.join()
      let prefix=if all.len()>1 {[APPENDIX #numbering("A",i+1)]}else{[APPENDIX]}
      let at=if h==none{prefix}else{if lower(h.body.fields().at("text",default:"")).starts-with("appendix"){upper(h.body)}else{[#prefix: #upper(h.body)]}}
-     start(at)
+     start(at,source:h)
      content.join()
    }
  }

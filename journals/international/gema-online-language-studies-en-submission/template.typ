@@ -15,7 +15,7 @@
   let has(v)=v not in ("",none,[],())
   let blind=get("is_blind")==true
   let aa=if blind {()} else {meta.at("authors",default:())}
-  let ser=latin-serif.at(1)
+  let ser=latin-serif
   let name(a)=if has(a.at("name_en",default:"")) {a.name_en} else {a.name}
   let af(a)=a.at("affiliation_list",default:()).filter(u=>has(u.name))
   let units=aa.map(af).flatten()

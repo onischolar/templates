@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:), slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
@@ -18,7 +19,7 @@
  let mark=<jhkg-note>
  let idx(i)="["+str(i)+"]"
  let ref-targets=slots.bib_entries.map(e=>e.target).filter(ok).map(label)
- show link:l=>if l.dest in ref-targets{l.body}else{l}
+ show link:l=>if not other-style and (l.dest in ref-targets) {l.body}else{l}
  let note-tag(i)=label("jhkg-end-"+str(i))
  let size(pt,v,font:song)=text(font:font,size:pt,top-edge:pt,bottom-edge:0pt,v)
  let mid(pt,face,v,after:4pt)=block(width:100%,sticky:true,below:after,align(center,size(pt,v,font:face)))
@@ -88,4 +89,8 @@
    }
   }
  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
 }

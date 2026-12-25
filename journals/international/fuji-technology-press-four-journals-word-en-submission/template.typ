@@ -29,7 +29,7 @@
   let pub=title-list.at(which,default:title-list.jdr)
   let sz=10.5pt
   let step=12.1pt
-  let serif=latin-serif.at(1)
+  let serif=latin-serif
   let showline(c,s:sz)=text(font:serif,size:s,top-edge:s,bottom-edge:0pt,c)
   set document(title:meta.title,author:aa.map(name))
   set columns(gutter:36pt)

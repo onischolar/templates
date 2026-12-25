@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
  show: oni-academic-defaults
  let m(k,d:"")={let v=meta.at(k,default:d);if v==none{d}else{v}}
  let s(k)={let v=slots.at(k,default:[]);if v==none{[]}else{v}}
@@ -84,7 +88,7 @@
  set math.equation(numbering:"(1)")
  let seq(c)=if c.has("children"){c.children.map(seq).flatten()}else{(c,)}
  let top(c)=c.func()==heading and {let a=c.fields().at("level",default:auto);if a==auto{c.fields().at("depth",default:1)==1}else{a==1}}
- let section(c)=align(center,heading(level:1,numbering:none,c))
+ let section(c,source:none)=align(center,keep-label(source,heading(level:1,numbering:none,c)))
  let group(raw,app:false)={
   let elements=seq(raw)
   if app {
@@ -98,7 +102,7 @@
    if top(x){
     ch+=1;flip()
     let tag=if not app{[Chapter #ch]}else if count==1{[Appendix]}else{[Appendix #numbering("A",ch)]}
-    if app {section([#tag: #x.body])} else {section([#upper(tag)#linebreak()#upper(x.body)])}
+    if app {section([#tag: #x.body],source:x)} else {section([#upper(tag)#linebreak()#upper(x.body)],source:x)}
    }else{
     x
    }

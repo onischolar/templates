@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
   let g(k)=meta.at(k,default:"")
   let doctorate=true
   let professional=g("professional")==true
@@ -236,7 +242,7 @@
     for x in app{
       if x.func()==heading and x.depth==1{
         idx+=1;new();[#metadata(none)<scau-app>]
-        title([附录 #numbering("A",idx)#h(1em)#x.body],listed:true)
+        tagged-h(x,title([附录 #numbering("A",idx)#h(1em)#x.body],listed:true))
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
       }else{x}
     }

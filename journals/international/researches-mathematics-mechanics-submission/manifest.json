@@ -1,0 +1,118 @@
+{
+  "id": "researches-mathematics-mechanics-submission",
+  "name": {
+    "zh": "数学与力学研究期刊投稿",
+    "en": "Researches in Mathematics and Mechanics Submission"
+  },
+  "description": {
+    "zh": "适用于敖德萨国立大学《数学与力学研究》（Researches in Mathematics and Mechanics）的乌克兰语与英语投稿稿件。",
+    "en": "For Ukrainian and English manuscript submissions to Researches in Mathematics and Mechanics, Odesa I. I. Mechnikov National University."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "uk-UA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Current 2026 author instructions — Researches in Mathematics and Mechanics; 2026 Vol. 31 issue 1 original journal samples",
+    "url": "https://rmm-journal.onu.edu.ua/about/submissions"
+  },
+  "params": {
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC 分类号",
+        "en": "UDC"
+      },
+      "description": "Enter the Universal Decimal Classification identifier, for example 51.",
+      "setup": true
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC 分类号",
+        "en": "MSC"
+      },
+      "description": "Enter mathematical subject classifications, for example 00A05.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title for a Ukrainian manuscript when providing the second summary."
+    },
+    "title_uk": {
+      "type": "string",
+      "label": {
+        "zh": "乌语题名",
+        "en": "Назва українською"
+      },
+      "description": "Enter the Ukrainian title for an English manuscript when providing its second summary."
+    },
+    "keywords_uk": {
+      "type": "string",
+      "label": {
+        "zh": "乌语关键词",
+        "en": "Ключові слова українською"
+      },
+      "description": "Enter 5–8 Ukrainian keywords separated by semicolons for an English manuscript."
+    },
+    "ai_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "AI 使用声明",
+        "en": "AI declaration"
+      },
+      "description": "Describe the actual use or non-use of AI tools according to the journal policy."
+    },
+    "conflict_of_interest": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Competing interests"
+      },
+      "description": "Disclose actual interests or state their absence, if applicable."
+    },
+    "funding_statement": {
+      "type": "string",
+      "label": {
+        "zh": "资助信息",
+        "en": "Funding"
+      },
+      "description": "Enter the actual sources of research funding or state that none were received."
+    },
+    "corresponding_author": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding author"
+      },
+      "description": "Enter the name of the author designated for correspondence."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "abstract-en",
+    "abstract-uk",
+    "acknowledgements",
+    "funding",
+    "ai-declaration",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "corresponding_author",
+      "funding_statement"
+    ],
+    "privateSlots": [
+      "funding",
+      "acknowledgements"
+    ]
+  }
+}

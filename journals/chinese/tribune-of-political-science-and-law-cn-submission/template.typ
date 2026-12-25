@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "chicago-notes-bibliography")
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
@@ -35,7 +36,7 @@
  set footnote.entry(separator:line(length:27%,stroke:.45pt),clearance:7pt,gap:3pt,indent:16pt)
  show footnote.entry:set text(font:(latin-serif,zh-serif).flatten(),size:8pt,top-edge:8pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
- show link:l=>if l.dest in targets{l.body}else{l}
+ show link:l=>if not other-style and (l.dest in targets) {l.body}else{l}
  set heading(numbering:(..seq)=>{
   let p=seq.pos(); let n=if p.len()==1{p.first()-off}else{p.last()}
   if n<=0{[]}else{numbering(("一、","（一）","1.","（1）").at(calc.min(3,p.len()-1)),n)}
@@ -89,6 +90,10 @@
  }
  slots.body
  if ok(s("appendix")){heading(numbering:none)[附录];s("appendix")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
  {
   set text(font:latin-serif,lang:"en")
   if ok(f("title_en")){title(f("title_en"),14pt,latin-serif,above:20pt,below:12pt,leading:13.5pt)}

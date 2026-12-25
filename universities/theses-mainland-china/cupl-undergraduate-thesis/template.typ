@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
@@ -170,10 +176,10 @@
   for el in body{
     if is-main-heading(el){
       if el.body==[引言] or el.body==[绪论]{
-        heading([引　　言],numbering:none);passed-intro=true
+        tagged-h(el,heading([引　　言],numbering:none));passed-intro=true
       }else{
         if passed-intro{new();passed-intro=false}
-        if el.body==[结论]{heading([结　　论],numbering:none)}else{el}
+        if el.body==[结论]{tagged-h(el,heading([结　　论],numbering:none))}else{el}
       }
     }else{el}
   }

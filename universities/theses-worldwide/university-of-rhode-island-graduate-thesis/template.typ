@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -37,8 +42,8 @@
  show heading.where(level:5):set align(left)
  let single(c)={set par(justify:false,leading:1.8pt,spacing:1.8pt,first-line-indent:0pt);c}
  let ctl(c)=block(width:100%,above:0pt,below:0pt,align(center,single(if c=="" {box(height:12pt)}else{c})))
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
- let major(c,listed:true)=head(c,listed:listed)
+ let head(c,listed:true,source:none)=preserve-heading(source,heading(c,level:1,numbering:none,outlined:listed,bookmarked:true))
+ let major(c,listed:true,source:none)=head(c,listed:listed,source:source)
  let folio(style)=context align(center,move(dx:-25.2pt,box(counter(page).display(style))))
  let cover-line(c)=block(width:100%,above:0pt,below:0pt,align(center,if c=="" {box(height:12pt)}else{c}))
  let lines(arr,gap:15.6pt)={
@@ -156,7 +161,7 @@
    for e in nodes{
      if is-top(e){
        if h!=none{groups.push((h,payload));payload=()}
-       h=e.body
+       h=e
      }else{payload.push(e)}
    }
    if h!=none or payload.len()>0{groups.push((h,payload))}
@@ -168,7 +173,7 @@
    if h!=none{
      ctl([CHAPTER #str(i+1)])
      v(29.4pt,weak:false)
-     {show heading:set align(left);show heading:set block(above:0pt,below:29.4pt,sticky:true);head(upper(h))}
+     {show heading:set align(left);show heading:set block(above:0pt,below:29.4pt,sticky:true);head(upper(h.body),source:h)}
    }
    payload.join()
  }
@@ -183,7 +188,7 @@
    for (i,(h,body)) in all-parts.enumerate(){
      flip()
      let prefix=if all-parts.len()>1 {[APPENDIX #numbering("A",i+1)]}else{[APPENDIX]}
-     major(if h==none {prefix}else{[#prefix: #upper(h)]})
+     major(if h==none {prefix}else{[#prefix: #upper(h.body)]},source:h)
      body.join()
    }
  }

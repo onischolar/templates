@@ -1,0 +1,143 @@
+{
+  "id": "insulating-materials-cn-submission",
+  "name": {
+    "zh": "绝缘材料投稿稿",
+    "en": "Insulating Materials Submission"
+  },
+  "description": {
+    "zh": "适用于《绝缘材料》研究论文、综述投稿稿。",
+    "en": "Research and review manuscripts for Insulating Materials."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%9C%E5%8C%97%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E4%B8%9C%E5%8C%97%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "reference": {
+    "label": "编辑部现行投稿指南与2026年第59卷第7期原刊对照",
+    "url": "https://jyct.cbpt.cnki.net/WKD/WebPublication/wkTextContent.aspx?navigationContentID=0a96be87-490b-49ff-90aa-bee7b5d1b2cc&mid=jyct"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名含义一致的英文题名。",
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号，类别号后给出3位数字。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期，未获留空。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金正式名称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、学位、职称和研究方向。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写姓名、出生年、性别、学位、职称、研究方向及联系方式。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "填已分配的 DOI；投稿前未知可留空。"
+    },
+    "postal_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写作者详细通信地址。"
+    },
+    "postal_code": {
+      "type": "string",
+      "label": {
+        "zh": "邮编",
+        "en": "Postal code"
+      },
+      "description": "填写通信地址的邮政编码。"
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "填写联系人常用电话。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "填编辑部确认的修回日期，未修回留空。"
+    },
+    "mobile_phone": {
+      "type": "string",
+      "label": {
+        "zh": "手机号",
+        "en": "Mobile phone"
+      },
+      "description": "填写联系人常用手机号。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received_date",
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "postal_contact",
+      "postal_code",
+      "contact_phone",
+      "revised_date",
+      "mobile_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

@@ -102,7 +102,10 @@
   show figure.caption:set par(first-line-indent:0pt,justify:false)
   set table(stroke:(x:none,y:.5pt),align:center,inset:(x:3pt,y:3pt))
   set footnote(numbering:n=>context{
-    let prior=query(footnote).filter(f=>f.location().page() < here().page()).len()
+    let all-notes = query(footnote)
+    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
+    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
+    let prior = all-notes.filter(f => f.location().page() < anchor-page).len()
     numbering("①",calc.max(1,n - prior))
   })
   set footnote.entry(clearance:6pt,gap:4pt,indent:0pt,separator:line(length:30%,stroke:.45pt))

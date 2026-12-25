@@ -1,0 +1,88 @@
+{
+  "id": "journal-of-jiangsu-university-natural-science-cn-submission",
+  "requires": "0.18.4",
+  "name": {
+    "zh": "《江苏大学学报（自然科学版）》投稿稿",
+    "en": "Journal of Jiangsu University (Natural Science Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《江苏大学学报（自然科学版）》的工程技术、自然科学及交叉研究论文投稿。",
+    "en": "For engineering, natural science and interdisciplinary research submissions to Journal of Jiangsu University (Natural Science Edition)."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "编辑部2026-11-01征稿启事及2024-12-27投稿指南",
+    "url": "https://zzs.ujs.edu.cn/xbzkb/CN/news/news32.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名对应的英文译名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写出生年、性别、籍贯、学位、职称、研究方向及邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写实际通信作者姓名和邮箱。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写实际中图分类号，例如 U491。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写实际标志码，例如 A。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

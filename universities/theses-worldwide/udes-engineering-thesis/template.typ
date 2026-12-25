@@ -16,7 +16,7 @@
   let centered(c, size: 12pt, weight: "regular") = block(width: 100%, align(center, text(size: size, weight: weight, c)))
   set document(title: meta.title, author: if named { meta.authors.map(a => a.name) } else { () })
   set page(paper: "a4", margin: (left: 35mm, right: 25mm, top: 15mm, bottom: 20mm), numbering: none)
-  set text(font: if doctoral { latin-serif } else { latin-sans }, lang: "de", size: 12pt, top-edge: 1em, bottom-edge: 0pt)
+  set text(font: if doctoral { latin-serif } else { ("Arial",)+latin-sans }, lang: "de", size: 12pt, top-edge: 1em, bottom-edge: 0pt)
   set par(justify: true, leading: lead, spacing: 9pt)
   if doctoral {
     set par(justify: false, leading: 4pt, spacing: 5pt)

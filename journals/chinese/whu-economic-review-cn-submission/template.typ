@@ -87,11 +87,12 @@
     row([参考文献],font:zh-strong,weight:"bold",above:12pt,sticky:true)
     set text(size:11pt)
     set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:true)
-    let sorted=entries.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+entries.filter(e=>e.lang!="zh").sorted(key:e=>e.order)
+    let numbered=meta.at("style",default:none) not in (none,"","gb-t-7714-2015-author-date") and entries.any(e=>e.label!=none)
+    let sorted=if numbered {entries}else{entries.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+entries.filter(e=>e.lang!="zh").sorted(key:e=>e.order)}
     let corrections=g("reference_text").split("\n").map(l=>l.split("｜")).filter(x=>x.len()==2 and ok(x.last()))
     let items=sorted.enumerate().map(((i,e))=>{
       let exact=corrections.find(x=>x.first()==e.key)
-      e.insert("label",[#(i+1).])
+      if not numbered {e.insert("label",[#(i+1).])}
       if exact!=none{e.insert("body",text(exact.last()))}
       e
     })

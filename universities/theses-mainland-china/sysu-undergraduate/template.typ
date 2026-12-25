@@ -2,6 +2,12 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
   show: oni-academic-defaults
   let get(k) = meta.at(k, default: "")
   let author = meta.authors.map(a => a.name).join("、")
@@ -199,7 +205,7 @@
           app(run.join(), numbering("A", calc.max(1, n)))
           run = (); reset(); n += 1
           pagebreak(weak: true)
-          heading(numbering: none)[附录 #numbering("A", n)　#item.body]
+          labelled-heading(item,heading(numbering: none)[附录 #numbering("A", n)　#item.body])
           counter(heading).update((1,))
         } else { run.push(item) }
       }

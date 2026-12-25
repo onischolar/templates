@@ -14,7 +14,7 @@
   let href(u,s)=link(u,s.replace(regex("[@._/+:-]"),m=>m.text+str(sym.zws)))
   set page(paper:"a4",margin:25.4mm,header:none,footer:none)
   set document(title:meta.title,author:names)
-  set text(font:latin-sans,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en")
+  set text(font:("Arial",) + latin-sans,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en")
   set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
   let title()=block(width:100%,below:9pt,sticky:true,text(size:14pt,top-edge:14pt,bottom-edge:0pt,weight:"bold",meta.title))
   if not blind and (authors.len()>0 or part=="title-page"){

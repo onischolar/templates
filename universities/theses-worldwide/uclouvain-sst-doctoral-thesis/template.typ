@@ -32,7 +32,7 @@
   let navy=rgb("#002e5f")
   set document(title:meta.title,author:names)
   set page(width:170mm,height:240mm,margin:(top:15mm,bottom:15mm,left:20mm,right:20mm),numbering:none,header:none,footer:none)
-  set text(font:latin-sans,lang:"fr",region:"BE",size:11pt,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Montserrat",)+latin-sans,lang:"fr",region:"BE",size:11pt,top-edge:1em,bottom-edge:0pt)
   set par(leading:4.4pt,spacing:4.4pt,first-line-indent:0pt,justify:false)
   if not print{
     let title={
@@ -59,6 +59,7 @@
     })
     next()
   }
+  set text(font:latin-sans)
   let jury=if named{g("jury").split("\n").filter(x=>x!="").map(x=>x.split(" | "))}else{()}
   align(center,{
     v(10mm)
@@ -176,7 +177,7 @@
   if not print and (g("cover_summary")!="" or "abstract" in slots){
     next()
     set page(numbering:none,footer:none,header:none)
-    set text(font:latin-sans,size:8.5pt)
+    set text(font:("Montserrat",)+latin-sans,size:8.5pt)
     set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
     text(size:14pt,weight:"bold",upper(meta.title))
     if g("subtitle")!=""{parbreak();text(size:10pt,weight:"bold",g("subtitle"))}

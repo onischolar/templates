@@ -21,7 +21,7 @@
     let u=units.find(u=>u.name==k and has(u.at("name_en",default:"")))
     if u==none {k} else {u.name_en}
   }
-  let font=latin-serif.at(1)
+  let font=latin-serif
   let tx(body,n:11pt)=text(font:font,size:n,top-edge:n,bottom-edge:0pt,body)
   let ind=16.5pt
   let lead=1.65pt

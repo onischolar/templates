@@ -34,7 +34,7 @@
   }
   let chapter-page() = query(heading.where(level:1)).any(h=>h.location().page()==here().page() and h.numbering!=none)
   set document(title:meta.title,author:if named{meta.authors.map(a=>a.name)}else{()})
-  set text(font:latin-sans,size:10pt,lang:"id",fill:black,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Arial",)+latin-sans,size:10pt,lang:"id",fill:black,top-edge:1em,bottom-edge:0pt)
   set page(width:176mm,height:250mm,margin:22.5mm,numbering:"i",footer:none,header:context{
     if front-page(){align(right,numbering("i",here().page()-marker("unhas-front").location().page()+4))}
     if body-page() and not chapter-page(){

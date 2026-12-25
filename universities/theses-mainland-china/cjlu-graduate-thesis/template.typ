@@ -83,6 +83,7 @@
     v(16pt);wordmark();v(if compact{24pt}else{53pt});titles(gap:if compact{24pt}else{36pt})
     v(1fr);form(cover-fields+(([研究方向],g("direction")),([培养学院],p("college")),([申请学位],g("degree_cn"))));v(if compact{20pt}else{28pt})
   })
+
   set heading(numbering:(..v)=>{
     let i=v.pos();if i.len()==1{[第 #i.first() 章]}else{numbering("1.1",..i)}
   })
@@ -216,20 +217,30 @@
       bodyrun(items.slice(k,bx.at(j + 1,default:items.len())),j + 1)
     }
   }
+  let original-heading(x,body,level:none,numbering:none)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-depth=fields.remove("depth",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("level",if level==none{x.depth}else{level})
+    fields.insert("numbering",numbering)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
   let section(t,c)={next();v(24pt);heading(t,numbering:none);c}
   if slots.at("bibliography",default:none) not in (none,[],[ ]){
     section([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:8.5pt,hanging-indent:2em))
   }
   if "appendix" in slots{
     let ax=parts(slots.appendix);let cuts=idx(ax)
-    let sub(x)=if x.func()==heading{heading(x.body,level:x.depth,numbering:"A.1")}else{x}
+    let sub(x)=if x.func()==heading{{set heading(numbering:"A.1");x}}else{x}
     if cuts.len()==0{reset();section([附录 A],bodyrun(ax.map(sub),1,appendix:true))}
     else{
       for (j,k) in cuts.enumerate(){
         let n=j + 1;reset();counter(heading).update((n,0))
         let prefix=if j==0{ax.slice(0,k)}else{()}
         let anchor=if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}else{[]}
-        next();v(24pt);anchor;heading([附录 #numbering("A",n)#h(2em)#ax.at(k).body],numbering:none)
+        next();v(24pt);anchor;original-heading(ax.at(k),[附录 #numbering("A",n)#h(2em)#ax.at(k).body])
         bodyrun((prefix + ax.slice(k + 1,cuts.at(j + 1,default:ax.len()))).map(sub),n,appendix:true)
       }
     }

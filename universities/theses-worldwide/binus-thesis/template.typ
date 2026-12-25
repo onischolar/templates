@@ -22,6 +22,15 @@
   let duplex=ug
   let spacing=if phd{15.6pt}else{8.7pt}
   let single=1.8pt
+  // The official chapter number is styled and followed by a line break.
+  // For a chapter reference, use the target chapter's native counter inline.
+  show ref.where(supplement:auto,form:"normal"): it=>context {
+    let e=it.element
+    if e!=none and e.func()==heading and e.level==1 and e.supplement==[Bab] and e.numbering!=none {
+      let n=counter(heading).at(e.location()).first()
+      link(it.target,[BAB #numbering(if ug{"1"}else{"I"},n)])
+    }else{it}
+  }
   let pt()=n=>[#counter(heading).get().first().#n]
   set document(title:meta.title,author:if named{meta.authors.map(a=>a.name)}else{()})
   set text(font:latin-serif,size:12pt,lang:"id",fill:black,top-edge:1em,bottom-edge:0pt)

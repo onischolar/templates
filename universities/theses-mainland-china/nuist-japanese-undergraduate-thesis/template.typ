@@ -1,12 +1,13 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  show regex("[\\p{Latin}\\p{Nd}][\\p{Latin}\\p{Nd}\\p{M}]*"): set text(font:latin-serif)
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let names=if blind{()}else{meta.authors.map(a=>a.name)}
-  let face=zh-serif+latin-serif
-  let sans=zh-sans+latin-sans
-  let cn-face=face.filter(f=>f not in cjk-faces.ja.serif)
-  let cn-sans=sans.filter(f=>f not in cjk-faces.ja.sans)
+  let face=("MS Mincho",)+zh-serif+latin-serif
+  let sans=("MS Gothic",)+zh-sans+latin-sans
+  let cn-face=(zh-serif+latin-serif).filter(f=>f not in cjk-faces.ja.serif)
+  let cn-sans=(zh-sans+latin-sans).filter(f=>f not in cjk-faces.ja.sans)
   let fang=(zh-fangsong+latin-serif).filter(f=>f not in cjk-faces.ja.serif)
   let page-setup=(paper:"a4",margin:(x:20mm,y:25mm),header:none,numbering:none)
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}

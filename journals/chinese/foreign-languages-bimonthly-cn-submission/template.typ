@@ -115,10 +115,10 @@
   if entries.len() > 0 or filled("bib_manual") {
     heading(numbering: none)[参考文献：]
     if filled("bib_manual") { render-bib(part("bib_manual"), size: 10.5pt, leading: 5pt, entry-spacing: 5pt) }
-    let ordered = entries.sorted(key: e => e.order).enumerate().map(((i,e)) => (
+    let ordered = if entries.any(e=>e.label!=none){entries}else{entries.sorted(key: e => e.order).enumerate().map(((i,e)) => (
       ..e,
       label: text("[" + str(i+1) + "]"),
-    ))
+    ))}
     set text(size: 10.5pt)
     oni-bib-default(mode: "grid", entries: ordered, leading: 5pt, entry-spacing: 5pt)
   }

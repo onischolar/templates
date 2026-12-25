@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -40,8 +46,8 @@
  show heading.where(level:5): h=>underline(h)
  let single(c)={set par(justify:false,leading:1.8pt,spacing:1.8pt,first-line-indent:0pt);c}
  let ctl(c)=block(width:100%,above:0pt,below:0pt,align(center,single(if c=="" {box(height:12pt)}else{c})))
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
- let major(c,listed:true)={show heading:set block(above:0pt,below:39.6pt,sticky:true);head(c,listed:listed)}
+ let head(c,listed:true,old:none)=tagged-h(old,heading(c,level:1,numbering:none,outlined:listed,bookmarked:true))
+ let major(c,listed:true,old:none)={show heading:set block(above:0pt,below:39.6pt,sticky:true);head(c,listed:listed,old:old)}
  let pre(c,indent:40.8pt,listed:true)={show heading:set block(above:0pt,below:indent,sticky:true);head(c,listed:listed)}
  let cover-line(c)=block(width:100%,above:0pt,below:0pt,align(center,if c=="" {box(height:12pt)}else{c}))
  let cover-lines(lines)={
@@ -169,7 +175,7 @@
        let carry=if last!=none and payload.at(last).func()==(context []).func(){payload.at(last)}else{none}
        if carry!=none {let removed=payload.remove(last)}
        if h!=none or payload.any(q=>q.func()!=parbreak and q not in ([],[ ])){groups.push((h,payload,anchor))}
-       h=e.body
+       h=e
        payload=()
        anchor=carry
      }else{payload.push(e)}
@@ -180,7 +186,7 @@
  for (i,(h,payload,a)) in parts(s("body")).enumerate(){
    if i>0{flip()}
    a
-   if h!=none{major(upper(h))}
+   if h!=none{major(upper(h.body),old:h)}
    payload.join()
  }
  if filled("notes"){flip();major([ENDNOTES]);single(value("notes"))}
@@ -201,7 +207,7 @@
      flip()
      a
      let prefix=if all-parts.len()>1 {[APPENDIX #numbering("A",i+1)]}else{[APPENDIX]}
-     major(if h==none {prefix}else{[#prefix: #upper(h)]})
+     major(if h==none {prefix}else{[#prefix: #upper(h.body)]},old:h)
      body.join()
    }
  }

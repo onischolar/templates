@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   show:oni-academic-defaults
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -135,7 +138,7 @@
     if first and c.func()==heading and c.depth==1{
       first=false
       if c.body in ([引言],[绪论],[Introduction]){
-        heading([0 引 言],numbering:none)
+        labeled(heading([0 引 言],numbering:none),target:c.at("label",default:none))
         counter(heading).update(0)
       }else{c}
     }else{c}

@@ -16,7 +16,7 @@
     if eng==none {k} else {eng.name_en}
   }
   let em(s)=link("mailto:"+s,s.replace(regex("[@._+-]"),m=>m.text+str(sym.zws)))
-  let serif=latin-serif.at(1)
+  let serif=latin-serif
   let lead=1.56pt
   let base=9pt
   let at(body,n:base)=text(font:serif,size:n,top-edge:n,bottom-edge:0pt,body)

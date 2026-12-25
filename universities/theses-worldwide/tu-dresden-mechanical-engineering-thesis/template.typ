@@ -16,7 +16,7 @@
   let c(body, size: 12pt, bold: false) = block(width: 100%, align(center, text(size: size, weight: if bold {"bold"} else {"regular"}, body)))
   let h0(t, listed: true) = heading(level: 1, numbering: none, outlined: listed, t)
   let part(t, body, listed: true) = { next(); h0(t, listed: listed); body }
-  let book = if doctor { latin-serif } else { latin-sans }
+  let book = if doctor { latin-serif } else { ("Univers 45 Light",) + latin-sans }
   let body-size = if doctor { 12pt } else { 11pt }
   let lead = if doctor { 6pt } else { 8.5pt }
   let running() = context {

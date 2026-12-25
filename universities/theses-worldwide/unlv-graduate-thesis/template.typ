@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -179,7 +183,7 @@
      let h=entry.body
      let label="Chapter "+str(i+1)
      let actual=h.fields().at("text",default:"")
-     head(if actual.starts-with(label) {h}else{[#label: #h]})
+     keep-label(entry,head(if actual.starts-with(label) {h}else{[#label: #h]}))
    }
    payload.join()
  }
@@ -189,13 +193,14 @@
      flip()
      anchor.join()
      if groups.len()==1{
-       head([Appendix])
-       if entry!=none and not lower(entry.body.fields().at("text",default:"")).starts-with("appendix"){
-         heading(entry.body,level:3,numbering:none,outlined:false)
-       }
+       let titled=entry!=none and not lower(entry.body.fields().at("text",default:"")).starts-with("appendix")
+       if titled{
+         head([Appendix])
+         keep-label(entry,heading(entry.body,level:3,numbering:none,outlined:false))
+       }else{keep-label(entry,head([Appendix]))}
      }else{
        let prefix=[Appendix #numbering("A",i+1)]
-       head(if entry==none {prefix}else{[#prefix: #entry.body]})
+       keep-label(entry,head(if entry==none {prefix}else{[#prefix: #entry.body]}))
      }
      payload.join()
    }

@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   show:oni-academic-defaults
   let g(k,default:"")=meta.at(k,default:default)
   let s(k)=slots.at(k,default:[])
@@ -123,7 +126,7 @@
       if seen or fore!=[] or s("introduction")!=[]{new()}
       seen=true
       if c.body in ([绪论],[引言],[前言]) and i==0 and fore==[] and s("introduction")==[]{
-        mark(intro,body:true);heading(intro,numbering:none)
+        mark(intro,body:true);labeled(heading(intro,numbering:none),target:c.at("label",default:none))
       }else{
         i+=1;mark([第#(i)章　#c.body],body:true);reset();c
       }

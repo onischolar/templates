@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let has(k)=k in slots and slots.at(k)!=[]
@@ -29,9 +32,9 @@
     text(label,font:if f==latin-serif{latin-serif}else{hei},size:12pt,weight:"bold")
     h(.4em);text(body,font:f,size:12pt)
   })
-  let named-heading(t)={
+  let named-heading(t,target:none)={
     show heading:it=>block(width:100%,sticky:true,above:12pt,below:12pt,cent(t,n:15pt,f:hei,w:"bold"))
-    heading(t,numbering:none)
+    labeled(heading(t,numbering:none),target:target)
   }
   show:oni-academic-defaults
   set document(title:meta.title,author:names)
@@ -108,9 +111,7 @@
     for it in xs{
       if root(it){
         if n>0{pagebreak(weak:true)};n+=1
-        let t=named-heading(if count>1{[附录 #numbering("A",n)　#it.body]}else{[附录　#it.body]})
-        let a=it.at("label",default:none)
-        if a==none{t}else{[#t#a]}
+        named-heading(if count>1{[附录 #numbering("A",n)　#it.body]}else{[附录　#it.body]},target:it.at("label",default:none))
       }else{it}
     }
   }

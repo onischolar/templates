@@ -1,11 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  show regex("[\\p{Latin}\\p{Nd}][\\p{Latin}\\p{Nd}\\p{M}]*"): set text(font:latin-serif)
   let g(k,d:"")=meta.at(k,default:d)
   let p(k)=if meta.is_blind{""}else{g(k)}
   let authors=if meta.is_blind{()}else{meta.authors.map(a=>a.name)}
   let face=zh-serif.filter(f=>f not in cjk-faces.ja.serif)
-  let japanese=zh-serif
+  let japanese=("MS Mincho",)+zh-serif
   let sheet=(paper:"a4",margin:(left:25mm,right:25mm,top:28mm,bottom:25mm))
   let leaf(x,margin:sheet.margin)=page(paper:"a4",margin:margin,header:none,footer:none,numbering:none,x)
   let new()=pagebreak(weak:true)

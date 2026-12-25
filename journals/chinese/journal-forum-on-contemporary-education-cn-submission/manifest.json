@@ -1,0 +1,99 @@
+{
+  "id": "journal-forum-on-contemporary-education-cn-submission",
+  "name": {
+    "zh": "当代教育论坛投稿稿",
+    "en": "Journal Forum on Contemporary Education Submission"
+  },
+  "description": {
+    "zh": "适用于《当代教育论坛》教育研究论文投稿。",
+    "en": "Research article submissions to Journal Forum on Contemporary Education."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "2025年第3期编辑部征稿启事转载、国家科技期刊平台2026年第2期原始条目",
+    "url": "https://opaj.napstic.cn/periodicalArticle/0120260501585951"
+  },
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实基金名称及项目编号。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者真实姓名、单位、学历、职务及职称。",
+      "default": "",
+      "setup": false
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写适用的中图分类号。",
+      "default": "",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部要求的文献标志码。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写实际样刊邮寄地址、电话及电子邮箱。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "notes",
+    "bibliography",
+    "abstract-en"
+  ]
+}

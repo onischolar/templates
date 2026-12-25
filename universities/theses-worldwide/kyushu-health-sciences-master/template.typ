@@ -24,7 +24,8 @@
   let abstract-en=if ja {s("abstract-en")} else {s("abstract")}
   set document(title:meta.title,author:if named {candidate} else {()})
   set page(paper:"a4",margin:(top:25mm,bottom:25mm,left:20mm,right:20mm),numbering:none)
-  set text(font:if ja {zh-serif} else {latin-serif},size:10.5pt,lang:tr("ja","en"),region:tr("JP","GB"),top-edge:1em,bottom-edge:0pt)
+  show regex("[\\p{Latin}\\p{Nd}][\\p{Latin}\\p{Nd}\\p{M}]*"): set text(font:latin-serif)
+  set text(font:if ja {("MS Mincho",)+zh-serif} else {latin-serif},size:10.5pt,lang:tr("ja","en"),region:tr("JP","GB"),top-edge:1em,bottom-edge:0pt)
   set par(leading:lead,spacing:lead,justify:true,first-line-indent:(amount:10.5pt,all:true))
   {
     set page(margin:(top:35mm,bottom:30mm,left:30mm,right:30mm))

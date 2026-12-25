@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   let g(k) = meta.at(k, default: "")
   let blind = meta.is_blind
   let auth = if blind {()} else {meta.authors.map(a => a.name)}
@@ -164,8 +167,11 @@
     else {
       let i=0
       for x in items {
-        if chapter(x){i+=1;nxt();heading([附录#numbering("A",i) #h(1em)#x.body],numbering:none)}
-        else if x.func()==heading{heading(x.body,level:x.depth,numbering:"A.1")}
+        if chapter(x){i+=1;nxt();labeled(heading([附录#numbering("A",i) #h(1em)#x.body],numbering:none),target:x.at("label",default:none))}
+        else if x.func()==heading{
+          let index=i
+          labeled(heading(x.body,level:x.depth,numbering:(..ns)=>numbering("A.1",index,..ns.pos().slice(1))),target:x.at("label",default:none))
+        }
         else{x}
       }
     }

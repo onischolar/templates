@@ -1,0 +1,112 @@
+{
+  "id": "bulletin-institute-history-philology-academia-sinica-submission",
+  "name": {
+    "zh": "中央研究院歷史語言研究所集刊投稿",
+    "en": "Bulletin of the Institute of History and Philology Submission"
+  },
+  "description": {
+    "zh": "適用於《中央研究院歷史語言研究所集刊》繁體中文匿名研究論文及另附作者資料。",
+    "en": "For anonymous Traditional Chinese research submissions and separate author information to the Bulletin of the Institute of History and Philology, Academia Sinica."
+  },
+  "lang": "zh-TW",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "中央研究院史語所現行第96本（2025年）起適用撰稿須知及2026第97本第3分正式刊文",
+    "url": "https://www1.ihp.sinica.edu.tw/Publications/Bulletin1"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "輸出文件",
+        "en": "Document part"
+      },
+      "options": [
+        "manuscript",
+        "author-info"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名稿",
+          "en": "Anonymous manuscript"
+        },
+        "author-info": {
+          "zh": "作者資料附件",
+          "en": "Author information attachment"
+        }
+      },
+      "default": "manuscript",
+      "setup": true
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author positions"
+      },
+      "description": "依作者順序填服務單位與職稱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資料",
+        "en": "Contact details"
+      },
+      "description": "填通訊作者實際聯絡電郵。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "填實際項目名稱及批准號，僅作者資料附件顯示。"
+    },
+    "ai_disclosure": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用說明",
+        "en": "AI disclosure"
+      },
+      "description": "如實說明生成式AI工具、方式與使用範圍，勿填可辨識身分資料。"
+    },
+    "traditional_keys": {
+      "type": "string",
+      "label": {
+        "zh": "傳統文獻鍵",
+        "en": "Traditional source keys"
+      },
+      "description": "古籍自動列入，可補列其他傳統文獻引用鍵，空格分隔。"
+    },
+    "order_keys": {
+      "type": "string",
+      "label": {
+        "zh": "筆畫排序鍵",
+        "en": "Stroke order keys"
+      },
+      "description": "需要筆畫精確排序時，按順序填相應文獻引用鍵，空格分隔。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "notes",
+    "abstract-en",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

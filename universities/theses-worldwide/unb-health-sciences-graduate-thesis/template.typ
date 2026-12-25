@@ -28,7 +28,7 @@
     #kind apresentada como requisito parcial para a obtenção do Título de #degree em Ciências da Saúde pelo Programa de Pós-Graduação em Ciências da Saúde da Universidade de Brasília.
   ]
   set document(title: meta.title, author: authors)
-  set text(font: if value("family", default: "sans") == "sans" { latin-sans } else { latin-serif }, size: 12pt, lang: "pt", region: "BR", fill: black, top-edge: 1em, bottom-edge: 0pt)
+  set text(font: if value("family", default: "sans") == "sans" { ("Arial",)+latin-sans } else { latin-serif }, size: 12pt, lang: "pt", region: "BR", fill: black, top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 1.25cm, all: true), justify: true, leading: lead, spacing: lead)
   show link: set text(fill: black)
   set page(paper: "a4", margin: (left: 3cm, top: 3cm, right: 2cm, bottom: 2cm), header: none, footer: none, numbering: none)

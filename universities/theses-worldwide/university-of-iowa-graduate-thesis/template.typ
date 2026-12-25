@@ -57,6 +57,15 @@
       All Rights Reserved],a:left)
     pagebreak(weak:true)
   }
+  let original-heading(x,body)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("numbering",none)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   set heading(numbering:none)
   show heading: x=>{
     if x.level==1 and x.numbering!=none{pagebreak(weak:true)}
@@ -118,6 +127,10 @@
   show table.cell:set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
   if ok(s("body")){
+    show heading.where(level:2):set heading(numbering:none) if not g("number_subheads",d:false)
+    show heading.where(level:3):set heading(numbering:none) if not g("number_subheads",d:false)
+    show heading.where(level:4):set heading(numbering:none) if not g("number_subheads",d:false)
+    show heading.where(level:5):set heading(numbering:none) if not g("number_subheads",d:false)
     set heading(numbering:(..n)=>{
       let a=n.pos()
       if a.len()==1{[CHAPTER #a.first():]}else if g("number_subheads",d:false){numbering("1.1:",..a)}else{[]}
@@ -147,7 +160,7 @@
       if chapter(x){
         if i>0{pagebreak(weak:true)}
         i+=1
-        h(if count==1{[APPENDIX: #upper(x.body)]}else{[APPENDIX #numbering("A",i): #upper(x.body)]})
+        original-heading(x,if count==1{[APPENDIX: #upper(x.body)]}else{[APPENDIX #numbering("A",i): #upper(x.body)]})
       }else{x}
     }
   }

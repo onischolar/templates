@@ -240,6 +240,17 @@
   show math.equation.where(block: true): set block(above: 6pt, below: 6pt)
   show math.equation.where(block: true): set align(left) if get("equation_indent") == true
   show math.equation.where(block: true): set block(inset: (left: 24pt)) if get("equation_indent") == true
+  let original-heading(x,body,level:none,numbering:none)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-depth=fields.remove("depth",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("level",if level==none{x.depth}else{level})
+    fields.insert("numbering",numbering)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   let render(doc, appendix: false) = {
     let nodes = if doc.func() == [].func() { doc.children } else { (doc,) }
     let chapter(x) = x.func() == heading and x.at("depth", default: 1) == 1 and x.at("outlined", default: true);
@@ -267,7 +278,7 @@
       if chapter(x) {
         piece(pending, calc.max(1, i)); pending = (); i += 1
         pagebreak(weak: true); reset()
-        heading(numbering: none, if appendix { [附录#numbering("A", i)　#x.body] }
+        original-heading(x, if appendix { [附录#numbering("A", i)　#x.body] }
           else if humanities { [#numbering("一", i)、#x.body] } else { [第#numbering("一", i)章　#x.body] })
       } else { pending.push(x) }
     }

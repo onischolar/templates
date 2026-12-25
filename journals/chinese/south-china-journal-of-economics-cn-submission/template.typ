@@ -90,7 +90,10 @@
   show table:set text(size:9pt)
   show table:set par(first-line-indent:0pt,leading:4pt,justify:false)
   set footnote(numbering:n=>context {
-    let notes=query(footnote).filter(f=>f.location().page()==here().page())
+    let all-notes = query(footnote)
+    let anchor = all-notes.find(f => counter(footnote).at(f.location()).first() == n)
+    let anchor-page = if anchor == none { here().page() } else { anchor.location().page() }
+    let notes = all-notes.filter(f => f.location().page() == anchor-page)
     let start=if notes.len()>0 {counter(footnote).at(notes.first().location()).first()}else{n}
     numbering("①",calc.max(1,n - start + 1))
   })

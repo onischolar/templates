@@ -1,0 +1,97 @@
+{
+  "id": "optical-technique-cn-submission",
+  "name": {
+    "zh": "光学技术投稿稿",
+    "en": "Optical Technique Submission"
+  },
+  "description": {
+    "zh": "适用于《光学技术》原创学术论文、研究报告及综述投稿稿。",
+    "en": "Original research articles, research reports and reviews for Optical Technique."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "编辑部投稿指南及2026年新系统公告、2026年第52卷第6期刊期",
+    "url": "https://gxjs.cbpt.cnki.net/EditorE2N/PromptPageInfo.aspx?c=3&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文含义一致的英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写《中国图书馆分类法》对应的分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际资助项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、民族、籍贯、职称、学位和研究方向。"
+    },
+    "postal_contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系地址",
+        "en": "Contact address"
+      },
+      "description": "填写真实通信地址、邮编、电话。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名和电子邮箱。"
+    },
+    "innovation": {
+      "type": "string",
+      "label": {
+        "zh": "创新性说明",
+        "en": "Innovation statement"
+      },
+      "description": "填写本稿与现有研究相比的真实创新点。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "postal_contact",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

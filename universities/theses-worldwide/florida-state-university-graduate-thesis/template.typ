@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
  show:oni-academic-defaults
  let m(k,d:"")={let r=meta.at(k,default:d);if r==none{d}else{r}}
  let s(k)={let r=slots.at(k,default:[]);if r==none{[]}else{r}}
@@ -19,7 +23,7 @@
  let toc-depth=if ol=="main"{1}else{3}
  let folio(n)=context align(center,box(counter(page).display(n)))
  let lines(x)=x.split("\n").map(str.trim).filter(y=>y!="")
- let big(t,listed:true)=align(center,heading(level:1,numbering:none,outlined:listed,t))
+ let big(t,listed:true,source:none)=align(center,keep-label(source,heading(level:1,numbering:none,outlined:listed,t)))
  let front(t,c,listed:true)={big(t,listed:listed);c;flip()}
  set document(title:m("title"),author:authors)
  set page(paper:"us-letter",margin:1in,header:none,footer:none)
@@ -178,7 +182,7 @@
     let no=if appendix {[APPENDIX #numbering("A",count)]}else{[CHAPTER #count]}
     {
      set par(first-line-indent:0pt,leading:18.2pt,spacing:base)
-     big([#no#linebreak()#upper(x.body)])
+     big([#no#linebreak()#upper(x.body)],source:x)
     }
    } else if x.func()==heading and ol=="numbered" {
     let lev=if depth(x)==auto{x.fields().at("depth",default:2)}else{depth(x)}
@@ -187,7 +191,7 @@
     subs.at(at)+=1
     for j in range(at + 1,subs.len()){subs.at(j)=0}
     let number=( (pre,) + subs.slice(0,at + 1).map(str)).join(".")
-    heading(level:lev,numbering:none,[#number #x.body])
+    keep-label(x,heading(level:lev,numbering:none,[#number #x.body]))
    }else{x}
   }
  }

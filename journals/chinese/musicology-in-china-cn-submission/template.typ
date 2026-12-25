@@ -1,5 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA/%E6%94%BF%E6%B2%BB%E7%BB%8F%E6%B5%8E%E5%AD%A6%E8%AF%84%E8%AE%BA.csl")
+  let emit-auto = other-style and slots.bib_entries.len() > 0
   show: oni-academic-defaults
   let named=not meta.is_blind
   let au=if named{meta.authors}else{()}
@@ -80,7 +82,7 @@
   show heading:set block(sticky:true,above:5.1pt,below:5.1pt)
   show heading:set par(first-line-indent:0pt,leading:5.1pt,spacing:5.1pt)
   let bib-targets=slots.bib_entries.filter(e=>e.target!=none).map(e=>label(e.target))
-  show link:it=>if it.dest in bib-targets{it.body}else{it}
+  show link:it=>if not other-style and it.dest in bib-targets{it.body}else{it}
   let circle(n)=if n>=1 and n<=20{str.from-unicode(9311+n)}
     else if n>=21 and n<=35{str.from-unicode(12860+n)}
     else if n>=36 and n<=50{str.from-unicode(12941+n)}
@@ -112,7 +114,7 @@
   if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
   if named and has(s("acknowledgements")){row([致谢：#s("acknowledgements")])}
   let manual=s("bib_manual")
-  if has(manual){footnote(manual)}
+  if emit-auto{parbreak();slots.at("bibliography",default:none)}else if has(manual){footnote(manual)}
   if has(g("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len()>0{
     set page(columns:1)
     pagebreak(weak:true)

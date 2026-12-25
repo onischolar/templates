@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   show: oni-academic-defaults
   let m(k)=meta.at(k,default:"")
   let names=if meta.is_blind {()} else {meta.authors.map(a=>a.name)}
@@ -128,9 +143,9 @@
       heading(numbering:none,outlined:true)[参考文献]
       render-bib(slots.bibliography,size:10.5pt,leading:6.5pt,entry-spacing:9.5pt)
     }
-    let start-append(letter,title:[])={
+    let start-append(letter,title:[],source:none)={
       recto();[#metadata(letter) <smart-appendix>]
-      heading(numbering:none,outlined:true)[附录#letter#if title!=[]{[　#title]}]
+      rehead(source,[附录#letter#if title!=[]{[　#title]}])
     }
     let a=0
     if "appendix" in slots {
@@ -139,7 +154,7 @@
       let root(it)=it.func()==heading and it.depth==1
       if not parts.any(root){a+=1;start-append(numbering("A",a))}
       for x in parts {
-        if root(x) {a+=1;start-append(numbering("A",a),title:x.body)}
+        if root(x) {a+=1;start-append(numbering("A",a),title:x.body,source:x)}
         else {x}
       }
     }

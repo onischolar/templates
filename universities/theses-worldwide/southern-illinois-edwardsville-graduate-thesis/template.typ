@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -170,7 +174,7 @@
    let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
    if h!=none{
      if anchor {c.first()}
-     head([CHAPTER #numbering("I",i+1)#linebreak()#upper(h.body)])
+     keep-label(h,head([CHAPTER #numbering("I",i+1)#linebreak()#upper(h.body)]))
    }
    (if anchor {c.slice(1)}else{c}).join()
  }
@@ -192,7 +196,7 @@
      let tag=if groups.len()==1{[APPENDIX]}else{[APPENDIX #numbering("A",i+1)]}
      let anchor=h!=none and c.len()>0 and c.first().func()==(context []).func()
      if anchor {c.first()}
-     head(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]})
+     keep-label(h,head(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]}))
      (if anchor {c.slice(1)}else{c}).join()
    }
  }

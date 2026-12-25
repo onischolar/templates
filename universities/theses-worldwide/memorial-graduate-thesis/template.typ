@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a==none{d}else{a}}
  let s(k)={let a=slots.at(k,default:[]);if a==none{[]}else{a}}
@@ -211,13 +226,13 @@
    if per-chapter{reset()}
    sub=(0,0,0,0,0)
       v(55.8pt)
-    head(x.body)
+    rehead(x,x.body)
   }else if k>1{
    let level=calc.min(k,6)
    sub.at(level - 2)+=1
    for j in range(level - 1,5){sub.at(j)=0}
    let number=((i,)+sub.slice(0,level - 1)).map(str).join(".")
-   head([#number #x.body],level:level)
+   rehead(x,[#number #x.body],level:level)
   }else{if has(x){first=false};x}
  }
  if has(s("bibliography")){
@@ -225,16 +240,16 @@
   render-bib(s("bibliography"),size:12pt,leading:gap,entry-spacing:gap,hanging-indent:36pt)
  }
  if has(s("appendix")){
-  let ttl=[]
+  let ttl=[];let source=none
   let acc=[]
   let groups=()
   for x in parts(s("appendix")){
    if lev(x)==1{
-    if has(acc){groups.push((ttl,acc))}
-    ttl=x.body;acc=[]
+    if has(acc){groups.push((ttl,acc,source))}
+    ttl=x.body;source=x;acc=[]
    }else{acc+=x}
   }
-  if has(acc){groups.push((ttl,acc))}
+  if has(acc){groups.push((ttl,acc,source))}
   for (j,g) in groups.enumerate(){
    flip()
    let a=str(j+1)
@@ -244,8 +259,8 @@
       let pre=[Appendix #a]
    let t=if has(g.first()){[#pre: #g.first()]}else{pre}
    [#metadata(t)<memorial-appendix>]
-   head(t)
-   for x in parts(g.last()){if lev(x)>0{head(x.body,level:calc.max(2,lev(x)))}else{x}}
+   rehead(g.at(2),t)
+   for x in parts(g.at(1)){if lev(x)>0{rehead(x,x.body,level:calc.max(2,lev(x)))}else{x}}
   }
  }
 }

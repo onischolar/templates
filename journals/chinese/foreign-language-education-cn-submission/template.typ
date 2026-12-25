@@ -70,10 +70,11 @@
     if slots.bib_entries.len()>0{
       let rank(e)=if e.lang=="zh"{1}else{0}
       let order=g("reference_order").split(" ").filter(has)
-      let ordered=slots.bib_entries.sorted(key:e=>{
+      let numbered=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%A4%96%E8%AF%AD%E6%95%99%E5%AD%A6%E4%B8%8E%E7%A0%94%E7%A9%B6/%E5%A4%96%E8%AF%AD%E6%95%99%E5%AD%A6%E4%B8%8E%E7%A0%94%E7%A9%B6.csl") and slots.bib_entries.any(e=>e.label!=none)
+      let ordered=if numbered {slots.bib_entries}else{slots.bib_entries.sorted(key:e=>{
         let i=order.position(x=>x==e.key)
         (rank(e),if i==none{order.len()+e.order}else{i})
-      })
+      })}
       let ov=(:)
       for ln in g("reference_override").split("\n"){
         let parts=ln.split("=")
@@ -81,7 +82,7 @@
       }
       let entries=ordered.enumerate().map(((i,e))=>{
         e.insert("body",ov.at(e.key,default:e.body))
-        e.insert("label",text("["+str(i+1)+"]"))
+        if not numbered {e.insert("label",text("["+str(i+1)+"]"))}
         e
       })
       render-bib(oni-bib-default(mode:"hanging",entries:entries),size:7.5pt,leading:3.8pt)

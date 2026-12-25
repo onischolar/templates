@@ -56,7 +56,7 @@
   let n=if it.numbering==none{[]}else{[#it.supplement #numbering(it.numbering,..it.counter.at(it.location())). ]}
   B(align(left,T(n+it.body,w:"bold")))
  }
- show table:set text(size:12pt,top-edge:12pt)
+ show table:set text(font:("Arial",)+latin-sans,size:12pt,top-edge:12pt)
  set table(inset:(x:4pt,y:2pt),stroke:.5pt)
  set math.equation(numbering:"(1)",number-align:right)
  if ok(s("body")){

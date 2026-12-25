@@ -24,10 +24,10 @@
   let next()=pagebreak(weak:true)
   let degree-name=if doctor {tr("Tese de Doutoramento","Doctoral Thesis")}else if kind=="project" {tr("Trabalho de Projeto","Master’s Project")}else if kind=="report" {tr("Relatório de Estágio","Master’s Internship Report")}else{tr("Dissertação de Mestrado","Master’s Dissertation")}
   set document(title:meta.title,author:if author!="" {(author,)}else{()})
-  set text(font:latin-sans,size:12pt,lang:tr("pt","en"),region:tr("PT","GB"),top-edge:1em,bottom-edge:0pt,fill:black)
+  set text(font:("NewsGotT",) + latin-sans,size:12pt,lang:tr("pt","en"),region:tr("PT","GB"),top-edge:1em,bottom-edge:0pt,fill:black)
   set par(leading:6pt,spacing:6pt,justify:true,first-line-indent:0pt)
   let cover(inner:false)={
-    set text(font:latin-sans,fill:if inner or not doctor {gray}else{white},size:17pt)
+    set text(font:("NewsGotT",) + latin-sans,fill:if inner or not doctor {gray}else{white},size:17pt)
     set par(leading:3.4pt,spacing:3.4pt,justify:false)
     if has(if inner {"title-logo"}else{"cover-logo"}) {
       show image:set image(width:52mm,alt:"Universidade do Minho and "+school)
@@ -78,7 +78,7 @@
   next()
   set page(margin:25mm,numbering:"i",footer:context cent(text(size:10pt,counter(page).display("i"))))
   counter(page).update(2)
-  show heading:set text(font:latin-sans,size:12pt,weight:"bold")
+  show heading:set text(font:("NewsGotT",) + latin-sans,size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(above:6pt,below:6pt,sticky:true)
   show heading.where(level:1):set text(size:14pt,weight:"bold")

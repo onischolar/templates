@@ -16,7 +16,7 @@
   set document(title:meta.title,author:names)
   set text(font:cn,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
-  if not blind and names.len()>0{
+  if not blind{
     plain({
       set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
       set text(size:14pt,weight:"bold")

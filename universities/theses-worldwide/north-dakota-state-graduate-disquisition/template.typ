@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -41,9 +47,9 @@
  show heading.where(level:5):set align(left)
  let single(c)={set par(justify:false,leading:1.8pt,spacing:1.8pt,first-line-indent:0pt);c}
  let ctl(c)=block(width:100%,above:0pt,below:0pt,align(center,single(if c=="" {box(height:12pt)}else{c})))
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
+ let head(c,listed:true,old:none)=tagged-h(old,heading(c,level:1,numbering:none,outlined:listed,bookmarked:true))
  let decimal=m("heading-style",d:"decimal")=="decimal"
- let major(c,listed:true)=head(c,listed:listed)
+ let major(c,listed:true,old:none)=head(c,listed:listed,old:old)
  let folio(style)=context align(center,box(counter(page).display(style)))
  let center-lines(lines)=ctl(lines.join(linebreak()))
  let spread(parts)=context{
@@ -214,7 +220,7 @@
        let carry=if last!=none and payload.at(last).func()==(context []).func(){payload.at(last)}else{none}
        if carry!=none {let removed=payload.remove(last)}
        if h!=none or payload.any(q=>q.func()!=parbreak and q not in ([],[ ])){groups.push((h,payload,anchor))}
-       h=e.body
+       h=e
        payload=()
        anchor=carry
      }else{payload.push(e)}
@@ -226,7 +232,7 @@
    if i>0{flip()}
    chapter-id.update(i+1)
    a
-   if h!=none{head(if decimal {[#str(i+1). #upper(h)]}else{upper(h)})}
+   if h!=none{head(if decimal {[#str(i+1). #upper(h.body)]}else{upper(h.body)},old:h)}
    {
      if decimal {counter(heading).update((i+1,));set heading(numbering:"1.1");payload.join()}else{payload.join()}
    }
@@ -251,7 +257,7 @@
      let prefix=if all-parts.len()==1 {[APPENDIX]}else{[APPENDIX #a]}
      appendix-id.update(a)
      anchor
-     major(if h==none {prefix}else{[#prefix. #upper(h)]})
+     major(if h==none {prefix}else{[#prefix. #upper(h.body)]},old:h)
      counter(figure.where(kind:table)).update(0)
      counter(figure.where(kind:image)).update(0)
      counter(math.equation).update(0)

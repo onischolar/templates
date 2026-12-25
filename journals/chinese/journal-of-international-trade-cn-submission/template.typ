@@ -103,6 +103,7 @@
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
   {
     set text(tracking:track)
+    show regex("[\\p{Latin}\\p{N}]+(?:[\\p{Zs}’'._-][\\p{Latin}\\p{N}]+)*"): set text(tracking:0pt)
     s("body")
     if has("appendix"){heading(numbering:none)[附录];s("appendix")}
   }

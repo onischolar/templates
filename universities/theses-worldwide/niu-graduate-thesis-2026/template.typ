@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   show:oni-academic-defaults
   let m(k,d:"")={let v=meta.at(k,default:d);if v==none{d}else{v}}
   let s(k,d:[])={let v=slots.at(k,default:d);if v==none{d}else{v}}
@@ -207,7 +211,7 @@
         if useful(data){
           n+=1;flip();anchor
           let mark=numbering("A",n);let v=xs.at(k).body
-          sec(if has(v){[APPENDIX #mark: #upper(v)]}else{[APPENDIX #mark]})
+          keep-label(xs.at(k),sec(if has(v){[APPENDIX #mark: #upper(v)]}else{[APPENDIX #mark]}))
           flow(data,appendix:true,letter:mark)
         }
       }

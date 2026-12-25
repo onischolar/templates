@@ -69,7 +69,7 @@
     }
     set page(..sheet,footer:context cen(counter(page).display("i"),size:10.5pt,face:latin-serif),footer-descent:8mm)
     counter(page).update(1)
-    set text(font:family,size:12pt,top-edge:1em,bottom-edge:0pt,lang:if english{"en"}else{"zh"})
+    set text(font:family,size:12pt,top-edge:1em,bottom-edge:0pt,lang:if english{"en"}else{"zh"},region:if english{none}else{"TW"})
     set par(first-line-indent:(amount:2em,all:true),leading:6pt,spacing:6pt,justify:true)
     let next()=pagebreak(weak:true)
     let nodes(x)=if x.func()==[].func(){x.children}else{(x,)}

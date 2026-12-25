@@ -1,0 +1,111 @@
+{
+  "id": "journal-of-chinese-literature-and-history-cn-submission",
+  "name": {
+    "zh": "中華文史論叢投稿",
+    "en": "Journal of Chinese Literature and History Submission"
+  },
+  "description": {
+    "zh": "適用於《中華文史論叢》中文學術論文投稿。",
+    "en": "For research articles and reviews submitted to Journal of Chinese Literature and History."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "出版社現行2020年9月來稿體例及2022年3月約稿啟事",
+    "url": "https://www.guji.com.cn/assets/sub_project/app/gj/files/tili.pdf"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題目",
+        "en": "English title"
+      },
+      "description": "填寫中文題目相對應之英文題目。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author position"
+      },
+      "description": "填寫服務單位及職稱。",
+      "default": "",
+      "setup": false
+    },
+    "birth": {
+      "type": "string",
+      "label": {
+        "zh": "出生年月",
+        "en": "Birth date"
+      },
+      "description": "填寫作者實際出生年月。",
+      "default": "",
+      "setup": false
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "稿件字數",
+        "en": "Word count"
+      },
+      "description": "填寫實際稿件字數。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡方式",
+        "en": "Contact details"
+      },
+      "description": "填寫通訊地址、郵編、電話、電子郵件。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "填寫真實資助項目。",
+      "default": "",
+      "setup": false
+    },
+    "submission_part": {
+      "type": "string",
+      "label": {
+        "zh": "匯出內容",
+        "en": "Export part"
+      },
+      "description": "投稿主稿匿名；作者資料另紙；文獻資料頁可獨立附加。",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "author",
+        "with-references"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "author": {
+          "zh": "作者另紙",
+          "en": "Separate author information"
+        },
+        "with-references": {
+          "zh": "附文獻資料頁",
+          "en": "Include reference records"
+        }
+      }
+    }
+  }
+}

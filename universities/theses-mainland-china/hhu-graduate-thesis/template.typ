@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let private(k)=if b{""}else{g(k)}
@@ -132,7 +137,7 @@
     block(width:100%,sticky:true,above:sp,below:if d==3{3pt}else{sp},
       align(if d==1{center}else{left},t(words,s:sz,font:he,w:"bold")))
   }
-  let sec(title,body)={next();heading(title,numbering:none);body}
+  let sec(title,body,source:none)={next();preserve-heading(source,heading(title,numbering:none));body}
   let marker(n)=place(top+left,{show heading:hide;heading(n,numbering:none,outlined:true);mk(n)})
   let front-blank(p)={
     let tail=query(<hhu-final-front>).last(default:none)
@@ -243,7 +248,7 @@
     if xs.len()==0{sec([附录 A],numbered(app,"A"))}
     else{for (i,pos) in xs.enumerate(){
       let a=numbering("A",i+1)
-      let prefix=if i==0{app.slice(0,pos)}else{()};if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()};sec([附录 #a　#app.at(pos).body],numbered(prefix+app.slice(pos+1,xs.at(i+1,default:app.len())),a))
+      let prefix=if i==0{app.slice(0,pos)}else{()};if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()};sec([附录 #a　#app.at(pos).body],numbered(prefix+app.slice(pos+1,xs.at(i+1,default:app.len())),a),source:app.at(pos))
     }}
   }
   if "term-index" in slots{sec([索引],slots.at("term-index"))}

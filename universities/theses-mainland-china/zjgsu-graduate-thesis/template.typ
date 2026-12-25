@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let g(k)={let v=meta.at(k,default:none);if v==none{""}else{str(v)}}
   let on(k)=meta.at(k,default:false)==true
   let blind=meta.is_blind
@@ -222,7 +227,7 @@
   if "appendix" in slots or (not blind and "publications" in slots){
     section([附录],{
       if "appendix" in slots{for x in children(slots.appendix){
-        if x.func()==heading{heading(x.body,level:calc.max(2,x.depth),numbering:none,outlined:false)}else{x}
+        if x.func()==heading{preserve-heading(x,heading(x.body,level:calc.max(2,x.depth),numbering:none,outlined:false))}else{x}
       }}
       if not blind and "publications" in slots{heading([攻读学位期间发表的学术论文和科研成果],level:2,numbering:none);slots.publications}
     })

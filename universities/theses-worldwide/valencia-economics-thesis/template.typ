@@ -20,7 +20,7 @@
   let date = value("date")
   let department = if named { value("department") } else { "" }
   let program = if bachelor { "Administración y Dirección de Empresas" } else if doctoral { value("program") } else { "Marketing e Investigación de Mercados" }
-  let font = if doctoral { latin-serif } else if bachelor or value("body_font", d: "sans") == "sans" { latin-sans } else { latin-serif }
+  let font = if doctoral { latin-serif } else if bachelor or value("body_font", d: "sans") == "sans" { ("Arial",)+latin-sans } else { latin-serif }
   let size = if bachelor { 11pt } else { 12pt }
   let pitch = if doctoral { 27.6pt } else { size * 1.725 }
   let lead = pitch - size

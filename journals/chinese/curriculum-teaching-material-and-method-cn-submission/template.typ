@@ -128,7 +128,7 @@
       let content=block(width:100%,above:pitch,below:pitch,breakable:measure(t,width:w).height>10*pitch,{
         [#metadata(none)#start]
         f.caption
-        v(5pt,weak:true)
+        v(8pt,weak:false)
         f.body
       })
       if f.scope=="parent" and f.placement!=none{place(top,scope:"parent",float:true,clearance:5pt,content)}else{content}

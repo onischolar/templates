@@ -19,7 +19,7 @@
   set document(title:meta.title,author:names)
   set text(font:ink,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:17.6pt,all:true),leading:2.45pt,spacing:2.45pt,justify:true)
-  if seq.any(root) or names.len()>0 or has("abstract") or meta.keywords_list.len()>0{
+  if meta.title!="" or seq.any(root) or names.len()>0 or has("abstract") or meta.keywords_list.len()>0{
     leaf({
       set par(first-line-indent:0pt,leading:2.45pt,spacing:2.45pt,justify:false)
       v(117pt)

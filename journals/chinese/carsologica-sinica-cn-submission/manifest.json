@@ -1,0 +1,116 @@
+{
+  "id": "carsologica-sinica-cn-submission",
+  "name": {
+    "zh": "中国岩溶投稿稿",
+    "en": "Carsologica Sinica Submission"
+  },
+  "description": {
+    "zh": "适用于《中国岩溶》学术研究、综述及岩溶科学论文投稿稿件。",
+    "en": "Research and review submissions to Carsologica Sinica."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5/%E6%A0%B8%E5%86%9C%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《中国岩溶》官网论文模板及2025-06-30征稿简则",
+    "url": "http://zgyr.karst.ac.cn/news/tougaozhinan/3b3806ed-9361-4553-b581-b5d70f2a7783.htm"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目正式名称及编号，与英文基金对应。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、性别、出生年、职称、学位、简历、研究方向及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、性别、出生年、职称、学位、简历、研究方向、邮箱。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写《中图法》分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写已知标识，如A。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部已给编号时填写。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期。"
+    },
+    "award": {
+      "type": "string",
+      "label": {
+        "zh": "成果获奖",
+        "en": "Research award"
+      },
+      "description": "填写已获奖成果、获奖级别及证书号。"
+    },
+    "osid": {
+      "type": "string",
+      "label": {
+        "zh": "开放科学标识码",
+        "en": "OSID"
+      },
+      "description": "使用本刊OSID助手真实生成；二维码放入开放科学码图槽。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "osid-image",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "award",
+      "osid"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "osid-image"
+    ]
+  }
+}

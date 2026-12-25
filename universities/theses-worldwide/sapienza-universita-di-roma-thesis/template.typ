@@ -11,8 +11,8 @@
   let doctor = get("degree") == "dottorato"
   let master = get("degree") == "magistrale"
   let pitch = if get("line_spacing") == "single" { 14.4pt } else { 21.6pt }
-  let serif = latin-serif
-  let sans = latin-sans
+  let serif = ("Palatino Linotype",) + latin-serif
+  let sans = ("Arial",) + latin-sans
   let burgundy = rgb("#822433")
   let programme-label = if doctor { "Corso di dottorato in" } else if master { "Corso di laurea magistrale in" } else { "Corso di laurea in" }
   let degree-label = if doctor { "Tesi di dottorato di ricerca" } else if master { "Tesi di laurea magistrale" } else { "Tesi di laurea" }

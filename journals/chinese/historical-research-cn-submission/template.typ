@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   show:oni-academic-defaults
   let authors=if meta.is_blind{()}else{meta.authors}
   let get(k)=meta.at(k,default:"")
@@ -45,7 +46,7 @@
   set footnote(numbering:restart)
   set footnote.entry(gap:3pt,indent:1em,clearance:8pt,separator:line(length:100%,stroke:.4pt))
   let native=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link:l=>if l.dest in native{l.body}else{l}
+  show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
   show footnote.entry:e=>context{
     let loc=e.note.location()
     let n=counter(footnote).at(loc).first()
@@ -146,6 +147,10 @@
     v(10pt)
     cen(fmt([附录],s:16pt,f:zh-serif,w:"bold"))
     notes(slots.appendix)
+  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
   }
   if authors.len()>0{
     v(10pt)

@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -41,7 +46,7 @@
  show heading:set par(first-line-indent:0pt,leading:leading)
  show heading:set block(above:leading,below:leading,sticky:true)
  show heading.where(level:1):set align(center)
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
+ let head(c,listed:true,source:none)=preserve-heading(source,heading(c,level:1,numbering:none,outlined:listed,bookmarked:true))
  v(if phd{30.9pt}else{62.6pt},weak:false)
  centered((b(title),if phd{[A Dissertation Presented]}else{[A Thesis Presented]},[by],b(author),[to],[The Graduate School],[in Partial Fulfillment of the],[Requirements],[for the Degree of],b(degree),[in],b(program),cons))
  v(35.5pt,weak:false)
@@ -176,7 +181,7 @@
  for (i,(h,a,binding)) in chunks(s("body")).enumerate(){
    if i>0{flip()}
    binding
-   if h!=none{head(h.body);v(60pt,weak:false)}
+   if h!=none{head(h.body,source:h);v(60pt,weak:false)}
    a.join()
  }
  if slots.at("bib_entries",default:()).len()>0 or has("bibliography"){
@@ -195,7 +200,7 @@
      flip()
      binding
      let tag=[Appendix #numbering("A",i+1)]
-     head(if h==none{tag}else{[#tag: #h.body]})
+     head(if h==none{tag}else{[#tag: #h.body]},source:h)
      a.join()
    }
  }

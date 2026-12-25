@@ -1,0 +1,166 @@
+{
+  "id": "chinese-journal-of-minimally-invasive-surgery-cn-submission",
+  "name": {
+    "zh": "中国微创外科杂志投稿稿",
+    "en": "Chinese Journal of Minimally Invasive Surgery Submission"
+  },
+  "description": {
+    "zh": "适用于《中国微创外科杂志》临床论著、综述和病例报告等投稿。",
+    "en": "Research articles, reviews and case reports submitted to Chinese Journal of Minimally Invasive Surgery."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A.csl",
+  "reference": {
+    "label": "北京大学中文学术期刊网《中国微创外科杂志》投稿须知（2025稿约及现行原文）",
+    "url": "https://ccj.pku.edu.cn/journal/Richtext?jid=102986&type=TGXZ"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金正式名称及编号；没有基金可留空。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、通讯地址及邮箱。"
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理与知情同意",
+        "en": "Ethics and consent"
+      },
+      "description": "涉及人体研究时按真实批准及知情同意情况填写。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "临床论著",
+        "临床研究",
+        "文献综述",
+        "短篇论著",
+        "病例报告",
+        "经验交流",
+        "专题讨论",
+        "其他"
+      ],
+      "optionLabels": {
+        "临床论著": {
+          "zh": "临床论著",
+          "en": "Clinical article"
+        },
+        "临床研究": {
+          "zh": "临床研究",
+          "en": "Clinical research"
+        },
+        "文献综述": {
+          "zh": "文献综述",
+          "en": "Review"
+        },
+        "短篇论著": {
+          "zh": "短篇论著",
+          "en": "Short communication"
+        },
+        "病例报告": {
+          "zh": "病例报告",
+          "en": "Case report"
+        },
+        "经验交流": {
+          "zh": "经验交流",
+          "en": "Experience exchange"
+        },
+        "专题讨论": {
+          "zh": "专题讨论",
+          "en": "Special discussion"
+        },
+        "其他": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      },
+      "default": "临床论著",
+      "setup": true
+    },
+    "primary_affiliation": {
+      "type": "string",
+      "label": {
+        "zh": "主要单位",
+        "en": "Main affiliation"
+      },
+      "description": "填写主要研究单位的中文全称；未填使用首个作者单位，其余单位排为首页脚注。"
+    },
+    "correspondence_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文通信作者",
+        "en": "Corresponding authors (English)"
+      },
+      "description": "填写英文姓名及联系邮箱。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写适用分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确定的文献标识码。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确定的日期。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "填写实际修回日期。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence",
+      "primary_affiliation",
+      "correspondence_en"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

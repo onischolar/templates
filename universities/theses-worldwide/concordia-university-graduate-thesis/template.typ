@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a==none{d}else{a}}
  let s(k)={let a=slots.at(k,default:[]);if a==none{[]}else{a}}
@@ -41,7 +46,7 @@
   let k=phase.get()
   if k!=0{move(dy:-.8pt,row(text(size:11pt,counter(page).display(if k==1{"i"}else{"1"})),a:center))}
  })
- let head(t,level:1,outline:true)=heading(level:level,outlined:outline,supplement:[],numbering:none,t)
+ let head(t,level:1,outline:true,source:none)=preserve-heading(source,heading(level:level,outlined:outline,supplement:[],numbering:none,t))
  show heading:e=>context{
   let k=e.level
   let a=if phase.at(e.location())==1 and k==1{center}else{left}
@@ -252,13 +257,13 @@
    chapter.update(i)
    reset()
    sub=(0,0,0,0,0)
-   head([Chapter #i: #x.body])
+   head([Chapter #i: #x.body],source:x)
   }else if k>1{
    let level=calc.min(k,6)
    sub.at(level - 2)+=1
    for j in range(level - 1,5){sub.at(j)=0}
    let number=((i,)+sub.slice(0,level - 1)).map(str).join(".")
-   head([#number #x.body],level:level)
+   head([#number #x.body],level:level,source:x)
   }else{if has(x){first=false};x}
  }
  if has(s("bibliography")){
@@ -266,18 +271,18 @@
   render-bib(s("bibliography"),size:12pt,leading:gap,entry-spacing:gap,hanging-indent:36pt)
  }
  if has(s("appendix")){
-  let ttl=[]
+  let ttl=none
   let acc=[]
   let groups=()
   for x in parts(s("appendix")){
    if lev(x)==1{
     if has(acc){groups.push((ttl,acc))}
-    ttl=x.body;acc=[]
+    ttl=x;acc=[]
    }else{acc+=x}
   }
   if has(acc){groups.push((ttl,acc))}
   let first-anchor=none
-  if groups.len()>1 and not has(groups.first().first()) and has(groups.at(1).first()){
+  if groups.len()>1 and groups.first().first()==none and groups.at(1).first()!=none{
    let intro=parts(groups.remove(0).last())
    if intro.len()>0 and repr(intro.last().func())=="context"{first-anchor=intro.pop()}
    let (h,b)=groups.first()
@@ -290,9 +295,9 @@
    appendix.update(a)
    reset()
    let pre=[Appendix #a]
-   let t=if has(g.first()){[#pre: #g.first()]}else{pre}
-   head(t)
-   for x in parts(g.last()){if lev(x)>0{head(x.body,level:calc.max(2,lev(x)))}else{x}}
+   let t=if g.first()!=none{[#pre: #g.first().body]}else{pre}
+   head(t,source:g.first())
+   for x in parts(g.last()){if lev(x)>0{head(x.body,level:calc.max(2,lev(x)),source:x)}else{x}}
   }
  }
 }

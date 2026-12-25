@@ -151,7 +151,7 @@
     if f.caption==none or t.func()!=table{f}else{
       let tail=parts.slice(1).join()
       let content={
-        block(width:100%,sticky:true,above:7pt,below:4pt,{
+        block(width:100%,sticky:true,above:7pt,below:6pt,{
           f.caption
           en-caption(f,tail,[Tab.])
         })

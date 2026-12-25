@@ -1,5 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%96%87%E8%89%BA%E4%BA%89%E9%B8%A3/%E6%96%87%E8%89%BA%E4%BA%89%E9%B8%A3.csl")
+  let emit-auto = other-style and slots.bib_entries.len()>0
   show:oni-academic-defaults
   let s(k)=slots.at(k,default:none)
   let g(k)=meta.at(k,default:"")
@@ -91,7 +93,7 @@
   context{
     let ns=query(<wyzm-note>)
     let manual=(slots.at("bib_manual", default: none))
-    if ns.len()>0 or has(manual){
+    if ns.len()>0 or (not emit-auto and has(manual)){
       block(width:100%,sticky:true,above:15pt,below:8pt,text(font:sans,weight:"bold")[注释：])
       set text(size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
       set par(first-line-indent:0pt,leading:5.5pt,spacing:5.5pt,justify:true)
@@ -120,9 +122,10 @@
           ])
         }
       }
-      if has(manual){manual}
+      if not emit-auto and has(manual){manual}
     }
   }
+  if emit-auto{parbreak();slots.at("bibliography",default:none)}
   if aa.len()>0{
     let units=aa.map(a=>{
       let names=a.affiliation_list.map(u=>u.name).filter(has).dedup()

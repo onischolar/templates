@@ -1,0 +1,99 @@
+{
+  "id": "review-of-culture-macau-cn-submission",
+  "name": {
+    "zh": "文化雜誌中文版投稿論文",
+    "en": "Review of Culture (Chinese Edition) Submission"
+  },
+  "description": {
+    "zh": "適用於澳門《文化雜誌》中文版的投稿論文。",
+    "en": "For submissions to the Chinese edition of Review of Culture, Macao."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%8C%E6%97%A0URL%EF%BC%8C%E6%97%A0DOI%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%89.csl",
+  "reference": {
+    "label": "2026年11月11日正式稿約與2022年10月修訂中文版體例",
+    "url": "https://edocs.icm.gov.mo/RC/styleC.pdf?v=202302"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副標題",
+        "en": "Subtitle"
+      },
+      "description": "填寫副標題，不重複破折號。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "填實際資助計劃及編號。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者簡介",
+        "en": "Author biography"
+      },
+      "description": "填職稱、學術簡歷與研究單位。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資訊",
+        "en": "Contact details"
+      },
+      "description": "填聯絡地址、電話和電郵。"
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件類型",
+        "en": "Manuscript type"
+      },
+      "description": "投稿時可分開匯出匿名正文及作者資料。",
+      "options": [
+        "manuscript",
+        "author-info"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿論文",
+          "en": "Submission manuscript"
+        },
+        "author-info": {
+          "zh": "作者資料",
+          "en": "Author information"
+        }
+      },
+      "default": "manuscript",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "notes",
+    "acknowledgements",
+    "figures",
+    "tables",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

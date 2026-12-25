@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  let m(k,d:"")={let p=meta.at(k,default:d);if p in ("",none){d}else{p}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -33,7 +36,7 @@
  show heading:set par(first-line-indent:0pt,justify:false,leading:15.6pt)
  show heading:set block(above:15.6pt,below:15.6pt,sticky:true)
  show heading.where(level:1):set align(center)
- let head(c,listed:true)=heading(cas(c),level:1,outlined:listed,numbering:none)
+ let head(c,listed:true,target:none)=labeled(heading(cas(c),level:1,outlined:listed,numbering:none),target:target)
  let no-indent(c,lead:1.8pt)={set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false);c}
  let lines(arr,lead:15.6pt,side:center)=block(width:100%,above:0pt,below:0pt,breakable:false,align(side,no-indent(arr.join(linebreak()),lead:lead)))
  let title-triangle=context{
@@ -178,7 +181,7 @@
  }
  for (i,(h,c)) in sections(s("body")).enumerate(){
    if i>0{flip()}
-   if h!=none{head([#if caps{[CHAPTER]}else{[Chapter]} #str(i+1): #h.body])}
+   if h!=none{head([#if caps{[CHAPTER]}else{[Chapter]} #str(i+1): #h.body],target:h.at("label",default:none))}
    let fmt(..n)=(str(i+1),..n.pos().slice(1).map(str)).join(".")
    {
      show heading.where(level:2):set heading(numbering:fmt)
@@ -198,7 +201,7 @@
      flip()
      let a=numbering("A",i+1)
      let p=if sections(s("appendix"),appendix:true).len()==1{[Appendix]}else{[Appendix #a]}
-     head(if h==none{p}else{[#p: #h.body]})
+     head(if h==none{p}else{[#p: #h.body]},target:if h==none{none}else{h.at("label",default:none)})
      number-at(a,c.join())
    }
  }

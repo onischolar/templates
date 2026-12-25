@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
  show:oni-academic-defaults
  let val(k,d:"")={let x=meta.at(k,default:d);if x==none or x==""{d}else{x}}
  let s(k)={let x=slots.at(k,default:[]);if x==none{[]}else{x}}
@@ -99,7 +114,7 @@
  let top(c)=c.func()==heading and {let l=c.fields().at("level",default:auto);if l==auto{c.fields().at("depth",default:1)==1}else{l==1}}
  let ch=0
  for x in seq(s("body")){
-  if top(x){ch+=1;flip();reset();heading1([Chapter #ch: #x.body],listed:true)}
+  if top(x){ch+=1;flip();reset();align(center,rehead(x,[Chapter #ch: #x.body]))}
   else{
    let n=calc.max(1,ch)
    set figure(numbering:k=>numbering("1.1",n,k))
@@ -123,7 +138,7 @@
   }
   if not items.any(top){a=1;reset();heading1([Appendix A],listed:true)}
   for x in items{
-   if top(x){if a>0{flip()};a+=1;reset();heading1([Appendix #numbering("A",a): #x.body],listed:true)}
+   if top(x){if a>0{flip()};a+=1;reset();align(center,rehead(x,[Appendix #numbering("A",a): #x.body]))}
    else{
     let n=calc.max(1,a)
     set figure(numbering:k=>numbering("A-1",n,k))

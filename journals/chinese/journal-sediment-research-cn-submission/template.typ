@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
   show:oni-academic-defaults
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -145,9 +151,9 @@
     for c in pieces{
       if first and c.func()==heading and c.depth==1{
         first=false
-        if c.body in ([引言],[前言],[绪论],[Introduction]){unlabeled=true}else{c}
+        if c.body in ([引言],[前言],[绪论],[Introduction]){unlabeled=true;{show heading: _=>[];labelled-heading(c,heading(c.body,numbering:none,outlined:false))}}else{c}
       }else if unlabeled and c.func()==heading{
-        if c.depth==1{unlabeled=false;c}else{heading(c.body,depth:c.depth,numbering:none)}
+        if c.depth==1{unlabeled=false;c}else{labelled-heading(c,heading(c.body,depth:c.depth,numbering:none))}
       }else{c}
     }
   }

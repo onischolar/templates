@@ -1,0 +1,16 @@
+{
+ "id":"southeast-asian-studies-cn-submission",
+ "name":{"zh":"东南亚研究投稿论文","en":"Southeast Asian Studies Submission"},
+ "description":{"zh":"适用于暨南大学《东南亚研究》学术论文投稿，支持匿名评审稿及单独作者信息页。","en":"For research article submissions to Southeast Asian Studies, Jinan University, with a separate author-information page for named submissions."},
+ "class":"article","category":"journal","lang":"zh-CN","requires":"0.18.4",
+ "citationStyle":"https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+ "reference":{"label":"《东南亚研究》编辑部2023年现行来稿须知","url":"https://dnyy.cbpt.cnki.net/EditorIN/PromptPageInfo.aspx?c=1&t=v"},
+ "params":{
+ "funding":{"type":"string","label":{"zh":"课题项目","en":"Funding"},"description":"填写项目名称及编号。"},
+ "author_bio":{"type":"string","label":{"zh":"作者简介","en":"Author biography"},"description":"填写各作者的单位、职务职称、研究方向；学生填写专业、年级。"},
+ "author_bio_en":{"type":"string","label":{"zh":"英文作者简介","en":"English author biography"},"description":"填写各作者简介的英文译文。"},
+ "contact":{"type":"string","label":{"zh":"通信信息","en":"Contact information"},"description":"填写电话、通信地址和邮编。"}
+ },
+ "review":{"privateFields":["funding","author_bio","author_bio_en","contact"],"privateSlots":["acknowledgements"]},
+ "slotOrder":["abstract","abstract-en","body","appendix","notes","bibliography","acknowledgements"]
+}

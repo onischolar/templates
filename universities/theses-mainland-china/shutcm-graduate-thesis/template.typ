@@ -2,6 +2,11 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   show: oni-academic-defaults
   let g(k, d: "") = meta.at(k, default: d)
   let blind = meta.is_blind
@@ -74,7 +79,7 @@
         text(font: zh-sans,size: sz, weight: "bold")[#hprefix(hd)#hd.body]
       })
   }
-  let title(x, entry: true) = heading(x, numbering: none, outlined: entry)
+  let title(x, entry: true,source:none) = preserve-heading(source,heading(x, numbering: none, outlined: entry))
   if "abstract" in slots or "abstract-en" in slots {
     title([目录], entry: false)
     context for hd in query(heading).filter(x => x.outlined and x.level <= 3) {
@@ -161,11 +166,11 @@
     render-bib(slots.bibliography,size:10.5pt,leading:5.5pt,entry-spacing:8.5pt,hanging-indent:2em)
   }
   if not blind and "acknowledgements" in slots {pagebreak(weak:true);title([致谢]);slots.acknowledgements}
-  let app(n, label) = {
+  let app(n, label, source:none) = {
     pagebreak(weak:true)
     let id=numbering("A",n)
     [#metadata(id)<shutcm-app>]
-    title(if label==[]{[附录 #id]}else{[附录 #id　#label]})
+    title(if label==[]{[附录 #id]}else{[附录 #id　#label]},source:source)
   }
   let n=0
   if "appendix" in slots {
@@ -173,7 +178,7 @@
     let first=xs.position(levelone)
     if first==none{n+=1;app(n,[])}
     else if first>0{let intro=xs.slice(0,first);let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()};xs=anchor+(xs.at(first),)+intro+xs.slice(first + 1)}
-    for x in xs { if levelone(x) { n+=1;app(n,x.body) } else { x } }
+    for x in xs { if levelone(x) { n+=1;app(n,x.body,source:x) } else { x } }
   }
   if "literature-review" in slots { n+=1;app(n,[文献综述]);slots.at("literature-review") }
   if not blind {

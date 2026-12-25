@@ -6,6 +6,7 @@
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ])
   let ar=meta.lang_code=="ar"
+  let face(a)=if a{("Traditional Arabic",)+latin-serif}else{latin-serif}
   let tr(a,e)=if ar{a}else{e}
   let named=not meta.is_blind
   let private(k)=if named{get(k)}else{""}
@@ -21,7 +22,7 @@
   let startdir=if ar{rtl}else{ltr}
   show: oni-academic-defaults.with(continued:(none,tr([تابع الجدول],[Continued]),tr([تابع الجدول],[Continued])),repeat-caption:true,mark-first:true)
   set document(title:meta.title,author:if has(candidate){(candidate,)}else{()})
-  set text(font:latin-serif,size:fs,lang:tr("ar","en"),region:tr("EG","GB"),dir:startdir,fill:black,top-edge:fs,bottom-edge:0pt)
+  set text(font:face(ar),size:fs,lang:tr("ar","en"),region:tr("EG","GB"),dir:startdir,fill:black,top-edge:fs,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:true)
   let margins=(inside:3.5cm,outside:2cm,y:3cm)
   set page(paper:"a4",margin:margins,binding:tr(right,left),numbering:none,header:none,footer:none)
@@ -294,7 +295,7 @@
     if has(a){
       next()
       let local=if other{not ar}else{ar}
-      set text(lang:if local{"ar"}else{"en"},dir:if local{rtl}else{ltr},size:12pt)
+      set text(font:face(local),lang:if local{"ar"}else{"en"},dir:if local{rtl}else{ltr},size:12pt)
       set par(first-line-indent:0pt,leading:single,spacing:single,justify:false)
       align(center,{
         sized(if other{get("title_other")}else{meta.title},if local{18pt}else{16pt})

@@ -1,0 +1,148 @@
+{
+  "id": "rock-and-mineral-analysis-cn-submission",
+  "name": {
+    "zh": "《岩矿测试》投稿稿",
+    "en": "Rock and Mineral Analysis Submission"
+  },
+  "description": {
+    "zh": "适用于《岩矿测试》的研究、应用和综述论文投稿，含中文要点及英文摘要和简报版式。",
+    "en": "Research, applied and review manuscripts for Rock and Mineral Analysis, with highlights, English summary and optional brief report."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "编辑部《岩矿测试》2026年7月论文模板（Word、PDF）及现行投稿指南",
+    "url": "http://www.ykcs.ac.cn/lunwenmoban"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的对应英文译名。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用的分类号，可多选。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写实际文献标志码。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写实际收稿日期。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "修订日期",
+        "en": "Revised date"
+      },
+      "description": "填写实际修回日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写研究基金名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者",
+        "en": "First author"
+      },
+      "description": "填写姓名、学位、职称、研究方向及电子邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、职称、研究方向及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact details"
+      },
+      "description": "填写实际通信信息。"
+    },
+    "accepted": {
+      "type": "string",
+      "label": {
+        "zh": "接受日期",
+        "en": "Accepted date"
+      },
+      "description": "填写实际录用日期。"
+    },
+    "highlights": {
+      "type": "string",
+      "label": {
+        "zh": "中文要点",
+        "en": "Chinese highlights"
+      },
+      "description": "三条要点，每条50字以内，每行一条。"
+    },
+    "highlights_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文要点",
+        "en": "English highlights"
+      },
+      "description": "对应中文要点，每行一条。"
+    },
+    "brief_report": {
+      "type": "string",
+      "label": {
+        "zh": "英文简报",
+        "en": "Brief report"
+      },
+      "description": "编辑部要求时填800至1500词的英文简报，按段换行。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "abstract-en",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received",
+      "revised",
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact",
+      "accepted"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

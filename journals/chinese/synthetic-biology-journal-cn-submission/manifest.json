@@ -1,0 +1,186 @@
+{
+  "id": "synthetic-biology-journal-cn-submission",
+  "name": {
+    "zh": "合成生物学投稿稿",
+    "en": "Synthetic Biology Journal Submission"
+  },
+  "description": {
+    "zh": "适用于《合成生物学》研究论文、综述、评论、观点、专辑序言、数据库论文及数据集论文投稿。",
+    "en": "Research articles, reviews, commentary, perspectives, prefaces, database and dataset submissions to Synthetic Biology Journal."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《合成生物学》新版官网2026-10-27七种官方投稿模板及现行征稿简则",
+    "url": "https://www.synbioj.com/zh/news/497760/"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中国图书馆分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写规范的资助项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、出生年、性别、学位、职称、邮箱、研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、出生年、性别、学位、职称、邮箱、研究方向。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "研究论文",
+        "综述",
+        "评论",
+        "观点",
+        "序",
+        "数据库论文",
+        "数据集论文"
+      ],
+      "optionLabels": {
+        "研究论文": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "综述": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "评论": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "观点": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "序": {
+          "zh": "序",
+          "en": "Preface"
+        },
+        "数据库论文": {
+          "zh": "数据库论文",
+          "en": "Database paper"
+        },
+        "数据集论文": {
+          "zh": "数据集论文",
+          "en": "Dataset paper"
+        }
+      },
+      "default": "研究论文",
+      "setup": true,
+      "description": "按投稿栏目选择；序言不印摘要及关键词。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "录用后填写正式 DOI。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写文献标志码，如 A。"
+    },
+    "author_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献声明",
+        "en": "Author contributions"
+      },
+      "description": "逐位作者如实填写贡献。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "填写实际利益冲突声明；无冲突亦请如实说明。"
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "科研伦理",
+        "en": "Research ethics"
+      },
+      "description": "按实际研究填写伦理批准或情况说明。"
+    },
+    "data_availability": {
+      "type": "string",
+      "label": {
+        "zh": "数据可用性",
+        "en": "Data availability"
+      },
+      "description": "填写实际数据获得方式及链接。"
+    },
+    "data_citation": {
+      "type": "string",
+      "label": {
+        "zh": "数据引用",
+        "en": "Data citation"
+      },
+      "description": "填写数据资源正式引用信息。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "graphical-abstract",
+    "database-profile",
+    "body",
+    "symbols",
+    "bibliography",
+    "biography",
+    "acknowledgements",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "author_contribution",
+      "conflict",
+      "ethics",
+      "data_availability"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "biography"
+    ]
+  }
+}

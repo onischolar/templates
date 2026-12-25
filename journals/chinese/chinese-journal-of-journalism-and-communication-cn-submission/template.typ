@@ -165,11 +165,12 @@
     set par(first-line-indent:0pt,hanging-indent:2em,leading:5pt,spacing:5pt,justify:false)
     if manual not in (none,[],[ ]){render-bib(manual,size:9pt,leading:5pt,entry-spacing:5pt,hanging-indent:18pt)}
     let entries=slots.bib_entries.sorted(key:e=>e.order)
-    let ordered=entries.filter(e=>e.lang=="zh")+entries.filter(e=>e.lang!="zh")
+    let numeric=slots.bib_entries.any(e=>e.label!=none)
+    let ordered=if numeric{slots.bib_entries}else{entries.filter(e=>e.lang=="zh")+entries.filter(e=>e.lang!="zh")}
     for e in ordered{
       block(width:100%,above:5pt,below:5pt,breakable:true,{
         if e.target!=none{[#metadata(none)#label(e.target)]}
-        par(e.body)
+        par([#if numeric and e.label!=none{e.label;h(.5em)}#e.body])
       })
     }
   }

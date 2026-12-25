@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
  let m(k,d:"")={let x=meta.at(k,default:d);if x in (none,""){d}else{x}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -225,7 +229,7 @@
        let a=if chunks.len()>0 and chunks.last().func()==(context []).func(){(chunks.pop(),)}else{()}
        let lead=if app and h==none and out.len()==0{chunks}else{()}
        if h!=none or (not app and chunks.any(valid)){out.push((h,anchors,chunks))}
-       h=x.body
+       h=x
        anchors=a
        chunks=lead
      }else{chunks.push(x)}
@@ -246,7 +250,7 @@
    if h!=none{
      [#metadata(prefix)<cuny-chapter>]
      cl([CHAPTER #prefix])
-     head(h)
+     keep-label(h,head(h.body))
    }
    set figure(numbering:k=>[#prefix.#str(k)])
    set math.equation(numbering:k=>[(#prefix.#str(k))])
@@ -258,7 +262,7 @@
    let n=numbering("A",i+1)
    counter(footnote).update(0)
    quantities(n)
-   head(if h==none{[APPENDIX #n]}else{[APPENDIX #n: #h]})
+   keep-label(h,head(if h==none{[APPENDIX #n]}else{[APPENDIX #n: #h.body]}))
    set figure(numbering:k=>[#n.#str(k)])
    set math.equation(numbering:k=>[(#n.#str(k))])
    a.join()

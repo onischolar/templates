@@ -1,0 +1,90 @@
+{
+  "id": "journal-of-nankai-university-natural-science-cn-submission",
+  "name": {
+    "zh": "南开大学学报（自然科学版）投稿论文",
+    "en": "Journal of Nankai University (Natural Science) Submission"
+  },
+  "description": {
+    "zh": "适用于《南开大学学报（自然科学版）》中文及英文研究论文投稿。",
+    "en": "For Chinese and English research manuscripts submitted to the Journal of Nankai University (Natural Science)."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "期刊2018-10-23官网来稿须知；2025年第4期仍刊登同规",
+    "url": "https://xuebao.nankai.edu.cn/jns/CN/column/column10.shtml"
+  },
+  "params": {
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "description": "中英文仍按各自题名和摘要填写；英文稿同时将稿件语言设为英语。",
+      "setup": true,
+      "default": "zh",
+      "options": [
+        "zh",
+        "en"
+      ],
+      "optionLabels": {
+        "zh": {
+          "zh": "中文稿",
+          "en": "Chinese manuscript"
+        },
+        "en": {
+          "zh": "英文稿",
+          "en": "English manuscript"
+        }
+      }
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金种类及编号。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、籍贯、职称、研究方向。",
+      "setup": false
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者及邮箱。",
+      "setup": false
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "填写通信地址、邮编、联系电话及邮箱。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ]
+}

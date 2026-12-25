@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   let g(k)={let v=meta.at(k,default:none);if v==none{""}else{str(v)}}
   let blind=meta.is_blind
   let hide(k)=if blind{""}else{g(k)}
@@ -206,8 +209,8 @@
     }
     for x in sec{
       if x.func()==heading and x.depth==1{
-        a+=1;new();appendix.update(a);reset();counter(heading).update((a,));heading([附录#numbering("A",a)  #(x).body],numbering:none)
-      }else if x.func()==heading{heading(x.body,level:x.depth,numbering:(..ns)=>numbering("A.1",..ns.pos()))}else{x}
+        a+=1;new();appendix.update(a);reset();counter(heading).update((a,));labeled(heading([附录#numbering("A",a)  #(x).body],numbering:none),target:x.at("label",default:none))
+      }else if x.func()==heading{labeled(heading(x.body,level:x.depth,numbering:(..ns)=>numbering("A.1",..ns.pos())),target:x.at("label",default:none))}else{x}
     }
   }
   if not blind and "acknowledgements" in slots{end([后  记],slots.acknowledgements)}

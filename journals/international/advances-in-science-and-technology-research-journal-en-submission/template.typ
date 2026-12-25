@@ -51,7 +51,7 @@
   let name=if it.level==1{strong(upper(it.body))}else if it.level==2{strong(it.body)}else{emph(it.body)}
   p(text(size:12pt,top-edge:12pt,bottom-edge:0pt,name),above:12pt,below:lead,sticky:true)
  }
- show table:set text(font:latin-sans,size:9pt,top-edge:9pt,bottom-edge:0pt)
+ show table:set text(font:("Arial",)+latin-sans,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show table:set par(first-line-indent:0pt,leading:1.35pt,spacing:1.35pt)
  set figure(gap:6pt)
  show figure.where(kind:table):set figure.caption(position:top)

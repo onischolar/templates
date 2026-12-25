@@ -1,0 +1,99 @@
+{
+  "id": "macroeconomic-management-cn-submission",
+  "name": {
+    "zh": "宏观经济管理投稿稿",
+    "en": "Macroeconomic Management Submission"
+  },
+  "description": {
+    "zh": "适用于《宏观经济管理》的经济政策及重大现实问题研究投稿稿。",
+    "en": "Economic policy and applied research manuscripts for Macroeconomic Management."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://www.zotero.org/styles/chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "本刊现行官方投稿须知、国家发展改革委原文转载及2026现刊",
+    "url": "https://hgjg.cbpt.cnki.net/EditorGN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应的英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金项目及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者姓名、单位、职务及研究方向。"
+    },
+    "postal_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写稿件末尾联系地址及邮编。"
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Contact phone"
+      },
+      "description": "填写可联系的实际电话号码。"
+    },
+    "contact_email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱",
+        "en": "Contact email"
+      },
+      "description": "填写实际联系邮箱。"
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写实际通信作者姓名和联系信息。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "postal_contact",
+      "contact_phone",
+      "contact_email",
+      "corresponding_info"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

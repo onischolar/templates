@@ -1,0 +1,81 @@
+{
+  "id": "tianjin-social-sciences-cn-submission",
+  "name": {
+    "zh": "《天津社会科学》投稿稿",
+    "en": "Tianjin Social Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《天津社会科学》哲学、社会学、经济学、文学及历史学等研究论文投稿。",
+    "en": "Research manuscript submissions for Tianjin Social Sciences."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "编辑部现行投稿须知及2025年5月14日注释体例",
+    "url": "https://tjsk.cbpt.cnki.net/EditorHN/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名对应的英文。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者职称、研究方向和工作信息。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称和批准编号。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信联系人姓名。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写通讯地址、电话和电子邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "abstract-en",
+    "bibliography",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "correspondence",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

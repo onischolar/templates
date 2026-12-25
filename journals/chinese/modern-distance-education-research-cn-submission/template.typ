@@ -90,6 +90,12 @@
   show table:set text(size:9pt,font:zh-serif)
   show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   set math.equation(numbering:"(1)",number-align:end)
+  // Body notes are collected in endnotes; do not repeat them underneath full-width figures.
+  show: oni-figures.with(layout:p=>{
+    if p.above {p.caption; if p.kind==table {v(3pt)}; p.body} else {p.body; p.caption}
+    if p.translated!=none {block(above:.35em,p.translated)}
+    if p.note!=none {block(above:.35em,align(left,text(size:.85em,p.note)))}
+  })
   {
     show footnote:n=>note-show(n)
     slot("body")
@@ -114,10 +120,13 @@
   if entries.len()>0 or present(manual){
     heading(numbering:none)[参考文献：]
     let corrections=get("reference_text").split("\n").map(x=>x.split("｜")).filter(x=>x.len()==2 and present(x.last()))
-    let sorted=entries.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+entries.filter(e=>e.lang!="zh").sorted(key:e=>e.order)
+    let numbered=entries.any(e=>e.label!=none)
+    let sorted=if numbered {entries}else{
+      entries.filter(e=>e.lang=="zh").sorted(key:e=>e.order)+entries.filter(e=>e.lang!="zh").sorted(key:e=>e.order)
+    }
     let items=sorted.enumerate().map(((i,e))=>{
       let exact=corrections.find(x=>x.first()==e.key)
-      e.insert("label",[#("["+str(i+1)+"]")])
+      if not numbered {e.insert("label",[#("["+str(i+1)+"]")])}
       if exact!=none{e.insert("body",text(exact.last()))}
       e
     })

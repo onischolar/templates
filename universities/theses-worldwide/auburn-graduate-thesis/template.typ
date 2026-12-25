@@ -25,6 +25,15 @@
  set par(first-line-indent:(amount:36pt,all:true),justify:false,leading:lead,spacing:lead)
  show link:set text(fill:rgb("#1b4c78"))
  show link:underline
+ let original-heading(x,body)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("numbering",none)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
  set heading(numbering:none)
  show heading:set text(size:12pt,weight:"regular")
  show heading:set par(first-line-indent:0pt,justify:false,leading:1.8pt)
@@ -151,7 +160,7 @@
    if not nodes.any(is-top){front([Appendix A])}
    for e in nodes{
      if e.func()==(context []).func(){if pending!=none {pending};pending=e}
-     else if is-top(e){n+=1;if n>1 {flip()};if pending!=none{pending};pending=none;front([Appendix #numbering("A",n): #e.body])}
+     else if is-top(e){n+=1;if n>1 {flip()};if pending!=none{pending};pending=none;{show heading:set block(above:0pt,below:32.7pt,sticky:true);original-heading(e,[Appendix #numbering("A",n): #e.body])}}
      else if pending!=none and (e in ([],[ ]) or e.func()==parbreak){}
      else {if pending!=none{pending};pending=none;e}
    }

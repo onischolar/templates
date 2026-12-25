@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
   show: oni-academic-defaults
   let val(k) = meta.at(k, default: "")
   let part(k) = slots.at(k, default: [])
@@ -40,7 +41,7 @@
   show footnote.entry: set text(font: zh-serif, size: 9pt, top-edge: 9pt, bottom-edge: 0pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt, justify: true)
   let targets = slots.at("bib_entries", default: ()).filter(e => e.at("target", default: none) != none).map(e => label(e.target))
-  show link: l => if l.dest in targets { l.body } else { l }
+  show link: l => if not other-style and (l.dest in targets) { l.body } else { l }
   c-title(meta.title)
   if has("abstract") { front([#strong[摘　要：]#part("abstract")]) }
   if meta.keywords_list.len() > 0 { front([#strong[关键词：]#meta.keywords_list.join("　")]) }
@@ -70,7 +71,10 @@
   set math.equation(numbering: "(1)", supplement: [式])
   part("body")
   if has("appendix") { heading(numbering: none)[附录]; part("appendix") }
-  if has("bib_manual") { part("bib_manual") }
+  let manual=slots.at("bib_manual",default:none)
+  let bibliography=slots.at("bibliography",default:none)
+  let show-bib=bibliography not in (none,[],[ ]) and (manual not in (none,[],[ ]) or other-style)
+  if show-bib {parbreak();bibliography}
   if not meta.is_blind {
     if has("acknowledgements") { front([#strong[致谢：]#part("acknowledgements")]) }
     if people.len() > 0 or val("author_bio") != "" or val("funding") != "" or val("contact") != "" {

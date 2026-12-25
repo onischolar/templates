@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -39,7 +45,7 @@
  show heading.where(level:1):set align(center)
  show heading.where(level:2):set text(weight:"bold")
  show heading.where(level:3):set text(style:"italic")
- let head(c,listed:true,top:72pt,gap:15.6pt)={v(top,weak:false);show heading:set block(below:gap,sticky:true);heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)}
+ let head(c,listed:true,top:72pt,gap:15.6pt,original:none)={v(top,weak:false);show heading:set block(below:gap,sticky:true);let h=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true);if original==none{h}else{labelled-heading(original,h)}}
  v(72pt,weak:false);span(upper(title))
  v(105pt,weak:false);span(lines(([A #noun submitted in partial fulfillment of the],[requirements for the degree of],degree)))
  v(35pt,weak:false);span([By])
@@ -198,7 +204,7 @@
  for (i,(h,c,a)) in parts(s("body")).enumerate(){
    if i>0{flip()}
    a
-   if h!=none{head([#numbering("I",i+1). #upper(h.body)])}
+   if h!=none{head([#numbering("I",i+1). #upper(h.body)],original:h)}
    c.join()
  }
  if has("appendix"){
@@ -212,7 +218,7 @@
      flip()
      a
      let tag=[APPENDIX #numbering("A",i+1)]
-     head(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]})
+     head(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]},original:h)
      c.join()
    }
  }

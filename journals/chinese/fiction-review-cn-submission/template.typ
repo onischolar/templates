@@ -64,7 +64,7 @@
   }
   context{
     let notes=query(footnote)
-    if notes.len()>0 or has(slot("notes")) or has(slot("bibliography")) or has(slot("bib_manual")){
+    if notes.len()>0 or has(slot("notes")) or (has(slot("bibliography")) and (has(slot("bib_manual")) or (meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")))){
       block(width:100%,sticky:true,above:8pt,below:5pt,{
         set par(first-line-indent:0pt)
         strong[注释：]
@@ -78,7 +78,8 @@
         })
       }
       if has(slot("notes")){slot("notes")}
-      if has(slot("bibliography")) and notes.len()==0{render-bib(slot("bibliography"),size:10.5pt,leading:5pt,hanging-indent:2em)}else if has(slot("bib_manual")){slot("bib_manual")}
+      let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
+      if has(slot("bibliography")) and (has(slot("bib_manual")) or other-style){parbreak();render-bib(slot("bibliography"),size:10.5pt,leading:5pt,hanging-indent:2em)}
     }
   }
   if authors.len()>0{

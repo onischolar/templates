@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   show:oni-academic-defaults
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -139,7 +144,7 @@
     if first and c.func()==heading and c.depth==1{
       first=false
       if c.body in ([引言],[绪论],[Introduction]){
-        heading([0 引 言],numbering:none)
+        preserve-heading(c,heading([0 引 言],numbering:none))
         counter(heading).update(0)
       }else{c}
     }else{c}

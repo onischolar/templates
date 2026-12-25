@@ -17,7 +17,7 @@
   let school=[한국방송통신대학교 #g("graduate_school",d:"대학원")]
   let english-school=if g("graduate_school")=="경영대학원"{[Graduate School of Business Administration]}else{[Graduate School]}
   let next()=pagebreak(weak:true)
-  let c(x,z:16pt,f:latin-serif,w:"regular")=block(width:100%,{
+  let c(x,z:16pt,f:("신명조",)+latin-serif,w:"regular")=block(width:100%,{
     set text(size:z,font:f,weight:w)
     set par(leading:5pt,spacing:0pt,first-line-indent:0pt,justify:false)
     align(center,x)
@@ -41,7 +41,7 @@
   }
   set document(title:meta.title,author:names)
   set page(width:188mm,height:254mm,margin:(top:30mm,bottom:30mm,x:30mm),numbering:none,header:none,footer:none)
-  set text(font:latin-serif,lang:"ko",region:"KR",size:10pt,top-edge:1em,bottom-edge:0pt,fill:black)
+  set text(font:("신명조",)+latin-serif,lang:"ko",region:"KR",size:10pt,top-edge:1em,bottom-edge:0pt,fill:black)
   set par(leading:10pt,spacing:10pt,first-line-indent:(amount:10pt,all:true),justify:true)
   cover()
   next()

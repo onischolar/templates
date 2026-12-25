@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  let m(k,d:"")={let x=meta.at(k,default:d);if x in (none,""){d}else{x}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -47,7 +52,7 @@
  let cl(c)=block(width:100%,above:0pt,below:0pt,align(center,txt(c)))
  let ruled(l)=pdf.artifact(line(length:l,stroke:.5pt))
  let hdr(c,listed:true)=heading(text(weight:"regular",c),level:1,outlined:listed)
- let major(c)=heading(c,level:1)
+ let major(c,source:none)=preserve-heading(source,heading(c,level:1))
  let group(q)=q.join(linebreak())
  let writing(x)={x.split("\n").map(y=>y.replace(regex("^\\s+|\\s+$"),"")).filter(y=>y!="").map(y=>par(y)).join()}
  context{
@@ -166,7 +171,7 @@
        }
        let lead=if app and h==none and all.len()==0{body}else{()}
        if h!=none or (not app and body.any(useful)){all.push((h,body))}
-       h=e.body;body=(if marker==none {()}else{(marker,)})+lead
+       h=e;body=(if marker==none {()}else{(marker,)})+lead
      }else{body.push(e)}
    }
    if h!=none or body.any(useful){all.push((h,body))}
@@ -176,7 +181,7 @@
    flip()
    let anchor=h!=none and a.len()>0 and a.first().func()==(context []).func()
    if anchor {a.first()}
-   if h!=none{major([Chapter #str(i+1). #h])}
+   if h!=none{major([Chapter #str(i+1). #h.body],source:h)}
    oni-run-in-headings((if anchor {a.slice(1)}else{a}).join())
  }
  if has("bibliography") or slots.at("bib_entries",default:()).len()>0{
@@ -193,7 +198,7 @@
        show heading.where(level:2):set align(center)
        let anchor=h!=none and a.len()>0 and a.first().func()==(context []).func()
        if anchor {a.first()}
-       if h!=none{heading([#label: #h],level:2)}
+       if h!=none{preserve-heading(h,heading([#label: #h.body],level:2))}
        oni-run-in-headings((if anchor {a.slice(1)}else{a}).join())
      }
    }

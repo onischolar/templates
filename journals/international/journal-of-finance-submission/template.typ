@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   show:oni-academic-defaults
   let people=if meta.is_blind{()}else{meta.authors}
   set document(title:meta.title,author:people.map(a=>a.name))
@@ -61,9 +66,8 @@
     let tag=body.at(start).at("label",default:none)
     body.slice(0,start).join()
     // Keep the semantic heading target for the manuscript line anchor; the journal omits its printed label.
-    {show heading: _=>box(width:0pt,height:0pt);heading(level:1,numbering:none,outlined:false,bookmarked:false,[Introduction])}
+    {show heading: _=>box(width:0pt,height:0pt);preserve-heading(body.at(start),heading(level:1,numbering:none,outlined:false,bookmarked:false,[Introduction]))}
     counter(heading).update(0)
-    if tag!=none{[#metadata(none)#tag]}
     let rest=body.slice(start+1)
     let boundary=rest.enumerate().find(((i,x))=>x.func()==parbreak and rest.slice(0,i).any(y=>y.has("text") and y.text.match(regex("\\S"))!=none))
     let first=if boundary==none{none}else{boundary.first()}

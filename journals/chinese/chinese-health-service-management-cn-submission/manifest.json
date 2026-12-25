@@ -1,0 +1,123 @@
+{
+  "id": "chinese-health-service-management-cn-submission",
+  "name": {
+    "zh": "中国卫生事业管理投稿稿",
+    "en": "Chinese Health Service Management Submission"
+  },
+  "description": {
+    "zh": "适用于《中国卫生事业管理》卫生政策、医院管理、医学教育及卫生服务研究论文和综述投稿。",
+    "en": "Research and review manuscripts for Chinese Health Service Management."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《中国卫生事业管理》官网杂志稿约及2026年第6期来稿格式要求",
+    "url": "http://www.wssygl.com/gjcx/lusz.asp"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写省部级及以上项目正式名称和编号；无基金留空。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写《中图法》分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确认的文献标识码（A、B、C、D 或 E）。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、学位、职称及是否担任导师。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、学位、职称、导师情况和邮箱。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "编辑部已分配文章编号时填写。"
+    },
+    "patent": {
+      "type": "string",
+      "label": {
+        "zh": "专利号",
+        "en": "Patent number"
+      },
+      "description": "如论文涉及获批专利，填写真实专利号。"
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写投稿联系地址及邮编。"
+    },
+    "phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "填写投稿联系人电话。"
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱",
+        "en": "Email"
+      },
+      "description": "填写可联系投稿人的邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact_address",
+      "phone",
+      "email"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

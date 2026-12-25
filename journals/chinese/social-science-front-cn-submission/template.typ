@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
   show: oni-academic-defaults
   let val(k) = meta.at(k, default: "")
   let part(k) = slots.at(k, default: none)
@@ -23,7 +24,7 @@
   show footnote.entry: set text(font: zh-serif, size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt, justify: true)
   let targets = slots.at("bib_entries", default: ()).filter(e => e.at("target", default: none) != none).map(e => label(e.target))
-  show link: l => if l.dest in targets { l.body } else { l }
+  show link: l => if not other-style and (l.dest in targets) { l.body } else { l }
   let centered(c, size: 12pt, font: zh-serif, weight: "regular") = block(width: 100%, above: 6pt, below: 6pt, sticky: true, align(center, {
     set text(font: font, size: size, weight: weight)
     set par(first-line-indent: 0pt, leading: 6pt, justify: false)
@@ -80,7 +81,10 @@
     heading(numbering: none)[附录]
     part("appendix")
   }
-  if has("bib_manual") { part("bib_manual") }
+  let manual=slots.at("bib_manual",default:none)
+  let bibliography=slots.at("bibliography",default:none)
+  let show-bib=bibliography not in (none,[],[ ]) and (manual not in (none,[],[ ]) or other-style)
+  if show-bib {parbreak();bibliography}
   if not meta.is_blind {
     if val("author_bio") != "" { front([#strong[作者简介：]#val("author_bio")]) }
     if val("funding") != "" { front([#strong[基金项目：]#val("funding")]) }

@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let p(k)=if blind{""}else{g(k)}
@@ -41,7 +46,7 @@
     let gap=n * .5
     block(width:100%,sticky:true,above:gap,below:gap,align(if d==1{center}else{left},fmt(head,n:n,f:boldface,w:if d>3{"regular"}else{"bold"})))
   }
-  let sec(t,shown:none)=if shown==none{heading(t,numbering:none)}else{heading(t,numbering:none,supplement:shown)}
+  let sec(t,shown:none,source:none)=preserve-heading(source,if shown==none{heading(t,numbering:none)}else{heading(t,numbering:none,supplement:shown)})
   let centered-normal(c,n:14pt,f:face)=centered(c,n:n,f:f,w:"regular")
   let lines(k)=g(k).split("\n").filter(x=>x!="")
   let authors-cn=if blind{"XXX"}else{authors.join("、")}
@@ -249,7 +254,7 @@
         new();let n=numbering("A",v + 1)
         let intro=if v==0{s.slice(0,k)}else{()}
         if intro.len()>0 and repr(intro.last().func())=="context"{let anchor=intro.pop();anchor}
-        sec([附录#n#h(1em)#s.at(k).body])
+        sec([附录#n#h(1em)#s.at(k).body],source:s.at(k))
         counter(heading).update((v + 1,0))
         set heading(numbering:(..z)=>numbering("A.1",..z.pos()))
         group(intro+s.slice(k + 1,i.at(v + 1,default:s.len())),n)

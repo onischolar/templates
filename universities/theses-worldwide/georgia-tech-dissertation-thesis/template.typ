@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let x=meta.at(k,default:d);if x==none or x=="" {d}else{x}}
  let s(k)=slots.at(k,default:[])
@@ -21,7 +26,7 @@
  let flip()=pagebreak(weak:true)
  let single(c)={set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt,justify:false);c}
  let focused(c)=block(width:100%,above:0pt,below:0pt,align(center,single(c)))
- let front-h(t,listed:true)=align(center,heading(t,level:1,numbering:none,outlined:listed,bookmarked:true))
+ let front-h(t,listed:true,source:none)=align(center,preserve-heading(source,heading(t,level:1,numbering:none,outlined:listed,bookmarked:true)))
  let part(t,c,listed:true,gap:42.3pt)={
   show heading:set block(above:0pt,below:gap,sticky:true)
   front-h(t,listed:listed)
@@ -158,7 +163,7 @@
    if top(x){
     index+=1
     if index>1{flip()}
-    front-h([APPENDIX #numbering("A",index). #upper(x.body)])
+    front-h([APPENDIX #numbering("A",index). #upper(x.body)],source:x)
    }else{x}
   }
  }

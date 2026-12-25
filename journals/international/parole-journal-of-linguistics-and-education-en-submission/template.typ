@@ -19,7 +19,15 @@
     let display-unit(u) = if ok(u.at("name_en", default: "")) { u.name_en } else { u.name }
     let numbered = aa.map(a => a.affiliation_list.map(display-unit).filter(ok).dedup())
     let units = numbered.flatten().dedup()
-    row(aa.enumerate().map(((i,a)) => [#a.name#(if units.len()>1 and numbered.at(i).len()>0 { super(numbered.at(i).map(u => str(units.position(x => x == u) + 1)).join(",")) })]).join(", "), a: center, n: 12pt, after: 4pt)
+    let initial-name(a) = {
+      let parts = a.name.split(" ").filter(v => v != "")
+      if parts.len() < 2 { a.name } else {
+        parts.slice(0,-1).map(v => v.at(0)+".").join(" ") + " " + parts.last()
+      }
+    }
+    let emails = aa.filter(a => ok(a.at("email",default:""))).map(a => [#a.email (#initial-name(a))])
+    let names = aa.enumerate().map(((i,a)) => [#a.name#(if units.len()>1 and numbered.at(i).len()>0 { super(numbered.at(i).map(u => str(units.position(x => x == u) + 1)).join(",")) })#(if a.at("corresponding",default:false) { super("*") })]).join(", ")
+    row([#names#if emails.len()>0 { footnote(numbering: _ => [],text(font:("Calibri",)+latin-sans,size:9pt,emails.join("; "))) }], a: center, n: 12pt, after: 4pt)
     for (i, u) in units.enumerate() {
       row(if units.len()>1 { [#super(str(i+1))#emph(u)] } else { emph(u) }, a: center, n: 9pt, after: 2pt)
     }

@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  show:oni-academic-defaults
  let g(k,d:"")={let x=meta.at(k,default:d);if x==none or x==""{d}else{x}}
  let s(k)=slots.at(k,default:[])
@@ -17,7 +22,7 @@
  let flip()=pagebreak(weak:true)
  let folio(fmt)=context align(center,numbering(fmt,counter(page).get().first()))
  let solo(c,lead:1.8pt,spacing:1.8pt,indent:0pt)={set par(leading:lead,spacing:spacing,first-line-indent:indent,justify:false);c}
- let heading-line(t,listed:false)=align(center,heading(t,level:1,numbering:none,outlined:listed,bookmarked:true))
+ let heading-line(t,listed:false,source:none)=align(center,preserve-heading(source,heading(t,level:1,numbering:none,outlined:listed,bookmarked:true)))
  let part(t,c,listed:true,gap:15.6pt)={
   show heading:set block(above:0pt,below:gap,sticky:true)
   heading-line(t,listed:listed)
@@ -133,7 +138,7 @@
    if top(x){
     i+=1
     if i>1{flip()}
-    heading-line([Appendix #numbering("A",i): #x.body],listed:true)
+    heading-line([Appendix #numbering("A",i): #x.body],listed:true,source:x)
     if i==1{prefix.join()}
    }else{x}
   }

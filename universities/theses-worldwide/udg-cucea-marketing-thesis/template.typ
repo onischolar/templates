@@ -8,7 +8,7 @@
   let present(k) = part(k) not in (none, [], [ ])
   let named = not meta.is_blind
   let authors = if named { meta.authors.map(a => a.name) } else { () }
-  let face = if get("font_family") == "sans" { latin-sans } else { latin-serif }
+  let face = if get("font_family") == "sans" { ("Arial",)+latin-sans } else { latin-serif }
   let size = if get("font_family") == "sans" { 11pt } else { 12pt }
   let pitch = 1.725 * size
   let lead = pitch - size

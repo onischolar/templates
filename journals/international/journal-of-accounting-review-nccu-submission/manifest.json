@@ -1,0 +1,103 @@
+{
+  "id": "journal-of-accounting-review-nccu-submission",
+  "name": {
+    "zh": "會計評論投稿",
+    "en": "Journal of Accounting Review Submission"
+  },
+  "description": {
+    "zh": "適用於國立政治大學《會計評論》中英文研究論文投稿。",
+    "en": "For Chinese and English research articles submitted to the Journal of Accounting Review."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國立政治大學《會計評論》現行投稿規約（2026年）",
+    "url": "https://jar.acct.nccu.edu.tw/page.aspx?lang=cht&pid=46"
+  },
+  "params": {
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資料",
+        "en": "Contact details"
+      },
+      "description": "填寫通訊作者的地址、電話和電子郵件。"
+    },
+    "data_access": {
+      "type": "string",
+      "label": {
+        "zh": "資料提供意願",
+        "en": "Data sharing"
+      },
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "願意",
+          "en": "Willing"
+        },
+        "no": {
+          "zh": "不願意",
+          "en": "Not willing"
+        }
+      },
+      "description": "依作者真實意願選擇是否提供研究資料。",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "研究資助",
+        "en": "Funding"
+      },
+      "description": "填寫實際資助機構及計畫編號。"
+    },
+    "chinese_title": {
+      "type": "string",
+      "label": {
+        "zh": "中文篇名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿件填入對應中文篇名。"
+    },
+    "chinese_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿件填入至多四個對應中文關鍵詞。"
+    },
+    "chinese_abstract": {
+      "type": "string",
+      "label": {
+        "zh": "中文摘要",
+        "en": "Chinese abstract"
+      },
+      "description": "英文稿件填入對應中文摘要，350字以內。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "contact",
+      "funding",
+      "data_access"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ]
+}

@@ -96,6 +96,17 @@
   show figure.where(kind:table): set figure.caption(position:top)
   show table: set text(font:zh-serif,size:10.5pt)
   show table: set par(first-line-indent:0pt)
+  let original-heading(x,body,level:none,numbering:none)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-depth=fields.remove("depth",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("level",if level==none{x.depth}else{level})
+    fields.insert("numbering",numbering)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   let render(body,appendix:false)={
     let xs=if body.func()==[].func(){body.children}else{(body,)}
     let h(x)=x.func()==heading and x.depth==1 and x.at("outlined",default:true)
@@ -113,8 +124,8 @@
         part(chunk,calc.max(1,n));chunk=();n+=1
         if not appendix {pagebreak(weak:true)}
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
-        if appendix {heading(numbering:none,level:2,[附录 #numbering("A",n) #x.body])}
-        else {heading(numbering:none,[第 #n 章　#x.body])}
+        if appendix {original-heading(x,[附录 #numbering("A",n) #x.body],level:2)}
+        else {original-heading(x,[第 #n 章　#x.body])}
       }else{chunk.push(x)}
     }
     part(chunk,calc.max(1,n))

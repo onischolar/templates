@@ -19,7 +19,7 @@
   let date=y>=1912 and m>=1 and m<=12
   let months=("January","February","March","April","May","June","July","August","September","October","November","December")
   let line-item(c,s:18pt,en:false)=if c!=""{block(breakable:false,{
-    set text(font:if en{latin-serif}else{zh-kai},size:s,lang:if en{"en"}else{"zh"},top-edge:1em,bottom-edge:0pt)
+    set text(font:if en{latin-serif}else{zh-kai},size:s,lang:if en{"en"}else{"zh"},region:if en{none}else{"TW"},top-edge:1em,bottom-edge:0pt)
     set par(leading:s/2,spacing:s/2,first-line-indent:0pt)
     c
   })}
@@ -29,7 +29,7 @@
     centered(en,en:true)
   }
   let title-page={
-    set text(font:zh-kai,lang:"zh")
+    set text(font:zh-kai,lang:"zh",region:"TW")
     centered("國立臺灣大學"+g("college")+g("programme"))
     centered(degree)
     v(5pt)
@@ -82,7 +82,7 @@
       let name(t)=front-heading(t)
       let style(en)=it=>{
         let step=if en{12pt}else{6pt}
-        set text(font:if en{latin-serif}else{zh-kai},size:12pt,lang:if en{"en"}else{"zh"},top-edge:1em,bottom-edge:0pt)
+        set text(font:if en{latin-serif}else{zh-kai},size:12pt,lang:if en{"en"}else{"zh"},region:if en{none}else{"TW"},top-edge:1em,bottom-edge:0pt)
         set par(justify:true,leading:step,spacing:step,first-line-indent:0pt)
         it
       }

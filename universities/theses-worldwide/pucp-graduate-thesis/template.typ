@@ -16,7 +16,7 @@
   let pitch = 20.7pt
   let lead = 8.7pt
   let next() = pagebreak(weak: true)
-  let centered(c, size: 14pt, family: latin-sans, weight: "regular", style: "normal") = block(width: 100%, above: 0pt, below: 0pt, {
+  let centered(c, size: 14pt, family: ("Arial",)+latin-sans, weight: "regular", style: "normal") = block(width: 100%, above: 0pt, below: 0pt, {
     set text(font: family, size: size, weight: weight, style: style, hyphenate: false)
     set par(justify: false, first-line-indent: 0pt, leading: 7pt, spacing: 7pt)
     align(center, c)
@@ -50,18 +50,18 @@
     centered([#work para #if doctor { [optar] } else { [obtener] } el grado académico de #degree #if val("degree_name") != "" { [en #val("degree_name")] } que presenta:])
     if named and authors.len() > 0 {
       v(1fr)
-      for a in authors { centered(a, family: latin-serif, weight: "bold", style: "italic") }
+      for a in authors { centered(a, family: ("Georgia",)+latin-serif, weight: "bold", style: "italic") }
     }
     if named and val("supervisor") != "" {
       v(1fr)
       centered([#val("advisor_title", fallback: "Asesor"):])
       v(9pt)
-      centered(val("supervisor"), family: latin-serif, weight: "bold", style: "italic")
+      centered(val("supervisor"), family: ("Georgia",)+latin-serif, weight: "bold", style: "italic")
     }
     if named and val("cosupervisor") != "" {
       v(10pt)
       centered([Coasesor(a):])
-      centered(val("cosupervisor"), family: latin-serif, weight: "bold", style: "italic")
+      centered(val("cosupervisor"), family: ("Georgia",)+latin-serif, weight: "bold", style: "italic")
     }
     v(1fr)
     centered([#val("city", fallback: "Lima")#if val("year") != "" { [, #val("year")] }], size: 16pt)

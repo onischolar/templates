@@ -1,0 +1,72 @@
+{
+  "id": "school-party-building-and-ideological-education-cn-submission",
+  "name": {
+    "zh": "学校党建与思想教育投稿稿",
+    "en": "School Party Building and Ideological Education Submission"
+  },
+  "description": {
+    "zh": "适用于《学校党建与思想教育》党建研究、思想政治教育与德育等学术论文投稿。",
+    "en": "A Chinese-language submission layout for School Party Building and Ideological Education."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "主办单位期刊页及编辑部投稿须知",
+    "url": "https://cjbkcm.com.cn/h-pd-29.html"
+  },
+  "params": {
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "按《中国图书馆分类法》填写，例如 G641。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写各作者职称、学位、单位及研究方向。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写正式项目名称与编号。"
+    },
+    "postal_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact details"
+      },
+      "description": "填写通信地址、邮编、联系电话和邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "postal_contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

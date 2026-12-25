@@ -1,0 +1,116 @@
+{
+  "id": "distribution-and-utilization-cn-submission",
+  "name": {
+    "zh": "供用电投稿稿",
+    "en": "Distribution & Utilization Submission"
+  },
+  "description": {
+    "zh": "适用于《供用电》配用电领域中文学术论文投稿，采用编辑部规定的单栏稿件版式。",
+    "en": "The single-column Chinese-language submission layout for Distribution & Utilization research manuscripts."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89/%E5%90%8C%E6%B5%8E%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5%EF%BC%88%E8%87%AA%E7%84%B6%E7%A7%91%E5%AD%A6%E7%89%88%EF%BC%89.csl",
+  "reference": {
+    "label": "官网2026-12-21最新置顶论文模板（2026-12-16修订）",
+    "url": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/gydi/media/web/2026/12/21/%E3%80%8A%E4%BE%9B%E7%94%A8%E7%94%B5%E3%80%8B%E6%9C%80%E6%96%B0%E8%AE%BA%E6%96%87%E6%A8%A1%E6%9D%BF%EF%BC%88%E6%8A%95%E7%A8%BF%E5%8A%A1%E5%BF%85%E4%BD%BF%E7%94%A8%EF%BC%89.doc"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用的中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "按稿件类型填写，研究论文常用 A。",
+      "default": "A"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目级别、全称及项目编号。"
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "基金英文",
+        "en": "Funding in English"
+      },
+      "description": "填写基金对应的英文项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写前三作者出生年、性别、学历、职称及研究方向。"
+    },
+    "contact_name": {
+      "type": "string",
+      "label": {
+        "zh": "联系人",
+        "en": "Contact person"
+      },
+      "description": "填写负责论文解释、修改和核对的作者姓名。"
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Contact telephone"
+      },
+      "description": "填写文章联系人的电话号码。"
+    },
+    "contact_email": {
+      "type": "string",
+      "label": {
+        "zh": "联系邮箱",
+        "en": "Contact email"
+      },
+      "description": "填写文章联系人的邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "funding_en",
+      "author_bio",
+      "contact_name",
+      "contact_phone",
+      "contact_email"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

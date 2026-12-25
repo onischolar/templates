@@ -34,6 +34,7 @@
   set document(title: meta.title, author: names)
   set page(paper: "a4", margin: (x: 3.5cm, y: 5.3cm), header: none, footer: none)
   set text(font: latin-serif, lang: "ko", region: "KR", size: fs, top-edge: 1em, bottom-edge: 0pt, fill: black)
+  show regex("[\\p{Hangul}][\\p{Hangul}\\p{M}]*"): it => text(font:("신명조",)+latin-serif,it)
   set par(leading: leading, spacing: leading, first-line-indent: (amount: 2em, all: true), justify: true)
   show heading: set par(first-line-indent: 0pt)
   show heading: set block(above: leading, below: leading, sticky: true)

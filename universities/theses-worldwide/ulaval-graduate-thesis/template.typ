@@ -18,7 +18,7 @@
   let next()=pagebreak(weak:true)
   set document(title:meta.title,author:names)
   set page(paper:if a4{"a4"}else{"us-letter"},margin:(top:25mm,bottom:25mm,left:30mm,right:30mm),numbering:none)
-  set text(font:latin-sans,lang:"fr",region:"CA",size:14pt,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Arial",)+latin-sans,lang:"fr",region:"CA",size:14pt,top-edge:1em,bottom-edge:0pt)
   set par(leading:3.3pt,spacing:3.3pt,justify:false)
   align(center,{
     v(40mm)

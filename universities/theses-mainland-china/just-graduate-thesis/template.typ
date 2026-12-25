@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))=context{
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let p(k)=if blind{""}else{g(k)}
@@ -75,10 +79,10 @@
   }
   let prefix(it)=if it.numbering!=none{context numbering(it.numbering,..counter(heading).at(it.location()))}else{[]}
   let alternate=state("just-alternative-titles",())
-  let sec(t,n:16pt,shown:true,english:none)={
+  let sec(t,n:16pt,shown:true,english:none,source:none)={
     if shown and english!=none{alternate.update(x=>x+((t,english),))}
     show heading:h=>block(width:100%,sticky:true,above:0pt,below:23pt,cen(h.body,n:n,font:hei,w:"bold"))
-    heading(t,numbering:none,outlined:shown)
+    keep-label(source,heading(t,numbering:none,outlined:shown))
   }
   let marker(m)=query(m).first().location().page()
   let hdr(m)=context{
@@ -238,9 +242,8 @@
     for e in ix{
       if root(e){
         count+=1;br();[#metadata(none)<just-appendix>]
-        let suffix=e.at("label",default:none)
         let a=[Appendix #count #lookup("title_translations","A"+str(count),e.body)]
-        if suffix==none{sec([附录 #count　#e.body],english:a)}else{[#sec([附录 #count　#e.body],english:a)#suffix]}
+        sec([附录 #count　#e.body],english:a,source:e)
       }else{e}
     }
   }

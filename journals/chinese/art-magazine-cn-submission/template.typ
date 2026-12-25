@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl")
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -65,7 +66,7 @@
   }
   place(top,scope:"parent",float:true,clearance:8pt,front)
   let native=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link:l=>if l.dest in native{l.body}else{l}
+  show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
   let flatten-note(c)={
     if c.func()==footnote{flatten-note(c.body)}
     else if c.func()==[].func(){c.children.map(flatten-note).join()}
@@ -134,7 +135,7 @@
   }
   context{
     let notes=query(<art-endnote>)
-    for e in slots.bib_entries{if e.at("target",default:none)!=none{[#metadata(none)#label(e.target)]}}
+    if not other-style {for e in slots.bib_entries{if e.at("target",default:none)!=none{[#metadata(none)#label(e.target)]}}}
     if notes.len()>0{
       block(width:100%,sticky:true,above:pitch,below:lead,text(font:zh-sans,size:11pt)[注释])
       set text(font:zh-serif,size:10.5pt,top-edge:1em,bottom-edge:0pt)
@@ -145,5 +146,9 @@
         parbreak()
       }
     }
+  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
   }
 }

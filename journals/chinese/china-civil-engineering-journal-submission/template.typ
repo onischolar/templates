@@ -1,5 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   show:oni-academic-defaults
   let blind=meta.is_blind
   let people=if blind{()}else{meta.authors}
@@ -156,15 +160,19 @@
   if intro{
     nodes.slice(0,i).join()
     let introductory=nodes.at(i)
-    if introductory.at("label",default:none)!=none{[#metadata(none)#introductory.label]}
-    block(sticky:true,above:6pt,below:6pt,text(introductory.body,font:hei,weight:"bold",size:12pt,top-edge:12pt))
+    {
+      show heading:h=>block(sticky:true,above:6pt,below:6pt,text(h.body,font:hei,weight:"bold",size:12pt,top-edge:12pt))
+      keep-label(introductory,heading(level:1,numbering:none,introductory.body))
+    }
     let rest=nodes.slice(i+1)
     let edge=rest.position(x=>x.func()==heading and x.depth==1)
     let split=if edge==none{rest.len()}else{edge}
     for q in rest.slice(0,split){
       if q.func()==heading{
-        if q.at("label",default:none)!=none{[#metadata(none)#q.label]}
-        block(sticky:true,above:6pt,below:6pt,text(q.body,font:hei,weight:"bold",size:10.5pt))
+        {
+          show heading:h=>block(sticky:true,above:6pt,below:6pt,text(h.body,font:hei,weight:"bold",size:10.5pt))
+          keep-label(q,heading(level:q.depth,numbering:none,q.body))
+        }
       }else{q}
     }
     rest.slice(split).join()

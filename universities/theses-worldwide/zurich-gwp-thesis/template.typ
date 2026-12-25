@@ -18,7 +18,7 @@
   let c(t)=block(width:100%,align(center,t))
   set document(title:meta.title,author:if named {meta.authors.map(a=>a.name)} else {()})
   set page(paper:"a4",margin:25mm,numbering:none)
-  set text(font:latin-sans,size:sz,lang:if en {"en"} else {"de"},region:if en {"GB"} else {"CH"},hyphenate:true,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Source Sans Pro",) + latin-sans,size:sz,lang:if en {"en"} else {"de"},region:if en {"GB"} else {"CH"},hyphenate:true,top-edge:1em,bottom-edge:0pt)
   set par(leading:lead,spacing:lead,justify:true)
   {
     set par(leading:6pt,spacing:6pt,justify:false,first-line-indent:0pt)

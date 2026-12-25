@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%96%B0%E9%97%BB%E4%B8%8E%E4%BC%A0%E6%92%AD%E7%A0%94%E7%A9%B6/%E6%96%B0%E9%97%BB%E4%B8%8E%E4%BC%A0%E6%92%AD%E7%A0%94%E7%A9%B6.csl")
  show:oni-academic-defaults
  let named=not meta.is_blind
  let authors=if named {meta.authors}else{()}
@@ -64,7 +65,7 @@
    show footnote:n=>context {
      let i=query(selector(<nw-authored-note>).before(here(),inclusive:false)).len()+1
      let b=n.body
-     let cited=b.func()==link and repr(b.dest).starts-with("<oni-ref-")
+     let cited=not other-style and b.func()==link and repr(b.dest).starts-with("<oni-ref-")
      let actual=(body:b,source:if cited {b.dest})
      [#metadata(actual)<nw-authored-note>#super(link(label("nw-note-"+str(i)),seq(i)))]
    }
@@ -80,9 +81,13 @@
      let seen=()
      for (i,r) in records.enumerate() {
        let target=r.value.source
-       [#block(width:100%,breakable:true)[#if target!=none and target not in seen {[#metadata(none)#target]}#link(r.location(),seq(i+1))#h(.5em)#r.value.body]#label("nw-note-"+str(i+1))]
+       [#block(width:100%,breakable:true)[#if not other-style and target!=none and target not in seen {[#metadata(none)#target]}#link(r.location(),seq(i+1))#h(.5em)#r.value.body]#label("nw-note-"+str(i+1))]
        if target!=none {seen.push(target)}
      }
    }
  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
 }

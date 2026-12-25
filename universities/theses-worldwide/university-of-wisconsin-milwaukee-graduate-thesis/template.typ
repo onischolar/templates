@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -184,7 +187,7 @@
        if lower(h.body.fields().at("text",default:"")).starts-with("appendix"){h.body}else{[#prefix: #h.body]}
      }
      if marker!=none{marker}
-     heading(title,level:1)
+     labeled(heading(title,level:1),target:if h==none{none}else{h.at("label",default:none)})
      body.join()
    }
  }

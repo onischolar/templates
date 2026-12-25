@@ -1,0 +1,80 @@
+{
+  "id": "journal-of-law-application-cn-submission",
+  "name": {
+    "zh": "法律适用投稿稿",
+    "en": "Journal of Law Application Submission"
+  },
+  "description": {
+    "zh": "适用于《法律适用》实践法学研究、法学论坛及案例研究学术投稿稿。",
+    "en": "Legal scholarship, case studies and practical legal research submissions to the Journal of Law Application."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89.csl",
+  "reference": {
+    "label": "编辑部现行投稿须知及2026年第1期《法律适用》引注规范、2026年第8期正式刊文",
+    "url": "https://flsy.cbpt.cnki.net/portal/journal/portal/client/news/FLSY_0a96be87-490b-49ff-90aa-bee7b5d1b2cc"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "可填写英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写课题名称、项目编号及成果说明。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者单位、职称、学历和研究方向。"
+    },
+    "ai_statement": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用说明",
+        "en": "AI disclosure"
+      },
+      "description": "如使用生成式人工智能，说明使用情况。"
+    },
+    "postal_contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact information"
+      },
+      "description": "填写必要的通讯地址、邮编及邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "postal_contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

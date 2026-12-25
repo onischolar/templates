@@ -2,6 +2,9 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   let m(k)={let x=meta.at(k,default:"");if x==none{""}else{x}}
   let s(k)=slots.at(k,default:[])
   let title=m("title")
@@ -192,7 +195,7 @@
       counter(figure.where(kind:image)).update(0)
       counter(figure.where(kind:table)).update(0)
       counter(math.equation).update(0)
-      if x.body in ([结论],[结语]){heading(numbering:none,x.body)}
+      if x.body in ([结论],[结语]){labeled(heading(numbering:none,x.body),target:x.at("label",default:none))}
       else{x}
     }else{iter.push(x)}
   }
@@ -205,7 +208,7 @@
       let ap=s("appendix")
       let i=0
       for t in if ap.func()==[].func(){ap.children}else{(ap,)}{
-        if t.func()==heading and t.at("depth",default:1)==1{i+=1;heading(level:2,numbering:none,[附录 #i　#t.body])}
+        if t.func()==heading and t.at("depth",default:1)==1{i+=1;labeled(heading(level:2,numbering:none,[附录 #i　#t.body]),target:t.at("label",default:none))}
         else{t}
       }
     })

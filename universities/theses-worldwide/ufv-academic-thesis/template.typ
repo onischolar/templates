@@ -33,7 +33,7 @@
   }
   let kind=if doctor{[Tese]}else if pg{[Dissertação]}else{[Monografia]}
   let degree-title=if has(p("degree_title")){p("degree_title")}else if doctor{"Doctor Scientiae"}else if pg{"Magister Scientiae"}else{"Bacharel"}
-  let family=if p("font_style",default:"serif")=="sans"{latin-sans}else{latin-serif}
+  let family=if p("font_style",default:"serif")=="sans"{("Arial",)+latin-sans}else{latin-serif}
   let lead=6pt
   let c(body)=block(width:100%,align(center,body))
   let place-year()={

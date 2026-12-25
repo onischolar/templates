@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl")
  show:oni-academic-defaults
  let named=not meta.is_blind
  let authors=if named {meta.authors}else{()}
@@ -78,7 +79,7 @@
    show footnote:n=>context {
      let i=query(selector(<mc-authored-note>).before(here(),inclusive:false)).len()+1
      let b=n.body
-     let cited=b.func()==link and repr(b.dest).starts-with("<oni-ref-")
+     let cited=not other-style and b.func()==link and repr(b.dest).starts-with("<oni-ref-")
      let actual=(body:b,source:if cited {b.dest})
      [#metadata(actual)<mc-authored-note>#super(link(label("mc-note-"+str(i)),numbering("①",i)))]
    }
@@ -93,11 +94,15 @@
      let seen=()
      for (i,r) in records.enumerate() {
        let target=r.value.source
-       [#block(width:100%,breakable:true)[#if target!=none and target not in seen {[#metadata(none)#target]}#link(r.location(),numbering("①",i+1))#h(.5em)#r.value.body]#label("mc-note-"+str(i+1))]
+       [#block(width:100%,breakable:true)[#if not other-style and target!=none and target not in seen {[#metadata(none)#target]}#link(r.location(),numbering("①",i+1))#h(.5em)#r.value.body]#label("mc-note-"+str(i+1))]
        if target!=none {seen.push(target)}
      }
    }
  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
  if named {
    set par(first-line-indent:0pt)
    if has(val("author_positions")) [#line([#strong[作者职务职称：]#val("author_positions")],above:10pt)]

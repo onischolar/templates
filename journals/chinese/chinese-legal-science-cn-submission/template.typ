@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89.csl")
   show:oni-academic-defaults
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
@@ -51,7 +52,7 @@
   set footnote(numbering:circ)
   set footnote.entry(gap:4pt,indent:0pt,clearance:8pt,separator:line(length:102pt,stroke:.25pt))
   let native=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link:l=>if l.dest in native{l.body}else{l}
+  show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
   show footnote.entry:e=>context{
     let loc=e.note.location()
     let n=counter(footnote).at(loc).first()
@@ -164,6 +165,10 @@
   if has("appendix"){
     heading(numbering:none)[附录]
     notes(s("appendix"))
+  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
   }
   if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
     v(pitch)

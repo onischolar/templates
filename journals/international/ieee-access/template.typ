@@ -58,13 +58,13 @@
   })
   show heading: set par(justify:false, first-line-indent:0pt)
   show heading: set block(above:12pt, below:3pt, sticky:true)
-  show heading.where(level:1): set text(font:latin-sans,size:9pt,weight:"bold",fill:blue)
+  show heading.where(level:1): set text(font:("Helvetica",)+latin-sans,size:9pt,weight:"bold",fill:blue)
   show heading.where(level:1): upper
-  show heading.where(level:2): set text(font:latin-sans,size:9pt,weight:"bold",style:"italic",fill:subgray)
+  show heading.where(level:2): set text(font:("Helvetica",)+latin-sans,size:9pt,weight:"bold",style:"italic",fill:subgray)
   show heading.where(level:2): upper
-  show heading.where(level:3): set text(font:latin-sans,size:9pt,fill:subgray)
+  show heading.where(level:3): set text(font:("Helvetica",)+latin-sans,size:9pt,fill:subgray)
   show heading.where(level:3): smallcaps
-  show heading.where(level:4): set text(font:latin-sans,size:9pt,style:"italic")
+  show heading.where(level:4): set text(font:("Helvetica",)+latin-sans,size:9pt,style:"italic")
   set math.equation(numbering:"(1)")
   show ref: it=>context {
     let el=it.element
@@ -76,7 +76,7 @@
   show figure.where(kind:image): set figure(supplement:[Fig.])
   show figure.where(kind:table): set figure(supplement:[Table],numbering:"I")
   show figure.where(kind:table): set figure.caption(position:top)
-  show figure.caption: set text(font:latin-sans,size:7pt,weight:"bold")
+  show figure.caption: set text(font:("Helvetica",)+latin-sans,size:7pt,weight:"bold")
   show figure.caption: set par(first-line-indent:0pt,leading:3pt,justify:false)
   show figure.caption: it=>context {
     let prefix=if it.kind==table {"TABLE"} else {"FIGURE"}
@@ -143,7 +143,7 @@
       info
       v(calc.max(0pt,44pt-h0))
     }
-    block(sticky:names.len()>0, text(font:latin-sans,size:22pt,weight:"bold",fill:blue,meta.title))
+    block(sticky:names.len()>0, text(font:("Helvetica",)+latin-sans,size:22pt,weight:"bold",fill:blue,meta.title))
     if named and names.len()>0 {
       v(15pt)
       let pieces=authors.map(a=>{
@@ -151,7 +151,7 @@
         let m=a.at("membership",default:"")
         [#a.name#if n!="" {super(n)}#if m!="" {[,#h(0.3em)#emph(m)]}]
       })
-      block(width:front-measure,text(font:latin-sans,size:10pt,weight:"bold",pieces.join([, ],last:[, and ])))
+      block(width:front-measure,text(font:("Helvetica",)+latin-sans,size:10pt,weight:"bold",pieces.join([, ],last:[, and ])))
       for (i,a) in affs.enumerate() {
         block(width:422pt,text(size:7.5pt)[#super(str(i+1))#a])
       }

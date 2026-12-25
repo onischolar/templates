@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -167,7 +171,7 @@
      if top(x) {
        n+=1
        if n>1 {flip()}
-       front-h([Appendix #numbering("A",n): #x.body])
+       keep-label(x,front-h([Appendix #numbering("A",n): #x.body]))
        if n==1{prefix.join()}
      }else{x}
    }

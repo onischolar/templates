@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   let get(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors.map(a=>a.name)}
@@ -33,7 +36,7 @@
   let side(k,v)=grid(columns:(32mm,1fr),column-gutter:4mm,align:(left,bottom),
     text(k,font:zh-sans,size:14pt,weight:"bold"),
     block(width:100%,inset:(bottom:3pt),stroke:(bottom:.6pt),{set par(first-line-indent:0pt,justify:false,leading:5pt);text([#v],size:14pt)}))
-  let sec(t)=heading(t,numbering:none)
+  let sec(t,target:none)=labeled(heading(t,numbering:none),target:target)
   if not blind and get("cover_pdf")!=""{oni-embed-pdf-pages(get("cover_pdf"),pages:(1,))}
   else{
     page(..nofolio,{
@@ -149,7 +152,7 @@
       new();let n=numbering("A",v + 1)
       let intro=if v==0{s.slice(0,k)}else{()}
       if intro.len()>0 and repr(intro.last().func())=="context"{intro.pop()}
-      sec([附录 #n#h(1em)#s.at(k).body])
+      sec([附录 #n#h(1em)#s.at(k).body],target:s.at(k).at("label",default:none))
       counter(heading).update((v + 1,0))
       set heading(numbering:(..z)=>numbering("A.1",..z.pos()))
       group(intro+s.slice(k + 1,ii.at(v + 1,default:s.len())),n)

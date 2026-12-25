@@ -1,0 +1,131 @@
+{
+  "id": "orthopedic-journal-of-china-cn-submission",
+  "name": {
+    "zh": "中国矫形外科杂志投稿稿",
+    "en": "Orthopedic Journal of China Submission"
+  },
+  "description": {
+    "zh": "适用于《中国矫形外科杂志》临床论著、研究、综述和个案报道投稿。",
+    "en": "Research, review and case-report manuscripts for Orthopedic Journal of China."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "2026年《中国矫形外科杂志》官网稿约（2026-05-20）及栏目参考样稿",
+    "url": "https://jxwk.ijournals.cn/zgjxwkzz/news/view/20231227155803001"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目来源及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、职称、学位、研究方向、联系电话、手机号和邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、联系电话、手机号和邮箱。"
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "临床论著",
+        "研究论文",
+        "综述",
+        "个案报道"
+      ],
+      "optionLabels": {
+        "临床论著": {
+          "zh": "临床论著",
+          "en": "Original article"
+        },
+        "研究论文": {
+          "zh": "研究论文",
+          "en": "Research article"
+        },
+        "综述": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "个案报道": {
+          "zh": "个案报道",
+          "en": "Case report"
+        }
+      },
+      "default": "临床论著",
+      "setup": true,
+      "description": "个案报道不设中英摘要，仍保留双语关键词；综述使用描述性摘要。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "据实填写利益冲突；如确无冲突，填写全体作者声明无利益冲突。"
+    },
+    "author_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "按署名顺序填写研究设计、分析、撰写等贡献。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中国图书馆分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写文献标识码。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "author_contribution"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

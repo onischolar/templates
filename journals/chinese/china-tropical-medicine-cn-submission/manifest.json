@@ -1,0 +1,159 @@
+{
+  "id": "china-tropical-medicine-cn-submission",
+  "name": {
+    "zh": "中国热带医学投稿稿",
+    "en": "China Tropical Medicine Submission"
+  },
+  "description": {
+    "zh": "适用于《中国热带医学》论著、专题研究、综述、述评、研究报道及病例报告投稿稿。",
+    "en": "Research articles, special studies, reviews, editorials, reports and case reports for China Tropical Medicine."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "中国热带医学2026年稿约及2026年第26卷第8期原刊",
+    "url": "https://www.cntropmed.com/CN/column/column6.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写完整英文题名，与中文题名内容一致。",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "research",
+        "special",
+        "review",
+        "editorial",
+        "report",
+        "case"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "论著",
+          "en": "Research article"
+        },
+        "special": {
+          "zh": "专题研究",
+          "en": "Special study"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "editorial": {
+          "zh": "述评",
+          "en": "Editorial"
+        },
+        "report": {
+          "zh": "研究报道",
+          "en": "Research report"
+        },
+        "case": {
+          "zh": "病例报告",
+          "en": "Case report"
+        }
+      },
+      "default": "research",
+      "setup": true,
+      "description": "选稿件类别；论著、专题及研究报道摘要含目的、方法、结果、结论，述评综述用指示性摘要。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "填写编辑部分配的正式DOI，未获留空。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及编号；多项用分号隔开。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写出生年、性别、学历、职称和研究方向。"
+    },
+    "equal_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Equal first author"
+      },
+      "description": "适用时填写共同第一作者姓名。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者说明",
+        "en": "Corresponding author statement"
+      },
+      "description": "如需补充通信作者身份或联系方式，在此填写。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期，未获留空。"
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理与知情同意",
+        "en": "Ethics and informed consent"
+      },
+      "description": "填写伦理审批机构、批准文号及知情同意情况，不涉及可如实说明。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突声明",
+        "en": "Conflict of interest"
+      },
+      "description": "按实际填利益冲突或无冲突声明。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "equal_contribution",
+      "corresponding_bio",
+      "received_date"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

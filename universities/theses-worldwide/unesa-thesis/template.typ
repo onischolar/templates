@@ -27,7 +27,7 @@
   let main()=mp("unesa-main")>0 and here().page()>=mp("unesa-main")
   let print-mode=g("printing")=="print"
   set document(title:meta.title,author:if named{meta.authors.map(a=>a.name)}else{()})
-  set text(font:latin-serif,size:10pt,lang:"id",fill:black,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Book Antiqua",)+latin-serif,size:10pt,lang:"id",fill:black,top-edge:1em,bottom-edge:0pt)
   let body-spacing=11.5pt*1.15 - 10pt
   let one=1.5pt
   set par(leading:body-spacing,spacing:body-spacing,justify:true,first-line-indent:(amount:10mm,all:true))

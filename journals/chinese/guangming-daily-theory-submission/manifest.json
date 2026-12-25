@@ -1,0 +1,17 @@
+{
+ "id":"guangming-daily-theory-submission",
+ "name":{"zh":"光明日报（理论版）投稿","en":"Guangming Daily Theory Section Submission"},
+ "description":{"zh":"适用于《光明日报》理论版理论文章、学术争鸣与评论稿件投稿。","en":"For theoretical essays, scholarly discussions and commentaries submitted to Guangming Daily's Theory Section."},
+ "class":"article","category":"journal","lang":"zh-CN","requires":"0.18.4",
+ "citationStyle":"gb-t-7714-2015-numeric",
+ "reference":{"label":"光明日报理论版官方投稿声明及2026-12-18、2026-12-22理论版正式版面","url":"https://epaper.gmw.cn/gmrb/html/layout/202612/18/node_11.html"},
+ "params":{
+ "column":{"type":"string","label":{"zh":"拟投栏目","en":"Proposed column"},"description":"如学术争鸣、理论·经济学等；不填则不显示。"},
+ "subtitle":{"type":"string","label":{"zh":"副标题","en":"Subtitle"},"description":"可选，仅有副标题时填写。"},
+ "author_bio":{"type":"string","label":{"zh":"作者简介","en":"Author information"},"description":"填写作者所属单位及职务，置于文末。"},
+ "contact":{"type":"string","label":{"zh":"联系方式","en":"Contact details"},"description":"供编辑联系，填写通讯地址、电话或邮箱。"},
+ "funding":{"type":"string","label":{"zh":"基金项目","en":"Funding"},"description":"如需向编辑说明研究项目成果，填写项目名称和编号。"}
+ },
+ "review":{"privateFields":["author_bio","contact","funding"],"privateSlots":["acknowledgements"]},
+ "slotOrder":["body","appendix","bibliography","acknowledgements"]
+}

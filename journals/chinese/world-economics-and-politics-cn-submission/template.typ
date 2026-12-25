@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%96%E7%95%8C%E7%BB%8F%E6%B5%8E%E4%B8%8E%E6%94%BF%E6%B2%BB/%E4%B8%96%E7%95%8C%E7%BB%8F%E6%B5%8E%E4%B8%8E%E6%94%BF%E6%B2%BB.csl")
   show:oni-academic-defaults
   let authors=if meta.is_blind{()}else{meta.authors}
   let get(k)=meta.at(k,default:"")
@@ -49,7 +50,7 @@
   set footnote(numbering:restart)
   set footnote.entry(gap:3pt,indent:1em,clearance:8pt,separator:line(length:37mm,stroke:.4pt))
   let native=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link:l=>if l.dest in native{l.body}else{l}
+  show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
   show footnote.entry:e=>context{
     let loc=e.note.location()
     let n=counter(footnote).at(loc).first()
@@ -60,7 +61,7 @@
   }
   let flatten(b)={
     if b.func()==footnote{flatten(b.body)}
-    else if b.func()==link and b.dest in native{flatten(b.body)}
+    else if not other-style and (b.func()==link and b.dest in native) {flatten(b.body)}
     else if b.func()==[].func(){b.children.map(flatten).join()}
     else if b.func()==par{par(flatten(b.body))}
     else{b}
@@ -164,6 +165,10 @@
     v(10pt)
     cen(fmt([附录],s:14pt,f:zh-kai,w:"bold"))
     notes(slots.appendix)
+  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
   }
   if "abstract-en" in slots or get("title_en")!=""{
     let full-en="abstract-en" in slots or meta.keywords_en_list.len()>0

@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -38,7 +44,7 @@
  show ref:r=>if r.element!=none and r.element.func()==heading and r.element.numbering==none{link(r.target,r.element.body)}else{r}
  let single(c)={set par(justify:false,leading:1.8pt,spacing:1.8pt,first-line-indent:0pt);c}
  let ctl(c)=block(width:100%,above:0pt,below:0pt,align(center,{set par(justify:false,first-line-indent:0pt);if c=="" {box(height:12pt)}else{c}}))
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
+ let head(c,listed:true,old:none)=tagged-h(old,heading(c,level:1,numbering:none,outlined:listed,bookmarked:true))
  let folio(style)=context{
    let p=here().page()
    let n=if style=="1" {p - locate(<uni-body-start>).page()+1}else{p}
@@ -185,7 +191,7 @@
      let title=entry.body
      let label="Chapter "+str(i+1)
      let actual=title.fields().at("text",default:"")
-     head(if actual.starts-with(label) {title}else{[#label: #title]})
+     head(if actual.starts-with(label) {title}else{[#label: #title]},old:entry)
    }
    oni-run-in-headings(payload.join())
  }
@@ -200,7 +206,7 @@
      flip()
      lead.join()
      let prefix=[Appendix #numbering("A",i+1)]
-     {show heading:set block(below:15.6pt,sticky:true);head(if entry==none {prefix}else{[#prefix: #entry.body]})}
+     {show heading:set block(below:15.6pt,sticky:true);head(if entry==none {prefix}else{[#prefix: #entry.body]},old:entry)}
      oni-run-in-headings(body.join())
    }
  }

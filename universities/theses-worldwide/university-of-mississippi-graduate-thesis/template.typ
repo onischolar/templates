@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -34,8 +37,8 @@
  show heading.where(level:1):set align(center)
  show heading.where(level:2):set text(weight:"bold")
  show heading.where(level:3):set text(style:"italic")
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
- let open(c,listed:true)={v(72pt,weak:false);head(c,listed:listed)}
+ let head(c,listed:true,target:none)=labeled(heading(c,level:1,numbering:none,outlined:listed,bookmarked:true),target:target)
+ let open(c,listed:true,target:none)={v(72pt,weak:false);head(c,listed:listed,target:target)}
  let divider(c)={v(1fr);head(c);v(1fr)}
  context {
    let tt=span(upper(title),step:27.6pt)
@@ -146,7 +149,7 @@
      v(72pt,weak:false)
      span([CHAPTER #numbering("I",i+1)],step:27.6pt)
      v(15.6pt,weak:false)
-     head(upper(h.body))
+     head(upper(h.body),target:h.at("label",default:none))
    }
    c.join()
  }
@@ -166,7 +169,7 @@
      if i>0{flip()}
      a
      let tag=[APPENDIX #numbering("A",i+1)]
-     open(if h==none{tag}else{[#tag: #upper(h.body)]},listed:false)
+     open(if h==none{tag}else{[#tag: #upper(h.body)]},listed:false,target:if h==none{none}else{h.at("label",default:none)})
      c.join()
    }
  }

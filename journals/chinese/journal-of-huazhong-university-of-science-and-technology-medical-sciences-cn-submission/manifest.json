@@ -1,0 +1,113 @@
+{
+  "id": "journal-of-huazhong-university-of-science-and-technology-medical-sciences-cn-submission",
+  "name": {
+    "zh": "华中科技大学学报（医学版）投稿稿",
+    "en": "Journal of Huazhong University of Science and Technology (Medical Sciences) Submission"
+  },
+  "description": {
+    "zh": "适用于《华中科技大学学报（医学版）》论著、综述、临床与实验研究、病例和短篇报道投稿。",
+    "en": "Research, reviews, clinical and experimental articles, case reports and short submissions to the medical edition."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6/%E7%8E%AF%E5%A2%83%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "url": "http://tjqk.magtech.com.cn/hzkj_yxb/CN/column/column3.shtml",
+    "label": "2021-06-21官网投稿指南、2021-07-01文章格式规范附参考文献范例，2026现行下载中心"
+  },
+  "params": {
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部确认后填写，未确认留空。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金类别(No. 编号)；多个项目用分号分隔。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者姓名、性别、出生年、职称或学位、电话与邮箱；共同第一作者分段。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者邮箱（姓名）；多通信作者用分号分隔。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中图分类法分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "由编辑部确认后填写。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "由编辑部确认后填写。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "由编辑部确认后填写。"
+    },
+    "co_first": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first authors"
+      },
+      "description": "仅共同第一作者存在时，填写共同第一作者信息。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "co_first"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

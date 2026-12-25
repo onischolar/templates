@@ -2,6 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+
   show: oni-academic-defaults
   let g(k, d: "") = meta.at(k, default: d)
   let s(k) = slots.at(k, default: [])
@@ -269,7 +270,7 @@
     counter(heading).update(0)
     chapter.update("A")
     reset-floats()
-    set heading(numbering: n => [LAMPIRAN #n], supplement: [Lampiran])
+    set heading(numbering: (..ns) => if ns.pos().len()==1 {[LAMPIRAN #ns.pos().first()]} else {numbering("1.1",..ns.pos())}, supplement: [Lampiran])
     show heading.where(level: 1): h => {
       next()
       chapter.update(numbering("A", counter(heading).at(h.location()).first()))

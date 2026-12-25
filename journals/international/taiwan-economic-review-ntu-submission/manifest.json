@@ -1,0 +1,111 @@
+{
+  "id": "taiwan-economic-review-ntu-submission",
+  "name": {
+    "zh": "經濟論文叢刊投稿",
+    "en": "Taiwan Economic Review Submission"
+  },
+  "description": {
+    "zh": "適用於國立臺灣大學經濟學系《經濟論文叢刊》中英文匿名初投及具名錄用稿。",
+    "en": "For anonymous submissions and signed accepted manuscripts in Chinese or English to Taiwan Economic Review."
+  },
+  "lang": "zh-TW",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "chicago-author-date-16th-edition",
+  "reference": {
+    "label": "《經濟論文叢刊》2019起現行文稿規範（2018.12，官網正式連結）",
+    "url": "https://econ.ntu.edu.tw/ter/TER_%E8%AB%96%E6%96%87%E8%A6%8F%E7%AF%84_2019.pdf"
+  },
+  "params": {
+    "manuscript_stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件階段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "submission",
+        "accepted"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "匿名初投",
+          "en": "Anonymous submission"
+        },
+        "accepted": {
+          "zh": "錄用定稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "default": "submission",
+      "setup": true,
+      "description": "初投稿不可含作者身份；僅錄用後選擇具名定稿。"
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分類",
+        "en": "JEL classification"
+      },
+      "description": "填寫2至4個JEL分類代號，例如 C81、D12。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資訊",
+        "en": "Correspondence"
+      },
+      "description": "錄用定稿填寫通訊作者姓名、地址、電話、傳真與電郵。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "研究經費",
+        "en": "Funding"
+      },
+      "description": "錄用定稿填寫真實資助項目及編號。"
+    },
+    "chinese_title": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿件填寫中文對照篇名。"
+    },
+    "chinese_abstract": {
+      "type": "string",
+      "label": {
+        "zh": "中文摘要",
+        "en": "Chinese abstract"
+      },
+      "description": "英文稿填寫中文對照摘要，250字以內。"
+    },
+    "chinese_keywords": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿填寫中文對照關鍵詞，2至5個。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "abstract-en",
+    "acknowledgements"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "chinese-journal-of-health-education-cn-submission",
+  "name": {
+    "zh": "中国健康教育投稿稿",
+    "en": "Chinese Journal of Health Education Submission"
+  },
+  "description": {
+    "zh": "适用于《中国健康教育》论著、综述、调查研究及工作研究等稿件。",
+    "en": "Original research, reviews, surveys and practice research submissions to the Chinese Journal of Health Education."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "中国健康教育编辑部现行论文编写规范及投稿须知",
+    "url": "https://zgjk.cbpt.cnki.net/EditorDN/PromptPageInfo.aspx?c=3&t=v"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "论著用结构式摘要，综述用指示摘要；调查研究只排英文题名，不排英文摘要及关键词。",
+      "default": "original",
+      "options": [
+        "original",
+        "review",
+        "survey",
+        "practice"
+      ],
+      "optionLabels": {
+        "original": {
+          "zh": "论著",
+          "en": "Original research"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "survey": {
+          "zh": "调查研究",
+          "en": "Survey research"
+        },
+        "practice": {
+          "zh": "工作研究",
+          "en": "Practice research"
+        }
+      },
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目名称及括号内编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、民族、籍贯、学历、职称及研究方向。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、性别、职称、研究方向及邮箱。"
+    },
+    "contact_email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱",
+        "en": "Email"
+      },
+      "description": "填写通信作者的电子邮箱。"
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "填写联系作者的电话号码。"
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Postal address"
+      },
+      "description": "填写通讯地址及邮政编码。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "contact_email",
+      "contact_phone",
+      "contact_address"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

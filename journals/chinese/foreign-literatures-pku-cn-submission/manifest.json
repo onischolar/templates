@@ -1,0 +1,64 @@
+{
+  "id": "foreign-literatures-pku-cn-submission",
+  "name": {
+    "zh": "国外文学投稿稿",
+    "en": "Foreign Literatures Submission"
+  },
+  "description": {
+    "zh": "适用于北京大学主办《国外文学》文学研究论文投稿。",
+    "en": "Literary research submissions to Foreign Literatures, Peking University."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%A4%96%E5%9B%BD%E6%96%87%E5%AD%A6%E8%AF%84%E8%AE%BA/%E5%A4%96%E5%9B%BD%E6%96%87%E5%AD%A6%E8%AF%84%E8%AE%BA.csl",
+  "reference": {
+    "label": "《国外文学》2026-09-08官方体例说明与2026-09-10投稿须知",
+    "url": "https://waix.cbpt.cnki.net/portal/journal/portal/client/index"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、单位、职务、博士毕业院校及1至3个研究领域。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact details"
+      },
+      "description": "填写通信地址、邮政编码、电话号码及邮箱。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

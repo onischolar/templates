@@ -1,0 +1,110 @@
+{
+  "id": "sino-humanitas-hkbu-submission",
+  "name": {
+    "zh": "人文中國學報投稿論文",
+    "en": "Sino-Humanitas Submission"
+  },
+  "description": {
+    "zh": "適用於香港浸會大學《人文中國學報》文史哲學術論文投稿及錄用定稿。",
+    "en": "For humanities manuscripts and accepted revisions submitted to Sino-Humanitas."
+  },
+  "lang": "zh-TW",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E8%87%BA%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%B8%E5%A0%B1/%E8%87%BA%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%B8%E5%A0%B1.csl",
+  "reference": {
+    "label": "香港浸會大學官方《人文中國學報》2022修訂版撰稿格式、現行稿約及2025年12月第41期原刊",
+    "url": "https://ejournals.lib.hkbu.edu.hk/index.php/sinohumanitas/submit"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "輸出文件",
+        "en": "Document part"
+      },
+      "options": [
+        "manuscript",
+        "author-info",
+        "accepted"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名稿",
+          "en": "Anonymous manuscript"
+        },
+        "author-info": {
+          "zh": "作者資料附件",
+          "en": "Author information attachment"
+        },
+        "accepted": {
+          "zh": "具名錄用定稿",
+          "en": "Accepted named manuscript"
+        }
+      },
+      "default": "manuscript",
+      "setup": true,
+      "description": "初投選匿名稿；作者資料另頁輸出；錄用後可選具名定稿。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author positions"
+      },
+      "description": "依作者順序填服務單位與職稱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資料",
+        "en": "Contact details"
+      },
+      "description": "填通訊作者實際聯絡電郵。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "填實際項目名稱及批准號，僅具名或作者資料附件顯示。"
+    },
+    "order_keys": {
+      "type": "string",
+      "label": {
+        "zh": "筆畫排序鍵",
+        "en": "Stroke order keys"
+      },
+      "description": "需要筆畫精確排序時，按順序填相應文獻引用鍵，空格分隔。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副標題",
+        "en": "Subtitle"
+      },
+      "description": "如有副標題，填寫文字，不重複破折號。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "notes",
+    "abstract-en",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

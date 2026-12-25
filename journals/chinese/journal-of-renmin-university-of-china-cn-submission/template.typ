@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
   show: oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -39,7 +40,7 @@
     }
   }
   let native=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link:l=>if l.dest in native{l.body}else{l}
+  show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
   let bio={
     authors.enumerate().map(((i,a))=>{
       let u=a.affiliation_list.map(x=>x.name).filter(v=>v not in ("",none)).dedup()
@@ -105,7 +106,11 @@
   show math.equation.where(block:true):set block(inset:(left:4*size))
   oni-run-in-headings(s("body"), levels:(4,5,6))
   if has("appendix"){heading(numbering:none)[附录];oni-run-in-headings(s("appendix"), levels:(4,5,6))}
-  for e in slots.bib_entries{if e.at("target",default:none)!=none{[#metadata(none)#label(e.target)]}}
+  if not other-style {for e in slots.bib_entries{if e.at("target",default:none)!=none{[#metadata(none)#label(e.target)]}}}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
   if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
     if g("title_en")!=""{full(g("title_en"),font:latin-serif,fs:12pt,weight:"bold",where:center,gap:pitch,stick:true)}
     let units=authors.map(a=>a.affiliation_list.map(u=>u.at("name_en",default:"")).filter(u=>u not in ("",none))).flatten().dedup()

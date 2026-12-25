@@ -109,6 +109,7 @@
   }
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:4pt);show figure.where(kind:image):set figure(supplement:[图]);show figure.where(kind:table):set figure(supplement:[表])
+  show figure.where(kind:table):set figure(gap:6pt)
   set figure.caption(separator:h(.6em))
   show figure.caption:set text(font:cn,size:9pt)
   show figure.caption:set par(first-line-indent:0pt,leading:4.5pt,spacing:4.5pt,justify:false)

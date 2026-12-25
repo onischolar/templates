@@ -24,7 +24,7 @@
  let line(k,v)=if ok(v){row([#strong(k) #v],above:6pt,just:true)}
  let num(..n)={let x=n.pos();if x.len()==1{str(x.first())+".0"}else{x.map(str).join(".")}}
  set document(title:meta.title,author:authors.map(a=>a.name))
- set text(font:latin-sans,size:8pt,lang:"en",top-edge:1em,bottom-edge:0pt)
+ set text(font:("Arial",)+latin-sans,size:8pt,lang:"en",top-edge:1em,bottom-edge:0pt)
  set page(paper:"us-letter",margin:(top:63.05pt,right:37.9pt,bottom:72pt,left:72pt),header-ascent:25pt,
   header:context {
    row(strong(counter(page).display("1")),a:right,below:1.25pt)

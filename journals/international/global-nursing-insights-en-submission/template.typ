@@ -18,7 +18,7 @@
     if r==none{default}else{r.last()}
   }
   set document(title:meta.title,author:if cover and not paper{people.map(x=>x.name)}else{()})
-  set text(font:latin-sans,lang:"en",fill:black,size:9pt,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Calibri",)+latin-sans,lang:"en",fill:black,size:9pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:true)
   let row(c,size:9pt,a:left,above:0pt,below:0pt,keep:false,justify:false)=block(width:100%,above:above,below:below,sticky:keep,{
     set text(size:size)

@@ -21,7 +21,7 @@
   let ba=degree=="laurea"
   let master=degree=="magistrale"
   let large=ba and p("body_size",d:"12")=="14"
-  let font=if p("body_font",d:"serif")=="sans"{latin-sans}else{latin-serif}
+  let font=if p("body_font",d:"serif")=="sans"{("Arial",)+latin-sans}else{latin-serif}
   let fs=if large{14pt}else{12pt}
   let lead=if large{7pt}else{12pt}
   let ymargin=if p("vertical_margin",d:"25")=="30"{30mm}else{25mm}

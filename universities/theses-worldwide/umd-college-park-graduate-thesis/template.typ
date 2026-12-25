@@ -13,6 +13,15 @@
   let year = str(val("year"))
   let caps = upper(meta.title)
   let lines(s) = s.split("\n").filter(it => it != "")
+  let original-heading(x,body)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("numbering",none)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   let title1(body, listed: true) = heading(level: 1, numbering: none, outlined: listed, body)
   set document(title: meta.title, author: names)
   set text(font: latin-serif, size: 12pt, lang: "en", fill: black, top-edge: 1em, bottom-edge: 0pt)
@@ -159,7 +168,7 @@
     if not elements.any(is-app) { pagebreak(weak: true); title1([Appendix]) }
     for element in elements {
       if is-app(element) {
-        a-count += 1; pagebreak(weak: true); title1([Appendix #numbering("A", a-count): #element.body])
+        a-count += 1; pagebreak(weak: true); original-heading(element,[Appendix #numbering("A", a-count): #element.body])
       } else { element }
     }
   }

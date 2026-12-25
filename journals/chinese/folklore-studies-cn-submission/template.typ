@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   show: oni-academic-defaults
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: none)
@@ -106,7 +107,11 @@
   if named and has(s("acknowledgements")) { field([致谢：], s("acknowledgements")) }
   if named { field([利益冲突：], g("conflict")); field([作者贡献：], g("contributions")) }
   let manual = s("bib_manual")
-  if has(manual) { footnote(manual) }
+  if not other-style and has(manual) { footnote(manual) }
+  if other-style and (slots.bib_entries.len()>0 or slots.at("bib_manual",default:none) not in (none,[],[ ])) {
+    parbreak()
+    slots.at("bibliography", default: none)
+  }
   if named { field([联系方式：], g("contact")) }
   english-byline
   english-abstract

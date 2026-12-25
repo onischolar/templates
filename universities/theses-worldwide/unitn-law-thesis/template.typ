@@ -15,7 +15,7 @@
   let authors=if named{meta.authors.map(a=>a.name)}else{()}
   let author=authors.join(", ")
   set document(title:meta.title,author:authors)
-  set text(font:latin-sans,size:12pt,lang:if en{"en"}else{"it"},top-edge:1em,bottom-edge:0pt)
+  set text(font:("Arial",)+latin-sans,size:12pt,lang:if en{"en"}else{"it"},top-edge:1em,bottom-edge:0pt)
   set page(paper:"a4",margin:30mm,numbering:none,header:none,footer:none)
   set par(leading:1.8pt,spacing:1.8pt,first-line-indent:0pt,justify:false)
   let c(b,size:12pt,weight:"bold")=block(width:100%,align(center,text(size:size,weight:weight,b)))

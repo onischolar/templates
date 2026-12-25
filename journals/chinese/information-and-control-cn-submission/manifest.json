@@ -1,0 +1,131 @@
+{
+  "id": "information-and-control-cn-submission",
+  "name": {
+    "zh": "信息与控制投稿稿",
+    "en": "Information and Control Submission"
+  },
+  "description": {
+    "zh": "适用于《信息与控制》研究论文、算法方法及综述类学术投稿稿。",
+    "en": "Research articles, methods papers and review manuscripts for Information and Control."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "2026编辑部现行投稿指南及第55卷第5期原刊",
+    "url": "https://xk.sia.cn/tougaozhinan"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名含义一致的英文题名。",
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用的中图分类号。"
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写适用的文献标志码，如 A。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名及电子邮箱。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金名称及编号。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "由编辑部提供实际日期，没有则留空。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者真实简介。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "填写已获得的数字对象标识，没有则留空。"
+    },
+    "cstr": {
+      "type": "string",
+      "label": {
+        "zh": "CSTR",
+        "en": "CSTR"
+      },
+      "description": "填写已获科技资源标识，没有则留空。"
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷",
+        "en": "Volume"
+      },
+      "description": "填写编辑部实际卷号。"
+    },
+    "issue": {
+      "type": "string",
+      "label": {
+        "zh": "期",
+        "en": "Issue"
+      },
+      "description": "填写编辑部实际期号。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "funding",
+      "author_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note"
+    ]
+  },
+  "class": "article"
+}

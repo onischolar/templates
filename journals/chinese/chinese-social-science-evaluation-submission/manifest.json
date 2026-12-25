@@ -1,0 +1,84 @@
+{
+  "id": "chinese-social-science-evaluation-submission",
+  "name": {
+    "zh": "中国社会科学评价投稿论文",
+    "en": "Chinese Social Science Evaluation Submission"
+  },
+  "description": {
+    "zh": "适用于《中国社会科学评价》的中文研究论文投稿。",
+    "en": "For Chinese-language research submissions to Chinese Social Science Evaluation."
+  },
+  "lang": "zh-CN",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "中国社会科学评价原编辑部正式征稿启事及2026年新主办方改版公告",
+    "url": "https://sscp.cssn.cn/xxgk/202411/t20241129_5806193.shtml"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写副标题，不重复破折号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者实际学历、职称及研究方向。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系信息",
+        "en": "Contact details"
+      },
+      "description": "填写实际通信地址、邮编、电话和邮箱。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填实际课题名称与项目编号。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写实际通信作者姓名。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "contact",
+      "corresponding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "abstract-en",
+    "bibliography",
+    "acknowledgements",
+    "figures",
+    "tables",
+    "notes"
+  ]
+}

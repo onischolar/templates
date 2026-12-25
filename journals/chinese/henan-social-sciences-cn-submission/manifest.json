@@ -1,0 +1,131 @@
+{
+  "id": "henan-social-sciences-cn-submission",
+  "name": {
+    "zh": "河南社会科学投稿论文",
+    "en": "Henan Social Sciences Submission"
+  },
+  "description": {
+    "zh": "适用于《河南社会科学》中文学术论文投稿。",
+    "en": "For Chinese academic manuscripts submitted to Henan Social Sciences."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942015%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "现行编辑部投稿须知及2026年第1期正式刊样",
+    "url": "https://hnsh.cbpt.cnki.net/EditorH2N/PromptPageInfo.aspx?c=1&t=v"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写副标题，不含破折号。",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目等级、具体项目名称及编号。",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者姓名、单位、职务职称、学位、省市及邮编。",
+      "setup": false
+    },
+    "corresponding_info": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者及联系邮箱。",
+      "setup": false
+    },
+    "contact_address": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写联系电话、通讯地址及邮箱。",
+      "setup": false
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写论文对应的中图分类号。",
+      "setup": false
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写文献标识码，例如 A。",
+      "setup": false
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "如已知，填写实际收稿日期。",
+      "setup": false
+    },
+    "output_mode": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Output type"
+      },
+      "options": [
+        "preview",
+        "manuscript",
+        "author-page"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "具名预览",
+          "en": "Named preview"
+        },
+        "manuscript": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "author-page": {
+          "zh": "作者信息页",
+          "en": "Author information page"
+        }
+      },
+      "default": "preview",
+      "setup": true,
+      "description": "匿名正文与作者页可分别导出投稿。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ]
+}

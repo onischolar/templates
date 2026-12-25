@@ -140,9 +140,10 @@
     set text(font:zh-serif,size:8.83pt,top-edge:8.83pt,bottom-edge:0pt)
     set par(first-line-indent:0pt,leading:5.3pt,spacing:5.3pt)
     render-bib(s("bib_manual"),size:8.83pt,leading:5.3pt)
-    let entries=slots.bib_entries.sorted(key:e=>if e.lang=="en"{0}else if e.lang=="zh"{1}else{2})
+    let numeric=slots.bib_entries.any(e=>e.label!=none)
+    let entries=if numeric{slots.bib_entries}else{slots.bib_entries.sorted(key:e=>if e.lang=="en"{0}else if e.lang=="zh"{1}else{2})}
     let numbered=entries.enumerate().map(((i,e))=>{
-      e.insert("label",[［#(i+1)］])
+      if not numeric{e.insert("label",[［#(i+1)］])}
       e
     })
     oni-bib-default(entries:numbered,mode:"hanging",hanging-indent:2.4em,leading:5.3pt)

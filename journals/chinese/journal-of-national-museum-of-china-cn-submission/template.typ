@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "gb-t-7714-2015-note")
   show:oni-academic-defaults
   let named=not meta.is_blind
   let authors=if named {meta.authors}else{()}
@@ -73,11 +74,15 @@
       for (i,n) in entries.enumerate() {
         flow(block(above:4pt,below:4pt,{
           show footnote:inner=>inner.body
-          show link:l=>if l.dest in no-targets {l.body}else{l}
+          show link:l=>if not other-style and (l.dest in no-targets) {l.body}else{l}
           [#metadata(none)#note-tag(i+1)#link(n.location(),circle(i+1))#h(.45em)#n.value]
         }),sz:9pt,advance:14pt)
       }
     }
+  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
   }
   if named {
     let fields=(("通讯地址：","postal_address"),("邮政编码：","postal_code"),("联系电话：","contact_phone"),("电子信箱：","contact_email"))

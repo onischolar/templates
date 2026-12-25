@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   let g(k)=meta.at(k,default:"")
   let blind=meta.is_blind
   let p(k)=if blind{""}else{g(k)}
@@ -45,7 +48,7 @@
     else{block(sticky:true,above:if d==2{12pt}else{6pt},below:if d==2{12pt}else{6pt},
       fmt(words,n:(16pt,14pt,12pt).at(d - 2,default:12pt),f:if d==2{zh-sans}else{face},w:if d<=3{"bold"}else{"regular"}))}
   }
-  let sec(t)=heading(t,numbering:none)
+  let sec(t,target:none)=labeled(heading(t,numbering:none),target:target)
   let rule=stroke(.5pt)
   let field(c)=block(width:100%,inset:(bottom:2pt),stroke:(bottom:rule),center-row(c,n:14pt,f:zh-kai,w:"regular"))
   let sig(c,w:23mm)=[#c #line(length:w,stroke:.4pt)]
@@ -205,7 +208,7 @@
       for (i,k) in ax.enumerate(){
         blank-page()
         let n=numbering("A",i + 1)
-        let prefix=if i==0{xs.slice(0,k)}else{()};if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()};sec([附录#n#h(1em)#xs.at(k).body]);render(prefix+xs.slice(k + 1,ax.at(i + 1,default:xs.len())),n,app:true)
+        let prefix=if i==0{xs.slice(0,k)}else{()};if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()};sec([附录#n#h(1em)#xs.at(k).body],target:xs.at(k).at("label",default:none));render(prefix+xs.slice(k + 1,ax.at(i + 1,default:xs.len())),n,app:true)
       }
     }
   }

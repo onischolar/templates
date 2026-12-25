@@ -1,0 +1,21 @@
+{
+ "id":"taiwan-journal-of-management-and-business-research-submission",
+ "name":{"zh":"管理學報（臺灣）投稿","en":"Journal of Management and Business Research Submission"},
+ "description":{"zh":"適用於中華民國管理科學學會《管理學報》中英文研究論文投稿。","en":"For Chinese and English research manuscripts submitted to the Chinese Management Association's Journal of Management and Business Research."},
+ "class":"article","category":"journal","lang":"zh-TW","requires":"0.18.4",
+ "citationStyle":"academy-of-management-journal",
+ "reference":{"label":"《管理學報》2025-08起現行投稿規則及2017投稿格式說明","url":"https://jom.management.org.tw/regul.php"},
+ "params":{
+ "submission_part":{"type":"string","label":{"zh":"匯出內容","en":"Export part"},"options":["all","info","manuscript","reviewers"],"optionLabels":{"all":{"zh":"完整校稿","en":"Complete draft"},"info":{"zh":"作者資料","en":"Author information"},"manuscript":{"zh":"匿名文稿","en":"Anonymous manuscript"},"reviewers":{"zh":"建議審查人","en":"Suggested reviewers"}},"default":"all","setup":true,"description":"正式投稿分別匯出作者資料和匿名文稿，必要時匯出建議審查名單。"},
+ "author_bio":{"type":"string","label":{"zh":"作者職稱","en":"Author positions"},"description":"填寫各位作者的職稱與職務。"},
+ "contact":{"type":"string","label":{"zh":"聯絡資訊","en":"Contact details"},"description":"填寫通訊作者姓名、通訊地址及電話。"},
+ "funding":{"type":"string","label":{"zh":"研究經費","en":"Funding"},"description":"依實際情況填寫資助項目及編號。"},
+ "reviewers":{"type":"string","label":{"zh":"建議審查人","en":"Suggested reviewers"},"description":"每行填寫一位審查人姓名、單位及電郵，共4至6位，須無利益衝突。"},
+ "chinese_title":{"type":"string","label":{"zh":"中文題名","en":"Chinese title"},"description":"英文稿填寫中文題名。"},
+ "chinese_abstract":{"type":"string","label":{"zh":"中文摘要","en":"Chinese abstract"},"description":"英文稿填寫中文摘要，350字內。"},
+ "chinese_keywords":{"type":"string","label":{"zh":"中文關鍵字","en":"Chinese keywords"},"description":"英文稿填寫中文關鍵字，最多五個。"},
+ "english_summary":{"type":"string","label":{"zh":"英文長摘","en":"English summary"},"description":"中文稿條件接受後再填寫1200至1500字英文長摘。"}
+ },
+ "review":{"privateFields":["author_bio","contact","funding","reviewers"],"privateSlots":["acknowledgements"]},
+ "slotOrder":["abstract","abstract-en","body","bibliography","appendix","acknowledgements"]
+}

@@ -16,7 +16,7 @@
     if u==none {k} else {u.name_en}
   }
   let email(s)=link("mailto:"+s,s.replace(regex("[@._+-]"),m=>m.text+str(sym.zws)))
-  let serif=latin-serif.at(1)
+  let serif=latin-serif
   let sans=latin-sans.at(2)
   let n=10pt
   let vtext(b,s:n)=text(font:serif,size:s,top-edge:s,bottom-edge:0pt,b)

@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
  let s(k)={let x=slots.at(k,default:[]);if x==none{[]}else{x}}
@@ -28,7 +34,6 @@
  set document(title:title,author:if name==""{()}else{(name,)})
  set text(font:f,size:12pt,lang:"en",region:"US",fill:black,top-edge:11.2pt,bottom-edge:.8pt)
  set par(leading:gap,spacing:gap,first-line-indent:(amount:36pt,all:true),justify:false)
- show link:it=>it.body
  let run(t,a:left,p:sp,b:false,ital:false)={
   set text(weight:if b{"bold"}else{"regular"},style:if ital{"italic"}else{"normal"})
   set par(leading:p - 12pt,spacing:p - 12pt,first-line-indent:0pt,justify:false)
@@ -244,12 +249,12 @@
    if not first{flip()};first=false
    let h=plain(p.body).replace(regex("^\\s+|\\s+$"),"")
    if lower(h) in ("preface","introduction","conclusion") or lower(h).starts-with("chapter "){
-    head(p.body)
+    labelled-heading(p,head(p.body))
    }else{
     n+=1
-    heading(level:1,outlined:true,supplement:text(chapter-name(n)),numbering:none,p.body)
+    labelled-heading(p,heading(level:1,outlined:true,supplement:text(chapter-name(n)),numbering:none,p.body))
    }
-  }else if k > 1{head(p.body,level:k)}
+  }else if k > 1{labelled-heading(p,head(p.body,level:k))}
   else{
    if has(p) {first=false}
    p
@@ -263,7 +268,7 @@
   for x in parts(s("appendix")){
    if lev(x)==1{
     if has(acc){groups.push((ttl,acc))}
-    ttl=x.body;acc=[]
+    ttl=x;acc=[]
    }else{acc+=x}
   }
   if has(acc){groups.push((ttl,acc))}
@@ -278,8 +283,8 @@
    flip()
    if i==0 and first-anchor!=none{first-anchor}
    let pre=if groups.len()==1{[Appendix]}else{[Appendix #numbering("A",i+1)]}
-   if has(g.first()){heading(level:1,outlined:true,supplement:pre,numbering:none,g.first())}else{head(pre)}
-   for x in parts(g.last()){if lev(x) > 0{head(x.body,level:calc.max(2,lev(x)))}else{x}}
+   if g.first().func()==heading{labelled-heading(g.first(),heading(level:1,outlined:true,supplement:pre,numbering:none,g.first().body))}else{head(pre)}
+   for x in parts(g.last()){if lev(x) > 0{labelled-heading(x,head(x.body,level:calc.max(2,lev(x))))}else{x}}
   }
  }
  if has(s("bibliography")){

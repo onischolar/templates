@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   show:oni-academic-defaults
   let g(k,d:"")={let value=meta.at(k,default:none);if value==none{d}else{value}}
   let blind=meta.is_blind
@@ -101,13 +105,13 @@
       let anchor=if pre.len()>0 and repr(pre.last().func())=="context"{(pre.pop(),)}else{()}
       run=anchor+(run.at(k),)+pre+run.slice(k+1)
     }
-    let app(n,t)={
+    let app(n,t,source:none)={
       pagebreak(weak:true)
       let name=if ja{[付録]}else{[Appendix]}
-      section(if t==[]{[#name #numbering("A",n)]}else{[#name #numbering("A",n): #t]})
+      keep-label(source,section(if t==[]{[#name #numbering("A",n)]}else{[#name #numbering("A",n): #t]}))
     }
     let i=0
     if not run.any(root){i+=1;app(i,[])}
-    for x in run {if root(x){i+=1;app(i,x.body)}else{local(x)}}
+    for x in run {if root(x){i+=1;app(i,x.body,source:x)}else{local(x)}}
   }
 }

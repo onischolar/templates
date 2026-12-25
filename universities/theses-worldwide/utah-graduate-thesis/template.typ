@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
   show: oni-academic-defaults
   let m(k,d:"")={let v=meta.at(k,default:d);if v==none{d}else{v}}
   let s(k)=slots.at(k,default:[])
@@ -189,18 +204,18 @@
   show heading.where(level:6):h=>emph(h)
   let cap-nodes(c)=if c.has("children"){c.children.map(cap-nodes).flatten()}else{(c,)}
   let is-top(el)=el.func()==heading and (el.fields().at("level",default:auto)==1 or (el.fields().at("level",default:auto)==auto and el.fields().at("depth",default:1)==1))
-  let chapter(p, t, short, group: "Chapters")={
+  let chapter(p, t, short, group: "Chapters",source:none)={
     next();mark();[#metadata((short:short,title:t,group:group)) #anchors];v(68.8pt)
     {
       show heading: set par(leading:43.2pt)
-      align(center,heading(level:1,numbering:none,outlined:true,[#p#linebreak()#upper(t)]))
+      align(center,rehead(source,[#p#linebreak()#upper(t)]))
     }
     v(28pt)
   }
   let numberhead(c)={
     let count=0
     for el in cap-nodes(c){
-      if is-top(el) {count+=1;chapter([CHAPTER #count],el.body,str(count))}
+      if is-top(el) {count+=1;chapter([CHAPTER #count],el.body,str(count),source:el)}
       else {el}
     }
   }
@@ -218,7 +233,7 @@
           let anchor=if last!=none and prefix.at(last).func()==(context []).func(){prefix.at(last)}else{none}
           if anchor!=none {let removed=prefix.remove(last);anchor}
         }
-        chapter([APPENDIX #numbering("A",count)],el.body,numbering("A",count),group:"Appendices")
+        chapter([APPENDIX #numbering("A",count)],el.body,numbering("A",count),group:"Appendices",source:el)
         if count==1{prefix.join()}
       }else if not titled and count==0 and el.func() not in (parbreak,[ ].func()){
         count+=1;chapter([APPENDIX A],[SUPPLEMENTAL MATERIAL],"A",group:"Appendices");el

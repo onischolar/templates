@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
   let blind=meta.is_blind
   let people=if blind{()}else{meta.authors}
   let value(k)={let a=meta.at(k,default:none);if a==none{""}else{str(a)}}
@@ -134,34 +140,11 @@
   show figure.caption:set text(font:hei,size:9pt,weight:"bold")
   show figure.caption:set par(first-line-indent:0pt,justify:false,leading:3pt,spacing:0pt)
   set figure.caption(separator:h(.5em))
-  set table(stroke:none,align:center+horizon,inset:(x:2pt,y:2.5pt))
+  set table(align:center+horizon,inset:(x:2pt,y:2.5pt))
   show table:set text(font:song,size:9pt)
   show table:set par(first-line-indent:0pt,justify:false,leading:3pt,spacing:0pt)
-  let centered(c,font:hei)=mid(c,font:font,s:9pt,w:"bold",leading:3pt)
-  show figure.where(kind:image):f=>{
-    show block.where(above:.35em):b=>if f.caption!=none and b.body.func()!=align{
-      let first=b.body.at("children",default:(b.body,)).first().at("text",default:"")
-      if first.starts-with("("){b}else{context centered([Fig.#f.caption.counter.display(f.numbering) #b.body],font:en)}
-    }else{b}
-    f
-  }
-  show figure.where(kind:table):f=>context{
-    let cs=f.body.at("children",default:())
-    let n=if f.caption!=none and f.numbering!=none{f.caption.counter.display(f.numbering)}else{[]}
-    show table:t=>{
-      let h=t.children.at(0,default:none)
-      if h!=none and h.func()==table.header and not t.children.any(x=>x.func()==table.hline){
-        table(columns:t.columns,align:t.align,table.header(table.hline(stroke:.75pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.75pt))
-      }else{t}
-    }
-    if f.caption!=none and cs.len()==2 and cs.first().func()==table{
-      set block(above:7pt,below:7pt,breakable:true)
-      f.caption
-      {show align:_=>[];show block.where(above:.35em):b=>if b.body.func()!=align{block(sticky:true,width:100%,above:2pt,centered([Table #n #b.body],font:en))};cs.last()}
-      v(3pt);cs.first()
-      {show block:b=>if b.body.func()==align{b};cs.last()}
-    }else{set block(above:7pt,below:7pt);f}
-  }
+  show: oni-figures.with(translated:(image:[Fig.],table:[Table]))
+  show figure:set block(above:7pt,below:7pt)
   let names=(theorem:"定理",lemma:"引理",corollary:"推论",definition:"定义",proof:"证明",example:"例",proposition:"命题",algorithm:"算法",remark:"注")
   show figure:f=>{
     if f.kind not in names.keys(){f}else{
@@ -181,7 +164,7 @@
   if has("appendix"){
     heading([附录],numbering:none)
     for a in children(slots.appendix){
-      if a.func()==heading{heading(a.body,level:calc.max(2,a.depth),numbering:none)}else{a}
+      if a.func()==heading{labelled-heading(a,heading(a.body,level:calc.max(2,a.depth),numbering:none))}else{a}
     }
   }
 }

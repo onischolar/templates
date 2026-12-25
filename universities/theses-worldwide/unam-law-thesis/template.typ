@@ -28,7 +28,7 @@
   let partner=val("partner")
   let date=val("date")
   let field=val("field")
-  let font=if val("font_family")=="serif"{latin-serif}else{latin-sans}
+  let font=if b and val("font_family")=="serif"{latin-serif}else{("Arial",)+latin-sans}
   let pitch=20.7pt
   let lead=pitch - 12pt
   let next()=pagebreak(weak:true)

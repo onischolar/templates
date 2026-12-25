@@ -1,5 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%8C%E6%A0%87%E6%B3%A8%E9%A1%B5%E7%A0%81%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%8C%E9%87%8D%E5%A4%8D%E5%BC%95%E7%94%A8%E4%B8%8D%E7%9C%81%E7%95%A5%EF%BC%8C%E6%A0%87%E6%B3%A8%E9%A1%B5%E7%A0%81%EF%BC%89.csl")
+  let emit-auto = other-style and slots.bib_entries.len() > 0
   show: oni-academic-defaults
   let named = not meta.is_blind
   let aa = if named { meta.authors } else { () }
@@ -46,7 +48,7 @@
   show footnote.entry: it => { show super: k => k.body; it }
   // Note-style citation destinations are represented by the actual footnotes rather than a separate bibliography.
   let targets = slots.bib_entries.filter(e => e.target != none).map(e => label(e.target))
-  show link: it => if it.dest in targets { it.body } else { it }
+  show link: it => if not other-style and it.dest in targets { it.body } else { it }
   show figure.where(kind: image): set figure(supplement: [图], numbering: "1")
   show figure.where(kind: table): set figure(supplement: [表], numbering: "1")
   show figure.where(kind: table): set figure.caption(position: top)
@@ -80,6 +82,7 @@
   }
   s("body")
   if has(s("appendix")) { heading(numbering: none)[附录]; s("appendix") }
+  if emit-auto { parbreak(); slots.at("bibliography", default: none) }
   if has(g("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len() > 0 {
     block(width: 100%, above: 14pt, {
       set text(font: latin-serif, lang: "en", size: 11pt, top-edge: 11pt, bottom-edge: 0pt)

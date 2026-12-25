@@ -27,7 +27,7 @@
   })
   let corr=aa.filter(a=>a.at("corresponding",default:false)==true)
   let addr=59.65pt
-  let face=latin-serif.at(1)
+  let face=latin-serif
   let accent=rgb("#c00000")
   let span(body,size)=text(size:size,top-edge:size,bottom-edge:0pt,body)
   let jr=[Civil Engineering Journal]
@@ -72,8 +72,8 @@
     set par(first-line-indent:0pt,justify:false)
     align(center,{
       block(width:100%,below:13pt,span([Available online at #link("https://www.civilejournal.org/")[www.CivileJournal.org]],9pt))
-      block(width:100%,below:11.1pt,span(strong(jr),20pt))
-      span([(E-ISSN: 2476-3055; ISSN: 2676-6957)],8.5pt)
+      block(width:100%,below:11.1pt,span(text(font:("Cambria",)+latin-serif,strong(jr)),20pt))
+      span(text(font:("Cambria",)+latin-serif,[(E-ISSN: 2476-3055; ISSN: 2676-6957)]),8.5pt)
     })
   })
   v(83.4pt)
@@ -102,7 +102,7 @@
   let emails=corr.map(a=>a.at("email",default:"")).filter(has).dedup()
   if emails.len()>0 {
     show footnote:it=>hide(it)
-    footnote(numbering:_=>"*",[Corresponding author: #emails.map(mail).join("; ")])
+    footnote(numbering:_=>"*",text(font:("Cambria",)+latin-serif,[Corresponding author: #emails.map(mail).join("; ")]))
   }
   let kw=meta.at("keywords_list",default:())
   if "abstract" in slots or kw.len()>0 {

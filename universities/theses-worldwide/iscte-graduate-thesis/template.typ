@@ -14,7 +14,7 @@
   let fs=if font-choice=="serif12"{12pt}else{11pt}
   let lead=fs * .725
   let single=fs * .15
-  let font=if font-choice=="sans11"{latin-sans}else{latin-serif}
+  let font=if font-choice=="sans11"{("Arial",)+latin-sans}else{latin-serif}
   let next()=pagebreak(weak:true)
   let phase=state("iscte-phase",0)
   let marker=metadata("iscte-blank")

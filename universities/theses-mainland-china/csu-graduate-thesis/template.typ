@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
   show:oni-academic-defaults
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -227,8 +233,8 @@
     if st.len()==0{sec([附录 A],render(xs,1,app:true))}
     else{
       for (i,j) in st.enumerate(){
-        let sub(x)=if chapter(x){heading([附录 #numbering("A",i+1)　　#x.body],numbering:none)}
-          else if x.func()==heading{heading(x.body,level:x.depth,outlined:false,numbering:none)}else{x}
+        let sub(x)=if chapter(x){labelled-heading(x,heading([附录 #numbering("A",i+1)　　#x.body],numbering:none))}
+          else if x.func()==heading{labelled-heading(x,heading(x.body,level:x.depth,outlined:false,numbering:none))}else{x}
         let q=if i==0{0}else{j}
         new();v(20pt);render(xs.slice(q,st.at(i+1,default:xs.len())).map(sub),i+1,app:true)
       }

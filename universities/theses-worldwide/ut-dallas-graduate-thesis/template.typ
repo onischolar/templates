@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   show: oni-academic-defaults
   let m(k, d: "") = { let x = meta.at(k, default: d); if x == none { d } else { x } }
   let s(k) = slots.at(k, default: [])
@@ -51,7 +56,7 @@
   show heading: set text(size: 12pt)
   show heading: set par(first-line-indent: 0pt)
   show heading: set block(above: 15.6pt, below: 15.6pt, sticky: true)
-  let section(c, listed: true, bold: false) = align(center, heading(level: 1, numbering: none, outlined: listed, text(weight: if bold { "bold" } else { "regular" }, c)))
+  let section(c, listed: true, bold: false, source:none) = align(center, preserve-heading(source, heading(level: 1, numbering: none, outlined: listed, text(weight: if bold { "bold" } else { "regular" }, c))))
   pyramid(title)
   if who != "" { v(29.4pt); row([by]); v(29.4pt); row(who) }
   if cm.len() > 0 {
@@ -147,12 +152,12 @@
   let depth(c) = c.fields().at("level", default: auto)
   let top(c) = c.func() == heading and (depth(c) == 1 or (depth(c) == auto and c.fields().at("depth", default: 1) == 1))
   let split(c) = if c.has("children") { c.children.map(split).flatten() } else { (c,) }
-  let two(t, sub) = {
+  let two(t, sub, source:none) = {
     flip()
     {
       show heading: set block(above: 0pt, below: 0pt, sticky: true)
       set par(first-line-indent: 0pt, leading: 15.6pt, spacing: 15.6pt)
-      section([#t#linebreak()#sub], bold: true)
+      section([#t#linebreak()#sub], bold: true,source:source)
     }
     v(29.4pt)
   }
@@ -162,7 +167,7 @@
     set par(leading: pitch - 12pt, spacing: pitch - 12pt, first-line-indent: 0pt)
     show heading: set block(above: pitch - 12pt, below: pitch - 12pt, sticky: true)
     for el in split(s("body")) {
-      if top(el) { chapter += 1; two([CHAPTER #chapter], upper(el.body)) }
+      if top(el) { chapter += 1; two([CHAPTER #chapter], upper(el.body),source:el) }
       else { el }
     }
   }
@@ -178,7 +183,7 @@
     else {
       let at = 0
       for q in a {
-        if top(q) { at += 1; let name = if count == 1 { [APPENDIX] } else { [APPENDIX #numbering("A", at)] }; two(name, upper(q.body)) }
+        if top(q) { at += 1; let name = if count == 1 { [APPENDIX] } else { [APPENDIX #numbering("A", at)] }; two(name, upper(q.body),source:q) }
         else { q }
       }
     }

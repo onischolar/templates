@@ -25,7 +25,7 @@
   let c(body)=block(width:100%,align(center,body))
   show: oni-academic-defaults.with(table-align:left,continued:(i,last)=>if i==0{none}else{block({[(continuación)];v(4pt)})},repeat-caption:true,mark-first:false)
   set document(title:meta.title,author:if has(author){(author,)}else{()})
-  set text(font:latin-sans,size:fs,lang:"es",region:"PA",top-edge:fs,bottom-edge:0pt,fill:black)
+  set text(font:("Arial",)+latin-sans,size:fs,lang:"es",region:"PA",top-edge:fs,bottom-edge:0pt,fill:black)
   set par(first-line-indent:(amount:1.25cm,all:true),leading:lead,spacing:lead,justify:true)
   set page(paper:"us-letter",margin:(left:3cm,right:2.5cm,y:2.5cm),numbering:"i",header:folio("i"),footer:none,header-ascent:1.23cm)
   let logo()=if public and has(s("cover-logo")){

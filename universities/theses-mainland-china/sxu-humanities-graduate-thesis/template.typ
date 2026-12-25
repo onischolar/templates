@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
   let b=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let p(k)=if b{""}else{g(k)}
@@ -55,9 +58,9 @@
       ([Specialty],g("field_en")),([Department],g("department_en")),([Research Duration],g("duration_en"))),english:true)
     v(24mm);cen(g("date_en"),n:14pt,f:latin-serif);v(6mm)
   })
-  let section(body,en-name,listed:true,english:false,n:16pt)={
+  let section(body,en-name,listed:true,english:false,n:16pt,target:none)={
     show heading:it=>block(width:100%,sticky:true,inset:(top:24pt),below:18pt,cen(body,n:n,f:if english{latin-serif}else{black},w:"bold"))
-    heading([#body｜#en-name],numbering:none,outlined:listed)
+    labeled(heading([#body｜#en-name],numbering:none,outlined:listed),target:target)
   }
   let front-folio()=context cen(counter(page).display("I"),n:10.5pt,f:latin-serif)
   let rows(en:false)=context{
@@ -225,9 +228,7 @@
       }
       if chapter(x) and ap{
         [#metadata(none)<sxu-app>]
-        let ap-label=section([附录 #numbering("A",ch)　#dual(x.body)],[Appendix #numbering("A",ch) #dual(x.body,en:true)])
-        let lab=x.at("label",default:none)
-        if lab==none{ap-label}else{[#ap-label#lab]}
+        section([附录 #numbering("A",ch)　#dual(x.body)],[Appendix #numbering("A",ch) #dual(x.body,en:true)],target:x.at("label",default:none))
       }else{x}
     }
   }

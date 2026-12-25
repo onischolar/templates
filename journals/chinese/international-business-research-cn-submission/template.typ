@@ -109,13 +109,14 @@
     field([基金项目：], g("funding"))
   }
   let manual = s("bib_manual")
-  let entries = slots.bib_entries.sorted(key: e => (if e.lang == "zh" { 0 } else { 1 }, e.order))
+  let numbered = meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%8A%E6%B5%B7%E5%AF%B9%E5%A4%96%E7%BB%8F%E8%B4%B8%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E4%B8%8A%E6%B5%B7%E5%AF%B9%E5%A4%96%E7%BB%8F%E8%B4%B8%E5%A4%A7%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl") and slots.bib_entries.any(e=>e.label!=none)
+  let entries = if numbered {slots.bib_entries}else{slots.bib_entries.sorted(key: e => (if e.lang == "zh" { 0 } else { 1 }, e.order))}
   if has(manual) or entries.len() > 0 {
     block(sticky: true, above: lead, below: lead, text(font: zh-serif, size: 10.5pt, weight: "bold")[参考文献])
     set text(size: 9pt)
     if has(manual) { render-bib(manual, leading: 4.5pt, entry-spacing: 4.5pt) }
     oni-bib-default(mode: "hanging", entries: entries.enumerate().map(((i,e)) => {
-      e.insert("label", [\[#(i + 1)\]])
+      if not numbered {e.insert("label", [\[#(i + 1)\]])}
       e
     }), leading: 4.5pt, entry-spacing: 4.5pt)
   }

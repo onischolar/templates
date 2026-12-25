@@ -32,7 +32,7 @@
   }
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:(top:18mm,bottom:12mm,left:17.5mm,right:17.5mm),numbering:none,header:none,footer:none,background:motif())
-  set text(font:latin-sans,lang:"fr",region:"FR",size:11pt,top-edge:1em,bottom-edge:0pt)
+  set text(font:("Arial",)+latin-sans,lang:"fr",region:"FR",size:11pt,top-edge:1em,bottom-edge:0pt)
   set par(leading:3pt,spacing:3pt,first-line-indent:0pt,justify:false)
   grid(columns:(1fr,1fr),gutter:12mm,align:left+top,
     [#strong[Collège doctoral Pays de la Loire]#linebreak()École doctorale #school.first() — #school.at(1)],
@@ -158,7 +158,7 @@
   if "abstract" in slots or "abstract-en" in slots{
     next()
     set page(margin:(top:18mm,bottom:18mm,left:18mm,right:18mm),numbering:none,footer:none)
-    set text(font:latin-sans,size:10pt)
+    set text(font:("Arial",)+latin-sans,size:10pt)
     set par(leading:2.5pt,spacing:4pt,first-line-indent:0pt,justify:true)
     grid(columns:(1fr,1fr),align:left+top,gutter:10mm,
       [#strong[Collège doctoral Pays de la Loire]#linebreak()École doctorale #school.first() — #school.at(1)],

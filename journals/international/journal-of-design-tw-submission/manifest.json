@@ -1,0 +1,114 @@
+{
+  "id": "journal-of-design-tw-submission",
+  "name": {
+    "zh": "設計學報投稿論文",
+    "en": "Journal of Design Submission"
+  },
+  "description": {
+    "zh": "適用於臺灣設計學會《設計學報》研究論文、評論與設計作品投稿及錄用定稿。",
+    "en": "For research articles, critical notes and design cases submitted to Journal of Design."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "apa-6th-edition",
+  "reference": {
+    "label": "《設計學報》2019年9月版投稿範本及2026第31卷第3期原刊",
+    "url": "https://www.jodesign.org.tw/index.php/JODesign/about/download"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件階段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "submission",
+        "accepted"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "accepted": {
+          "zh": "錄用定稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "default": "submission",
+      "setup": true,
+      "description": "初投與修訂審查選匿名；接受刊登後才選具名定稿。"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "英文主稿時填中文譯題。"
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文主稿時填中文關鍵詞，以頓號分隔。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author positions"
+      },
+      "description": "按實際作者順序填寫職稱及任職機構。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "錄用後填實際項目名稱與編號。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資料",
+        "en": "Contact details"
+      },
+      "description": "錄用後填通訊作者聯絡資料。"
+    },
+    "order_keys": {
+      "type": "string",
+      "label": {
+        "zh": "書目排序鍵",
+        "en": "Reference order keys"
+      },
+      "description": "中文或日文筆畫需精確排序時，按順序填文獻鍵，空格分隔。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "body",
+    "acknowledgements",
+    "notes",
+    "bibliography",
+    "appendix"
+  ]
+}

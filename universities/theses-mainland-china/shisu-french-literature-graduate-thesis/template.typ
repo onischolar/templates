@@ -3,6 +3,10 @@
 #import "/__oni__/bib.typ": render-bib, oni-bib-default
 
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   show:oni-academic-defaults
 
   // Put the lower rule on the header row so it repeats with the header.
@@ -129,7 +133,7 @@
     let doc=slots.appendix
     let els=if doc.func()==[].func(){doc.children}else{(doc,)}
     let is-head(x)=x.func()==heading and x.at("depth",default:1)==1
-    let ap(i,label)={pagebreak(weak:true);title([Annexe #numbering("I",i)#if label!=[]{[ — #label]}])}
+    let ap(i,label,source:none)={pagebreak(weak:true);keep-label(source,title([Annexe #numbering("I",i)#if label!=[]{[ — #label]}]))}
     let i=0
     let first=els.position(is-head)
     if first==none{i+=1;ap(i,[])}
@@ -138,6 +142,6 @@
       if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
       els=(els.at(first),)+prefix+els.slice(first+1)
     }
-    for x in els{if is-head(x){i+=1;ap(i,x.body)}else{x}}
+    for x in els{if is-head(x){i+=1;ap(i,x.body,source:x)}else{x}}
   }
 }

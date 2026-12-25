@@ -16,7 +16,7 @@
     if u==none {k} else {u.name_en}
   }
   let email(s)=link("mailto:"+s,s.replace(regex("[@._+-]"),m=>m.text+str(sym.zws)))
-  let serif=latin-serif.at(1)
+  let serif=latin-serif
   let teal=rgb("#124E64")
   let letterfill=rgb("#E9F3F5")
   let tablefill=rgb("#D7EBEF")

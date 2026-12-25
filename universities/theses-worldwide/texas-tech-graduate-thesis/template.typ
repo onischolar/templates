@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
  let s(k)={let x=slots.at(k,default:[]);if x==none{[]}else{x}}
@@ -57,7 +63,7 @@
     if start!=none and here().page() >= start.location().page(){row(("Texas Tech University",name,date).filter(z).join(", "),a:right,p:sp,sz:11pt)}
    },
    footer:context {let p=phase.get();if p in (1,2){row(counter(page).display(if p==1{"i"}else{"1"}))}})
- let head(t,level:1,outline:true,mark:[])=heading(level:level,outlined:outline,supplement:mark,numbering:none,t)
+ let head(t,level:1,outline:true,mark:[],old:none)=tagged-h(old,heading(level:level,outlined:outline,supplement:mark,numbering:none,t))
  set heading(numbering:none)
  show heading: e=>{
   let pref=e.supplement
@@ -227,13 +233,13 @@
    scope.update("")
    reset()
    ix=(0,0,0,0,0,0,0)
-   head(x.body,mark:text("Chapter "+numbering("I",ii)))
+   head(x.body,mark:text("Chapter "+numbering("I",ii)),old:x)
   }else if k > 1{
    let d=calc.min(k,7)
    ix.at(d - 2)+=1
    for j in range(d - 1,7){ix.at(j)=0}
    let tag=if numbered{text(((str(calc.max(1,ii)),)+ix.slice(0,d - 1).map(str)).join("."))}else{[]}
-   head(x.body,level:d,mark:tag,outline:d<=3)
+   head(x.body,level:d,mark:tag,outline:d<=3,old:x)
   }else{
    if has(x){first=false}
    x
@@ -246,7 +252,7 @@
   render-bib(s("bibliography"),size:12pt,leading:sp - 12pt,entry-spacing:gap,hanging-indent:36pt)
  }
  if has(s("appendix")){
-  let ttl=[]
+  let ttl=none
   let acc=[]
   let groups=()
   let anchors=()
@@ -256,7 +262,7 @@
     let kids=parts(acc)
     let a=if kids.len()>0 and repr(kids.last().func())=="context"{(kids.pop(),)}else{()}
     if started{groups.push((ttl,anchors,kids.join()));acc=[]}else{acc=kids.join()}
-    started=true;ttl=x.body;anchors=a
+    started=true;ttl=x;anchors=a
    }else{acc+=x}
   }
   if started or has(acc){groups.push((ttl,anchors,acc))}
@@ -267,8 +273,8 @@
    reset(force:true)
    let prefix=if groups.len()==1{[Appendix]}else{[Appendix #a]}
    g.at(1).join()
-   if has(g.first()){head(g.first(),mark:prefix)}else{head(prefix)}
-   for x in parts(g.last()){if lev(x) > 0{head(x.body,level:calc.max(2,lev(x)),outline:false)}else{x}}
+   if g.first()!=none{head(g.first().body,mark:prefix,old:g.first())}else{head(prefix)}
+   for x in parts(g.last()){if lev(x) > 0{head(x.body,level:calc.max(2,lev(x)),outline:false,old:x)}else{x}}
   }
  }
 }

@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   show raw: set text(font: mono-stack, size: .9em)
   show raw.where(block: true): oni-raw-block
   let m(k, d: "") = { let v = meta.at(k, default: d); if v == none { d } else { v } }
@@ -17,7 +22,7 @@
   let mid(c) = align(center, flat(c))
   let cut() = pagebreak(weak: true)
   let row(c, a: center) = block(width: 100%, above: 0pt, below: 0pt, align(a, flat(c)))
-  let pro(t, listed: false) = mid(heading(level: 1, numbering: none, outlined: listed, t))
+  let pro(t, listed: false, source:none) = mid(preserve-heading(source,heading(level: 1, numbering: none, outlined: listed, t)))
   let title-lines = context {
     let words = upper(title).split(" ").filter(x => x != "")
     let width(t) = measure(box(t)).width
@@ -138,7 +143,7 @@
   list(table, tbl, [TABLES], [Table]); list(image, figs, [FIGURES], [Figure]); cut()
   set page(numbering: "1", footer: fol("1"), footer-descent: 22.2pt)
   counter(page).update(1)
-  let chapter-title(c) = { cut(); pro(c, listed: true) }
+  let chapter-title(c,source:none) = { cut(); pro(c, listed: true,source:source) }
   let ishead(x) = x.func() == heading
   let level(x) = if ishead(x) {
     let l = x.fields().at("level", default: auto)
@@ -187,7 +192,7 @@
       let l = level(x)
       if l == 1 {
         beginning += 1
-        chapter-title(if appendix { [APPENDIX #numbering("A", beginning): #upper(x.body)] } else { [CHAPTER #numbering("I", beginning): #upper(x.body)] })
+        chapter-title(if appendix { [APPENDIX #numbering("A", beginning): #upper(x.body)] } else { [CHAPTER #numbering("I", beginning): #upper(x.body)] },source:x)
         if appendix {
           counter(figure.where(kind: image)).update(0); counter(figure.where(kind: table)).update(0); counter(math.equation).update(0)
         }

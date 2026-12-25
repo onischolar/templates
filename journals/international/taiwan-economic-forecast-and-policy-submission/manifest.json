@@ -1,0 +1,132 @@
+{
+  "id": "taiwan-economic-forecast-and-policy-submission",
+  "name": {
+    "zh": "臺灣經濟預測與政策投稿論文",
+    "en": "Taiwan Economic Forecast and Policy Submission"
+  },
+  "description": {
+    "zh": "適用於《臺灣經濟預測與政策》繁體中文與英文研究論文投稿。",
+    "en": "For Traditional Chinese and English research article submissions to Taiwan Economic Forecast and Policy."
+  },
+  "lang": "zh-TW",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-author-date",
+  "reference": {
+    "label": "中央研究院經濟研究所2025年現行文稿規格及2026年10月英譯說明",
+    "url": "https://www.econ.sinica.edu.tw/posts/40"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件階段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "anonymous",
+        "accepted"
+      ],
+      "optionLabels": {
+        "anonymous": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "accepted": {
+          "zh": "錄用定稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "default": "anonymous",
+      "setup": true
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資料",
+        "en": "Contact details"
+      },
+      "description": "錄用稿填通訊地址、電話及電子郵件。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "錄用稿填實際基金計畫及編號。"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文篇名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿填繁體中文篇名。"
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿填繁體中文關鍵詞。"
+    },
+    "order_keys": {
+      "type": "string",
+      "label": {
+        "zh": "書目排序鍵",
+        "en": "Bibliography order keys"
+      },
+      "description": "按中文姓氏筆畫及外文姓氏字母依序填引用鍵；英譯文獻由作者手錄。"
+    },
+    "jel": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分類代號",
+        "en": "JEL codes"
+      },
+      "description": "填 1 至 3 個代號，例如 F15、F13。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "聯繫作者",
+        "en": "Corresponding author"
+      },
+      "description": "填聯繫作者姓名。"
+    },
+    "title_note": {
+      "type": "string",
+      "label": {
+        "zh": "題名附註",
+        "en": "Title note"
+      },
+      "description": "填實際線上附錄或其他題名附註。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "contact",
+      "funding",
+      "corresponding",
+      "title_note"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "body",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "notes",
+    "acknowledgements"
+  ]
+}

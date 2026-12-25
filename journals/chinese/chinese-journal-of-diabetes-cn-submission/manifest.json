@@ -1,0 +1,63 @@
+{
+  "id": "chinese-journal-of-diabetes-cn-submission",
+  "name": {
+    "zh": "中国糖尿病杂志投稿稿",
+    "en": "Chinese Journal of Diabetes Submission"
+  },
+  "description": {
+    "zh": "适用于《中国糖尿病杂志》论著、综述及病例报告的投稿稿件。",
+    "en": "Research, review and case report manuscripts for Chinese Journal of Diabetes."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A/%E4%B8%AD%E5%8D%8E%E5%8C%BB%E5%AD%A6%E4%BC%9A.csl",
+  "reference": {
+    "label": "北京大学《中国糖尿病杂志》完整投稿须知及2025年第9期稿约",
+    "url": "https://ccj.pku.edu.cn/journal/SubmissionInstructions?jid=102370"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金正式名称及编号；没有基金可留空。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写联系人及单位科室、邮编、地址、电话、邮箱。"
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理与知情同意",
+        "en": "Ethics and consent"
+      },
+      "description": "如适用，填写真实研究伦理和知情同意情况。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

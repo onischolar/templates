@@ -15,8 +15,8 @@
     if u==none {k} else {u.name_en}
   }
   let mail(s)=link("mailto:"+s,s.replace(regex("[@._+-]"),m=>m.text+str(sym.zws)))
-  let sr=latin-serif.at(1)
-  let sn=latin-sans.at(2)
+  let sr=latin-serif
+  let sn=("Arial",)+latin-sans
   let blue=rgb("#0000ff")
   let t(b,n:11pt,f:sr)=text(font:f,size:n,top-edge:n,bottom-edge:0pt,b)
   let lead=1.65pt

@@ -1,0 +1,88 @@
+{
+  "id": "hebei-law-science-cn-submission",
+  "name": {
+    "zh": "河北法学投稿稿",
+    "en": "Hebei Law Science Submission"
+  },
+  "description": {
+    "zh": "适用于《河北法学》专论、名家论坛、青年法学家及法律研究投稿稿。",
+    "en": "Research articles and legal scholarship for submission to Hebei Law Science."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89.csl",
+  "reference": {
+    "label": "编辑部2026-06-10投稿须知及作者园地写作规范、2026年第12期公开原刊",
+    "url": "http://www.hbfx.cn/info/1004/2074.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文篇名",
+        "en": "English title"
+      },
+      "description": "填写与中文篇名含义一致的英文篇名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副篇名",
+        "en": "Subtitle"
+      },
+      "description": "有副篇名时填此处，正文题名单独填写。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写《中国图书馆分类法》分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际基金全称、项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、性别、出生年月、籍贯、职称、学位、单位及省市邮编。"
+    },
+    "postal_contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信地址",
+        "en": "Contact address"
+      },
+      "description": "填写实际通信地址、邮编、联系电话。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "postal_contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

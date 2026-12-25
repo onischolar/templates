@@ -2,7 +2,10 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
-  let g(k,d:"")=str(meta.at(k,default:d))
+  let g(k,d:"")={
+    let value=meta.at(k,default:d)
+    if value==none{if d==none{""}else{str(d)}}else{str(value)}
+  }
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[])
   let named=not meta.is_blind
@@ -12,7 +15,7 @@
   let degree-en=if phd {"Ph. D. Dissertation"} else {"Master’s Thesis"}
   let variant=g("font_choice",d:"serif12")
   let size=if variant.ends-with("11") {11pt} else {12pt}
-  let font=if variant.starts-with("sans") {latin-sans} else {latin-serif}
+  let font=if variant.starts-with("sans") {("Arial",) + latin-sans} else {latin-serif}
   let lead=20.7pt - size
   let up(x)=upper(x.replace("i","İ").replace("ı","I"))
   let upc(c)=if c.has("text"){up(c.text)}else if c.has("children"){c.children.map(upc).join()}else{upper(c)}

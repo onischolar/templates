@@ -26,7 +26,7 @@
   }
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:(top:25mm,bottom:20mm,x:25mm),numbering:none,header:none,footer:none)
-  set text(font:latin-sans,lang:"fr",region:"FR",size:12pt,top-edge:1em,bottom-edge:0pt,fill:black)
+  set text(font:("Calibri",) + latin-sans,lang:"fr",region:"FR",size:12pt,top-edge:1em,bottom-edge:0pt,fill:black)
   set par(leading:3pt,spacing:3pt,first-line-indent:0pt,justify:false)
   text(size:20pt,weight:"bold",[Aix-Marseille Université])
   if g("partner")!=""{align(right,g("partner"))}
@@ -36,7 +36,7 @@
     if named and g("nnt")!=""{[NNT : #g("nnt")]}else{[]},
   )
   v(4mm)
-  text(size:28pt,fill:blue,[THÈSE DE DOCTORAT])
+  text(font:("Arial",) + latin-sans,size:28pt,fill:blue,[THÈSE DE DOCTORAT])
   linebreak()
   text(size:17pt,[Soutenue à Aix-Marseille Université])
   if g("partner")!=""{linebreak();text(size:17pt,[en cotutelle avec #g("partner")])}
@@ -71,10 +71,10 @@
   }
   next()
   set page(margin:(top:15mm,bottom:20mm,x:25mm),numbering:"1",footer:context align(center,counter(page).display("1")),footer-descent:10mm)
-  set text(font:latin-serif,size:12pt)
+  set text(font:("Cambria",) + latin-serif,size:12pt)
   set par(leading:0pt,spacing:4pt,first-line-indent:(amount:1em,all:true),justify:true)
   set heading(numbering:"1.1.")
-  show heading:set text(font:latin-sans,size:24pt,weight:"bold")
+  show heading:set text(font:("Calibri",) + latin-sans,size:24pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(above:12pt,below:16pt,sticky:true)
   show heading.where(level:2):set text(size:22pt)
@@ -85,7 +85,7 @@
   show figure.where(kind:image):set figure(supplement:[Figure],numbering:"1")
   show figure.where(kind:table):set figure.caption(position:bottom,separator:" - ")
   show figure.where(kind:image):set figure.caption(position:bottom,separator:" - ")
-  show figure.caption:set text(font:latin-sans,size:10pt)
+  show figure.caption:set text(font:("Calibri",) + latin-sans,size:10pt)
   show figure.caption:set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
   set math.equation(numbering:"(1)",supplement:[Équation])
   show figure.where(kind:table):set table(stroke:.5pt)

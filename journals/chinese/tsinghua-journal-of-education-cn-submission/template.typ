@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl")
   show: oni-academic-defaults
   let g(k) = meta.at(k, default: "")
   let s(k) = slots.at(k, default: [])
@@ -72,7 +73,7 @@
     ).filter(has)
   }
   let cite-targets = slots.bib_entries.filter(e => e.at("target", default: none) != none).map(e => label(e.target))
-  show link: l => if l.dest in cite-targets { l.body } else { l }
+  show link: l => if not other-style and (l.dest in cite-targets) { l.body } else { l }
   let circ(n) = if n <= 20 { numbering("①", n) } else { str(n) }
   let restart(n) = context {
     let all = query(footnote)
@@ -135,6 +136,10 @@
   set math.equation(numbering: "(1)", number-align: right, supplement: [式])
   s("body")
   if has(s("appendix")) { heading(numbering: none)[附录]; s("appendix") }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
   if has(g("title_en")) or has(s("abstract-en")) or meta.keywords_en_list.len() > 0 {
     set text(font: latin-serif, size: size, lang: "en", top-edge: size, bottom-edge: 0pt)
     if has(g("title_en")) { full(g("title_en"), font: latin-serif, fs: 13.68pt, bold: true, above: 24pt, sticky: true) }

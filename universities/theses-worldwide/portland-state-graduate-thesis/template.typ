@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:),slots: (:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  show:oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a==none{d}else{a}}
  let s(k)={let a=slots.at(k,default:[]);if a==none{[]}else{a}}
@@ -19,7 +22,7 @@
  let one(c)={set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt,justify:false);c}
  let row(c)=block(width:100%,above:0pt,below:0pt,align(center,one(c)))
  let rows(lead,..r)={for (i,x) in r.pos().enumerate(){if i>0{v(lead)};row(x)}}
- let h1(c,listed:true)=align(center,heading(level:1,numbering:none,outlined:listed,c))
+ let h1(c,listed:true,target:none)=align(center,labeled(heading(level:1,numbering:none,outlined:listed,c),target:target))
  let part(c,k)=if s(k)!=[]{h1(c);s(k);flip()}
  let folio(fmt)=context align(center,move(dy:27.4pt,box(counter(page).display(fmt))))
  set document(title:title,author:names)
@@ -90,7 +93,7 @@
  set heading(numbering:none)
  let n=0
  for x in seq(s("body")){
-  if top(x){n+=1;flip();h1([Chapter #n: #x.body])}else{x}
+  if top(x){n+=1;flip();h1([Chapter #n: #x.body],target:x.at("label",default:none))}else{x}
  }
  if s("endnotes")!=[]{flip();h1([Endnotes]);one(s("endnotes"))}
  if (slots.at("bibliography", default: none) not in (none, [], [ ])){
@@ -108,7 +111,7 @@
    if top(x){
     flip();idx+=1;let prefix=if j==first{a.slice(0,j)}else{()}
     if prefix.len()>0 and repr(prefix.last().func())=="context"{prefix.pop()}
-    h1([Appendix #numbering("A",idx): #x.body]);prefix.join()
+    h1([Appendix #numbering("A",idx): #x.body],target:x.at("label",default:none));prefix.join()
    }else{x}
   }
  }

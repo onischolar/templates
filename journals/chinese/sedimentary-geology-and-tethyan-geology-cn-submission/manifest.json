@@ -1,0 +1,114 @@
+{
+  "id": "sedimentary-geology-and-tethyan-geology-cn-submission",
+  "name": {
+    "zh": "沉积与特提斯地质投稿稿",
+    "en": "Sedimentary Geology and Tethyan Geology Submission"
+  },
+  "description": {
+    "zh": "适用于《沉积与特提斯地质》研究论文和综述投稿稿。",
+    "en": "Research articles and reviews for submission to Sedimentary Geology and Tethyan Geology."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9C%B0%E9%9C%87%E5%9C%B0%E8%B4%A8/%E5%9C%B0%E9%9C%87%E5%9C%B0%E8%B4%A8.csl",
+  "reference": {
+    "label": "编辑部现行稿件写作要求与投稿须知",
+    "url": "https://www.cjyttsdz.com.cn/xiezuoyaoqiu"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写对应英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写对应中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确认的标志码。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助项目",
+        "en": "Funding"
+      },
+      "description": "填写实际资助项目名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写姓名、性别、出生年、职称或学位、研究方向及邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写实际通信作者姓名及邮箱。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期，未确定时留空。"
+    },
+    "revised": {
+      "type": "string",
+      "label": {
+        "zh": "改回日期",
+        "en": "Revised date"
+      },
+      "description": "填写编辑部确认的改回日期，未确定时留空。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "填写已经分配的DOI，未分配时留空。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "received",
+      "revised"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

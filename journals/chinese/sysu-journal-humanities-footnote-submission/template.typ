@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl")
   let human=true
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
@@ -86,7 +87,7 @@
   set footnote(numbering:n=>context mark(n,here().page()))
   let native-entry-targets=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
   show footnote.entry:it=>context{
-    show link:l=>if human and l.dest in native-entry-targets{l.body}else{l}
+    show link:l=>if not other-style and (human and l.dest in native-entry-targets) {l.body}else{l}
     show emph:e=>if human{text(e.body,style:"normal")}else{e}
     let loc=it.note.location()
     block(breakable:false,[
@@ -94,7 +95,7 @@
     ])
   }
   let flatten-note(x)={
-    if human and x.func()==link and x.dest in native-entry-targets{flatten-note(x.body)}
+    if not other-style and (human and x.func()==link and x.dest in native-entry-targets) {flatten-note(x.body)}
     else if x.func()==footnote{flatten-note(x.body)}
     else if x.func()==[].func(){x.children.map(flatten-note).join()}
     else if x.func()==par{par(flatten-note(x.body))}
@@ -113,7 +114,7 @@
     else{x}
   }
   let content-notes(x)={
-    show link:l=>if human and l.dest in native-entry-targets{l.body}else{l}
+    show link:l=>if not other-style and (human and l.dest in native-entry-targets) {l.body}else{l}
     once-note(x)
   }
   set figure(gap:5pt)
@@ -148,6 +149,10 @@
   }
   if "appendix" in slots{
     heading([附录],numbering:none);content-notes(slots.appendix)
+  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
   }
   if "abstract-en" in slots{
     v(10pt);set text(font:latin-serif,lang:"en",size:9pt)

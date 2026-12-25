@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89/%E6%B3%95%E5%AD%A6%E5%BC%95%E6%B3%A8%E6%89%8B%E5%86%8C%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%8C%E5%A4%9A%E8%AF%AD%E8%A8%80%EF%BC%89.csl")
   show: oni-academic-defaults
   let val(k) = meta.at(k, default: "")
   let part(k) = slots.at(k, default: [])
@@ -28,7 +29,7 @@
   show footnote.entry: set text(font: zh-serif, size: 9pt, top-edge: 9pt, bottom-edge: 0pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 4.5pt, justify: true)
   let targets = slots.at("bib_entries", default: ()).filter(e => e.at("target", default: none) != none).map(e => label(e.target))
-  show link: l => if l.dest in targets { l.body } else { l }
+  show link: l => if not other-style and (l.dest in targets) { l.body } else { l }
   c-title(meta.title, size: 20pt)
   if people.len() > 0 {
     c-title(people.map(a => a.name).join("　"), size: 13pt, weight: "regular")
@@ -76,7 +77,10 @@
   }
   part("body")
   if has("appendix") { heading(numbering: none)[附录]; part("appendix") }
-  if has("bib_manual") { part("bib_manual") }
+  let manual=slots.at("bib_manual",default:none)
+  let bibliography=slots.at("bibliography",default:none)
+  let show-bib=bibliography not in (none,[],[ ]) and (manual not in (none,[],[ ]) or other-style)
+  if show-bib {parbreak();bibliography}
   if not meta.is_blind {
     if has("acknowledgements") { front([#strong[致谢：]#part("acknowledgements")]) }
     if people.len() > 0 or val("author_bio") != "" or val("funding") != "" or val("contact") != "" {

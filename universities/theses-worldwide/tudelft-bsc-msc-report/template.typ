@@ -2,6 +2,8 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
+  let display-font=("Roboto Slab",)+latin-serif
+  let body-font=("Arial",)+latin-sans
   let g(k,d:"")={let v=meta.at(k,default:none);if v==none{d}else{v}}
   let blind=meta.is_blind
   let p(k)=if blind{""}else{g(k)}
@@ -12,7 +14,7 @@
   let tint=if monochrome{luma(167)}else{rgb("#80d3ea")}
   let frame=(paper:"a4",margin:(inside:21mm,outside:31.5mm,top:22mm,bottom:29.7mm),binding:left,numbering:none)
   let front=(paper:"a4",margin:(x:21mm,top:22mm,bottom:29.7mm),header:none,footer:none,numbering:none)
-  let c(t,size:10pt,f:latin-sans,w:"regular",color:black,to:center)=align(to,block(width:100%,{
+  let c(t,size:10pt,f:body-font,w:"regular",color:black,to:center)=align(to,block(width:100%,{
     set par(justify:false,first-line-indent:0pt,leading:5pt,spacing:5pt)
     text(t,size:size,font:f,weight:w,fill:color)
   }))
@@ -32,9 +34,9 @@
   }
   let new()=pagebreak(weak:true)
   let degree=if g("degree",d:"msc")=="bsc"{[Bachelor of Science]}else{[Master of Science]}
-  let short-title(s)=text(meta.title,font:latin-serif,hyphenate:false,size:if meta.title.len()>85{s - 18pt}else if meta.title.len()>52{s - 8pt}else{s})
+  let short-title(s)=text(meta.title,font:display-font,hyphenate:false,size:if meta.title.len()>85{s - 18pt}else if meta.title.len()>52{s - 8pt}else{s})
   set document(title:meta.title,author:authors)
-  set text(font:latin-sans,size:10pt,lang:"en",region:"GB",top-edge:1em,bottom-edge:0pt)
+  set text(font:body-font,size:10pt,lang:"en",region:"GB",top-edge:1em,bottom-edge:0pt)
   set par(justify:true,first-line-indent:(amount:1.35em,all:true),leading:2pt,spacing:2pt)
   if not blind and p("cover_pdf")!="" {oni-embed-pdf-pages(p("cover_pdf"))}
   else{
@@ -44,7 +46,7 @@
         let ink=if monochrome{white}else{black}
         set par(justify:false,first-line-indent:0pt,leading:8pt,spacing:8pt)
         text(fill:white,short-title(57pt))
-        if g("subtitle")!=""{v(4pt);text(size:25pt,font:latin-serif,fill:white,g("subtitle"))}
+        if g("subtitle")!=""{v(4pt);text(size:25pt,font:display-font,fill:white,g("subtitle"))}
         if name!=""{v(12pt);text(size:23pt,fill:ink,name)}
         if p("cover_text")!=""{v(13pt);text(size:12pt,fill:ink,p("cover_text"))}
         if p("isbn")!=""{v(5pt);text(p("isbn"),size:12pt,fill:ink)}
@@ -59,7 +61,7 @@
     page(..front,{
       set par(justify:false,first-line-indent:0pt,leading:6pt,spacing:6pt)
       v(1mm);align(center,short-title(57pt))
-      if g("subtitle")!=""{c(g("subtitle"),size:22pt,f:latin-serif)}
+      if g("subtitle")!=""{c(g("subtitle"),size:22pt,f:display-font)}
       v(7mm)
       if name!=""{c([by]);v(4mm);c(name,size:25pt)}
       v(8mm);c([to obtain the degree of #degree])
@@ -88,14 +90,14 @@
     let n=label-head(x)
     if x.level==1{
       block(width:100%,above:16mm,below:5mm,sticky:true,{
-        if x.numbering!=none{c(str(n).trim("."),size:95pt,w:"bold",f:latin-serif,color:tint,to:right)}
-        c(x.body,size:21pt,w:"bold",f:latin-serif,color:brand,to:right)
+        if x.numbering!=none{c(str(n).trim("."),size:95pt,w:"bold",f:display-font,color:tint,to:right)}
+        c(x.body,size:21pt,w:"bold",f:display-font,color:brand,to:right)
       })
     }else{
       let sz=(14pt,12pt,10pt).at(x.level - 2,default:10pt)
       block(width:100%,above:10pt,below:if x.level==2{6pt}else{3pt},sticky:true,{
         set par(first-line-indent:0pt,justify:false,leading:3pt,spacing:3pt)
-        text(size:sz,weight:"bold",font:if x.level==2{latin-serif}else{latin-sans},fill:if x.level==2{brand}else{black})[
+        text(size:sz,weight:"bold",font:if x.level==2{display-font}else{body-font},fill:if x.level==2{brand}else{black})[
           #if (x.level <= 3){[#n#h(.6em)]}#x.body]
       })
     }
@@ -122,7 +124,7 @@
   [#metadata(none)<delft-report-main>]
   counter(heading).update(0)
   show figure.where(kind:image):set block(above:8pt,below:8pt)
-  show figure.caption:set text(font:latin-sans,size:8pt)
+  show figure.caption:set text(font:body-font,size:8pt)
   show figure.caption:set align(center)
   show figure.caption:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show footnote.entry:set text(size:8pt)

@@ -10,9 +10,9 @@
   set page(paper:"a4", margin:(left:65.2pt,right:51.05pt,top:92.15pt,bottom:68.05pt),
     background: {
       place(top+left, dx:60.95pt,dy:46.8pt,image("ukri-mark.svg",width:154.37pt))
-      place(top+left, dx:65.2pt,dy:812.97pt,text(font:latin-sans,size:8pt,top-edge:8pt,bottom-edge:0pt,[#strong[W] ukri.org]))
+      place(top+left, dx:65.2pt,dy:812.97pt,text(font:("Arial",)+latin-sans,size:8pt,top-edge:8pt,bottom-edge:0pt,[#strong[W] ukri.org]))
     })
-  set text(font:latin-sans,size:11pt,lang:"en",top-edge:11pt,bottom-edge:0pt,overhang:false)
+  set text(font:("Arial",)+latin-sans,size:11pt,lang:"en",top-edge:11pt,bottom-edge:0pt,overhang:false)
   set par(first-line-indent:0pt,leading:1.72pt,spacing:1.72pt,justify:false)
   set heading(numbering:"1.1")
   show heading:set text(weight:"bold")

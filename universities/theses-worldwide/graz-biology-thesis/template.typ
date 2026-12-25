@@ -18,7 +18,7 @@
   let lead=if doctor {2pt} else {12.5pt}
   set document(title:meta.title,author:if named {meta.authors.map(a=>a.name)} else {()})
   set page(paper:"a4",margin:(left:25mm,right:20mm,top:20mm,bottom:if doctor {20mm} else {32mm}),numbering:none)
-  set text(font:if doctor {latin-serif} else {latin-sans},lang:"de",region:"AT",size:sz,top-edge:1em,bottom-edge:0pt)
+  set text(font:if doctor {latin-serif} else {("Franklin Gothic Book",)+latin-sans},lang:"de",region:"AT",size:sz,top-edge:1em,bottom-edge:0pt)
   set par(justify:true,leading:lead,spacing:lead + if g("paragraph_mode",default:"spaced")=="spaced" and not doctor {6pt} else {0pt})
   {
     set par(justify:false,leading:4pt,spacing:4pt)
@@ -44,8 +44,8 @@
       v(1fr)
       if named and author!="" {c(text(weight:"bold",author))}
       v(1fr)
-      c(text(size:16pt,weight:"bold",meta.title))
-      if g("subtitle")!="" {c(text(size:16pt,weight:"bold",g("subtitle")))}
+      c(text(font:("Century Gothic",)+latin-sans,size:16pt,weight:"bold",meta.title))
+      if g("subtitle")!="" {c(text(font:("Century Gothic",)+latin-sans,size:16pt,weight:"bold",g("subtitle")))}
       v(1fr)
       c(text(size:14pt,weight:"bold",dtype))
       c([zur Erlangung des akademischen Grades])
@@ -62,7 +62,7 @@
   }
   next()
   set heading(numbering:if doctor {"1.1"} else {none},supplement:[Abschnitt])
-  show heading: set text(size:sz,weight:"bold")
+  show heading: set text(font:if doctor {latin-serif} else {("Century Gothic",)+latin-sans},size:sz,weight:"bold")
   show heading: set block(sticky:true,above:if doctor {8pt} else {3pt},below:if doctor {12pt} else {lead+8pt})
   show heading: set par(first-line-indent:0pt)
   show heading.where(level:1): set text(size:if doctor {12pt} else {16pt})

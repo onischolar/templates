@@ -1,0 +1,20 @@
+{
+  "id": "people-daily-theory-cn-submission",
+  "name": {"zh":"人民日报（理论版）投稿","en":"People's Daily Theory Section Submission"},
+  "description": {"zh":"适用于《人民日报》理论版的理论文章和专题论述投稿。","en":"For academic essays and theoretical articles submitted to the People's Daily Theory Section."},
+  "category":"journal",
+  "class":"article",
+  "lang":"zh-CN",
+  "requires":"0.18.4",
+  "citationStyle":"gb-t-7714-2015-numeric",
+  "reference":{"label":"人民日报2026-12-23第9版理论正式原版及同期文章","url":"https://paper.people.com.cn/rmrb/pc/layout/202612/23/node_09.html"},
+  "params":{
+    "subtitle":{"type":"string","label":{"zh":"副标题","en":"Subtitle"},"description":"有副标题时填写。"},
+    "column":{"type":"string","label":{"zh":"拟投栏目","en":"Proposed column"},"description":"如有明确栏目，填写栏目名称。"},
+    "author_bio":{"type":"string","label":{"zh":"作者单位与职务","en":"Affiliation and position"},"description":"填写作者所属单位及职务，文末显示。"},
+    "contact":{"type":"string","label":{"zh":"联系方式","en":"Contact details"},"description":"填写供编辑联系的电话、邮箱或通讯地址。"},
+    "funding":{"type":"string","label":{"zh":"基金项目","en":"Funding"},"description":"需要说明时填写项目名称及编号。"}
+  },
+  "review":{"privateFields":["author_bio","contact","funding"],"privateSlots":["acknowledgements"]},
+  "slotOrder":["body","appendix","bibliography","acknowledgements"]
+}

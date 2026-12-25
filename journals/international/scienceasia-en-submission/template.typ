@@ -19,7 +19,7 @@
   let corr=aa.filter(a=>a.at("corresponding",default:false)==true)
   let emails=corr.map(a=>a.at("email",default:"")).filter(has).dedup()
   let address(s)=link("mailto:"+s,s.replace(regex("[@._+-]"),m=>m.text+str(sym.zws)))
-  let deco=latin-serif.at(1)
+  let deco=latin-serif
   let lead=8.7pt
   let at(s,p)=text(font:deco,size:p,top-edge:p,bottom-edge:0pt,s)
   set document(title:meta.title,author:aa.map(en))

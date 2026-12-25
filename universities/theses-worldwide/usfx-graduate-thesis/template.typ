@@ -12,7 +12,7 @@
   let doctoral=mode in ("doctor","doctor-article")
   let en=meta.lang_code=="en"
   let tr(a,b)=if en{b}else{a}
-  let f=if get("font",d:"serif")=="sans"{latin-sans}else{latin-serif}
+  let f=if get("font",d:"serif")=="sans"{("Arial",)+latin-sans}else{latin-serif}
   let indent=get("paragraph",d:"spacing")=="indent"
   let fs=12pt
   let lead=8.7pt

@@ -1,0 +1,153 @@
+{
+  "id": "international-sinology-cn-submission",
+  "name": {
+    "zh": "国际汉学投稿",
+    "en": "International Sinology Submission"
+  },
+  "description": {
+    "zh": "适用于《国际汉学》的原创学术论文、译文、访谈及书评等稿件。",
+    "en": "For research articles, translations, interviews, and reviews submitted to International Sinology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "《国际汉学》体例与格式（2023年3月13日修订）及2025投稿须知",
+    "url": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/Editor/2023/0316/gjhe/f46b4805-9a8c-4ac9-911d-a219e4cdf0c9.doc"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript type"
+      },
+      "options": [
+        "research",
+        "translation",
+        "interview",
+        "review",
+        "news"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "原创论文",
+          "en": "Research article"
+        },
+        "translation": {
+          "zh": "译文",
+          "en": "Translation"
+        },
+        "interview": {
+          "zh": "访谈",
+          "en": "Interview"
+        },
+        "review": {
+          "zh": "书评",
+          "en": "Book review"
+        },
+        "news": {
+          "zh": "学术动态",
+          "en": "Academic news"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_note": {
+      "type": "string",
+      "label": {
+        "zh": "题注",
+        "en": "Title note"
+      },
+      "description": "填写题名说明或项目资助，按星号排在首页脚注。"
+    },
+    "translator": {
+      "type": "string",
+      "label": {
+        "zh": "译者",
+        "en": "Translator"
+      },
+      "description": "译文填写译者中文姓名。"
+    },
+    "translator_en": {
+      "type": "string",
+      "label": {
+        "zh": "译者英文名",
+        "en": "Translator name (English)"
+      },
+      "description": "译文填写译者英文姓名。"
+    },
+    "translator_note": {
+      "type": "string",
+      "label": {
+        "zh": "译者按",
+        "en": "Translator's note"
+      },
+      "description": "写原文题名、出处、内容及作者研究领域，400字以内。"
+    },
+    "interview_note": {
+      "type": "string",
+      "label": {
+        "zh": "访谈按语",
+        "en": "Interview note"
+      },
+      "description": "填访谈时间、地点、缘由和采访对象基本情况。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "如K207.8。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填姓名、机构、职称、职务及研究方向。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填通信地址、邮编、电话及电子邮箱。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填正式项目名称及批准号，和题注不要重复。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "title_note",
+      "translator",
+      "translator_en",
+      "author_bio",
+      "contact",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "abstract-en",
+    "acknowledgements"
+  ]
+}

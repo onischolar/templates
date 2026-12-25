@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
   show:oni-academic-defaults
   let g(k,d:"")=meta.at(k,default:d)
   let q(k)=k in slots
@@ -51,7 +55,7 @@
   let nodes(x)=if x.func()==[].func(){x.children}else{(x,)}
   let is-root(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1
   let body=nodes(slots.body)
-  let headline(c,listed:true)={new();heading(c,numbering:none,outlined:listed)}
+  let headline(c,listed:true,source:none)={new();keep-label(source,heading(c,numbering:none,outlined:listed))}
   set page(..sheet,header:none,footer:none)
   let mark(..xs)={
     let a=xs.pos()
@@ -148,7 +152,7 @@
     }
     if not content.any(is-root){headline([附录 A]);a+=1;reset()}
     for t in content{
-      if is-root(t){a+=1;headline([附#numbering("A",a)#h(.6em)#t.body]);reset()}
+      if is-root(t){a+=1;headline([附#numbering("A",a)#h(.6em)#t.body],source:t);reset()}
       else{
         let f=numbering("A",calc.max(1,a))
         set figure(numbering:i=>[#f.#i])

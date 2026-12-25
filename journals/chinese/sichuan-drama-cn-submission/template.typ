@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl")
   show figure.where(kind: image): it => context {
     let step = text.size + par.leading
     if it.placement == none {
@@ -43,7 +44,7 @@
   let field(k,v)=if has(v){block(above:6pt,[#strong(k)#v])}
   let mark=<scxj-endnote>
   let ank(i)=label("scxj-note-"+str(i))
-  let single-ref(c)=c.func()==link and repr(c.dest).starts-with("<oni-ref-")
+  let single-ref(c)=not other-style and c.func()==link and repr(c.dest).starts-with("<oni-ref-")
   let key(c)=if single-ref(c){c.dest}else{none}
   let unnest(c)=if c.func()==footnote{unnest(c.body)}
     else if c.has("children"){c.children.map(unnest).join()}
@@ -119,6 +120,10 @@
         }
       }
     }
+  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
   }
   if not meta.is_blind {
     flow({

@@ -1,0 +1,162 @@
+{
+  "id": "revista-de-analisis-economico-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "es",
+  "name": {
+    "zh": "Revista de Análisis Económico 投稿",
+    "en": "Revista de Análisis Económico – Economic Analysis Review Submission"
+  },
+  "description": {
+    "zh": "适用于 Revista de Análisis Económico（Economic Analysis Review）的西班牙语或英语投稿，包含匿名稿和单独题名页。",
+    "en": "Spanish or English submissions to Revista de Análisis Económico (Economic Analysis Review), with separate anonymous manuscript and title page."
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "RAE current author guidelines and four official submission templates",
+    "url": "https://www.rae-ear.org/index.php/rae/about/submissions"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-es",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "author-contributions",
+    "biography"
+  ],
+  "params": {
+    "file_type": {
+      "type": "string",
+      "label": {
+        "zh": "文件类型",
+        "en": "File type"
+      },
+      "description": "Export the anonymized manuscript and identifying title page as separate files.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title-page"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名稿",
+          "en": "Anonymous manuscript"
+        },
+        "title-page": {
+          "zh": "题名页",
+          "en": "Title page"
+        }
+      }
+    },
+    "title_es": {
+      "type": "string",
+      "label": {
+        "zh": "西班牙语题名",
+        "en": "Spanish title"
+      },
+      "description": "For an English manuscript: enter the Spanish title, at most 15 words.",
+      "setup": false
+    },
+    "keywords_es": {
+      "type": "string",
+      "label": {
+        "zh": "西班牙语关键词",
+        "en": "Spanish keywords"
+      },
+      "description": "For an English manuscript: 4–6 Spanish keywords, separated by semicolons.",
+      "setup": false
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类号",
+        "en": "JEL codes"
+      },
+      "description": "Enter 2–4 JEL codes, most specific first, e.g. J31; J46; O17.",
+      "setup": false
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running head"
+      },
+      "description": "Short title, at most 60 characters.",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金",
+        "en": "Funding"
+      },
+      "description": "Funding body and award number, or state that no external funding was received.",
+      "setup": false
+    },
+    "conflicts": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "description": "Declare any relevant conflicts for all authors, or enter None.",
+      "setup": false
+    },
+    "data_code": {
+      "type": "string",
+      "label": {
+        "zh": "数据与代码",
+        "en": "Data and code"
+      },
+      "description": "Repository, persistent identifier, and data or code access conditions.",
+      "setup": false
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批",
+        "en": "Ethics approval"
+      },
+      "description": "Committee, institution and approval number, or Not applicable.",
+      "setup": false
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "人工智能使用",
+        "en": "AI use"
+      },
+      "description": "State No, or describe tools, purposes, and author verification.",
+      "setup": false
+    },
+    "prior_versions": {
+      "type": "string",
+      "label": {
+        "zh": "先前版本",
+        "en": "Prior versions"
+      },
+      "description": "Identify preprints or earlier versions with DOI or URL, or None.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "conflicts",
+      "data_code",
+      "ethics",
+      "ai_use",
+      "prior_versions"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "biography"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "id":"party-building-cn-submission",
+ "name":{"zh":"党建投稿稿件","en":"Party Building Submission"},
+ "description":{"zh":"适用于《党建》杂志学术理论文章及研究稿件投稿。","en":"For scholarly research and theoretical article submissions to Party Building."},
+ "class":"article","category":"journal","lang":"zh-CN","requires":"0.18.4",
+ "citationStyle":"china-national-standard-gb-t-7714-2015-numeric",
+ "reference":{"label":"《党建》编辑部采编系统投稿须知（2020启用，现行网页）","url":"https://djjj.cbpt.cnki.net/EditorH2N/PromptPageInfo.aspx?c=1&t=v"},
+ "params":{
+ "funding":{"type":"string","label":{"zh":"基金项目","en":"Funding"},"description":"填写科研项目名称及编号。"},
+ "author_bio":{"type":"string","label":{"zh":"作者简介","en":"Author biography"},"description":"填写职务、职称及研究方向。"},
+ "contact":{"type":"string","label":{"zh":"通信信息","en":"Contact information"},"description":"填写通信地址、邮编及联系电话。"}
+ },
+ "review":{"privateFields":["funding","author_bio","contact"],"privateSlots":["acknowledgements"]},
+ "slotOrder":["abstract","body","appendix","bibliography","notes","acknowledgements","abstract-en"]
+}

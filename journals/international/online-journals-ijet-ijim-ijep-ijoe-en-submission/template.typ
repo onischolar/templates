@@ -18,7 +18,7 @@
   }
   let nm(a)=if has(a.at("name_en",default:"")) {a.name_en} else {a.name}
   let email(x)=link("mailto:"+x,text(font:mono-stack.at(2),x.replace(regex("[@._+-]"),m=>m.text+str(sym.zws))))
-  let sr=latin-serif.at(1)
+  let sr=latin-serif
   set document(title:meta.title,author:aa.map(nm))
   set page(paper:"a4",margin:(x:44mm,y:52mm))
   set text(font:sr,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en")

@@ -18,7 +18,7 @@
   let lead=1.8pt
   set page(paper:"a4",margin:3cm,header:none,footer:none)
   set document(title:meta.title,author:authors.map(name))
-  set text(font:latin-serif,lang:"en",size:12pt,top-edge:12pt,bottom-edge:0pt)
+  set text(font:("Palatino Linotype",)+latin-serif,lang:"en",size:12pt,top-edge:12pt,bottom-edge:0pt)
   set par(justify:true,leading:lead,spacing:lead,first-line-indent:0pt)
   if not blind and part!="anonymous" and authors.len()>0{
     set par(justify:false)

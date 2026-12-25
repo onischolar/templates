@@ -43,7 +43,7 @@
   }
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:(top:30mm,bottom:35mm,x:30mm),numbering:none,header:none,footer:none)
-  set text(font:latin-serif,lang:"ko",region:"KR",size:11pt,fill:black,top-edge:1em,bottom-edge:0pt)
+  set text(font:("신명조",)+latin-serif,lang:"ko",region:"KR",size:11pt,fill:black,top-edge:1em,bottom-edge:0pt)
   set par(leading:lead,spacing:lead,justify:true,first-line-indent:(amount:1em,all:true))
   cover()
   next()
@@ -101,9 +101,10 @@
   show heading:set text(size:16pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(above:lead,below:lead,sticky:true)
+  show heading.where(level:1):set text(font:("견명조",)+latin-serif)
   show heading.where(level:2):set text(size:13pt)
   show heading.where(level:2):set block(above:lead,below:14.17pt,sticky:true)
-  show heading.where(level:3):set text(font:zh-sans,size:11pt)
+  show heading.where(level:3):set text(font:("중고딕",)+zh-sans,size:11pt)
   show figure.where(kind:table):set figure(supplement:[표],numbering:n=>[#counter(heading).get().first()-#n])
   show figure.where(kind:image):set figure(supplement:[그림],numbering:n=>[#counter(heading).get().first()-#n])
   show figure.where(kind:table):set figure.caption(position:top)
@@ -118,7 +119,7 @@
   show footnote.entry:set par(leading:0pt,first-line-indent:0pt)
   show link:set text(fill:black)
   let contents(t,target)={
-    c(text(font:zh-sans,t),z:16pt)
+    c(text(font:("중고딕",)+zh-sans,t),z:16pt)
     v(15mm)
     outline(title:none,target:target,indent:1em)
   }
@@ -185,13 +186,13 @@
   }
   if slots.bibliography not in (none,[],[ ]){
     next()
-    align(center,heading(numbering:none,text(font:zh-sans,[참고문헌])))
+    align(center,heading(numbering:none,text(font:("중고딕",)+zh-sans,[참고문헌])))
     render-bib(slots.bibliography,hanging-indent:2em)
   }
   if "appendix" in slots{
     next()
     v(1fr)
-    align(center,heading(numbering:none,text(font:zh-sans,[부 록])))
+    align(center,heading(numbering:none,text(font:("중고딕",)+zh-sans,[부 록])))
     v(1fr)
     next()
     set heading(numbering:"A.1")

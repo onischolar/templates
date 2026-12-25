@@ -169,7 +169,7 @@
       let content=block(breakable:true,above:5pt,below:5pt,{
         f.caption
         {show block.where(above:.35em):b=>if b.body.func()!=align{mid([Table #n#h(.65em)#b.body],font:latin,size:9pt,lead:2pt)};children.last()}
-        v(3pt);children.first()
+        v(6pt);children.first()
         {show block:b=>if b.body.func()==align{b};children.last()}
       })
       if f.scope=="parent" and f.placement!=none{place(top,scope:"parent",float:true,content)}else{content}

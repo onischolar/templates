@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -31,7 +34,7 @@ let title=m("title")
  show heading.where(level:2):set text(size:16pt,weight:"regular",top-edge:11pt)
  show heading.where(level:1):set text(size:18pt,weight:"regular",top-edge:11pt)
  show heading.where(level:3):set text(size:14pt,weight:"regular",top-edge:11pt)
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed)
+ let head(c,listed:true,target:none)=labeled(heading(c,level:1,numbering:none,outlined:listed),target:target)
  let front-head(c,listed:true)={v(18.4pt,weak:false);head(c,listed:listed);v(45.2pt - step,weak:false)}
  let flush(c,leading:1.65pt)={
    set par(first-line-indent:0pt,leading:leading,spacing:leading,justify:false)
@@ -185,7 +188,7 @@ let title=m("title")
    if h!=none{
      v(31.1pt,weak:false)
      if c.len()>0 and c.first().func()==(context []).func(){c.first()}
-     head([Chapter #str(i+1)#linebreak()#h.body])
+     head([Chapter #str(i+1)#linebreak()#h.body],target:h.at("label",default:none))
    }
    (if h!=none and c.len()>0 and c.first().func()==(context []).func(){c.slice(1)}else{c}).join()
  }
@@ -207,7 +210,7 @@ let title=m("title")
      v(31.1pt,weak:false)
      let tag=if app-parts.len()==1{[Appendix]}else{[Appendix #numbering("A",i+1)]}
      if h!=none and c.len()>0 and c.first().func()==(context []).func(){c.first()}
-     head(if h==none{tag}else{[#tag#linebreak()#h.body]})
+     head(if h==none{tag}else{[#tag#linebreak()#h.body]},target:if h==none{none}else{h.at("label",default:none)})
      (if h!=none and c.len()>0 and c.first().func()==(context []).func(){c.slice(1)}else{c}).join()
    }
  }

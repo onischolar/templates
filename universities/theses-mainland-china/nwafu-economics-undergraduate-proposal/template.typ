@@ -53,8 +53,10 @@
       }
     }
   })
-  // The proposal body only is specified as double-sided.
-  pagebreak(to:"odd",weak:true)
+  // The official cover is single-sided; start an existing proposal body on a recto.
+  if ("background","purpose","literature-review","research-route","framework","schedule","body").any(k=>slot(k) not in ([],[ ])) or slots.at("bibliography",default:none) not in (none,[],[ ]) {
+    pagebreak(to:"odd",weak:true)
+  }
   let head(c,l)={
     let s=if l==1{14pt}else{12pt}
     block(width:100%,sticky:true,above:if l==1{10pt}else{0pt},below:if l==1{10pt}else{0pt},
@@ -100,7 +102,7 @@
       render-bib(slots.bibliography,size:10.5pt,leading:6.5pt,entry-spacing:6.5pt,hanging-indent:2em)
     }
   } else {
-    slot("body")
+    if slot("body") not in ([],[ ]){slot("body")}
     if (slots.at("bibliography", default: none) not in (none, [], [ ])) {
       head([参考文献],1)
       render-bib(slots.bibliography,size:10.5pt,leading:6.5pt,entry-spacing:6.5pt,hanging-indent:2em)

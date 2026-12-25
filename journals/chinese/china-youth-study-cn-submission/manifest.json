@@ -1,0 +1,156 @@
+{
+  "id": "china-youth-study-cn-submission",
+  "name": {
+    "zh": "中国青年研究投稿",
+    "en": "China Youth Study Submission"
+  },
+  "description": {
+    "zh": "适用于《中国青年研究》中文论著及综述稿件投稿。",
+    "en": "For research articles and reviews submitted to China Youth Study."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "主办方投稿规范及2026全国共青团期刊汇总",
+    "url": "https://www.cycra.org.cn/scholars/show/6.html"
+  },
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写真实基金名称及项目编号。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写第一作者的姓名、学位、职称和研究方向。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写实际姓名、单位和联系邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "corresponding_name": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者姓名",
+        "en": "Corresponding author name"
+      },
+      "description": "填写作者列表中的实际姓名。",
+      "default": "",
+      "setup": false
+    },
+    "correspondence_en": {
+      "type": "string",
+      "label": {
+        "zh": "通信邮箱",
+        "en": "Correspondence email"
+      },
+      "description": "填写实际电子邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "填写真实利益冲突声明。",
+      "default": "",
+      "setup": false
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "填写各作者实际贡献。",
+      "default": "",
+      "setup": false
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写适用中图分类号。",
+      "default": "",
+      "setup": false
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认日期。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact details"
+      },
+      "description": "填写实际通信地址、邮编、电话及邮箱。",
+      "default": "",
+      "setup": false
+    },
+    "submission_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Submission part"
+      },
+      "description": "匿名主稿不显示身份信息；另件作者资料供编辑部。",
+      "default": "anonymous",
+      "setup": true,
+      "options": [
+        "anonymous",
+        "author"
+      ],
+      "optionLabels": {
+        "anonymous": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "author": {
+          "zh": "作者资料",
+          "en": "Author information"
+        }
+      }
+    }
+  }
+}

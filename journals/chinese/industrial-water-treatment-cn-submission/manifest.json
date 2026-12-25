@@ -1,0 +1,80 @@
+{
+  "id": "industrial-water-treatment-cn-submission",
+  "name": {
+    "zh": "工业水处理投稿稿",
+    "en": "Industrial Water Treatment Submission"
+  },
+  "description": {
+    "zh": "适用于《工业水处理》专论与综述、试验研究、工程实例及分析监测等中文稿件投稿。",
+    "en": "For Chinese-language reviews, research articles and engineering case reports submitted to Industrial Water Treatment."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%A1%85%E9%85%B8%E7%9B%90%E5%AD%A6%E6%8A%A5/%E7%A1%85%E9%85%B8%E7%9B%90%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "《工业水处理》官方写作指南及2026年46卷刊文",
+    "url": "https://gyscl.magtechjournal.com/CN/column/column8.shtml"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写中图分类号，例如 X703。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、专业、职称、学位和邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、职称和通信信息。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助项目全称、编号。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "corresponding_bio",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

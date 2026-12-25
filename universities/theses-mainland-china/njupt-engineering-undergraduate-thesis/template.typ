@@ -51,6 +51,15 @@
     let p=ns.pos()
     if p.len()==1{[第#numbering("一",p.first())章]}else{numbering("1.1",..p)}
   }
+  let original-heading(x,body)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("numbering",none)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   set heading(numbering:chapter-label)
   show heading:it=>{
     let l=it.level
@@ -138,7 +147,7 @@
     else if first>0{let intro=xs.slice(0,first);let anchor=if intro.len()>0 and repr(intro.last().func())=="context"{(intro.pop(),)}else{()};xs=anchor+(xs.at(first),)+intro+xs.slice(first + 1)}
     for c in xs{
       if root(c){
-        a+=1;reset();explicit([附录#numbering("A",a)　#c.body],[])
+        a+=1;reset();new();original-heading(c,[附录#numbering("A",a)　#c.body])
       }else{
         let l=numbering("A",calc.max(1,a))
         set figure(numbering:k=>[#l#k])

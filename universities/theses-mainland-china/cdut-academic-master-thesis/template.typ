@@ -2,6 +2,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": oni-bib-default
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
   let blind=meta.is_blind
   let g(k)=meta.at(k,default:"")
   let authors=if blind{()}else{meta.authors.map(a=>a.name)}
@@ -223,7 +229,7 @@
       a=(a.at(first),)+intro+a.slice(first+1)
     }
     for x in a{
-      if x.func()==heading and x.depth==1{idx+=1;new();[#metadata(none)<cdut-app>];title([附录 #numbering("A",idx) #x.body]);counter(heading).update((idx,))}
+      if x.func()==heading and x.depth==1{idx+=1;new();[#metadata(none)<cdut-app>];tagged-h(x,title([附录 #numbering("A",idx) #x.body]));counter(heading).update((idx,))}
       else{set heading(numbering:"A.1");x}
     }
   }

@@ -1,0 +1,115 @@
+{
+  "id": "university-vitez-masters-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "bs-BA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "维泰兹大学硕士论文",
+    "en": "University Vitez Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于维泰兹大学四个学院的波斯尼亚语、克罗地亚语硕士学位论文。OniScholar 社区模板。",
+    "en": "Bosnian and Croatian master’s theses across the four faculties of University Vitez. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Uputstvo za izradu i oblikovanje magistarskog rada, Senate No. 808/25, 27 June 2025 (academic year 2025/2026)",
+    "url": "https://unvi.edu.ba/pravila/Uputstva_2025_2026/Uputstvo_za_izradu_magistarskog_rada.pdf"
+  },
+  "params": {
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Health studies: select African Online Scientific Information Systems Vancouver in citation settings; other faculties use APA.",
+      "setup": true,
+      "options": [
+        "it",
+        "business",
+        "law",
+        "health"
+      ],
+      "optionLabels": {
+        "it": {
+          "zh": "信息技术学院",
+          "en": "Fakultet informacijskih tehnologija"
+        },
+        "business": {
+          "zh": "商业经济学院",
+          "en": "Fakultet poslovne ekonomije"
+        },
+        "law": {
+          "zh": "法学院",
+          "en": "Pravni fakultet"
+        },
+        "health": {
+          "zh": "健康研究学院",
+          "en": "Fakultet zdravstvenih studija"
+        }
+      },
+      "default": "it"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Smjer / Programme"
+      },
+      "description": "Enter the official study programme or specialization.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Indeks broj / Student ID"
+      },
+      "description": "Enter the actual student index number.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Mentor / Supervisor"
+      },
+      "description": "Enter the full title and name of the supervisor.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Godina / Year"
+      },
+      "description": "Enter the year of submission.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Datum / Date"
+      },
+      "description": "Enter the submission/signature date in the manuscript language.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "symbols",
+    "index-subject",
+    "index-person",
+    "biography"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "journal-of-architecture-and-civil-engineering-cn-submission",
+  "name": {
+    "zh": "建筑科学与工程学报投稿稿",
+    "en": "Journal of Architecture and Civil Engineering Submission"
+  },
+  "description": {
+    "zh": "适用于《建筑科学与工程学报》研究论文及综述投稿稿。",
+    "en": "Research articles and reviews for the Journal of Architecture and Civil Engineering."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "2026年10月13日官网论文模版2026；新版投稿须知",
+    "url": "https://jace.chd.edu.cn/info/13342?lang=zh"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名，句首及专有名词首字母大写。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写中国图书馆分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写确认的文献标志码，如 A。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的收稿日期。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金或攻关项目名称与编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、职称、学历和邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通信作者姓名、出生年、性别、职称、学历和邮箱。"
+    },
+    "author_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者简介",
+        "en": "Author biography in English"
+      },
+      "description": "填写第一作者及通信作者对应英文简介。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "received",
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "author_bio_en"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "class": "article"
+}

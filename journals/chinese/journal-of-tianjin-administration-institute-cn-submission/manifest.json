@@ -1,0 +1,105 @@
+{
+  "id": "journal-of-tianjin-administration-institute-cn-submission",
+  "name": {
+    "zh": "《天津行政学院学报》投稿稿",
+    "en": "Journal of Tianjin Administration Institute Submission"
+  },
+  "description": {
+    "zh": "适用于《天津行政学院学报》的公共行政、政治学和公共政策研究论文投稿。",
+    "en": "Public administration, political science and public policy manuscripts for Journal of Tianjin Administration Institute."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%AE%81%E6%B3%A2%E5%A4%A7%E5%AD%A6/%E5%AE%81%E6%B3%A2%E5%A4%A7%E5%AD%A6.csl",
+  "reference": {
+    "label": "编辑部官网现行投稿指南及编辑规范（2011-10-18）、2025年原刊文献著录",
+    "url": "https://tjxz.cbpt.cnki.net/portal/journal/portal/client/news/tjxz_0a96be87-490b-49ff-90aa-bee7b5d1b2cc"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "requires": "0.18.4",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的对应英文。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "填写副题，不含破折号。"
+    },
+    "subtitle_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副题",
+        "en": "English subtitle"
+      },
+      "description": "填写英文副题。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写适用的中图分类号。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写实际日期，例如2026-01-01。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金全称及项目编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写姓名、出生年、性别、籍贯、职称及学位等，可填写多位作者。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写通信地址、邮编、电话及电子邮箱。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "received",
+      "funding",
+      "author_bio",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

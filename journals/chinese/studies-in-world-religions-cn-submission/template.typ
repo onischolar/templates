@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   show:oni-academic-defaults
   let blind=meta.is_blind
   let authors=if blind{()}else{meta.authors}
@@ -32,7 +33,7 @@
     }
     if has("acknowledgements"){linebreak();s("acknowledgements")}
   }else{[]}
-  let hasstar=star-note!=[]
+  let hasstar=not blind and (g("author_bio")!="" or authors.len()>0 or g("funding")!="" or has("acknowledgements"))
   set document(title:meta.title,author:authors.map(a=>a.name))
   let folio=context align(if calc.rem(counter(page).get().first(),2)==1{right}else{left},text(size:10.5pt)[·#counter(page).display()·])
   set page(width:210mm,height:280mm,margin:(x:29.4mm,top:34mm,bottom:32mm),header:none,numbering:none,footer:folio,footer-descent:10mm)
@@ -67,7 +68,7 @@
   set footnote(numbering:restart)
   set footnote.entry(gap:3pt,indent:0pt,clearance:8pt,separator:line(length:38mm,stroke:.4pt))
   let native=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link:l=>if l.dest in native{l.body}else{l}
+  show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
   show footnote.entry:e=>context{
     let loc=e.note.location()
     let n=counter(footnote).at(loc).first()
@@ -78,7 +79,7 @@
   }
   let flatten(b)={
     if b.func()==footnote{flatten(b.body)}
-    else if b.func()==link and b.dest in native{flatten(b.body)}
+    else if not other-style and (b.func()==link and b.dest in native) {flatten(b.body)}
     else if b.func()==[].func(){b.children.map(flatten).join()}
     else if b.func()==par{par(flatten(b.body))}
     else{b}
@@ -205,5 +206,9 @@
   if has("appendix"){
     heading(numbering:none)[附录]
     notes(s("appendix"))
+  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
   }
 }

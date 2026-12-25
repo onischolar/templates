@@ -7,7 +7,7 @@
  let ok(v)=v not in (none,"",[],[ ])
  let named=not meta.is_blind
  let authors=if named{meta.authors}else{()}
- let T(c,z:10pt,w:"regular",sty:"normal")=text(c,font:latin-serif,size:z,top-edge:z,bottom-edge:0pt,weight:w,style:sty,lang:"en")
+ let T(c,z:10pt,w:"regular",sty:"normal")=text(c,font:("Palatino Linotype",)+latin-serif,size:z,top-edge:z,bottom-edge:0pt,weight:w,style:sty,lang:"en")
  let B(c,above:0pt,below:0pt,sticky:false)=block(width:100%,above:above,below:below,sticky:sticky,c)
  let mail(v)=link("mailto:"+v,v.replace(regex("[@._+/-]"),u=>u.text+str(sym.zws)))
  let units(a)=a.at("affiliation_list",default:()).filter(u=>ok(u.name))
@@ -30,7 +30,7 @@
  }
  set document(title:meta.title,author:authors.map(a=>a.name))
  set page(paper:"a4",margin:(x:54pt,y:72pt),header:pg-head,header-ascent:21pt,footer:page-no,footer-descent:18.5pt)
- set text(font:latin-serif,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en")
+ set text(font:("Palatino Linotype",)+latin-serif,size:10pt,top-edge:10pt,bottom-edge:0pt,lang:"en")
  set par(leading:4pt,spacing:4pt,justify:true)
  context{
    if counter(page).get().first()==1{

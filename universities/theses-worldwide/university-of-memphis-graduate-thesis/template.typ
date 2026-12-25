@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a in ("",none){d}else{a}}
  let s(k)=slots.at(k,default:[])
@@ -182,7 +188,7 @@
    if i>0{flip()}
    anchor.join()
    counter(footnote).update(0)
-   if h!=none{ch.step();head(h.body)}
+   if h!=none{ch.step();labelled-heading(h,head(h.body))}
    c.join()
  }
  phase.update("1")
@@ -201,7 +207,7 @@
      if i>0{flip()}
      anchor.join()
      let label=if all.len()>1 {[Appendix #numbering("A",i+1)]}else{[Appendix]}
-     head(if h==none{label}else{[#label: #h.body]})
+     if h==none{head(label)}else{labelled-heading(h,head([#label: #h.body]))}
      c.join()
    }
  }

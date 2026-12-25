@@ -1,6 +1,9 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the original manuscript heading label on the real semantic heading.
+  let labeled(h, target:none) = if target==none {h} else {[#h#target]}
+
  show:oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a==none{d}else{a}}
  let s(k)={let a=slots.at(k,default:[]);if a==none{[]}else{a}}
@@ -50,7 +53,7 @@
   }
  }
  set page(paper:"us-letter",margin:(top:topm,bottom:bot,left:if binding{1.5in}else{1in},right:1in),footer-descent:12pt,footer:move(dx:folio-dx,dy:-8pt,prepage()))
- let head(t,level:1,outline:true)=heading(level:level,outlined:outline,supplement:[],numbering:none,t)
+ let head(t,level:1,outline:true,target:none)=labeled(heading(level:level,outlined:outline,supplement:[],numbering:none,t),target:target)
  show heading:e=>{
   let k=e.level
   block(width:100%,above:if k==1{0pt}else{gap},below:gap,sticky:true,row(e.body,a:if k==1{center}else{left},p:dp,b:true))
@@ -222,13 +225,13 @@
    if per-chapter{reset()}
    sub=(0,0,0,0,0)
       v(55.8pt)
-    head(x.body)
+    head(x.body,target:x.at("label",default:none))
   }else if k>1{
    let level=calc.min(k,6)
    sub.at(level - 2)+=1
    for j in range(level - 1,5){sub.at(j)=0}
    let number=((i,)+sub.slice(0,level - 1)).map(str).join(".")
-   head([#number #x.body],level:level)
+   head([#number #x.body],level:level,target:x.at("label",default:none))
   }else{if has(x){first=false};x}
  }
  if has(s("bibliography")){
@@ -237,6 +240,7 @@
  }
  if has(s("appendix")){
   let ttl=[]
+  let target=none
   let acc=()
   let mark=none
   let groups=()
@@ -250,11 +254,11 @@
      if q.func()!=parbreak and q not in ([],[ ]){break}
      k -= 1
     }
-    if has(ttl){groups.push((ttl,acc,mark));acc=()}
-    ttl=x.body;mark=anchor
+    if has(ttl){groups.push((ttl,acc,mark,target));acc=()}
+    ttl=x.body;mark=anchor;target=x.at("label",default:none)
    }else{acc.push(x)}
   }
-  if has(ttl) or acc.len()>0{groups.push((ttl,acc,mark))}
+  if has(ttl) or acc.len()>0{groups.push((ttl,acc,mark,target))}
   for (j,g) in groups.enumerate(){
    flip()
    let a=numbering("A",j+1)
@@ -265,8 +269,8 @@
    let t=if has(g.at(0)){[#pre: #g.at(0)]}else{pre}
    if g.at(2)!=none{g.at(2)}
    [#metadata(t)<calgary-appendix>]
-   head(t)
-   for x in g.at(1){if lev(x)>0{head(x.body,level:calc.max(2,lev(x)))}else{x}}
+   head(t,target:g.at(3))
+   for x in g.at(1){if lev(x)>0{head(x.body,level:calc.max(2,lev(x)),target:x.at("label",default:none))}else{x}}
   }
  }
 }

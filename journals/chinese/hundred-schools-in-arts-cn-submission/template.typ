@@ -124,6 +124,12 @@
   show table:set text(size:sz)
   show table.cell:set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
+  // All body notes belong to the endnote section; native wide-figure note recovery must not also print them under a figure.
+  show: oni-figures.with(layout:p=>{
+    if p.above {p.caption; p.body} else {p.body; p.caption}
+    if p.translated!=none {block(above:.35em,p.translated)}
+    if p.note!=none {block(above:.35em,align(left,text(size:.85em,p.note)))}
+  })
   {
     show footnote:n=>note-show(n)
     if has(s("body")){s("body")}

@@ -10,7 +10,7 @@
   let au=if named{meta.authors}else{()}
   set document(title:meta.title,author:if mode=="title-page"{au.map(a=>a.name)}else{()})
   let margins=(x:1.25in,y:1in)
-  set text(font:latin-serif,size:11pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
+  set text(font:("STIX Two Text",)+latin-serif,size:11pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:0pt,leading:19pt,spacing:25pt,justify:false)
   let row(c,n:11pt,lead:3pt,above:0pt,below:0pt,sticky:false,a:left)=block(width:100%,above:above,below:below,sticky:sticky,{
     set text(size:n)

@@ -1,0 +1,121 @@
+{
+  "id": "journal-of-nanjing-normal-university-social-science-cn-submission",
+  "name": {
+    "zh": "《南京师大学报（社会科学版）》投稿稿",
+    "en": "Journal of Nanjing Normal University (Social Science Edition) Submission"
+  },
+  "description": {
+    "zh": "适用于《南京师大学报（社会科学版）》人文社会科学研究论文投稿。",
+    "en": "Humanities and social science research submissions to Journal of Nanjing Normal University (Social Science Edition)."
+  },
+  "lang": "zh-CN",
+  "category": "journal",
+  "class": "article",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6/%E4%B8%AD%E5%9B%BD%E7%A4%BE%E4%BC%9A%E7%A7%91%E5%AD%A6.csl",
+  "reference": {
+    "label": "南京师范大学学报编辑部官方投稿入口及原刊版式",
+    "url": "https://xuebao.njnu.edu.cn/tgzn.htm"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写中文题名的英文译名。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "填写副题，不含破折号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写资助部门、项目名称和编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "填写姓名、性别、学位、单位、职务及职称。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名及电子邮箱。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写通信地址、邮编、电话、传真及电子邮箱。"
+    },
+    "reference_mode": {
+      "type": "string",
+      "label": {
+        "zh": "引文体例",
+        "en": "Citation system"
+      },
+      "description": "心理、经济、管理选著者年，并在引文设置选《社会》著者年样式。",
+      "options": [
+        "notes",
+        "author-year"
+      ],
+      "optionLabels": {
+        "notes": {
+          "zh": "页下注释",
+          "en": "Footnotes"
+        },
+        "author-year": {
+          "zh": "著者—出版年",
+          "en": "Author–year"
+        }
+      },
+      "default": "notes"
+    },
+    "author_bio_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文作者简介",
+        "en": "About the authors"
+      },
+      "description": "填写作者姓名、学位、单位、职称的英文简介。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "contact",
+      "author_bio_en"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

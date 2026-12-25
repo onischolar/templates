@@ -94,6 +94,7 @@
     if notes.len()>0{footnote(numbering:n=>[],notes.join(linebreak()));counter(footnote).update(0)}
   }
   set figure(numbering:"1",gap:4pt)
+  show figure.where(kind:table):set figure(gap:5.5pt)
   set figure.caption(separator:h(.8em))
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])

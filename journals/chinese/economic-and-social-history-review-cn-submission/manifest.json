@@ -1,0 +1,97 @@
+{
+  "id": "economic-and-social-history-review-cn-submission",
+  "name": {
+    "zh": "经济社会史评论投稿论文",
+    "en": "Economic and Social History Review Submission"
+  },
+  "description": {
+    "zh": "适用于《经济社会史评论》历史学研究论文投稿。",
+    "en": "For research articles submitted to Economic and Social History Review."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "《经济社会史评论》编辑与注释规范（2025）",
+    "url": "https://eshistory.tjnu.edu.cn/info/1565/6633.htm"
+  },
+  "params": {
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author Biography"
+      },
+      "description": "填写作者姓名、工作或在读单位、职称或学历、地址和邮编。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact"
+      },
+      "description": "填写真实通信地址、电话或电子邮箱。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称和括号内的正式编号。"
+    },
+    "translator": {
+      "type": "string",
+      "label": {
+        "zh": "译者信息",
+        "en": "Translator"
+      },
+      "description": "译稿填写译者姓名、工作单位和职称。"
+    },
+    "heading_depth": {
+      "type": "string",
+      "label": {
+        "zh": "标题层级",
+        "en": "Heading Depth"
+      },
+      "options": [
+        "standard",
+        "three"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "五级",
+          "en": "Five levels"
+        },
+        "three": {
+          "zh": "三级",
+          "en": "Three levels"
+        }
+      },
+      "default": "standard",
+      "setup": true,
+      "description": "仅有三级标题的论文选三级。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "contact",
+      "funding",
+      "translator"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract-en",
+    "acknowledgements"
+  ]
+}

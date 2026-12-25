@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a==none{d}else{a}}
  let s(k)={let a=slots.at(k,default:[]);if a==none{[]}else{a}}
@@ -46,7 +51,7 @@
   if here().page()>1{row(if is-body{str(here().page() - body.location().page() + 1)}else{numbering("i",here().page())},a:center)}
  }
  set page(paper:"us-letter",margin:1in,footer-descent:12pt,footer:move(dy:-8pt,prepage()))
- let head(t,level:1,outline:true)=heading(level:level,outlined:outline,supplement:[],numbering:none,t)
+ let head(t,level:1,outline:true,source:none)=preserve-heading(source,heading(level:level,outlined:outline,supplement:[],numbering:none,t))
  show heading:e=>{
   let k=e.level
   block(width:100%,above:if k==1{0pt}else{gap},below:gap,sticky:true,row(e.body,a:if k==1{center}else{left},p:dp,b:true))
@@ -241,23 +246,23 @@
    if per-chapter{reset()}
    sub=(0,0,0,0,0)
       v(55.8pt)
-    head(x.body)
+    head(x.body,source:x)
   }else if k>1{
    let level=calc.min(k,6)
    sub.at(level - 2)+=1
    for j in range(level - 1,5){sub.at(j)=0}
    let number=((i,)+sub.slice(0,level - 1)).map(str).join(".")
-   head([#number #x.body],level:level)
+   head([#number #x.body],level:level,source:x)
   }else{if has(x){first=false};x}
  }
  if has(s("appendix")){
-  let ttl=[]
+  let ttl=none
   let acc=[]
   let groups=();let started=false;let first-anchor=[]
   for x in parts(s("appendix")){
    if lev(x)==1{
     if started{groups.push((ttl,acc));acc=[]}else{let p=parts(acc);let k=p.enumerate().filter(((_,v))=>v.func()==(context []).func()).map(v=>v.first()).last(default:none);if k!=none{first-anchor=p.at(k);acc=(p.slice(0,k)+p.slice(k+1)).join([])}}
-    ttl=x.body;started=true
+    ttl=x;started=true
    }else{acc+=x}
   }
   if started or has(acc){groups.push((ttl,acc))}
@@ -268,10 +273,10 @@
    chapter.update(0)
    if per-chapter{reset()}
       let pre=if groups.len()==1{[Appendix]}else{[Appendix #a]}
-   let t=if has(g.first()){[#pre: #g.first()]}else{pre}
+   let t=if g.first()!=none{[#pre: #g.first().body]}else{pre}
    [#metadata(t)<tmu-appendix>]
-   if j==0{first-anchor};head(t)
-   for x in parts(g.last()){if lev(x)>0{head(x.body,level:calc.max(2,lev(x)))}else{x}}
+   if j==0{first-anchor};head(t,source:g.first())
+   for x in parts(g.last()){if lev(x)>0{head(x.body,level:calc.max(2,lev(x)),source:x)}else{x}}
   }
  }
 

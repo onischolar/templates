@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let rehead(source,body,level:1,outlined:true,bookmarked:auto)={
+    if source==none {heading(level:level,numbering:none,outlined:outlined,bookmarked:bookmarked,body)}else{
+      let fields=source.fields()
+      let tag=fields.remove("label",default:none)
+      let old-body=fields.remove("body")
+      let old-depth=fields.remove("depth",default:none)
+      fields.insert("level",level)
+      fields.insert("numbering",none)
+      fields.insert("outlined",outlined)
+      if bookmarked!=auto{fields.insert("bookmarked",bookmarked)}
+      let hd=heading(..fields,body)
+      if tag==none{hd}else{[#hd#tag]}
+    }
+  }
+
  let m(k,d:"")={let x=meta.at(k,default:d);if x in (none,""){d}else{x}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -146,7 +161,7 @@
      if x.func()==heading and x.fields().at("depth",default:x.fields().at("level",default:1))==1{
        let a=if chunks.len()>0 and chunks.last().func()==(context []).func(){(chunks.pop(),)}else{()}
        if h!=none or chunks.any(valid){out.push((h,anchors,chunks))}
-       h=x.body
+       h=x
        anchors=a
        chunks=()
      }else{chunks.push(x)}
@@ -163,7 +178,7 @@
      cl([CHAPTER #numbering("I",i+1)])
      v(if phd{13.8pt}else{20.4pt},weak:false)
      show heading:set par(leading:1.8pt)
-     head(upper(h))
+     rehead(h,upper(h.body))
    }
    a.join()
  }
@@ -179,7 +194,7 @@
    flip()
    anchors.join()
    let n=numbering("A",i+1)
-   deep(if h==none{[APPENDIX #n]}else{[APPENDIX #n: #upper(h)]})
+   v(72pt,weak:false);rehead(h,if h==none{[APPENDIX #n]}else{[APPENDIX #n: #upper(h.body)]})
    a.join()
  }
 }

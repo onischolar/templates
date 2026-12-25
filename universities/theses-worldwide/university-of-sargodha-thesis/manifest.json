@@ -1,0 +1,169 @@
+{
+  "id": "university-of-sargodha-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa-6th-edition",
+  "name": {
+    "zh": "萨戈达大学学位论文",
+    "en": "University of Sargodha Thesis"
+  },
+  "description": {
+    "zh": "适用于萨戈达大学本科、硕士、MPhil及博士学位论文。OniScholar 社区模板。",
+    "en": "BS, MS, MPhil and PhD theses at the University of Sargodha. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Guidelines for writing the BS-MS-PhD Thesis, January 2026; official hard-binding cover specimen",
+    "url": "https://su.edu.pk/upload/downloads/Guidelines%20for%20writing%20the%20BS-MS-PhD%20Thesis_1767936768.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree programme.",
+      "setup": true,
+      "options": [
+        "bs",
+        "ms",
+        "mphil",
+        "phd"
+      ],
+      "optionLabels": {
+        "bs": {
+          "zh": "本科（BS）",
+          "en": "BS"
+        },
+        "ms": {
+          "zh": "硕士（MS）",
+          "en": "MS"
+        },
+        "mphil": {
+          "zh": "研究型硕士（MPhil）",
+          "en": "MPhil"
+        },
+        "phd": {
+          "zh": "博士（PhD）",
+          "en": "PhD"
+        }
+      },
+      "default": "ms"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter your university student ID.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree title, e.g. Master of Science in Information Management.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the complete department, school, institute or college name.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学部",
+        "en": "Faculty"
+      },
+      "description": "Enter the full faculty name.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor's name and academic title.",
+      "setup": true
+    },
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "届次",
+        "en": "Session"
+      },
+      "description": "Enter the academic session, e.g. 2024–2026.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter submission year.",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "月份",
+        "en": "Month"
+      },
+      "description": "Enter the submission month.",
+      "setup": true
+    },
+    "school_logo": {
+      "type": "string",
+      "label": {
+        "zh": "校徽文件",
+        "en": "University logo"
+      },
+      "description": "Enter a permitted logo image filename from your manuscript folder; displayed at 55 mm wide.",
+      "setup": false
+    },
+    "supervisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter a second supervisor, if applicable.",
+      "setup": false
+    },
+    "sdg": {
+      "type": "string",
+      "label": {
+        "zh": "可持续发展目标",
+        "en": "SDGs"
+      },
+      "description": "Enter the SDGs explicitly addressed in your research.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "supervisor-certificate",
+    "completion-certificate",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "publications",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

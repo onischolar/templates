@@ -35,7 +35,7 @@
   let fund-marker(n)=""
   let circle-number(n)=if n <= 20 {str.from-unicode(0x245f + n)}else if n <= 35 {str.from-unicode(0x3250 + n - 20)}else if n<=50{str.from-unicode(0x32b0 + n - 35)}else{box(circle(stroke:.45pt,inset:1pt,text(size:.75em,str(n))))}
   set footnote(numbering:n=>{
-    let offset=if named and first-note!=[] {1} else {0}
+    let offset=if named and first-note not in (none, []) {1} else {0}
     circle-number(calc.max(1,n - offset))
   })
   show footnote.entry:set text(font:serif,size:9.5pt)
@@ -89,7 +89,7 @@
   if report!=""{printed(report,size:10.5pt,below:8pt)}
   if named and has("self-check"){printed(slots.at("self-check"),size:10.5pt,below:8pt)}
   if not named and has("blind-self-check"){printed(slots.at("blind-self-check"),size:10.5pt,below:8pt)}
-  printed([#meta.title#if first-note!=[]{footnote(first-note,numbering:fund-marker)}],font:sans,size:16pt,weight:"bold",place:center,below:6pt,keep:true)
+  printed([#meta.title#if first-note not in (none, []){footnote(first-note,numbering:fund-marker)}],font:sans,size:16pt,weight:"bold",place:center,below:6pt,keep:true)
   if get("subtitle")!=""{printed([——#get("subtitle")],place:center,below:4pt)}
   people()
 

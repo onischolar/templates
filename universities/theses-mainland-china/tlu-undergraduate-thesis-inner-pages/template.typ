@@ -142,7 +142,7 @@
       if it.func()==heading and it.at("depth",default:1)==1 and it.at("outlined",default:true) {
         run(pending);pending=()
         fresh()
-        if appendix {heading(level:1,numbering:(..y)=>"附录"+roman(y.pos().first()),it.body)}else {it}
+        if appendix {{set heading(numbering:(..y)=>"附录"+roman(y.pos().first()));it}}else {it}
       }else {pending.push(it)}
     }
     run(pending)

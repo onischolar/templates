@@ -2,6 +2,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let x=meta.at(k,default:d);if x==none {d}else{x}}
  let s(k)={let x=slots.at(k,default:[]);if x==none {[]}else{x}}
@@ -21,7 +26,7 @@
  let centered(c)=align(center,single(c))
  let row(c)=block(width:100%,above:0pt,below:0pt,centered(c))
  let title-set=heading.where(level:1)
- let h(c,listed:true)=heading(level:1,numbering:none,outlined:listed,c)
+ let h(c,listed:true,source:none)=preserve-heading(source,heading(level:1,numbering:none,outlined:listed,c))
  let part(c,b,listed:true)={v(72pt);align(center,h(c,listed:listed));b;flip()}
  let folio(n)=context align(center,box(counter(page).display(n)))
  set document(title:title,author:authors)
@@ -122,7 +127,7 @@
  if not seq(body).any(top){v(72pt)}
  for x in seq(body){
   if top(x) {
-    flip();v(72pt);align(center,h(upper(x.body)))
+    flip();v(72pt);align(center,h(upper(x.body),source:x))
   }else{x}
  }
  if slots.at("bib_entries",default:()).len()>0 or (slots.at("bibliography",default:none) not in (none,[],[ ])) {
@@ -157,7 +162,7 @@
         let anchor=if last!=none and prefix.at(last).func()==(context []).func(){prefix.at(last)}else{none}
         if anchor!=none {let removed=prefix.remove(last);anchor}
       }
-      align(center,h([APPENDIX #numbering("A",n): #upper(x.body)]))
+      align(center,h([APPENDIX #numbering("A",n): #upper(x.body)],source:x))
       if n==1{prefix.join()}
     }else if n>0{x}else{prefix.push(x)}
    }

@@ -52,6 +52,7 @@
   set document(title:meta.title,author:names)
   set page(paper:"a4",margin:(top:40mm,bottom:42mm,left:25mm,right:50mm),numbering:none,header:none,footer:none)
   set text(font:latin-serif,lang:"ko",region:"KR",size:11pt,top-edge:1em,bottom-edge:0pt,fill:black)
+  show regex("[\\p{Hangul}][\\p{Hangul}\\p{M}]*"): it => text(font:("신명조",)+latin-serif,it)
   set par(leading:lead,spacing:lead,justify:true,first-line-indent:(amount:1em,all:true))
   cover()
   next()

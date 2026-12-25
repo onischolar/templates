@@ -130,9 +130,12 @@
       parbreak()
     {set par(first-line-indent:(amount:2em,all:true),leading:8.5pt,spacing:8.5pt);slots.at("bib_manual", default: none)}
       let prefs=("zh","ja","en","ru")
-      for e in entries.sorted(key:e=>{let rank=prefs.position(l=>l==e.lang);if rank==none{4}else{rank}}){
+      let numbered=meta.at("style",default:none) not in (none,"","https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%8F%E6%B5%8E%E7%A0%94%E7%A9%B6/%E7%BB%8F%E6%B5%8E%E7%A0%94%E7%A9%B6.csl") and entries.any(e=>e.label!=none)
+      let ordered=if numbered {entries}else{entries.sorted(key:e=>{let rank=prefs.position(l=>l==e.lang);if rank==none{4}else{rank}})}
+      for e in ordered{
         h(2em)
         if e.target!=none{[#metadata(none)#label(e.target)]}
+        if numbered and e.label!=none {e.label;h(.4em)}
         e.body
         parbreak()
       }

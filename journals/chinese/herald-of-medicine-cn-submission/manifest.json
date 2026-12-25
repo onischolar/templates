@@ -1,0 +1,183 @@
+{
+  "id": "herald-of-medicine-cn-submission",
+  "name": {
+    "zh": "医药导报投稿稿",
+    "en": "Herald of Medicine Submission"
+  },
+  "description": {
+    "zh": "适用于《医药导报》研究论文、药学与临床、药品质量控制、综述及个案等稿件投稿。",
+    "en": "Research, clinical pharmacy, quality control, review and case manuscripts submitted to Herald of Medicine."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89/GB-T-7714%E2%80%942025%EF%BC%88%E9%A1%BA%E5%BA%8F%E7%BC%96%E7%A0%81%EF%BC%8C%E5%8F%8C%E8%AF%AD%EF%BC%89.csl",
+  "reference": {
+    "label": "《医药导报》2026年12月15日投稿指南及官网七种论文模板",
+    "url": "https://www.yydbzz.com/CN/column/item5.shtml"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "options": [
+        "药物研究",
+        "药物与临床",
+        "药物制剂",
+        "药品质量控制",
+        "临床药师交流园地",
+        "循证医学",
+        "药品不良反应与不良事件",
+        "其他论文"
+      ],
+      "optionLabels": {
+        "药物研究": {
+          "zh": "药物研究",
+          "en": "Drug research"
+        },
+        "药物与临床": {
+          "zh": "药物与临床",
+          "en": "Drug and clinical research"
+        },
+        "药物制剂": {
+          "zh": "药物制剂",
+          "en": "Drug formulation"
+        },
+        "药品质量控制": {
+          "zh": "药品质量控制",
+          "en": "Drug quality control"
+        },
+        "临床药师交流园地": {
+          "zh": "临床药师交流园地",
+          "en": "Clinical pharmacy"
+        },
+        "循证医学": {
+          "zh": "循证医学",
+          "en": "Evidence-based medicine"
+        },
+        "药品不良反应与不良事件": {
+          "zh": "药品不良反应与不良事件",
+          "en": "Adverse reactions and events"
+        },
+        "其他论文": {
+          "zh": "其他论文",
+          "en": "Other article"
+        }
+      },
+      "default": "药物研究",
+      "description": "选择对应栏目；研究论文使用报道式摘要，综述、述评与个案使用指示式摘要。",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写省部级及以上项目正式名称和编号；无基金留空。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "按指南填写第一作者姓名、出生年、性别、民族籍贯、职称学位、方向、ORCID、电话及邮箱。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者个人简介、ORCID、电话与邮箱；最多两位。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写《中图法》分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写编辑部确认的文献标志码。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article ID"
+      },
+      "description": "填写编辑部指定的文章编号，未知留空。"
+    },
+    "ethics": {
+      "type": "string",
+      "label": {
+        "zh": "伦理声明",
+        "en": "Ethics"
+      },
+      "description": "如适用，填写真实伦理批准文号及知情同意情况。"
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflicts of interest"
+      },
+      "description": "如实声明全体作者是否存在相关利益冲突。"
+    },
+    "ai_declaration": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用声明",
+        "en": "AI disclosure"
+      },
+      "description": "如使用AIGC，按实际说明使用位置、软件、版本和时间。"
+    },
+    "co_first_author": {
+      "type": "string",
+      "label": {
+        "zh": "共同第一作者",
+        "en": "Co-first authors"
+      },
+      "description": "如适用填写共同第一作者姓名，最多两位。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "编辑部已分配 DOI 时填写。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "co_first_author"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

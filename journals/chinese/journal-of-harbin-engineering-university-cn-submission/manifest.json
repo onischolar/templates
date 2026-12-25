@@ -1,0 +1,106 @@
+{
+  "id": "journal-of-harbin-engineering-university-cn-submission",
+  "name": {
+    "zh": "哈尔滨工程大学学报投稿稿",
+    "en": "Journal of Harbin Engineering University Submission"
+  },
+  "description": {
+    "zh": "适用于《哈尔滨工程大学学报》普通理工科学术研究论文投稿稿。",
+    "en": "General academic research submissions in science and engineering to the Journal of Harbin Engineering University."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "哈尔滨工程大学期刊社及国家科技期刊平台2026年第6期原刊",
+    "url": "https://opaj.napstic.cn/periodicalArticle/0120260701980628"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文题名对应的英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "填写对应论文主题的中图分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标志码",
+        "en": "Document code"
+      },
+      "description": "填写该稿件适用的文献标志码。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金项目全称及括号内编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写姓名、出生年、性别、职称、学位与研究方向。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、职称、学位、研究方向和邮箱。"
+    },
+    "contact_email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱",
+        "en": "Email"
+      },
+      "description": "填写联系作者的电子邮箱。"
+    },
+    "contact_phone": {
+      "type": "string",
+      "label": {
+        "zh": "联系电话",
+        "en": "Telephone"
+      },
+      "description": "填写联系作者的电话号码。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding_bio",
+      "contact_email",
+      "contact_phone"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

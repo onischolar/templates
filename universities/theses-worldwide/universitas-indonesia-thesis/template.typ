@@ -31,7 +31,7 @@
         align(center, counter(page).display("i"))
       }
       if p == 3 or p == 4 {
-        place(right, text(font: latin-sans, size: 10pt, weight: "bold")[Universitas Indonesia])
+        place(right, text(font: ("Arial",) + latin-sans, size: 10pt, weight: "bold")[Universitas Indonesia])
       }
     },
     header-ascent: 50%, footer-descent: 16%,

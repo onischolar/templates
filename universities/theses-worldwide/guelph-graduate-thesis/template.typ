@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve a manuscript heading label when applying the required heading layout.
+  let labelled-heading(old, replacement) = {
+    let tag = old.at("label", default: none)
+    if tag == none { replacement } else { [#replacement#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a==none{d}else{a}}
  let s(k)={let a=slots.at(k,default:[]);if a==none{[]}else{a}}
@@ -16,7 +22,7 @@
  let prog=m("program")
  let yr=m("year")
  let date=(m("month"),yr).filter(z).join(" ")
- let f=latin-sans.slice(0,2)
+ let f=("Arial",) + latin-sans
  let phase=state("guelph-phase",0)
  let chapter=state("guelph-chapter",0)
  let appendix=state("guelph-appendix","")
@@ -240,13 +246,13 @@
    reset()
    sub=(0,0,0,0,0)
    v(17.3pt)
-   head([Chapter #i: #x.body])
+   labelled-heading(x,head([Chapter #i: #x.body]))
   }else if k>1{
    let level=calc.min(k,6)
    sub.at(level - 2)+=1
    for j in range(level - 1,5){sub.at(j)=0}
    let number=((i,)+sub.slice(0,level - 1)).map(str).join(".")
-   head([#number #x.body],level:level)
+   labelled-heading(x,head([#number #x.body],level:level))
   }else{if has(x){first=false};x}
  }
  if has(s("bibliography")){
@@ -261,7 +267,7 @@
    if lev(x)==1{
     if started{groups.push((ttl,acc));acc=[]}else{let p=parts(acc);let k=p.enumerate().filter(((_,v))=>v.func()==(context []).func()).map(v=>v.first()).last(default:none);
 if k!=none{first-anchor=p.at(k);acc=(p.slice(0,k)+p.slice(k+1)).join([])}}
-    ttl=x.body;started=true
+    ttl=x;started=true
    }else{acc+=x}
   }
   if started or has(acc){groups.push((ttl,acc))}
@@ -273,10 +279,10 @@ if k!=none{first-anchor=p.at(k);acc=(p.slice(0,k)+p.slice(k+1)).join([])}}
    reset()
    v(16.4pt)
    let pre=[Appendix #a]
-   let t=if has(g.first()){[#pre: #g.first()]}else{pre}
+   let t=if has(g.first()){[#pre: #g.first().body]}else{pre}
    [#metadata(t)<guelph-appendix>]
-   if j==0{first-anchor};head(t)
-   for x in parts(g.last()){if lev(x)>0{head(x.body,level:calc.max(2,lev(x)))}else{x}}
+   if j==0{first-anchor};if g.first().func()==heading{labelled-heading(g.first(),head(t))}else{head(t)}
+   for x in parts(g.last()){if lev(x)>0{labelled-heading(x,head(x.body,level:calc.max(2,lev(x))))}else{x}}
   }
  }
 }

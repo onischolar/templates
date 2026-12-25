@@ -1,0 +1,84 @@
+{
+  "id": "china-review-monthly-submission",
+  "name": {
+    "zh": "中國評論投稿論文",
+    "en": "China Review Monthly Submission"
+  },
+  "description": {
+    "zh": "適用於中評智庫基金會主辦的《中國評論》月刊學術投稿。",
+    "en": "For academic submissions to China Review Monthly, published by the China Review Think Tank Foundation."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl",
+  "reference": {
+    "label": "中國評論月刊官方2026年10—12月正式刊文全文（刊式）",
+    "url": "https://www.crntt.com/zh-hk/articles/107262859"
+  },
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "填写副标题，不重复破折号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称及批准号。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "通信信息",
+        "en": "Contact information"
+      },
+      "description": "填写通信地址、电话和邮编。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写作者必要的学术简介。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通訊作者",
+        "en": "Corresponding author"
+      },
+      "description": "填寫實際通訊作者姓名。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "notes",
+    "acknowledgements",
+    "figures",
+    "tables"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "contact",
+      "author_bio",
+      "corresponding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -40,8 +45,8 @@
  show heading.where(level:5):set align(left)
  let single(c)={set par(justify:false,leading:1.8pt,spacing:1.8pt,first-line-indent:0pt);c}
  let ctl(c)=block(width:100%,above:0pt,below:0pt,align(center,single(if c=="" {box(height:12pt)}else{c})))
- let head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
- let major(c,listed:true)=head(c,listed:listed)
+ let head(c,listed:true,source:none)=preserve-heading(source,heading(c,level:1,numbering:none,outlined:listed,bookmarked:true))
+ let major(c,listed:true,source:none)=head(c,listed:listed,source:source)
  let pre(c,indent:29.4pt,listed:true)={show heading:set block(below:indent,sticky:true);head(c,listed:listed)}
  let folio(style)=context {
    let p=here().page()
@@ -154,7 +159,7 @@
    for e in nodes{
      if is-top(e){
        if h!=none{groups.push((h,payload));payload=()}
-       h=e.body
+       h=e
      }else{payload.push(e)}
    }
    if h!=none or payload.len()>0{groups.push((h,payload))}
@@ -173,7 +178,7 @@
  }
  for (i,(h,payload)) in parts(s("body")).enumerate(){
    if i>0{flip()}
-   if h!=none{head([CHAPTER #str(i+1): #upper(h)])}
+   if h!=none{head([CHAPTER #str(i+1): #upper(h.body)],source:h)}
    {counter(heading).update((i+1,));show heading.where(level:2):set heading(numbering:"1.1");show heading.where(level:3):set heading(numbering:"1.1.1");show heading.where(level:4):set heading(numbering:"1.1.1.1");numbered(str(i+1),payload.join())}
  }
  if filled("notes"){flip();major([ENDNOTES]);single(value("notes"))}
@@ -186,7 +191,7 @@
      flip()
      let x=numbering("A",i+1)
      let prefix=[APPENDIX #x]
-     major(if h==none {[#prefix: SUPPLEMENTAL MATERIAL]}else{[#prefix: #upper(h)]})
+     major(if h==none {[#prefix: SUPPLEMENTAL MATERIAL]}else{[#prefix: #upper(h.body)]},source:h)
      numbered(x,body.join())
    }
  }

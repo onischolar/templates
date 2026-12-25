@@ -4,6 +4,7 @@
   show: oni-academic-defaults
   show: oni-figures
   let ar=meta.lang_code=="ar"
+  let face(lang)=if lang=="ar"{("DecoType Naskh",)+latin-serif}else{latin-serif}
   let en=meta.lang_code=="en"
   let tr(id,eng,arab)=if ar{arab}else if en{eng}else{id}
   let s(k)=slots.at(k,default:[])
@@ -21,11 +22,11 @@
   let ordinals=("الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر")
   let chapter(n)=if ar{[الباب #if n<=ordinals.len(){ordinals.at(n - 1)}else{str(n)}]}else{[#tr("BAB","CHAPTER","الباب") #numbering("I",n)]}
   let local(lang,body)={
-    set text(font:latin-serif,lang:lang,dir:if lang=="ar"{rtl}else{ltr})
+    set text(font:face(lang),lang:lang,dir:if lang=="ar"{rtl}else{ltr})
     body
   }
   set document(title:meta.title,author:if has(author){(author,)}else{()})
-  set text(font:latin-serif,lang:meta.lang_code,dir:if ar{rtl}else{ltr},size:sz,fill:black,top-edge:1em,bottom-edge:0pt)
+  set text(font:face(meta.lang_code),lang:meta.lang_code,dir:if ar{rtl}else{ltr},size:sz,fill:black,top-edge:1em,bottom-edge:0pt)
   set page(paper:"a4",binding:if ar{right}else{left},margin:(left:45mm,right:30mm,top:30mm,bottom:30mm),numbering:none)
   set par(first-line-indent:(amount:15mm,all:true),leading:lead,spacing:lead,justify:true)
   let linebox(body,size:12pt,weight:"regular",where:center)=block(width:100%,{

@@ -1,0 +1,167 @@
+{
+  "id": "ntu-social-work-review-tw-submission",
+  "name": {
+    "zh": "臺大社會工作學刊投稿論文",
+    "en": "NTU Social Work Review Submission"
+  },
+  "description": {
+    "zh": "適用於《臺大社會工作學刊》繁體中文及英文匿名投稿論文。",
+    "en": "For Traditional Chinese and English anonymous manuscripts submitted to NTU Social Work Review."
+  },
+  "lang": "zh-TW",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/pulipulichen/Zotero-Style-apa-7th-zh-Hant-TW@main/dist/apa-7th-zh_Hant-TW.csl",
+  "reference": {
+    "label": "臺大社會工作學刊2026年3月17日修訂徵稿簡則及撰寫體例（3月18日起適用）",
+    "url": "https://ntusw.ntu.edu.tw/zh_tw/publicatoions_0/publicatoions_01/publicatoions_2"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件階段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "anonymous",
+        "accepted"
+      ],
+      "optionLabels": {
+        "anonymous": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "accepted": {
+          "zh": "錄用定稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "default": "anonymous",
+      "setup": true
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "論文性質",
+        "en": "Article category"
+      },
+      "options": [
+        "unspecified",
+        "research",
+        "review",
+        "note",
+        "book-review"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究論文或論述",
+          "en": "Research article"
+        },
+        "review": {
+          "zh": "研究議題討論",
+          "en": "Review article"
+        },
+        "note": {
+          "zh": "研究紀要",
+          "en": "Research note"
+        },
+        "book-review": {
+          "zh": "書評",
+          "en": "Book review"
+        },
+        "unspecified": {
+          "zh": "未選擇",
+          "en": "Unspecified"
+        }
+      },
+      "default": "unspecified",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副題",
+        "en": "Subtitle"
+      },
+      "description": "填實際副題，不重複冒號。"
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字數統計",
+        "en": "Word count"
+      },
+      "description": "填全文實際字數，含參考書目。"
+    },
+    "title_note": {
+      "type": "string",
+      "label": {
+        "zh": "篇題附註",
+        "en": "Title note"
+      },
+      "description": "填實際篇題附註；匿名稿勿含可辨識身分資料。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author position"
+      },
+      "description": "錄用後填作者單位及職銜。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "錄用後填研究計畫名稱及編號。"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文篇名",
+        "en": "Chinese title"
+      },
+      "description": "英文來稿的繁體中文題名。"
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文來稿填繁體中文關鍵詞，最多五個。"
+    },
+    "order_keys": {
+      "type": "string",
+      "label": {
+        "zh": "書目排序鍵",
+        "en": "Bibliography order keys"
+      },
+      "description": "需要精確中文筆畫排序時，依序填引用鍵。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_bio",
+      "funding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "body",
+    "research-ethics",
+    "notes",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

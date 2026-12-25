@@ -110,7 +110,7 @@
     let seen=false
     for x in items{
       if top(x){if seen{pagebreak(weak:true)};seen=true
-        if appendix{heading([#x.body],numbering:(..ns)=>[附录 #numbering("A.1",..ns.pos())])}else{x}
+        if appendix{{set heading(numbering:(..ns)=>[附录 #numbering("A.1",..ns.pos())]);x}}else{x}
       }else{x}
     }
   }

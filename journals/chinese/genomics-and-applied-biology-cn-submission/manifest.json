@@ -1,0 +1,110 @@
+{
+  "id": "genomics-and-applied-biology-cn-submission",
+  "name": {
+    "zh": "基因组学与应用生物学投稿稿",
+    "en": "Genomics and Applied Biology Submission"
+  },
+  "description": {
+    "zh": "适用于《基因组学与应用生物学》研究论文、综述及教学研究等中文学术论文投稿。",
+    "en": "For research, review and educational manuscripts submitted to Genomics and Applied Biology."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "class": "article",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%9C%B0%E9%9C%87%E5%9C%B0%E8%B4%A8/%E5%9C%B0%E9%9C%87%E5%9C%B0%E8%B4%A8.csl",
+  "reference": {
+    "label": "官网2024-06-12《稿件撰写格式规范》六页PDF、2025-01-07《作者投稿指南》",
+    "url": "https://publishmedia.cbpt.cnki.net/portal/minio/webs/gxnb/media/web/2024/12/23/%E7%A8%BF%E4%BB%B6%E6%92%B0%E5%86%99%E6%A0%BC%E5%BC%8F%E8%A7%84%E8%8C%83.pdf"
+  },
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "选择稿件栏目。",
+      "options": [
+        "research",
+        "review",
+        "education"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "研究论文",
+          "en": "Research Article"
+        },
+        "review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "education": {
+          "zh": "教学教改",
+          "en": "Education"
+        }
+      },
+      "default": "research",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写英文题名，主要词首字母大写。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金正式名称、项目编号。"
+    },
+    "citation_information": {
+      "type": "string",
+      "label": {
+        "zh": "引用格式",
+        "en": "Citation information"
+      },
+      "description": "填写投稿稿件建议引用格式，未填写不显示。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者简介",
+        "en": "Corresponding author biography"
+      },
+      "description": "填写通信作者姓名、职称、研究方向。"
+    },
+    "contributions": {
+      "type": "string",
+      "label": {
+        "zh": "作者贡献",
+        "en": "Author contributions"
+      },
+      "description": "填写每位作者实际研究和撰稿分工。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "citation_information",
+      "corresponding_bio",
+      "contributions"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

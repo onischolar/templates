@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   show:oni-academic-defaults
   let g(k)=meta.at(k,default:"")
   let s(k)=slots.at(k,default:[])
@@ -54,7 +55,7 @@
     })
   }
   let native=slots.bib_entries.filter(e=>e.at("target",default:none)!=none).map(e=>label(e.target))
-  show link:l=>if l.dest in native{l.body}else{l}
+  show link:l=>if not other-style and (l.dest in native) {l.body}else{l}
   let flatten-note(c)={
     if c.func()==footnote{flatten-note(c.body)}
     else if c.func()==[].func(){c.children.map(flatten-note).join()}
@@ -118,7 +119,7 @@
   if has("appendix"){heading(numbering:none)[附录];render-endnotes(s("appendix"))}
   context{
     let notes=query(<adr-endnote>)
-    for e in slots.bib_entries{if e.at("target",default:none)!=none{[#metadata(none)#label(e.target)]}}
+    if not other-style {for e in slots.bib_entries{if e.at("target",default:none)!=none{[#metadata(none)#label(e.target)]}}}
     if notes.len()>0{
       block(width:100%,sticky:true,above:pitch,below:lead,text(font:zh-fangsong,size:10.5pt,weight:"bold")[注释：])
       set text(font:zh-fangsong,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
@@ -129,6 +130,10 @@
         parbreak()
       }
     }
+  }
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.at("bibliography", default: none)
   }
   if g("title_en")!="" or has("abstract-en") or meta.keywords_en_list.len()>0{
     if g("title_en")!=""{full(g("title_en"),font:latin-serif,fs:14pt,weight:"bold",gap:pitch,stick:true)}

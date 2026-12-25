@@ -1,0 +1,80 @@
+{
+  "id": "journal-of-microbiology-cn-submission",
+  "name": {
+    "zh": "微生物学杂志投稿稿",
+    "en": "Journal of Microbiology (China) Submission"
+  },
+  "description": {
+    "zh": "适用于《微生物学杂志》（ISSN 1005-7021）研究报告、专题论述和教学研究投稿。",
+    "en": "Research articles, reviews and education manuscripts submitted to Journal of Microbiology (China, ISSN 1005-7021)."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《微生物学杂志》编辑部官网及投稿须知（公开转载可查）",
+    "url": "https://wswx.cnjournals.com/ch/index.aspx"
+  },
+  "params": {
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写科研项目类型、名称和编号；无基金留空。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写第一作者姓名、性别、职称、学历、研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、通讯地址、邮编、电话及电子邮箱。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写《中图法》分类号。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确定的收稿日期。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

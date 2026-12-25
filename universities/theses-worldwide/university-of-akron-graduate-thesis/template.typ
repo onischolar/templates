@@ -1,6 +1,10 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let keep-label(source,h) = {
+    let tag=if source==none{none}else{source.at("label",default:none)}
+    if tag==none{h}else{[#h#tag]}
+  }
  let m(k,d:"")={let v=meta.at(k,default:d);if v in ("",none){d}else{v}}
  let s(k)=slots.at(k,default:[])
  let has(k)=s(k) not in ([],none)
@@ -40,7 +44,7 @@
  }
  let lines(a,align-to:center,leading:1.8pt)=block(width:100%,above:0pt,below:0pt,breakable:false,align(align-to,flush(a.join(linebreak()),leading:leading)))
  let inst=[The University of Akron]
- let major(c,listed:true)={v(72pt,weak:false);head(c,listed:listed)}
+ let major(c,listed:true,source:none)={v(72pt,weak:false);keep-label(source,head(c,listed:listed))}
  let kind=if phd{"Dissertation"}else{"Thesis"}
  if copy{block(width:100%,height:626pt,above:0pt,below:0pt,align(bottom,lines(([© #year],upper(author),[ALL RIGHTS RESERVED]),leading:15.6pt)));flip()}
  context{
@@ -192,7 +196,7 @@
 
    if h!=none{
 
-     major([CHAPTER #numbering("I",i+1)#linebreak()#upper(h.body)])
+     major([CHAPTER #numbering("I",i+1)#linebreak()#upper(h.body)],source:h)
    }
    c.join()
  }
@@ -208,7 +212,7 @@
      flip()
      let tag=if aps.len()==1{[APPENDIX]}else{[APPENDIX #numbering("A",i+1)]}
 
-     major(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]})
+     major(if h==none{tag}else{[#tag#linebreak()#upper(h.body)]},source:h)
      c.join()
    }
  }

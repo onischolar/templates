@@ -1,0 +1,132 @@
+{
+  "id": "journal-of-electrical-engineering-cn-submission",
+  "name": {
+    "zh": "电气工程学报投稿稿",
+    "en": "Journal of Electrical Engineering Submission"
+  },
+  "description": {
+    "zh": "适用于《电气工程学报》原创学术论文、专题研究与综述投稿稿。",
+    "en": "Research papers, topical articles and reviews for submission to the Journal of Electrical Engineering."
+  },
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "category": "journal",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5/%E5%BA%94%E7%94%A8%E5%8A%9B%E5%AD%A6%E5%AD%A6%E6%8A%A5.csl",
+  "reference": {
+    "label": "官网2020-07-14投稿原模板、2019-12-19写作要求及现行下载中心",
+    "url": "https://www.jgcm.ac.cn/dqgcxb/download-center"
+  },
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "填写与中文含义一致的英文题名。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "description": "填写本稿对应的中图分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写实际资助项目名称及编号。"
+    },
+    "received_date": {
+      "type": "string",
+      "label": {
+        "zh": "初稿日期",
+        "en": "Received date"
+      },
+      "description": "填写编辑部确认的初稿日期。"
+    },
+    "revised_date": {
+      "type": "string",
+      "label": {
+        "zh": "修回日期",
+        "en": "Revised date"
+      },
+      "description": "填写编辑部确认的修回日期。"
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "录用后填写编辑部确认的DOI。"
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "填写编辑部确认的出版卷号。"
+    },
+    "issue": {
+      "type": "string",
+      "label": {
+        "zh": "期号",
+        "en": "Issue"
+      },
+      "description": "填写编辑部确认的出版期号。"
+    },
+    "publication_date": {
+      "type": "string",
+      "label": {
+        "zh": "出版日期",
+        "en": "Publication date"
+      },
+      "description": "填写编辑部确认年月。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biographies"
+      },
+      "description": "按署名顺序写姓名、出生年、学历、职称、研究方向及电子邮箱。"
+    },
+    "corresponding_bio": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写姓名、职务与E-mail等真实通信资料。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "acknowledgements",
+    "bibliography",
+    "author-note"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "received_date",
+      "revised_date",
+      "author_bio",
+      "corresponding_bio"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-note"
+    ]
+  },
+  "class": "article"
+}

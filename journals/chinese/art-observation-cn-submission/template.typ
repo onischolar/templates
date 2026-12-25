@@ -1,6 +1,7 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
   show:oni-academic-defaults
   show:oni-figures.with(layout:p=>{
     let caps=block(width:100%,sticky:p.above,above:if p.above{0pt}else{4pt},below:if p.above{4pt}else{0pt},{
@@ -138,8 +139,12 @@
       }
     }
   }
-  if has(s("bib_manual")){
+  if not other-style and has(s("bib_manual")){
     row([补充文献：],font:zh-strong,bold:true,size:10.5pt,sticky:true)
     render-bib(s("bib_manual"),size:10.5pt,leading:5.25pt,hanging-indent:2em)
+  }
+  if other-style and (slots.bib_entries.len()>0 or slots.at("bib_manual",default:none) not in (none,[],[ ])) {
+    parbreak()
+    slots.at("bibliography", default: none)
   }
 }

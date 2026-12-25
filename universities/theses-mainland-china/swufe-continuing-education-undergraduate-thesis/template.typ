@@ -33,7 +33,7 @@
   set text(font:zh-serif,size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:6pt,justify:true,spacing:6pt)
   let track=if g("study_track") in ("网络教育","成人教育","自学考试"){g("study_track")}else{"成人教育"}
-  if not blind and names.len()>0{
+  if not blind{
     leaf({
       v(8mm);align(center,image("school-logo.jpeg",width:103.49mm))
       v(13mm);centred(track,size:36pt);v(5mm);centred([本科毕业论文（设计）],size:36pt)

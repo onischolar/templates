@@ -15,7 +15,7 @@
   let band(s)=block(width:100%,sticky:true,above:after,below:6pt,strong(s))
   set document(title:meta.title,author:authors.map(who))
   set page(paper:"a4",margin:25.4mm,header:none,footer:none)
-  set text(font:latin-sans,size:12pt,top-edge:11pt,bottom-edge:0pt,lang:"en")
+  set text(font:("Arial",) + latin-sans,size:12pt,top-edge:11pt,bottom-edge:0pt,lang:"en")
   set par(leading:lead,spacing:after,justify:false,first-line-indent:0pt)
   set heading(numbering:"1.1")
   show heading:h=>block(width:100%,sticky:true,above:after,below:lead,text(size:12pt,weight:"bold",[

@@ -1,6 +1,11 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  let preserve-heading(old, new) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { new } else { [#new#tag] }
+  }
+
   let blind=meta.is_blind
   let g(k,d:"")=meta.at(k,default:d)
   let p(k)=if blind{""}else{g(k)}
@@ -164,7 +169,7 @@
       if x.func()==heading and x.depth==1{
         if began and chunk.len()>0{j+=1;app(chunk.join(),numbering("A",j));chunk=()}
         began=true
-        chunk.push(heading(x.body,level:2,numbering:none,outlined:false))
+        chunk.push(preserve-heading(x,heading(x.body,level:2,numbering:none,outlined:false)))
       }else{chunk.push(x)}
     }
     if chunk.len()>0{app(chunk.join(),numbering("A",j+1))}

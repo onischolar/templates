@@ -20,7 +20,7 @@
  let header(t)=row(t,bold:true,above:12pt,below:0pt,sticky:true)
  let fn(k)=if k==image{[Figure]}else{[Table]}
  set document(title:meta.title,author:authors.map(a=>a.name))
- set text(font:latin-sans,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
+ set text(font:("Arial",) + latin-sans,size:12pt,lang:"en",region:"US",top-edge:1em,bottom-edge:0pt)
  set page(paper:"a4",margin:1in,footer-descent:20pt,footer:context{
   align(center,text(size:10pt,counter(page).display("1")))
  })

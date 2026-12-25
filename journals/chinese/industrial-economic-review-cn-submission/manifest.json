@@ -1,0 +1,112 @@
+{
+  "id": "industrial-economic-review-cn-submission",
+  "name": {
+    "zh": "产经评论投稿稿",
+    "en": "Industrial Economic Review Submission"
+  },
+  "description": {
+    "zh": "适用于《产经评论》产业经济研究论文投稿。",
+    "en": "Research manuscripts for Industrial Economic Review."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "《产经评论》官网投稿指南所指投稿体例（现行PDF）",
+    "url": "https://cjpl.jnu.edu.cn/_s296/2018/1130/c9687a267729/page.psp"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中国图书馆分类号。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目名称、批准号与主持人。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "第一作者简介",
+        "en": "First author biography"
+      },
+      "description": "填写出生年月、职称、学位、研究方向和通信地址。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写通信作者姓名、学位、职称、研究方向和邮箱。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document code"
+      },
+      "description": "填写文献标志码，例如 A。"
+    },
+    "article_number": {
+      "type": "string",
+      "label": {
+        "zh": "文章编号",
+        "en": "Article number"
+      },
+      "description": "如编辑部已提供文章编号，填写完整编号。"
+    },
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received"
+      },
+      "description": "填写收稿日期，如 2026-01-01。"
+    },
+    "column_name": {
+      "type": "string",
+      "label": {
+        "zh": "栏目",
+        "en": "Section"
+      },
+      "description": "填写稿件所属栏目。"
+    },
+    "issue": {
+      "type": "string",
+      "label": {
+        "zh": "刊期",
+        "en": "Issue"
+      },
+      "description": "如编辑部指定刊期，填写年份和期次。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

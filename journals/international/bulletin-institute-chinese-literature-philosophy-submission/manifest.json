@@ -1,0 +1,96 @@
+{
+  "id": "bulletin-institute-chinese-literature-philosophy-submission",
+  "name": {
+    "zh": "中國文哲研究集刊投稿",
+    "en": "Bulletin of the Institute of Chinese Literature and Philosophy Submission"
+  },
+  "description": {
+    "zh": "適用於《中國文哲研究集刊》中文學術論文投稿。",
+    "en": "For research articles and reviews submitted to Bulletin of the Institute of Chinese Literature and Philosophy."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "中央研究院現行集刊徵稿須知第6–12條及撰稿格式",
+    "url": "https://www.litphil.sinica.edu.tw/main/posts/2764"
+  },
+  "citationStyle": "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E8%87%BA%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%B8%E5%A0%B1/%E8%87%BA%E5%A4%A7%E4%B8%AD%E6%96%87%E5%AD%B8%E5%A0%B1.csl",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文篇名",
+        "en": "English title"
+      },
+      "description": "填寫英文篇名。",
+      "default": "",
+      "setup": false
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author position"
+      },
+      "description": "填寫服務機構及職稱。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資料",
+        "en": "Contact details"
+      },
+      "description": "填寫通訊地址、電話及電子郵件。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "填寫真實研究資助。",
+      "default": "",
+      "setup": false
+    },
+    "order_keys": {
+      "type": "string",
+      "label": {
+        "zh": "書目排序",
+        "en": "Bibliography order"
+      },
+      "description": "以空格分隔文獻鍵，可依筆畫及日文字母指定順序。",
+      "default": "",
+      "setup": false
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件類型",
+        "en": "Manuscript part"
+      },
+      "description": "匿名主稿與作者資料須分開匯出。",
+      "default": "manuscript",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "author"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名主稿",
+          "en": "Anonymous manuscript"
+        },
+        "author": {
+          "zh": "作者資料",
+          "en": "Author information"
+        }
+      }
+    }
+  }
+}

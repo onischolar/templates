@@ -1,5 +1,6 @@
 #import "/__oni__/prelude.typ": *
 #let oni-template(meta:(:),slots:(:))={
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6/%E5%8E%86%E5%8F%B2%E7%A0%94%E7%A9%B6.csl")
  show:oni-academic-defaults
  let a=if meta.is_blind{()}else{meta.authors}
  let f(k)=meta.at(k,default:none)
@@ -24,7 +25,7 @@
  show footnote.entry:set text(font:main-font,size:9.1pt,top-edge:9.1pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:6.4pt,spacing:6.4pt)
  let tars=slots.bib_entries.map(x=>x.target).filter(p).map(label)
- show link:x=>if x.dest in tars{x.body}else{x}
+ show link:x=>if not other-style and (x.dest in tars) {x.body}else{x}
  set heading(numbering:(..r)=>numbering(number-head.at(calc.min(r.pos().len()-1,3)),r.pos().last()))
  show heading:x=>context{
   let h=if x.level <= 2 and x.numbering!=none{counter(heading).display(x.numbering)+x.body}else{x.body}
@@ -64,6 +65,10 @@
   v(13pt)
   s("body")
   if p(s("appendix")){title([附录],11pt,zh-sans,above:9pt,below:7pt,weight:"bold");s("appendix")}
+  if other-style and slots.bib_entries.len() > 0 {
+    parbreak()
+    slots.bibliography
+  }
  }
  if authorsheet{
   if mode!="author"{pagebreak(weak:true)}

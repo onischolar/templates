@@ -101,6 +101,17 @@
   let root(c)=c.func()==heading and c.at("depth",default:1)==1
   let body=parts(slots.body)
   let end-labels=([结论],[参考文献],[致谢],[个人简历],[附录],[索引])
+  let original-heading(x,body,level:none,numbering:none)={
+    let fields=x.fields()
+    let tag=fields.remove("label",default:none)
+    let old-depth=fields.remove("depth",default:none)
+    let old-body=fields.remove("body")
+    fields.insert("level",if level==none{x.depth}else{level})
+    fields.insert("numbering",numbering)
+    let hd=heading(..fields,body)
+    if tag!=none{[#hd#tag]}else{hd}
+  }
+
   set heading(numbering:(..args)=>{let ns=args.pos();if ns.len()==1{[第#ns.first()章　]}else{numbering("1.1",..ns)}})
   show heading:set text(font:zh-sans,size:12pt,top-edge:12pt)
   show heading:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
@@ -158,7 +169,7 @@
   for c in body {
     if root(c) {
       if count>0 {new()}
-      if c.body in end-labels {marker(title);heading(c.body,numbering:none)}
+      if c.body in end-labels {marker(title);{set heading(numbering:none);c}}
       else {count+=1;reset();marker([第#(count)章　#c.body]);c}
     } else {nums(c,count)}
   }
@@ -170,7 +181,7 @@
     section([附录],{
       let n=0
       for c in parts(s("appendix")){
-        if root(c){if n>0{new()};n+=1;reset();heading(level:2,numbering:none)[附录 #numbering("A",n)　#c.body]}
+        if root(c){if n>0{new()};n+=1;reset();original-heading(c,[附录 #numbering("A",n)　#c.body],level:2)}
         else{nums(c,n,app:true)}
       }
     })

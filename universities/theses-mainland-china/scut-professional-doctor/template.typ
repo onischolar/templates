@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
   let g(k, default: "") = meta.at(k, default: default)
   let blind = meta.is_blind
   let single = not blind and g("single_blind") == true
@@ -232,7 +238,7 @@
       }
     }
   }
-  let body-section(c,b) = {pagebreak(weak:true);tick(c);v(9pt);heading(c,numbering:none);b}
+  let body-section(c,b,old:none) = {pagebreak(weak:true);tick(c);v(9pt);tagged-h(old,heading(c,numbering:none));b}
   let layout(doc, app:false) = {
     let humanity=g("humanities")==true and not app;let items=if doc.func()==[].func(){doc.children}else{(doc,)}
     let lvl1(x)=x.func()==heading and x.at("depth",default:x.at("level",default:1))==1 and x.at("outlined",default:true)
@@ -262,7 +268,7 @@
         let concluding=not app and plain(x.body)=="结论"
         if not concluding {i+=1}
         counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0)
-        body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[])
+        body-section(if concluding {x.body} else if app {[附录 #i　#x.body]} else if humanity {[#numbering("一",i)、#x.body]} else {[第#numbering("一",i)#[]章　#x.body]},[],old:x)
       } else {run.push(x)}
     }
     put(run,calc.max(1,i))

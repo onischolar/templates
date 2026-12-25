@@ -35,7 +35,7 @@
   let tagged(body,size)=text(size:size,top-edge:size,bottom-edge:0pt,body)
   let tabwidth=36pt
   set document(title:meta.title,author:aa.map(nm))
-  set text(font:latin-serif.at(1),size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"en")
+  set text(font:("Garamond",)+latin-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"en")
   set par(justify:true,leading:lead,spacing:lead,first-line-indent:(amount:tabwidth,all:true))
   set page(width:176mm,height:250mm,margin:(left:72pt,right:72pt,top:62pt,bottom:72pt))
   set heading(numbering:none)

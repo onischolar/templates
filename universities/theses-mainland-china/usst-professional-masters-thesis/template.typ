@@ -2,6 +2,12 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
   show: oni-academic-defaults
   let g(k, d: "") = meta.at(k, default: d)
   let blind = meta.is_blind
@@ -195,11 +201,11 @@
     pagebreak(weak:true); title([参考文献])
     render-bib(slots.bibliography,size:12pt,leading:4pt,entry-spacing:7pt,hanging-indent:2em)
   }
-  let app(n, label) = {
+  let app(n, label, old:none) = {
     pagebreak(weak:true)
     let id=numbering("A",n)
     [#metadata(id)<usst-app>]
-    title(if label==[]{[附录 #id]}else{[附录 #id　#label]})
+    tagged-h(old,title(if label==[]{[附录 #id]}else{[附录 #id　#label]}))
   }
   let n=0
   if "appendix" in slots {
@@ -211,7 +217,7 @@
       let intro=if j==none{p}else{p.slice(0,j)+p.slice(j+1)};
       xs=a+(xs.at(k),)+intro+xs.slice(k+1)}
     if not xs.any(levelone){n+=1;app(n,[])}
-    for x in xs { if levelone(x) { n+=1;app(n,x.body) } else { x } }
+    for x in xs { if levelone(x) { n+=1;app(n,x.body,old:x) } else { x } }
   }
   if not blind {
     if "publications" in slots {

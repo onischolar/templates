@@ -1,0 +1,76 @@
+{
+  "id": "current-research-in-chinese-linguistics-submission",
+  "name": {
+    "zh": "中國語文通訊投稿",
+    "en": "Current Research in Chinese Linguistics Submission"
+  },
+  "description": {
+    "zh": "適用於《中國語文通訊》中文語言學論文投稿及錄用稿件。",
+    "en": "For research articles and reviews submitted to Current Research in Chinese Linguistics."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "官方現行投稿指南及2026年第105卷第4期正式原刊",
+    "url": "https://crcl.ojhhk.com/CN/column/column30.shtml"
+  },
+  "citationStyle": "generic-style-rules-for-linguistics",
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文標題",
+        "en": "English title"
+      },
+      "description": "填寫與中文標題對應的英文標題。",
+      "default": "",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "聯絡資料",
+        "en": "Contact details"
+      },
+      "description": "填寫真實作者聯絡地址及電郵。",
+      "default": "",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "填寫實際資助；錄用後具名稿使用。",
+      "default": "",
+      "setup": false
+    },
+    "submission_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件類型",
+        "en": "Manuscript type"
+      },
+      "description": "初投稿請選雙匿名；通過評審後選錄用稿。",
+      "default": "anonymous",
+      "setup": true,
+      "options": [
+        "anonymous",
+        "accepted"
+      ],
+      "optionLabels": {
+        "anonymous": {
+          "zh": "雙匿名稿",
+          "en": "Anonymous submission"
+        },
+        "accepted": {
+          "zh": "錄用稿",
+          "en": "Accepted manuscript"
+        }
+      }
+    }
+  }
+}

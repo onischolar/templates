@@ -1,0 +1,97 @@
+{
+  "id": "guangdong-electric-power-cn-submission",
+  "name": {
+    "zh": "广东电力投稿稿",
+    "en": "Guangdong Electric Power Submission"
+  },
+  "description": {
+    "zh": "适用于《广东电力》电力及能源研究、综述和专题学术投稿。",
+    "en": "Research and review submissions to Guangdong Electric Power."
+  },
+  "category": "journal",
+  "class": "article",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "url": "https://gdsee.cn/html/kanwuchuban/224.html",
+    "label": "主办广东省电机工程学会投稿须知（2019）与编辑部2020修订、2024稿约及2025专题征稿"
+  },
+  "params": {
+    "received": {
+      "type": "string",
+      "label": {
+        "zh": "收稿日期",
+        "en": "Received date"
+      },
+      "description": "编辑部确认后填写，未确认留空。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写项目正式名称及编号。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author biography"
+      },
+      "description": "填写前3位作者、第一作者及通信作者姓名、出生年、学历、职称及研究方向。"
+    },
+    "correspondence": {
+      "type": "string",
+      "label": {
+        "zh": "通信作者",
+        "en": "Corresponding author"
+      },
+      "description": "填写稿件联系人姓名、单位、通信地址、电话及邮编。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "填写中图分类法分类号。"
+    },
+    "funding_profile": {
+      "type": "string",
+      "label": {
+        "zh": "项目简介",
+        "en": "Project overview"
+      },
+      "description": "填写基金或科研项目名称、编号、项目负责人及简要背景。"
+    },
+    "innovation": {
+      "type": "string",
+      "label": {
+        "zh": "创新点",
+        "en": "Innovations"
+      },
+      "description": "简述本文的主要创新和与已有工作的区别。"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "correspondence",
+      "funding_profile"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

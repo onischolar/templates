@@ -1,6 +1,8 @@
 #import "/__oni__/prelude.typ": *
 
 #let oni-template(meta: (:), slots: (:)) = {
+  let other-style = meta.at("style", default: none) not in (none, "", "https://cdn.jsdelivr.net/gh/zotero-chinese/styles@main/src/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89/%E7%BB%BC%E5%90%88%E6%80%A7%E6%9C%9F%E5%88%8A%E6%96%87%E7%8C%AE%E5%BC%95%E8%AF%81%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%EF%BC%88%E6%B3%A8%E9%87%8A%EF%BC%89.csl")
+  let emit-auto = other-style and slots.bib_entries.len()>0
   show footnote.entry: it=>[]
   set footnote.entry(separator:none,clearance:0pt,gap:0pt)
   show: oni-academic-defaults
@@ -99,7 +101,7 @@
   }
   context{
     let items=own-notes(query(footnote))
-    let manual=part("bib_manual")
+    let manual=if emit-auto{[]}else{part("bib_manual")}
     if items.len()>0 or has(manual){
       heading(numbering:none)[【注释】]
       set text(font:zh-serif,size:10.5pt)
@@ -111,4 +113,5 @@
       }
     }
   }
+  if emit-auto{parbreak();slots.at("bibliography",default:none)}
 }

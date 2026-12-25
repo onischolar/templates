@@ -1,0 +1,89 @@
+{
+  "id": "scientific-decision-making-cn-submission",
+  "name": {
+    "zh": "科学决策投稿论文",
+    "en": "Scientific Decision Making Submission"
+  },
+  "description": {
+    "zh": "适用于《科学决策》决策理论、公共政策、经济与产业研究等中文稿件投稿。",
+    "en": "For Chinese research articles submitted to Scientific Decision Making."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "《科学决策》稿件模板及规范要求（2026-10-01）",
+    "url": "https://www.qkkxjc.cn/download-center"
+  },
+  "params": {
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC Number"
+      },
+      "description": "填写文章对应的《中国图书馆分类法》分类号。"
+    },
+    "document_code": {
+      "type": "string",
+      "label": {
+        "zh": "文献标识码",
+        "en": "Document Code"
+      },
+      "description": "填写编辑部要求的标识码，例如A。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "基金项目",
+        "en": "Funding"
+      },
+      "description": "填写基金名称及括号内编号，多个项目以分号分隔。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者简介",
+        "en": "Author Biography"
+      },
+      "description": "逐位填写作者出生年、性别、籍贯、职称及主要研究方向。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者",
+        "en": "Corresponding Author"
+      },
+      "description": "多作者时填写通讯作者姓名。"
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系方式",
+        "en": "Contact Details"
+      },
+      "description": "填写真实通信地址、邮编、电话和邮箱。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "funding",
+      "author_bio",
+      "corresponding",
+      "contact"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "appendix",
+    "bibliography",
+    "acknowledgements"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "physical-education-journal-tw-submission",
+  "name": {
+    "zh": "體育學報投稿論文",
+    "en": "Physical Education Journal Submission"
+  },
+  "description": {
+    "zh": "適用於中華民國體育運動學會《體育學報》繁體中文及英文實證研究與邀約評論稿。",
+    "en": "For Traditional Chinese and English empirical research and invited review submissions to Physical Education Journal."
+  },
+  "lang": "zh-TW",
+  "class": "article",
+  "category": "journal",
+  "requires": "0.18.4",
+  "citationStyle": "https://cdn.jsdelivr.net/gh/pulipulichen/Zotero-Style-apa-7th-zh-Hant-TW@main/dist/apa-7th-zh_Hant-TW.csl",
+  "reference": {
+    "label": "體育學報2024年6月26日修訂投稿須知及學會2022年實施APA7圖表格式",
+    "url": "https://www.rocnspe.org.tw/info1.php?t=2"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "稿件階段",
+        "en": "Manuscript stage"
+      },
+      "options": [
+        "anonymous",
+        "accepted"
+      ],
+      "optionLabels": {
+        "anonymous": {
+          "zh": "匿名投稿",
+          "en": "Anonymous submission"
+        },
+        "accepted": {
+          "zh": "錄用定稿",
+          "en": "Accepted manuscript"
+        }
+      },
+      "default": "anonymous",
+      "setup": true,
+      "description": "初稿全篇匿名並有行號；錄用稿顯示作者資料。"
+    },
+    "author_bio": {
+      "type": "string",
+      "label": {
+        "zh": "作者職稱",
+        "en": "Author position"
+      },
+      "description": "錄用後填作者單位及職銜。"
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "資助項目",
+        "en": "Funding"
+      },
+      "description": "錄用後填研究計畫名稱及編號。"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文篇名",
+        "en": "Chinese title"
+      },
+      "description": "英文來稿的繁體中文題名。"
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文來稿填繁體中文關鍵詞，最多五個。"
+    },
+    "order_keys": {
+      "type": "string",
+      "label": {
+        "zh": "書目排序鍵",
+        "en": "Bibliography order keys"
+      },
+      "description": "依中文姓氏筆劃與外文姓氏字母填引用鍵；作者英譯實填。"
+    },
+    "corresponding": {
+      "type": "string",
+      "label": {
+        "zh": "通訊作者",
+        "en": "Corresponding author"
+      },
+      "description": "錄用稿填通訊作者姓名。"
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "欄外標題",
+        "en": "Running title"
+      },
+      "description": "填20字內的簡短題名。"
+    },
+    "ethics_approval": {
+      "type": "string",
+      "label": {
+        "zh": "倫理審查",
+        "en": "Ethics approval"
+      },
+      "description": "填經核准的倫理審查機構與編號。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "contact",
+      "funding",
+      "author_bio",
+      "corresponding"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "body",
+    "appendix",
+    "bibliography",
+    "figures",
+    "tables",
+    "notes",
+    "ai-disclosure",
+    "acknowledgements"
+  ]
+}

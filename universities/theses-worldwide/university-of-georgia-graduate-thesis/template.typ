@@ -1,6 +1,12 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:))={
+  // Preserve the manuscript's original semantic heading label when replacing its printed title.
+  let tagged-h(old, hd) = {
+    let tag = if old == none { none } else { old.at("label", default: none) }
+    if tag == none { hd } else { [#hd#tag] }
+  }
+
  show:oni-academic-defaults
  let m(k,d:"")={let a=meta.at(k,default:d);if a==none{d}else{a}}
  let s(k)={let a=slots.at(k,default:[]);if a==none{[]}else{a}}
@@ -28,7 +34,7 @@
  let folio-front=<uga-front>
  let folio-body=<uga-body>
  let topfolio(mark,fmt,first)=context align(right,numbering(fmt,here().page() - locate(mark).page() + first))
- let h(t,listed:true)=align(center,heading(level:1,numbering:none,outlined:listed,t))
+ let h(t,listed:true,old:none)=align(center,tagged-h(old,heading(level:1,numbering:none,outlined:listed,t)))
  let section(t,c,listed:true)={v(54pt);h(t,listed:listed);c;flip()}
  let lines(x)=x.split("\n").map(str.trim).filter(z=>z!="")
  set document(title:title,author:names)
@@ -163,7 +169,7 @@
     let anchor=intro.last(default:none)
     let anchored=anchor!=none and anchor.func()==(context {}).func()
     if anchored{anchor}
-    h(if appendix {[APPENDIX #n: #t.body]}else{[CHAPTER #n #t.body]})
+    h(if appendix {[APPENDIX #n: #t.body]}else{[CHAPTER #n #t.body]},old:t)
     for q in (if anchored{intro.slice(0,-1)}else{intro}){q}
     scoped(n,all.slice(a+1,z))
    }
