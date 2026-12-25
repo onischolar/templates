@@ -55,7 +55,7 @@
  h1([ABSTRACT]);s("abstract");flip()
  if not blind {part([DEDICATION],"dedication");part([ACKNOWLEDGMENTS],"acknowledgements")}
  let ol(target,depth:none,toc:false)={
-  show outline.entry: e=>block(width:100%,above:0pt,below:if toc and e.level==1{13.8pt}else{1.8pt},breakable:false,one(e))
+  show outline.entry: e=>block(width:100%,above:if toc and e.level==1{13.8pt}else{0pt},below:1.8pt,breakable:false,one(e))
   outline(title:none,target:target,depth:depth,indent:24pt)
  }
  h1([TABLE OF CONTENTS],listed:false)
@@ -90,7 +90,7 @@
  let top(c)=c.func()==heading and {let l=c.fields().at("level",default:auto);if l==auto{c.fields().at("depth",default:1)==1}else{l==1}}
  let chapter(n,c,target:none)={
   let words=("ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE","TEN","ELEVEN","TWELVE")
-  block(sticky:true,above:0pt,below:29.4pt,{
+  block(width:100%,sticky:true,above:0pt,below:29.4pt,{
    set par(leading:lead,spacing:lead,first-line-indent:0pt)
    h1([CHAPTER #words.at(n - 1, default:str(n))#linebreak()#upper(c)],target:target)
   })
