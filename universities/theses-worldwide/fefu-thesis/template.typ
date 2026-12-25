@@ -195,10 +195,14 @@
   }
   show heading.where(level:2):h=>align(center,h)
   show heading.where(level:3):h=>align(center,h)
-  let section(title,body,listed:true,newpage:true)={
+  let section(title,body,listed:true,newpage:true,owned-heading:false)={
+    let slot-nodes=if owned-heading{if body.has("children"){body.children}else{(body,)}}else{()}
+    let owned-root=if owned-heading{slot-nodes.position(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))}
+    let remaining-slot=if owned-root==none{body}else{(slot-nodes.slice(0,owned-root)+slot-nodes.slice(owned-root+1)).join()}
+
     if newpage{pagebreak(weak:true)}
-    block(width:100%,sticky:true,heading(numbering:none,outlined:listed,title))
-    body
+    block(width:100%,sticky:true,if owned-root==none{heading(numbering:none,outlined:listed,title)}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}})
+    remaining-slot
   }
   show heading.where(numbering:none):h=>align(center,h)
   let letters="АБВГДЕЖИКЛМНПРСТУФХЦШЩЭЮЯ"
@@ -284,7 +288,7 @@
       s("abstract-cover-verso")
       pagebreak(weak:true)
     }
-    if has(s("introduction")){section([Общая характеристика работы],s("introduction"),listed:false)}
+    if has(s("introduction")){section([Общая характеристика работы],s("introduction"),listed:false,owned-heading:true)}
     section([Основное содержание работы],s("body"),listed:false,newpage:false)
     if has(s("conclusion")){section([Заключение],s("conclusion"),listed:false,newpage:false)}
     if has(s("publications")){section([Список работ, опубликованных по теме диссертации],s("publications"),listed:false,newpage:false)}
@@ -296,7 +300,7 @@
         outline(title:none,depth:3,indent:7pt)
       },listed:false)
     }
-    if has(s("introduction")){section([Введение],s("introduction"))}
+    if has(s("introduction")){section([Введение],s("introduction"),owned-heading:true)}
     if has(s("abbreviations")){section([Термины, определения и сокращения],s("abbreviations"))}
     s("body")
     if has(s("conclusion")){section([Заключение],s("conclusion"))}

@@ -1,0 +1,188 @@
+{
+  "id": "sussex-graduate-thesis",
+  "name": {
+    "zh": "萨塞克斯大学研究学位论文",
+    "en": "University of Sussex Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于萨塞克斯大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Sussex. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Sussex Researcher School, Preparing and submitting your thesis, current 2026–27; Procedures on Research Degrees 2026–27 Appendix 7 §§4.1–4.4",
+    "url": "https://www.sussex.ac.uk/internal/sussex-researcher-school/researcherdev/postgraduate-research-policies/submission"
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the registered degree.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Education",
+        "Doctor of Medicine",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact approved research degree when Other is selected."
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional full subtitle."
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission, e.g. December 2026.",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Actual thesis word count, e.g. 65000.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Select one-and-a-half or double spacing.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "2"
+        }
+      }
+    },
+    "declaration_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签署日期",
+        "en": "Declaration date"
+      },
+      "description": "Date of actual declaration signature."
+    },
+    "submission_type": {
+      "type": "string",
+      "default": "first",
+      "label": {
+        "zh": "提交类型",
+        "en": "Submission type"
+      },
+      "description": "Select initial examination or re-examination.",
+      "options": [
+        "first",
+        "resubmission"
+      ],
+      "optionLabels": {
+        "first": {
+          "zh": "首次送审",
+          "en": "first"
+        },
+        "resubmission": {
+          "zh": "重新送审",
+          "en": "resubmission"
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "default": "thesis",
+      "label": {
+        "zh": "输出内容",
+        "en": "Output"
+      },
+      "description": "Full thesis or independently submitted summary (single-spaced, up to 300 words).",
+      "options": [
+        "thesis",
+        "summary"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "完整论文",
+          "en": "thesis"
+        },
+        "summary": {
+          "zh": "单独摘要",
+          "en": "summary"
+        }
+      }
+    }
+  }
+}

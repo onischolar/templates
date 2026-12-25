@@ -101,9 +101,25 @@
     context align(center+horizon,block(width:100%,text(size:18pt,weight:"bold",[#counter(heading).display("1"). #it.body])))
     next()
   }
-  if "introduction" in slots{part([Introduction générale],{set heading(numbering:none);s("introduction")})}
+  if "introduction" in slots{let intro-content=s("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{
+      next()
+      set heading(numbering:none)
+      intro-content
+    }else{part([Introduction générale],{set heading(numbering:none);s("introduction")})}}
   slots.body
-  if "conclusion" in slots{part([Conclusion générale et perspectives],{set heading(numbering:none);s("conclusion")})}
+  if "conclusion" in slots {
+    let section-content=s("conclusion")
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      next()
+      set heading(numbering:none)
+      section-content
+    } else { part([Conclusion générale et perspectives],{set heading(numbering:none);s("conclusion")}) }
+  }
   if slots.bibliography not in (none,[],[ ]){
     part([Bibliographie],{
       set par(leading:3pt,spacing:14pt,first-line-indent:0pt,justify:false)

@@ -35,7 +35,7 @@
     v(1fr)
     if named {
       let rows=()
-      if author!="" {rows+=(tr([Verfasser/in:],[Author:]),author)}
+      if author not in (none, "") {rows+=(tr([Verfasser/in:],[Author:]),author)}
       if g("student_id")!="" {rows+=(tr([Matrikelnummer:],[Student ID:]),g("student_id"))}
       if g("address")!="" {rows+=(tr([Adresse:],[Address:]),g("address"))}
       if g("email")!="" {rows+=([E-Mail:],g("email"))}

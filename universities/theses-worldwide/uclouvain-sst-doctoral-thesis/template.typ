@@ -153,12 +153,20 @@
       it
     }
   }
-  let mainpart(t,x)={
+  let mainpart(t,x,owned-heading:false)={
     if print{recto()}else{next()}
-    heading(numbering:none,t)
-    x
+    let slot-nodes=if x.has("children"){x.children}else{(x,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,t)
+      x
+    }
   }
-  if "introduction" in slots{mainpart([Introduction],s("introduction"))}
+  if "introduction" in slots{mainpart([Introduction],s("introduction"),owned-heading:true)}
   slots.body
   if "conclusion" in slots{mainpart([Conclusion],s("conclusion"))}
   if slots.bibliography not in (none,[],[ ]){mainpart([Bibliographie],render-bib(slots.bibliography,hanging-indent:1em))}

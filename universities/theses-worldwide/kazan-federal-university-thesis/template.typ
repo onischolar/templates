@@ -136,10 +136,18 @@
   show heading.where(level:2):set align(center)
   show heading.where(level:3):set align(center)
   show outline.entry.where(level:1):it=>if not research and it.element.numbering==mainnum{upper(it)}else{it}
-  let part(title,body,listed:true)={
+  let part(title,body,listed:true,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   let chapter-num(n)={
     let ch=counter(heading).get().first()
@@ -207,7 +215,7 @@
       part(tr([ОГЛАВЛЕНИЕ],[CONTENTS]),outline(title:none,depth:4,indent:12pt),listed:false)
       pagebreak(weak:true)
     }
-    if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"))}
+    if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),owned-heading:true)}
     s("body")
     if has(s("conclusion")){part(tr([Заключение],[Conclusion]),s("conclusion"))}
     if research and has(s("abbreviations")){part(tr([Список сокращений и условных обозначений],[List of abbreviations]),s("abbreviations"))}

@@ -1,0 +1,191 @@
+{
+  "id": "ut-austin-graduate-thesis",
+  "name": {
+    "zh": "得克萨斯大学奥斯汀分校硕博学位论文",
+    "en": "UT Austin Graduate Thesis, Dissertation, Report and Treatise"
+  },
+  "description": {
+    "zh": "适用于得克萨斯大学奥斯汀分校学位论文、硕士报告和博士专著。OniScholar 社区模板。",
+    "en": "For UT Austin graduate theses, dissertations, reports and treatises. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "UT Austin OGPS Format Guidelines for Dissertations, Treatises, Theses and Reports (September 2026); current official Word templates",
+    "url": "https://graduate.utexas.edu/navigating/graduation/digital-submission"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "illustrations",
+    "nomenclature",
+    "introduction",
+    "body",
+    "appendix",
+    "bibliography",
+    "biography"
+  ],
+  "params": {
+    "work_type": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Select the official document type.",
+      "default": "dissertation",
+      "options": [
+        "dissertation",
+        "thesis",
+        "report",
+        "treatise"
+      ],
+      "optionLabels": {
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "report": {
+          "zh": "硕士报告",
+          "en": "Report"
+        },
+        "treatise": {
+          "zh": "博士专著",
+          "en": "Treatise"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the full official degree. For a dual degree, enter both names separated by And.",
+      "default": "",
+      "setup": true
+    },
+    "degree_abbr": {
+      "type": "string",
+      "label": {
+        "zh": "学位缩写",
+        "en": "Degree abbreviation"
+      },
+      "description": "Enter the official abbreviation, e.g., PhD, MA or MSE.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Graduation month"
+      },
+      "description": "Select the official degree award month.",
+      "default": "May",
+      "options": [
+        "May",
+        "August",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "五月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "八月",
+          "en": "August"
+        },
+        "December": {
+          "zh": "十二月",
+          "en": "December"
+        }
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "description": "Enter the year the degree is awarded.",
+      "default": "",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisors"
+      },
+      "description": "One official supervisor or co-supervisor per line; use names only.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "One other committee member per line, without academic titles.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include the optional copyright page before the committee listing.",
+      "default": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double line spacing.",
+      "default": "double",
+      "options": [
+        "double",
+        "onehalf"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 line spacing"
+        }
+      },
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "supervisors",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

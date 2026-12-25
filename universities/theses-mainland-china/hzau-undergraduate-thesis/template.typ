@@ -98,7 +98,8 @@
     else if y==""{[华中农业大学学士学位论文]}else{[华中农业大学#y 届学士学位论文]}
     layout(size=>{
       let row=text(h,font:face,size:edge-size)
-      let fit=calc.min(1,size.width/measure(row,width:1000pt).width)
+      let width=measure(row,width:1000pt).width
+      let fit=if width==0pt{1}else{calc.min(1,size.width/width)}
       align(center,scale(x:fit*100%,reflow:true,row))
     })
   }

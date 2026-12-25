@@ -1,0 +1,142 @@
+{
+  "id": "marsden-fund-research-proposal",
+  "name": {
+    "zh": "新西兰 Marsden Fund 研究计划书",
+    "en": "Marsden Fund Research Proposal"
+  },
+  "description": {
+    "zh": "适用于新西兰 Marsden Fund 2026 Fast-Start 和 Standard 的 EOI 与完整研究计划草稿。",
+    "en": "EOI and full research proposal drafts for New Zealand Marsden Fund 2026 Fast-Start and Standard."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-NZ",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "2026 EOI Guidelines v1.3 pp.14–15,23–25; 2026 Full Proposal Guidelines v2.2 pp.4–5,11–13; official template page",
+    "url": "https://www.royalsociety.org.nz/what-we-do/funds-and-opportunities/marsden/marsden-fund-application-process/submitting-a-proposal/application-templates"
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "overall-aim",
+    "proposed-research",
+    "vision-matauranga",
+    "benefit",
+    "body",
+    "bibliography",
+    "roles-resources",
+    "timetable",
+    "ethical-obligations"
+  ],
+  "params": {
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "申报阶段",
+        "en": "Proposal stage"
+      },
+      "default": "eoi",
+      "description": "EOI abstract 1 page, benefit 1, references 3; Full research 5 (6 with Vision Mātauranga), benefit 1, references 4.",
+      "options": [
+        "eoi",
+        "full"
+      ],
+      "optionLabels": {
+        "eoi": {
+          "zh": "意向申请",
+          "en": "Expression of Interest"
+        },
+        "full": {
+          "zh": "完整申请",
+          "en": "Full Proposal"
+        }
+      },
+      "setup": true
+    },
+    "part": {
+      "type": "string",
+      "label": {
+        "zh": "文档用途",
+        "en": "Document part"
+      },
+      "default": "research",
+      "description": "Research EOI 3a–c or Full 3a–f. Use manual bibliography to bold applicant names; auto APA lists all authors up to 12.",
+      "options": [
+        "research",
+        "roles",
+        "translation"
+      ],
+      "optionLabels": {
+        "research": {
+          "zh": "主体研究模板",
+          "en": "Main research"
+        },
+        "roles": {
+          "zh": "团队与资源",
+          "en": "Roles/resources"
+        },
+        "translation": {
+          "zh": "补充英译",
+          "en": "Supplementary translation"
+        }
+      },
+      "setup": true
+    },
+    "draft_title": {
+      "type": "string",
+      "label": {
+        "zh": "草稿题名",
+        "en": "Draft title"
+      },
+      "default": "no",
+      "description": "The project title is entered separately in the portal. Show it only for internal draft review.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit title"
+        },
+        "yes": {
+          "zh": "显示题名",
+          "en": "Show title"
+        }
+      },
+      "setup": false
+    },
+    "vision": {
+      "type": "string",
+      "label": {
+        "zh": "毛利知识主题",
+        "en": "Vision Mātauranga"
+      },
+      "default": "no",
+      "description": "Select applicable only if one or more themes were identified. Full 3a–d may then total six pages.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        },
+        "yes": {
+          "zh": "适用",
+          "en": "Applicable"
+        }
+      },
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  }
+}

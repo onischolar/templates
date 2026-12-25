@@ -122,11 +122,23 @@
     else{numbering("1.",p.last())}
   }
   if "introduction" in slots{
-    sec([引　言],{
+    let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled {
+      new()
       set heading(numbering:intro-number,outlined:false)
       show heading.where(level:2):it=>block(inset:(left:2em),above:6pt,below:6pt,sticky:true,it)
-      slots.introduction
-    })
+      for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{set heading(numbering:none,outlined:true);item}}else{item}
+      }
+    }else{
+      sec([引　言],{
+        set heading(numbering:intro-number,outlined:false)
+        show heading.where(level:2):it=>block(inset:(left:2em),above:6pt,below:6pt,sticky:true,it)
+        intro-content
+      })
+    }
     counter(heading).update(0)
   }
   let chapter-just-started=false

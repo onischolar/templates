@@ -114,7 +114,15 @@
   }
   let start(c)={pb();heading(c,numbering:none)}
   numbered(s("body"))
-  if has("conclusion"){start([结论]);s("conclusion")}
+  if has("conclusion"){let section-content=s("conclusion")
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      pb();
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+      }
+    } else { start([结论]);s("conclusion") }}
   if has("bibliography") and s("bibliography") not in (none,[]){
     start([参考文献]);render-bib(s("bibliography"),size:12pt,leading:3pt,entry-spacing:3pt)
   }

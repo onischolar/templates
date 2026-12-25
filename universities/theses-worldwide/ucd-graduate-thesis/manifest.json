@@ -1,0 +1,297 @@
+{
+  "id": "ucd-graduate-thesis",
+  "name": {
+    "zh": "都柏林大学学院硕博学位论文",
+    "en": "University College Dublin Graduate Research Thesis"
+  },
+  "description": {
+    "zh": "适用于爱尔兰都柏林大学学院研究型硕士及博士学位论文，包括论文汇编。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses, including collection-of-papers format, at University College Dublin. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UCD Guidelines for Preparation, Submission, Examination and Dissemination of Research Degree Theses, March 2025, §§2.2–2.3, Appendices 1–2",
+    "url": "https://www.ucd.ie/graduatestudies/t4media/Guidelines_Preparation_Submission_Examination_Dissemination_Research_Degree_Theses_March2025.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "declaration",
+    "collaboration",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "glossary",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your registered degree title. For Other degree, enter exact degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Master of Education",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year of examination submission, or resubmission if applicable.",
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "default": "11",
+      "setup": true,
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose at least 11 pt; the university recommends a sans-serif family.",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title for Other degree."
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "研究学院",
+        "en": "School"
+      },
+      "description": "Exact UCD School(s) where the research was carried out."
+    },
+    "degree_level": {
+      "type": "string",
+      "default": "doctoral",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "description": "Used for Other degree only; selects Thesis or Dissertation title-page wording.",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "student_number": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "学号",
+        "en": "Student number"
+      },
+      "description": "Your UCD student number."
+    },
+    "head_of_school": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "院长",
+        "en": "Head of School"
+      },
+      "description": "Full name and title of the Head(s) of School(s)."
+    },
+    "supervisors": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "指导教师",
+        "en": "Principal supervisor(s)"
+      },
+      "description": "Full name and title of principal supervisor and any co-supervisors."
+    },
+    "author_qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已有学位",
+        "en": "Prior qualifications"
+      },
+      "description": "Optional qualifications following your name, e.g., BSc, MSc."
+    },
+    "fulfilment": {
+      "type": "string",
+      "default": "fulfilment",
+      "label": {
+        "zh": "学位完成方式",
+        "en": "Fulfilment"
+      },
+      "description": "Select the wording appropriate to your research degree or professional doctorate.",
+      "options": [
+        "fulfilment",
+        "partial fulfilment"
+      ],
+      "optionLabels": {
+        "fulfilment": {
+          "zh": "全部完成",
+          "en": "Fulfilment"
+        },
+        "partial fulfilment": {
+          "zh": "部分完成",
+          "en": "Partial fulfilment"
+        }
+      }
+    },
+    "authorship_confirmed": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "作者声明",
+        "en": "Original authorship"
+      },
+      "description": "Confirm only if the required certification is personally true, or enter your approved text in the Declaration slot.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不自动声明",
+          "en": "Not confirmed"
+        },
+        "yes": {
+          "zh": "本人确认",
+          "en": "Confirm"
+        }
+      }
+    },
+    "cover_logo": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "封面校徽",
+        "en": "Cover mark"
+      },
+      "description": "If your School uses the UCD mark, add an authorized image in Cover logo. It is not supplied.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Yes"
+        }
+      }
+    },
+    "outer_cover": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "装订外封",
+        "en": "Hardbound cover"
+      },
+      "description": "Optional additional printable binding cover for final hardbound copy, not part of digital thesis pagination.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Yes"
+        }
+      }
+    },
+    "award_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "授予年份",
+        "en": "Award year"
+      },
+      "description": "Year the degree is approved by ACCE, for the hardbound cover only."
+    }
+  }
+}

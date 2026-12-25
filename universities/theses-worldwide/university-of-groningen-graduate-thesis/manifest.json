@@ -1,0 +1,211 @@
+{
+  "id": "university-of-groningen-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "nl-NL",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "格罗宁根大学博士论文",
+    "en": "University of Groningen Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于格罗宁根大学博士论文，包括荷兰语、英语及双博士、联合博士类型。OniScholar 社区模板。",
+    "en": "Dutch or English doctoral thesis at the University of Groningen, including double and joint doctorates. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Instructions for PhD candidates, version 4.0 October 2026; Doctoral Degree Regulations March 2026 Appendix 7",
+    "url": "https://www.rug.nl/education/phd-programmes/promotieregeling/thesis-instructions-for-phd-candidates.pdf"
+  },
+  "params": {
+    "degree_mode": {
+      "type": "string",
+      "label": {
+        "zh": "博士类型",
+        "en": "Doctorate type"
+      },
+      "description": "Select the award type approved by the doctoral office.",
+      "setup": true,
+      "default": "single",
+      "options": [
+        "single",
+        "double",
+        "joint"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "普通博士",
+          "en": "Single doctorate"
+        },
+        "double": {
+          "zh": "双博士",
+          "en": "Double doctorate"
+        },
+        "joint": {
+          "zh": "联合博士",
+          "en": "Joint doctorate"
+        }
+      }
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张尺寸",
+        "en": "Page size"
+      },
+      "description": "October 2026 instructions recommend 170 × 240 mm; other sizes permitted.",
+      "setup": true,
+      "default": "book",
+      "options": [
+        "book",
+        "a4"
+      ],
+      "optionLabels": {
+        "book": {
+          "zh": "成书尺寸",
+          "en": "170 × 240 mm"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      }
+    },
+    "rector": {
+      "type": "string",
+      "label": {
+        "zh": "校长",
+        "en": "Rector magnificus"
+      },
+      "description": "Enter full academic titles and name confirmed by the doctoral office.",
+      "setup": true
+    },
+    "defence": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期及时间",
+        "en": "Defence date and time"
+      },
+      "description": "Enter the complete approved date and time, including the weekday.",
+      "setup": true
+    },
+    "birthdate": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期",
+        "en": "Birth date"
+      },
+      "description": "Use date in full as approved; omit in electronic version only with Dean approval.",
+      "setup": true
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Birthplace"
+      },
+      "description": "Use place and country if needed in the approved title page.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter titles, initials and surnames, one per semicolon.",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合指导教师",
+        "en": "Co-supervisors"
+      },
+      "description": "Enter titles, initials and surnames, one per semicolon.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员会",
+        "en": "Assessment committee"
+      },
+      "description": "Enter academic titles, initials and surnames separated by semicolons.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合院校",
+        "en": "Partner university"
+      },
+      "description": "Enter approved partner university; add its approved logo in partner-logo.",
+      "setup": false
+    },
+    "partner_representative": {
+      "type": "string",
+      "label": {
+        "zh": "对方负责人",
+        "en": "Partner authority"
+      },
+      "description": "Enter title and name of the approved president, dean or other authority.",
+      "setup": false
+    },
+    "partner_board": {
+      "type": "string",
+      "label": {
+        "zh": "对方决议机构",
+        "en": "Partner decision body"
+      },
+      "description": "Enter the body named in the approved double-doctorate title page.",
+      "setup": false
+    },
+    "copyright_holder": {
+      "type": "string",
+      "label": {
+        "zh": "著作权人",
+        "en": "Copyright holder"
+      },
+      "description": "Enter the thesis copyright holder for the colophon.",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年",
+        "en": "Publication year"
+      },
+      "description": "Enter the year of the doctoral promotion.",
+      "setup": false
+    },
+    "publisher": {
+      "type": "string",
+      "label": {
+        "zh": "出版单位",
+        "en": "Publisher"
+      },
+      "description": "Enter the publisher if different from University of Groningen.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "partner-logo",
+    "colophon",
+    "dedication",
+    "preface",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "summary-nl",
+    "summary-en",
+    "additional-summary",
+    "lay-summary",
+    "acknowledgements",
+    "ai-use",
+    "vita",
+    "publications",
+    "index"
+  ]
+}

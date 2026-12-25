@@ -1,0 +1,140 @@
+{
+  "id": "lse-graduate-thesis",
+  "name": {
+    "zh": "伦敦政治经济学院研究学位论文",
+    "en": "London School of Economics and Political Science Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于伦敦政治经济学院研究型硕士（MPhil）及博士学位论文。OniScholar 社区模板。",
+    "en": "MPhil and PhD research theses at the London School of Economics and Political Science. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "LSE PhD Academy, Formatting and binding your thesis v1.2 (September 2024; linked current A-Z guidance); Template for the Front Pages of Thesis (September 2024)",
+    "url": "https://info.lse.ac.uk/current-students/phd-academy/assets/documents/Formatting-and-binding-your-thesis-v1.2.pdf"
+  },
+  "slotOrder": [
+    "coauthored_work",
+    "previous_work",
+    "editorial_help",
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "accompanying_material",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Your official department, e.g. Department of Economics.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Submission month and year.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "2倍",
+          "en": "Double"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Final word count excluding abstract, acknowledgements and contents."
+    },
+    "certification": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "原创认证",
+        "en": "Certification"
+      },
+      "options": [
+        "unset",
+        "confirm"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "confirm": {
+          "zh": "本人确认",
+          "en": "I confirm"
+        }
+      },
+      "description": "Confirm only if the LSE authorship, copyright and third-party rights declarations are accurate."
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "coauthored_work",
+      "previous_work",
+      "editorial_help",
+      "acknowledgements"
+    ]
+  }
+}

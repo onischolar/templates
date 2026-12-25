@@ -108,7 +108,7 @@
  }))))
  context {
   let rows=(
-   (51.6pt,[by]),(27.6pt,if author=="" {box(height:12pt)}else{author}),
+   (51.6pt,[by]),(27.6pt,if author in (none, "") {box(height:12pt)}else{author}),
    (96.6pt,[A #doc submitted in partial fulfillment\ of the requirements for the degree]),
    (27.6pt,[of]),(27.6pt,degree),(27.6pt,[in]),(27.6pt,g("program")),
    (55.2pt,[MONTANA STATE UNIVERSITY\ Bozeman, Montana]),(55.2pt,g("acceptance_month")),
@@ -125,7 +125,7 @@
  v(13.8pt)
  centered([by])
  v(15.6pt)
- if author=="" {centered(box(height:12pt))}else{centered(author)}
+ if author in (none, "") {centered(box(height:12pt))}else{centered(author)}
  v(15.6pt)
  centered(if named{g("copyright_year")}else{""})
  v(15.6pt)

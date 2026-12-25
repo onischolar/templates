@@ -145,10 +145,18 @@
   show heading.where(level:1):set text(size:16pt)
   show heading.where(level:1):set align(center)
   show heading.where(level:1):set block(above:0pt,below:lead+12pt)
-  let section(title,body,listed:true,newpage:true)={
+  let section(title,body,listed:true,newpage:true,owned-heading:false)={
     if newpage{pagebreak(weak:true)}
-    heading(level:1,numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(level:1,numbering:none,outlined:listed,title)
+      body
+    }
   }
   {
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
@@ -160,7 +168,7 @@
   if has(s("abstract-en")) and not en{
     section("Abstract",{set text(lang:"en");s("abstract-en")},listed:false)
   }
-  if has(s("introduction")){section(tr("Wstęp","Introduction"),s("introduction"))}
+  if has(s("introduction")){section(tr("Wstęp","Introduction"),s("introduction"),owned-heading:true)}
   show: oni-figures.with(layout:q=>{
     q.captions
     q.body

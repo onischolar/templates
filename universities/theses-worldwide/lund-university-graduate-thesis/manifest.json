@@ -1,0 +1,313 @@
+{
+  "id": "lund-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "sv-SE",
+  "requires": "0.18.4",
+  "citationStyle": "chicago-author-date",
+  "name": {
+    "zh": "隆德大学博士论文",
+    "en": "Lund University Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于隆德大学博士论文（瑞典语与英语）的专著和论文汇编，支持G5、E5及A4版式。OniScholar 社区模板。",
+    "en": "Doctoral dissertation for Lund University, including Swedish and English monographs and compilation theses in G5, E5, and A4. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Media-Tryck doctoral thesis Word templates, 28 August 2026",
+    "url": "https://www.mediatryck.lu.se/en/sites/mediatryck.lu.se.en/files/2026-08/Thesis-templates-260828.zip"
+  },
+  "params": {
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Choose the book size from the official Media-Tryck templates.",
+      "setup": true,
+      "default": "g5",
+      "options": [
+        "g5",
+        "e5",
+        "a4"
+      ],
+      "optionLabels": {
+        "g5": {
+          "zh": "G5 169×239毫米",
+          "en": "G5 169 × 239 mm"
+        },
+        "e5": {
+          "zh": "E5 155×220毫米",
+          "en": "E5 155 × 220 mm"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      }
+    },
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis format"
+      },
+      "description": "Select monograph or compilation; list the individual papers for a compilation thesis.",
+      "setup": true,
+      "default": "compilation",
+      "options": [
+        "compilation",
+        "monograph"
+      ],
+      "optionLabels": {
+        "compilation": {
+          "zh": "论文汇编",
+          "en": "Compilation thesis"
+        },
+        "monograph": {
+          "zh": "专著",
+          "en": "Monograph"
+        }
+      }
+    },
+    "numbering": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Chapter numbering"
+      },
+      "description": "The official Word template starts unnumbered; choose numbered for disciplines requiring it.",
+      "setup": true,
+      "default": "unnumbered",
+      "options": [
+        "unnumbered",
+        "numbered"
+      ],
+      "optionLabels": {
+        "unnumbered": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        }
+      }
+    },
+    "half_title": {
+      "type": "string",
+      "label": {
+        "zh": "简题页",
+        "en": "Half-title page"
+      },
+      "description": "Include the optional half-title and blank verso before the defence title page.",
+      "setup": false,
+      "default": "off",
+      "options": [
+        "off",
+        "on"
+      ],
+      "optionLabels": {
+        "off": {
+          "zh": "省略",
+          "en": "Omit"
+        },
+        "on": {
+          "zh": "保留",
+          "en": "Include"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the English doctoral degree, e.g., Doctor of Philosophy (PhD).",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official English faculty name.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the institution or department as on the publication page.",
+      "setup": true
+    },
+    "defence": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间",
+        "en": "Defence date and time"
+      },
+      "description": "Enter public defence time and date in English, e.g., 22 May 2026 at 10.00.",
+      "setup": true
+    },
+    "venue": {
+      "type": "string",
+      "label": {
+        "zh": "答辩地点",
+        "en": "Defence venue"
+      },
+      "description": "Enter hall, department and address.",
+      "setup": true
+    },
+    "opponent": {
+      "type": "string",
+      "label": {
+        "zh": "答辩评审人",
+        "en": "Faculty opponent"
+      },
+      "description": "Enter opponent’s title, full name and university if required.",
+      "setup": true
+    },
+    "issue_date": {
+      "type": "string",
+      "label": {
+        "zh": "出版日期",
+        "en": "Date of issue"
+      },
+      "description": "Enter actual issue date for document data sheet.",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助机构",
+        "en": "Sponsoring organisation"
+      },
+      "description": "Enter name of any sponsoring institution, if applicable.",
+      "setup": false
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "description": "Enter assigned print and electronic ISBNs, separated by semicolons.",
+      "setup": false
+    },
+    "issn": {
+      "type": "string",
+      "label": {
+        "zh": "ISSN及系列",
+        "en": "ISSN and series"
+      },
+      "description": "Enter assigned ISSN and series title if applicable.",
+      "setup": false
+    },
+    "publication_year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年",
+        "en": "Publication year"
+      },
+      "description": "Enter year on the publication page.",
+      "setup": false
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权说明",
+        "en": "Copyright"
+      },
+      "description": "Enter exact copyright or licence statements, separated by semicolons.",
+      "setup": false
+    },
+    "cover_credit": {
+      "type": "string",
+      "label": {
+        "zh": "封面图署名",
+        "en": "Cover credit"
+      },
+      "description": "Enter name/licence of cover art, if applicable. Use authorised university-logo image slot, with alt text.",
+      "setup": false
+    },
+    "data_details": {
+      "type": "string",
+      "label": {
+        "zh": "附加书目",
+        "en": "Additional bibliographical data"
+      },
+      "description": "Enter supplementary bibliographical information required for the document data sheet.",
+      "setup": false
+    },
+    "signature_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Enter approved date only; unsigned electronic manuscript does not contain a copied signature.",
+      "setup": false
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "分类及索引",
+        "en": "Classification and index terms"
+      },
+      "description": "Enter any bibliographical classification or index terms.",
+      "setup": false
+    },
+    "recipient_notes": {
+      "type": "string",
+      "label": {
+        "zh": "收件备注",
+        "en": "Recipient notes"
+      },
+      "description": "Enter any required recipient notes.",
+      "setup": false
+    },
+    "price": {
+      "type": "string",
+      "label": {
+        "zh": "价格",
+        "en": "Price"
+      },
+      "description": "Enter the assigned price, if applicable.",
+      "setup": false
+    },
+    "security": {
+      "type": "string",
+      "label": {
+        "zh": "安全分类",
+        "en": "Security classification"
+      },
+      "description": "Enter the approved classification, if applicable.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "university-logo",
+    "abstract",
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "summary-en",
+    "summary-sv",
+    "popular-summary",
+    "abbreviations",
+    "papers",
+    "contributions",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita",
+    "publications"
+  ]
+}

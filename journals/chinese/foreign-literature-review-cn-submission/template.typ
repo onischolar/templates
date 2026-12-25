@@ -24,7 +24,7 @@
   set heading(numbering:(..vs)=>{
     let ns=vs.pos()
     let n=ns.last()
-    if ns.len()==1{numbering("一",if no-first{calc.max(1,n - 1)}else{n})+"、"}
+    if ns.len()==1{numbering("一",n)+"、"}
     else if ns.len()==2{"（"+numbering("一",n)+"）"}
     else if ns.len()==3{str(n)+"."}
     else{"（"+str(n)+"）"}
@@ -108,7 +108,14 @@
   }
   {
     show link:l=>if l.dest in native{l.body}else{l}
-    notes(body)
+    let content-body=body
+    let unnumbered-parent=false
+    for item in content-body.at("children",default:(content-body,)){
+      if item.func()==heading{
+        if item.depth==1{unnumbered-parent=item.body in ([引言],[前言],[绪论],[Introduction],[结论],[结语],[余论],[Conclusion])}
+        if item.depth==1 and unnumbered-parent{{set heading(numbering:none);notes(item)}}else{notes(item)}
+      }else{notes(item)}
+    }
     if named and ok(sl("acknowledgements")){heading(numbering:none)[致谢];notes(sl("acknowledgements"))}
     if ok(sl("appendix")){heading(numbering:none)[附录];notes(sl("appendix"))}
   }

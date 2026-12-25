@@ -36,7 +36,7 @@
   row(flat({set par(leading:15.6pt,spacing:15.6pt);[A #form\ submitted in partial fulfillment\ of the requirements for the degree of\ #m("degree")\ Boise State University]}))
   v(39.6pt);row(date);v(3pt)
   flipped()
-  if not blind and author!="" {
+  if not blind and author not in (none, "") {
     v(1fr);row([© #year]);v(15.6pt);row(author);v(15.6pt);row([ALL RIGHTS RESERVED]);v(20pt)
     flipped()
   }
@@ -50,7 +50,7 @@
       grid(columns:(2in,1fr),column-gutter:0pt,row-gutter:12pt,align:left+top,
         [#if form=="thesis" { [Thesis] } else { [Dissertation] } Title:],title,
         [Date of Final Oral Examination:],if blind {[]}else{m("defense_date") })
-      if ok and not blind and author!="" and chair!="" {
+      if ok and not blind and author not in (none, "") and chair!="" {
         v(13.8pt)
         [The following individuals read and discussed the #form submitted by student #author, and they evaluated the student’s presentation and response to questions during the final oral examination. They found that the student passed the final oral examination.]
       }

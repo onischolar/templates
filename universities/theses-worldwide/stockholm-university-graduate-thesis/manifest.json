@@ -1,0 +1,199 @@
+{
+  "id": "stockholm-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "sv-SE",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "斯德哥尔摩大学学位论文",
+    "en": "Stockholm University Doctoral and Licentiate Thesis"
+  },
+  "description": {
+    "zh": "适用于斯德哥尔摩大学博士及副博士论文（英语、瑞典语），包括专著和论文汇编的生产内稿及审阅稿。OniScholar 社区模板。",
+    "en": "Doctoral and licentiate theses for Stockholm University in Swedish or English, including monographs and compilation theses, as production inserts or review manuscripts. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Stockholm University Library current design and printing guide, 20 November 2026 and linked S5 Word templates",
+    "url": "https://medarbetare.su.se/en/education/doctoral-studies/print-your-dissertation"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Output type"
+      },
+      "description": "Use the production insert for the university’s Production Tool; review draft adds an editable review title page.",
+      "setup": true,
+      "default": "production",
+      "options": [
+        "production",
+        "review"
+      ],
+      "optionLabels": {
+        "production": {
+          "zh": "生产内稿",
+          "en": "Production insert"
+        },
+        "review": {
+          "zh": "审阅稿",
+          "en": "Review draft"
+        }
+      }
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Choose S5 or A4 based on the department’s print requirement.",
+      "setup": true,
+      "default": "s5",
+      "options": [
+        "s5",
+        "a4"
+      ],
+      "optionLabels": {
+        "s5": {
+          "zh": "S5 165×242毫米",
+          "en": "S5 165 × 242 mm"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select according to your degree. The Production Tool generates final official title pages.",
+      "setup": true,
+      "default": "phd",
+      "options": [
+        "phd",
+        "licentiate"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "licentiate": {
+          "zh": "副博士",
+          "en": "Licentiate thesis"
+        }
+      }
+    },
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis format"
+      },
+      "description": "Choose compilation or monograph. Upload published articles through the Production Tool.",
+      "setup": true,
+      "default": "compilation",
+      "options": [
+        "compilation",
+        "monograph"
+      ],
+      "optionLabels": {
+        "compilation": {
+          "zh": "论文汇编",
+          "en": "Compilation"
+        },
+        "monograph": {
+          "zh": "专著",
+          "en": "Monograph"
+        }
+      }
+    },
+    "numbering": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "The official Word template defaults to unnumbered headings, with numbering optional.",
+      "setup": true,
+      "default": "unnumbered",
+      "options": [
+        "unnumbered",
+        "numbered"
+      ],
+      "optionLabels": {
+        "unnumbered": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "numbered": {
+          "zh": "数字编号",
+          "en": "Numbered"
+        }
+      }
+    },
+    "front_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "前置页码",
+        "en": "Front-matter folios"
+      },
+      "description": "Official Word has unprinted front folios; optional Roman preliminary page numbers.",
+      "setup": false,
+      "default": "none",
+      "options": [
+        "none",
+        "roman"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "不印页码",
+          "en": "Unprinted"
+        },
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman numerals"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter your department for the review title page.",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年",
+        "en": "Year"
+      },
+      "description": "Enter the year for the review title page.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "summary-en",
+    "summary-sv",
+    "acknowledgements",
+    "preface",
+    "papers",
+    "contributions",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita",
+    "publications"
+  ]
+}

@@ -25,7 +25,7 @@
   let start(t,b,listed:true)={pb();align(center,heading(t,numbering:none,outlined:listed));b}
   align(center,{
     v(.35fr);block(meta.title)
-    if who!=""{v(.65fr);[by];v(18pt);block(who)}
+    if who not in (none, ""){v(.65fr);[by];v(18pt);block(who)}
     v(1fr)
     [A Thesis Submitted in Partial Fulfillment of the Requirements for the Degree of #degree]
     if g("programme")!=""{parbreak();[in #g("programme")]}
@@ -38,7 +38,7 @@
     start([Abstract],{
       align(center,{
         block(meta.title)
-        if who!=""{block([by #who])}
+        if who not in (none, ""){block([by #who])}
         if g("department")!=""{block(g("department"))}
         block(school)
       })
@@ -60,7 +60,7 @@
     start([Signature Page],if has("signature"){s("signature")}else{
       align(center,{
         block(meta.title)
-        if who!=""{block([by #who])}
+        if who not in (none, ""){block([by #who])}
         v(20pt)
         let supers=if g("supervisors")==""{("Thesis Supervisor",)}else{g("supervisors").split("\n").filter(n=>n!="")}
         for n in supers{line-for(n)}

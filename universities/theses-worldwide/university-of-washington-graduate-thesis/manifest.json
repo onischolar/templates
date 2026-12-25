@@ -1,0 +1,154 @@
+{
+  "id": "university-of-washington-graduate-thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "华盛顿大学硕博学位论文",
+    "en": "University of Washington Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于华盛顿大学硕士论文和博士论文。OniScholar 社区模板。",
+    "en": "For University of Washington theses and dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UW Graduate School current Thesis/Dissertation formatting guidelines, official sample title/copyright/abstract PDFs and linked ProQuest Author Guide (2015-07-31)",
+    "url": "https://grad.uw.edu/current-students/enrollment-through-graduation/thesis-dissertation/"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "introduction",
+    "body",
+    "appendix",
+    "bibliography",
+    "biography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the title-page format for your degree.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Use the exact name from MyGrad, e.g. Doctor of Philosophy or Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "授权专业",
+        "en": "Authorized program"
+      },
+      "description": "Enter the school or department authorized to award your degree, e.g. Education.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "description": "Enter the year the degree is conferred.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Full name only; no professional titles or degree abbreviations.",
+      "default": "",
+      "setup": true
+    },
+    "chair_department": {
+      "type": "string",
+      "label": {
+        "zh": "主席单位",
+        "en": "Chair’s department"
+      },
+      "description": "Enter the department exactly as it should appear in the abstract.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "One member per line, names only. For PhD, list reading committee members only; omit the chair already entered.",
+      "default": "",
+      "setup": true
+    },
+    "cover_order": {
+      "type": "string",
+      "label": {
+        "zh": "封面顺序",
+        "en": "First page order"
+      },
+      "description": "Either the title or copyright page may be first; the abstract is always third.",
+      "default": "title-first",
+      "setup": false,
+      "options": [
+        "title-first",
+        "copyright-first"
+      ],
+      "optionLabels": {
+        "title-first": {
+          "zh": "扉页在前",
+          "en": "Title first"
+        },
+        "copyright-first": {
+          "zh": "版权在前",
+          "en": "Copyright first"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "chair",
+      "chair_department",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "class": "thesis",
+  "requires": "0.18.4"
+}

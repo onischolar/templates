@@ -1,0 +1,56 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+
+#let oni-template(meta:(:),slots:(:))={
+  show: oni-academic-defaults.with(table-align:left)
+  let has(x)=x not in (none,"",[],[ ])
+  let src(k)=slots.at(k,default:[])
+  let present(k)=has(src(k))
+  let seq(c)=if c.has("children"){c.children}else{(c,)}
+  let major(c)=c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1))
+  let refs=meta.at("attachment",default:"description")=="references"
+  let title=meta.at("title",default:"")
+  let bib=present("bibliography") or slots.at("bib_manual",default:none)!=none or slots.at("bib_entries",default:()).len()>0
+  set document(title:title,author:())
+  set page(paper:"us-letter",margin:1in,numbering:none,header:none,footer:none)
+  set text(font:("Times New Roman",)+latin-serif,size:11pt,fill:black,lang:"en",top-edge:1em,bottom-edge:0pt)
+  set par(leading:3pt,spacing:6pt,first-line-indent:0pt,justify:false)
+  set heading(numbering:none)
+  show heading:set text(size:11pt,weight:"bold")
+  show heading:set block(above:14pt,below:6pt,sticky:true)
+  show heading.where(level:2):set text(style:"italic")
+  show link:set text(fill:black)
+  set table(align:left+top)
+  show table.cell:set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
+  set figure(gap:7pt)
+  show figure:set block(above:6pt,below:6pt)
+  show figure.caption:it=>block(width:100%,sticky:it.kind==table,align(left,{
+    set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
+    it
+  }))
+  show footnote.entry:it=>{
+    set text(size:11pt)
+    set par(leading:3pt,first-line-indent:0pt)
+    it
+  }
+  let section(k,c)=if present(k){
+    if not seq(src(k)).any(major){heading(level:1,numbering:none,c)}
+    src(k)
+  }
+  if refs{
+    if bib{
+      heading(level:1,numbering:none)[References Cited]
+      render-bib(src("bibliography"),size:11pt,leading:3pt,entry-spacing:6pt)
+    }else if has(title){strong(title)}
+  }else{
+    if has(title){block(width:100%,sticky:true,below:8pt,strong(title))}
+    if present("abstract"){src("abstract")}
+    if present("introduction"){src("introduction")}
+    if present("body"){src("body")}
+    section("intellectual-merit",[Intellectual Merit])
+    section("broader-impacts",[Broader Impacts])
+    section("prior-support",[Results from Prior NSF Support])
+    if present("conclusion"){src("conclusion")}
+    if present("appendix"){src("appendix")}
+  }
+}

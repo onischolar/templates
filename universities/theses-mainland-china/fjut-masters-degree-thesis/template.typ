@@ -139,12 +139,23 @@
     }
   }
   set math.equation(numbering:i=>[(#chapter-num(i))])
-  if has("introduction"){heading([引言]);s("introduction")}
+  if has("introduction"){let slot-nodes=if s("introduction").has("children"){s("introduction").children}else{(s("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not slot-has-title{heading([引言])};s("introduction")}
   {
     show heading.where(depth:1):it=>{pb();reset();style(it)}
     s("body")
   }
-  if has("conclusion"){pb();heading([结论],numbering:none);s("conclusion")}
+  if has("conclusion"){pb();{
+    let section-content = s("conclusion")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if section-titled {
+      for it in section-nodes {
+        if it.func() == heading and it.depth == 1 { { set heading(numbering:none); it } } else { it }
+      }
+    } else { heading([结论],numbering:none); section-content }
+  }}
   if has("bibliography"){
     heading([参考文献],numbering:none)
     set text(size:10.5pt)

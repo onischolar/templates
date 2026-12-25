@@ -60,11 +60,19 @@
   })
   set text(font:zh-serif+latin-serif,lang:"zh",size:point,top-edge:point,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:gap,spacing:gap,justify:true)
-  let count-head(..nums)=context{
+  let first-primary(node) = {
+    if node.func() == heading and node.at("depth", default: 1) == 1 { node }
+    else if node.has("children") {
+      node.children.map(first-primary).find(x => x != none)
+    }
+    else if node.has("body") { first-primary(node.body) }
+    else { none }
+  }
+  let first-raw-heading = first-primary(slots.at("body", default: []))
+  let intro=first-raw-heading!=none and first-raw-heading.body in ([引言],[前言],[绪论])
+  let count-head(..nums)={
     let ns=nums.pos()
-    let h0=query(heading.where(level:1)).at(0,default:none)
-    let intro=h0!=none and h0.body in ([引言],[前言],[绪论])
-    if not (intro and ns.first()==1){numbering("1.1",ns.first()-if intro{1}else{0},..ns.slice(1))}
+    if not (intro and ns.first()==1){numbering("1.1",ns.first()-if intro{1}else{0},..ns.slice(1))} else { "" }
   }
   set heading(numbering:count-head)
   show heading:it=>context{

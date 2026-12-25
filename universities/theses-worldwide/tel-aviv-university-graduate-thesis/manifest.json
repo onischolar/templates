@@ -1,0 +1,210 @@
+{
+  "id": "tel-aviv-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "he",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "特拉维夫大学博士论文",
+    "en": "Tel Aviv University Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于特拉维夫大学希伯来语或英语博士论文，含双语扉页、摘要及常规、论文集式。OniScholar 社区模板。",
+    "en": "Doctoral dissertations at Tel Aviv University in Hebrew or English, with bilingual title pages and abstracts, regular and article-based formats. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Academic Secretariat PhD Submission Guidelines, June 2026 English and 24 February 2026 Hebrew; official faculty page examples",
+    "url": "https://acad-sec.tau.ac.il/node/1744"
+  },
+  "params": {
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Thesis form"
+      },
+      "description": "Choose regular or approved article collection. Supply permitted article files under papers; accessible source files are needed for PDF/UA.",
+      "setup": true,
+      "options": [
+        "regular",
+        "articles"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "常规论文",
+          "en": "Regular thesis"
+        },
+        "articles": {
+          "zh": "论文集式",
+          "en": "Article-based thesis"
+        }
+      },
+      "default": "regular"
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the spacing required by your faculty: 1.5 or double spacing.",
+      "setup": true,
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "one-half"
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Select the typeface required by your academic unit.",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Times New Roman"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Arial"
+        }
+      },
+      "default": "serif"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter academic unit name. Supply the approved TAU logo in cover-logo with alternative text.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学系",
+        "en": "Department"
+      },
+      "description": "Enter school or department, if applicable.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter supervisor name(s) in the main language.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the date in the main language, e.g. December 2026.",
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语题名",
+        "en": "Other-language title"
+      },
+      "description": "Enter Hebrew title for an English thesis, or English title for a Hebrew thesis.",
+      "setup": true
+    },
+    "author_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语姓名",
+        "en": "Other-language name"
+      },
+      "description": "Enter the full author name in the other cover language.",
+      "setup": true
+    },
+    "faculty_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语学院",
+        "en": "Other-language faculty"
+      },
+      "description": "Enter academic unit name in the other cover language.",
+      "setup": true
+    },
+    "advisor_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语导师",
+        "en": "Other-language supervisor"
+      },
+      "description": "Enter supervisor names in the other cover language.",
+      "setup": true
+    },
+    "department_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语学系",
+        "en": "Other-language department"
+      },
+      "description": "Enter school or department in the other cover language.",
+      "setup": false
+    },
+    "date_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语日期",
+        "en": "Other-language date"
+      },
+      "description": "Enter localized date for the opposite-end cover; if absent, main submission date is used.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "body",
+    "papers",
+    "additional-results",
+    "discussion",
+    "bibliography",
+    "appendix",
+    "summary-other"
+  ],
+  "review": {
+    "privateParams": [
+      "advisor",
+      "advisor_other",
+      "author_other",
+      "date",
+      "date_other"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "cover-logo"
+    ]
+  }
+}

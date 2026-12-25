@@ -1,0 +1,113 @@
+{
+  "id": "jsps-kakenhi-kiban-research-proposal",
+  "name": {
+    "zh": "日本学术振兴会 JSPS 科研费 基盘研究 A/B/C 申请正文",
+    "en": "JSPS KAKENHI Scientific Research A/B/C Proposal"
+  },
+  "description": {
+    "zh": "适用于日本学术振兴会2027年度科研费基盘研究（A、B、C）申请书上传正文，支持日语和英语。",
+    "en": "For the FY2027 JSPS KAKENHI Scientific Research (A/B/C) research proposal attachment, in Japanese or English."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "ja-JP",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JSPS FY2027 Scientific Research (A/B/C), forms S-12/S-13/S-14 and preparation procedures",
+    "url": "https://www.jsps.go.jp/english/e-grants/grants09_kiban.html"
+  },
+  "params": {
+    "scheme": {
+      "type": "string",
+      "label": {
+        "zh": "研究类别",
+        "en": "Research category"
+      },
+      "description": "Select the FY2027 Scientific Research form: A (10 pages), B (9), or C (8).",
+      "default": "C",
+      "setup": true,
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "optionLabels": {
+        "A": {
+          "zh": "A",
+          "en": "A"
+        },
+        "B": {
+          "zh": "B",
+          "en": "B"
+        },
+        "C": {
+          "zh": "C",
+          "en": "C"
+        }
+      }
+    },
+    "previous_category": {
+      "type": "string",
+      "label": {
+        "zh": "在研类别",
+        "en": "Previous category"
+      },
+      "description": "Official research category for the ongoing project, if applying one fiscal year early.",
+      "default": "",
+      "setup": false
+    },
+    "previous_number": {
+      "type": "string",
+      "label": {
+        "zh": "在研编号",
+        "en": "Previous number"
+      },
+      "description": "Grant project number of the ongoing research project.",
+      "default": "",
+      "setup": false
+    },
+    "previous_title": {
+      "type": "string",
+      "label": {
+        "zh": "在研题名",
+        "en": "Previous title"
+      },
+      "description": "Exact title of the ongoing project.",
+      "default": "",
+      "setup": false
+    },
+    "previous_start": {
+      "type": "string",
+      "label": {
+        "zh": "在研起始年",
+        "en": "Previous start year"
+      },
+      "description": "Start fiscal year as written in the original grant record.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "research-capability",
+    "ethics",
+    "previous-results",
+    "previous-reason",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "previous_category",
+      "previous_number",
+      "previous_title",
+      "previous_start"
+    ],
+    "privateSlots": [
+      "previous-results",
+      "previous-reason"
+    ]
+  }
+}

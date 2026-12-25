@@ -1,0 +1,282 @@
+{
+  "id": "auckland-graduate-thesis",
+  "name": {
+    "zh": "奥克兰大学硕博学位论文",
+    "en": "University of Auckland Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于奥克兰大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses at the University of Auckland. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-NZ",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Doctoral Thesis Policy and Procedures, March 2026 §§30–45; current Sub-doctoral research formatting guide; GenAI declaration 16 December 2026",
+    "url": "https://www.auckland.ac.nz/en/about-us/about-the-university/policy-hub/research-innovation/doctoral-study/undertaking-research/doctoral-thesis-policy-procedures.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "preface",
+    "acknowledgements",
+    "abbreviations",
+    "glossary",
+    "contribution",
+    "genai-declaration",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your registered degree title. For Other degree, enter exact degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Master of Education",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Doctoral policy: equivalent to 12 pt Times New Roman or 10 pt Arial. Both are available.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title for Other degree."
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "研究专业",
+        "en": "Subject area"
+      },
+      "description": "Official enrolled subject area, e.g., Education."
+    },
+    "degree_level": {
+      "type": "string",
+      "default": "doctoral",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "description": "Used for Other degree only; selects Thesis or Dissertation title-page wording.",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "copyright_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "完成年份",
+        "en": "Completion year"
+      },
+      "description": "Year of thesis completion, e.g., 2027.",
+      "setup": true
+    },
+    "stage": {
+      "type": "string",
+      "default": "final",
+      "setup": true,
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Submission stage"
+      },
+      "description": "Examination adds the required confidentiality sentence; final deposit removes it.",
+      "options": [
+        "examination",
+        "final"
+      ],
+      "optionLabels": {
+        "examination": {
+          "zh": "送审稿",
+          "en": "Examination"
+        },
+        "final": {
+          "zh": "最终稿",
+          "en": "Final deposit"
+        }
+      }
+    },
+    "forms_mode": {
+      "type": "string",
+      "default": "preview",
+      "label": {
+        "zh": "声明方式",
+        "en": "Official declarations"
+      },
+      "description": "Draft shows your own text. Final: insert signed official forms after front matter and before Chapter 1, adding Roman folios.",
+      "options": [
+        "preview",
+        "external"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "内容预览",
+          "en": "Draft preview"
+        },
+        "external": {
+          "zh": "外插签署原件",
+          "en": "Insert signed originals"
+        }
+      }
+    },
+    "fulfilment": {
+      "type": "string",
+      "default": "fulfilment",
+      "label": {
+        "zh": "学位完成方式",
+        "en": "Fulfilment"
+      },
+      "description": "Select full or partial fulfilment according to your registered degree.",
+      "options": [
+        "fulfilment",
+        "partial fulfilment"
+      ],
+      "optionLabels": {
+        "fulfilment": {
+          "zh": "全部完成",
+          "en": "Fulfilment"
+        },
+        "partial fulfilment": {
+          "zh": "部分完成",
+          "en": "Partial fulfilment"
+        }
+      }
+    },
+    "document_type": {
+      "type": "string",
+      "default": "Thesis",
+      "label": {
+        "zh": "研究文档类型",
+        "en": "Research component"
+      },
+      "description": "Doctoral: Thesis. Masters: exact research component type for the registered qualification.",
+      "options": [
+        "Thesis",
+        "Dissertation",
+        "Research Portfolio",
+        "Research Project"
+      ],
+      "optionLabels": {
+        "Thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "Dissertation": {
+          "zh": "毕业论文",
+          "en": "Dissertation"
+        },
+        "Research Portfolio": {
+          "zh": "研究作品集",
+          "en": "Research Portfolio"
+        },
+        "Research Project": {
+          "zh": "研究项目",
+          "en": "Research Project"
+        }
+      }
+    }
+  }
+}

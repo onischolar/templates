@@ -1,0 +1,49 @@
+{
+  "id": "ukri-funding-service-vision-approach",
+  "class": "article",
+  "category": "report",
+  "lang": "en-GB",
+  "name": {
+    "zh": "英国 UKRI 科研申请 Vision and Approach",
+    "en": "UKRI Funding Service Vision and Approach"
+  },
+  "description": {
+    "zh": "适用于 UKRI Funding Service 要求单独 PDF 的 Vision and Approach 科研申请正文。",
+    "en": "For UKRI Funding Service opportunities requiring a single PDF for the Vision and Approach attachment."
+  },
+  "reference": {
+    "label": "UKRI Funding Service Vision and Approach PDF attachment instructions (current opportunity examples, 2026)",
+    "url": "https://www.ukri.org/opportunity/ukri-enabling-ai-adoption-across-science-and-engineering/"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "vision",
+    "approach",
+    "body",
+    "bibliography",
+    "workplan",
+    "appendix"
+  ],
+  "params": {
+    "workplan_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "工作计划另页",
+        "en": "Workplan on new page"
+      },
+      "description": "Allow an extra workplan page only if the call permits. PDF max 8 MB; name file Funding Service number plus Vision and Approach.",
+      "setup": true,
+      "default": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

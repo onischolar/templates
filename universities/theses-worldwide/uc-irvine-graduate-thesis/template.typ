@@ -229,8 +229,12 @@
         }
       }
       if present("introduction") {
-        section-title([INTRODUCTION])
-        src("introduction")
+        let intro-content=src("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if intro-titled{for it in intro-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+    }}else{section-title([INTRODUCTION]);intro-content}
       }
       if present("body") {
         if present("introduction") { next() }

@@ -1,0 +1,163 @@
+{
+  "id": "jci-journals-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "JCI / JCI Insight 投稿稿",
+    "en": "JCI and JCI Insight Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Clinical Investigation 与 JCI Insight 的英文研究论文、临床研究与公共卫生、研究来信等投稿稿。",
+    "en": "For research, clinical research and public health, research letter and other submissions to Journal of Clinical Investigation and JCI Insight."
+  },
+  "reference": {
+    "label": "JCI and JCI Insight Submission Instructions; revised November 2026 official checklists",
+    "url": "https://www.jci.org/kiosks/submission-revised"
+  },
+  "citationStyle": "the-journal-of-clinical-investigation",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-registration",
+    "abstract-funding",
+    "abstract-conclusions",
+    "graphical-abstract",
+    "body",
+    "sex-as-variable",
+    "statistics",
+    "data-availability",
+    "code-availability",
+    "equal-contribution",
+    "conflict-of-interest",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "ai-disclosure",
+    "ethical-statement",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "params": {
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "description": "Select the journal. Both use the same research format and permit dual-journal submission.",
+      "setup": true,
+      "default": "Journal of Clinical Investigation",
+      "options": [
+        "Journal of Clinical Investigation",
+        "JCI Insight"
+      ],
+      "optionLabels": {
+        "Journal of Clinical Investigation": {
+          "zh": "Journal of Clinical Investigation",
+          "en": "Journal of Clinical Investigation"
+        },
+        "JCI Insight": {
+          "zh": "JCI Insight",
+          "en": "JCI Insight"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Research uses a single paragraph abstract; Clinical Research and Public Health uses a six-part structured abstract.",
+      "setup": true,
+      "default": "Research",
+      "options": [
+        "Research",
+        "Clinical Research and Public Health",
+        "Resource and Technical Advance",
+        "Research Letter",
+        "Letter to the Editor",
+        "Review",
+        "Commentary"
+      ],
+      "optionLabels": {
+        "Research": {
+          "zh": "研究论文",
+          "en": "Research"
+        },
+        "Clinical Research and Public Health": {
+          "zh": "临床研究与公共卫生",
+          "en": "Clinical Research and Public Health"
+        },
+        "Resource and Technical Advance": {
+          "zh": "资源与技术进展",
+          "en": "Resource and Technical Advance"
+        },
+        "Research Letter": {
+          "zh": "研究来信",
+          "en": "Research Letter"
+        },
+        "Letter to the Editor": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        }
+      }
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author complete mailing address.",
+      "setup": false,
+      "default": ""
+    },
+    "total_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter actual main-text word count according to the target journal.",
+      "setup": false,
+      "default": ""
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Figure and table count"
+      },
+      "description": "Enter the actual total number of figures and tables.",
+      "setup": false,
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Corresponding telephone"
+      },
+      "description": "Enter the corresponding author telephone number with country code.",
+      "setup": false,
+      "default": ""
+    }
+  }
+}

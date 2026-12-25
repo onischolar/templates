@@ -1,0 +1,215 @@
+{
+  "id": "ucc-graduate-thesis",
+  "name": {
+    "zh": "科克大学硕博学位论文",
+    "en": "University College Cork Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于科克大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at University College Cork. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IE",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UCC Doctoral Institute Thesis Format, current 2026; Research Thesis Sample Title Page Nov 2025 (official Word)",
+    "url": "https://www.ucc.ie/en/doctoral-institute/currentstudents/thesisformat/"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "Doctor of Philosophy",
+      "description": "Choose your registered degree, or exact title for Other degree.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Philosophy",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "default": "",
+      "description": "Exact degree name for Other degree.",
+      "setup": false
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "已获学位",
+        "en": "Qualifications"
+      },
+      "default": "",
+      "description": "Optional prior qualifications following the candidate name.",
+      "setup": false
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "default": "",
+      "description": "ORCID iD as shown in the official title sample.",
+      "setup": false
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "School/department"
+      },
+      "default": "",
+      "description": "Official School or Department name.",
+      "setup": true
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "院系负责人",
+        "en": "Head of school"
+      },
+      "default": "",
+      "description": "Name and title of the Head where registered.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisory team"
+      },
+      "default": "",
+      "description": "Names of all supervisory team members.",
+      "setup": true
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "default": "",
+      "description": "Year of thesis submission.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "1.5",
+      "description": "12pt body, 4cm left margin, 1.5 or double spacing.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 spacing"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "封面标识",
+        "en": "Cover mark"
+      },
+      "default": "no",
+      "description": "Optional authorised UCC artwork in cover-logo, about 69mm wide as in the official sample.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "自供标识",
+          "en": "Show supplied mark"
+        }
+      },
+      "setup": false
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "default": "",
+      "description": "Enter the date after supplying the required UCC wording and applying your digital signature yourself.",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "qualifications",
+      "orcid",
+      "head",
+      "supervisors",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

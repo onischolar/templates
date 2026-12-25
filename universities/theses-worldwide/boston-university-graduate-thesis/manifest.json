@@ -1,0 +1,235 @@
+{
+  "id": "boston-university-graduate-thesis",
+  "name": {
+    "zh": "波士顿大学硕博学位论文",
+    "en": "Boston University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于采用波士顿大学图书馆通用格式的硕士论文和博士论文。OniScholar 社区模板。",
+    "en": "For Boston University theses and dissertations using the general library format. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Boston University Libraries Guide for Writers of Theses & Dissertations, revised November 19, 2026; General Thesis and Dissertation Word Templates",
+    "url": "https://library.bu.edu/ld.php?content_id=30310050"
+  },
+  "slotOrder": [
+    "epigraph",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "preface",
+    "illustrations",
+    "abbreviations",
+    "glossary",
+    "introduction",
+    "body",
+    "appendix",
+    "journal-abbreviations",
+    "bibliography",
+    "biography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the document type.",
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the full degree, e.g. Doctor of Philosophy or Master of Science. Do not include the discipline.",
+      "default": "",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School or college"
+      },
+      "description": "Use the official school name from the guide, e.g. Graduate School of Arts and Sciences.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Prior degrees"
+      },
+      "description": "Enter one prior degree per line, e.g. B.A., Example University, 2022.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the official degree conferral year, not the defense date.",
+      "default": "",
+      "setup": true
+    },
+    "readers": {
+      "type": "string",
+      "label": {
+        "zh": "审阅人",
+        "en": "Readers"
+      },
+      "description": "One reader per line: full name and degree | academic title | outside university (if any). The first reader is the major professor.",
+      "default": "",
+      "setup": true
+    },
+    "copyright_note": {
+      "type": "string",
+      "label": {
+        "zh": "版权补充",
+        "en": "Copyright note"
+      },
+      "description": "Enter only exception text, e.g. Chapter 2, © 2025 Example Journal.",
+      "default": "",
+      "setup": false
+    },
+    "folio": {
+      "type": "string",
+      "label": {
+        "zh": "正文页码位置",
+        "en": "Body page numbers"
+      },
+      "description": "Preliminary folios are fixed bottom center; select one consistent body position.",
+      "default": "top-center",
+      "options": [
+        "top-center",
+        "top-right",
+        "bottom-center",
+        "bottom-right"
+      ],
+      "optionLabels": {
+        "top-center": {
+          "zh": "页首居中",
+          "en": "Top center"
+        },
+        "top-right": {
+          "zh": "页首靠右",
+          "en": "Top right"
+        },
+        "bottom-center": {
+          "zh": "页底居中",
+          "en": "Bottom center"
+        },
+        "bottom-right": {
+          "zh": "页底靠右",
+          "en": "Bottom right"
+        }
+      },
+      "setup": false
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "description": "Use a standard consistent 12-point face; avoid Calibri.",
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": false
+    },
+    "md_phd_completed": {
+      "type": "string",
+      "label": {
+        "zh": "博士完成年份",
+        "en": "PhD completion year"
+      },
+      "description": "For dual MD/PhD candidates only: enter the year when PhD requirements are completed.",
+      "default": "",
+      "setup": false
+    },
+    "md_phd_expected": {
+      "type": "string",
+      "label": {
+        "zh": "联合学位年份",
+        "en": "Dual degree year"
+      },
+      "description": "For dual MD/PhD candidates only: enter the expected conferral year.",
+      "default": "",
+      "setup": false
+    },
+    "vita_title": {
+      "type": "string",
+      "label": {
+        "zh": "履历标题",
+        "en": "CV heading"
+      },
+      "description": "Select the required final CV or narrative vita heading.",
+      "default": "cv",
+      "options": [
+        "cv",
+        "vita"
+      ],
+      "optionLabels": {
+        "cv": {
+          "zh": "个人简历",
+          "en": "Curriculum Vitae"
+        },
+        "vita": {
+          "zh": "学术履历",
+          "en": "Vita"
+        }
+      },
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "prior_degrees",
+      "readers"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

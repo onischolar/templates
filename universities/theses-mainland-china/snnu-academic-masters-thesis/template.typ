@@ -151,7 +151,15 @@
     x
   }
   let part(h,c)={nxt();heading(h,numbering:none);c}
-  if "conclusion" in slots {part([结论],slots.conclusion)}
+  if "conclusion" in slots {let section-content=slots.conclusion
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      nxt();
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+      }
+    } else { part([结论],slots.conclusion) }}
   if slots.bibliography not in (none,[],[ ]) and "bibliography" in slots {
     part([参考文献],render-bib(slots.bibliography,size:10.5pt,leading:9.5pt,entry-spacing:9.5pt))
   }

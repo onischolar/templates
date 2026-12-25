@@ -1,0 +1,190 @@
+{
+  "id": "aligarh-muslim-university-graduate-thesis",
+  "name": {
+    "zh": "阿里格尔穆斯林大学博士学位论文",
+    "en": "Aligarh Muslim University PhD Thesis"
+  },
+  "description": {
+    "zh": "适用于阿里格尔穆斯林大学博士学位论文。OniScholar 社区模板。",
+    "en": "For doctoral theses at Aligarh Muslim University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Regulations for Ph.D., Chapter XXV(E), §9, current 2026–27 admissions page (2023 document); Maulana Azad Library SOP §5.3",
+    "url": "https://www.amucontrollerexams.com/uploads/files/d91a42364e318c8ccacbe7f5b21b9505.pdf"
+  },
+  "params": {
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Subject"
+      },
+      "description": "Official discipline in which the PhD is awarded, e.g. Commerce.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Registered department, e.g. Department of Commerce.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学部",
+        "en": "Faculty"
+      },
+      "description": "Registered faculty name, e.g. Faculty of Commerce.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full name of supervisor.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_details": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor affiliation"
+      },
+      "description": "Designation and institution.",
+      "default": "",
+      "setup": false
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "First approved co-supervisor, if any.",
+      "default": "",
+      "setup": false
+    },
+    "co_supervisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二联合导师",
+        "en": "Second co-supervisor"
+      },
+      "description": "Second approved co-supervisor, if any.",
+      "default": "",
+      "setup": false
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Chairperson"
+      },
+      "description": "Chairperson of the department or centre.",
+      "default": "",
+      "setup": false
+    },
+    "enrollment": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Enrolment No."
+      },
+      "description": "Actual university enrolment number.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of submission.",
+      "default": "",
+      "setup": true
+    },
+    "sign_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Actual date of candidate’s and supervisor’s declarations.",
+      "default": "",
+      "setup": false
+    },
+    "coursework": {
+      "type": "string",
+      "label": {
+        "zh": "课程证明",
+        "en": "Coursework certificate"
+      },
+      "description": "Select not applicable only where the official coursework requirement does not apply.",
+      "default": "applicable",
+      "setup": false,
+      "options": [
+        "applicable",
+        "exempt"
+      ],
+      "optionLabels": {
+        "applicable": {
+          "zh": "适用",
+          "en": "Applicable"
+        },
+        "exempt": {
+          "zh": "不适用",
+          "en": "Not applicable"
+        }
+      }
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Emblem"
+      },
+      "description": "Optional authorized emblem image in the emblem slot with meaningful alternative text.",
+      "default": "show",
+      "setup": false,
+      "options": [
+        "show",
+        "hide"
+      ],
+      "optionLabels": {
+        "show": {
+          "zh": "显示自备图",
+          "en": "Show supplied image"
+        },
+        "hide": {
+          "zh": "不显示",
+          "en": "Hide"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Official English title for a thesis in another approved language.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

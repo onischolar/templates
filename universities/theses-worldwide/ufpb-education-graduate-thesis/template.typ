@@ -242,9 +242,16 @@
   show table:set text(size:11pt)
   show table.cell:set par(first-line-indent:0pt,leading:1.8pt,justify:false)
   set math.equation(numbering:"(1)",supplement:[Equação])
-  if has("introduction"){heading(level:1)[Introdução];slot("introduction")}
+  if has("introduction"){let slot-nodes=if slot("introduction").has("children"){slot("introduction").children}else{(slot("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not slot-has-title{heading(level:1)[Introdução]};slot("introduction")}
   if has("body"){slot("body")}
-  if has("conclusions"){heading(level:1)[Considerações finais];slot("conclusions")}
+  if has("conclusions"){{
+    let section-content = slot("conclusions")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading(level:1)[Considerações finais] }; section-content
+  }}
   if has("bibliography") or has("bib_manual"){
     heading(level:1,numbering:none)[REFERÊNCIAS]
     if has("bibliography"){render-bib(slot("bibliography"),size:12pt,leading:1.8pt,entry-spacing:13.8pt,hanging-indent:0pt)}

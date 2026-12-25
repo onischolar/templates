@@ -1,0 +1,164 @@
+{
+  "id": "uottawa-graduate-thesis",
+  "name": {
+    "zh": "渥太华大学硕博学位论文",
+    "en": "University of Ottawa Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于渥太华大学研究型硕士及博士的学位论文。OniScholar 社区模板。",
+    "en": "Monograph and article-based master’s and doctoral theses at the University of Ottawa. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-CA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "uO Research Prepare your thesis, updated 25 November 2026, official English and French title page templates; graduate studies Monograph components; regulation C-7",
+    "url": "https://uottawa.libguides.com/uoresearch/prepare"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "legend",
+    "abstract",
+    "abstract-fr",
+    "preface",
+    "acknowledgements",
+    "qualifications",
+    "committee",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "doctoral",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select degree level. Abstracts are at most 300 words for doctoral or 150 for master’s theses.",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Year of your actual online submission to uO Research, for the copyright line.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "2",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact award name in your thesis language, e.g., Doctor of Philosophy or Maîtrise ès sciences.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "系或学校",
+        "en": "Department or school"
+      },
+      "description": "Full Department or School name, if applicable."
+    },
+    "supervisors": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Optional supervisor names; do not list committee members on the title page."
+    },
+    "faculty": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official Faculty name, in your thesis language.",
+      "setup": true
+    },
+    "cotutelle": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "联合培养",
+        "en": "Cotutelle"
+      },
+      "description": "Optional joint or cotutelle university name and details."
+    },
+    "logo": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "校徽",
+        "en": "Logo"
+      },
+      "description": "If authorised, add an official uOttawa mark with the required uOttawa wordmark in cover-logo.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include when supplied"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    }
+  }
+}

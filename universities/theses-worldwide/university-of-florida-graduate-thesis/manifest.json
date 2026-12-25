@@ -1,0 +1,171 @@
+{
+  "id": "university-of-florida-graduate-thesis",
+  "name": {
+    "zh": "佛罗里达大学硕博学位论文",
+    "en": "University of Florida Master’s Thesis and Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于佛罗里达大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at the University of Florida. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "UF Graduate School Formatting Requirements & Templates and UFIT Thesis and Dissertation Formatting Guides (Arial and Times, October 2026)",
+    "url": "https://www.graduateschool.ufl.edu/current/academics/tdp/formatting/"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "illustrations",
+    "nomenclature",
+    "abstract",
+    "introduction",
+    "body",
+    "appendix",
+    "bibliography",
+    "biography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "层次",
+        "en": "Degree level"
+      },
+      "description": "Select master’s thesis or doctoral dissertation.",
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the complete official degree name, e.g., Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "The Graduate School accepts Times New Roman or Arial, both 12 point.",
+      "default": "times",
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the exact major in your Editorial Document Management record.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Chair"
+      },
+      "description": "Enter the chair’s name without an academic title or degree.",
+      "default": "",
+      "setup": true
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Cochair"
+      },
+      "description": "Enter a cochair’s name, if applicable, without titles or degrees.",
+      "default": ""
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Award month"
+      },
+      "description": "Enter the month shown in your degree record.",
+      "default": "May",
+      "options": [
+        "May",
+        "August",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "五月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "八月",
+          "en": "August"
+        },
+        "December": {
+          "zh": "十二月",
+          "en": "December"
+        }
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "description": "Enter the year the degree is awarded.",
+      "default": "",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "chair",
+      "cochair"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

@@ -127,7 +127,12 @@
     heading([英文摘要],numbering:none)
     slots.at("abstract-en");kw([Keywords: ],meta.keywords_en_list,", ")
   }
-  if "introduction" in slots{sec([前　言],slots.introduction)}
+  if "introduction" in slots{let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled{new();for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+      }}else{sec([前　言],intro-content)}}
   set figure.caption(separator:h(1em))
   show figure.caption:set align(center)
   show figure.caption:set text(font:face,size:10.5pt)

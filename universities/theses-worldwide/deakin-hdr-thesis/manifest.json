@@ -1,0 +1,195 @@
+{
+  "id": "deakin-hdr-thesis",
+  "name": {
+    "zh": "迪肯大学研究学位论文",
+    "en": "Deakin University Higher Degree by Research Thesis"
+  },
+  "description": {
+    "zh": "适用于迪肯大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Higher degree by research master’s and doctoral theses at Deakin University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Deakin Examination Copy Thesis Formatting Checklist, current December 2026, pp. 1–4; Examination Procedures updated 27 February 2026; official title-page, signed candidate declaration and RTP acknowledgement forms",
+    "url": "https://www.deakin.edu.au/__data/assets/pdf_file/0025/85138/Submission-of-Thesis-Thesis-Formatting-Checklist.pdf"
+  },
+  "slotOrder": [
+    "funding",
+    "acknowledgements",
+    "publications",
+    "abstract",
+    "covid-impact",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your enrolled research degree; for a named professional doctorate fill Degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master by Research",
+        "Professional doctorate"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master by Research": {
+          "zh": "研究型硕士",
+          "en": "Master by Research"
+        },
+        "Professional doctorate": {
+          "zh": "专业博士",
+          "en": "Professional doctorate"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title for a research master or professional doctorate, e.g. Master of Education (Research)."
+    },
+    "qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学历",
+        "en": "Qualifications"
+      },
+      "description": "Abbreviated qualifications without institution names, e.g. BA(Hons), MA(LitSt).",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Actual month and year, with comma, e.g. December, 2026.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "sans",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Choose the family appropriate to your discipline.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "signature_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Date of your actual signature; do not sign the preview in place of the required official form."
+    },
+    "declaration_mode": {
+      "type": "string",
+      "default": "preview",
+      "setup": true,
+      "label": {
+        "zh": "声明页",
+        "en": "Declaration page"
+      },
+      "description": "Preview is unsigned. For final submission select Omit, then insert the signed current official Deakin declaration as page 2.",
+      "options": [
+        "preview",
+        "omit"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "未签预览",
+          "en": "Unsigned preview"
+        },
+        "omit": {
+          "zh": "省略待插官方页",
+          "en": "Omit for official form insertion"
+        }
+      }
+    },
+    "rtp": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "RTP资助",
+        "en": "RTP scholarship"
+      },
+      "description": "Select Yes only if you received an Australian Government RTP scholarship.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "未获得",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "获得",
+          "en": "Yes"
+        }
+      }
+    }
+  }
+}

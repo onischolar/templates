@@ -125,7 +125,22 @@
   skip()
   set page(numbering:"1",footer:pad(right:4pt,numbered("1",center)))
   counter(page).update(1)
-  if "introduction" in slots {section([Введение]);v(10pt);slots.introduction;skip()}
+  if "introduction" in slots {
+    let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled {
+      set heading(numbering:none)
+      show heading.where(level:1):it=>{
+        set align(center)
+        set text(font:face,size:16pt,weight:"bold")
+        it
+        v(10pt)
+      }
+      intro-content
+    }else{section([Введение]);v(10pt);intro-content}
+    skip()
+  }
   {
     counter(heading).update(0)
     set heading(numbering:chapnum)
@@ -137,7 +152,15 @@
     }
     slots.body
   }
-  if "conclusion" in slots {skip();section([Заключение]);slots.conclusion}
+  if "conclusion" in slots {let section-content=slots.conclusion
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      skip();
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:true);show heading:set align(center);show heading:set text(font:face,size:16pt,weight:"bold");it}}else{it}
+      }
+    } else { skip();section([Заключение]);slots.conclusion }}
   if slots.bibliography not in (none,[]) {
     skip()
     section([Список литературы])

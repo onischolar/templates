@@ -162,10 +162,18 @@
   show heading.where(level:2):set block(above:if materials{12pt}else{pitch},below:if materials{lead}else{pitch})
   show heading.where(level:3):set block(above:if materials{12pt}else{lead},below:if materials{lead}else{pitch})
   show heading.where(level:4):set block(above:lead,below:lead)
-  let part(t,c,listed:false)={
+  let part(t,c,listed:false,owned-heading:false)={
     chapter-break()
-    heading(numbering:none,outlined:listed,t)
-    c
+    let slot-nodes=if c.has("children"){c.children}else{(c,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      c
+    }
   }
   if phd{
     if named{
@@ -238,7 +246,7 @@
   show table.cell:set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
-  if has(s("introduction")){part(tr([Introduzione],[Introduction]),s("introduction"),listed:true)}
+  if has(s("introduction")){part(tr([Introduzione],[Introduction]),s("introduction"),listed:true,owned-heading:true)}
   s("body")
   if has(s("conclusion")){part(tr([Conclusioni],[Conclusion]),s("conclusion"),listed:true)}
   if has(s("symbols")){part(tr([Lista dei simboli],[List of symbols]),s("symbols"),listed:true)}

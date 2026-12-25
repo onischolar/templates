@@ -1,0 +1,271 @@
+{
+  "id": "florida-international-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "佛罗里达国际大学硕博学位论文",
+    "en": "Florida International University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于佛罗里达国际大学硕士学位论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For Florida International University master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University Graduate School ETD Formatting and Regulations Manual, 8th edition, revised February 2026; official Word templates updated October 2025–May 2026",
+    "url": "https://gradschool.fiu.edu/thesis-dissertation/"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "ai-disclosure",
+    "abstract",
+    "symbols",
+    "abbreviations",
+    "glossary",
+    "plates",
+    "preface",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix",
+    "biography",
+    "publications"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the exact FIU degree and use the registered major name.",
+      "default": "phd",
+      "setup": true,
+      "options": [
+        "phd",
+        "edd",
+        "dba",
+        "masters",
+        "music"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "dba": {
+          "zh": "工商管理博士",
+          "en": "Doctorate in Business Administration"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        },
+        "music": {
+          "zh": "音乐硕士",
+          "en": "Master of Music"
+        }
+      }
+    },
+    "master_degree": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学位",
+        "en": "Master’s degree"
+      },
+      "description": "For the general master’s thesis, enter the full degree name, e.g. Master of Science.",
+      "default": "Master of Science"
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the major listed in the FIU catalog, without abbreviations.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "description": "Enter the year the degree is awarded, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College or school"
+      },
+      "description": "Enter the official college or school name.",
+      "default": "",
+      "setup": true
+    },
+    "school_dean": {
+      "type": "string",
+      "label": {
+        "zh": "学院院长",
+        "en": "College dean"
+      },
+      "description": "Enter the college dean’s full name without academic suffixes.",
+      "default": "",
+      "setup": true
+    },
+    "major_professors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Major professors"
+      },
+      "description": "Enter the full names; separate co-major professors with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "List ordinary committee members, separated by semicolons; do not repeat major professors.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date as Month D, YYYY, e.g. May 8, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "ugs_dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "UGS dean"
+      },
+      "description": "Enter the University Graduate School dean’s current full name.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include the optional copyright page using the degree year and author.",
+      "default": "off",
+      "options": [
+        "off",
+        "on"
+      ],
+      "optionLabels": {
+        "off": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "on": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      }
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Use a consistent official font throughout.",
+      "default": "times",
+      "options": [
+        "times",
+        "arial"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "Choose the consistent main text size.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "refs_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References title"
+      },
+      "description": "Choose the heading required by your discipline.",
+      "default": "List of References",
+      "options": [
+        "List of References",
+        "References",
+        "Bibliography"
+      ],
+      "optionLabels": {
+        "List of References": {
+          "zh": "文献列表",
+          "en": "List of References"
+        },
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        }
+      }
+    }
+  }
+}

@@ -104,10 +104,14 @@
   }
   show heading.where(level:2):it=>pad(left:indent,it)
   show heading.where(level:3):it=>pad(left:indent,it)
-  let part(title,body,listed:true,new-page:true)={
+  let part(title,body,listed:true,new-page:true,owned-heading:false)={
+    let slot-nodes=if owned-heading{if body.has("children"){body.children}else{(body,)}}else{()}
+    let owned-root=if owned-heading{slot-nodes.position(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))}
+    let remaining-slot=if owned-root==none{body}else{(slot-nodes.slice(0,owned-root)+slot-nodes.slice(owned-root+1)).join()}
+
     if new-page{pagebreak(weak:true)}
-    heading(numbering:none,outlined:listed,if research{title}else{upper(title)})
-    body
+    if owned-root==none{heading(numbering:none,outlined:listed,if research{title}else{upper(title)})}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}}
+    remaining-slot
   }
   let letters="АБВГДЕЖИКЛМНПРСТУФХЦШЩЭЮЯ"
   let app(n)=if not research{str(n)}else if en{numbering("A",n)}else{letters.clusters().at(n - 1,default:str(n))}
@@ -207,7 +211,7 @@
       },listed:false)
       pagebreak(weak:true)
     }
-    if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"))}
+    if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),owned-heading:true)}
     s("body")
     if has(s("conclusion")){part(tr([Заключение],[Conclusion]),s("conclusion"))}
     if research and has(s("abbreviations")){part(tr([Список сокращений и условных обозначений],[Abbreviations]),s("abbreviations"))}

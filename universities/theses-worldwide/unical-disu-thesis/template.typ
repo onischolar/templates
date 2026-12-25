@@ -127,11 +127,19 @@
       show table.cell:set text(size:10pt)
       show table.cell:set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
       set math.equation(numbering:n=>[(#n)],supplement:tr([Equazione],[Equation]),number-align:right)
-      let part(t,body,listed:false)={
+      let part(t,body,listed:false,owned-heading:false)={
         pagebreak(weak:true)
-        heading(numbering:none,outlined:listed,t)
-        body
-      }
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      body
+    }
+  }
       counter(page).update(1)
       set page(numbering:"1",footer:context align(center,counter(page).display("1")))
       context if query(heading.where(outlined:true)).len()>0{part(tr([Indice],[Contents]),outline(title:none,depth:3,indent:auto))}
@@ -147,7 +155,7 @@
         if has(s("abstract-en")){part([Abstract in English],s("abstract-en"))}
       }
       if named and has(s("acknowledgements")){part(tr([Ringraziamenti],[Acknowledgments]),s("acknowledgements"))}
-      if has(s("introduction")){part(tr([Introduzione],[Introduction]),s("introduction"),listed:true)}
+      if has(s("introduction")){part(tr([Introduzione],[Introduction]),s("introduction"),listed:true,owned-heading:true)}
       s("body")
       if has(s("conclusion")){part(tr([Conclusioni],[Conclusions]),s("conclusion"),listed:true)}
       if has(s("bibliography")){part(tr([Bibliografia],[References]),render-bib(s("bibliography"),size:12pt,leading:6pt,hanging-indent:10mm),listed:true)}

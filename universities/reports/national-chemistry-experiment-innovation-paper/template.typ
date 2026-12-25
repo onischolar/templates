@@ -66,7 +66,10 @@
     abs("abstract-en",meta.at("keywords_en_list",default:()),[Abstract: ],[Key Words: ],en)
   }
   v(8pt)
-  let sec(k,title,level:1)=if has(k) {heading(level:level,title);slots.at(k)}
+  let sec(k,title,level:1)=if has(k) {if k=="introduction"{let intro-content=slots.at(k)
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if not intro-titled{heading(level:level,title)};intro-content}else{heading(level:level,title);slots.at(k)}}
   sec("introduction",[引言])
   if digital {sec("digital-design",[数字化设计方案])}
   let experiment=(

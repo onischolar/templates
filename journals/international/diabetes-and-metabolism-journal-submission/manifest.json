@@ -1,0 +1,177 @@
+{
+  "id": "diabetes-and-metabolism-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "Diabetes & Metabolism Journal 投稿稿",
+    "en": "Diabetes & Metabolism Journal Submission"
+  },
+  "description": {
+    "zh": "适用于 Diabetes & Metabolism Journal 英文投稿主稿、题名页和图文摘要。",
+    "en": "For English manuscripts, title pages and graphical abstracts submitted to Diabetes & Metabolism Journal."
+  },
+  "reference": {
+    "label": "Current official instructions file, September 9, 2026; official Title Page and Original Article Word templates",
+    "url": "https://e-dmj.org/file/Instructions_for_authors_2026_9_9.pdf"
+  },
+  "citationStyle": "elsevier-vancouver",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "conflict-of-interest",
+    "funding",
+    "acknowledgements",
+    "author-contributions",
+    "equal-contribution",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "graphical-abstract",
+    "highlights"
+  ],
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the journal manuscript category.",
+      "setup": true,
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review",
+        "Brief Report",
+        "Editorial",
+        "Letter to the Editor"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "zh": "研究论文",
+          "en": "Original Article"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Brief Report": {
+          "zh": "简报",
+          "en": "Brief Report"
+        },
+        "Editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "Letter to the Editor": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "文件类型",
+        "en": "Document part"
+      },
+      "description": "Export the anonymous main manuscript or independent title page for submission; complete manuscript is for preparation.",
+      "setup": true,
+      "default": "Complete manuscript",
+      "options": [
+        "Complete manuscript",
+        "Blinded main manuscript",
+        "Title page",
+        "Graphical abstract",
+        "Highlights"
+      ],
+      "optionLabels": {
+        "Complete manuscript": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "Blinded main manuscript": {
+          "zh": "匿名主稿",
+          "en": "Blinded main manuscript"
+        },
+        "Title page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "Graphical abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        },
+        "Highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        }
+      }
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Select A4 or US Letter.",
+      "setup": true,
+      "default": "a4",
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "a4"
+        },
+        "us-letter": {
+          "zh": "美国信纸",
+          "en": "us-letter"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Enter a short title under 50 characters including spaces."
+    },
+    "correspondence_degree": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者学位",
+        "en": "Corresponding degree"
+      },
+      "description": "Enter the academic degrees of the corresponding author."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter institutional affiliation, street, city, postal code and country."
+    },
+    "clinical_trial_registration": {
+      "type": "string",
+      "label": {
+        "zh": "试验注册号",
+        "en": "Trial registration"
+      },
+      "description": "Enter the actual clinical trial registry and registration number, if applicable."
+    }
+  }
+}

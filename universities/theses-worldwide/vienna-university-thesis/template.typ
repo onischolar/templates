@@ -31,7 +31,7 @@
     c(text(size:11pt,[Titel | Title]))
     c(meta.title)
     v(12mm)
-    if named and author != "" {
+    if named and author not in (none, "") {
       c(text(size:11pt,[verfasst von | submitted by]))
       c([#author#if g("prior_degrees") != "" {[ #g("prior_degrees")]}])
       v(8mm)

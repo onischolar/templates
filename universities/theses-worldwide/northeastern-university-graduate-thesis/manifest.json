@@ -1,0 +1,142 @@
+{
+  "id": "northeastern-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "美国东北大学工程学院硕博学位论文",
+    "en": "Northeastern University College of Engineering Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于美国东北大学工程学院采用 COE 通用规范的硕士论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For Northeastern University College of Engineering master’s theses and Ph.D. dissertations under the COE general style guide. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "COE Style Guide for Theses and Dissertations, revised 2016; Preparation and Submission Guide revised 2021, both linked in current 2026–27 instructions",
+    "url": "https://coe.northeastern.edu/academics-experiential-learning/graduate-school-of-engineering/graduate-student-services/dissertation-thesis-instructions/"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "preface",
+    "symbols",
+    "abbreviations",
+    "glossary",
+    "introduction",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the College of Engineering thesis or dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the department name, e.g. Civil and Environmental Engineering.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业领域",
+        "en": "Field of study"
+      },
+      "description": "Use the field in which the degree is awarded.",
+      "default": "",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Degree conferral month"
+      },
+      "description": "May, August, or December and the year of conferral; not defense date.",
+      "default": "",
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "Choose a consistent size within the 10–12 pt COE range.",
+      "default": "12",
+      "setup": false,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double line spacing; headings and notes follow the COE exceptions.",
+      "default": "double",
+      "setup": false,
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      }
+    }
+  }
+}

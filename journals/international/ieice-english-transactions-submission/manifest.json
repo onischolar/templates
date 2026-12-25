@@ -1,0 +1,16 @@
+{
+  "id":"ieice-english-transactions-submission",
+  "class":"article",
+  "category":"journal",
+  "lang":"en",
+  "name":{"zh":"IEICE Transactions 英文期刊投稿稿","en":"IEICE English Transactions Submission"},
+  "description":{"zh":"适用于 IEICE Transactions on Fundamentals、Communications、Electronics 及 Information and Systems 四种英文会刊的统一双栏投稿稿。","en":"For the shared two-column manuscript format of IEICE Transactions on Fundamentals, Communications, Electronics, and Information and Systems."},
+  "citationStyle":"ieee",
+  "requires":"0.18.4",
+  "reference":{"label":"IEICE Transactions shared official Word template and current individual Information for Authors (Fundamentals, Communications, Electronics, Information and Systems)","url":"https://www.ieice.org/eng/shiori/page2_iss.html"},
+  "slotOrder":["abstract","body","acknowledgements","bibliography","appendix","author-biographies","caption-list"],
+  "params":{
+    "article_type":{"type":"string","label":{"zh":"论文类型","en":"Article type"},"default":"PAPER","options":["PAPER","LETTER","SURVEY PAPER","INVITED PAPER","WRITTEN DISCUSSION"],"optionLabels":{"PAPER":{"zh":"研究论文","en":"Paper"},"LETTER":{"zh":"短篇通信","en":"Letter"},"SURVEY PAPER":{"zh":"综述","en":"Survey paper"},"INVITED PAPER":{"zh":"特邀论文","en":"Invited paper"},"WRITTEN DISCUSSION":{"zh":"讨论","en":"Written discussion"}},"setup":true,"description":"Choose the article type accepted by your selected Transactions journal."},
+    "membership_status":{"type":"string","label":{"zh":"会员身份","en":"Membership status"},"description":"Enter actual IEICE memberships in author order, separated by semicolons; leave blank when unavailable."}
+  }
+}

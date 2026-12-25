@@ -173,12 +173,22 @@
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 4pt, justify: false)
   if has("introduction") {
-    heading(level: 1, numbering: if doctor { hnum } else { none })[Introducción]
-    oni-run-in-headings(s("introduction"))
+    let intro-content=s("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{
+      set heading(numbering:if doctor{hnum}else{none})
+      oni-run-in-headings(intro-content)
+    }else{heading(level:1,numbering:if doctor{hnum}else{none})[Introducción];oni-run-in-headings(intro-content)}
   }
   if not doctor { counter(heading).update(0) }
   if has("body") { oni-run-in-headings(s("body")) }
-  if has("conclusions") { heading(level: 1)[Conclusiones]; s("conclusions") }
+  if has("conclusions") { {
+    let section-content = s("conclusions")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading(level: 1)[Conclusiones] }; section-content
+  } }
   if has("recommendations") { heading(level: 1)[Recomendaciones]; s("recommendations") }
   if has("bibliography") or has("bib_manual") {
     heading(level: 1, numbering: none)[#if doctor { [Bibliografía] } else { [REFERENCIAS] }]

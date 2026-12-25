@@ -207,9 +207,16 @@
   set math.equation(numbering: "(1)", supplement: [Ecuación])
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, justify: false, leading: 3pt)
-  if has("introduction") { heading(level: 1)[Introducción]; slot("introduction") }
+  if has("introduction") { let slot-nodes=if slot("introduction").has("children"){slot("introduction").children}else{(slot("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not slot-has-title{heading(level: 1)[Introducción]};slot("introduction") }
   if has("body") { slot("body") }
-  if has("conclusions") { heading(level: 1)[Conclusiones]; slot("conclusions") }
+  if has("conclusions") { {
+    let section-content = slot("conclusions")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading(level: 1)[Conclusiones] }; section-content
+  } }
   if has("recommendations") { heading(level: 1)[Recomendaciones]; slot("recommendations") }
   if has("bibliography") or has("bib_manual") {
     heading(level: 1, numbering: none)[Referencias]

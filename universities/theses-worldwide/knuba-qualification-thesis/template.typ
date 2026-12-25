@@ -103,10 +103,18 @@
   show heading:set block(sticky:true,above:lead+6pt,below:lead+6pt)
   show heading.where(level:1):set align(center)
   show heading.where(level:1):set block(above:0pt,below:lead+8pt)
-  let section(title,body,listed:true)={
+  let section(title,body,listed:true,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   if not meta.is_blind{
     section(tr("ЗАВДАННЯ ДО ВИКОНАННЯ КВАЛІФІКАЦІЙНОЇ РОБОТИ","INDIVIDUAL QUALIFICATION WORK ASSIGNMENT"),{
@@ -215,7 +223,7 @@
     let e=it.element
     if e!=none and e.func()==heading and e.numbering==none{link(it.target,e.body)}else{it}
   }
-  if has(s("introduction")){section(tr("ВСТУП","INTRODUCTION"),s("introduction"))}
+  if has(s("introduction")){section(tr("ВСТУП","INTRODUCTION"),s("introduction"),owned-heading:true)}
   if has(s("body")){pagebreak(weak:true)}
   counter(heading).update(0)
   {
@@ -226,7 +234,7 @@
     }
     s("body")
   }
-  if has(s("conclusion")){section(tr("ВИСНОВКИ","CONCLUSIONS"),s("conclusion"))}
+  if has(s("conclusion")){section(tr("ВИСНОВКИ","CONCLUSIONS"),s("conclusion"),owned-heading:true)}
   if has(s("bibliography")) or has(s("bib_manual")){
     section(tr("СПИСОК ВИКОРИСТАНИХ ДЖЕРЕЛ","REFERENCES"),render-bib(s("bibliography"),size:14pt,leading:lead,hanging-indent:12.5mm))
   }

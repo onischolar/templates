@@ -1,0 +1,156 @@
+{
+  "id": "technical-university-of-denmark-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "丹麦技术大学博士学位论文",
+    "en": "Technical University of Denmark Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于丹麦技术大学博士论文，含A4和170×240毫米内稿，以及英语、丹麦语摘要。OniScholar 社区模板。",
+    "en": "Doctoral theses for the Technical University of Denmark, with A4 or 170 × 240 mm interiors and English and Danish abstracts. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "DTU thesis guidelines and submission, 18 December 2026; Design Guide print layouts",
+    "url": "https://www.inside.dtu.dk/phd/the-phd-journey/completion-of-phd/thesis-guidelines-and-submission"
+  },
+  "params": {
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "A4 for the editable manuscript or 170 × 240 mm for the printed interior.",
+      "setup": true,
+      "options": [
+        "a4",
+        "print"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "print": {
+          "zh": "170×240毫米",
+          "en": "170 × 240 mm"
+        }
+      },
+      "default": "a4"
+    },
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis format"
+      },
+      "description": "Select monograph or compilation to display the publication list.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "compilation"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著",
+          "en": "Monograph"
+        },
+        "compilation": {
+          "zh": "论文汇编",
+          "en": "Compilation"
+        }
+      },
+      "default": "compilation"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter your DTU department, e.g. Department of Civil and Mechanical Engineering.",
+      "setup": true
+    },
+    "section": {
+      "type": "string",
+      "label": {
+        "zh": "研究组",
+        "en": "Section"
+      },
+      "description": "Enter the research section when applicable.",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter the submission month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "主导师",
+        "en": "Main supervisor"
+      },
+      "description": "Enter the name and academic title of the principal supervisor.",
+      "setup": true
+    },
+    "co_supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisors"
+      },
+      "description": "Enter the names and titles of co-supervisors if applicable.",
+      "setup": false
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "联系邮箱",
+        "en": "Contact email"
+      },
+      "description": "Enter the contact address for the thesis information page, if applicable.",
+      "setup": false
+    },
+    "address": {
+      "type": "string",
+      "label": {
+        "zh": "院系地址",
+        "en": "Department address"
+      },
+      "description": "Enter the department postal address.",
+      "setup": false
+    },
+    "cover_art_credit": {
+      "type": "string",
+      "label": {
+        "zh": "封面图片来源",
+        "en": "Cover art credit"
+      },
+      "description": "Enter the attribution for the image on the separate Stibo cover, if applicable.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "preface",
+    "abstract",
+    "abstract-da",
+    "popular-summary",
+    "acknowledgements",
+    "papers",
+    "contributions",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications"
+  ]
+}

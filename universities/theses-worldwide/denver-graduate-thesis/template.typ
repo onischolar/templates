@@ -66,11 +66,11 @@
       v(49.8pt); row(title); v(41.4pt - trim); sep(); v(43.2pt - trim)
       seq(form, [Presented to], faculty, [University of Denver]); v(55.1pt - trim); sep(); v(43.2pt - trim)
       seq([In Partial Fulfillment], [of the Requirements for the Degree], degree); v(55.2pt - trim); sep(); v(pitch - trim / 2)
-      if who != "" { seq([by], who, date, [Advisor: #adv]) } else { row(date) }
+      if who not in (none, "") { seq([by], who, date, [Advisor: #adv]) } else { row(date) }
     }
   }
   cut()
-  if not blind and m("copyright_year") != "" and who != "" {
+  if not blind and m("copyright_year") != "" and who not in (none, "") {
     v(12.6pt); ctr([©Copyright by #who #m("copyright_year")]); ctr([All Rights Reserved]); cut()
   }
   let footer(style) = context {

@@ -101,9 +101,16 @@
   show figure.caption:set text(font:hf,size:11pt)
   show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show table.cell:set text(font:sf,size:11pt)
-  if has("introduction"){heading([绪论]);s("introduction")}
+  if has("introduction"){let slot-nodes=if s("introduction").has("children"){s("introduction").children}else{(s("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not slot-has-title{heading([绪论])};s("introduction")}
   s("body")
-  if has("conclusion"){heading([结论]);s("conclusion")}
+  if has("conclusion"){{
+    let section-content = s("conclusion")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading([结论]) }; section-content
+  }}
   if slots.bibliography not in (none,[]){
     heading([参考文献：],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:6pt,entry-spacing:6pt)
   }

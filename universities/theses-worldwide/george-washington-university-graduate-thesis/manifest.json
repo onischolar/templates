@@ -1,0 +1,204 @@
+{
+  "id": "george-washington-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "乔治华盛顿大学硕博学位论文",
+    "en": "George Washington University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于乔治华盛顿大学通用硕士、博士学位论文（法学院除外）。OniScholar 社区模板。",
+    "en": "For George Washington University theses and dissertations under the university-wide ETD format, excluding the Law School. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "George Washington University Electronic Theses and Dissertation Formatting Guidelines, Fall 2022, current university ETD page",
+    "url": "https://gradpostdoc.gwu.edu/gw-etd-formatting"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "disclaimer",
+    "abstract",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "preface",
+    "thesis-statement",
+    "introduction",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select thesis or dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the degree title, e.g. Doctor of Philosophy; omit department names.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School or college"
+      },
+      "description": "Enter the full official school or college name.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "先前学位",
+        "en": "Prior degrees"
+      },
+      "description": "One degree per line, lowest first: degree, field, Month Year, institution. Exclude certificates.",
+      "default": "",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Conferral date"
+      },
+      "description": "Enter the official conferral date, e.g. May 17, 2026; spell out month.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "For doctoral certification, enter the actual defense date.",
+      "default": "",
+      "setup": false
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor or director"
+      },
+      "description": "Enter the formal name of your advisor or director.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Advisor title"
+      },
+      "description": "Use the full academic title, excluding administrative titles.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Research committee"
+      },
+      "description": "One member per line: full name, academic title, committee role. Directors first; normally three core members.",
+      "default": "",
+      "setup": false
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include the optional copyright page. Enter the conferral year below.",
+      "default": "off",
+      "setup": false,
+      "options": [
+        "off",
+        "on"
+      ],
+      "optionLabels": {
+        "off": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "on": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      }
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the conferral year.",
+      "default": "",
+      "setup": false
+    },
+    "bib_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Bibliography heading"
+      },
+      "description": "Select your disciplinary bibliography heading.",
+      "default": "References",
+      "setup": false,
+      "options": [
+        "References",
+        "Bibliography",
+        "Works Cited"
+      ],
+      "optionLabels": {
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "Works Cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4"
+}

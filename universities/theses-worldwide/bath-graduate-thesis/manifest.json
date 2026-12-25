@@ -1,0 +1,349 @@
+{
+  "id": "bath-graduate-thesis",
+  "name": {
+    "zh": "巴斯大学研究学位论文",
+    "en": "University of Bath Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于巴斯大学研究型硕士及博士学位论文与研究成果集。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses and portfolios at the University of Bath. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "QA7 Appendix 6, Specifications for Doctoral and Research Degree Theses and Portfolios, August 2026, pp. 2–6 and official title example",
+    "url": "https://www.bath.ac.uk/publications/qa7-research-degrees/attachments/qa7-appendix-6-specifications-for-doctoral-and-research-degree-theses-and-portfolios.pdf"
+  },
+  "slotOrder": [
+    "copyright_restrictions",
+    "previous_work",
+    "declaration",
+    "authorship",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the registered research degree.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Business Administration",
+        "Doctor of Clinical Psychology",
+        "Doctor of Health",
+        "Doctor of Policy Research and Practice",
+        "Doctor of Education",
+        "Doctor of Engineering",
+        "Doctor of Medicine",
+        "Master of Surgery",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Business Administration": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration"
+        },
+        "Doctor of Clinical Psychology": {
+          "zh": "临床心理学博士",
+          "en": "Doctor of Clinical Psychology"
+        },
+        "Doctor of Health": {
+          "zh": "健康博士",
+          "en": "Doctor of Health"
+        },
+        "Doctor of Policy Research and Practice": {
+          "zh": "政策研究与实践博士",
+          "en": "Doctor of Policy Research and Practice"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Doctor of Engineering": {
+          "zh": "工程博士",
+          "en": "Doctor of Engineering"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Master of Surgery": {
+          "zh": "外科硕士",
+          "en": "Master of Surgery"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official Department or School.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "送审日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of examination submission.",
+      "setup": true
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact degree name if Other."
+    },
+    "document_type": {
+      "type": "string",
+      "default": "thesis",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis or the approved portfolio option.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "portfolio"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "thesis"
+        },
+        "portfolio": {
+          "zh": "成果集",
+          "en": "portfolio"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "字体",
+        "en": "Font family"
+      },
+      "description": "Select a legible serif or sans-serif font.",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "sans"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "default": "12",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Official body and figure legends are 11 or 12 points.",
+      "setup": true,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Single or one-and-a-half spacing.",
+      "setup": true,
+      "options": [
+        "1",
+        "1.5"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "单倍",
+          "en": "1"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        }
+      }
+    },
+    "licence": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "许可协议",
+        "en": "Licence"
+      },
+      "description": "Select an approved licence only if the work may be made available under it.",
+      "options": [
+        "unset",
+        "CC BY 4.0",
+        "CC BY-SA 4.0",
+        "CC BY-NC 4.0",
+        "CC BY-NC-SA 4.0",
+        "CC BY-ND 4.0",
+        "CC BY-NC-ND 4.0",
+        "All rights reserved"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未选择",
+          "en": "unset"
+        },
+        "CC BY 4.0": {
+          "zh": "CC BY 4.0",
+          "en": "CC BY 4.0"
+        },
+        "CC BY-SA 4.0": {
+          "zh": "CC BY-SA 4.0",
+          "en": "CC BY-SA 4.0"
+        },
+        "CC BY-NC 4.0": {
+          "zh": "CC BY-NC 4.0",
+          "en": "CC BY-NC 4.0"
+        },
+        "CC BY-NC-SA 4.0": {
+          "zh": "CC BY-NC-SA 4.0",
+          "en": "CC BY-NC-SA 4.0"
+        },
+        "CC BY-ND 4.0": {
+          "zh": "CC BY-ND 4.0",
+          "en": "CC BY-ND 4.0"
+        },
+        "CC BY-NC-ND 4.0": {
+          "zh": "CC BY-NC-ND 4.0",
+          "en": "CC BY-NC-ND 4.0"
+        },
+        "All rights reserved": {
+          "zh": "保留所有权利",
+          "en": "All rights reserved"
+        }
+      }
+    },
+    "prior_submission": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "此前提交",
+        "en": "Previous submission"
+      },
+      "description": "Confirm whether material was incorporated in a previous degree submission.",
+      "options": [
+        "unset",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "unset"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "no"
+        }
+      }
+    },
+    "own_work": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "作者声明",
+        "en": "Authorship"
+      },
+      "description": "Confirm sole work or specify collaborators and percentages in the authorship slot.",
+      "options": [
+        "unset",
+        "sole",
+        "collaborative"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "unset"
+        },
+        "sole": {
+          "zh": "本人独立完成",
+          "en": "sole"
+        },
+        "collaborative": {
+          "zh": "含合作成果",
+          "en": "collaborative"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateParams": [
+      "prior_submission",
+      "own_work"
+    ],
+    "privateSlots": [
+      "previous_work",
+      "declaration",
+      "authorship",
+      "acknowledgements"
+    ]
+  }
+}

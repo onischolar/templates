@@ -149,7 +149,15 @@
     }
   }
   chapters(s("body"))
-  if s("conclusions")!=[]{section([结论],s("conclusions"))}
+  if s("conclusions")!=[]{let section-content=s("conclusions")
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      pagebreak(weak:true);mark([结论]);
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:true);it}}else{it}
+      }
+    } else { section([结论],s("conclusions")) }}
   if not blind and s("acknowledgements")!=[]{section([致谢],s("acknowledgements"))}
   if s("bibliography") not in (none,[]){section([参考文献],render-bib(s("bibliography"),size:10.5pt,leading:5.5pt,entry-spacing:5.5pt,hanging-indent:21pt))}
   if not blind and s("publications")!=[]{section([附录1　攻读学位期间发表的学术论文],s("publications"))}

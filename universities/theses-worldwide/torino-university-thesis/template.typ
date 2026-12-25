@@ -109,10 +109,18 @@
   show table.cell:set par(leading:4pt,spacing:4pt,first-line-indent:0pt)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
-  let section(t,c,listed:false) = {
+  let section(t,c,listed:false,owned-heading:false) = {
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,t)
-    c
+    let slot-nodes=if c.has("children"){c.children}else{(c,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      c
+    }
   }
   context if query(heading.where(outlined:true)).len()>0{section([Indice],outline(title:none,depth:4))}
   if named and has(s("dedication")){pagebreak(weak:true);s("dedication")}
@@ -123,7 +131,7 @@
     context if query(figure.where(kind:table,outlined:true)).len()>0{section([Indice delle tabelle],outline(title:none,target:figure.where(kind:table)),listed:true)}
   }
   if named and has(s("acknowledgements")){section([Ringraziamenti],s("acknowledgements"),listed:true)}
-  if has(s("introduction")){section([Introduzione],s("introduction"),listed:true)}
+  if has(s("introduction")){section([Introduzione],s("introduction"),listed:true,owned-heading:true)}
   s("body")
   if has(s("appendix")){
     pagebreak(weak:true)

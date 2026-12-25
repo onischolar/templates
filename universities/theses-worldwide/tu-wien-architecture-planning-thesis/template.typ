@@ -62,7 +62,7 @@
       c([at the TU Wien, Faculty of Architecture and Planning])
     }
     v(if compact {2mm} else {5mm})
-    if named and author!="" {
+    if named and author not in (none, "") {
       c([von])
       c(text(weight:"bold",author))
       if g("student_id")!="" {c([Matrikelnummer #g("student_id")])}

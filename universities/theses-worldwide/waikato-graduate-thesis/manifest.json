@@ -1,0 +1,250 @@
+{
+  "id": "waikato-graduate-thesis",
+  "name": {
+    "zh": "怀卡托大学硕博学位论文",
+    "en": "University of Waikato Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于怀卡托大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Waikato. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-NZ",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "School of Graduate Research July 2026 Guidelines for PhD Thesis in Monograph and Publication Format; Library Thesis Presentation and official title-page PDF/Word",
+    "url": "https://libraryguides.waikato.ac.nz/thesis-guide/presentation"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "preface",
+    "acknowledgements",
+    "genai-acknowledgement",
+    "abbreviations",
+    "glossary",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your registered degree title. For Other degree, enter exact degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Master of Education",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Choose a consistent readable serif or sans-serif face; July 2026 guidance suggests Arial or Times New Roman.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title for Other degree."
+    },
+    "thesis_format": {
+      "type": "string",
+      "default": "monograph",
+      "label": {
+        "zh": "论文结构",
+        "en": "Thesis format"
+      },
+      "description": "PhD abstract ≤350 words; master’s ≤500 words. PhD must provide a truthful Generative AI acknowledgement.",
+      "options": [
+        "monograph",
+        "publications"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著式",
+          "en": "Monograph"
+        },
+        "publications": {
+          "zh": "发表论文式",
+          "en": "Publication format"
+        }
+      },
+      "setup": true
+    },
+    "fulfilment": {
+      "type": "string",
+      "default": "full",
+      "label": {
+        "zh": "学位条件",
+        "en": "Fulfilment"
+      },
+      "description": "Masters by thesis plus taught papers uses partial fulfilment; thesis-only uses fulfilment.",
+      "options": [
+        "full",
+        "partial"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全部",
+          "en": "Fulfilment"
+        },
+        "partial": {
+          "zh": "部分",
+          "en": "Partial fulfilment"
+        }
+      },
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "default": "11",
+      "label": {
+        "zh": "字号",
+        "en": "Text size"
+      },
+      "description": "Choose a clear and consistent body font; July 2026 guidelines suggest 11 pt.",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      },
+      "setup": true
+    },
+    "subject": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学科",
+        "en": "Subject"
+      },
+      "description": "Official qualification subject, e.g., Education.",
+      "setup": true
+    },
+    "submission_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Enter year the completed thesis is submitted.",
+      "setup": true
+    },
+    "degree_level": {
+      "type": "string",
+      "default": "doctoral",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "description": "For Other degree only, select master’s or doctoral requirements.",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "cover_logo": {
+      "type": "string",
+      "default": "yes",
+      "label": {
+        "zh": "校徽",
+        "en": "Cover mark"
+      },
+      "description": "If using your authorised University mark, put it in cover-logo at about 42 mm wide as in the official Word sample.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示自供图片",
+          "en": "Show supplied mark"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    }
+  }
+}

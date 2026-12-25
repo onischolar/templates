@@ -12,11 +12,17 @@ date of the template's last change, with a counter for further changes on that d
 then 2026.12.22.2. Moving a folder is not a change, nor is a commit whose subject starts with 文案: it only
 rewords descriptions, which the catalog shows without an update. Verified templates ship with the app and keep the version
 they declare.
+
+aliases.json holds what people call a school, a funder or a journal, in any language (浙大, 東大, HKUST, JACS). The
+catalog gives each template the ones of its own, for the search; the packages do not carry them, so adding a name
+updates no template. `schools` and `phrases` are looked for in the template's Chinese name, the longest school first
+(岘港大学 is not 港大), and `templates` go by id.
 """
 import hashlib
 import json
 import os
 import pathlib
+import re
 import subprocess
 import zipfile
 
@@ -53,6 +59,19 @@ def version(folder):
     return days[0] if count == 1 else f"{days[0]}.{count}"
 
 
+names = json.loads((root / "aliases.json").read_text(encoding="utf-8"))
+school = re.compile("|".join(map(re.escape, sorted(names["schools"], key=len, reverse=True))))
+assert not (unknown := set(names["templates"]) - ids), f"aliases.json names templates that do not exist: {unknown}"
+
+
+def aliases(row):
+    title = row["name"]["zh"]
+    found = [*names["templates"].get(row["id"], [])]
+    found += [name for key in school.findall(title) for name in names["schools"][key]]
+    found += [name for key, own in names["phrases"].items() if key in title for name in own if name not in title]
+    return list(dict.fromkeys(found))
+
+
 catalog = []
 for manifest in manifests:
     folder = manifest.parent
@@ -69,6 +88,8 @@ for manifest in manifests:
             info.external_attr = 0o644 << 16
             packed = json.dumps(row, ensure_ascii=False, indent=2).encode() if file == manifest else file.read_bytes()
             archive.writestr(info, packed)
+    if known := aliases(row):
+        row["aliases"] = known
     row["packageUrl"] = f"{published}/{package.name}"
     row["sha256"] = hashlib.sha256(package.read_bytes()).hexdigest()
     catalog.append(row)
@@ -84,3 +105,6 @@ def write(file, rows):
 write(root / "catalog" / "catalog.json", catalog)
 write(root / "catalog.json", [row for row in catalog if "requires" not in row])
 print(f"{len(catalog)} templates")
+unnamed = [row["name"]["zh"] for row in catalog if re.search("大学|大學|学院|學院", row["name"]["zh"]) and not school.search(row["name"]["zh"])]
+if unnamed:
+    print(f"{len(unnamed)} templates of a school aliases.json does not know:", *unnamed, sep="\n  ")

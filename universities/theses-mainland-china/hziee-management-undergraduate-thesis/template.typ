@@ -85,14 +85,27 @@
   set math.equation(numbering:i=>[(#seq(i))])
   if has("introduction"){
     v(8pt)
-    if false{heading([引言])}else{heading([引　言],numbering:none)}
-    s("introduction");pb()
+    let intro-content=s("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{for item in intro-nodes{
+      if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+    }}else{heading([引　言],numbering:none);intro-content};pb()
   }
   {
     show heading.where(depth:1):h=>{pb();v(39pt);counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0);counter(math.equation).update(0);sty(h)}
     s("body")
   }
-  if has("conclusion"){pb();heading([结　论],numbering:none);s("conclusion")}
+  if has("conclusion"){pb();{
+    let section-content = s("conclusion")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if section-titled {
+      for it in section-nodes {
+        if it.func() == heading and it.depth == 1 { { set heading(numbering:none); it } } else { it }
+      }
+    } else { heading([结　论],numbering:none); section-content }
+  }}
   if has("bibliography") and slots.at("bibliography",default:none) not in (none,[]){
     pb();heading([参考文献],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:9.5pt,entry-spacing:9.5pt)
   }

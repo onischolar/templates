@@ -110,10 +110,18 @@
   show table:set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
   set math.equation(numbering:"(1)",supplement:l([Équation],[Equation]))
   show footnote.entry:set text(size:10pt)
-  let part(t,x,listed:true)={
+  let part(t,x,listed:true,owned-heading:false)={
     next()
-    heading(numbering:none,outlined:listed,t)
-    x
+    let slot-nodes=if x.has("children"){x.children}else{(x,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      x
+    }
   }
   if named and "imprimatur" in slots{
     // The actual faculty-issued imprimatur is supplied by the candidate.
@@ -141,7 +149,7 @@
       it
     }
   }
-  if "introduction" in slots{part(l([Introduction générale],[General Introduction]),s("introduction"))}
+  if "introduction" in slots{part(l([Introduction générale],[General Introduction]),s("introduction"),owned-heading:true)}
   slots.body
   if "conclusion" in slots{part(l([Conclusion générale],[General Conclusion]),s("conclusion"))}
   if slots.bibliography not in (none,[],[ ]){part(l([Références],[References]),render-bib(slots.bibliography,hanging-indent:1em))}

@@ -1,0 +1,340 @@
+{
+  "id": "university-of-colorado-boulder-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "科罗拉多大学博尔德分校硕博学位论文",
+    "en": "University of Colorado Boulder Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于科罗拉多大学博尔德分校研究生院硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations submitted to the University of Colorado Boulder Graduate School. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "CU Boulder Graduate School Specifications for Preparation of Master’s Theses & Doctoral Dissertations, revised 2018, 2023, 2026; official Word sample and Thesis Accessibility Guidance",
+    "url": "https://www.colorado.edu/graduateschool/academics/thesis-dissertation-submission/specifications-preparation-masters-theses-doctoral"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose the master’s or doctoral thesis.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official full degree, e.g. Doctor of Philosophy or Master of Arts.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the full department or school, e.g. Department of English.",
+      "default": "",
+      "setup": true
+    },
+    "degree_abbr": {
+      "type": "string",
+      "label": {
+        "zh": "学位缩写",
+        "en": "Degree initials"
+      },
+      "description": "Enter the official degree initials for the abstract, e.g. Ph.D. or M.A.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既获学位",
+        "en": "Previous degrees"
+      },
+      "description": "Enter degree, institution, and year for each prior degree; separate them by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Enter the year of thesis submission, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter faculty advisor’s title and full name, e.g. Associate Professor Alex Example.",
+      "default": "",
+      "setup": true
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter all committee members’ names, separated by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "abstract_author": {
+      "type": "string",
+      "label": {
+        "zh": "摘要署名",
+        "en": "Abstract author"
+      },
+      "description": "Enter family name first for the abstract, e.g. Doe, Jane Sarah.",
+      "default": ""
+    },
+    "folio_style": {
+      "type": "string",
+      "label": {
+        "zh": "页码方式",
+        "en": "Page numbering"
+      },
+      "description": "Choose Roman front matter with Arabic body, or Arabic numbers throughout.",
+      "default": "split",
+      "setup": true,
+      "options": [
+        "split",
+        "continuous"
+      ],
+      "optionLabels": {
+        "split": {
+          "zh": "前置罗马",
+          "en": "Roman front matter"
+        },
+        "continuous": {
+          "zh": "连续阿拉伯",
+          "en": "Continuous Arabic"
+        }
+      }
+    },
+    "print_hidden": {
+      "type": "string",
+      "label": {
+        "zh": "封面献辞页码",
+        "en": "Cover/dedication folios"
+      },
+      "description": "Choose whether to print folios on the title and dedication pages. Both count.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Print"
+        }
+      }
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "description": "A readable sans serif is recommended by the 2026 guide; the named serif alternative is also permitted.",
+      "default": "sans",
+      "setup": true,
+      "options": [
+        "sans",
+        "serif"
+      ],
+      "optionLabels": {
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        },
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body spacing"
+      },
+      "description": "Choose the department’s style. Double reproduces the 24-point baseline in the official sample.",
+      "default": "double",
+      "options": [
+        "double",
+        "one-half",
+        "single"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure/table numbering"
+      },
+      "description": "Choose continuous numbering or restart in each chapter.",
+      "default": "continuous",
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        }
+      }
+    },
+    "figure_caption": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption"
+      },
+      "description": "Choose a consistent figure caption position. Table captions remain above.",
+      "default": "bottom",
+      "options": [
+        "bottom",
+        "top"
+      ],
+      "optionLabels": {
+        "bottom": {
+          "zh": "图下",
+          "en": "Below"
+        },
+        "top": {
+          "zh": "图上",
+          "en": "Above"
+        }
+      }
+    },
+    "bib_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Enter the reference heading required in your discipline.",
+      "default": "BIBLIOGRAPHY"
+    },
+    "preface_position": {
+      "type": "string",
+      "label": {
+        "zh": "序言位置",
+        "en": "Preface position"
+      },
+      "description": "Place an optional preface in front matter or within the main body.",
+      "default": "front",
+      "options": [
+        "front",
+        "body"
+      ],
+      "optionLabels": {
+        "front": {
+          "zh": "前置",
+          "en": "Front matter"
+        },
+        "body": {
+          "zh": "正文",
+          "en": "Main body"
+        }
+      }
+    },
+    "intro_position": {
+      "type": "string",
+      "label": {
+        "zh": "引言位置",
+        "en": "Introduction position"
+      },
+      "description": "Choose Chapter I in the main body, or a separate introduction in front matter.",
+      "default": "body",
+      "options": [
+        "body",
+        "front"
+      ],
+      "optionLabels": {
+        "body": {
+          "zh": "正文",
+          "en": "Main body"
+        },
+        "front": {
+          "zh": "前置",
+          "en": "Front matter"
+        }
+      }
+    }
+  }
+}

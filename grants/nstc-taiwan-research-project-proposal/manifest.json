@@ -1,0 +1,104 @@
+{
+  "id": "nstc-taiwan-research-project-proposal",
+  "name": {
+    "zh": "國科會專題研究計畫申請書 CM03 研究計畫內容",
+    "en": "Taiwan NSTC Research Project Proposal CM03"
+  },
+  "description": {
+    "zh": "適用於國科會常態專題研究計畫申請書表 CM03 研究計畫內容（中文及英文）。",
+    "en": "For the Taiwan National Science and Technology Council standard research project proposal, Form CM03, in Chinese or English."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "url": "https://www.nstc.gov.tw/folksonomy/list/6c0b309f-518b-4613-a142-44af89109251?l=ch",
+    "label": "國科會專題研究計畫共用表格（申請書1150410／Proposal 20260410，CM03）及各處頁數與格式限制"
+  },
+  "slotOrder": [
+    "body",
+    "background",
+    "methods",
+    "results",
+    "integration",
+    "bibliography"
+  ],
+  "params": {
+    "plan_type": {
+      "type": "string",
+      "label": {
+        "zh": "計畫類型",
+        "en": "Project type"
+      },
+      "options": [
+        "individual",
+        "integrated"
+      ],
+      "default": "individual",
+      "setup": false,
+      "optionLabels": {
+        "individual": {
+          "zh": "個別型",
+          "en": "Individual"
+        },
+        "integrated": {
+          "zh": "整合型",
+          "en": "Integrated"
+        }
+      },
+      "description": "整合型請填子計畫關聯；各處及年期頁數限制不同。"
+    },
+    "folio_start": {
+      "type": "string",
+      "label": {
+        "zh": "起始頁碼",
+        "en": "Starting page"
+      },
+      "default": "1",
+      "setup": false,
+      "description": "獨立CM03由1起，併完整申請書時可填實際起始頁。"
+    },
+    "folio_total": {
+      "type": "string",
+      "label": {
+        "zh": "合併總頁數",
+        "en": "Combined page total"
+      },
+      "default": "",
+      "setup": false,
+      "description": "併完整申請書時填全件總頁數；留空自動計算。"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "single",
+        "25pt"
+      ],
+      "default": "single",
+      "setup": true,
+      "optionLabels": {
+        "single": {
+          "zh": "一般四處單倍",
+          "en": "Standard single spacing"
+        },
+        "25pt": {
+          "zh": "科教國合處25磅",
+          "en": "International affairs 25 pt"
+        }
+      },
+      "description": "科教國合處要求固定25磅；其他四處單倍。"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  }
+}

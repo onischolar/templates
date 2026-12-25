@@ -231,9 +231,9 @@
     if named and has("acknowledgements"){front([TEŞEKKÜR]);s("acknowledgements")}
   }
   next()
-  set page(margin:if double{(inside:40mm,outside:25mm,top:25mm,bottom:25mm)}else{margins},numbering:"1",header:if fresh{none}else{context if counter(page).get().first()>1{align(right,folio("1"))}},footer:if fresh{context align(center,folio("1"))}else{none})
   if double{metadata("akdeniz-blank");pagebreak(to:"odd",weak:true)}
   counter(page).update(1)
+  set page(margin:if double{(inside:40mm,outside:25mm,top:25mm,bottom:25mm)}else{margins},numbering:"1",header:if fresh{none}else{context if counter(page).get().first()>1{align(right,folio("1"))}},footer:if fresh{context align(center,folio("1"))}else{none})
   counter(heading).update(0)
   let chapterbreak()={next();if double{metadata("akdeniz-blank");pagebreak(to:"odd",weak:true)}}
   set figure(numbering:n=>[#counter(heading).get().first().#n],gap:if fresh{6pt}else{4pt})

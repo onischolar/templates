@@ -24,7 +24,7 @@
   plain(centered({
     v(.55fr)
     block(text(upper(meta.title),size:16pt,weight:"bold"))
-    if who!=""{v(.25fr);block(upper(who))}
+    if who not in (none, ""){v(.25fr);block(upper(who))}
     v(.18fr);block([MSc in #programme])
     v(.18fr);block(university)
     v(.65fr)
@@ -35,7 +35,7 @@
   plain(centered({
     v(.4fr);block(university);v(.18fr);block(department);v(.2fr)
     block(text(meta.title,size:16pt,weight:"bold"))
-    if who!=""{v(.2fr);block(who)}
+    if who not in (none, ""){v(.2fr);block(who)}
     v(.5fr)
     block([A dissertation submitted in partial fulfillment of the requirements \
       for the MSc in #programme])
@@ -53,7 +53,7 @@
           line(length:100%,stroke:.45pt)
           align(right,[(Signed)])
           v(15mm);line(length:100%,stroke:.45pt)
-          align(right,if who==""{[(Name of student)]}else{who})
+          align(right,if who in (none, ""){[(Name of student)]}else{who})
         }))
       }
     })}
@@ -88,7 +88,15 @@
     }
     s("body")
   }
-  if has("conclusion"){anchored([Conclusions],s("conclusion"))}
+  if has("conclusion"){let section-content=s("conclusion")
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      pb();
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:true);show heading:set align(center);it}}else{it}
+      }
+    } else { anchored([Conclusions],s("conclusion")) }}
   if has("recommendations"){anchored([Suggestions for Future Research],s("recommendations"))}
   if slots.at("bibliography",default:none) not in (none,[],[ ]){
     anchored([References],render-bib(s("bibliography"),size:12pt,leading:pitch,entry-spacing:pitch))

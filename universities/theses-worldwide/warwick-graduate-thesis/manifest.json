@@ -1,0 +1,279 @@
+{
+  "id": "warwick-graduate-thesis",
+  "name": {
+    "zh": "华威大学研究学位论文",
+    "en": "University of Warwick Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于华威大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Warwick. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Guide to Examinations for Higher Degrees by Research, current 2026 online edition, sections 2 and 17, official model title page",
+    "url": "https://warwick.ac.uk/services/dc/submission/gtehdr/"
+  },
+  "slotOrder": [
+    "cover-crest",
+    "cover-wordmark",
+    "acknowledgements",
+    "declaration",
+    "collaborations",
+    "publications",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your approved research degree.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Master of Arts by Research",
+        "Master of Science by Research",
+        "Master of Laws by Research",
+        "Doctor of Medicine",
+        "Doctor of Education",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Master of Arts by Research": {
+          "zh": "研究型文学硕士",
+          "en": "Master of Arts by Research"
+        },
+        "Master of Science by Research": {
+          "zh": "研究型理学硕士",
+          "en": "Master of Science by Research"
+        },
+        "Master of Laws by Research": {
+          "zh": "研究型法学硕士",
+          "en": "Master of Laws by Research"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Doctor of Education": {
+          "zh": "教育学博士",
+          "en": "Doctor of Education"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "subject": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Subject"
+      },
+      "description": "Degree subject, e.g. Physics.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official university department, school or centre.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission or resubmission.",
+      "setup": true
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact approved research degree, if Other."
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Approved thesis subtitle."
+    },
+    "volume_number": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "本卷",
+        "en": "Current volume"
+      },
+      "description": "Current volume number if multiple volumes."
+    },
+    "volumes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "总卷",
+        "en": "Total volumes"
+      },
+      "description": "Number of volumes if multiple."
+    },
+    "qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已有学位",
+        "en": "Qualifications"
+      },
+      "description": "Optional qualifications and distinctions."
+    },
+    "declaration_confirm": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "声明确认",
+        "en": "Declaration"
+      },
+      "description": "Confirm only after verifying the official candidate declaration, including any prior work and collaborations.",
+      "options": [
+        "unset",
+        "confirm"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "unset"
+        },
+        "confirm": {
+          "zh": "本人确认",
+          "en": "confirm"
+        }
+      }
+    },
+    "prior_work": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "此前论文",
+        "en": "Prior work"
+      },
+      "description": "Describe specified sections and previous degree, only if reused."
+    },
+    "abstract_spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "摘要行距",
+        "en": "Abstract spacing"
+      },
+      "description": "Single spacing permitted to fit one A4 page.",
+      "options": [
+        "1.5",
+        "1"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "1": {
+          "zh": "单倍",
+          "en": "1"
+        }
+      }
+    },
+    "cover_graphics": {
+      "type": "string",
+      "default": "yes",
+      "label": {
+        "zh": "封面图",
+        "en": "Cover graphics"
+      },
+      "description": "Add authorised crest and wordmark in cover-crest and cover-wordmark slots, with alt text.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "yes"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "no"
+        }
+      }
+    },
+    "front_numbering": {
+      "type": "string",
+      "default": "arabic",
+      "label": {
+        "zh": "前置页码",
+        "en": "Front numbering"
+      },
+      "description": "Choose front Roman numerals or Arabic continuous pagination.",
+      "setup": true,
+      "options": [
+        "arabic",
+        "roman"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "连续阿拉伯数字",
+          "en": "arabic"
+        },
+        "roman": {
+          "zh": "罗马数字",
+          "en": "roman"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateParams": [
+      "qualifications",
+      "declaration_confirm",
+      "prior_work"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "collaborations",
+      "publications"
+    ]
+  }
+}

@@ -32,7 +32,7 @@
       v(1fr)
       if g("programme") != "" { cl([im Fach #g("programme")], size: 11pt) }
       v(.7fr)
-      if names != "" {
+      if names not in (none, "") {
         cl([vorgelegt von], size: 11pt)
         v(22pt)
         cl(names, size: 11pt)
@@ -56,10 +56,10 @@
       cl(degree-label, size: 14pt)
       v(16pt)
       cl(meta.title, size: 18pt, weight: "bold")
-      if names != "" { v(12pt); cl(names, size: 14pt) }
+      if names not in (none, "") { v(12pt); cl(names, size: 14pt) }
       v(1fr)
       let rows = (
-        if names != "" { ([Verfasser:in:], names) },
+        if names not in (none, "") { ([Verfasser:in:], names) },
         if named and g("student_id") != "" { ([Matrikelnummer:], g("student_id")) },
         if named and g("advisor") != "" { ([Erstprüfer:in:], g("advisor")) },
         if named and g("second_advisor") != "" { ([Zweitprüfer:in:], g("second_advisor")) },

@@ -76,10 +76,18 @@
   show heading:set par(first-line-indent:0pt,justify:false)
   show heading:set block(sticky:true,above:lead,below:lead)
   show heading:set align(center)
-  let section(title,body,listed:true)={
+  let section(title,body,listed:true,owned-heading:false)={
     next()
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   if p("include_abstract",default:"no")=="yes" and has(s("abstract")){
     section(tr([РЕЗЮМЕ],[ABSTRACT]),s("abstract"),listed:false)
@@ -156,7 +164,7 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:0pt,justify:true)
   set footnote(numbering:"1")
   counter(heading).update(0)
-  if has(s("introduction")){section(tr([УВОД],[INTRODUCTION]),s("introduction"))}
+  if has(s("introduction")){section(tr([УВОД],[INTRODUCTION]),s("introduction"),owned-heading:true)}
   {
     show heading.where(level:1,numbering:hn):h=>context{
       next()
@@ -177,7 +185,7 @@
     show heading.where(level:5):set text(size:12pt,weight:"bold")
     s("body")
   }
-  if has(s("conclusion")){section(tr([ЗАКЛЮЧЕНИЕ],[CONCLUSION]),s("conclusion"))}
+  if has(s("conclusion")){section(tr([ЗАКЛЮЧЕНИЕ],[CONCLUSION]),s("conclusion"),owned-heading:true)}
   if has(s("bibliography")) or has(s("bib_manual")){
     section(tr([ЛИТЕРАТУРА],[REFERENCES]),{
       set text(size:10pt)

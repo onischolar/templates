@@ -1,0 +1,197 @@
+{
+  "id": "georgetown-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "乔治城大学硕博学位论文",
+    "en": "Georgetown University Thesis, Dissertation and Doctoral Project"
+  },
+  "description": {
+    "zh": "适用于乔治城大学通用硕士论文、博士学位论文和博士项目报告。OniScholar 社区模板。",
+    "en": "For Georgetown University master’s theses, doctoral dissertations and doctoral projects in the general graduate format. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Georgetown Graduate Studies October 2025 Word templates; Guidelines revised July 2018",
+    "url": "https://grad.georgetown.edu/academics/current-students/dissertation-doctoral-project-and-thesis-information/"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "appendix",
+    "bibliography",
+    "addenda"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Select the thesis, dissertation, or doctoral project.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters",
+        "project"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "project": {
+          "zh": "博士项目",
+          "en": "Doctoral project"
+        }
+      }
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Use the official school name, e.g. College of Arts and Sciences.",
+      "default": "",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree in full, e.g. Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "项目或专业",
+        "en": "Degree program"
+      },
+      "description": "Enter the program name, e.g. History. Omit if the degree title already includes the program.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degree": {
+      "type": "string",
+      "label": {
+        "zh": "最高先前学位",
+        "en": "Highest prior degree"
+      },
+      "description": "Only the abbreviation of your single highest prior degree, e.g. M.A.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "The actual defense date, or signed approval date if no defense. Use Month Day, Year.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Thesis advisor"
+      },
+      "description": "Enter the advisor’s full name and highest degree, e.g. Jane Doe, Ph.D.",
+      "default": "",
+      "setup": true
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Enter volume label when submitting more than one volume.",
+      "default": "",
+      "setup": false
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include the optional copyright page and specify its year.",
+      "default": "off",
+      "setup": false,
+      "options": [
+        "off",
+        "on"
+      ],
+      "optionLabels": {
+        "off": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "on": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      }
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the copyright year.",
+      "default": "",
+      "setup": false
+    },
+    "bib_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Bibliography heading"
+      },
+      "description": "Choose the heading required by your discipline.",
+      "default": "Bibliography",
+      "setup": false,
+      "options": [
+        "Bibliography",
+        "References",
+        "Works Cited"
+      ],
+      "optionLabels": {
+        "Bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Works Cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      }
+    }
+  }
+}

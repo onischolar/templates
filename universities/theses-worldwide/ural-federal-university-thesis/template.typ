@@ -108,10 +108,18 @@
   show heading.where(level:3):h=>pad(left:12.5mm,h)
   show heading.where(level:4):h=>pad(left:12.5mm,h)
   show outline.entry.where(level:1):it=>if not research{upper(it)}else{it}
-  let part(title,body,listed:true)={
+  let part(title,body,listed:true,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   let chapter-num(n)={
     let ch=counter(heading).get().first()
@@ -188,7 +196,7 @@
     if not research and has(s("graphic-materials")){part([ПЕРЕЧЕНЬ ГРАФИЧЕСКИХ МАТЕРИАЛОВ],s("graphic-materials"))}
     if not research and has(s("glossary")){part([ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ],s("glossary"))}
     if not research and has(s("abbreviations")){part([ПЕРЕЧЕНЬ СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ],s("abbreviations"))}
-    if has(s("introduction")){part(tr([ВВЕДЕНИЕ],[INTRODUCTION]),s("introduction"))}
+    if has(s("introduction")){part(tr([ВВЕДЕНИЕ],[INTRODUCTION]),s("introduction"),owned-heading:true)}
     s("body")
     if has(s("conclusion")){part(tr([ЗАКЛЮЧЕНИЕ],[CONCLUSION]),s("conclusion"))}
     if research and has(s("abbreviations")){part(tr([Список сокращений и условных обозначений],[List of abbreviations]),s("abbreviations"))}

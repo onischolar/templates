@@ -37,10 +37,11 @@
  set footnote(numbering:n=>numbering("①",n))
  set footnote.entry(separator:line(length:31%,stroke:.38pt),indent:0pt)
  show footnote.entry:set text(size:9pt,top-edge:9pt,bottom-edge:0pt)
- set heading(numbering:(..ns)=>context {
+ context {
+ let first=query(heading.where(level:1)).at(0,default:none)
+ let intro=first!=none and first.body==[引言]
+ set heading(numbering:(..ns)=>{
   let x=ns.pos()
-  let first=query(heading.where(level:1)).at(0,default:none)
-  let intro=first!=none and first.body==[引言]
   ((x.first() - (if intro{1}else{0}),)+x.slice(1)).map(str).join(".")
  })
  show heading:it=>block(width:100%,sticky:true,above:7.8pt,below:7.8pt,{
@@ -140,4 +141,5 @@
   if first!=none{contact(first,"first_phone","first_address")}
   if corr!=none and corr!=first{contact(corr,"corresponding_phone","corresponding_address")}
  }
+  }
 }

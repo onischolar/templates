@@ -1,0 +1,323 @@
+{
+  "id": "tasmania-hdr-thesis",
+  "name": {
+    "zh": "塔斯马尼亚大学研究学位论文",
+    "en": "University of Tasmania Higher Degree by Research Thesis"
+  },
+  "description": {
+    "zh": "适用于塔斯马尼亚大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Higher degree by research master’s and doctoral theses at the University of Tasmania. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "HDR Thesis Presentation & Formatting Guideline, Version 2, December 2020, sections 1–4; current Graduate Research resources",
+    "url": "https://www.utas.edu.au/__data/assets/pdf_file/0003/1419708/HDR-Thesis-Presentation-and-Formatting-Guidelines.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "dedication",
+    "approvals",
+    "access-custom",
+    "published-work",
+    "ethical-conduct",
+    "co-authorship",
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your enrolled research degree; for a named professional doctorate fill Degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Research",
+        "Doctor of Education",
+        "Other research degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Research": {
+          "zh": "研究硕士",
+          "en": "Master of Research"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Other research degree": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree name if Other research degree is selected."
+    },
+    "qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学历",
+        "en": "Qualifications"
+      },
+      "description": "Your prior academic qualifications, e.g. BA, MA.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学术单位",
+        "en": "Academic unit"
+      },
+      "description": "Full academic unit name, e.g. School of Education.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month-year of actual submission or final resubmission, e.g. December 2026.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.15",
+        "1.5"
+      ],
+      "optionLabels": {
+        "1.15": {
+          "zh": "1.15倍",
+          "en": "1.15 lines"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Choose the family appropriate to your discipline.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "signature_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Date of actual declaration review and signature. Typed names are accepted only after confirming."
+    },
+    "body_size": {
+      "type": "string",
+      "default": "11",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Use the discipline-approved legible body size, at least 11 pt.",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      },
+      "setup": true
+    },
+    "partial": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "部分满足",
+        "en": "Partial fulfilment"
+      },
+      "description": "Select Yes for thesis with a creative component or professional doctorate with mandatory coursework.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      },
+      "setup": true
+    },
+    "access": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "存取授权",
+        "en": "Authority of access"
+      },
+      "description": "Select the actual approved rights; use access-custom if an agreement requires different conditions.",
+      "options": [
+        "unset",
+        "open",
+        "copy-embargo",
+        "full-embargo",
+        "custom"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "open": {
+          "zh": "公开",
+          "en": "Open"
+        },
+        "copy-embargo": {
+          "zh": "限制复制两年",
+          "en": "Two-year copying restriction"
+        },
+        "full-embargo": {
+          "zh": "限制借阅两年",
+          "en": "Two-year loan/copy restriction"
+        },
+        "custom": {
+          "zh": "自填",
+          "en": "Custom"
+        }
+      },
+      "setup": true
+    },
+    "confirm_signature": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "确认签署",
+        "en": "Confirm signature"
+      },
+      "description": "Select Confirm only after reviewing and signing the actual required candidate statements; a typed name is accepted.",
+      "options": [
+        "unset",
+        "confirm"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "confirm": {
+          "zh": "已确认",
+          "en": "Confirmed"
+        }
+      }
+    },
+    "rtp": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "RTP资助",
+        "en": "RTP scholarship"
+      },
+      "description": "Select Yes only if you actually received an RTP stipend or fee offset.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "未获得",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "获得",
+          "en": "Yes"
+        }
+      }
+    },
+    "logo": {
+      "type": "string",
+      "default": "include",
+      "label": {
+        "zh": "封面标志",
+        "en": "Cover logo"
+      },
+      "description": "Provide the authorised official vertical colour print logo in cover-logo; required for official submission.",
+      "options": [
+        "include",
+        "omit"
+      ],
+      "optionLabels": {
+        "include": {
+          "zh": "显示自供标志",
+          "en": "Show supplied logo"
+        },
+        "omit": {
+          "zh": "草稿省略",
+          "en": "Omit in draft"
+        }
+      }
+    }
+  }
+}

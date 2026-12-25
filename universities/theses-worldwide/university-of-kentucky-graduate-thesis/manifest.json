@@ -1,0 +1,292 @@
+{
+  "id": "university-of-kentucky-graduate-thesis",
+  "name": {
+    "zh": "肯塔基大学硕博学位论文",
+    "en": "University of Kentucky Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于肯塔基大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Plan A master’s theses and doctoral dissertations at the University of Kentucky. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Kentucky Graduate School Electronic Thesis & Dissertation Preparation & Formatting Guidelines (current 2026), 2024 ETD corrections checklist, 2025-hosted official samples",
+    "url": "https://gradschool.uky.edu/academic-services/theses-and-dissertations"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "additional-media",
+    "dedication",
+    "acknowledgements",
+    "additional-files",
+    "body",
+    "appendix",
+    "bibliography",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your registered degree title. For Other degree, enter exact degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Master of Education",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Date typed on Abstract and Approval pages, e.g., December 15, 2026.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "2",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1",
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "1": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Use a standard readable 11- or 12-point typeface consistent throughout.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "default": "12",
+      "setup": true,
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Readable size approved for your discipline.",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title for Other degree."
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Full College name, e.g., College of Arts and Sciences."
+    },
+    "degree_level": {
+      "type": "string",
+      "default": "doctoral",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "description": "Used for Other degree only; selects Thesis or Dissertation title-page wording.",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "copyright_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "论文年份",
+        "en": "Thesis year"
+      },
+      "description": "Year of completion for title and copyright notice.",
+      "setup": true
+    },
+    "directors": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "指导教师",
+        "en": "Director(s)"
+      },
+      "description": "Full typed name(s) and title(s); no signature, e.g., Dr. Jordan Taylor, Professor of Biology."
+    },
+    "graduate_director": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "研究生主任",
+        "en": "Director of Graduate Studies"
+      },
+      "description": "Full typed name, not a signature."
+    },
+    "orcid": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Optional ORCID URL if your program requires it."
+    },
+    "figure_numbering": {
+      "type": "string",
+      "default": "chapter",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Chapter numbering is recommended; continuous numbering is also allowed.",
+      "options": [
+        "chapter",
+        "continuous"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        },
+        "continuous": {
+          "zh": "全文连续",
+          "en": "Continuous"
+        }
+      }
+    },
+    "figure_caption": {
+      "type": "string",
+      "default": "bottom",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption position"
+      },
+      "description": "Select above or below according to disciplinary convention. Table headings always remain above.",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "上方",
+          "en": "Above"
+        },
+        "bottom": {
+          "zh": "下方",
+          "en": "Below"
+        }
+      }
+    }
+  }
+}

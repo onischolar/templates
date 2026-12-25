@@ -99,9 +99,17 @@
   show table: set text(size: 10pt)
   show footnote.entry: set text(size: 9pt)
 
-  if "introduction" in slots { heading[Introduction]; slots.introduction }
+  if "introduction" in slots { let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if not intro-titled{heading[Introduction]}; slots.introduction }
   slots.body
-  if "conclusion" in slots { heading[Conclusion]; slots.conclusion }
+  if "conclusion" in slots { 
+    let section-content = slots.conclusion
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading[Conclusion] }; section-content
+  }
   if not blind and ("acknowledgements" in slots or "funding" in slots) {
     heading[Acknowledgements]
     if "acknowledgements" in slots { slots.acknowledgements }

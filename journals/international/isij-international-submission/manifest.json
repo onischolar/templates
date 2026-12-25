@@ -1,0 +1,100 @@
+{
+  "id": "isij-international-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "ISIJ International 投稿稿",
+    "en": "ISIJ International Submission"
+  },
+  "description": {
+    "zh": "适用于 ISIJ International 英文投稿的单栏审稿稿及独立作者题名页。",
+    "en": "For English ISIJ International submissions, with the single-column review manuscript and separate author title page."
+  },
+  "citationStyle": "american-chemical-society",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "ISIJ International current manuscript Word template and 2026-07 reference-format rules",
+    "url": "https://isijint.net/guide-to-authors/forms/"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "supporting-info",
+    "acknowledgements",
+    "nomenclature",
+    "appendix",
+    "bibliography",
+    "graphical-abstract",
+    "tables",
+    "figures"
+  ],
+  "params": {
+    "file_type": {
+      "type": "string",
+      "label": {
+        "zh": "文件类型",
+        "en": "File type"
+      },
+      "description": "Export the main manuscript, or the author details for the separate application title page.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title-page"
+      ],
+      "default": "manuscript",
+      "optionLabels": {
+        "manuscript": {
+          "zh": "正文稿",
+          "en": "Main manuscript"
+        },
+        "title-page": {
+          "zh": "作者题名页",
+          "en": "Author title page"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Select the manuscript category specified by the journal.",
+      "setup": false,
+      "options": [
+        "Regular Article",
+        "Review Article",
+        "Short Article",
+        "Note"
+      ],
+      "default": "Regular Article",
+      "optionLabels": {
+        "Regular Article": {
+          "zh": "研究论文",
+          "en": "Regular Article"
+        },
+        "Review Article": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "Short Article": {
+          "zh": "短论文",
+          "en": "Short Article"
+        },
+        "Note": {
+          "zh": "札记",
+          "en": "Note"
+        }
+      }
+    },
+    "conflict": {
+      "type": "string",
+      "label": {
+        "zh": "利益冲突",
+        "en": "Conflict of interest"
+      },
+      "description": "Enter the actual conflict-of-interest statement."
+    }
+  }
+}

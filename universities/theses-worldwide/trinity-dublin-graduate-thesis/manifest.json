@@ -1,0 +1,244 @@
+{
+  "id": "trinity-dublin-graduate-thesis",
+  "name": {
+    "zh": "都柏林圣三一学院硕博学位论文",
+    "en": "Trinity College Dublin Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于都柏林圣三一学院研究型硕士、博士学位论文及独立摘要。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses and separate abstracts at Trinity College Dublin. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IE",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "2026–27 University Calendar Part III Section I §§94–110, pp.38–39; July 2025 Submission Guidelines",
+    "url": "https://www.tcd.ie/media/tcd/calendar/graduate-studies-higher-degrees/section-I.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "declaration",
+    "summary",
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "Ph.D.",
+      "description": "Select your registered degree. Enter exact degree in Degree title for Other degree.",
+      "options": [
+        "Ph.D.",
+        "M.Litt.",
+        "M.Sc.",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Ph.D.": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "M.Litt.": {
+          "zh": "文学研究硕士",
+          "en": "Master in Letters"
+        },
+        "M.Sc.": {
+          "zh": "理学研究硕士",
+          "en": "Master in Science"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "default": "",
+      "description": "Registered qualification name if Other degree.",
+      "setup": false
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "School"
+      },
+      "default": "",
+      "description": "Registered school name.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "default": "",
+      "description": "Full name and title if included on your school title page.",
+      "setup": true
+    },
+    "approval_year": {
+      "type": "string",
+      "label": {
+        "zh": "批准年份",
+        "en": "Council approval year"
+      },
+      "default": "",
+      "description": "Year thesis approved by Council, not the initial submission year.",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "文档用途",
+        "en": "Document part"
+      },
+      "default": "thesis",
+      "description": "Calendar §110 requires separate A4 abstract PDF with full title and authors.",
+      "options": [
+        "thesis",
+        "abstract"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        }
+      },
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Type size"
+      },
+      "default": "12",
+      "description": "Black text at least 10 pt.",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10pt",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11pt",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12pt",
+          "en": "12 pt"
+        }
+      },
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "1.5",
+      "description": "Body must use 1.5 or double spacing. Standalone abstract may use single spacing.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 spacing"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Thesis language"
+      },
+      "default": "en",
+      "description": "Calendar allows English or Irish; other languages need prior approval.",
+      "options": [
+        "en",
+        "ga"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "ga": {
+          "zh": "爱尔兰语",
+          "en": "Gaeilge"
+        }
+      },
+      "setup": true
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "封面标识",
+        "en": "Cover mark"
+      },
+      "default": "no",
+      "description": "Optional authorised Trinity mark provided in cover-logo; not bundled.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "自供图片",
+          "en": "Show supplied mark"
+        }
+      },
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "supervisor"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

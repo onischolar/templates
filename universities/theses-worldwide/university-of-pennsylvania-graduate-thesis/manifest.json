@@ -1,0 +1,267 @@
+{
+  "id": "university-of-pennsylvania-graduate-thesis",
+  "name": {
+    "zh": "宾夕法尼亚大学硕博学位论文",
+    "en": "University of Pennsylvania Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于宾夕法尼亚大学博士学位论文和研究型硕士论文。OniScholar 社区模板。",
+    "en": "For University of Pennsylvania PhD dissertations and research master’s theses. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Penn PhD Dissertation Formatting Guide (2023-01-18), Research Master’s Thesis Formatting Guide (2026-06-22) and official Word sample",
+    "url": "https://provost.upenn.edu/for-students/graduate-and-professional-education/graduate-degrees/phd-students/dissertation-formatting/"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "preface",
+    "introduction",
+    "body",
+    "appendix",
+    "bibliography",
+    "index"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the doctoral dissertation or research master’s thesis.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Research master’s thesis"
+        }
+      }
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "研究生专业",
+        "en": "Graduate group"
+      },
+      "description": "Enter the exact official graduate group name, such as History.",
+      "default": "",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "For research master’s students, enter Master of Arts or Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Deposit year"
+      },
+      "description": "Enter the actual year of deposit.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full name | full faculty title. The name alone is printed on the abstract.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "研究生组主席",
+        "en": "Graduate group chair"
+      },
+      "description": "Full name | full faculty title.",
+      "default": "",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Full name | full faculty title; omitted when empty.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "论文委员会",
+        "en": "Dissertation committee"
+      },
+      "description": "One member per line: full name, faculty rank and department, external affiliation if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "specialization": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialization"
+      },
+      "description": "For FIGS or Wharton, enter your official specialization; the graduate group remains on the next line.",
+      "default": "",
+      "setup": false
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "description": "Select one of the recommended 10–12 point fonts; unavailable fonts fall back to the standard font group.",
+      "default": "times",
+      "setup": false,
+      "options": [
+        "times",
+        "arial",
+        "calibri",
+        "georgia"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman 12磅",
+          "en": "Times New Roman 12 pt"
+        },
+        "arial": {
+          "zh": "Arial 10磅",
+          "en": "Arial 10 pt"
+        },
+        "calibri": {
+          "zh": "Calibri 11磅",
+          "en": "Calibri 11 pt"
+        },
+        "georgia": {
+          "zh": "Georgia 11磅",
+          "en": "Georgia 11 pt"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Text spacing"
+      },
+      "description": "Double spacing is recommended. Footnotes and long quotations are single-spaced.",
+      "default": "double",
+      "setup": false,
+      "options": [
+        "double",
+        "single"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      }
+    },
+    "folio": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Keep at least one inch blank from the page number to the physical edge.",
+      "default": "bottom",
+      "setup": false,
+      "options": [
+        "bottom",
+        "top"
+      ],
+      "optionLabels": {
+        "bottom": {
+          "zh": "底部居中",
+          "en": "Bottom center"
+        },
+        "top": {
+          "zh": "顶部居中",
+          "en": "Top center"
+        }
+      }
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Doctoral dissertations: optional separate copyright page; do not include in master’s format.",
+      "default": "off",
+      "setup": false,
+      "options": [
+        "off",
+        "on"
+      ],
+      "optionLabels": {
+        "off": {
+          "zh": "不印",
+          "en": "Omit"
+        },
+        "on": {
+          "zh": "印版权页",
+          "en": "Print copyright page"
+        }
+      }
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "版权许可",
+        "en": "Copyright license"
+      },
+      "description": "Optional licence statement and URL for your copyright page.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "class": "thesis",
+  "review": {
+    "privateFields": [
+      "supervisor",
+      "cosupervisor",
+      "chair",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "copyright",
+      "license"
+    ]
+  },
+  "requires": "0.18.4"
+}

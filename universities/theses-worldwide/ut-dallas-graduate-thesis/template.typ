@@ -58,7 +58,7 @@
   show heading: set block(above: 15.6pt, below: 15.6pt, sticky: true)
   let section(c, listed: true, bold: false, source:none) = align(center, preserve-heading(source, heading(level: 1, numbering: none, outlined: listed, text(weight: if bold { "bold" } else { "regular" }, c))))
   pyramid(title)
-  if who != "" { v(29.4pt); row([by]); v(29.4pt); row(who) }
+  if who not in (none, "") { v(29.4pt); row([by]); v(29.4pt); row(who) }
   if cm.len() > 0 {
     context {
       let band = 258pt
@@ -66,7 +66,7 @@
       let roster = cm.enumerate().map(((i, a)) => if i == 0 and not lower(a).contains("chair") { a + ", Chair" } else { a })
       let heights = roster.map(x => measure(block(width: band, above: 0pt, below: 0pt, committee-row(x))).height)
       let title-extra = calc.max(0pt, measure(block(width: 468pt, pyramid(title))).height - 39.6pt)
-      let cover-extra = if who == "" { 0pt } else { calc.max(0pt, measure(block(width: 468pt, row(who))).height - 12pt) }
+      let cover-extra = if who in (none, "") { 0pt } else { calc.max(0pt, measure(block(width: 468pt, row(who))).height - 12pt) }
       let gap = calc.max(22pt, 69pt - calc.max(0, roster.len() - 4) * 12pt)
       v(calc.max(15pt, 152.4pt - calc.max(0pt, gap * (roster.len() - 1) - 207pt) - title-extra - cover-extra - calc.max(0pt, heights.sum() - 12pt * roster.len())))
       pad(left: 211.6pt, {
@@ -83,11 +83,11 @@
     }
   }
   flip()
-  if not blind and m("copyright_year") != "" and who != "" { v(219.6pt); seq(db, [Copyright #m("copyright_year")], who, [All Rights Reserved]); flip() }
+  if not blind and m("copyright_year") != "" and who not in (none, "") { v(219.6pt); seq(db, [Copyright #m("copyright_year")], who, [All Rights Reserved]); flip() }
   if not blind and m("dedication") != "" { v(164.4pt); row(m("dedication")); flip() }
   {
     pyramid(title)
-    if who != "" { v(57pt); row([by]); v(57pt); row(upper(who + if blind { "" } else { suffix })) }
+    if who not in (none, "") { v(57pt); row([by]); v(57pt); row(upper(who + if blind { "" } else { suffix })) }
     context { v(calc.max(25pt, 70.8pt - calc.max(0pt, measure(block(width: 468pt, pyramid(title))).height - 39.6pt))) }
     seq(db, form, [Presented to the Faculty of], [The University of Texas at Dallas], [in Partial Fulfillment], [of the Requirements], [for the Degree of])
     if degree != "" or m("field") != "" {
@@ -104,7 +104,7 @@
     if m("defended") != "" { v(13.8pt); plain(m("defended")) }; flip()
   }
   pyramid(title); v(29.4pt)
-  if who != "" { row(who + if m("degree_short") == "" { "" } else { ", " + m("degree_short") }); v(1.8pt) }
+  if who not in (none, "") { row(who + if m("degree_short") == "" { "" } else { ", " + m("degree_short") }); v(1.8pt) }
   row([The University of Texas at Dallas#if year != "" [,#h(3pt)#year]]); 
   section([ABSTRACT]); v(13.8pt)
   if advisor != "" { pad(left: 36pt, single([Supervising Professor: #advisor])); v(41.4pt) } else { v(14pt) }

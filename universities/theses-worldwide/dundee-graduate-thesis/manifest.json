@@ -1,0 +1,171 @@
+{
+  "id": "dundee-graduate-thesis",
+  "name": {
+    "zh": "邓迪大学研究学位论文",
+    "en": "University of Dundee Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于邓迪大学研究型硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Dundee. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Form and presentation of theses for higher degrees, updated 22 May 2026, Regulations 1–16",
+    "url": "https://www.dundee.ac.uk/corporate-information/form-and-presentation-theses-higher-degrees"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "contribution",
+    "research-declaration",
+    "data-access",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the registered research degree.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Master of Science (Research)",
+        "Master of Letters (Research)",
+        "Master of Laws (Research)",
+        "Doctor of Medicine",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Master of Science (Research)": {
+          "zh": "研究型理学硕士",
+          "en": "Master of Science (Research)"
+        },
+        "Master of Letters (Research)": {
+          "zh": "研究型文学硕士",
+          "en": "Master of Letters (Research)"
+        },
+        "Master of Laws (Research)": {
+          "zh": "研究型法学硕士",
+          "en": "Master of Laws (Research)"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter the registered degree if Other."
+    },
+    "award_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "授予日期",
+        "en": "Award date"
+      },
+      "description": "Month and year of award, e.g. December 2026.",
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "Times New Roman",
+      "label": {
+        "zh": "正文字体",
+        "en": "Font"
+      },
+      "description": "Choose Arial or Times New Roman (approved equivalent fallback).",
+      "setup": true,
+      "options": [
+        "Times New Roman",
+        "Arial"
+      ],
+      "optionLabels": {
+        "Times New Roman": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "Arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Full name of the supervisor.",
+      "setup": true
+    },
+    "candidate_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学生签署日期",
+        "en": "Candidate signature date"
+      },
+      "description": "Date of actual candidate signature."
+    },
+    "supervisor_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "导师签署日期",
+        "en": "Supervisor signature date"
+      },
+      "description": "Date of actual supervisor signature."
+    },
+    "publication_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "出版声明日期",
+        "en": "Publication signature date"
+      },
+      "description": "Date of actual candidate signature on electronic publication declaration."
+    },
+    "data_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "数据声明日期",
+        "en": "Data declaration date"
+      },
+      "description": "Date of actual signatures on the research data declaration."
+    }
+  }
+}

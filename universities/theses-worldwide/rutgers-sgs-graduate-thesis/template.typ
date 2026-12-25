@@ -36,7 +36,7 @@
  let spaced(..rows)={
   for (i,x) in rows.pos().enumerate(){if i>0{v(db)};row(x)}
  }
- if name!="" and m("copyright_year")!=""{
+ if name not in (none, "") and m("copyright_year")!=""{
   v(282.8pt)
   spaced([©#m("copyright_year")],name,[ALL RIGHTS RESERVED])
   flip()
@@ -62,7 +62,7 @@
  head([ABSTRACT OF THE #upper(form)])
  row(title)
  v(db)
- row(if name!=""{[by #upper(name)]}else{[]})
+ row(if name not in (none, ""){[by #upper(name)]}else{[]})
  if director!=""{
   v(43.2pt)
   row([#form Director:])

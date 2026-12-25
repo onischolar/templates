@@ -161,10 +161,18 @@
   set figure.caption(separator:[　])
   set math.equation(numbering:n=>[(#obj(es,n))],number-align:end)
   if "introduction" in slots {
-    heading[绪论]; slots.introduction; pagebreak(weak:true)
+    let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if not intro-titled{heading[绪论]}; slots.introduction; pagebreak(weak:true)
   }
   { show heading.where(level:1): h=>{if h.numbering!=none{pagebreak(weak:true)};h}; slots.body }
-  if "conclusion" in slots {pagebreak(weak:true);heading[结论];slots.conclusion}
+  if "conclusion" in slots {pagebreak(weak:true);{
+    let section-content = slots.conclusion
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading[结论] }; section-content
+  }}
   if slots.bibliography not in (none,[]) {
     pagebreak(weak:true);chapter([参考文献])
     render-bib(slots.bibliography,size:10.5pt,leading:6pt,entry-spacing:6pt,hanging-indent:2em)

@@ -71,10 +71,18 @@
     pagebreak(weak:true)
     upper(h)
   }
-  let section(t,content,listed:true)={
+  let section(t,content,listed:true,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,t)
-    content
+    let slot-nodes=if content.has("children"){content.children}else{(content,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      content
+    }
   }
   if has(s("assignment")) {section([ZADANIE ZÁVEREČNEJ PRÁCE],s("assignment"),listed:false)}
   if named{
@@ -174,7 +182,7 @@
   }
   if has(s("abbreviations")){section([ZOZNAM SKRATIEK A ZNAČIEK],s("abbreviations"))}
   if has(s("glossary")){section([SLOVNÍK],s("glossary"))}
-  if has(s("introduction")){section([ÚVOD],s("introduction"))}
+  if has(s("introduction")){section([ÚVOD],s("introduction"),owned-heading:true)}
   pagebreak(weak:true)
   counter(heading).update(0)
   s("body")

@@ -1,0 +1,210 @@
+{
+  "id": "radboud-university-nijmegen-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "nl",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "拉德堡德大学博士论文",
+    "en": "Radboud University Nijmegen Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于荷兰拉德堡德大学博士学位论文，含荷兰语、英语、荷兰语正式扉页及命题附页。OniScholar 社区模板。",
+    "en": "Doctoral dissertations at Radboud University Nijmegen, in Dutch or English, with Dutch title pages and a separate propositions insert. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Radboud Doctorate Regulations 2024, Dutch revision 6 May 2026, Chapter 5 Articles 68–79 and model Appendices VII–VIII",
+    "url": "https://www.ru.nl/sites/default/files/2026-05/ru-2024-promotiereglement-nl_v20260506.pdf"
+  },
+  "params": {
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Choose the 170 × 240 mm book trim or A4 reviewing copy.",
+      "setup": true,
+      "options": [
+        "book",
+        "a4"
+      ],
+      "optionLabels": {
+        "book": {
+          "zh": "170×240 毫米",
+          "en": "170 × 240 mm"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "default": "book"
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Document type"
+      },
+      "description": "Thesis main book or separate propositions sheet. Enter propositions in the propositions section.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "propositions"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis"
+        },
+        "propositions": {
+          "zh": "命题附页",
+          "en": "Propositions insert"
+        }
+      },
+      "default": "thesis"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the optional subtitle.",
+      "setup": false
+    },
+    "rector": {
+      "type": "string",
+      "label": {
+        "zh": "校长",
+        "en": "Rector Magnificus"
+      },
+      "description": "Enter the Rector Magnificus named in your approved title-page model, including titles.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the official date in Dutch, e.g. dinsdag 27 oktober 2026.",
+      "setup": true
+    },
+    "defense_time": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间",
+        "en": "Defence time"
+      },
+      "description": "Enter the Dutch time notation, e.g. 12.30.",
+      "setup": true
+    },
+    "promotor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "PhD supervisor"
+      },
+      "description": "Enter supervisor names including titles. Multiple names may be on separate lines.",
+      "setup": true
+    },
+    "copromotor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter co-supervisor name(s), if any, including academic titles.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Manuscript committee"
+      },
+      "description": "Enter the appointed manuscript committee members, each on a separate line.",
+      "setup": true
+    },
+    "birth_date": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期",
+        "en": "Birth date"
+      },
+      "description": "Only enter birth date if you request it on the title page. Use Dutch date format.",
+      "setup": false
+    },
+    "birth_place": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Birthplace"
+      },
+      "description": "Only enter birthplace if you request it on the title page.",
+      "setup": false
+    },
+    "publisher": {
+      "type": "string",
+      "label": {
+        "zh": "出版社",
+        "en": "Publisher"
+      },
+      "description": "Enter publisher and city if applicable; leave empty if not needed.",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "研究资助",
+        "en": "Funding"
+      },
+      "description": "Enter organisation(s) supporting the PhD, if applicable.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语题名",
+        "en": "English title"
+      },
+      "description": "For a Dutch thesis, enter the title in English.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "summary-other",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "data-management",
+    "contributions",
+    "vita",
+    "propositions"
+  ],
+  "review": {
+    "privateParams": [
+      "promotor",
+      "copromotor",
+      "committee",
+      "birth_date",
+      "birth_place",
+      "funding",
+      "defense_date",
+      "defense_time",
+      "publisher"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "contributions",
+      "vita",
+      "propositions"
+    ]
+  }
+}

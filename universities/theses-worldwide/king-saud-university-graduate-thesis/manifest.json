@@ -1,0 +1,226 @@
+{
+  "id": "king-saud-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "ar",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "沙特国王大学硕博士论文",
+    "en": "King Saud University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于沙特国王大学硕士及博士论文，含阿拉伯语和英语版式及双语摘要。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations for King Saud University in Arabic or English, including bilingual abstracts. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Deanship of Graduate Studies formatting guidance and trial Word master’s/doctoral templates updated 29 December 2025; current approved faculty guidance 16 December 2026",
+    "url": "https://graduatestudies.ksu.edu.sa/en/node/3384"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s thesis or doctoral dissertation. Supply the approved university emblem in cover-logo with alternative text.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the degree programme in the manuscript language.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the department in the manuscript language.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the faculty name in the manuscript language.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "Enter the university student number.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the full name and title of the supervisor in the manuscript language.",
+      "setup": true
+    },
+    "year_g": {
+      "type": "string",
+      "label": {
+        "zh": "公历年份",
+        "en": "Gregorian year"
+      },
+      "description": "Enter the year of degree conferral, e.g. 2026.",
+      "setup": true
+    },
+    "year_h": {
+      "type": "string",
+      "label": {
+        "zh": "伊历年份",
+        "en": "Hijri year"
+      },
+      "description": "Enter the year of degree conferral, e.g. 1448.",
+      "setup": true
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语题名",
+        "en": "Arabic title"
+      },
+      "description": "For an English manuscript, enter the Arabic title.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语题名",
+        "en": "English title"
+      },
+      "description": "For an Arabic manuscript, enter the English title.",
+      "setup": false
+    },
+    "author_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语姓名",
+        "en": "Arabic author name"
+      },
+      "description": "Enter the Arabic form of the candidate name for the Arabic title and abstract.",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语姓名",
+        "en": "English author name"
+      },
+      "description": "Enter the English form of the candidate name for the English title and abstract.",
+      "setup": false
+    },
+    "program_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语专业",
+        "en": "Arabic programme"
+      },
+      "description": "Enter the Arabic programme name for the Arabic title page of an English thesis.",
+      "setup": false
+    },
+    "department_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语系",
+        "en": "Arabic department"
+      },
+      "description": "Enter the Arabic department name when the manuscript is English.",
+      "setup": false
+    },
+    "faculty_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语学院",
+        "en": "Arabic faculty"
+      },
+      "description": "Enter the Arabic faculty name when the manuscript is English.",
+      "setup": false
+    },
+    "advisor_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿语导师",
+        "en": "Arabic supervisor"
+      },
+      "description": "Enter the supervisor name in Arabic for the Arabic title page.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the confirmed defence date for the acceptance page.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee members"
+      },
+      "description": "Enter each committee member and academic title on a separate line.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "abstract-en",
+    "abstract-ar",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ],
+    "privateParams": [
+      "student_id",
+      "advisor",
+      "advisor_ar",
+      "author_ar",
+      "author_en",
+      "committee",
+      "defense_date"
+    ]
+  }
+}

@@ -76,10 +76,18 @@
   show table:set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
   set math.equation(numbering:"(1)",supplement:[Équation])
   show footnote.entry:set text(size:10pt)
-  let part(t,x,listed:true)={
+  let part(t,x,listed:true,owned-heading:false)={
     next()
-    heading(numbering:none,outlined:listed,t)
-    x
+    let slot-nodes=if x.has("children"){x.children}else{(x,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      x
+    }
   }
   if named and "imprimatur" in slots{
     // Only the copy supplied by the author; no authorization is generated.
@@ -100,9 +108,9 @@
   context if query(figure.where(kind:image)).len()>0{part([Liste des figures],outline(title:none,target:figure.where(kind:image)),listed:false)}
   context if query(figure.where(kind:table)).len()>0{part([Liste des tableaux],outline(title:none,target:figure.where(kind:table)),listed:false)}
   next()
-  if "introduction" in slots{part([Introduction],s("introduction"))}
+  if "introduction" in slots{part([Introduction],s("introduction"),owned-heading:true)}
   slots.body
-  if "conclusion" in slots{part([Conclusion],s("conclusion"))}
+  if "conclusion" in slots{part([Conclusion],s("conclusion"),owned-heading:true)}
   if slots.bibliography not in (none,[],[ ]){part([Bibliographie],render-bib(slots.bibliography,hanging-indent:1em))}
   if "appendix" in slots{part([Annexes],{
     set heading(numbering:"A.1.")

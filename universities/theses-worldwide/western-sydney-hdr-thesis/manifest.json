@@ -1,0 +1,152 @@
+{
+  "id": "western-sydney-hdr-thesis",
+  "name": {
+    "zh": "西悉尼大学研究学位论文",
+    "en": "Western Sydney University Higher Degree by Research Thesis"
+  },
+  "description": {
+    "zh": "适用于西悉尼大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Higher degree by research master’s and doctoral theses at Western Sydney University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate Research School Higher Degree Research Examination Handbook 2025, pp. 7, 8 and Appendix 1, pp. 17–20; current HDR Examination Procedures",
+    "url": "https://www.westernsydney.edu.au/__data/assets/pdf_file/0006/1064364/HDR_Examination_Handbook_2025.pdf"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "authentication-signature",
+    "declarations",
+    "authorship-attribution",
+    "abbreviations",
+    "abstract",
+    "body",
+    "bibliography",
+    "background-bibliography",
+    "glossary",
+    "appendix",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your enrolled research degree; for a named professional doctorate fill Degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Doctor of Creative Arts",
+        "Master of Research",
+        "Master of Philosophy",
+        "Other research degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Doctor of Creative Arts": {
+          "zh": "创意艺术博士",
+          "en": "Doctor of Creative Arts"
+        },
+        "Master of Research": {
+          "zh": "研究硕士",
+          "en": "Master of Research"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Other research degree": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact registered degree title if Other research degree is selected."
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Year of actual thesis submission, e.g. 2026.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "sans",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Choose the family appropriate to your discipline.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "signature_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Actual signing date; add your own scanned or electronic signature in authentication-signature."
+    }
+  }
+}

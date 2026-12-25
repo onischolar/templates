@@ -50,11 +50,13 @@
  set footnote.entry(separator:line(length:35mm,stroke:.5pt),clearance:10pt,gap:3pt)
  show footnote.entry:set text(font:font,size:9pt,top-edge:9pt,bottom-edge:0pt)
  show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
- set heading(numbering:(..n)=>context{
+  let heading-parts=(slots.at("body",default:[]),slots.at("appendix",default:[])).filter(x=>x!=none).map(x=>if x.has("children"){x.children}else{(x,)}).flatten()
+  let first-heading=heading-parts.find(x=>x.func()==heading and x.depth==1)
+ let intro=first-heading!=none and first-heading.body==[引言]
+ set heading(numbering:(..n)=>{
   let xs=n.pos()
-  let intro=query(heading.where(level:1)).at(0,default:none)
   if xs.len()==1{
-   let i=xs.first() - (if intro!=none and intro.body==[引言]{1}else{0})
+   let i=xs.first() - (if intro{1}else{0})
    if i>0{numbering("一、",i)}
   }else{numbering(if xs.len()==2{"（一）"}else if xs.len()==3{"1."}else{"（1）"},xs.last())}
  })

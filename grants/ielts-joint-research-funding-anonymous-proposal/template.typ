@@ -35,8 +35,12 @@
   for (key,label) in defs {
     let v=s(key)
     if v!=[] {
-      heading(level:1,label)
-      block(breakable:true,pad(left:72pt,v))
+      if key=="introduction"{
+        let ns=if v.has("children"){v.children}else{(v,)}
+        let root=ns.position(it=>it.func()==heading and it.depth==1)
+        if root==none{heading(level:1,label);block(breakable:true,pad(left:72pt,v))}
+        else{ns.at(root);block(breakable:true,pad(left:72pt,(ns.slice(0,root)+ns.slice(root+1)).join()))}
+      }else{heading(level:1,label);block(breakable:true,pad(left:72pt,v))}
     }
   }
   if s("body")!=[] {

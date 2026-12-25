@@ -1,0 +1,26 @@
+{
+  "id": "research-ireland-investigator-research-proposal",
+  "name": {"zh":"Research Ireland Investigators 研究计划书","en":"Research Ireland Investigators EoI Research Proposal"},
+  "description": {"zh":"适用于 Research Ireland Investigators Programme 第一阶段（EOI）研究构想、研究计划和参考文献草稿。","en":"Research Idea, Research Plan and References drafts for the Research Ireland Investigators Programme expression of interest."},
+  "category":"report",
+  "class":"article",
+  "lang":"en-IE",
+  "requires":"0.18.4",
+  "citationStyle":"apa",
+  "reference":{"label":"Investigators Programme 2027 Call (18 December 2026), §2.2; latest available Stage 1 EoI Handbook (30 July 2025), pp.2,7–8; 2027 handbook pending","url":"https://www.researchireland.ie/funding/investigators"},
+  "slotOrder":["abstract","lay-abstract","research-idea","research-plan","body","bibliography"],
+  "params":{
+    "document_part":{
+      "type":"string","label":{"zh":"文档用途","en":"Document part"},"default":"idea","setup":true,
+      "description":"2027 EOI: Idea max 1 page; Plan max 3; References max 1. Abstracts are separate text fields. Follow final 2027 handbook for upload.",
+      "options":["idea","plan","references","abstract","lay-abstract"],
+      "optionLabels":{"idea":{"zh":"研究构想","en":"Research Idea"},"plan":{"zh":"研究计划","en":"Research Plan"},"references":{"zh":"参考文献","en":"References"},"abstract":{"zh":"研究摘要","en":"Research Abstract"},"lay-abstract":{"zh":"通俗摘要","en":"Lay Abstract"}}
+    },
+    "include_title":{
+      "type":"string","label":{"zh":"显示题名","en":"Show title"},"default":"yes",
+      "description":"Show the proposal title for a writing draft; omit personal and institutional details from anonymous EOI research text.",
+      "options":["yes","no"],"optionLabels":{"yes":{"zh":"显示","en":"Show"},"no":{"zh":"隐藏","en":"Hide"}}
+    }
+  },
+  "review":{"privateFields":["authors"],"privateSlots":[]}
+}

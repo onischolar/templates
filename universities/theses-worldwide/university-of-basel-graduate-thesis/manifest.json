@@ -1,0 +1,240 @@
+{
+  "id": "university-of-basel-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-CH",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "巴塞尔大学理学院博士论文",
+    "en": "University of Basel Faculty of Science Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于巴塞尔大学哲学自然科学学院博士论文（德语、英语），包括纸本和电子存档。OniScholar 社区模板。",
+    "en": "Doctoral thesis at the Faculty of Science of the University of Basel, in German or English, for printed and electronic deposit. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Faculty of Science Submission Regulations for Final Copies, April 2023 (Doctoral Regulations 2015); Library edoc instructions 2025",
+    "url": "https://philnat.unibas.ch/fileadmin/user_upload/philnat/3_Forschung/Pflichtexemplare_neue_Ordnung_E_September_23.pdf"
+  },
+  "params": {
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Select A4 or A5, both allowed by the faculty.",
+      "setup": true,
+      "default": "a4",
+      "options": [
+        "a4",
+        "a5"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "a5": {
+          "zh": "A5",
+          "en": "A5"
+        }
+      }
+    },
+    "deposit": {
+      "type": "string",
+      "label": {
+        "zh": "存档类型",
+        "en": "Deposit type"
+      },
+      "description": "Electronic includes repository notice; printed copy may need countersignature.",
+      "setup": true,
+      "default": "edoc",
+      "options": [
+        "edoc",
+        "print",
+        "signed"
+      ],
+      "optionLabels": {
+        "edoc": {
+          "zh": "电子存档",
+          "en": "Electronic deposit"
+        },
+        "print": {
+          "zh": "纸本",
+          "en": "Printed copy"
+        },
+        "signed": {
+          "zh": "纸本签字本",
+          "en": "Printed countersigned copy"
+        }
+      }
+    },
+    "degree_wording": {
+      "type": "string",
+      "label": {
+        "zh": "博士称谓",
+        "en": "Degree wording"
+      },
+      "description": "Choose the correct German grammatical form for the doctoral title.",
+      "setup": true,
+      "default": "doktor",
+      "options": [
+        "doktor",
+        "doktorin"
+      ],
+      "optionLabels": {
+        "doktor": {
+          "zh": "Doktor",
+          "en": "Doktor"
+        },
+        "doktorin": {
+          "zh": "Doktorin",
+          "en": "Doktorin"
+        }
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Deposit year"
+      },
+      "description": "Year of submitting statutory copies, not examination year.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "第一导师",
+        "en": "First supervisor"
+      },
+      "description": "Full academic titles and name of first supervisor.",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Second supervisor"
+      },
+      "description": "Full academic titles and name of second supervisor.",
+      "setup": true
+    },
+    "expert": {
+      "type": "string",
+      "label": {
+        "zh": "外部专家",
+        "en": "External expert"
+      },
+      "description": "Full academic titles and name of the external reviewer.",
+      "setup": false
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "学院批准日期",
+        "en": "Faculty approval date"
+      },
+      "description": "Date of the faculty meeting, not the viva or examination date.",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Dean at time of approval of the doctoral application.",
+      "setup": false
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "开放许可",
+        "en": "Open-access licence"
+      },
+      "description": "Select only rights you can grant; edoc repository rights are default.",
+      "setup": false,
+      "default": "edoc",
+      "options": [
+        "edoc",
+        "cc-by",
+        "cc-by-nc",
+        "cc-by-nd",
+        "cc-by-nc-nd",
+        "cc-by-sa",
+        "cc-by-nc-sa"
+      ],
+      "optionLabels": {
+        "edoc": {
+          "zh": "仅edoc",
+          "en": "edoc only"
+        },
+        "cc-by": {
+          "zh": "CC BY 4.0",
+          "en": "CC BY 4.0"
+        },
+        "cc-by-nc": {
+          "zh": "CC BY-NC 4.0",
+          "en": "CC BY-NC 4.0"
+        },
+        "cc-by-nd": {
+          "zh": "CC BY-ND 4.0",
+          "en": "CC BY-ND 4.0"
+        },
+        "cc-by-nc-nd": {
+          "zh": "CC BY-NC-ND 4.0",
+          "en": "CC BY-NC-ND 4.0"
+        },
+        "cc-by-sa": {
+          "zh": "CC BY-SA 4.0",
+          "en": "CC BY-SA 4.0"
+        },
+        "cc-by-nc-sa": {
+          "zh": "CC BY-NC-SA 4.0",
+          "en": "CC BY-NC-SA 4.0"
+        }
+      }
+    },
+    "cv": {
+      "type": "string",
+      "label": {
+        "zh": "电子简历",
+        "en": "Electronic CV"
+      },
+      "description": "Printed copies include CV; electronic copies may omit it for privacy.",
+      "setup": false,
+      "default": "include",
+      "options": [
+        "include",
+        "omit"
+      ],
+      "optionLabels": {
+        "include": {
+          "zh": "显示",
+          "en": "Include if supplied"
+        },
+        "omit": {
+          "zh": "隐藏",
+          "en": "Omit for electronic deposit"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "preface",
+    "acknowledgements",
+    "abstract",
+    "summary-de",
+    "summary-en",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "assistance",
+    "vita"
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "id": "iit-kanpur-graduate-thesis",
+  "name": {
+    "zh": "印度理工学院坎普尔分校学位论文",
+    "en": "Indian Institute of Technology Kanpur Thesis"
+  },
+  "description": {
+    "zh": "适用于印度理工学院坎普尔分校博士、研究型硕士、工学及设计硕士、本硕联合学位论文。OniScholar 社区模板。",
+    "en": "For PhD, MS by Research, M.Tech., M.Des. and dual-degree theses at IIT Kanpur. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "IIT Kanpur TPC Guidelines for Thesis Preparation (November 2019, current) and March 2026 sample",
+    "url": "https://iitk.ac.in/doaa/data/GUIDELINE_THESIS.pdf"
+  },
+  "citationStyle": "ieee",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your programme.",
+      "default": "phd",
+      "options": [
+        "phd",
+        "msr",
+        "mtech",
+        "mdes",
+        "btmt"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        },
+        "msr": {
+          "zh": "研究型硕士",
+          "en": "Master of Science by Research"
+        },
+        "mtech": {
+          "zh": "工学硕士",
+          "en": "Master of Technology"
+        },
+        "mdes": {
+          "zh": "设计硕士",
+          "en": "Master of Design"
+        },
+        "btmt": {
+          "zh": "本硕联合学位",
+          "en": "Dual B.Tech.–M.Tech."
+        }
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department or interdisciplinary programme.",
+      "setup": true
+    },
+    "roll_no": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Roll No."
+      },
+      "description": "Candidate roll number.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor(s)"
+      },
+      "description": "Full supervisor name(s).",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Month and year of thesis submission.",
+      "setup": true
+    },
+    "summary": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类别",
+        "en": "Summary title"
+      },
+      "description": "Choose Abstract or Synopsis; PhD up to 1,000 words, M.Tech. up to 300.",
+      "default": "abstract",
+      "options": [
+        "abstract",
+        "synopsis"
+      ],
+      "optionLabels": {
+        "abstract": {
+          "zh": "摘要",
+          "en": "Abstract"
+        },
+        "synopsis": {
+          "zh": "概要",
+          "en": "Synopsis"
+        }
+      },
+      "setup": true
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Emblem"
+      },
+      "description": "Supply the authorized IIT Kanpur emblem in the emblem slot with alt text.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show supplied emblem"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume"
+      },
+      "description": "Optional volume number, if required by the thesis.",
+      "default": ""
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Standard A4 or the allowed half-A4 book format; keep illustrations legible.",
+      "setup": true,
+      "default": "a4",
+      "options": [
+        "a4",
+        "a5"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "a5": {
+          "zh": "A5书本",
+          "en": "A5 book format"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "emblem",
+    "certificate",
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "symbols",
+    "publications",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "roll_no",
+      "department",
+      "supervisor",
+      "month_year"
+    ],
+    "privateSlots": [
+      "emblem",
+      "certificate",
+      "declaration",
+      "acknowledgements",
+      "dedication",
+      "publications"
+    ]
+  }
+}

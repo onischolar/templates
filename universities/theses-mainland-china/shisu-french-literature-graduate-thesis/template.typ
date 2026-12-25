@@ -108,12 +108,27 @@
   })
   show footnote.entry:set text(font:faces,size:9pt)
   show footnote.entry:set par(first-line-indent:0pt,justify:true,leading:3pt,spacing:3pt)
-  if "introduction" in slots {title([Introduction]);slots.introduction;pagebreak(weak:true)}
+  if "introduction" in slots {let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled {
+      for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+      }
+    }else{title([Introduction]); intro-content};pagebreak(weak:true)}
   {
     show heading.where(level:1): h=>{if h.numbering!=none{pagebreak(weak:true)};h}
     slots.body
   }
-  if "conclusion" in slots {pagebreak(weak:true);title([Conclusion]);slots.conclusion}
+  if "conclusion" in slots {let section-content=slots.conclusion
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      pagebreak(weak:true);
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:true);it}}else{it}
+      }
+    } else { pagebreak(weak:true);title([Conclusion]);slots.conclusion }}
   if slots.bibliography not in (none,[]) {
     pagebreak(weak:true);title([Bibliographie])
     let entries=slots.bib_entries.sorted(key:e=>e.at("order",default:e.index))

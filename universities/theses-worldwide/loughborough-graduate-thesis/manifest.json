@@ -1,0 +1,117 @@
+{
+  "id": "loughborough-graduate-thesis",
+  "name": {
+    "zh": "拉夫堡大学研究学位论文",
+    "en": "Loughborough University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于拉夫堡大学哲学硕士及博士标准论文。OniScholar 社区模板。",
+    "en": "Standard MPhil and PhD theses at Loughborough University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Code of Practice, §9 Standard Thesis (current 2026), Appendix III and Certificate of Originality July 2025",
+    "url": "https://www.lboro.ac.uk/services/doctoral-college/code-of-practice/9-standard-thesis-format/"
+  },
+  "slotOrder": [
+    "originality",
+    "access-form",
+    "contribution",
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the research degree.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        }
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "E.g. December 2026.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "E.g. 2026.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Name of the School."
+    },
+    "output_mode": {
+      "type": "string",
+      "default": "draft",
+      "label": {
+        "zh": "输出模式",
+        "en": "Output mode"
+      },
+      "description": "Draft includes optional author-supplied form text; final body omits it so the completed official form can be inserted separately.",
+      "options": [
+        "draft",
+        "final"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "含表单预览",
+          "en": "Draft with form text"
+        },
+        "final": {
+          "zh": "正式正文",
+          "en": "Final without form pages"
+        }
+      }
+    },
+    "official_form_pages": {
+      "type": "string",
+      "default": "0",
+      "label": {
+        "zh": "官方表单页数",
+        "en": "Official form pages"
+      },
+      "description": "Count the completed official form pages to be inserted after the title page in final mode."
+    }
+  }
+}

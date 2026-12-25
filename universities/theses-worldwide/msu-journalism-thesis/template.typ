@@ -140,10 +140,18 @@
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:1.5pt,spacing:1.5pt,first-line-indent:0pt,justify:true)
   set math.equation(numbering:n=>[(#n)],supplement:[Формула],number-align:right)
-  let part(t,body,listed:true)={
+  let part(t,body,listed:true,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,t)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      body
+    }
   }
   if not phd{counter(page).update(2)}
   set page(numbering:if phd{"1"}else{none},header:if phd{context align(center,counter(page).display("1"))}else{none},footer:none)
@@ -159,7 +167,7 @@
     if has(s("abstract-en")){part([Abstract],s("abstract-en"),listed:false)}
   }
   if named and has(s("acknowledgements")){part([Благодарности],s("acknowledgements"),listed:false)}
-  if has(s("introduction")){part([Введение],s("introduction"))}
+  if has(s("introduction")){part([Введение],s("introduction"),owned-heading:true)}
   s("body")
   if has(s("conclusion")){part([Заключение],s("conclusion"))}
   if phd and has(s("abbreviations")){part([Список сокращений и условных обозначений],s("abbreviations"))}

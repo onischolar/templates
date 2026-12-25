@@ -65,7 +65,7 @@
    let height=measure(title-lines+person+requirement+license,width:W).height
    let g=calc.min(1,calc.max(0.1,(635pt-height)/495pt))
    v(164.8pt*g,weak:false);title-lines
-   if not blind and author!=""{
+   if not blind and author not in (none, ""){
      v(43.2pt*g,weak:false);cl([by])
      v(43.2pt*g,weak:false);person
    }
@@ -80,7 +80,7 @@
  let identity()={
    v(13.8pt,weak:false)
    cl(title,lead:1.8pt)
-   if not blind and author!=""{
+   if not blind and author not in (none, ""){
      v(gap,weak:false);cl(group(([by],author)))
    }
  }

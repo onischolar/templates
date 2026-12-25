@@ -99,7 +99,7 @@
     v(44pt)
     crow([by])
     v(16.4pt)
-    crow(if person!="" {person} else {blank})
+    crow(if person not in (none, "") {person} else {blank})
     v(57.8pt)
     crow([A #kind submitted to the faculty of\
       The University of North Carolina at Charlotte\
@@ -147,13 +147,13 @@
   counter(page).update(2)
   if g("copyright_page",d:true) {
     v(1fr)
-    crow([©#g("year")\ #if person!="" {person} else {blank}\ ALL RIGHTS RESERVED])
+    crow([©#g("year")\ #if person not in (none, "") {person} else {blank}\ ALL RIGHTS RESERVED])
     v(43.4pt)
     next()
   }
   head([ABSTRACT],listed:false,gap:30.2pt)
   crow({
-    if blind or person=="" {title} else {[#upper(person). #title]}
+    if blind or person in (none, "") {title} else {[#upper(person). #title]}
     if chair!="" {linebreak();[(Under the direction of #upper(chair))]}
   })
   v(30.2pt)

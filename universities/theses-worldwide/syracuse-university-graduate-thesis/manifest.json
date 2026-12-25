@@ -1,0 +1,126 @@
+{
+  "id": "syracuse-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "雪城大学硕博学位论文",
+    "en": "Syracuse University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于雪城大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For Syracuse University master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Syracuse Graduate School Guidelines for Doctoral Dissertations & Master’s Theses; current April 2, 2025 electronic submission checklist and official title/copyright Word samples",
+    "url": "https://graduateschool.syr.edu/wp-content/uploads/2015/05/Doctoral-Dissertation-Masters-theses-Format-Guidelines.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "preface",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "appendix",
+    "bibliography",
+    "index",
+    "biography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose master’s thesis or doctoral dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the complete degree name, e.g. Doctor of Philosophy in Education.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既往学位",
+        "en": "Previous degrees"
+      },
+      "description": "Enter each earned degree, institution, and year; separate entries with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month and year"
+      },
+      "description": "Enter the official conferral month and year, e.g. December 2026.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor’s name, to appear on the independent signature title page.",
+      "default": ""
+    },
+    "output_mode": {
+      "type": "string",
+      "label": {
+        "zh": "输出类型",
+        "en": "Output type"
+      },
+      "description": "Choose formal unsigned ETD or a separate advisor signature title page.",
+      "default": "etd",
+      "setup": true,
+      "options": [
+        "etd",
+        "signature"
+      ],
+      "optionLabels": {
+        "etd": {
+          "zh": "正式论文",
+          "en": "ETD manuscript"
+        },
+        "signature": {
+          "zh": "签署题页",
+          "en": "Signature title page"
+        }
+      }
+    }
+  }
+}

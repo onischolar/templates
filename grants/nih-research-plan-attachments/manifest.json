@@ -1,0 +1,37 @@
+{
+  "id": "nih-research-plan-attachments",
+  "class": "article",
+  "category": "report",
+  "lang": "en-US",
+  "name": {
+    "zh": "美国 NIH 科研计划申请附件",
+    "en": "NIH Research Plan Attachments"
+  },
+  "description": {
+    "zh": "适用于美国 NIH 科研资助申请的具体目标、研究策略和参考文献附件，包括 R01、R03、R21、RP1 等共同格式。",
+    "en": "For NIH Specific Aims, Research Strategy and Bibliography & References Cited attachments, including R01, R03, R21 and RP1."
+  },
+  "reference": {
+    "label": "NIH SF424 Research Instructions Forms I, R.400 and R.220; Format Attachments 30 September 2024; Page Limits 30 September 2026",
+    "url": "https://www.grants.nih.gov/grants-process/write-application/how-to-apply-application-guide/format-attachments"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "american-sociological-association",
+  "slotOrder": ["abstract", "specific-aims", "introduction", "significance", "innovation", "approach", "body", "conclusion", "appendix", "bibliography"],
+  "params": {
+    "attachment": {
+      "type": "string",
+      "label": {"zh": "附件类型", "en": "Attachment"},
+      "description": "Aims: 1 page, no figures. Strategy: R01 12 pages, R03/R21 6; RP1 per NOFO. References separate; add required PMCIDs manually.",
+      "default": "strategy",
+      "setup": true,
+      "options": ["strategy", "aims", "references"],
+      "optionLabels": {
+        "strategy": {"zh": "研究策略", "en": "Research Strategy"},
+        "aims": {"zh": "具体目标", "en": "Specific Aims"},
+        "references": {"zh": "参考文献", "en": "Bibliography & References Cited"}
+      }
+    }
+  },
+  "review": {"privateFields": ["authors"], "privateSlots": ["acknowledgements"]}
+}

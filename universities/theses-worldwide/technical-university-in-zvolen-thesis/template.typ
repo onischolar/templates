@@ -92,10 +92,18 @@
   show heading.where(level:2):set text(size:14pt,top-edge:14pt)
   show heading.where(level:3):set text(size:12pt,top-edge:12pt)
   show heading.where(level:4):set text(size:12pt,top-edge:12pt,style:"italic")
-  let section(t,content,listed:true)={
+  let section(t,content,listed:true,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,t)
-    content
+    let slot-nodes=if content.has("children"){content.children}else{(content,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      content
+    }
   }
   if named and has(s("assignment")){section([Zadanie záverečnej práce],s("assignment"),listed:false)}
   if named{
@@ -191,7 +199,7 @@
   if has(s("abbreviations")) or has(s("symbols")){section(tr([Zoznam skratiek a značiek],[List of abbreviations and symbols]),{s("abbreviations");s("symbols")})}
   if has(s("glossary")){section(tr([Slovník termínov],[Glossary]),s("glossary"))}
   if has(s("errata")){section([Errata],s("errata"))}
-  if has(s("introduction")){section(tr([Úvod],[Introduction]),s("introduction"))}
+  if has(s("introduction")){section(tr([Úvod],[Introduction]),s("introduction"),owned-heading:true)}
   let plain(c)=if c.has("text"){c.text}else if c.has("children"){c.children.map(plain).join()}else{""}
   let groups(body)={
     let out=()
@@ -227,7 +235,7 @@
       }else{b.join()}
     }
   }
-  if has(s("conclusion")){section(tr([Záver],[Conclusion]),s("conclusion"))}
+  if has(s("conclusion")){section(tr([Záver],[Conclusion]),s("conclusion"),owned-heading:true)}
   if has(s("summary-sk")){section([Resumé],s("summary-sk"))}
   if has(s("bibliography")) or has(s("bib_manual")){
     section(tr([Zoznam použitej literatúry],[References]),render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead,hanging-indent:0pt))

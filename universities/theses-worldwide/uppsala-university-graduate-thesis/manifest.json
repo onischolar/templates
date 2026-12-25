@@ -1,0 +1,180 @@
+{
+  "id": "uppsala-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "sv-SE",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "乌普萨拉大学博士及中间学位论文",
+    "en": "Uppsala University Doctoral and Licentiate Thesis"
+  },
+  "description": {
+    "zh": "适用于乌普萨拉大学博士与Licentiate学位论文（瑞典语、英语），含专著和论文集形式。OniScholar 社区模板。",
+    "en": "Doctoral and licentiate thesis manuscript at Uppsala University, in Swedish or English, for monographs and compilation theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "University Library thesis template 19 October 2026 and Formatting your thesis in Word",
+    "url": "https://www.uu.se/en/library/publish/publish-your-thesis"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select doctoral or licentiate thesis.",
+      "setup": true,
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "licentiate"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "licentiate": {
+          "zh": "Licentiate",
+          "en": "Licentiate"
+        }
+      }
+    },
+    "thesis_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Thesis type"
+      },
+      "description": "Compilation includes a list of papers; monograph does not require it.",
+      "setup": true,
+      "default": "compilation",
+      "options": [
+        "compilation",
+        "monograph"
+      ],
+      "optionLabels": {
+        "compilation": {
+          "zh": "论文集",
+          "en": "Compilation"
+        },
+        "monograph": {
+          "zh": "专著",
+          "en": "Monograph"
+        }
+      }
+    },
+    "heading_mode": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Chapter numbering"
+      },
+      "description": "Use unnumbered headings as in the Word template, or numbered chapters if your series uses them.",
+      "setup": true,
+      "default": "none",
+      "options": [
+        "none",
+        "numbered"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "numbered": {
+          "zh": "分级编号",
+          "en": "Numbered"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Official department as registered in DiVA.",
+      "setup": true
+    },
+    "series": {
+      "type": "string",
+      "label": {
+        "zh": "丛书名称",
+        "en": "Series"
+      },
+      "description": "Enter your approved series. Thesis Production replaces title and abstract pages from DiVA.",
+      "setup": false
+    },
+    "series_number": {
+      "type": "string",
+      "label": {
+        "zh": "丛书编号",
+        "en": "Series no."
+      },
+      "description": "Enter only the assigned series number.",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年份",
+        "en": "Year"
+      },
+      "description": "Enter publication year registered in DiVA.",
+      "setup": true
+    },
+    "defence": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间地点",
+        "en": "Defence details"
+      },
+      "description": "Enter approved date, time and venue if known.",
+      "setup": false
+    },
+    "examiner": {
+      "type": "string",
+      "label": {
+        "zh": "评审专家",
+        "en": "Faculty examiner"
+      },
+      "description": "Enter the approved examiner name and affiliation.",
+      "setup": false
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "description": "Enter assigned ISBN if available.",
+      "setup": false
+    },
+    "urn": {
+      "type": "string",
+      "label": {
+        "zh": "URN",
+        "en": "URN"
+      },
+      "description": "Enter assigned persistent identifier from DiVA if available.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "papers",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "summary-sv",
+    "summary-en",
+    "vita"
+  ]
+}

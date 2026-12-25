@@ -61,7 +61,7 @@
  spread(((0pt,ctl(strong(title))),
    (98.4pt,center-lines(([A #kind Submitted in Partial Fulfillment],[of the Requirements for the Degree of #degree]))),
    (126pt,center-lines((author,[University of Northern Iowa],[#month #year]))),
-   (181.2pt,center-lines(([Copyright #copyright #if author!="" {[ by #author]}],[All Rights Reserved])))))
+   (181.2pt,center-lines(([Copyright #copyright #if author not in (none, "") {[ by #author]}],[All Rights Reserved])))))
  set page(numbering:"i",header:folio("i"),header-ascent:24.8pt)
  counter(page).update(2)
  head([Abstract],listed:false)

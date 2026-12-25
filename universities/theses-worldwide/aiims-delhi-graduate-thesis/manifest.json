@@ -1,0 +1,157 @@
+{
+  "id": "aiims-delhi-graduate-thesis",
+  "name": {
+    "zh": "全印度医学科学研究所（新德里）学位论文",
+    "en": "AIIMS New Delhi Thesis"
+  },
+  "description": {
+    "zh": "适用于全印度医学科学研究所新德里校区博士及医学、外科、牙科专业学位论文。OniScholar 社区模板。",
+    "en": "For AIIMS New Delhi PhD, MD, MS, MDS, DM and M.Ch. theses. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "AIIMS New Delhi Academic Rules and Procedures (2021 revised); Academic Section thesis advisory 13 December 2023",
+    "url": "https://www.aiims.edu/aiims/academic/Academic%20Rules%20n%20Procedures-8-3-22.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree to use the PhD or clinical postgraduate title form.",
+      "default": "phd",
+      "setup": true,
+      "options": [
+        "phd",
+        "md",
+        "ms",
+        "mds",
+        "dm",
+        "mch"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        },
+        "md": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine (MD)"
+        },
+        "ms": {
+          "zh": "外科硕士",
+          "en": "Master of Surgery (MS)"
+        },
+        "mds": {
+          "zh": "牙科硕士",
+          "en": "Master of Dental Surgery"
+        },
+        "dm": {
+          "zh": "医学专科博士",
+          "en": "Doctorate of Medicine (DM)"
+        },
+        "mch": {
+          "zh": "外科专科硕士",
+          "en": "Master of Chirurgiae (M.Ch.)"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name, e.g. Department of Physiology.",
+      "default": "",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialty"
+      },
+      "description": "For the clinical degree title, enter the specialty named by the department.",
+      "default": "",
+      "setup": true
+    },
+    "roll_no": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Roll No."
+      },
+      "description": "Enter the official registration/roll number.",
+      "default": "",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month/year"
+      },
+      "description": "Month and year of the thesis submission, e.g. December 2026.",
+      "default": "",
+      "setup": true
+    },
+    "guide": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Chief guide"
+      },
+      "description": "Official chief supervisor name and title.",
+      "default": "",
+      "setup": true
+    },
+    "co_guide": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-guide(s)"
+      },
+      "description": "Names and professional titles; separate long entries using semicolons.",
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Certificate date"
+      },
+      "description": "Date on the department certification.",
+      "default": ""
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Institute emblem"
+      },
+      "description": "If required, insert an authorized logo in the emblem slot with meaningful alt text.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "None"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "User-supplied"
+        }
+      }
+    }
+  },
+  "class": "thesis"
+}

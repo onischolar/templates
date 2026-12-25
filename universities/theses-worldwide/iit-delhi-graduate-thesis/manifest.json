@@ -1,0 +1,253 @@
+{
+  "id": "iit-delhi-graduate-thesis",
+  "name": {
+    "zh": "印度理工学院德里分校学位论文",
+    "en": "Indian Institute of Technology Delhi Thesis"
+  },
+  "description": {
+    "zh": "适用于印度理工学院德里分校博士及能源科学与工程系硕士学位论文。OniScholar 社区模板。",
+    "en": "For doctoral theses and M.Tech. theses of the Department of Energy Science and Engineering at IIT Delhi. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "citationStyle": "association-for-computing-machinery",
+  "reference": {
+    "label": "IIT Delhi PhD Ordinances 2025 and Central Library thesis guidelines 2026",
+    "url": "https://academics.iitd.ac.in/wp-content/uploads/2025/09/PhD_Ord_Final_052025.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "PhD (institute-wide) or M.Tech. (DESE only).",
+      "default": "phd",
+      "options": [
+        "phd",
+        "mtech"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mtech": {
+          "zh": "能源系硕士",
+          "en": "M.Tech. (DESE)"
+        }
+      },
+      "setup": true
+    },
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "提交阶段",
+        "en": "Submission stage"
+      },
+      "description": "Choose final to include the physical binding cover.",
+      "default": "final",
+      "options": [
+        "final",
+        "review"
+      ],
+      "optionLabels": {
+        "final": {
+          "zh": "最终稿",
+          "en": "Final"
+        },
+        "review": {
+          "zh": "送审稿",
+          "en": "Review"
+        }
+      },
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "PhD Annexure C permits 18 or 24 pt.",
+      "default": "18",
+      "options": [
+        "18",
+        "24"
+      ],
+      "optionLabels": {
+        "18": {
+          "zh": "1.5倍",
+          "en": "1.5 lines (18 pt)"
+        },
+        "24": {
+          "zh": "2倍",
+          "en": "Double (24 pt)"
+        }
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院或部门",
+        "en": "Department or Centre"
+      },
+      "description": "Official institute department or centre.",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Month and year of submission.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor(s)"
+      },
+      "description": "Full name(s) of supervisor(s).",
+      "setup": true
+    },
+    "entry_number": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Entry number"
+      },
+      "description": "Candidate entry number.",
+      "setup": true
+    },
+    "signed_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Date"
+      },
+      "description": "Date for signed pages."
+    },
+    "place": {
+      "type": "string",
+      "label": {
+        "zh": "地点",
+        "en": "Place"
+      },
+      "description": "Place of declaration."
+    },
+    "contact": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Contact number"
+      },
+      "description": "Optional candidate contact for M.Tech. undertaking."
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "邮箱",
+        "en": "Email"
+      },
+      "description": "Optional candidate email for M.Tech. undertaking."
+    },
+    "ai": {
+      "type": "string",
+      "label": {
+        "zh": "AI声明",
+        "en": "AI declaration"
+      },
+      "description": "Choose the accurate disclosure or enter your own declaration in the declaration slot.",
+      "default": "pending",
+      "options": [
+        "pending",
+        "used",
+        "none"
+      ],
+      "optionLabels": {
+        "pending": {
+          "zh": "待填写",
+          "en": "To be completed"
+        },
+        "used": {
+          "zh": "已披露使用",
+          "en": "Use disclosed"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "No AI tools used"
+        }
+      }
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Emblem"
+      },
+      "description": "Provide authorized IIT Delhi emblem in emblem slot with alt text.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show supplied emblem"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "emblem",
+    "examiners",
+    "src-members",
+    "dedication",
+    "declaration",
+    "certificate",
+    "acknowledgements",
+    "abstract",
+    "saar",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "biography"
+  ],
+  "review": {
+    "privateFields": [
+      "entry_number",
+      "supervisor",
+      "signed_date",
+      "place",
+      "contact",
+      "email",
+      "ai"
+    ],
+    "privateSlots": [
+      "emblem",
+      "examiners",
+      "src-members",
+      "dedication",
+      "declaration",
+      "certificate",
+      "acknowledgements",
+      "publications",
+      "biography"
+    ]
+  }
+}

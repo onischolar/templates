@@ -20,12 +20,19 @@
   let leading = if journal { 10pt } else { 2pt }
   let part(k, title, numbered: false) = {
     if k in slots {
-      if numbered {
+      if k=="conclusion"{let section-content=slots.at(k)
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1 { {set heading(outlined:false);it} } else {it}
+      }
+    } else { heading(level:1,outlined:false,title);section-content }}else{if numbered {
         heading(level: 1, outlined: false, title)
       } else {
         heading(level: 1, numbering: none, outlined: false, title)
       }
-      slots.at(k)
+      slots.at(k)}
     }
   }
   let num(..ns) = {

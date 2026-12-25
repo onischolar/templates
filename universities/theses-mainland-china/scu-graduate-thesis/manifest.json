@@ -1,0 +1,188 @@
+{
+  "id": "scu-graduate-thesis",
+  "name": {
+    "zh": "四川大学硕士、博士学位论文",
+    "en": "Sichuan University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于四川大学硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s and doctoral theses at Sichuan University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "四川大学硕士、博士学位论文格式（2017年校内公开版）；2026年校方参照及2025年声明、授权书",
+    "url": "https://ggglxy.scu.edu.cn/info/1049/1829.htm"
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "acknowledgements"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "default": "16k",
+      "setup": true,
+      "options": [
+        "16k",
+        "a4"
+      ],
+      "optionLabels": {
+        "16k": {
+          "zh": "16开",
+          "en": "16k"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "description": "校级公开范本为16开；院系明确要求A4时选择A4。"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "School or department"
+      },
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "default": "",
+      "setup": true
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      },
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      },
+      "default": "",
+      "setup": true
+    },
+    "award_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予学位日期",
+        "en": "Degree conferral date"
+      },
+      "default": "",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "default": "",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "Author in English"
+      },
+      "default": "",
+      "setup": false
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "Major in English"
+      },
+      "default": "",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文培养单位",
+        "en": "School in English"
+      },
+      "default": "",
+      "setup": false
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文指导教师",
+        "en": "Supervisor in English"
+      },
+      "default": "",
+      "setup": false
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文完成日期",
+        "en": "Completion date in English"
+      },
+      "default": "",
+      "setup": false
+    }
+  }
+}

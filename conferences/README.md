@@ -1,6 +1,6 @@
 # Conferences · 会议论文
 
-35 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
+38 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
 
 | Template | 模板 | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -13,6 +13,7 @@
 | [AISTATS 2027 Manuscript](aistats-2027) | AISTATS 2027 会议投稿稿 | `apa` | [AISTATS 2027 official formatting and submission FAQ](https://virtual.aistats.org/Conferences/2027/SubmissionFAQ) |
 | [BMVC 2026 conference paper](bmvc-2026) | BMVC 2026 会议论文 | `hand` | [BMVC 2026 Author Guidelines and Author Kit](https://bmvc2026.bmva.org/authors/author-guidelines/) |
 | [CogSci 2027 Full Paper](cogsci-2027-full-paper) | CogSci 2027 完整会议论文 | `apa` | [Cognitive Science Society 2027 full paper author kit](https://github.com/neilbramley/cogscisoc) |
+| [COLT 2027 Conference Paper](colt-2027-conference-submission) | COLT 2027 会议论文 | `chicago-author-date` | [COLT 2027 call for papers and formatting requirements; latest available COLT 2026 PMLR author sample](https://www.learningtheory.org/colt2027/cfp.html) |
 | [CoRL 2026 conference paper](corl-2026) | CoRL 2026 会议论文 | `elsevier-with-titles` | [CoRL 2026 Instructions for Authors](https://2026.corl.org/contributions/instruction-for-authors) |
 | [ECCV 2026 Submission](eccv-2026-lncs) | ECCV 2026 投稿稿 | `springer-lecture-notes-in-computer-science-alphabetical` | [ECCV 2026 official author template and guidelines](https://eccv.ecva.net/Conferences/2026/SubmissionPolicies) |
 | [Forum Acusticum 2027 Conference Paper](forum-acusticum-2027) | Forum Acusticum 2027 会议论文投稿稿 | `ieee` | [Forum Acusticum 2027 official submission templates](https://acoustics27.com/index.php/paper-submission-to-forum-acusticum-2027-proceedings/) |
@@ -33,9 +34,11 @@
 | [Interspeech 2027 conference paper](interspeech-2027) | Interspeech 2027 会议论文 | `ieee` | [Interspeech 2027 Paper Kit and author instructions](https://interspeech2027.org/for_authors/prepare-a-submission/) |
 | [JACoW Conference Paper](jacow-proceedings-paper) | JACoW 双栏会议论文 | `ieee` | [JACoW Author Templates and Style Guides](https://www.jacow.org/Authors/Templates) |
 | [LIPIcs Proceedings Final Manuscript](lipics-proceedings-final) | LIPIcs 会议论文终稿 | `springer-lecture-notes-in-computer-science-alphabetical` | [Dagstuhl Publishing: official LIPIcs author files](https://www.dagstuhl.de/publishing/series/details/lipics) |
+| [LREC 2026 Conference Paper](lrec-2026-conference-submission) | LREC 2026 会议论文 | `association-for-computational-linguistics` | [LREC 2026 Author’s Kit and September 2025 official Word template](https://lrec2026.info/authors-kit/) |
 | [NDSS Symposium 2027 Conference Manuscript](ndss-conference) | NDSS 2027 会议论文 | `ieee` | [NDSS Symposium 2027 Call for Papers and conference template](https://www.ndss-symposium.org/ndss2027/submissions/templates/) |
 | [NeurIPS conference paper](neurips-review) | NeurIPS 会议论文 | `apa` | [NeurIPS](https://neurips.cc/) |
 | [PVLDB / VLDB Two-Column Submission](pvldb-v20-submission) | PVLDB / VLDB 双栏投稿稿 | `association-for-computing-machinery` | [VLDB 2027 / PVLDB Vol. 20 official formatting guidelines and manuscript template](https://www.vldb.org/2027/formatting-guidelines.html) |
 | [Robotics: Science and Systems 2027 Paper](rss-2027-submission) | RSS 2027 会议论文 | `springer-lecture-notes-in-computer-science-alphabetical` | [Robotics: Science and Systems 2027 official paper format and author template](https://roboticsconference.org/information/cfp/) |
+| [SCITEPRESS Conference Proceedings Paper](scitepress-conference-proceedings-submission) | SCITEPRESS 国际会议论文 | `apa` | [SCITEPRESS conference Word package, October 2026 sample and April 2026 format instructions; VISAPP 2027 guidelines](https://visapp.scitevents.org/Templates.aspx) |
 | [UAI 2027 Conference Manuscript](uai-conference-2027) | UAI 2027 会议论文 | `apa` | [UAI 2027 official submission instructions](https://www.auai.org/uai2027/submission_instructions) |
 | [USENIX Two-Column Conference Paper](usenix-conference-paper) | USENIX 通用双栏论文 | `springer-lecture-notes-in-computer-science-alphabetical` | [USENIX Conference Paper Templates and USENIX Security 2027 Author Kit](https://www.usenix.org/conferences/author-resources/paper-templates) |

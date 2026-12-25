@@ -1,0 +1,61 @@
+{
+  "id": "arc-discovery-projects-narrative",
+  "name": {
+    "zh": "ARC Discovery Projects 项目说明书",
+    "en": "ARC Discovery Projects Project Description"
+  },
+  "description": {
+    "zh": "适用于澳大利亚研究委员会 Discovery Projects DP27 完整申请的 C1 项目说明及 C2 能力陈述草稿。",
+    "en": "Draft the C1 Project Description and separate C2 Capability Statement for ARC Discovery Projects DP27."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ARC DP27 Full Application Instructions to Applicants, pp.3,9–10; Full Application Sample Form p.8; DP28 instructions forthcoming",
+    "url": "https://sites.research.unimelb.edu.au/__data/assets/pdf_file/0008/5498369/DP27-Full-Application-Instructions-to-Applicants.pdf"
+  },
+  "slotOrder": [
+    "project-quality",
+    "benefit",
+    "communication",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "capability"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "文档用途",
+        "en": "Document part"
+      },
+      "default": "description",
+      "description": "DP27 C1 max 7 A4 pages including references. C2 is a separate 3,000-character field. DP28 instructions are pending.",
+      "setup": true,
+      "options": [
+        "description",
+        "capability"
+      ],
+      "optionLabels": {
+        "description": {
+          "zh": "项目说明",
+          "en": "Project Description (C1)"
+        },
+        "capability": {
+          "zh": "能力陈述",
+          "en": "Capability Statement (C2)"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  }
+}

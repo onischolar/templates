@@ -1,0 +1,232 @@
+{
+  "id": "delhi-university-graduate-thesis",
+  "name": {
+    "zh": "德里大学博士学位论文",
+    "en": "University of Delhi PhD Thesis"
+  },
+  "description": {
+    "zh": "适用于德里大学博士学位论文，含数学系格式要求。OniScholar 社区模板。",
+    "en": "For doctoral theses at the University of Delhi, including its mathematics format. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "citationStyle": "american-mathematical-society-numeric",
+  "reference": {
+    "label": "University of Delhi PhD Examination Forms, 24 September 2026, Forms 8–9; Department of Mathematics thesis format (current official listing)",
+    "url": "https://durslt.du.ac.in/Du_Online_Phd/Docs/PhD_Forms/PhD_Forms.pdf"
+  },
+  "params": {
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Full official department name.",
+      "default": "",
+      "setup": true
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Subject"
+      },
+      "description": "Approved discipline of the doctoral degree, e.g. Mathematics.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official faculty name, if required by your department.",
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Name of research supervisor.",
+      "default": "",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Other approved supervisor, if any.",
+      "default": ""
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "院系负责人",
+        "en": "Department head"
+      },
+      "description": "Head of department who countersigns the certificate.",
+      "default": ""
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Actual submission month and year.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Actual thesis submission year.",
+      "default": ""
+    },
+    "screening_software": {
+      "type": "string",
+      "label": {
+        "zh": "查重软件",
+        "en": "Checking software"
+      },
+      "description": "Actual software used for originality screening; do not invent results.",
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Date"
+      },
+      "description": "Date of signature.",
+      "default": ""
+    },
+    "place": {
+      "type": "string",
+      "label": {
+        "zh": "签署地点",
+        "en": "Place"
+      },
+      "description": "Place of signature.",
+      "default": ""
+    },
+    "msc": {
+      "type": "string",
+      "label": {
+        "zh": "MSC 分类",
+        "en": "MSC classification"
+      },
+      "description": "AMS MSC 2020 subject classification, if required by Mathematics.",
+      "default": ""
+    },
+    "profile": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Format"
+      },
+      "description": "Mathematics: title case, publications before references and MSC 2020. Other departments: general current University of Delhi forms.",
+      "default": "general",
+      "options": [
+        "general",
+        "mathematics"
+      ],
+      "optionLabels": {
+        "general": {
+          "zh": "通用博士",
+          "en": "General PhD"
+        },
+        "mathematics": {
+          "zh": "数学博士",
+          "en": "Mathematics PhD"
+        }
+      },
+      "setup": true
+    },
+    "release": {
+      "type": "string",
+      "label": {
+        "zh": "开放方式",
+        "en": "Access decision"
+      },
+      "description": "Select your actual access consent before signing Form 9. No access decision is selected by default.",
+      "default": "unselected",
+      "options": [
+        "unselected",
+        "immediate",
+        "embargo"
+      ],
+      "optionLabels": {
+        "unselected": {
+          "zh": "未选",
+          "en": "Not selected"
+        },
+        "immediate": {
+          "zh": "立即公开",
+          "en": "Immediate release"
+        },
+        "embargo": {
+          "zh": "一年后公开",
+          "en": "Release after one year"
+        }
+      }
+    },
+    "printing": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Printing"
+      },
+      "description": "Current doctoral rules specify double-sided printing; single-sided is suitable for draft review.",
+      "default": "duplex",
+      "options": [
+        "duplex",
+        "single"
+      ],
+      "optionLabels": {
+        "duplex": {
+          "zh": "双面",
+          "en": "Two-sided"
+        },
+        "single": {
+          "zh": "单面",
+          "en": "One-sided draft"
+        }
+      }
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Emblem"
+      },
+      "description": "An authorized emblem image with meaningful alt text may be supplied in the emblem slot.",
+      "default": "show",
+      "options": [
+        "show",
+        "hide"
+      ],
+      "optionLabels": {
+        "show": {
+          "zh": "显示已填",
+          "en": "Show if supplied"
+        },
+        "hide": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    }
+  }
+}

@@ -205,10 +205,18 @@
     let e=it.element
     if e!=none and e.func()==heading and e.numbering==none{link(it.target,e.body)}else{it}
   }
-  let section(title,body,listed:true)={
+  let section(title,body,listed:true,owned-heading:false)={
     next()
-    heading(level:1,numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(level:1,numbering:none,outlined:listed,title)
+      body
+    }
   }
   let has-index=has(s("abstract")) or has(s("introduction"))
   context if has-index or query(heading.where(outlined:true)).len()>0{
@@ -247,7 +255,7 @@
     if has(s("problem")){section([PLANTEAMIENTO DEL PROBLEMA],s("problem"))}
     if has(s("objectives")){section([OBJETIVOS E HIPÓTESIS],s("objectives"))}
     if not doctor and has(s("methodology-summary")){section([RESUMEN DEL MARCO METODOLÓGICO],s("methodology-summary"))}
-    if has(s("introduction")){section([INTRODUCCIÓN],s("introduction"))}
+    if has(s("introduction")){section([INTRODUCCIÓN],s("introduction"),owned-heading:true)}
     next()
   }
   set page(numbering:"1",number-align:bottom+center,footer:context align(center,counter(page).display("1")),footer-descent:16pt)
@@ -260,7 +268,7 @@
     set heading(numbering:"1.",supplement:[Capítulo])
     s("body")
   }
-  if has(s("conclusion")){section([CONCLUSIONES],s("conclusion"))}
+  if has(s("conclusion")){section([CONCLUSIONES],s("conclusion"),owned-heading:true)}
   if has(s("recommendations")){section([RECOMENDACIONES],s("recommendations"))}
   if has(s("bibliography")) or has(s("bib_manual")){
     section([REFERENCIAS],{

@@ -1,0 +1,206 @@
+{
+  "id": "tju-graduate-thesis",
+  "name": {
+    "zh": "天津大学硕士、博士学位论文",
+    "en": "Tianjin University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于天津大学硕士、博士学位论文及专业学位实践成果总结报告。OniScholar 社区模板。",
+    "en": "For master’s and doctoral theses and professional degree practice reports at Tianjin University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "天津大学博士、硕士学位论文统一格式规定（2021年修订，2026年11月更新扉页版）",
+    "url": "https://gs.tju.edu.cn/info/1191/14312.htm"
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "acknowledgements"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "professional-master",
+        "master-practice",
+        "doctor",
+        "professional-doctor",
+        "doctor-practice"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "学术硕士",
+          "en": "Academic master"
+        },
+        "professional-master": {
+          "zh": "专业硕士",
+          "en": "Professional master"
+        },
+        "master-practice": {
+          "zh": "硕士实践成果",
+          "en": "Master practice report"
+        },
+        "doctor": {
+          "zh": "学术博士",
+          "en": "Academic doctoral"
+        },
+        "professional-doctor": {
+          "zh": "专业博士",
+          "en": "Professional doctoral"
+        },
+        "doctor-practice": {
+          "zh": "博士实践成果",
+          "en": "Doctoral practice report"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      },
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科或专业",
+        "en": "Discipline or degree field"
+      },
+      "default": "",
+      "setup": true
+    },
+    "direction": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research direction"
+      },
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师姓名及职称",
+        "en": "Supervisor and title"
+      },
+      "default": "",
+      "setup": true
+    },
+    "enterprise_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "企业导师",
+        "en": "Industry supervisor"
+      },
+      "default": "",
+      "setup": false,
+      "description": "填写一位企业导师的姓名、职称，例如：李华 高级工程师。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC code"
+      },
+      "default": "",
+      "setup": true
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "UDC分类号",
+        "en": "UDC code"
+      },
+      "default": "",
+      "setup": false
+    },
+    "school_code": {
+      "type": "string",
+      "label": {
+        "zh": "学校代码",
+        "en": "University code"
+      },
+      "default": "10056",
+      "setup": false
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Confidentiality"
+      },
+      "default": "",
+      "setup": false
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "default": "",
+      "setup": true
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Committee chair"
+      },
+      "default": "",
+      "setup": false,
+      "description": "填写姓名、职称、工作单位，三项用竖线分隔。"
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee members"
+      },
+      "default": "",
+      "setup": false,
+      "description": "每位委员一行，姓名、职称、工作单位用竖线分隔。"
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "论文日期",
+        "en": "Thesis date"
+      },
+      "default": "",
+      "setup": true,
+      "description": "填写年、月，例如：二〇二七年六月。"
+    }
+  }
+}

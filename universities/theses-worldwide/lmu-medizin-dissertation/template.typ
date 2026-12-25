@@ -43,7 +43,7 @@
     centered([an der Medizinischen Fakultät#if natural { " der" }])
     centered(if natural { [Ludwig-Maximilians-Universität München] } else { [der Ludwig-Maximilians-Universität München] })
     v(18pt)
-    if names != "" {
+    if names not in (none, "") {
       centered([vorgelegt von])
       centered(names)
     }

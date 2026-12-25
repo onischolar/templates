@@ -32,7 +32,7 @@
     if named and g("submission_date") != "" { centered([eingereicht am #g("submission_date")]) }
     centered([an der Kultur-, Sozial- und Bildungswissenschaftlichen Fakultät der Humboldt-Universität zu Berlin])
     v(12pt)
-    if names != "" { centered([von #names]) }
+    if names not in (none, "") { centered([von #names]) }
     if named and g("birth_details") != "" { centered([geboren am #g("birth_details")]) }
     v(1fr)
     if named {
@@ -59,7 +59,7 @@
     centered(meta.title, size: 18pt, weight: "bold")
     v(1fr)
     let rows = if named {(
-      if names != "" { ([Name:], names) },
+      if names not in (none, "") { ([Name:], names) },
       if g("student_id") != "" { ([Matrikelnummer:], g("student_id")) },
       if g("email") != "" { ([E-Mail:], g("email")) },
       if g("subject") != "" { ([Studienfach:], g("subject")) },

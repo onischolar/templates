@@ -42,7 +42,7 @@
  let flip()=pagebreak(weak:true)
  let w=612pt - 3.8cm - 2.5cm
  let short=m("short-title")
- let half=if z(short){short}else{title.clusters().slice(0,calc.min(60,title.clusters().len())).join().replace(regex("^\\s+|\\s+$"),"")}
+ let half=if z(short){short}else if not z(title){""}else{title.clusters().slice(0,calc.min(60,title.clusters().len())).join().replace(regex("^\\s+|\\s+$"),"")}
  let cover-author=if z(past){[#{name}, #past]}else{[#{name}]}
  let run-name=if blind{""}else{m("running-author",d:name)}
  let sponsor=if blind{""}else{m("supervisor")}
@@ -89,7 +89,7 @@
   row([TITLE: #title#if not blind and z(name){[ AUTHOR: #cover-author]}#if z(sponsor){[ SUPERVISOR: #sponsor]}#if z(counts){[ NUMBER OF PAGES: #counts]}],p:27.6pt)
  }
  flip()
- let param(k)=m(k).split(regex("\\n\\s*\\n")).map(v=>text(v.replace(regex("^\\s+|\\s+$"),""))).filter(z).join(parbreak())
+ let param(k)=if not z(m(k)){[]}else{m(k).split(regex("\\n\\s*\\n")).map(v=>text(v.replace(regex("^\\s+|\\s+$"),""))).filter(z).join(parbreak())}
  let lay=param("lay-abstract")
  head([Lay Abstract]);lay;flip()
  if has(s("abstract")){

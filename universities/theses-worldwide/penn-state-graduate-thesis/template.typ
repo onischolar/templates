@@ -40,16 +40,16 @@
   cover
   v(calc.max(18pt,63pt - extra));row([A #form in])
   v(15.6pt);row(m("major"))
-  if name!=""{v(15.6pt);row([by]);v(15.6pt);row(name)}
+  if name not in (none, ""){v(15.6pt);row([by]);v(15.6pt);row(name)}
   v(47.4pt)
-  if name!="" and m("copyright_year")!=""{row([© #m("copyright_year") #name])}else{v(12pt)}
+  if name not in (none, "") and m("copyright_year")!=""{row([© #m("copyright_year") #name])}else{v(12pt)}
   v(56.8pt);row([Submitted in Partial Fulfillment of the Requirements for the Degree of])
   v(33.3pt);row(m("degree"));v(29.4pt);row(m("conferral"))
  }
  flip()
  set page(numbering:"i",header:folio("i"),header-ascent:26pt,footer:none)
  counter(page).update(2)
- if not blind and name!=""{
+ if not blind and name not in (none, ""){
   v(48pt)
   block(width:100%,above:0pt,below:0pt,single([The #lower(form) of #name was reviewed and approved by the following:]))
   v(19.8pt)
@@ -120,7 +120,7 @@
  if not blind and s("biography")!=[]{
   flip();set page(numbering:none,header:none)
   align(center,heading(level:1,numbering:none,outlined:false,[VITA]))
-  if name!=""{row(name)}
+  if name not in (none, ""){row(name)}
   s("biography")
  }
 }

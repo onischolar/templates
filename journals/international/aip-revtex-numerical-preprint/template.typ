@@ -13,8 +13,15 @@
   }
   let sect(k, title) = {
     if k in slots {
-      heading(outlined: false, numbering: none, title)
-      slots.at(k)
+      if k=="conclusion"{let section-content=slots.at(k)
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1 { {set heading(numbering:none,outlined:false);it} } else {it}
+      }
+    } else { heading(outlined:false,numbering:none,title);section-content }}else{heading(outlined: false, numbering: none, title)
+      slots.at(k)}
     }
   }
   let note-section(k, title) = {

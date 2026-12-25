@@ -152,10 +152,18 @@
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show footnote.entry:set text(size:10pt)
   set math.equation(numbering:"(1)",supplement:tr([Формула],[Equation]),number-align:right)
-  let part(title,body,listed:true,newpage:true)={
+  let part(title,body,listed:true,newpage:true,owned-heading:false)={
     if newpage{pagebreak(weak:true)}
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   if not summary{
     context if query(heading.where(outlined:true)).len()>0{
@@ -166,7 +174,7 @@
   if not research and has(s("abstract")){part(tr([Аннотация],[Abstract]),s("abstract"),listed:false)}
   if not research and has(s("abstract-en")){part([Abstract],s("abstract-en"),listed:false)}
   if named and has(s("acknowledgements")){part(tr([Благодарности],[Acknowledgments]),s("acknowledgements"),listed:false)}
-  if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),newpage:not summary)}
+  if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),newpage:not summary,owned-heading:true)}
   s("body")
   if has(s("conclusion")){part(tr([Заключение],[Conclusion]),s("conclusion"),newpage:not summary)}
   if has(s("bibliography")){part(tr([Список литературы],[References]),render-bib(s("bibliography"),size:size,leading:gap,hanging-indent:12.5mm))}

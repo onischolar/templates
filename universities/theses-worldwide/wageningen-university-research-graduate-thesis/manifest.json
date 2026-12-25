@@ -1,0 +1,255 @@
+{
+  "id": "wageningen-university-research-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "瓦赫宁根大学博士论文",
+    "en": "Wageningen University Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于瓦赫宁根大学博士论文，含正式印刷校样和审阅稿、英荷语论文。OniScholar 社区模板。",
+    "en": "Doctoral theses for Wageningen University, with publication proof and examination manuscript modes in English or approved Dutch. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Wageningen University Doctoral Degree Regulations, effective 1 April 2025, Arts. 12–15, Appendix 3a–3e",
+    "url": "https://backend.wur.nl/sites/default/files/2025-10/Doctoral%20degree%20regulations%20English%202025.pdf"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Output type"
+      },
+      "description": "Select publication proof with four required title pages, or manuscript for committee assessment.",
+      "setup": true,
+      "options": [
+        "proof",
+        "manuscript"
+      ],
+      "optionLabels": {
+        "proof": {
+          "zh": "出版校样",
+          "en": "Publication proof"
+        },
+        "manuscript": {
+          "zh": "审阅稿",
+          "en": "Examination manuscript"
+        }
+      },
+      "default": "proof"
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper"
+      },
+      "description": "Select A5 book or A4 manuscript size, subject to the publisher’s instructions.",
+      "setup": true,
+      "options": [
+        "a5",
+        "a4"
+      ],
+      "optionLabels": {
+        "a5": {
+          "zh": "A5",
+          "en": "A5"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "default": "a5"
+    },
+    "promotors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Promotors"
+      },
+      "description": "Enter names, positions and affiliations, one line per item. Use a blank line between people.",
+      "setup": true
+    },
+    "copromotors": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-promotors"
+      },
+      "description": "Enter names, positions and affiliations, one line per item. Use a blank line between people.",
+      "setup": false
+    },
+    "graduate_school": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院",
+        "en": "Graduate school"
+      },
+      "description": "Enter the graduate school or research school name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the calendar year of publication.",
+      "setup": true
+    },
+    "rector": {
+      "type": "string",
+      "label": {
+        "zh": "校长",
+        "en": "Rector Magnificus"
+      },
+      "description": "Enter the Rector Magnificus approved by the Doctoral Service Centre.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the official defence date, e.g. Monday 7 December 2026.",
+      "setup": true
+    },
+    "defense_time_venue": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间地点",
+        "en": "Defence time and venue"
+      },
+      "description": "Enter wording supplied by the Doctoral Service Centre, e.g. at 15:30 in Omnia.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Other committee members"
+      },
+      "description": "Enter one member per line with main affiliation and country for foreign affiliations.",
+      "setup": false
+    },
+    "pages": {
+      "type": "string",
+      "label": {
+        "zh": "页数",
+        "en": "Book page count"
+      },
+      "description": "Enter the confirmed total printed book pages, excluding the cover and separate propositions leaflet.",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Enter the registered DOI URL, e.g. https://doi.org/10.18174/123456.",
+      "setup": false
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "description": "Enter the assigned ISBN, if applicable.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语题名",
+        "en": "English thesis title"
+      },
+      "description": "For an approved Dutch thesis, enter the English translation of its title.",
+      "setup": false
+    },
+    "funder": {
+      "type": "string",
+      "label": {
+        "zh": "研究资助",
+        "en": "Research funding"
+      },
+      "description": "Enter the organisation(s) which financially supported the research.",
+      "setup": false
+    },
+    "printing_funder": {
+      "type": "string",
+      "label": {
+        "zh": "印刷资助",
+        "en": "Printing funding"
+      },
+      "description": "Enter organisation(s) supporting printing; include Wageningen University if applicable.",
+      "setup": false
+    },
+    "cover_credit": {
+      "type": "string",
+      "label": {
+        "zh": "封面设计",
+        "en": "Cover designer"
+      },
+      "description": "Enter the cover designer name when applicable.",
+      "setup": false
+    },
+    "printer": {
+      "type": "string",
+      "label": {
+        "zh": "印刷单位",
+        "en": "Printer"
+      },
+      "description": "Enter the printing company if applicable.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "propositions",
+    "body",
+    "bibliography",
+    "abstract",
+    "summary-en",
+    "summary-other",
+    "appendix",
+    "acknowledgements",
+    "training",
+    "publications",
+    "vita",
+    "contributions",
+    "ai-disclosure"
+  ],
+  "review": {
+    "privateSlots": [
+      "propositions",
+      "acknowledgements",
+      "training",
+      "publications",
+      "vita",
+      "contributions",
+      "ai-disclosure"
+    ],
+    "privateParams": [
+      "promotors",
+      "copromotors",
+      "committee",
+      "graduate_school",
+      "rector",
+      "defense_date",
+      "defense_time_venue",
+      "funder",
+      "printing_funder",
+      "cover_credit",
+      "printer",
+      "doi",
+      "isbn"
+    ]
+  }
+}

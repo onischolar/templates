@@ -148,7 +148,15 @@
     }
     slots.body
   }
-  if "conclusion" in slots {skip();section([Conclusion]);slots.conclusion}
+  if "conclusion" in slots {let section-content=slots.conclusion
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      skip();
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:true);show heading:set align(center);show heading:set text(font:face,size:16pt,weight:"bold");it}}else{it}
+      }
+    } else { skip();section([Conclusion]);slots.conclusion }}
   if slots.bibliography!=none {
     skip()
     section([References])

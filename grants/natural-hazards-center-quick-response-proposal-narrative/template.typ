@@ -30,8 +30,16 @@
   show table.cell: set par(first-line-indent: 0pt, justify: false)
   let centered(c) = block(width: 100%, sticky: true, above: 0pt, below: 20.7pt, align(center, strong(c)))
   let part(k, name, level: 1) = {
-    heading(level: level, outlined: false, name)
-    if has(k) { sl(k) }
+    if k=="introduction" and has(k){
+      let intro-content=sl(k)
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+      if intro-titled{
+        for item in intro-nodes{
+      if item.func()==heading and item.depth==1{{set heading(outlined:false);item}}else{item}
+    }
+      }else{heading(level:level,outlined:false,name);intro-content}
+    }else{heading(level:level,outlined:false,name);if has(k){sl(k)}}
   }
   centered([Proposal Narrative])
   if title != "" { centered(title) }

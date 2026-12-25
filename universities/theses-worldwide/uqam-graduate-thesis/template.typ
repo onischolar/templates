@@ -121,9 +121,25 @@
       context block(width:100%,above:0pt,below:34pt,sticky:true,align(center,[CHAPITRE #counter(heading).display("1")\ #upper(it.body)]))
     }
   }
-  if "introduction" in slots{part([Introduction],{set heading(numbering:none);s("introduction")})}
+  if "introduction" in slots{let intro-content=s("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{
+      next()
+      set heading(numbering:none)
+      intro-content
+    }else{part([Introduction],{set heading(numbering:none);s("introduction")})}}
   slots.body
-  if "conclusion" in slots{part([Conclusion],{set heading(numbering:none);s("conclusion")})}
+  if "conclusion" in slots {
+    let section-content=s("conclusion")
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      next()
+      set heading(numbering:none)
+      section-content
+    } else { part([Conclusion],{set heading(numbering:none);s("conclusion")}) }
+  }
   let appendix-part(k,tag)={
     if k in slots{
       next()

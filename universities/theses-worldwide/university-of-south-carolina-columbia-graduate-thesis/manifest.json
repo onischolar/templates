@@ -1,0 +1,172 @@
+{
+  "id": "university-of-south-carolina-columbia-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "南卡罗来纳大学学位论文",
+    "en": "University of South Carolina Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于南卡罗来纳大学哥伦比亚校区硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at the University of South Carolina, Columbia. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate School Formatting Guide for Theses and Dissertations, updated September 2025; June 2026 Word template",
+    "url": "https://www.sc.edu/study/colleges_schools/graduate_school/documents/etd_format_guide.pdf"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "preface",
+    "symbols",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select master’s thesis or doctoral dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Spell out the precise degree, e.g. Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Official major name, not specialization.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Official college name, not department.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Four-digit year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既有学位",
+        "en": "Previous degrees"
+      },
+      "description": "Chronological entries, degree | institution, year; separate multiple degrees with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "No titles or credentials; separate co-advisors by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names without titles or degrees; separate by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate School Dean"
+      },
+      "description": "Full name of the current Graduate School dean.",
+      "default": "Ann Vail",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include optional copyright page or omit it.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "保留",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "省略",
+          "en": "Omit"
+        }
+      }
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright notice"
+      },
+      "description": "Enter a license statement if not All Rights Reserved.",
+      "default": ""
+    }
+  }
+}

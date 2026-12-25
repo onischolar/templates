@@ -1,0 +1,193 @@
+{
+  "id": "lakehead-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "湖首大学学位论文",
+    "en": "Lakehead University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于湖首大学硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For master's theses and doctoral dissertations at Lakehead University. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Lakehead University Academic Calendar 2026–2027, Faculty of Graduate Studies Doctoral and Master's Program Regulations",
+    "url": "https://csdc.lakeheadu.ca/Catalog/ViewCatalog.aspx?catalogid=35&chapterid=12306&loaduseredits=False&pageid=viewcatalog&topicgroupid=39383"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "declaration",
+    "preface",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose the degree category.",
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Full official degree name, e.g. Master of Education.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院部门",
+        "en": "Academic unit"
+      },
+      "description": "Name of the academic unit or graduate program.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission, e.g. September 2026.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Name and title of supervisor; optional if not required in your program.",
+      "default": "",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double line spacing.",
+      "default": "2",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose either permitted conventional font size.",
+      "default": "12",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      },
+      "setup": true
+    },
+    "pagination": {
+      "type": "string",
+      "label": {
+        "zh": "页码格式",
+        "en": "Pagination"
+      },
+      "description": "Choose the scholarly format for your discipline.",
+      "default": "roman",
+      "options": [
+        "roman",
+        "continuous"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "前置罗马数字",
+          "en": "Roman preliminary pages"
+        },
+        "continuous": {
+          "zh": "连续阿拉伯数字",
+          "en": "Continuous Arabic pages"
+        }
+      },
+      "setup": true
+    },
+    "spine_title": {
+      "type": "string",
+      "label": {
+        "zh": "书脊短题",
+        "en": "Spine title"
+      },
+      "description": "Optional short title if required by your program.",
+      "default": "",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Additional committee members, if required by your program.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

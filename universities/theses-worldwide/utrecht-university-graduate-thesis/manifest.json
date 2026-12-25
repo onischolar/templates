@@ -1,0 +1,190 @@
+{
+  "id": "utrecht-university-graduate-thesis",
+  "category": "thesis",
+  "lang": "nl-NL",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "乌特勒支大学博士论文",
+    "en": "Utrecht University Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于乌特勒支大学博士学位论文，包括荷兰语和英语文稿。OniScholar 社区模板。",
+    "en": "Dutch or English doctoral thesis at Utrecht University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Utrecht University Doctoral Degree Regulations, 20 March 2025, Art. 19; Instructions to the PhD candidates, 8 June 2023, §§4–8; 2026 institutional thesis",
+    "url": "https://www.uu.nl/sites/default/files/UBD-Promotiereglement-UU-2025-vastgesteld-EN.pdf"
+  },
+  "params": {
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Enter the Dutch translation (English if the thesis is in Dutch).",
+      "setup": true
+    },
+    "rector": {
+      "type": "string",
+      "label": {
+        "zh": "校长",
+        "en": "Rector magnificus"
+      },
+      "description": "Use the title, initials and surname in your approved MyPhD title-page text.",
+      "setup": true
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期及时间",
+        "en": "Defence date and time"
+      },
+      "description": "Enter the complete Dutch wording approved by the Beadle, including weekday and time.",
+      "setup": true
+    },
+    "birth_date": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期",
+        "en": "Date of birth"
+      },
+      "description": "Enter the date in Dutch as required on your approved title page.",
+      "setup": true
+    },
+    "birth_place": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Place of birth"
+      },
+      "description": "Enter city; add country only if outside the Netherlands.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter titles, initials and surnames, one per semicolon.",
+      "setup": true
+    },
+    "cosupervisors": {
+      "type": "string",
+      "label": {
+        "zh": "联合指导教师",
+        "en": "Co-supervisors"
+      },
+      "description": "Enter titles, initials and surnames, one per semicolon.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员会",
+        "en": "Assessment committee"
+      },
+      "description": "List names and titles, one per semicolon; use the placement approved in MyPhD.",
+      "setup": false
+    },
+    "joint_degree": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养院校",
+        "en": "Joint doctorate institution"
+      },
+      "description": "Enter the other awarding university when applicable.",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助说明",
+        "en": "Funding statement"
+      },
+      "description": "Enter any approved sponsor text, without logos.",
+      "setup": false
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "description": "Enter the issued ISBN; it appears on the reverse of the endpaper, not the title verso.",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI"
+      },
+      "description": "Enter the DOI assigned through MyPhD.",
+      "setup": false
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张尺寸",
+        "en": "Page size"
+      },
+      "description": "Choose the compact 170 × 240 mm book format or A4 for review.",
+      "setup": true,
+      "default": "book",
+      "options": [
+        "book",
+        "a4"
+      ],
+      "optionLabels": {
+        "book": {
+          "zh": "成书尺寸",
+          "en": "170 × 240 mm"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      }
+    },
+    "committee_placement": {
+      "type": "string",
+      "label": {
+        "zh": "委员会位置",
+        "en": "Committee placement"
+      },
+      "description": "Choose the placement approved by the Beadle in MyPhD.",
+      "setup": true,
+      "default": "verso",
+      "options": [
+        "verso",
+        "separate"
+      ],
+      "optionLabels": {
+        "verso": {
+          "zh": "扉页背面",
+          "en": "Title verso"
+        },
+        "separate": {
+          "zh": "单独列出",
+          "en": "Separate page"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "preface",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "abstract-en",
+    "abstract-nl",
+    "acknowledgements",
+    "vita"
+  ],
+  "class": "thesis"
+}

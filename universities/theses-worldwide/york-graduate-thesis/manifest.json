@@ -1,0 +1,275 @@
+{
+  "id": "york-graduate-thesis",
+  "name": {
+    "zh": "约克大学研究学位论文",
+    "en": "University of York Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于约克大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of York. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Format your thesis, current 28 August 2026; Policy on Research Degrees 2026–2027 v2.4 20 October 2026; official 2023 title and November 2022 layout examples",
+    "url": "https://www.york.ac.uk/research/graduate-school/progression/thesis/format/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract_en",
+    "illustrations",
+    "accompanying_material",
+    "preface",
+    "acknowledgements",
+    "declaration",
+    "publications",
+    "body",
+    "appendix",
+    "abbreviations",
+    "glossary",
+    "bibliography",
+    "bibliography_extra",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "PhD",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the approved research award.",
+      "setup": true,
+      "options": [
+        "PhD",
+        "MPhil",
+        "MA by Research",
+        "MSc by Research",
+        "EngD",
+        "Other"
+      ],
+      "optionLabels": {
+        "PhD": {
+          "zh": "博士",
+          "en": "PhD"
+        },
+        "MPhil": {
+          "zh": "哲学硕士",
+          "en": "MPhil"
+        },
+        "MA by Research": {
+          "zh": "研究型文学硕士",
+          "en": "MA by Research"
+        },
+        "MSc by Research": {
+          "zh": "研究型理学硕士",
+          "en": "MSc by Research"
+        },
+        "EngD": {
+          "zh": "工程博士",
+          "en": "EngD"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official School, Department or Centre name.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "首次送审日期",
+        "en": "First submission date"
+      },
+      "description": "Month and year of first submission for examination.",
+      "setup": true
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact award name if Other."
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Approved thesis subtitle."
+    },
+    "volume_number": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "本卷",
+        "en": "Current volume"
+      },
+      "description": "Current volume number if multiple."
+    },
+    "volumes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "总卷",
+        "en": "Total volumes"
+      },
+      "description": "Total number of volumes, if multiple."
+    },
+    "start_page": {
+      "type": "string",
+      "default": "1",
+      "label": {
+        "zh": "起始页码",
+        "en": "First page"
+      },
+      "description": "Volume 1 starts at 1. Later volumes use continuous numbering."
+    },
+    "qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已有学位",
+        "en": "Qualifications"
+      },
+      "description": "Optional qualifications and distinctions."
+    },
+    "aegrotat": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "病休授予",
+        "en": "Aegrotat award"
+      },
+      "description": "Select only if the University has approved an aegrotat award.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "no"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "yes"
+        }
+      }
+    },
+    "partner": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "联合院校",
+        "en": "Partner university"
+      },
+      "description": "Official partner institution name for joint/double/dual award."
+    },
+    "partnership": {
+      "type": "string",
+      "default": "joint",
+      "label": {
+        "zh": "联合学位类型",
+        "en": "Joint award type"
+      },
+      "description": "Select the official arrangement when a partner institution is entered.",
+      "options": [
+        "joint",
+        "double",
+        "dual"
+      ],
+      "optionLabels": {
+        "joint": {
+          "zh": "联合",
+          "en": "joint"
+        },
+        "double": {
+          "zh": "双学位",
+          "en": "double"
+        },
+        "dual": {
+          "zh": "双授予",
+          "en": "dual"
+        }
+      }
+    },
+    "declaration_confirm": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "声明确认",
+        "en": "Declaration"
+      },
+      "description": "Confirm only if the minimum declaration of originality, sole authorship, and prior submissions is true.",
+      "options": [
+        "unset",
+        "confirm"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "unset"
+        },
+        "confirm": {
+          "zh": "本人确认",
+          "en": "confirm"
+        }
+      }
+    },
+    "page_layout": {
+      "type": "string",
+      "default": "electronic",
+      "label": {
+        "zh": "页面版式",
+        "en": "Page layout"
+      },
+      "description": "Electronic uses normal margins; print uses binding margin of 40 mm.",
+      "setup": true,
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子稿",
+          "en": "electronic"
+        },
+        "print": {
+          "zh": "印刷稿",
+          "en": "print"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateParams": [
+      "qualifications",
+      "declaration_confirm"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "declaration",
+      "publications"
+    ]
+  }
+}

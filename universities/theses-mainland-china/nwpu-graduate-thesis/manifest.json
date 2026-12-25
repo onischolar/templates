@@ -1,0 +1,268 @@
+{
+  "id": "nwpu-graduate-thesis",
+  "name": {
+    "zh": "西北工业大学硕士、博士学位论文",
+    "en": "Northwestern Polytechnical University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于西北工业大学学术学位及专业学位的硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For academic and professional master’s and doctoral theses at Northwestern Polytechnical University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "西北工业大学研究生学位论文写作指南（2025版，2025年11月5日发布）",
+    "url": "https://gs.nwpu.edu.cn/info/2283/30467.htm"
+  },
+  "slotOrder": [
+    "reviewers",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "publications",
+    "authorization",
+    "declaration"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree"
+      },
+      "description": "选择学术学位或专业学位。",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "master-professional",
+        "doctor",
+        "doctor-professional"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "学术硕士",
+          "en": "Academic master"
+        },
+        "master-professional": {
+          "zh": "专业硕士",
+          "en": "Professional master"
+        },
+        "doctor": {
+          "zh": "学术博士",
+          "en": "Academic doctor"
+        },
+        "doctor-professional": {
+          "zh": "专业博士",
+          "en": "Professional doctor"
+        }
+      }
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "CLC"
+      },
+      "description": "中国图书分类号，如G250.7。",
+      "setup": true,
+      "default": ""
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Classification"
+      },
+      "description": "按学校认定密级填写；非涉密为公开。",
+      "setup": true,
+      "default": "公开"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "填学号。",
+      "setup": true,
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      },
+      "description": "论文题目的英文译名。",
+      "setup": true,
+      "default": ""
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题目",
+        "en": "Chinese title"
+      },
+      "description": "英语稿填写中文题目。",
+      "setup": false,
+      "default": ""
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Discipline"
+      },
+      "description": "学术学位填学科名称，专业学位填专业领域或类别。",
+      "setup": true,
+      "default": ""
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "Degree subject"
+      },
+      "description": "英文题名页学位类别或学科，例如Science in Public Administration。",
+      "setup": false,
+      "default": ""
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "Name in English"
+      },
+      "description": "英文题名页的作者姓名。",
+      "setup": false,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "姓名及职称，例如张明 教授。",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "Supervisor in English"
+      },
+      "description": "英文导师姓名。",
+      "setup": false,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "School"
+      },
+      "description": "所属二级培养单位全名。",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "申请日期",
+        "en": "Date"
+      },
+      "description": "论文提交评审或答辩年月，如2027年6月。",
+      "setup": true,
+      "default": ""
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文日期",
+        "en": "English date"
+      },
+      "description": "例如 June 2027。",
+      "setup": false,
+      "default": ""
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "填写答辩年月日。",
+      "setup": false,
+      "default": ""
+    },
+    "reviewer_list": {
+      "type": "string",
+      "label": {
+        "zh": "评阅人",
+        "en": "Reviewers"
+      },
+      "description": "每行姓名|职称|工作单位，全盲填全盲评阅|无|无。",
+      "setup": false,
+      "default": ""
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Chair"
+      },
+      "description": "姓名|职称|工作单位。",
+      "setup": false,
+      "default": ""
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee"
+      },
+      "description": "每行姓名|职称|工作单位。",
+      "setup": false,
+      "default": ""
+    },
+    "committee_secretary": {
+      "type": "string",
+      "label": {
+        "zh": "答辩秘书",
+        "en": "Secretary"
+      },
+      "description": "姓名|职称|工作单位。",
+      "setup": false,
+      "default": ""
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "中文资助",
+        "en": "Funding in Chinese"
+      },
+      "description": "摘要首页资助信息及基金编号。",
+      "setup": false,
+      "default": ""
+    },
+    "funding_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文资助",
+        "en": "Funding in English"
+      },
+      "description": "Abstract 首页英文基金资助名称与编号。",
+      "setup": false,
+      "default": ""
+    }
+  }
+}

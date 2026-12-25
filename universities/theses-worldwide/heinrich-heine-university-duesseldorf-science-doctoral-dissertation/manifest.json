@@ -1,0 +1,177 @@
+{
+  "id": "heinrich-heine-university-duesseldorf-science-doctoral-dissertation",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "海因里希·海涅杜塞尔多夫大学数学与自然科学博士论文",
+    "en": "Heinrich Heine University Düsseldorf Science Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于海因里希·海涅杜塞尔多夫大学数学与自然科学学院德语或英语博士论文。OniScholar 社区模板。",
+    "en": "German or English doctoral dissertations at the Faculty of Mathematics and Natural Sciences of Heinrich Heine University Düsseldorf. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Current Faculty doctoral regulations, 15 June 2018, §6, Appendices 2–3; official publication guidance",
+    "url": "https://www.math-nat-fak.hhu.de/promotion/promotionsordnung-und-formulare-zur-promotion"
+  },
+  "params": {
+    "version": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Manuscript stage"
+      },
+      "description": "Choose submission or authorized publication; the oral examination date is not printed before approval.",
+      "setup": true,
+      "options": [
+        "submission",
+        "publication"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "提交稿",
+          "en": "Submission"
+        },
+        "publication": {
+          "zh": "出版稿",
+          "en": "Publication"
+        }
+      },
+      "default": "submission"
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double lines; the faculty regulations prescribe the title pages but not body spacing.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "1.5"
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Place of birth"
+      },
+      "description": "Enter the place of birth as required on the official title page.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year or month and year of the submitted dissertation.",
+      "setup": true
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "研究所",
+        "en": "Institute"
+      },
+      "description": "Enter the institute name after aus dem Institut für; e.g. Mathematik.",
+      "setup": true
+    },
+    "reviewer1": {
+      "type": "string",
+      "label": {
+        "zh": "第一评审",
+        "en": "First reviewer"
+      },
+      "description": "Enter full name and academic title.",
+      "setup": false
+    },
+    "reviewer2": {
+      "type": "string",
+      "label": {
+        "zh": "第二评审",
+        "en": "Second reviewer"
+      },
+      "description": "Enter full name and academic title.",
+      "setup": false
+    },
+    "reviewer3": {
+      "type": "string",
+      "label": {
+        "zh": "第三评审",
+        "en": "Third reviewer"
+      },
+      "description": "Enter only when officially appointed.",
+      "setup": false
+    },
+    "reviewer4": {
+      "type": "string",
+      "label": {
+        "zh": "第四评审",
+        "en": "Fourth reviewer"
+      },
+      "description": "Enter only when officially appointed.",
+      "setup": false
+    },
+    "exam_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Oral examination date"
+      },
+      "description": "Enter after examination and publication authorization.",
+      "setup": false
+    },
+    "place": {
+      "type": "string",
+      "label": {
+        "zh": "地点",
+        "en": "Place"
+      },
+      "description": "Enter the place of submission when different from Düsseldorf.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "summary-other",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "contributions"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "contributions"
+    ],
+    "privateParams": [
+      "birthplace",
+      "institute",
+      "reviewer1",
+      "reviewer2",
+      "reviewer3",
+      "reviewer4",
+      "exam_date"
+    ]
+  }
+}

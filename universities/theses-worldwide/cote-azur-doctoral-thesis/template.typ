@@ -127,10 +127,18 @@
   set math.equation(numbering:n=>[(#counter(heading).get().first().#n)],supplement:[Équation])
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:2pt,first-line-indent:0pt)
-  let part(t,x,listed:true)={
+  let part(t,x,listed:true,owned-heading:false)={
     next()
-    heading(numbering:none,outlined:listed,t)
-    x
+    let slot-nodes=if x.has("children"){x.children}else{(x,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      x
+    }
   }
   let summary(title,subtitle,x,keywords,klabel)={
     set text(size:10pt)
@@ -162,7 +170,7 @@
       context block(width:100%,above:12pt,below:8.7pt,sticky:true,[Chapitre #counter(heading).display("1") — #it.body])
     }
   }
-  if "introduction" in slots{part([Introduction],s("introduction"))}
+  if "introduction" in slots{part([Introduction],s("introduction"),owned-heading:true)}
   slots.body
   if "conclusion" in slots{part([Conclusion],s("conclusion"))}
   if slots.bibliography not in (none,[],[ ]){part([Références],render-bib(slots.bibliography,hanging-indent:1em))}

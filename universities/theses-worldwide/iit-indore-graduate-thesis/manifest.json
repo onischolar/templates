@@ -1,0 +1,155 @@
+{
+  "id": "iit-indore-graduate-thesis",
+  "name": {
+    "zh": "印度理工学院印多尔分校学位论文",
+    "en": "IIT Indore PhD, MSc and MS (Research) Thesis"
+  },
+  "description": {
+    "zh": "适用于印度理工学院印多尔分校博士、理学硕士及研究型理学硕士学位论文。OniScholar 社区模板。",
+    "en": "For PhD, MSc and MS (Research) theses at Indian Institute of Technology Indore. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "citationStyle": "springer-basic-author-date",
+  "reference": {
+    "label": "IIT Indore official PhD, MSc and MS (Research) thesis templates; PG and PhD Regulations dated 19 January 2026",
+    "url": "https://academic.iiti.ac.in/phdforms.php"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the official degree-specific title and declaration form.",
+      "default": "phd",
+      "setup": true,
+      "options": [
+        "phd",
+        "msc",
+        "msr"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "博士",
+          "en": "PhD"
+        },
+        "msc": {
+          "zh": "理学硕士",
+          "en": "MSc"
+        },
+        "msr": {
+          "zh": "研究型理学硕士",
+          "en": "MS (Research)"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系名称",
+        "en": "Academic Unit"
+      },
+      "description": "Official department, discipline or school name without its generic prefix.",
+      "default": "",
+      "setup": true
+    },
+    "department_kind": {
+      "type": "string",
+      "label": {
+        "zh": "院系类型",
+        "en": "Unit Type"
+      },
+      "description": "Select the official unit prefix; MSc normally uses Department, PhD/MSR Discipline or School.",
+      "default": "auto",
+      "setup": false,
+      "options": [
+        "auto",
+        "discipline",
+        "department",
+        "school"
+      ],
+      "optionLabels": {
+        "discipline": {
+          "zh": "学科",
+          "en": "Discipline"
+        },
+        "department": {
+          "zh": "系",
+          "en": "Department"
+        },
+        "school": {
+          "zh": "学院",
+          "en": "School"
+        },
+        "auto": {
+          "zh": "按学位自动",
+          "en": "Automatic by degree"
+        }
+      }
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission Date"
+      },
+      "description": "Month and year of thesis submission, e.g. December 2026.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full name, designation and affiliation as required.",
+      "default": "",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Second supervisor if appointed.",
+      "default": "",
+      "setup": false
+    },
+    "start_date": {
+      "type": "string",
+      "label": {
+        "zh": "入学日期",
+        "en": "Joining Date"
+      },
+      "description": "Month and year of joining the degree programme.",
+      "default": "",
+      "setup": false
+    },
+    "oral_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Oral Examination"
+      },
+      "description": "Actual date of oral examination; leave empty before the examination.",
+      "default": "",
+      "setup": false
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Emblem"
+      },
+      "description": "Supply an authorized IIT Indore logo in the emblem slot with alt text.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

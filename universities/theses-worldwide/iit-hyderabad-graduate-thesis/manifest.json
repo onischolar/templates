@@ -1,0 +1,234 @@
+{
+  "id": "iit-hyderabad-graduate-thesis",
+  "name": {
+    "zh": "印度理工学院海得拉巴分校学位论文",
+    "en": "Indian Institute of Technology Hyderabad Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于印度理工学院海得拉巴分校工学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For M.Tech. and PhD theses at Indian Institute of Technology Hyderabad. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "IIT Hyderabad faculty-hosted final M.Tech. thesis, June 17, 2025; 2024 final PhD originals; Academic Handbook §5.4.2 (March 2020)",
+    "url": "https://people.iith.ac.in/saketha/research/AnirudhThesis.pdf"
+  },
+  "params": {
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department, e.g. Department of Computer Science and Engineering.",
+      "default": "",
+      "setup": true
+    },
+    "roll": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Roll No."
+      },
+      "description": "Student roll number for the declaration.",
+      "default": "",
+      "setup": true
+    },
+    "adviser": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Adviser"
+      },
+      "description": "Full name and department or institution of the adviser.",
+      "default": "",
+      "setup": true
+    },
+    "co_adviser": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-adviser"
+      },
+      "description": "Full name and department or institution, if appointed.",
+      "default": ""
+    },
+    "examiner_external": {
+      "type": "string",
+      "label": {
+        "zh": "校外委员",
+        "en": "External examiner"
+      },
+      "description": "Name and institutional affiliation of external examiner.",
+      "default": ""
+    },
+    "examiner_second": {
+      "type": "string",
+      "label": {
+        "zh": "第二校外委员",
+        "en": "Second external examiner"
+      },
+      "description": "Additional examiner's name and affiliation, when applicable.",
+      "default": ""
+    },
+    "examiner_internal": {
+      "type": "string",
+      "label": {
+        "zh": "校内委员",
+        "en": "Internal examiner"
+      },
+      "description": "Name and institutional affiliation of internal examiner.",
+      "default": ""
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "主席",
+        "en": "Chairman"
+      },
+      "description": "Name and institutional affiliation of committee chair, if applicable.",
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Full submission date, e.g. June 17, 2025.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Copyright year, e.g. 2025.",
+      "default": ""
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree stated on the cover and approval sheet.",
+      "default": "phd",
+      "options": [
+        "phd",
+        "mtech"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mtech": {
+          "zh": "工学硕士",
+          "en": "Master of Technology"
+        }
+      },
+      "setup": true
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper"
+      },
+      "description": "Default A4; US Letter is also seen in department-approved final theses.",
+      "default": "a4",
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "us-letter": {
+          "zh": "美式 Letter",
+          "en": "US Letter"
+        }
+      },
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "A4 12-point manuscript is the standard sample; 11-point original is also used.",
+      "default": "12",
+      "options": [
+        "12",
+        "11"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        }
+      },
+      "setup": true
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Emblem"
+      },
+      "description": "Place an authorized emblem image and meaningful alt text in the emblem slot.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show if supplied"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    },
+    "table_caption": {
+      "type": "string",
+      "label": {
+        "zh": "表题位置",
+        "en": "Table captions"
+      },
+      "description": "CSE originals use captions below tables; some physics theses use above.",
+      "default": "below",
+      "options": [
+        "below",
+        "above"
+      ],
+      "optionLabels": {
+        "below": {
+          "zh": "表下",
+          "en": "Below table"
+        },
+        "above": {
+          "zh": "表上",
+          "en": "Above table"
+        }
+      }
+    }
+  }
+}

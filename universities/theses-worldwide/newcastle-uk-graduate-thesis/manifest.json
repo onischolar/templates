@@ -1,0 +1,133 @@
+{
+  "id": "newcastle-uk-graduate-thesis",
+  "name": {
+    "zh": "英国纽卡斯尔大学研究学位论文",
+    "en": "Newcastle University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于英国纽卡斯尔大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at Newcastle University, UK. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Newcastle University Student Progress, Guidelines for the Submission and Format of Theses (current, accessed December 2026)",
+    "url": "https://www.ncl.ac.uk/student-progress/assets/guidelines-submission-format-of-theses/"
+  },
+  "slotOrder": [
+    "restriction",
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Doctor of Philosophy (Integrated)",
+        "Master of Philosophy",
+        "Doctorate in Educational Psychology",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Doctor of Philosophy (Integrated)": {
+          "zh": "综合哲学博士",
+          "en": "Doctor of Philosophy (Integrated)"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctorate in Educational Psychology": {
+          "zh": "教育心理学博士",
+          "en": "Doctorate in Educational Psychology"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter the official qualification if Other is selected."
+    },
+    "academic_unit": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Academic unit"
+      },
+      "description": "Your official academic unit, e.g. School of Education, Communication and Language Sciences.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission, e.g. December 2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle approved for submission."
+    },
+    "volume_number": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "当前卷",
+        "en": "Volume number"
+      },
+      "description": "Volume number if the thesis has more than one volume, e.g. 1."
+    },
+    "volumes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "总卷数",
+        "en": "Total volumes"
+      },
+      "description": "Total number of volumes in a multi-volume thesis, e.g. 2."
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "restriction",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

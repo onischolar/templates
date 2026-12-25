@@ -81,7 +81,7 @@
    head([ABSTRACT])
    if has("abstract-en"){s("abstract-en")}else{s("abstract")}
  }
- if not blind and author!=""{
+ if not blind and author not in (none, ""){
    flip()
    [#metadata(none)<unt-copy>]
    v(220pt,weak:false)

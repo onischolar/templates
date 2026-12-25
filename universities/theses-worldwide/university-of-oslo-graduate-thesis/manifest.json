@@ -1,0 +1,107 @@
+{
+  "id": "university-of-oslo-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "nb-NO",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "奥斯陆大学博士论文",
+    "en": "University of Oslo Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于奥斯陆大学数学与自然科学学院博士论文（挪威语、英语）。OniScholar 社区模板。",
+    "en": "Doctoral thesis manuscript for the Faculty of Mathematics and Natural Sciences at the University of Oslo, in Norwegian or English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UiO Graphic Centre: Layout of doctoral thesis (current 2026); MN Faculty Layout requirements",
+    "url": "https://www.uio.no/english/services/print/how-to-order/how-to-format-large-documents-for-printing.html"
+  },
+  "params": {
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Use A4 for Graphic Centre submission. 170 × 240 mm is the usual printed size.",
+      "setup": true,
+      "default": "a4",
+      "options": [
+        "a4",
+        "book"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "book": {
+          "zh": "成书尺寸",
+          "en": "170 × 240 mm"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter your official department or research unit.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年份",
+        "en": "Defence year"
+      },
+      "description": "Enter the year of the public defence, e.g., 2026.",
+      "setup": true
+    },
+    "series": {
+      "type": "string",
+      "label": {
+        "zh": "丛书编号",
+        "en": "Series number"
+      },
+      "description": "Enter only the series number issued by the Graphic Centre.",
+      "setup": false
+    },
+    "issn": {
+      "type": "string",
+      "label": {
+        "zh": "ISSN",
+        "en": "ISSN"
+      },
+      "description": "Enter the approved ISSN as issued by the Graphic Centre.",
+      "setup": false
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "description": "Enter the approved ISBN as issued by the Graphic Centre.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "colophon",
+    "dedication",
+    "preface",
+    "abstract",
+    "summary-no",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "publications",
+    "vita",
+    "ai-use",
+    "bibliography",
+    "index",
+    "appendix"
+  ]
+}

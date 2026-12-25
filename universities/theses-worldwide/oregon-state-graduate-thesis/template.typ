@@ -35,7 +35,7 @@
     show heading:set text(size:14pt)
     h1([AN ABSTRACT OF THE #upper(form) OF])
   }
-  single([#if not blind and author!="" {underline(author);[ ]}for the degree of #underline(degree)#if major!="" {[ in #underline(major)]}#if exam!="" {[ presented on #underline(exam)]}.])
+  single([#if not blind and author not in (none, "") {underline(author);[ ]}for the degree of #underline(degree)#if major!="" {[ in #underline(major)]}#if exam!="" {[ presented on #underline(exam)]}.])
   v(15.6pt)
   single([Title: #underline(title).])
   if not blind and (adv!="" or co!="") {
@@ -54,7 +54,7 @@
   v(.85fr)
   row([Presented #exam\ Commencement June #m("commencement_year")])
   v(80pt);flip()
-  single([#underline(degree) #form#if author!="" {[ of #underline(author)]}#if exam!="" {[ presented on #underline(exam)]}])
+  single([#underline(degree) #form#if author not in (none, "") {[ of #underline(author)]}#if exam!="" {[ presented on #underline(exam)]}])
   v(40pt)
   single([APPROVED:])
   let blank-approval(c)={
@@ -66,7 +66,7 @@
     if m("school_officer")!="" {blank-approval(m("school_officer"))}
   }
   blank-approval([Dean of Graduate Education])
-  if not blind and author!="" {
+  if not blind and author not in (none, "") {
     v(37pt)
     single([I understand that my #form will become part of the permanent collection of Oregon State University libraries. My signature below authorizes release of my #form to any reader upon request.])
     v(35pt);rule();v(11pt);row([#author, Author])

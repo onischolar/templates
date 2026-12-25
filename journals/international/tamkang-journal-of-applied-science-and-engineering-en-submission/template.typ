@@ -65,7 +65,7 @@
       set par(first-line-indent:0pt,justify:false,leading:lead,spacing:lead)
       align(center,at(strong(authors.map(a=>{
         let ns=own(a).map(u=>str(ids.position(i=>i==u.name)+1)).dedup().join(",")
-        let star=if corr.contains(a) {if ns=="" {"*"} else {",*"}} else {""}
+        let star=if corr.contains(a) {if ns in (none, "") {"*"} else {",*"}} else {""}
         [#name(a)#if ns+star!="" {super(ns+star)}]
       }).join(", ")),12pt))
     })

@@ -1,0 +1,208 @@
+{
+  "id": "otago-graduate-thesis",
+  "name": {
+    "zh": "奥塔哥大学硕博学位论文",
+    "en": "University of Otago Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于奥塔哥大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Otago. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-NZ",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University Calendar 2026 §14.2; Graduate Research School current thesis format; Library four current PhD/master numbered and unnumbered Word exemplars, guide updated 13 Oct 2026",
+    "url": "https://www.otago.ac.nz/graduate-research/current-phd-students-digital-handbook/thesis-format"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "preface",
+    "acknowledgements",
+    "dedication",
+    "publications",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the registered degree; enter its full title if Other degree.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Master of Education",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title for Other degree."
+    },
+    "body_font": {
+      "type": "string",
+      "default": "Times New Roman",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Choose a 12 pt serif face recommended by the Graduate Research School.",
+      "options": [
+        "Times New Roman",
+        "Palatino",
+        "Cambria"
+      ],
+      "optionLabels": {
+        "Times New Roman": {
+          "zh": "新罗马",
+          "en": "Times New Roman"
+        },
+        "Palatino": {
+          "zh": "帕拉蒂诺",
+          "en": "Palatino"
+        },
+        "Cambria": {
+          "zh": "坎布里亚",
+          "en": "Cambria"
+        }
+      },
+      "setup": true
+    },
+    "heading_font": {
+      "type": "string",
+      "default": "Arial",
+      "label": {
+        "zh": "标题字体",
+        "en": "Heading font"
+      },
+      "description": "Choose a sans serif face recommended by the Graduate Research School.",
+      "options": [
+        "Arial",
+        "Calibri"
+      ],
+      "optionLabels": {
+        "Arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "Calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter the year of thesis submission, e.g., 2026.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter official department, school or programme name.",
+      "setup": true
+    },
+    "fulfilment": {
+      "type": "string",
+      "default": "full",
+      "label": {
+        "zh": "学位条件",
+        "en": "Fulfilment"
+      },
+      "description": "Select partial fulfilment when required for your registered degree.",
+      "options": [
+        "full",
+        "partial"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全部",
+          "en": "Full fulfilment"
+        },
+        "partial": {
+          "zh": "部分",
+          "en": "Partial fulfilment"
+        }
+      },
+      "setup": true
+    },
+    "section_numbering": {
+      "type": "string",
+      "default": "numbered",
+      "label": {
+        "zh": "小节编号",
+        "en": "Section numbering"
+      },
+      "description": "Choose the corresponding Graduate Research School numbered or unnumbered exemplar.",
+      "options": [
+        "numbered",
+        "unnumbered"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered sections"
+        },
+        "unnumbered": {
+          "zh": "不编号",
+          "en": "Unnumbered sections"
+        }
+      },
+      "setup": true
+    }
+  }
+}

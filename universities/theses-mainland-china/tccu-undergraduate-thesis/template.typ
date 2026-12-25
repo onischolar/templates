@@ -88,7 +88,12 @@
   })
   counter(page).update(1)
   [#metadata(none)<tccu-main-start>]
-  fmt([引言],s("introduction"))
+  let intro-content=s("introduction")
+    let intro-nodes=if intro-content in (none,[]){()}else if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+  if intro-titled{pagebreak(weak:true);for item in intro-nodes{
+      if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+    }}else{fmt([引言],s("introduction"))}
   {
     let chap(n)=numbering("1-1",calc.max(1,counter(heading).get().first()),n)
     show figure: set figure(numbering:chap)

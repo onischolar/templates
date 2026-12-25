@@ -1,0 +1,272 @@
+{
+  "id": "uts-hdr-thesis",
+  "name": {
+    "zh": "悉尼科技大学研究学位论文",
+    "en": "University of Technology Sydney Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于悉尼科技大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Technology Sydney. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Graduate Research Candidature Management, Thesis Preparation and Submission Procedures, Version 1.19 (June 2026), §§9.5–9.13; current official thesis title page DOCX",
+    "url": "https://www.uts.edu.au/globalassets/shared-media/documents/grs/graduate-research-candidature-management-thesis-preparation-submission-procedures.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "ai-usage",
+    "acknowledgements",
+    "publications",
+    "contribution",
+    "preface",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose your registered graduate research degree.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Research",
+        "Master of Philosophy",
+        "Professional Doctorate",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Research": {
+          "zh": "研究硕士",
+          "en": "Master of Research"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Professional Doctorate": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "2",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Use the spacing agreed with your supervisor.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "signature_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Actual declaration signing date. Sign the blank line separately; a typed name is not a signature."
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact registered degree title for Other or Professional Doctorate."
+    },
+    "faculty": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Full faculty or school name, e.g. Faculty of Science."
+    },
+    "partner": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "联合培养方",
+        "en": "Joint institution"
+      },
+      "description": "Collaborative doctoral partner institution, if applicable."
+    },
+    "supervisors": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Full name(s) of the supervisor(s)."
+    },
+    "icip": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "ICIP传统权利群体",
+        "en": "ICIP rights holders"
+      },
+      "description": "Actual relevant Indigenous group(s) only where cultural protocols and consultation have been followed."
+    },
+    "thesis_format": {
+      "type": "string",
+      "default": "Conventional thesis",
+      "setup": true,
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis format"
+      },
+      "description": "Select the approved format; publication-only requires eligible legacy enrolment.",
+      "options": [
+        "Conventional thesis",
+        "Thesis by compilation",
+        "Thesis by publication",
+        "Thesis including creative work"
+      ],
+      "optionLabels": {
+        "Conventional thesis": {
+          "zh": "传统论文",
+          "en": "Conventional thesis"
+        },
+        "Thesis by compilation": {
+          "zh": "汇编论文",
+          "en": "Thesis by compilation"
+        },
+        "Thesis by publication": {
+          "zh": "发表式论文",
+          "en": "Thesis by publication"
+        },
+        "Thesis including creative work": {
+          "zh": "含创作成果论文",
+          "en": "Thesis including creative work"
+        }
+      }
+    },
+    "ai_use": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "生成式AI使用",
+        "en": "Generative AI use"
+      },
+      "description": "Select actual use only. For substantive use, enter a table in ai-usage: chapter; tool, version/platform; purpose and incorporation.",
+      "options": [
+        "unset",
+        "none",
+        "assistive",
+        "generative",
+        "analytical",
+        "mixed"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未填写",
+          "en": "Not completed"
+        },
+        "none": {
+          "zh": "无实质使用",
+          "en": "No substantive use"
+        },
+        "assistive": {
+          "zh": "辅助",
+          "en": "Assistive"
+        },
+        "generative": {
+          "zh": "生成",
+          "en": "Generative"
+        },
+        "analytical": {
+          "zh": "分析",
+          "en": "Analytical"
+        },
+        "mixed": {
+          "zh": "多种用途",
+          "en": "Multiple types"
+        }
+      }
+    },
+    "ai_capacity": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "AI使用类型",
+        "en": "AI use types"
+      },
+      "description": "If Multiple types, specify the applicable capacities, e.g. assistive and analytical."
+    },
+    "logo": {
+      "type": "string",
+      "default": "include",
+      "label": {
+        "zh": "封面校徽",
+        "en": "Authorised cover logo"
+      },
+      "description": "Supply your authorised UTS logo only if permitted, in cover-logo; no official emblem is bundled.",
+      "options": [
+        "include",
+        "omit"
+      ],
+      "optionLabels": {
+        "include": {
+          "zh": "显示自供校徽",
+          "en": "Include supplied logo"
+        },
+        "omit": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    }
+  }
+}

@@ -71,7 +71,7 @@
 
   if named and "approval" in slots { s("approval") } else {
     v(10mm)
-    center-line([이 논문을 #if author != "" { [#author 의 ] }#degree#("학위 논문")으로 인준함])
+    center-line([이 논문을 #if author not in (none, "") { [#author 의 ] }#degree#("학위 논문")으로 인준함])
     v(3cm)
     center-line(date)
     v(2.5cm)
@@ -165,7 +165,7 @@
       v(10pt)
       align(right, {
         set par(first-line-indent: 0pt, justify: false)
-        if author-en != "" { author-en; linebreak() }
+        if author-en not in (none, "") { author-en; linebreak() }
         if g("department_en") != "" { g("department_en"); linebreak() }
         [Graduate School of#linebreak()Hanyang University]
       })

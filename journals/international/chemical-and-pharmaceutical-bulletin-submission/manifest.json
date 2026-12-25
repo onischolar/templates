@@ -1,0 +1,20 @@
+{
+  "id":"chemical-and-pharmaceutical-bulletin-submission",
+  "class":"article",
+  "category":"journal",
+  "lang":"en",
+  "name":{"zh":"Chemical and Pharmaceutical Bulletin 投稿稿","en":"Chemical and Pharmaceutical Bulletin Submission"},
+  "description":{"zh":"适用于日本药学会 Chemical and Pharmaceutical Bulletin 的英文投稿稿，包含研究论文、综述、通信及短篇。","en":"For English submissions to Chemical and Pharmaceutical Bulletin, including regular articles, reviews, communications and notes."},
+  "citationStyle":"chemical-and-pharmaceutical-bulletin",
+  "requires":"0.18.4",
+  "reference":{"label":"Chemical and Pharmaceutical Bulletin Instructions to Authors, updated September 1, 2026","url":"https://cpb.pharm.or.jp/document/CPB_Instructions.pdf"},
+  "slotOrder":["abstract","body","acknowledgements","declarations","conflict-of-interest","ai-use","bibliography","appendix","figure-legends","tables","figures","graphical-abstract","supplementary"],
+  "params":{
+    "article_type":{"type":"string","label":{"zh":"论文类型","en":"Article type"},"default":"Regular Article","options":["Regular Article","Regular Review","Invited Review","Communication","Note","Letter to the Editor"],"optionLabels":{"Regular Article":{"zh":"研究论文","en":"Regular Article"},"Regular Review":{"zh":"综述","en":"Regular Review"},"Invited Review":{"zh":"特邀综述","en":"Invited Review"},"Communication":{"zh":"通信","en":"Communication"},"Note":{"zh":"短篇","en":"Note"},"Letter to the Editor":{"zh":"致编辑信","en":"Letter to the Editor"}},"setup":true,"description":"Choose the submitted manuscript type. Letters to the Editor do not require a summary or keywords."},
+    "correspondence_address":{"type":"string","label":{"zh":"通信地址","en":"Correspondence address"},"description":"Enter the corresponding author's full mailing address, if different or not supplied in the affiliation."},
+    "phone":{"type":"string","label":{"zh":"电话","en":"Telephone"},"description":"Enter the corresponding author's actual phone number, including country code."},
+    "fax":{"type":"string","label":{"zh":"传真","en":"Fax"},"description":"Enter the corresponding author's actual fax number, when available."},
+    "present_address_author":{"type":"string","label":{"zh":"现单位作者","en":"Author with new affiliation"},"description":"Enter the exact name of the author whose current affiliation differs from the research affiliation."},
+    "present_address":{"type":"string","label":{"zh":"现单位","en":"Present address"},"description":"Enter the named author's actual current affiliation and full postal address."}
+  }
+}

@@ -127,7 +127,20 @@
   set page(header: heads(), header-ascent: 9mm, numbering: "1",
     number-align: center + bottom, footer-descent: 9mm)
   counter(page).update(1)
-  if s("introduction") != none { section([引　言（绪论）],s("introduction")) }
+  if s("introduction") != none { let intro-content=s("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{
+      pagebreak(weak:true)
+      for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{
+          set heading(numbering:none,outlined:true)
+          show heading:set text(font:sans,size:18pt,weight:"bold")
+          show heading:set align(center)
+          item
+        }}else{item}
+      }
+    }else{section([引　言（绪论）],intro-content)} }
   {
     let chapter-number(n) = numbering("1-1",
       calc.max(1, counter(heading).get().first()), n)

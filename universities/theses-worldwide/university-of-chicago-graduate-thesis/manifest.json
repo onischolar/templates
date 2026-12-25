@@ -1,0 +1,140 @@
+{
+  "id": "university-of-chicago-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "芝加哥大学博士学位论文",
+    "en": "University of Chicago Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于芝加哥大学图书馆 Dissertation Office 统一格式博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Chicago Ph.D. dissertations under the university-wide Dissertation Office format. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University-Wide Requirements for the Ph.D. Dissertation, current Format guidance and January 2025 approval checklist",
+    "url": "https://www.lib.uchicago.edu/research/scholar/phd/dissertation-requirements/format/"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "epigraph",
+    "illustrations",
+    "maps",
+    "abbreviations",
+    "acknowledgements",
+    "preface",
+    "introduction",
+    "body",
+    "appendix",
+    "bibliography",
+    "supplementary-files"
+  ],
+  "params": {
+    "division": {
+      "type": "string",
+      "label": {
+        "zh": "学院或学部",
+        "en": "Division or school"
+      },
+      "description": "Enter the full official name including its article, e.g. THE DIVISION OF THE SOCIAL SCIENCES.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "系或项目",
+        "en": "Department or program"
+      },
+      "description": "Enter the official title-page program line, e.g. DEPARTMENT OF HISTORY. Omit if your official model has no line.",
+      "default": "",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month and year"
+      },
+      "description": "Use AUGUST, DECEMBER, MARCH or JUNE with the year. No date or comma.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include optional copyright notice.",
+      "default": "off",
+      "setup": false,
+      "options": [
+        "off",
+        "on"
+      ],
+      "optionLabels": {
+        "off": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "on": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      }
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year the degree will be granted.",
+      "default": "",
+      "setup": false
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "许可协议",
+        "en": "License"
+      },
+      "description": "Enter optional license text. Do not add All rights reserved to a Creative Commons license.",
+      "default": "",
+      "setup": false
+    },
+    "bib_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Bibliography heading"
+      },
+      "description": "Choose your discipline’s reference heading.",
+      "default": "Bibliography",
+      "setup": false,
+      "options": [
+        "Bibliography",
+        "References",
+        "Works Cited"
+      ],
+      "optionLabels": {
+        "Bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Works Cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      }
+    }
+  },
+  "requires": "0.18.4"
+}

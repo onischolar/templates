@@ -1,0 +1,213 @@
+{
+  "id": "nyu-graduate-thesis",
+  "name": {
+    "zh": "纽约大学 GSAS 学位论文",
+    "en": "New York University GSAS Dissertation and Thesis"
+  },
+  "description": {
+    "zh": "适用于纽约大学文理研究生院博士论文及沿用同一规范的硕士论文。OniScholar 社区模板。",
+    "en": "For NYU Graduate School of Arts and Science dissertations and master’s theses adopting the same formatting guide. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "NYU Graduate School of Arts and Science A Formatting Guide for Successful Completion of the Doctoral Dissertation, 2015, NYU Vilcek official November 2020 edition; current GSAS Bulletin",
+    "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/sites/default/files/formatting-guide.pdf"
+  },
+  "slotOrder": [
+    "frontispiece",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abstract",
+    "abbreviations",
+    "introduction",
+    "body",
+    "appendix",
+    "glossary",
+    "bibliography",
+    "plates"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "default": "phd",
+      "description": "Select MS only for a program using the GSAS dissertation formatting guide, e.g. Chemistry.",
+      "options": [
+        "phd",
+        "ms"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "博士",
+          "en": "PhD"
+        },
+        "ms": {
+          "zh": "理学硕士",
+          "en": "MS"
+        }
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the department name without “Department of”, e.g. Chemistry.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor name beneath the signature line.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Graduation month"
+      },
+      "default": "unspecified",
+      "description": "Select the graduation month: September, January or May.",
+      "options": [
+        "unspecified",
+        "September",
+        "January",
+        "May"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未填",
+          "en": "Not set"
+        },
+        "September": {
+          "zh": "九月",
+          "en": "September"
+        },
+        "January": {
+          "zh": "一月",
+          "en": "January"
+        },
+        "May": {
+          "zh": "五月",
+          "en": "May"
+        }
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the four-digit graduation year.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "default": false,
+      "description": "Enable a copyright page only if you elect to copyright your dissertation."
+    },
+    "blank_page": {
+      "type": "boolean",
+      "label": {
+        "zh": "留白页",
+        "en": "Blank page"
+      },
+      "default": false,
+      "description": "Include the optional counted but unnumbered blank leaf after the title or copyright page."
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "default": "serif",
+      "description": "Use a consistent typeface at 12 points.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif"
+        }
+      },
+      "setup": false
+    },
+    "bib_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Bibliography heading"
+      },
+      "default": "bibliography",
+      "description": "Select the title required by your discipline, consistently.",
+      "options": [
+        "bibliography",
+        "references",
+        "works"
+      ],
+      "optionLabels": {
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "works": {
+          "zh": "引用作品",
+          "en": "Works Cited"
+        }
+      },
+      "setup": false
+    },
+    "plate_section": {
+      "type": "boolean",
+      "label": {
+        "zh": "文末图版",
+        "en": "Plates after bibliography"
+      },
+      "default": false,
+      "description": "For IFA students only: use the Plates slot for unnumbered plates after the bibliography."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

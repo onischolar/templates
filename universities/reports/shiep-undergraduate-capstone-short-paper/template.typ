@@ -58,7 +58,12 @@
       if meta.keywords_en_list.len()>0 {parbreak();text(size:11pt,weight:"bold")[Key Words: ];meta.keywords_en_list.join("; ")}
     })
   }
-  if part("introduction")!=[] {heading([前言],numbering:none);part("introduction")}
+  if part("introduction")!=[] {let intro-content=part("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{for item in intro-nodes{
+      if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+    }}else{heading([前言],numbering:none);intro-content}}
   slots.body
   if slots.bibliography not in (none,[]) {
     heading([参考文献],numbering:none)

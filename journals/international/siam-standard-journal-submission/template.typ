@@ -87,14 +87,14 @@
     for item in elements(content) {
       let kind = item.func()
       if top-heading(item) {
-        section-content(run, ch, appendix)
+        if run.len() > 0 { section-content(run, ch, appendix) }
         run = ()
         ch += 1
         reset-section()
       }
       run.push(item)
     }
-    section-content(run, ch, appendix)
+    if run.len() > 0 { section-content(run, ch, appendix) }
   }
   show regex("[!-~]{58,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
   show figure.where(kind: image): set figure(supplement: [Fig.], gap: 10pt)
@@ -159,7 +159,10 @@
   v(7pt)
   run-in(slots.body)
   if "conclusion" in slots {
-    run-in(heading(depth: 1)[Conclusions] + slots.conclusion)
+    let c = slots.conclusion
+    let nodes = elements(c)
+    let own-heading = nodes.any(top-heading)
+    run-in(if own-heading { c } else { heading(depth: 1)[Conclusions] + c })
   }
   if "appendix" in slots {
     counter(heading).update(0)

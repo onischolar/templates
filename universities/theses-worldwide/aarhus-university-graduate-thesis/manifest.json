@@ -1,0 +1,113 @@
+{
+  "id": "aarhus-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "奥胡斯大学工程博士论文",
+    "en": "Aarhus University Engineering PhD Dissertation"
+  },
+  "description": {
+    "zh": "适用于奥胡斯大学机械与生产工程及电子与计算机工程的博士论文。OniScholar 社区模板。",
+    "en": "PhD dissertations in Mechanical and Production Engineering and Electrical and Computer Engineering at Aarhus University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Aarhus MPE thesis layouts, revised 24 September 2026; official Layout_thesis.docx",
+    "url": "https://mpe.medarbejdere.au.dk/en/phd/thesis-layouts-and-examples"
+  },
+  "params": {
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter department name. Insert approved AU department logo in cover-logo when required.",
+      "setup": true
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the actual date of submission.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "PhD supervisor"
+      },
+      "description": "Enter full name, title and department.",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-PhD supervisor"
+      },
+      "description": "Enter full name, title and department, if applicable.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员会",
+        "en": "Assessment committee"
+      },
+      "description": "List committee members and affiliations, separated by semicolons.",
+      "setup": false
+    },
+    "series": {
+      "type": "string",
+      "label": {
+        "zh": "博士论文系列",
+        "en": "PhD series"
+      },
+      "description": "Enter the faculty series designation and number.",
+      "setup": false
+    },
+    "cover_mode": {
+      "type": "string",
+      "label": {
+        "zh": "外封面",
+        "en": "Outer cover"
+      },
+      "description": "Choose a plain writing cover or omit it for production with official printing artwork.",
+      "setup": true,
+      "default": "plain",
+      "options": [
+        "plain",
+        "omit"
+      ],
+      "optionLabels": {
+        "plain": {
+          "zh": "写作封面",
+          "en": "Writing cover"
+        },
+        "omit": {
+          "zh": "不含外封面",
+          "en": "No outer cover"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-da",
+    "preface",
+    "publications",
+    "additional-publications",
+    "thesis-details",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

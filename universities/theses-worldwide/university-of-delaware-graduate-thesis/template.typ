@@ -48,7 +48,7 @@
      single([Electronic Version Approved:#linebreak()#dean#linebreak() Dean of the Graduate College#linebreak() The University of Delaware#linebreak()#m("dean-date")]),
      single([Committee:#for name in committee {[#linebreak()#name]}]))}else{[]}
  let award=cover-center([A #noun submitted to the Faculty of the University of Delaware in partial fulfillment of the requirements for the degree of #degree#if program!="" {[ in #program]}. #period])
- let rights=if not blind and author!=""{cover-center([Copyright #year #author#linebreak() All Rights Reserved])}else{[]}
+ let rights=if not blind and author not in (none, ""){cover-center([Copyright #year #author#linebreak() All Rights Reserved])}else{[]}
  let centered-title=align(left,block(above:0pt,below:0pt,width:396pt,align(center,{set par(first-line-indent:0pt);upper(title)})))
  let cover={
    centered-title

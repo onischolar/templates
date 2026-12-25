@@ -50,7 +50,7 @@
   let two() = {
     row(title-lines)
     v(71.6pt)
-    row(if name != "" { upper(name) } else { box(height: 12pt) })
+    row(if name not in (none, "") { upper(name) } else { box(height: 12pt) })
   }
   let last = <isu-last>
   let ack = <isu-ack>
@@ -86,7 +86,7 @@
     v(db + .8pt); row(upper(m("degree"))); v(db + .8pt); row(m("department")); v(db + .8pt); row([ILLINOIS STATE UNIVERSITY]); v(db + .8pt); row(str(m("year")))
   })
   v(29.6pt); cut()
-  if not blind and name != "" { row([© #m("year") #name]); cut() }
+  if not blind and name not in (none, "") { row([© #m("year") #name]); cut() }
   two(); v(1fr)
   {
     let chair = if blind { "" } else { m("chair") }

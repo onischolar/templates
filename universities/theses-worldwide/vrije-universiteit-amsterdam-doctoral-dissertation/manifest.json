@@ -1,0 +1,177 @@
+{
+  "id": "vrije-universiteit-amsterdam-doctoral-dissertation",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "nl",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "阿姆斯特丹自由大学博士论文",
+    "en": "Vrije Universiteit Amsterdam Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于阿姆斯特丹自由大学荷兰语或英语博士论文。OniScholar 社区模板。",
+    "en": "Dutch- or English-language doctoral dissertations at Vrije Universiteit Amsterdam. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "VU Doctorate Regulations, 1 October 2026, Articles 16–20; current dissertation submission guidance",
+    "url": "https://vu.nl/en/research/more-about/doctorate-regulations"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the degree wording on the title page approved by the Beadle’s Office.",
+      "setup": true,
+      "options": [
+        "doctor",
+        "phd"
+      ],
+      "optionLabels": {
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        },
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        }
+      },
+      "default": "phd"
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose a legible dissertation line spacing; the central rules do not prescribe a value.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "1.5"
+    },
+    "rector": {
+      "type": "string",
+      "label": {
+        "zh": "校长",
+        "en": "Rector magnificus"
+      },
+      "description": "Enter the name and title shown on the approved Hora Finita title page.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the full approved Dutch faculty wording, including van de, e.g. van de School of Business and Economics.",
+      "setup": true
+    },
+    "defence": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间",
+        "en": "Defence date and time"
+      },
+      "description": "Enter approved Dutch wording, e.g. op maandag 14 december 2026 om 13.45 uur.",
+      "setup": true
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Place of birth"
+      },
+      "description": "Enter the place of birth on the approved title page.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisors"
+      },
+      "description": "Enter one supervisor with academic title per line as approved by the Beadle’s Office.",
+      "setup": false
+    },
+    "co_supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisors"
+      },
+      "description": "Enter one co-supervisor per line.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Doctorate committee"
+      },
+      "description": "Enter one committee member with titles per line.",
+      "setup": false
+    },
+    "advisors": {
+      "type": "string",
+      "label": {
+        "zh": "顾问",
+        "en": "Advisors"
+      },
+      "description": "Enter the approved advisors, one per line, if applicable.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "For a Dutch dissertation, enter the approved English translation of the dissertation title.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "external-support",
+    "acknowledgements",
+    "abstract",
+    "summary-other",
+    "abbreviations",
+    "body",
+    "contributions",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "external-support",
+      "acknowledgements",
+      "contributions"
+    ],
+    "privateParams": [
+      "birthplace",
+      "supervisors",
+      "co_supervisors",
+      "committee",
+      "advisors",
+      "defence"
+    ]
+  }
+}

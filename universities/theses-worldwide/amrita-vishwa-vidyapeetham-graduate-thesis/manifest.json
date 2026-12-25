@@ -1,0 +1,213 @@
+{
+  "id": "amrita-vishwa-vidyapeetham-graduate-thesis",
+  "name": {
+    "zh": "阿姆里塔大学博士学位论文",
+    "en": "Amrita Vishwa Vidyapeetham PhD Thesis"
+  },
+  "description": {
+    "zh": "适用于阿姆里塔大学博士学位论文。OniScholar 社区模板。",
+    "en": "For doctoral theses at Amrita Vishwa Vidyapeetham. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "Amrita PhD Policy 2024, current July 2024 onwards, §9–10; official final Thesis Format, 16 February 2024 (Defense Documents, 7c)",
+    "url": "https://intranet.cb.amrita.edu/academics/doctoral"
+  },
+  "params": {
+    "roll": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Roll No."
+      },
+      "description": "Actual research scholar roll number.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学部",
+        "en": "Faculty"
+      },
+      "description": "Official registered faculty, e.g. Faculty of Engineering.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name.",
+      "default": "",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Official Amrita school name.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Thesis advisor"
+      },
+      "description": "Name of thesis advisor.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_designation": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Advisor designation"
+      },
+      "description": "Advisor position or title.",
+      "default": ""
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Thesis co-advisor"
+      },
+      "description": "Actual appointed co-advisor, if any.",
+      "default": ""
+    },
+    "co_supervisor_details": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师信息",
+        "en": "Co-advisor details"
+      },
+      "description": "Position and affiliation of the co-advisor.",
+      "default": ""
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Actual month and year of thesis submission.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Actual thesis defence date for the declaration.",
+      "default": ""
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校区",
+        "en": "Campus"
+      },
+      "description": "Select the campus where your doctorate is registered, e.g. Coimbatore or Bengaluru.",
+      "default": "Coimbatore",
+      "options": [
+        "Coimbatore",
+        "Bengaluru",
+        "Amritapuri",
+        "Kochi",
+        "Mysuru",
+        "Chennai",
+        "Faridabad"
+      ],
+      "optionLabels": {
+        "Coimbatore": {
+          "zh": "哥印拜陀",
+          "en": "Coimbatore"
+        },
+        "Bengaluru": {
+          "zh": "班加罗尔",
+          "en": "Bengaluru"
+        },
+        "Amritapuri": {
+          "zh": "阿姆里塔普里",
+          "en": "Amritapuri"
+        },
+        "Kochi": {
+          "zh": "科钦",
+          "en": "Kochi"
+        },
+        "Mysuru": {
+          "zh": "迈索尔",
+          "en": "Mysuru"
+        },
+        "Chennai": {
+          "zh": "金奈",
+          "en": "Chennai"
+        },
+        "Faridabad": {
+          "zh": "法里达巴德",
+          "en": "Faridabad"
+        }
+      },
+      "setup": true
+    },
+    "front_style": {
+      "type": "string",
+      "label": {
+        "zh": "前置页版式",
+        "en": "Front style"
+      },
+      "description": "Official 2024 Word format uses sans-serif. The 2024 Bengaluru finished thesis uses serif front matter.",
+      "default": "official",
+      "options": [
+        "official",
+        "serif"
+      ],
+      "optionLabels": {
+        "official": {
+          "zh": "官方 Word",
+          "en": "Official Word"
+        },
+        "serif": {
+          "zh": "论文实稿衬线",
+          "en": "Serif thesis"
+        }
+      }
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Emblem"
+      },
+      "description": "Provide an authorized university emblem with descriptive alt text in the emblem slot.",
+      "default": "show",
+      "options": [
+        "show",
+        "hide"
+      ],
+      "optionLabels": {
+        "show": {
+          "zh": "显示已填",
+          "en": "Show if supplied"
+        },
+        "hide": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    }
+  }
+}

@@ -62,9 +62,9 @@
   }
   show heading.where(level:2):h=>align(center,h)
   show heading.where(level:3):h=>align(left,h)
-  let part(label,body,listed:true) = {
+  let part(label,body,listed:true,owned-root:none) = {
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,upper(label))
+    if owned-root==none{heading(numbering:none,outlined:listed,upper(label))}else{{set heading(numbering:none,outlined:listed);owned-root}}
     body
   }
   let letters = "АБВГДЕЖИКЛМНПРСТУФХЦШЩЭЮЯ"
@@ -107,12 +107,15 @@
     },listed:false)
   }
   if has(s("introduction")) or has(s("abstract")) or has(s("abstract-en")){
+    let intro-content=if has(s("introduction")){s("introduction")}else{[]}
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-root=intro-nodes.position(it=>it.func()==heading and it.depth==1)
     part([Введение],{
       if has(s("abstract")){s("abstract");parbreak()}
       if has(s("abstract-en")){text(lang:"en",s("abstract-en"));parbreak()}
       if meta.keywords_list.len()>0{parbreak();[Ключевые слова: #meta.keywords_list.join(", ")];parbreak()}
-      if has(s("introduction")){s("introduction")}
-    })
+      if has(s("introduction")){if intro-root==none{intro-content}else{(intro-nodes.slice(0,intro-root)+intro-nodes.slice(intro-root+1)).join()}}
+    },owned-root:if intro-root!=none{intro-nodes.at(intro-root)})
   }
   if not meta.is_blind and has(s("acknowledgements")){s("acknowledgements")}
   s("body")

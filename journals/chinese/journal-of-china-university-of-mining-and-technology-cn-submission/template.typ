@@ -49,10 +49,11 @@
   set columns(gutter:19.9pt)
   set text(font:zh-serif+latin-serif,lang:"zh",size:point,top-edge:point,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:gap,spacing:gap,justify:true)
-  let count-head(..nums)=context{
+  let body-nodes=slots.body.at("children",default:(slots.body,))
+  let first-heading=body-nodes.find(x=>x.func()==heading and x.at("depth",default:1)==1)
+  let is-intro=first-heading!=none and first-heading.body in ([引言],[前言],[绪论])
+  let count-head(..nums)={
     let ns=nums.pos()
-    let h0=query(heading.where(level:1)).at(0,default:none)
-    let is-intro=h0!=none and h0.body in ([引言],[前言],[绪论])
     if ns.len()>0 and not (ns.first()==1 and is-intro){numbering("1.1",ns.first() - if is-intro{1}else{0},..ns.slice(1))}
   }
   set heading(numbering:count-head)

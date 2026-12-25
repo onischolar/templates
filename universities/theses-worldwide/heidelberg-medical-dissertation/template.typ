@@ -35,7 +35,7 @@
     c([der])
     c([Ruprecht-Karls-Universität])
     v(1fr)
-    if named and author != "" {
+    if named and author not in (none, "") {
       c([vorgelegt von])
       c(author)
       if g("birthplace") != "" {c([aus]);c(g("birthplace"))}

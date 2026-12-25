@@ -1,0 +1,298 @@
+{
+  "id": "vanderbilt-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "范德堡大学学位论文",
+    "en": "Vanderbilt University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于范德堡大学硕士、博士学位论文及其独立签署附件。OniScholar 社区模板。",
+    "en": "For Vanderbilt University master’s theses, doctoral dissertations, and their separate administrative submission. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Vanderbilt Graduate School Thesis & Dissertation Guidelines (August 2021 format guide; current December 2026 official PDF example and administrative samples)",
+    "url": "https://gradschool.vanderbilt.edu/academics/thesis-dissertation-guidelines/"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose a master’s thesis or doctoral dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the full degree, e.g. Doctor of Philosophy or Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the official major name.",
+      "default": "",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Conferral date"
+      },
+      "description": "Enter the exact degree conferral date, not defense date, e.g. December 19, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter chair’s name including degree, e.g. Avery Example, Ph.D.",
+      "default": "",
+      "setup": true
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter names and degrees, separated by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor’s name for the independent signed abstract.",
+      "default": ""
+    },
+    "output_mode": {
+      "type": "string",
+      "label": {
+        "zh": "输出类型",
+        "en": "Output type"
+      },
+      "description": "Export the formal ETD or a separate signature title page and abstract combined administrative PDF.",
+      "default": "etd",
+      "setup": true,
+      "options": [
+        "etd",
+        "administrative"
+      ],
+      "optionLabels": {
+        "etd": {
+          "zh": "正式论文",
+          "en": "ETD manuscript"
+        },
+        "administrative": {
+          "zh": "签署附件",
+          "en": "Administrative file"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body spacing"
+      },
+      "description": "Choose a permitted single, 1.5, or double line spacing.",
+      "default": "double",
+      "setup": true,
+      "options": [
+        "single",
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "Choose a permitted 10–12 pt size. Auto uses 12 pt or 10 pt for larger committees.",
+      "default": "auto",
+      "options": [
+        "auto",
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "自动",
+          "en": "Automatic"
+        },
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Select whether to include a copyright notice.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      }
+    },
+    "introduction_type": {
+      "type": "string",
+      "label": {
+        "zh": "引言类型",
+        "en": "Introduction type"
+      },
+      "description": "Choose whether the introduction is Chapter 1 or a separate unnumbered section before Chapter 1.",
+      "default": "chapter",
+      "options": [
+        "chapter",
+        "standalone"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "第一章",
+          "en": "Chapter 1"
+        },
+        "standalone": {
+          "zh": "独立引言",
+          "en": "Separate introduction"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure/table numbering"
+      },
+      "description": "Choose Arabic numbers by chapter or continuous numbering.",
+      "default": "chapter",
+      "options": [
+        "chapter",
+        "continuous"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        },
+        "continuous": {
+          "zh": "连续",
+          "en": "Continuous"
+        }
+      }
+    },
+    "table_caption_position": {
+      "type": "string",
+      "label": {
+        "zh": "表题位置",
+        "en": "Table caption position"
+      },
+      "description": "Choose consistent table captions below (official sample) or above the table.",
+      "default": "bottom",
+      "options": [
+        "bottom",
+        "top"
+      ],
+      "optionLabels": {
+        "bottom": {
+          "zh": "表下",
+          "en": "Below"
+        },
+        "top": {
+          "zh": "表上",
+          "en": "Above"
+        }
+      }
+    }
+  }
+}

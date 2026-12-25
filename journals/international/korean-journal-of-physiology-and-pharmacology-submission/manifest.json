@@ -1,0 +1,134 @@
+{
+  "id": "korean-journal-of-physiology-and-pharmacology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "The Korean Journal of Physiology & Pharmacology 投稿稿",
+    "en": "The Korean Journal of Physiology & Pharmacology Submission"
+  },
+  "description": {
+    "zh": "适用于 The Korean Journal of Physiology & Pharmacology 英文投稿稿及独立Highlights、图文摘要。",
+    "en": "For English manuscripts, highlights and graphical abstracts submitted to The Korean Journal of Physiology & Pharmacology."
+  },
+  "reference": {
+    "label": "Instructions for Authors, revised July 2025 (official current instructions)",
+    "url": "https://www.kjpp.net/content/contributors/instructions.html"
+  },
+  "citationStyle": "elsevier-vancouver-no-et-al",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "funding",
+    "acknowledgements",
+    "conflict-of-interest",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "tables",
+    "figures",
+    "supplementary",
+    "author-contributions",
+    "equal-contribution",
+    "highlights",
+    "graphical-abstract"
+  ],
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the journal manuscript category.",
+      "setup": true,
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Invited Review",
+        "Editorial",
+        "Letter to the Editors"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "zh": "研究论文",
+          "en": "Original Article"
+        },
+        "Invited Review": {
+          "zh": "邀请综述",
+          "en": "Invited Review"
+        },
+        "Editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "Letter to the Editors": {
+          "zh": "读者来信",
+          "en": "Letter to the Editors"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "投稿文件",
+        "en": "Document part"
+      },
+      "description": "Export highlights and the graphical abstract separately from the manuscript.",
+      "setup": true,
+      "default": "Manuscript",
+      "options": [
+        "Manuscript",
+        "Highlights",
+        "Graphical abstract"
+      ],
+      "optionLabels": {
+        "Manuscript": {
+          "zh": "主稿",
+          "en": "Manuscript"
+        },
+        "Highlights": {
+          "zh": "研究亮点",
+          "en": "Highlights"
+        },
+        "Graphical abstract": {
+          "zh": "图文摘要",
+          "en": "Graphical abstract"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Enter a short title of fewer than ten words."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the full address of the corresponding author."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Enter the corresponding author’s telephone number."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Enter the corresponding author’s fax number."
+    }
+  }
+}

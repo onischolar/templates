@@ -49,10 +49,11 @@
   set page(paper:"a4",margin:(x:25mm,y:25mm),header:none,footer:none)
   set text(font:zh-serif+latin-serif,lang:"zh",size:point,top-edge:point,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:gap,spacing:gap,justify:true)
-  let count-head(..nums)=context{
+  let heading-parts=(slots.at("body",default:[]),slots.at("appendix",default:[])).filter(x=>x!=none).map(x=>if x.has("children"){x.children}else{(x,)}).flatten()
+  let first-heading=heading-parts.find(x=>x.func()==heading and x.depth==1)
+  let intro=first-heading!=none and first-heading.body in ([引言],[前言],[绪论])
+  let count-head(..nums)={
     let ns=nums.pos()
-    let first=query(heading.where(level:1)).at(0,default:none)
-    let intro=first!=none and first.body in ([引言],[前言],[绪论])
     if not (intro and ns.first()==1){numbering("1.1",ns.first() - if intro{1}else{0},..ns.slice(1))}
   }
   set heading(numbering:count-head)

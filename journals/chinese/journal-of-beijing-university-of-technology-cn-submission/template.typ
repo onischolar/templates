@@ -70,7 +70,7 @@
   let nodes=body.at("children",default:(body,))
   let first=nodes.position(x=>x.func()==heading and x.at("depth",default:1)==1)
   let intro=first!=none and is-intro(nodes.at(first))
-  set heading(numbering:(..n)=>context {
+  set heading(numbering:(..n)=>{
     let xs=n.pos()
     let offset=if intro {1}else{0}
     let k=xs.first() - offset

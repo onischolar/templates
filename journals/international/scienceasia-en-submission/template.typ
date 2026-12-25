@@ -68,7 +68,7 @@
       set par(first-line-indent:0pt,justify:false)
       strong(aa.map(a=>{
         let mark=own(a).map(u=>numbering("a",keys.position(k=>k==u.name)+1)).dedup().join(",")
-        [#en(a)#if mark!="" or corr.contains(a) {super(mark+if corr.contains(a) {if mark=="" {"*"} else {",*"}} else {""})}]
+        [#en(a)#if mark not in (none, "") or corr.contains(a) {super(mark+if corr.contains(a) {if mark in (none, "") {"*"} else {",*"}} else {""})}]
       }).join(", "))
     })
     for (i,u) in places.enumerate() {

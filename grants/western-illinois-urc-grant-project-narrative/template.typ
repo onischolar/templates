@@ -42,8 +42,20 @@
     ("external-support","External Support Plans"),
   ){
     let present=has(k)
-    section(label,present)
-    if present{get(k)}
+    if k=="introduction" and present{
+      let intro-content=get(k)
+      let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+      let root=intro-nodes.position(it=>it.func()==heading and it.depth==1)
+      if root==none{section(label,present);intro-content}else{
+        for item in intro-nodes{
+          if item.func()==heading and item.depth==1{{
+            set heading(numbering:none)
+            show heading:it=>section(it.body,true)
+            item
+          }}else{item}
+        }
+      }
+    }else{section(label,present);if present{get(k)}}
   }
   section("References Cited",refs)
   if refs{render-bib(get("bibliography"),size:11pt,leading:5pt,entry-spacing:5pt)}

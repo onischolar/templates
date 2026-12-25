@@ -1,0 +1,179 @@
+{
+  "id": "university-of-copenhagen-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "da-DK",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "哥本哈根大学硕士与博士论文",
+    "en": "University of Copenhagen Master’s and PhD Thesis"
+  },
+  "description": {
+    "zh": "适用于哥本哈根大学丹麦语或英语硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Danish- and English-language master’s and PhD theses at the University of Copenhagen. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UCPH Design Guide, official Word master's and PhD templates, updated 7 October 2026; Campus Print PhD Guide",
+    "url": "https://www.ku.dk/designguide/en/templates"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select Master thesis or PhD thesis.",
+      "setup": true,
+      "options": [
+        "master",
+        "phd"
+      ],
+      "default": "phd",
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "phd": {
+          "zh": "博士",
+          "en": "PhD"
+        }
+      }
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official faculty name. For PhD, insert the approved red KU logo in cover-logo.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "Enter the department name.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter supervisor name and title.",
+      "setup": true
+    },
+    "submitted": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter day, month and year.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle, if applicable.",
+      "setup": false
+    },
+    "title_translation": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Enter a Danish or English translation of the title.",
+      "setup": false
+    },
+    "credits": {
+      "type": "string",
+      "label": {
+        "zh": "学分",
+        "en": "ECTS credits"
+      },
+      "description": "Enter the number of credits if required by your programme.",
+      "setup": false
+    },
+    "character_count": {
+      "type": "string",
+      "label": {
+        "zh": "字符数",
+        "en": "Character count"
+      },
+      "description": "Enter the required character count if applicable.",
+      "setup": false
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "印刷模式",
+        "en": "Print layout"
+      },
+      "description": "Choose double-sided print to begin the main text on a right-hand page.",
+      "setup": false,
+      "options": [
+        "digital",
+        "duplex"
+      ],
+      "default": "digital",
+      "optionLabels": {
+        "digital": {
+          "zh": "电子稿",
+          "en": "Digital"
+        },
+        "duplex": {
+          "zh": "双面印刷",
+          "en": "Double-sided print"
+        }
+      }
+    },
+    "heading_numbers": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Choose heading numbers if required by your programme.",
+      "setup": false,
+      "options": [
+        "none",
+        "decimal"
+      ],
+      "default": "none",
+      "optionLabels": {
+        "none": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        },
+        "decimal": {
+          "zh": "数字编号",
+          "en": "Decimal"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "cover-photo",
+    "colophon",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "publications",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

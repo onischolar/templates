@@ -179,7 +179,15 @@
     }
     next()
   }
-  if has("introduction"){pre([Introducción],outline:true);s("introduction");next()}
+  if has("introduction"){let intro-content=s("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{
+      show heading.where(level:1):h=>block(width:100%,above:lead,below:lead+4pt,sticky:true,ct(upper(h.body),size:14pt,weight:"bold"))
+      for item in intro-nodes{
+      if item.func()==heading and item.depth==1{{set heading(numbering:none,outlined:true);item}}else{item}
+    }
+    }else{pre([Introducción],outline:true);s("introduction")};next()}
   set page(numbering:"1",footer:context align(right,text(size:12pt,counter(page).display("1"))))
   counter(page).update(1)
   counter(heading).update(0)
@@ -217,8 +225,16 @@
   set footnote.entry(clearance:pitch,indent:5mm)
   s("body")
   if has("conclusions"){
-    heading(level:1,numbering:none,[Conclusiones])
-    s("conclusions")
+    {
+    let section-content = s("conclusions")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if section-titled {
+      for it in section-nodes {
+        if it.func() == heading and it.depth == 1 { { set heading(numbering:none); it } } else { it }
+      }
+    } else { heading(level:1,numbering:none,[Conclusiones]); section-content }
+  }
   }
   if has("bibliography") or slots.at("bib_entries",default:()).len()>0{
     heading(level:1,numbering:none,[Fuentes de consulta])

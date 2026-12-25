@@ -1,0 +1,135 @@
+{
+  "id": "liverpool-graduate-thesis",
+  "name": {
+    "zh": "利物浦大学研究学位论文",
+    "en": "University of Liverpool Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于利物浦大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Liverpool. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Liverpool PGR CoP Appendix 7 Annexe 1 (2026/27, updated 21 September 2026)",
+    "url": "https://www.liverpool.ac.uk/media/livacuk/tqsd/code-of-practice-on-assessment/annex-7.1-PGR-CoP.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "preface",
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "body",
+    "supporting_papers",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor in Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "options": [
+        "Doctor in Philosophy",
+        "Master in Philosophy",
+        "Doctor of Education",
+        "Doctor of Medicine",
+        "Doctor of Business Administration",
+        "other"
+      ],
+      "optionLabels": {
+        "Doctor in Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor in Philosophy"
+        },
+        "Master in Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master in Philosophy"
+        },
+        "Doctor of Education": {
+          "zh": "教育学博士",
+          "en": "Doctor of Education"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Doctor of Business Administration": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      }
+    },
+    "degree_other": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Full official degree title when Other is selected."
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of examination submission.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "2倍",
+          "en": "Double"
+        }
+      },
+      "description": "1.5 lines advised; use double for extensive subscripts or superscripts."
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official Department or School, when required by your programme."
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "preface",
+      "acknowledgements",
+      "declaration"
+    ]
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "id": "michigan-state-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "密歇根州立大学硕博学位论文",
+    "en": "Michigan State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于密歇根州立大学 Plan A 硕士学位论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For Michigan State University Plan A master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "MSU Graduate School Formatting Guide, August 2026; Sample Page Packet, January 2026; official thesis and dissertation Word title pages",
+    "url": "https://edge.sitecorecloud.io/michigansta4a14-msu70a4-prod718c-8cd0/media/project/msu/grad/manuals/etd-formatting-guide-august-20261016.pdf"
+  },
+  "slotOrder": [
+    "public-abstract",
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "symbols",
+    "abbreviations",
+    "glossary",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select Plan A master’s thesis, doctoral dissertation, or doctoral dissertation with dual major.",
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters",
+        "dual"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "dual": {
+          "zh": "双专业博士",
+          "en": "Doctoral dual major"
+        }
+      },
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree program"
+      },
+      "description": "Enter the official Graduate Degree Granting Unit/Program name.",
+      "default": "",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the full degree name, e.g. Doctor of Philosophy or Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "dual_program": {
+      "type": "string",
+      "label": {
+        "zh": "第二专业",
+        "en": "Dual major"
+      },
+      "description": "For the dual-major doctoral option, enter the second official program name.",
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the four-digit year of conferral.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权登记",
+        "en": "Copyright page"
+      },
+      "description": "Include the registration statement after the abstract if registering copyright.",
+      "default": "no",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose consistent 1.5 or double spacing according to the guide.",
+      "default": "double",
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 spacing"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose consistent 10–12 pt for body, preliminary pages and page numbers.",
+      "default": "12",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Choose a standard serif or sans-serif typeface.",
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "margin": {
+      "type": "string",
+      "label": {
+        "zh": "页边距",
+        "en": "Margins"
+      },
+      "description": "Set the same margin on all four sides.",
+      "default": "1",
+      "options": [
+        "1",
+        "1.25",
+        "1.5"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "1 英寸",
+          "en": "1 inch"
+        },
+        "1.25": {
+          "zh": "1.25 英寸",
+          "en": "1.25 inches"
+        },
+        "1.5": {
+          "zh": "1.5 英寸",
+          "en": "1.5 inches"
+        }
+      }
+    },
+    "chapter_format": {
+      "type": "string",
+      "label": {
+        "zh": "章号",
+        "en": "Chapter style"
+      },
+      "description": "Select unnumbered major section headings or numbered chapter headings.",
+      "default": "chapters",
+      "options": [
+        "chapters",
+        "sections"
+      ],
+      "optionLabels": {
+        "chapters": {
+          "zh": "按章编号",
+          "en": "Chapter numbers"
+        },
+        "sections": {
+          "zh": "不编号",
+          "en": "Unnumbered sections"
+        }
+      }
+    },
+    "toc_depth": {
+      "type": "string",
+      "label": {
+        "zh": "目录级别",
+        "en": "Contents depth"
+      },
+      "description": "Basic chapter-only contents are recommended; expanded includes subheadings.",
+      "default": "basic",
+      "options": [
+        "basic",
+        "extended"
+      ],
+      "optionLabels": {
+        "basic": {
+          "zh": "基本",
+          "en": "Basic"
+        },
+        "extended": {
+          "zh": "扩展",
+          "en": "Extended"
+        }
+      }
+    },
+    "figure_lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure/table lists"
+      },
+      "description": "The Graduate School recommends omitting figure and table lists unless needed.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      }
+    },
+    "bib_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Bibliography heading"
+      },
+      "description": "Choose the bibliography heading customary in your discipline.",
+      "default": "BIBLIOGRAPHY",
+      "options": [
+        "BIBLIOGRAPHY",
+        "REFERENCES",
+        "LITERATURE CITED",
+        "WORKS CITED"
+      ],
+      "optionLabels": {
+        "BIBLIOGRAPHY": {
+          "zh": "文献目录",
+          "en": "BIBLIOGRAPHY"
+        },
+        "REFERENCES": {
+          "zh": "参考文献",
+          "en": "REFERENCES"
+        },
+        "LITERATURE CITED": {
+          "zh": "引用文献",
+          "en": "LITERATURE CITED"
+        },
+        "WORKS CITED": {
+          "zh": "引用作品",
+          "en": "WORKS CITED"
+        }
+      }
+    },
+    "english_title": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "For an approved foreign-language manuscript, enter the English title and also supply the English abstract.",
+      "default": ""
+    },
+    "english_program": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English program"
+      },
+      "description": "If preparing an English title page for a foreign-language manuscript, enter the official English program name.",
+      "default": ""
+    },
+    "english_degree": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位",
+        "en": "English degree"
+      },
+      "description": "Enter the English degree name for the additional English title page.",
+      "default": ""
+    }
+  }
+}

@@ -296,7 +296,13 @@
   show table.cell: set par(first-line-indent: 0pt, leading: 2pt, justify: false)
   set math.equation(numbering: n => context if query(math.equation.where(block: true)).len() > 1 { [(#n)] }, supplement: [Equação])
   show math.equation.where(block: true): set align(left)
-  if has("introduction") { heading(level: 1, numbering: none)[Introdução]; slot("introduction") }
+  if has("introduction") { let slot-nodes=if slot("introduction").has("children"){slot("introduction").children}else{(slot("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if slot-has-title{
+      for it in slot-nodes{
+        if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+      }
+    }else{heading(level: 1, numbering: none)[Introdução];slot("introduction")} }
   if has("body") { slot("body") }
   if has("conclusions") { heading(level: 1, numbering: none)[Conclusão]; slot("conclusions") }
   if has("bibliography") or has("bib_manual") {

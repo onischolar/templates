@@ -1,0 +1,246 @@
+{
+  "id": "university-of-freiburg-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "requires": "0.18.4",
+  "citationStyle": "elsevier-harvard",
+  "name": {
+    "zh": "弗赖堡大学医学博士论文",
+    "en": "University of Freiburg Medical Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于弗赖堡大学医学院医学博士、牙医学博士论文，含专著式与论文合集、德语与英语稿。OniScholar 社区模板。",
+    "en": "Medical and dental doctoral theses for the University of Freiburg, including monographs and cumulative dissertations in German or approved English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Medizinische Fakultät Abfassungsrichtlinien, 4. Auflage, 01.10.2026; Muster Titelblatt 12.11.2021; Zitierleitfaden 2023",
+    "url": "https://uni-freiburg.de/wp-content/uploads/sites/9/gbaka-prom-med-abfassungsrichtlinien-aufl4-2026-10-01.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the medical or dental doctoral degree.",
+      "setup": true,
+      "options": [
+        "med",
+        "dent"
+      ],
+      "optionLabels": {
+        "med": {
+          "zh": "医学博士",
+          "en": "Dr. med."
+        },
+        "dent": {
+          "zh": "牙医学博士",
+          "en": "Dr. med. dent."
+        }
+      },
+      "default": "med"
+    },
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Cumulative dissertations require approval under the 2020 rules; include the full papers in the publications slot.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "cumulative"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著式",
+          "en": "Monograph"
+        },
+        "cumulative": {
+          "zh": "论文合集",
+          "en": "Cumulative dissertation"
+        }
+      },
+      "default": "monograph"
+    },
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "机构",
+        "en": "Institution"
+      },
+      "description": "Select the university hospital or the medical-theoretical university institute.",
+      "setup": true,
+      "options": [
+        "clinic",
+        "university"
+      ],
+      "optionLabels": {
+        "clinic": {
+          "zh": "大学医院",
+          "en": "University hospital"
+        },
+        "university": {
+          "zh": "大学",
+          "en": "University"
+        }
+      },
+      "default": "clinic"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "部门",
+        "en": "Department"
+      },
+      "description": "Enter the approved German department or centre name, with the appropriate introductory wording.",
+      "setup": true
+    },
+    "institute": {
+      "type": "string",
+      "label": {
+        "zh": "研究机构",
+        "en": "Institute"
+      },
+      "description": "Enter the German clinic or institute name as prescribed by the faculty.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the submission year, e.g. 2026.",
+      "setup": true
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Birthplace"
+      },
+      "description": "Enter the place of birth in the official German title page.",
+      "setup": true
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body font"
+      },
+      "description": "Select one of the two faculty-approved typefaces.",
+      "setup": true,
+      "options": [
+        "arial",
+        "times"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        }
+      },
+      "default": "arial"
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Select the faculty-approved 11 or 12 point body size.",
+      "setup": true,
+      "options": [
+        "12",
+        "11"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        }
+      },
+      "default": "12"
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Enter the name of the faculty dean at completion of the doctoral procedure.",
+      "setup": false
+    },
+    "reviewer1": {
+      "type": "string",
+      "label": {
+        "zh": "第一评审",
+        "en": "First reviewer"
+      },
+      "description": "Enter the full academic title and name of the first reviewer.",
+      "setup": false
+    },
+    "reviewer2": {
+      "type": "string",
+      "label": {
+        "zh": "第二评审",
+        "en": "Second reviewer"
+      },
+      "description": "Enter the full academic title and name of the second reviewer.",
+      "setup": false
+    },
+    "degree_date": {
+      "type": "string",
+      "label": {
+        "zh": "学位日期",
+        "en": "Date of doctorate"
+      },
+      "description": "Enter the official date only in the final print version.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "abbreviations",
+    "body",
+    "abstract",
+    "summary-de",
+    "bibliography",
+    "appendix",
+    "publications",
+    "vita",
+    "declaration",
+    "contributions",
+    "ai-disclosure",
+    "acknowledgements"
+  ],
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "vita",
+      "declaration",
+      "contributions",
+      "ai-disclosure",
+      "acknowledgements"
+    ],
+    "privateParams": [
+      "dean",
+      "reviewer1",
+      "reviewer2",
+      "degree_date",
+      "birthplace"
+    ]
+  }
+}

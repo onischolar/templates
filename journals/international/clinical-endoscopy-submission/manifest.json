@@ -1,0 +1,150 @@
+{
+  "id": "clinical-endoscopy-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "Clinical Endoscopy 投稿稿",
+    "en": "Clinical Endoscopy Submission"
+  },
+  "description": {
+    "zh": "适用于 Clinical Endoscopy 英文投稿稿、题名页和各类研究文章。",
+    "en": "For English research and other manuscript categories submitted to Clinical Endoscopy."
+  },
+  "reference": {
+    "label": "Instructions for Authors, June 17, 2025 revision; current online Graphical Abstract instructions",
+    "url": "https://www.e-ce.org/authors/authors.php"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-background-aims",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "ethics-statement",
+    "conflict-of-interest",
+    "funding",
+    "author-contributions",
+    "acknowledgements",
+    "equal-contribution",
+    "bibliography",
+    "figure-legends",
+    "appendix",
+    "tables",
+    "figures",
+    "supplementary",
+    "video-description"
+  ],
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Original and systematic review/meta-analysis articles require a separate graphical abstract using the journal’s official PPT.",
+      "setup": true,
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review Article",
+        "Systematic Review and Meta-analysis",
+        "Editorial",
+        "Image of Issue",
+        "Video of Issue",
+        "Brief Report",
+        "Letter to the Editor",
+        "Guideline"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "zh": "研究论文",
+          "en": "Original Article"
+        },
+        "Review Article": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "Systematic Review and Meta-analysis": {
+          "zh": "系统综述与荟萃分析",
+          "en": "Systematic Review and Meta-analysis"
+        },
+        "Editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "Image of Issue": {
+          "zh": "图片短文",
+          "en": "Image of Issue"
+        },
+        "Video of Issue": {
+          "zh": "视频短文",
+          "en": "Video of Issue"
+        },
+        "Brief Report": {
+          "zh": "简报",
+          "en": "Brief Report"
+        },
+        "Letter to the Editor": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        },
+        "Guideline": {
+          "zh": "指南",
+          "en": "Guideline"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "文件类型",
+        "en": "Document part"
+      },
+      "description": "Complete submission manuscript or standalone title page; enter None only for genuinely inapplicable declarations.",
+      "setup": true,
+      "default": "Complete manuscript",
+      "options": [
+        "Complete manuscript",
+        "Title page"
+      ],
+      "optionLabels": {
+        "Complete manuscript": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "Title page": {
+          "zh": "题名页",
+          "en": "Title page"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Enter a running title of no more than 50 characters."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter institutional affiliation, street, city, postal code and country."
+    },
+    "video_url": {
+      "type": "string",
+      "label": {
+        "zh": "视频链接",
+        "en": "Video URL"
+      },
+      "description": "Enter the URL of the independently submitted video file, if applicable."
+    }
+  }
+}

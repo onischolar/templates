@@ -237,12 +237,21 @@
   set math.equation(numbering: n => [(#if appendix.get() { numbering("A", chap.get()) } else { str(calc.max(1, chap.get())) }.#n)], supplement: [Ecuación])
   show footnote.entry: set text(size: 9pt)
   if has("introduction") {
-    heading(level: 1, numbering: none)[Introducción]
-    slot("introduction")
+    let intro-content=slot("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if intro-titled{for it in intro-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+    }}else{heading(level: 1, numbering: none)[Introducción];intro-content}
     counter(heading).update(0)
   }
   if has("body") { slot("body") }
-  if has("conclusions") { heading(level: 1)[Conclusiones y recomendaciones]; slot("conclusions") }
+  if has("conclusions") { {
+    let section-content = slot("conclusions")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading(level: 1)[Conclusiones y recomendaciones] }; section-content
+  } }
   if has("appendix") {
     appendix.update(true)
     chap.update(0)

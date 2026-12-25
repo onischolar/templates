@@ -1,0 +1,205 @@
+{
+  "id": "ohio-state-graduate-thesis",
+  "name": {
+    "zh": "俄亥俄州立大学硕博学位论文",
+    "en": "Ohio State University Graduate Thesis, Dissertation and DMA Document"
+  },
+  "description": {
+    "zh": "适用于俄亥俄州立大学硕士论文、博士论文及音乐艺术博士文稿。OniScholar 社区模板。",
+    "en": "For Ohio State University master’s theses, doctoral dissertations and DMA documents. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Ohio State Graduate School Formatting Guidelines for Theses, Dissertations, and DMA Documents, current 2026 page; Electronic Thesis and Dissertation Accessibility Plan",
+    "url": "https://gradsch.osu.edu/current-students/dissertations-and-theses/document-preparation/formatting-guidelines-theses"
+  },
+  "slotOrder": [
+    "frontispiece",
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "biography",
+    "vita-publications",
+    "illustrations",
+    "introduction",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Select the official degree document type.",
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters",
+        "dma"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "masters": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dma": {
+          "zh": "音乐艺术博士文稿",
+          "en": "DMA document"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the complete official degree name, e.g., Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Previous degrees"
+      },
+      "description": "Enter initials of previously earned degrees, e.g., BA, MA.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "研究生专业",
+        "en": "Graduate program"
+      },
+      "description": "Enter the exact program name used in the university directory.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "description": "Enter the year of graduation.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor’s name as it should appear on the title page.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter the other committee members, one full name per line.",
+      "default": "",
+      "setup": true
+    },
+    "specialization": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Specialization"
+      },
+      "description": "Optional: enter an additional specialization for the Vita fields of study.",
+      "default": ""
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select double spacing (preferred) or 1.5 spacing.",
+      "default": "double",
+      "options": [
+        "double",
+        "onehalf"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 spacing"
+        }
+      },
+      "setup": true
+    },
+    "abstract_folio": {
+      "type": "string",
+      "label": {
+        "zh": "摘要起始页码",
+        "en": "Abstract folio"
+      },
+      "description": "The official guide permits either i or ii for the first abstract page.",
+      "default": "ii",
+      "options": [
+        "i",
+        "ii"
+      ],
+      "optionLabels": {
+        "i": {
+          "zh": "i",
+          "en": "i"
+        },
+        "ii": {
+          "zh": "ii",
+          "en": "ii"
+        }
+      },
+      "setup": true
+    },
+    "vita_timeline": {
+      "type": "string",
+      "label": {
+        "zh": "学习工作经历",
+        "en": "Vita timeline"
+      },
+      "default": "",
+      "description": "Enter one education or employment record per line as description | date. Optional; additional narrative goes in Vita."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "prior_degrees",
+      "advisor",
+      "committee",
+      "vita_timeline"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "biography",
+      "vita-publications",
+      "frontispiece"
+    ]
+  },
+  "class": "thesis"
+}

@@ -187,7 +187,10 @@
   show table.cell: set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show math.equation.where(block:true): set block(above:6pt,below:6pt)
   set math.equation(numbering:n=>[（#object-number(eq,n)）],number-align:end)
-  if "introduction" in slots { heading[引言]; slots.introduction; pagebreak(weak:true) }
+  if "introduction" in slots { let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if not intro-titled{heading[引言]}; slots.introduction; pagebreak(weak:true) }
   {
     show heading.where(level: 1): hd => {
       if hd.numbering != none { pagebreak(weak: true) }
@@ -195,7 +198,12 @@
     }
     slots.body
   }
-  if "conclusion" in slots { pagebreak(weak:true); heading[结论]; slots.conclusion }
+  if "conclusion" in slots { pagebreak(weak:true); {
+    let section-content = slots.conclusion
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading[结论] }; section-content
+  } }
   if "symbols" in slots { pagebreak(weak:true);title([符号表]);slots.symbols }
   if slots.bibliography not in (none,[]) {
     pagebreak(weak:true); title([参考文献])

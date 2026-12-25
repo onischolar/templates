@@ -1,0 +1,216 @@
+{
+  "id": "university-of-antwerp-doctoral-dissertation",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "nl",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "安特卫普大学博士论文",
+    "en": "University of Antwerp Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于安特卫普大学博士论文通用版式及联合培养博士论文。OniScholar 社区模板。",
+    "en": "General University of Antwerp doctoral dissertation layout, including joint doctorates. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "General PhD Regulations approved 18 February 2025, Art. 23–24 and Appendix 4; official printing layout and 2020 Word manual",
+    "url": "https://medialibrary.uantwerpen.be/files/2270/440f8797-0d7b-47ac-b032-d66ecf798023.pdf"
+  },
+  "params": {
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the official faculty name.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the official department, if applicable."
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the official degree title, including Doctor of or Doctor in de, as appropriate.",
+      "setup": true
+    },
+    "title_nl": {
+      "type": "string",
+      "label": {
+        "zh": "荷兰语题名",
+        "en": "Dutch title"
+      },
+      "description": "Enter the official Dutch translation if the thesis is written in another language.",
+      "setup": true
+    },
+    "degree_nl": {
+      "type": "string",
+      "label": {
+        "zh": "荷兰语学位",
+        "en": "Dutch degree"
+      },
+      "description": "Enter the degree title in Dutch from Appendix 2.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisors"
+      },
+      "description": "Enter the full names of appointed supervisors.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the year or actual date of the defence.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养院校",
+        "en": "Partner university"
+      },
+      "description": "Enter the official name of each partner university; leave empty for a single doctorate."
+    },
+    "partner_degree": {
+      "type": "string",
+      "label": {
+        "zh": "联合学位",
+        "en": "Partner degree"
+      },
+      "description": "Enter the exact jointly awarded degree and faculty, if applicable."
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "输出类型",
+        "en": "Output"
+      },
+      "description": "Interior manuscript or a separate front-cover design; upload authorised logos in the cover-logo slots.",
+      "setup": true,
+      "options": [
+        "interior",
+        "cover"
+      ],
+      "optionLabels": {
+        "interior": {
+          "zh": "论文内页",
+          "en": "Thesis interior"
+        },
+        "cover": {
+          "zh": "独立封面",
+          "en": "Front cover only"
+        }
+      },
+      "default": "interior"
+    },
+    "integrity": {
+      "type": "string",
+      "label": {
+        "zh": "诚信声明",
+        "en": "Integrity declaration"
+      },
+      "description": "Select confirmed only after the researcher and supervisors have made the required declaration.",
+      "options": [
+        "unconfirmed",
+        "confirmed"
+      ],
+      "optionLabels": {
+        "unconfirmed": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "confirmed": {
+          "zh": "已确认",
+          "en": "Confirmed"
+        }
+      },
+      "default": "unconfirmed"
+    },
+    "embargo": {
+      "type": "string",
+      "label": {
+        "zh": "保密期",
+        "en": "Embargo"
+      },
+      "description": "Select only the confidentiality period approved by the university.",
+      "options": [
+        "none",
+        "limited",
+        "full"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "无",
+          "en": "None"
+        },
+        "limited": {
+          "zh": "限期",
+          "en": "Limited"
+        },
+        "full": {
+          "zh": "长期",
+          "en": "Unlimited"
+        }
+      },
+      "default": "none"
+    },
+    "embargo_start": {
+      "type": "string",
+      "label": {
+        "zh": "保密起日",
+        "en": "Embargo start"
+      },
+      "description": "Enter the approved starting date for a limited embargo."
+    },
+    "embargo_end": {
+      "type": "string",
+      "label": {
+        "zh": "保密截止日",
+        "en": "Embargo end"
+      },
+      "description": "Enter the approved end date for a limited embargo."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "partner-logo",
+    "colophon",
+    "abstract",
+    "abstract-other",
+    "abbreviations",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateParams": [
+      "advisor",
+      "integrity",
+      "embargo",
+      "embargo_start",
+      "embargo_end"
+    ],
+    "privateSlots": [
+      "colophon",
+      "acknowledgements"
+    ]
+  }
+}

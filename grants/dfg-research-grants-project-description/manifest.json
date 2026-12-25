@@ -1,0 +1,117 @@
+{
+  "id": "dfg-research-grants-project-description",
+  "class": "article",
+  "category": "report",
+  "lang": "de",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "德国研究基金会（DFG）科研项目申请正文",
+    "en": "DFG Research Grants Project Description"
+  },
+  "description": {
+    "zh": "适用于德国研究基金会（DFG）Sachbeihilfe科研项目申请正文（54.01、53.01 elan），支持德语与英语。",
+    "en": "DFG individual research grant project descriptions under 54.01 and 53.01 elan, in German or English."
+  },
+  "reference": {
+    "label": "DFG proposal preparation 54.01 and Project Description 53.01 elan, September 2026",
+    "url": "https://www.dfg.de/resource/blob/168314/54-01-en.pdf"
+  },
+  "params": {
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "申请人城市",
+        "en": "Applicant cities"
+      },
+      "description": "Enter each applicant’s city in the same order as the names, e.g. Bonn; Berlin.",
+      "setup": true
+    },
+    "format": {
+      "type": "string",
+      "label": {
+        "zh": "提交格式",
+        "en": "Submission format"
+      },
+      "description": "Use elan for Research Grants; select the outside-elan form only when the programme permits it.",
+      "options": [
+        "elan",
+        "offline"
+      ],
+      "optionLabels": {
+        "elan": {
+          "zh": "在线提交",
+          "en": "elan"
+        },
+        "offline": {
+          "zh": "非线上",
+          "en": "Outside elan"
+        }
+      },
+      "default": "elan"
+    }
+  },
+  "slotOrder": [
+    "starting-point",
+    "duration",
+    "objectives",
+    "body",
+    "research-data",
+    "diversity",
+    "bibliography",
+    "research-context",
+    "requested-modules",
+    "ethics",
+    "animals",
+    "genetic-resources",
+    "safety",
+    "dual-use",
+    "international-risks",
+    "sustainability",
+    "employment",
+    "first-time",
+    "project-group",
+    "cooperation-germany",
+    "cooperation-abroad",
+    "past-collaboration",
+    "commercial-cooperation",
+    "commercial-participation",
+    "equipment",
+    "other-submissions",
+    "other-information",
+    "staff",
+    "equipment-small",
+    "travel",
+    "visiting",
+    "animal-expenses",
+    "other-costs",
+    "publication-expenses",
+    "instrumentation-small",
+    "instrumentation-large",
+    "pi-position",
+    "replacements",
+    "clinician-substitutes",
+    "mercator",
+    "workshops",
+    "science-communication",
+    "equity-diversity"
+  ],
+  "review": {
+    "privateParams": [
+      "city"
+    ],
+    "privateSlots": [
+      "research-context",
+      "requested-modules",
+      "employment",
+      "first-time",
+      "project-group",
+      "cooperation-germany",
+      "cooperation-abroad",
+      "past-collaboration",
+      "commercial-cooperation",
+      "commercial-participation",
+      "other-submissions"
+    ]
+  }
+}

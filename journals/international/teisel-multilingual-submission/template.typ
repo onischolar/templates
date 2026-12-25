@@ -15,21 +15,22 @@
   let people=if named{meta.authors}else{()}
   set document(title:meta.title,author:people.map(a=>a.name))
   set text(font:main-font,size:11pt,lang:lang,top-edge:1em,bottom-edge:0pt)
-  set page(paper:"a4",margin:(x:25mm,top:25mm,bottom:25mm),numbering:"1",number-align:center+bottom)
-  set par(first-line-indent:(amount:12.5mm,all:true),leading:7.7pt,spacing:7.7pt,justify:true)
+  set page(paper:"a4",margin:(left:25mm,right:20mm,top:42.8mm,bottom:34mm),
+    footer-descent:0pt,footer:context align(center,move(dx:-2.5mm,text(size:8pt,counter(page).display("1")))))
+  set par(first-line-indent:(amount:12.5mm,all:false),leading:7.9pt,spacing:7.9pt,justify:true)
   let main-title(c)=block(width:100%,below:12pt,{
     set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
     text(size:16pt,weight:"bold",c)
   })
   let author-block()={
-    set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
+    set par(first-line-indent:0pt,leading:3.5pt,spacing:3.5pt,justify:false)
     block(width:100%,inset:(left:12.5mm),{
       for a in people{
         let units=a.at("affiliation_list",default:())
         let email=a.at("email",default:"")
         let orcid=a.at("orcid",default:"")
         block(above:5pt,below:6pt,{
-          strong(a.name)
+          a.name
           if a.name==p("corresponding_author"){
             [ (#tr("Autor para correspondencia","Autor de correspondència","Corresponding author"))]
           }
@@ -45,7 +46,22 @@
       if author-doc and has(s("acknowledgements")){block(s("acknowledgements"))}
     })
   }
+  if article=="review" and not author-doc{
+    block(width:100%,below:5pt,{
+      set par(first-line-indent:0pt,justify:false)
+      text(size:12pt,tr([Reseña de],[Ressenya de],[Review of]))
+      if lang!="ca" and has(p("keywords_ca")){text(size:12pt," / Ressenya de")}
+      if lang!="en" and meta.keywords_en_list.len()>0{text(size:12pt," / Review of")}
+      if lang!="es" and has(p("keywords_es")){text(size:12pt," / Reseña de")}
+    })
+  }
   main-title(meta.title)
+  if article=="review" and not author-doc and has(p("review_identifiers")){
+    block(width:100%,below:8pt,{
+      set par(first-line-indent:0pt,justify:false)
+      text(size:12pt,p("review_identifiers"))
+    })
+  }
   if author-doc{
     heading(numbering:none,outlined:false,tr([Datos de autoría],[Dades d’autoria],[Author details]))
     author-block()
@@ -54,13 +70,16 @@
     let abslabel=tr([Resumen:], [Resum:], [Abstract:])
     let kwlabel=tr([Palabras clave:], [Paraules clau:], [Keywords:])
     if has(s("abstract")){
-      block(width:100%,above:10pt,below:5pt,{
-        set par(first-line-indent:(amount:12.5mm,all:true),leading:5pt,spacing:5pt,justify:true)
+      block(width:100%,inset:(left:12.5mm),above:10pt,below:5pt,{
+        set par(first-line-indent:0pt,leading:3.5pt,spacing:6pt,justify:true)
         [#strong(abslabel) #s("abstract")]
         if meta.keywords_list.len()>0{parbreak();[#strong(kwlabel) #meta.keywords_list.join("; ")]}
       })
     }else if meta.keywords_list.len()>0{
-      block([#strong(kwlabel) #meta.keywords_list.join("; ")])
+      block(width:100%,inset:(left:12.5mm),{
+        set par(first-line-indent:0pt,justify:false)
+        [#strong(kwlabel) #meta.keywords_list.join("; ")]
+      })
     }
     let translated(key,ttl,a,klabel,content,keys,code)={
       if has(ttl) or has(content) or has(keys){
@@ -78,20 +97,21 @@
         })
       }
     }
-    if lang!="es"{translated([Español:],p("title_es"),[Resumen:],[Palabras clave:],s("abstract-es"),p("keywords_es"),"es")}
     if lang!="ca"{translated([Català:],p("title_ca"),[Resum:],[Paraules clau:],s("abstract-ca"),p("keywords_ca"),"ca")}
     if lang!="en"{translated([English:],p("title_en"),[Abstract:],[Keywords:],s("abstract-en"),meta.keywords_en_list.join("; "),"en")}
+    if lang!="es"{translated([Español:],p("title_es"),[Resumen:],[Palabras clave:],s("abstract-es"),p("keywords_es"),"es")}
     if has(p("study_language")) or has(s("abstract-study")) or has(p("title_study")){
       let study-code=if p("study_lang_code",default:"auto")!="auto"{p("study_lang_code")}else{lang}
       let study-labels=(fr:([Résumé:],[Mots-clés:]),de:([Zusammenfassung:],[Schlüsselwörter:]),pt:([Resumo:],[Palavras-chave:]),it:([Riassunto:],[Parole chiave:]),es:([Resumen:],[Palabras clave:]),ca:([Resum:],[Paraules clau:]),en:([Abstract:],[Keywords:]),zh:([摘要：],[关键词：]),ja:([要旨：],[キーワード：]),ko:([초록:],[주제어:]),ar:([الملخص:],[الكلمات المفتاحية:]),ru:([Аннотация:],[Ключевые слова:])).at(study-code,default:([Abstract:],[Keywords:]))
       translated(if has(p("study_language")){[#p("study_language"):]}else{[]},p("title_study"),study-labels.first(),study-labels.last(),s("abstract-study"),p("keywords_study"),study-code)
     }
-    set heading(numbering:"1.1.1.1.1",supplement:tr([Sección],[Secció],[Section]))
+    set heading(numbering:if article=="review"{none}else{"1.1.1.1.1"},supplement:tr([Sección],[Secció],[Section]))
     show heading.where(level:1,numbering:"1.1.1.1.1"): h=>context block([#counter(heading).display("1"). #h.body])
     show heading:set text(size:12pt,weight:"bold")
     show heading:set par(first-line-indent:0pt,leading:6pt,spacing:6pt,justify:false)
-    show heading:set block(above:12pt,below:9pt,sticky:true)
+    show heading:set block(above:25.8pt,below:10pt,sticky:true)
     show heading.where(level:2):set text(size:11pt)
+    show heading.where(level:2):set block(above:16pt,below:9.5pt,sticky:true)
     show heading.where(level:3):set text(size:11pt,style:"italic")
     show heading.where(level:4):set text(size:10pt,style:"italic")
     show figure.where(kind:image):set figure(supplement:tr([Figura],[Figura],[Figure]),numbering:"1")
@@ -116,19 +136,29 @@
     show footnote.entry:set text(size:9pt)
     show footnote.entry:set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
     let body=s("body")
+    let unnumbered-parent=false
     for it in body.at("children",default:(body,)){
-      if it.func()==heading and it.depth==1 and ([Introducción],[Introducció],[Introduction]).contains(it.body){
-        {set heading(numbering:none);it}
+      if it.func()==heading{
+        if it.depth==1{
+          unnumbered-parent=(
+            [Introducción],[Introducció],[Introduction],[Conclusión],[Conclusiones],
+            [Conclusió],[Conclusions],[Conclusion],[Agradecimientos],[Agraïments],
+            [Acknowledgments],[Acknowledgements],[Referencias],[Referències],[References]
+          ).contains(it.body)
+        }
+        if unnumbered-parent{
+          {set heading(numbering:none);it}
+        }else{it}
       }else{it}
     }
     if article=="review" and named and has(s("acknowledgements")){
-      heading(numbering:none,tr([Agradecimientos],[Agraïments],[Acknowledgments]))
+      {show heading:set text(size:11pt);heading(numbering:none,tr([Agradecimientos],[Agraïments],[Acknowledgments]))}
       s("acknowledgements")
     }
     if has(s("bibliography")){
       heading(numbering:none,tr([Referencias],[Referències],[References]))
-      set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
-      render-bib(s("bibliography"),size:11pt,leading:4pt,entry-spacing:4pt,hanging-indent:12.5mm)
+      set par(first-line-indent:0pt,leading:1.7pt,spacing:1.7pt,justify:false)
+      render-bib(s("bibliography"),size:11pt,leading:1.7pt,entry-spacing:6pt,hanging-indent:12.5mm)
     }
     if has(s("appendix")){
       heading(numbering:none,tr([Anexos],[Annexos],[Appendices]))

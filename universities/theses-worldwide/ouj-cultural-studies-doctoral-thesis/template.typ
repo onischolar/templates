@@ -63,10 +63,9 @@
   show heading.where(level:1):set align(if human {center} else {left})
   show heading.where(level:2):set text(size:14pt)
   show heading.where(level:2):set align(if human {center} else {left})
-  if ja {
-    counter(page).update(1)
-    set page(numbering:"1",footer:context align(center,text(size:10.5pt,counter(page).display())))
-  }
+  if ja { counter(page).update(1) }
+  set page(numbering: if ja { "1" } else { none },
+    footer: if ja { context align(center,text(size:10.5pt,counter(page).display())) } else { none })
   context if query(heading.where(outlined:true)).len()>0 {
     h(tr([目次],[Table of contents]),listed:false)
     {
@@ -75,10 +74,8 @@
     }
     next()
   }
-  if not ja {
-    counter(page).update(1)
-    set page(numbering:"1",footer:context align(center,text(size:10.5pt,counter(page).display())))
-  }
+  if not ja { counter(page).update(1) }
+  set page(numbering:"1",footer:context align(center,text(size:10.5pt,counter(page).display())))
   if has("abstract") {
     h(tr([要旨],[Abstract]))
     s("abstract")

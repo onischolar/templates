@@ -1,0 +1,133 @@
+{
+  "id": "iit-roorkee-graduate-thesis",
+  "name": {
+    "zh": "印度理工学院鲁尔基分校学位论文",
+    "en": "Indian Institute of Technology Roorkee Thesis"
+  },
+  "description": {
+    "zh": "适用于印度理工学院鲁尔基分校博士及工学硕士、理学硕士学位论文。OniScholar 社区模板。",
+    "en": "For IIT Roorkee doctoral theses and M.Tech./M.Sc. dissertations. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "IIT Roorkee BOG 75, 21 March 2026, Appendix B (p.68); Senate 78, 2019, pp.18–19",
+    "url": "https://iitr.ac.in/Careers/static/Meeting_Minutes/Board%20of%20Governors/75_BOG_Minutes_21.03.2026.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the degree and the corresponding title-page form.",
+      "default": "phd",
+      "setup": true,
+      "options": [
+        "phd",
+        "mtech",
+        "msc"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mtech": {
+          "zh": "工学硕士",
+          "en": "M.Tech. Dissertation"
+        },
+        "msc": {
+          "zh": "理学硕士",
+          "en": "M.Sc. Dissertation"
+        }
+      }
+    },
+    "enrollment": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Enrolment No."
+      },
+      "description": "Enter the official Institute enrolment number.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the official department or centre name.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor(s)"
+      },
+      "description": "Enter the supervisor name(s), including academic titles as required.",
+      "default": "",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Enter the month and year of submission, e.g. December 2026.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "signed_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Declaration date"
+      },
+      "description": "Date of the candidate declaration.",
+      "default": ""
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Institute seal"
+      },
+      "description": "Insert an authorized image with alt text in the emblem slot; optional preview.",
+      "default": "no",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不显示",
+          "en": "None"
+        },
+        "yes": {
+          "zh": "显示",
+          "en": "User-supplied"
+        }
+      }
+    }
+  },
+  "class": "thesis"
+}

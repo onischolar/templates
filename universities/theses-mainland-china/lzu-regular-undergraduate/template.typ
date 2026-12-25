@@ -146,7 +146,12 @@
     counter(figure.where(kind:image)).update(0)
     counter(figure.where(kind:table)).update(0)
   }
-  if "introduction" in slots{explicit([绪　论],slots.introduction)}
+  if "introduction" in slots{let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled{new();for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+      }}else{explicit([绪　论],intro-content)}}
   let ch=0
   for x in body{
     if root(x){

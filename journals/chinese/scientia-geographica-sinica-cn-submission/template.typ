@@ -47,10 +47,18 @@
   let section(it)=block(sticky:true,above:10pt,below:7pt,text(font:zh-serif,size:10.5pt,weight:"bold",it))
   set page(paper:"a4",margin:(x:31.7mm,y:25.4mm),header:none,footer:context align(center,text(font:latin-serif,size:9pt,counter(page).display("1"))))
   set document(title:meta.title,author:authors.map(x=>x.name))
-  set heading(numbering:(..ns)=>context {
+  let first-primary(node) = {
+    if node.func() == heading and node.at("depth", default: 1) == 1 { node }
+    else if node.has("children") {
+      node.children.map(first-primary).find(x => x != none)
+    }
+    else if node.has("body") { first-primary(node.body) }
+    else { none }
+  }
+  let first-raw-heading = first-primary(slots.at("body", default: []))
+  set heading(numbering:(..ns)=>{
     let xs=ns.pos()
-    let first=query(heading.where(level:1)).at(0,default:none)
-    let intro=first!=none and first.body==[引言]
+    let intro=first-raw-heading!=none and first-raw-heading.body==[引言]
     ((xs.first() - if intro {1}else{0},) + xs.slice(1)).map(str).join(".")
   })
   show heading:it=>context{

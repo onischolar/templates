@@ -170,7 +170,12 @@
   set math.equation(numbering: "(1)", supplement: [Ecuación])
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(justify: false, leading: 3pt, first-line-indent: 0pt)
-  if has("introduction") { heading(level: 1, numbering: none)[Introducción]; slot("introduction"); counter(heading).update(0) }
+  if has("introduction") { let intro-content=slot("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{for item in intro-nodes{
+      if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+    }}else{heading(level:1,numbering:none)[Introducción];intro-content}; counter(heading).update(0) }
   if has("body") { slot("body") }
   if has("conclusions") { heading(level: 1, numbering: none)[Conclusiones]; slot("conclusions") }
   if has("recommendations") { heading(level: 1, numbering: none)[Recomendaciones]; slot("recommendations") }

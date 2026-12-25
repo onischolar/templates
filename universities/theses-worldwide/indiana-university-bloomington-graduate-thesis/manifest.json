@@ -1,0 +1,317 @@
+{
+  "id": "indiana-university-bloomington-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "印第安纳大学布卢明顿校区硕博学位论文",
+    "en": "Indiana University Bloomington Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于印第安纳大学布卢明顿校区研究生院硕士学位论文和哲学博士学位论文。OniScholar 社区模板。",
+    "en": "For IU Graduate School Bloomington master’s theses and Ph.D. dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "IU Graduate School Bloomington Doctoral Dissertation and Master’s Thesis Guides, current online edition and linked official Word samples, accessed December 2026",
+    "url": "https://graduate.indiana.edu/academic-requirements/thesis-dissertation/index.html"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abstract",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography",
+    "biography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the Graduate School degree.",
+      "default": "phd",
+      "setup": true,
+      "options": [
+        "phd",
+        "ma",
+        "ms"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "ms": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系或学院",
+        "en": "Department or school"
+      },
+      "description": "Enter the official department or school name as listed in your records.",
+      "default": "",
+      "setup": true
+    },
+    "unit_type": {
+      "type": "string",
+      "label": {
+        "zh": "单位类型",
+        "en": "Unit type"
+      },
+      "description": "Select Department or School for the title page.",
+      "default": "department",
+      "options": [
+        "department",
+        "school"
+      ],
+      "optionLabels": {
+        "department": {
+          "zh": "系",
+          "en": "Department"
+        },
+        "school": {
+          "zh": "学院",
+          "en": "School"
+        }
+      }
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Degree month"
+      },
+      "description": "Enter the month and year when all requirements will be satisfied, e.g. May 2026.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the chair’s name and post-nominal initials, e.g. Robin Example, Ph.D.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Enter each name with post-nominal initials; separate members with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter Month D, YYYY, e.g. May 8, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include the optional copyright page.",
+      "default": "off",
+      "options": [
+        "off",
+        "on"
+      ],
+      "optionLabels": {
+        "off": {
+          "zh": "省略",
+          "en": "Omit"
+        },
+        "on": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      }
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the degree award year, e.g. 2026.",
+      "default": ""
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Choose a consistent typeface from the IU recommended list.",
+      "default": "times",
+      "options": [
+        "times",
+        "arial",
+        "bookman",
+        "calibri",
+        "cambria",
+        "lucida"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "bookman": {
+          "zh": "Bookman Old Style",
+          "en": "Bookman Old Style"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        },
+        "cambria": {
+          "zh": "Cambria",
+          "en": "Cambria"
+        },
+        "lucida": {
+          "zh": "Lucida Bright",
+          "en": "Lucida Bright"
+        }
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose 11 or 12 point throughout the manuscript.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "title_size": {
+      "type": "string",
+      "label": {
+        "zh": "题名字号",
+        "en": "Title size"
+      },
+      "description": "Choose the title-page size only, up to the official 16-point maximum.",
+      "default": "12",
+      "options": [
+        "11",
+        "12",
+        "14",
+        "16"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "14": {
+          "zh": "14 磅",
+          "en": "14 pt"
+        },
+        "16": {
+          "zh": "16 磅",
+          "en": "16 pt"
+        }
+      }
+    },
+    "folio_position": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Use a consistent centered folio in the top or bottom margin.",
+      "default": "bottom",
+      "options": [
+        "top",
+        "bottom"
+      ],
+      "optionLabels": {
+        "top": {
+          "zh": "顶端居中",
+          "en": "Top center"
+        },
+        "bottom": {
+          "zh": "底端居中",
+          "en": "Bottom center"
+        }
+      }
+    },
+    "left_margin": {
+      "type": "string",
+      "label": {
+        "zh": "左边距",
+        "en": "Left margin"
+      },
+      "description": "Use one inch for electronic/ProQuest submission; use 1.5 inches if your other bindery requires it.",
+      "default": "1",
+      "options": [
+        "1",
+        "1.5"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "1 英寸",
+          "en": "1 inch"
+        },
+        "1.5": {
+          "zh": "1.5 英寸",
+          "en": "1.5 inches"
+        }
+      }
+    }
+  }
+}

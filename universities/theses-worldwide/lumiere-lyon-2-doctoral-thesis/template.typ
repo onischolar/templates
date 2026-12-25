@@ -82,10 +82,18 @@
   show table:set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:2pt,first-line-indent:0pt)
-  let part(t,x,listed:true)={
+  let part(t,x,listed:true,owned-heading:false)={
     next()
-    heading(numbering:none,outlined:listed,t)
-    x
+    let slot-nodes=if x.has("children"){x.children}else{(x,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      x
+    }
   }
   if "abstract" in slots{
     part([Résumé],{
@@ -109,7 +117,7 @@
     align(center,heading(numbering:none,outlined:false,[Table des matières]))
     outline(title:none,indent:1em)
   }
-  if "introduction" in slots{part([Introduction],s("introduction"))}
+  if "introduction" in slots{part([Introduction],s("introduction"),owned-heading:true)}
   next()
   {
     show heading.where(level:1):it=>{
@@ -118,7 +126,7 @@
     }
     slots.body
   }
-  if "conclusion" in slots{part([Conclusion],s("conclusion"))}
+  if "conclusion" in slots{part([Conclusion],s("conclusion"),owned-heading:true)}
   if slots.bibliography not in (none,[],[ ]){part([Bibliographie],{set text(font:latin-sans);render-bib(slots.bibliography,hanging-indent:1em)})}
   if "appendix" in slots{
     part([Annexes],{

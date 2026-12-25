@@ -69,11 +69,19 @@
   set math.equation(numbering:n=>[(#counter(heading).get().first().#n)],supplement:[Équation])
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
-  let part(t,x,listed:true)={
+  let part(t,x,listed:true,owned-heading:false)={
     next()
     show heading:set align(center)
-    heading(numbering:none,outlined:listed,t)
-    x
+    let slot-nodes=if x.has("children"){x.children}else{(x,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      x
+    }
   }
   let front(t,x)=part(t,x,listed:false)
   if "abstract" in slots{front([Résumé],{s("abstract");if meta.keywords.len()>0{parbreak();[#strong[Mots-clés :] #meta.keywords]}})}
@@ -123,7 +131,7 @@
       context block(width:100%,above:12pt,below:8.7pt,sticky:true,align(center,[Chapitre #counter(heading).display("1") — #it.body]))
     }
   }
-  if "introduction" in slots{part([Introduction générale],s("introduction"))}
+  if "introduction" in slots{part([Introduction générale],s("introduction"),owned-heading:true)}
   slots.body
   if "conclusion" in slots{part([Conclusion générale],s("conclusion"))}
   if slots.bibliography not in (none,[],[ ]){part([Bibliographie],render-bib(slots.bibliography,hanging-indent:1em))}

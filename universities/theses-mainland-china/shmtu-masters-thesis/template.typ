@@ -137,8 +137,12 @@
         align(left,pt(12pt,title,f:black,w:"bold")))
     }
   }
-  let section(label,c)=if c!=[] {heading(label,numbering:none);c}
-  section([引言],s("introduction"))
+  let section(label,c,owned-heading:false)=if c!=[] {
+    let slot-nodes=if owned-heading{if c.has("children"){c.children}else{(c,)}}else{()}
+    let owned-root=if owned-heading{slot-nodes.position(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))}
+    let remaining-slot=if owned-root==none{c}else{(slot-nodes.slice(0,owned-root)+slot-nodes.slice(owned-root+1)).join()}
+if owned-root==none{heading(label,numbering:none)}else{{set heading(numbering:none);slot-nodes.at(owned-root)}};remaining-slot}
+  section([引言],s("introduction"),owned-heading:true)
   s("body")
   section([结论],s("conclusion"))
   if not blind {section([致谢],s("acknowledgements"))}

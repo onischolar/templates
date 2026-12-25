@@ -67,7 +67,7 @@
     if g("equivalent",d:false)==true{center-text([（同等学力人员）],n:16pt)}
     v(9mm);center-text(zh-title,n:22pt,f:hei,w:"bold");v(1fr)
     form((..row([#level 研究生：],names.join("、")),..row([导　　　师：],supervisor),
-      ..if assistant!=""{row([副　导　师：],assistant)}else{()},..row([申 请 学 位：],g("degree_cn")),
+      ..if assistant not in (none, ""){row([副　导　师：],assistant)}else{()},..row([申 请 学 位：],g("degree_cn")),
       ..row([学 科 专 业：],g("major")),..row([所 属 学 院：],p("college")),
       ..row([答 辩 日 期：],p("defense_date")),..row([授予学位单位：],[燕山大学])))
     v(15mm)

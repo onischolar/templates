@@ -129,9 +129,25 @@
     v(15mm)
     context block(width:100%,sticky:true,below:24pt,align(center,[#upper(counter(heading).display(it.numbering)) \ #upper(it.body)]))
   }
-  if "introduction" in slots{part([Introduction],{set heading(numbering:none);s("introduction")})}
+  if "introduction" in slots{let intro-content=s("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{
+      next()
+      set heading(numbering:none)
+      intro-content
+    }else{part([Introduction],{set heading(numbering:none);s("introduction")})}}
   oni-run-in-headings(slots.body,levels:(5,6))
-  if "conclusion" in slots{part([Conclusion],{set heading(numbering:none);s("conclusion")})}
+  if "conclusion" in slots {
+    let section-content=s("conclusion")
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      next()
+      set heading(numbering:none)
+      section-content
+    } else { part([Conclusion],{set heading(numbering:none);s("conclusion")}) }
+  }
   if slots.bibliography not in (none,[],[ ]){
     part([Références bibliographiques],{
       set par(leading:12pt,spacing:12pt,first-line-indent:0pt,justify:false)

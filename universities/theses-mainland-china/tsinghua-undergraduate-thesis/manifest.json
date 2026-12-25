@@ -1,0 +1,113 @@
+{
+  "id": "tsinghua-undergraduate-thesis",
+  "name": {
+    "zh": "清华大学本科综合论文训练",
+    "en": "Tsinghua University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于清华大学本科生综合论文训练论文。OniScholar 社区模板。",
+    "en": "Undergraduate theses for the comprehensive thesis training programme at Tsinghua University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "清华大学综合论文训练写作规范（2026年4月教务处版，原件公开转载）",
+    "url": "https://github.com/user-attachments/files/27153351/6.pdf"
+  },
+  "slotOrder": [
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "declaration",
+    "achievements"
+  ],
+  "params": {
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "系别",
+        "en": "Department"
+      },
+      "setup": true,
+      "description": "填写院系全称。"
+    },
+    "major": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true,
+      "description": "姓名及专业技术职务，如王明 教授。"
+    },
+    "co_supervisor": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "副指导教师",
+        "en": "Co-supervisor"
+      },
+      "setup": false,
+      "description": "如有，填写姓名和职务。"
+    },
+    "joint_supervisor": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "联合指导教师",
+        "en": "Joint supervisor"
+      },
+      "setup": false,
+      "description": "如有，填写姓名和职务。"
+    },
+    "date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "成文日期",
+        "en": "Date"
+      },
+      "setup": true,
+      "description": "用汉字填写，如二〇二六年六月。"
+    },
+    "lists": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "图表清单",
+        "en": "Lists of figures and tables"
+      },
+      "setup": false,
+      "description": "图表较多时开启。"
+    },
+    "print_duplex": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "双面印刷",
+        "en": "Duplex printing"
+      },
+      "setup": false,
+      "description": "正文从右页开始；电子稿可关闭。"
+    }
+  },
+  "class": "thesis"
+}

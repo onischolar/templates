@@ -1,0 +1,264 @@
+{
+  "id": "university-of-central-florida-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "中佛罗里达大学硕博学位论文",
+    "en": "University of Central Florida Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于中佛罗里达大学硕士学位论文与博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Central Florida master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UCF College of Graduate Studies Thesis and Dissertation Manual, Academic Year 2015–2016 (public official archived edition); 2026 accepted ETD samples and current instructions",
+    "url": "https://orce.honors.ucf.edu/wp-content/uploads/sites/5/2017/07/TD-Manual_082510-11.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "endnotes",
+    "bibliography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select dissertation for doctoral degrees and thesis for master’s degrees.",
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the full official degree, e.g. Doctor of Education or Master of Arts.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既获学位",
+        "en": "Prior degrees"
+      },
+      "description": "Enter prior degrees with awarding institutions and years; separate entries with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter official department name, e.g. Department of Writing and Rhetoric, including the unit designation.",
+      "default": "",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Enter official college name, including College of, e.g. College of Arts and Humanities.",
+      "default": "",
+      "setup": true
+    },
+    "term": {
+      "type": "string",
+      "label": {
+        "zh": "学期",
+        "en": "Term"
+      },
+      "description": "Select the degree-conferral term.",
+      "default": "Spring",
+      "options": [
+        "Spring",
+        "Summer",
+        "Fall"
+      ],
+      "optionLabels": {
+        "Spring": {
+          "zh": "春季",
+          "en": "Spring"
+        },
+        "Summer": {
+          "zh": "夏季",
+          "en": "Summer"
+        },
+        "Fall": {
+          "zh": "秋季",
+          "en": "Fall"
+        }
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter four-digit degree-conferral year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "major_professor": {
+      "type": "string",
+      "label": {
+        "zh": "主要导师",
+        "en": "Major professor"
+      },
+      "description": "Enter major professor name; leave empty only if not yet known.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Show the optional copyright page when a year or author is provided.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Choose a standard readable typeface permitted by UCF.",
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Use 12 pt as in the guide; accepted 2026 submissions also use 11 pt.",
+      "default": "12",
+      "options": [
+        "12",
+        "11"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        }
+      }
+    },
+    "chapter_style": {
+      "type": "string",
+      "label": {
+        "zh": "章号",
+        "en": "Chapter numbers"
+      },
+      "description": "Choose Roman or Arabic chapter numbers; apply consistently.",
+      "default": "roman",
+      "options": [
+        "roman",
+        "arabic"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman"
+        },
+        "arabic": {
+          "zh": "阿拉伯数字",
+          "en": "Arabic"
+        }
+      }
+    },
+    "paragraph_style": {
+      "type": "string",
+      "label": {
+        "zh": "段落样式",
+        "en": "Paragraph style"
+      },
+      "description": "Choose indentation or extra space between paragraphs.",
+      "default": "indent",
+      "options": [
+        "indent",
+        "space"
+      ],
+      "optionLabels": {
+        "indent": {
+          "zh": "首行缩进",
+          "en": "First-line indentation"
+        },
+        "space": {
+          "zh": "段间空白",
+          "en": "Paragraph separation"
+        }
+      }
+    }
+  }
+}

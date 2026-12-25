@@ -1,0 +1,236 @@
+{
+  "id": "alberta-graduate-thesis",
+  "name": {
+    "zh": "阿尔伯塔大学硕博学位论文",
+    "en": "University of Alberta Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于阿尔伯塔大学研究型硕士及博士的章节型和论文合集学位论文。OniScholar 社区模板。",
+    "en": "Chapter- and paper-based master’s and doctoral theses at the University of Alberta. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-CA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Current GPS Minimum Formatting Requirements: Chapter- and Paper-Based Theses (2026 current 3-page PDF) and Sample Pages v4; mandatory title page template 2024-11",
+    "url": "https://www.ualberta.ca/en/graduate-studies/resources/graduate-students/thesis-preparation-requirements-deadlines/index.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-other",
+    "preface",
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "glossary",
+    "other-preliminary",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select degree as listed in Bear Tracks. Use exact degree title for other awards.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Science",
+        "Master of Arts",
+        "Master of Education",
+        "Master of Engineering",
+        "Master of Nursing",
+        "Other Degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Master of Engineering": {
+          "zh": "工程硕士",
+          "en": "Master of Engineering"
+        },
+        "Master of Nursing": {
+          "zh": "护理硕士",
+          "en": "Master of Nursing"
+        },
+        "Other Degree": {
+          "zh": "其他学位",
+          "en": "Other Degree"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Year your thesis is submitted to GPS, used in the copyright statement.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Select a single conventional font throughout. Times New Roman 12pt or Arial 10pt are examples in the official rules.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线12磅",
+          "en": "Times New Roman 12 pt"
+        },
+        "sans": {
+          "zh": "无衬线10磅",
+          "en": "Arial 10 pt"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact award name from official title template, overriding the selected degree if filled."
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "院系",
+        "en": "Department or faculty"
+      },
+      "description": "Official full name from Bear Tracks; non-departmentalized faculties use Faculty name."
+    },
+    "specialization": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialization"
+      },
+      "description": "Exact specialization in Bear Tracks, if any. Leave blank if no specialization."
+    },
+    "orcid": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Optional researcher identifier. Do not enter other personal information."
+    },
+    "cc_statement": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "开放许可",
+        "en": "CC license"
+      },
+      "description": "Enter the exact Creative Commons statement only if you choose an applicable license."
+    },
+    "cover_mode": {
+      "type": "string",
+      "default": "preview",
+      "label": {
+        "zh": "封面模式",
+        "en": "Title page mode"
+      },
+      "description": "Preview is not the required official form. For submission choose Body only, then prepend the official completed GPS Word title page.",
+      "setup": true,
+      "options": [
+        "preview",
+        "official"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "草稿预览",
+          "en": "Draft preview"
+        },
+        "official": {
+          "zh": "正式封面另置",
+          "en": "Body only; prepend official title"
+        }
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "default": "numbered",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Use numbered or unnumbered headings consistently; their text and numbering must match the contents.",
+      "options": [
+        "numbered",
+        "none"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "none": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      }
+    }
+  }
+}

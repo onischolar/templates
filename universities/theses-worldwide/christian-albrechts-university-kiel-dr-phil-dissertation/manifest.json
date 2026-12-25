@@ -1,0 +1,178 @@
+{
+  "id": "christian-albrechts-university-kiel-dr-phil-dissertation",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "基尔大学哲学学院博士论文",
+    "en": "Kiel University Faculty of Arts and Humanities Dr. phil. Dissertation"
+  },
+  "description": {
+    "zh": "适用于基尔大学哲学学院的德语或英语Dr. phil.博士论文。OniScholar 社区模板。",
+    "en": "Doctoral dissertations (Dr. phil.) at Kiel University Faculty of Arts and Humanities, in German or English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Philosophische Fakultät Promotionsordnung, consolidated 18 December 2026, §12 and Annex 1",
+    "url": "https://www.studservice.uni-kiel.de/sta/promotionsordnung-philosophische-fakultaet.pdf"
+  },
+  "params": {
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Edition"
+      },
+      "description": "Select examination or approved publication. Enter official print approval only once granted.",
+      "setup": true,
+      "options": [
+        "submission",
+        "publication"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "送审稿",
+          "en": "Examination"
+        },
+        "publication": {
+          "zh": "出版稿",
+          "en": "Publication"
+        }
+      },
+      "default": "submission"
+    },
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Dissertation type"
+      },
+      "description": "Article-based dissertation requires prior approval and a substantial framework of at least 10% of the remaining text.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "articles"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著式",
+          "en": "Monograph"
+        },
+        "articles": {
+          "zh": "论文合集",
+          "en": "Article-based"
+        }
+      },
+      "default": "monograph"
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the line spacing appropriate to your discipline.",
+      "setup": true,
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "onehalf"
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year shown on the title page, e.g. 2026.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "主要导师",
+        "en": "Main advisor"
+      },
+      "description": "Enter the main supervisor or first reviewer as approved."
+    },
+    "reviewer1": {
+      "type": "string",
+      "label": {
+        "zh": "第一评审",
+        "en": "First reviewer"
+      },
+      "description": "Enter only if different from the main supervisor."
+    },
+    "reviewer2": {
+      "type": "string",
+      "label": {
+        "zh": "第二评审",
+        "en": "Second reviewer"
+      },
+      "description": "Enter approved second reviewer."
+    },
+    "defence": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter completed oral examination date, e.g. 22. Dezember 2026."
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "副院长",
+        "en": "Vice dean"
+      },
+      "description": "Enter the official vice dean for studies and teaching, including title."
+    },
+    "approval": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the exact print approval date from the official confirmation, never an estimated date."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "german-summary",
+    "abbreviations",
+    "articles",
+    "body",
+    "contributions",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "contributions"
+    ],
+    "privateParams": [
+      "supervisor",
+      "reviewer1",
+      "reviewer2",
+      "defence",
+      "dean",
+      "approval"
+    ]
+  }
+}

@@ -163,9 +163,14 @@
   show table.cell: set par(first-line-indent: 0pt, justify: false, leading: 3pt, spacing: 3pt)
   set math.equation(numbering: "(1)", supplement: [Ecuación])
   show footnote.entry: set text(size: 10pt)
-  if has("introduction") { heading(level: 1)[Introducción]; slot("introduction") }
+  if has("introduction") { let slot-nodes=if slot("introduction").has("children"){slot("introduction").children}else{(slot("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not slot-has-title{heading(level: 1)[Introducción]};slot("introduction") }
   if has("body") { slot("body") }
-  if has("conclusions") { heading(level: if master { 1 } else { 2 })[Conclusiones]; slot("conclusions") }
+  if has("conclusions") { let section-content=slot("conclusions")
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled{ {set heading(offset:if master{0}else{1});section-content} }else{heading(level: if master { 1 } else { 2 })[Conclusiones]; slot("conclusions")} }
   if has("bibliography") or has("bib_manual") {
     heading(level: 1)[Referencias bibliográficas]
     if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: 5pt, entry-spacing: 5pt, hanging-indent: 18pt) } else { slot("bib_manual") }

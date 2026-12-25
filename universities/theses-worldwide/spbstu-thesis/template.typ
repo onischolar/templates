@@ -135,10 +135,18 @@
   show outline.entry.where(level:1):it=>if research{it}else{upper(it)}
   show heading.where(level:2):h=>if research{align(center,h)}else{pad(left:10mm,h)}
   show heading.where(level:3):h=>if research{align(center,h)}else{pad(left:10mm,h)}
-  let part(title,body,listed:true)={
+  let part(title,body,listed:true,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   if not research{
     if has(s("assignment")){part([ЗАДАНИЕ НА ВЫПОЛНЕНИЕ ВКР],s("assignment"),listed:false)}
@@ -239,7 +247,7 @@
   if not research and has(s("glossary")){part(tr([ОПРЕДЕЛЕНИЯ],[DEFINITIONS]),s("glossary"))}
   if not research and has(s("abbreviations")){part(tr([ОБОЗНАЧЕНИЯ И СОКРАЩЕНИЯ],[SYMBOLS AND ABBREVIATIONS]),s("abbreviations"))}
   if not research{pagebreak(weak:true);metadata("spbstu-main-start")}
-  if has(s("introduction")){part(tr([ВВЕДЕНИЕ],[INTRODUCTION]),s("introduction"))}
+  if has(s("introduction")){part(tr([ВВЕДЕНИЕ],[INTRODUCTION]),s("introduction"),owned-heading:true)}
   if referat and has(s("abstract")){part(tr([ОБЩАЯ ХАРАКТЕРИСТИКА РАБОТЫ],[GENERAL CHARACTERISTICS]),s("abstract"))}
   s("body")
   if has(s("conclusion")){part(tr([ЗАКЛЮЧЕНИЕ],[CONCLUSION]),s("conclusion"))}

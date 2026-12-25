@@ -1,0 +1,202 @@
+{
+  "id": "canterbury-graduate-thesis",
+  "name": {
+    "zh": "坎特伯雷大学硕博学位论文",
+    "en": "University of Canterbury Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于坎特伯雷大学研究型硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Canterbury. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-NZ",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Te Kura Tāura UC Graduate School Guideline to Including Publications, version 2.5 (19 September 2024), Appendix A; UC Library Thesis Formatting, 8 December 2026",
+    "url": "https://canterbury.libguides.com/writingup/thesisformatting"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "declaration",
+    "acknowledgements",
+    "abbreviations",
+    "glossary",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your registered degree title. For Other degree, enter exact degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Master of Education",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose conventional spacing approved by your supervisor; UC has no single prescribed layout.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Choose a conventional serif or sans-serif face, consistent throughout the thesis.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title for Other degree."
+    },
+    "thesis_structure": {
+      "type": "string",
+      "default": "monograph",
+      "label": {
+        "zh": "论文结构",
+        "en": "Thesis structure"
+      },
+      "description": "Select the Graduate Research School structure agreed with your supervisors.",
+      "options": [
+        "monograph",
+        "publications"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著式",
+          "en": "Monograph"
+        },
+        "publications": {
+          "zh": "含论文",
+          "en": "Including publications"
+        }
+      },
+      "setup": true
+    },
+    "fulfilment": {
+      "type": "string",
+      "default": "full",
+      "label": {
+        "zh": "学位条件",
+        "en": "Fulfilment"
+      },
+      "description": "Select according to the official requirements of your degree.",
+      "options": [
+        "full",
+        "partial"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全部",
+          "en": "Full fulfilment"
+        },
+        "partial": {
+          "zh": "部分",
+          "en": "Partial fulfilment"
+        }
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the official school or faculty name if required, e.g., Faculty of Education.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the month/year or complete date of submission.",
+      "setup": true
+    }
+  }
+}

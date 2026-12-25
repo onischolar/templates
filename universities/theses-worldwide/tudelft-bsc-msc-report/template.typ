@@ -129,9 +129,17 @@
   show figure.caption:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   show footnote.entry:set text(size:8pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
-  if "introduction" in slots{heading[Introduction];slots.introduction}
+  if "introduction" in slots{let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if not intro-titled{heading[Introduction]};slots.introduction}
   {show heading.where(level:1):x=>{if x.numbering!=none{new()};x};slots.body}
-  if "conclusion" in slots{new();heading[Conclusion];slots.conclusion}
+  if "conclusion" in slots { new();
+    let section-content = slots.conclusion
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading[Conclusion] }; section-content
+  }
   if "appendix" in slots{
     new();counter(heading).update(0);set heading(numbering:"A.1.")
     let a=slots.appendix

@@ -1,0 +1,241 @@
+{
+  "id": "jamia-millia-islamia-graduate-thesis",
+  "name": {
+    "zh": "贾米亚米利亚伊斯兰大学博士学位论文",
+    "en": "Jamia Millia Islamia PhD Thesis"
+  },
+  "description": {
+    "zh": "适用于贾米亚米利亚伊斯兰大学博士学位论文，支持英文、印地语及乌尔都语。OniScholar 社区模板。",
+    "en": "For doctoral theses at Jamia Millia Islamia in English, Hindi or approved Urdu. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JMI Ordinance 9 (IX) Academic, updated 25 August 2026, §13(e)–(k), Annexures VI–IX; cover amendment 25 August 2026",
+    "url": "https://www.jmi.ac.in/upload/menuupload/ordinances_ac.pdf"
+  },
+  "params": {
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Subject"
+      },
+      "description": "Official subject of the doctoral degree.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Department, centre or faculty official name.",
+      "default": "",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Full name of the faculty or centre.",
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Supervisor's name and institution, as required on 2026 cover.",
+      "default": "",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Co-supervisor's name and institution, if applicable.",
+      "default": ""
+    },
+    "co_supervisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二联合导师",
+        "en": "Second co-supervisor"
+      },
+      "description": "Additional appointed co-supervisor's name and institution.",
+      "default": ""
+    },
+    "head": {
+      "type": "string",
+      "label": {
+        "zh": "院系负责人",
+        "en": "Head/Director/Dean"
+      },
+      "description": "Department head, centre director or dean.",
+      "default": ""
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "DRC/CRC Chairman"
+      },
+      "description": "Chairperson of departmental or centre research committee.",
+      "default": ""
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Actual submission month and year.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Book spine year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Date"
+      },
+      "description": "Date for declaration and supervisor certificate.",
+      "default": ""
+    },
+    "birth_date": {
+      "type": "string",
+      "label": {
+        "zh": "出生日期",
+        "en": "Birth date"
+      },
+      "description": "Enter only if required for the final profile under §13(g).",
+      "default": ""
+    },
+    "birth_place": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Place of birth"
+      },
+      "description": "Enter only if required for the final profile.",
+      "default": ""
+    },
+    "nationality": {
+      "type": "string",
+      "label": {
+        "zh": "国籍",
+        "en": "Nationality"
+      },
+      "description": "Nationality for the required final profile.",
+      "default": ""
+    },
+    "email": {
+      "type": "string",
+      "label": {
+        "zh": "电子邮箱",
+        "en": "Email"
+      },
+      "description": "Academic contact address for the required final profile.",
+      "default": ""
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "学历",
+        "en": "Qualifications"
+      },
+      "description": "Academic qualifications for the final brief profile.",
+      "default": ""
+    },
+    "cover_color": {
+      "type": "string",
+      "label": {
+        "zh": "封面颜色",
+        "en": "Cover colour"
+      },
+      "description": "White for electronic cover; dark green and silver-white for physical binding.",
+      "default": "white",
+      "options": [
+        "white",
+        "green"
+      ],
+      "optionLabels": {
+        "white": {
+          "zh": "白底电子版",
+          "en": "White electronic cover"
+        },
+        "green": {
+          "zh": "深绿装订版",
+          "en": "Dark green binding"
+        }
+      }
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Emblem"
+      },
+      "description": "Insert an authorized emblem image with meaningful alt text in the emblem slot.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show if supplied"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    },
+    "printing": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Printing"
+      },
+      "description": "Current ordinance specifies two-sided printing; one-sided is for working drafts.",
+      "default": "duplex",
+      "options": [
+        "duplex",
+        "single"
+      ],
+      "optionLabels": {
+        "duplex": {
+          "zh": "双面",
+          "en": "Two-sided"
+        },
+        "single": {
+          "zh": "单面",
+          "en": "One-sided draft"
+        }
+      },
+      "setup": true
+    }
+  }
+}

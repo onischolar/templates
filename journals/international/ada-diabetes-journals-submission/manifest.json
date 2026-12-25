@@ -1,0 +1,227 @@
+{
+  "id": "ada-diabetes-journals-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "美国糖尿病学会 ADA 三刊投稿稿",
+    "en": "ADA Diabetes Journals Submission"
+  },
+  "description": {
+    "zh": "适用于 Diabetes、Diabetes Care 与 Diabetes, Obesity, and Cardiometabolic CARE 英文投稿稿。",
+    "en": "For manuscript submissions to Diabetes, Diabetes Care, and Diabetes, Obesity, and Cardiometabolic CARE."
+  },
+  "reference": {
+    "label": "ADA Diabetes official instructions, 2 November 2026; Diabetes Care and DOCM CARE (27 August 2026) author instructions",
+    "url": "https://diabetesjournals.org/diabetes/pages/instructions-for-authors"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "american-society-for-microbiology",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-discussion",
+    "abstract-conclusions",
+    "abstract-registration",
+    "highlight-why",
+    "highlight-question",
+    "highlight-findings",
+    "highlight-implications",
+    "article-highlights",
+    "introduction",
+    "body",
+    "methods",
+    "results",
+    "discussion",
+    "conclusions",
+    "data-availability",
+    "resource-availability",
+    "ethical-statement",
+    "acknowledgements",
+    "author-contributions",
+    "guarantor",
+    "conflict-of-interest",
+    "funding",
+    "prior-presentation",
+    "ai-disclosure",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "appendix",
+    "figures",
+    "graphical-abstract",
+    "supplementary",
+    "equal-contribution",
+    "statistics",
+    "sex-as-variable"
+  ],
+  "params": {
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "description": "Select the ADA journal. Diabetes uses an unstructured abstract; clinical journals use structured original-research abstracts.",
+      "setup": true,
+      "default": "Diabetes",
+      "options": [
+        "Diabetes",
+        "Diabetes Care",
+        "Diabetes, Obesity, and Cardiometabolic CARE"
+      ],
+      "optionLabels": {
+        "Diabetes": {
+          "zh": "Diabetes",
+          "en": "Diabetes"
+        },
+        "Diabetes Care": {
+          "zh": "Diabetes Care",
+          "en": "Diabetes Care"
+        },
+        "Diabetes, Obesity, and Cardiometabolic CARE": {
+          "zh": "Diabetes, Obesity, and Cardiometabolic CARE",
+          "en": "Diabetes, Obesity, and Cardiometabolic CARE"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Choose the article type. Letters, commentaries and editorials normally have no abstract; use the respective journal limits.",
+      "setup": true,
+      "default": "Original research",
+      "options": [
+        "Original research",
+        "Brief report",
+        "Review",
+        "Systematic review / meta-analysis",
+        "Perspective",
+        "Letter",
+        "Case study",
+        "Commentary / editorial",
+        "Images and reports"
+      ],
+      "optionLabels": {
+        "Original research": {
+          "zh": "研究论文",
+          "en": "Original research"
+        },
+        "Brief report": {
+          "zh": "简报",
+          "en": "Brief report"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Systematic review / meta-analysis": {
+          "zh": "系统综述",
+          "en": "Systematic review / meta-analysis"
+        },
+        "Perspective": {
+          "zh": "观点",
+          "en": "Perspective"
+        },
+        "Letter": {
+          "zh": "来信",
+          "en": "Letter"
+        },
+        "Case study": {
+          "zh": "病例讨论",
+          "en": "Case study"
+        },
+        "Commentary / editorial": {
+          "zh": "评论或社论",
+          "en": "Commentary / editorial"
+        },
+        "Images and reports": {
+          "zh": "图像与报道",
+          "en": "Images and reports"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Enter a short running title, fewer than 47 characters including spaces.",
+      "setup": false,
+      "default": ""
+    },
+    "social_summary": {
+      "type": "string",
+      "label": {
+        "zh": "社交摘要",
+        "en": "Social summary"
+      },
+      "description": "Enter the title-page X summary for Care journals, under 200 characters.",
+      "setup": false,
+      "default": ""
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the journal-defined actual manuscript word count.",
+      "setup": false,
+      "default": ""
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Figure/table count"
+      },
+      "description": "Enter the actual number of figures and tables.",
+      "setup": false,
+      "default": ""
+    },
+    "corresponding_telephone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Telephone"
+      },
+      "description": "Enter the corresponding author telephone including country code if required.",
+      "setup": false,
+      "default": ""
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": "For DOCM CARE, enter each author’s highest degree in author order, separated by semicolons. Leave empty positions blank.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "corresponding_telephone"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "author-contributions",
+      "guarantor",
+      "conflict-of-interest",
+      "funding",
+      "prior-presentation",
+      "ai-disclosure",
+      "equal-contribution"
+    ]
+  }
+}

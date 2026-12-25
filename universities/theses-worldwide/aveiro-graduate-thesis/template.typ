@@ -38,6 +38,8 @@
     if not inner {pair([],stripe());v(12pt)}else{v(36pt)}
     pair(align(right,if has("logo") {
       show image:set image(width:15mm,alt:"Universidade de Aveiro")
+      show figure.where(kind:image):set figure(numbering:none,outlined:false)
+      show figure.where(kind:image):it=>it.body
       s("logo")
     }else{[]}),{
       strong[Universidade de Aveiro]
@@ -48,6 +50,8 @@
         g("partner_institution")
         if has("partner-logo") {
           show image:set image(width:18mm,alt:"Partner institution")
+          show figure.where(kind:image):set figure(numbering:none,outlined:false)
+          show figure.where(kind:image):it=>it.body
           s("partner-logo")
         }
       }

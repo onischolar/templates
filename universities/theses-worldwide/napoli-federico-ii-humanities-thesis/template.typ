@@ -123,10 +123,18 @@
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,justify:true,leading:3pt,spacing:3pt)
   show quote.where(block:true):set par(leading:2pt,first-line-indent:0pt)
-  let section(t,c,listed:false)={
+  let section(t,c,listed:false,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,t)
-    c
+    let slot-nodes=if c.has("children"){c.children}else{(c,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      c
+    }
   }
   let toc() = context if query(heading.where(outlined:true)).len() > 0 {
     section(if doctoral{[INDICE GENERALE]}else{[INDICE]},outline(title:none,indent:1.4em))
@@ -141,7 +149,7 @@
     if named and has(s("acknowledgements")){section([Ringraziamenti],s("acknowledgements"),listed:true)}
     if has(s("abstract")){section([Riassunto],s("abstract"))}
     if has(s("abstract-en")){section([Abstract],s("abstract-en"))}
-    if has(s("introduction")){section([Introduzione],s("introduction"),listed:true)}
+    if has(s("introduction")){section([Introduzione],s("introduction"),listed:true,owned-heading:true)}
     pagebreak(weak:true)
     set page(numbering:"1")
     counter(page).update(1)
@@ -150,7 +158,7 @@
     if has(s("abstract")){section([PRESENTAZIONE],s("abstract"))}
     if has(s("abstract-en")){section([ABSTRACT],s("abstract-en"))}
     if named and has(s("acknowledgements")){section([RINGRAZIAMENTI],s("acknowledgements"))}
-    if has(s("introduction")){section([INTRODUZIONE],s("introduction"),listed:true)}
+    if has(s("introduction")){section([INTRODUZIONE],s("introduction"),listed:true,owned-heading:true)}
   }
   s("body")
   if has(s("appendix")){

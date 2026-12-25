@@ -150,20 +150,24 @@
     if phd{block(width:100%,{h;line(length:100%,stroke:.4pt)})}
     else{h}
   }
-  let title(t,c,listed:true,pre:true)={
+  let title(t,c,listed:true,pre:true,owned-heading:false)={
+    let slot-nodes=if owned-heading{if c.has("children"){c.children}else{(c,)}}else{()}
+    let owned-root=if owned-heading{slot-nodes.position(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))}
+    let remaining-slot=if owned-root==none{c}else{(slot-nodes.slice(0,owned-root)+slot-nodes.slice(owned-root+1)).join()}
+
     if phd{
       if pre{v(20mm)}
       line(length:100%,stroke:.5pt)
       v(10mm)
-      align(right,heading(numbering:none,outlined:listed,t))
+      align(right,if owned-root==none{heading(numbering:none,outlined:listed,t)}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}})
       v(7mm)
       line(length:100%,stroke:.5pt)
       v(25mm)
     }else{
       if not bachelor{v(15mm)}
-      heading(numbering:none,outlined:listed,t)
+      if owned-root==none{heading(numbering:none,outlined:listed,t)}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}}
     }
-    c
+    remaining-slot
   }
   let abs(k,t,keywords,label)={
     if has(s(k)){
@@ -228,7 +232,7 @@
   show table.cell:set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
   show footnote.entry:set text(size:if phd{8pt}else{10pt})
   show footnote.entry:set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
-  if has(s("introduction")){title(tr([Introduzione],[Introduction]),s("introduction"))}
+  if has(s("introduction")){title(tr([Introduzione],[Introduction]),s("introduction"),owned-heading:true)}
   s("body")
   if has(s("conclusion")){chapterbreak();title(tr([Conclusioni],[Conclusion]),s("conclusion"))}
   if has(s("bibliography")){chapterbreak();title(tr([Bibliografia],[Bibliography]),render-bib(s("bibliography"),size:12pt,leading:lead))}

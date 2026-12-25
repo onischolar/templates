@@ -71,7 +71,14 @@
   }
   set page(..frame,numbering:"1",header:header,footer:footer,header-ascent:10mm,footer-descent:7mm)
   counter(page).update(1)
-  if "introduction" in slots {plain-head[引言];slots.introduction}
+  if "introduction" in slots {let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled {
+      for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+      }
+    }else{plain-head[引言]; intro-content}}
   let chapter=heading.where(level:1)
   let group(v)=query(selector(chapter).before(v)).filter(x=>x.numbering!=none).at(-1,default:none)
   let nth(sel,n)=context {
@@ -93,7 +100,15 @@
   show figure.caption: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
   set math.equation(numbering:n=>[(#nth(math.equation.where(block:true),n))],number-align:right+horizon)
   slots.body
-  if "conclusion" in slots {plain-head[结论];slots.conclusion}
+  if "conclusion" in slots {let section-content=slots.conclusion
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:true);it}}else{it}
+      }
+    } else { plain-head[结论];slots.conclusion }}
   if slots.bibliography not in (none,[]) {
     if science {plain-head[参考文献]} else {plain-head[#title([参考文献])]}
     render-bib(slots.bibliography)

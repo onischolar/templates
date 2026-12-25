@@ -1,0 +1,131 @@
+{
+  "id": "swiss-federal-institute-of-technology-lausanne-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "洛桑联邦理工学院博士论文",
+    "en": "EPFL Doctoral Thesis Manuscript"
+  },
+  "description": {
+    "zh": "适用于洛桑联邦理工学院博士论文正文稿，包括英语或法语文稿。OniScholar 社区模板。",
+    "en": "English or French doctoral thesis manuscript at EPFL. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "EPFL Doctoral School publishing support and Repro thesis formatting, current 2026; actual 2026 institutional dissertations",
+    "url": "https://www.epfl.ch/education/phd/regulations/internal-regulations/faq-end-of-thesis-publishing-support/"
+  },
+  "params": {
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目",
+        "en": "Doctoral programme"
+      },
+      "description": "Enter the EPFL doctoral programme.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "实验室",
+        "en": "Laboratory"
+      },
+      "description": "Enter the preparing laboratory.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Thesis director"
+      },
+      "description": "Enter director or co-director names.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the expected defence year.",
+      "setup": true
+    },
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出类型",
+        "en": "Export type"
+      },
+      "description": "Choose writing copy or content for Repro. EPFL supplies the official final cover separately.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "repro"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "写作稿",
+          "en": "Writing copy"
+        },
+        "repro": {
+          "zh": "印刷提交稿",
+          "en": "Repro submission"
+        }
+      }
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "页面尺寸",
+        "en": "Page size"
+      },
+      "description": "A4 is recommended; 195 × 275 mm is also accepted by Repro.",
+      "setup": true,
+      "default": "a4",
+      "options": [
+        "a4",
+        "print"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "print": {
+          "zh": "成书尺寸",
+          "en": "195 × 275 mm"
+        }
+      }
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语关键词",
+        "en": "French keywords"
+      },
+      "description": "Enter French keywords separated by commas if the manuscript is in English.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abstract",
+    "abstract-en",
+    "abstract-fr",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography",
+    "glossary",
+    "index",
+    "photo-credits",
+    "vita"
+  ]
+}

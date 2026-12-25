@@ -201,9 +201,17 @@
   show table.cell: set par(first-line-indent: 0pt, justify: false, leading: 3pt, spacing: 3pt)
   set math.equation(numbering: "(1)", supplement: [Ecuación])
   show footnote.entry: set text(size: 10pt)
-  if has("introduction") { heading(level: 1)[Introducción]; oni-run-in-headings(slot("introduction"), levels: (3, 4)) }
+  if has("introduction") { let intro-content=slot("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if not intro-titled{heading(level:1)[Introducción]};oni-run-in-headings(intro-content,levels:(3,4)) }
   if has("body") { oni-run-in-headings(slot("body"), levels: (3, 4)) }
-  if has("conclusions") { heading(level: 1)[Conclusiones]; slot("conclusions") }
+  if has("conclusions") { {
+    let section-content = slot("conclusions")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading(level: 1)[Conclusiones] }; section-content
+  } }
   if has("bibliography") or has("bib_manual") {
     heading(level: 1, numbering: none)[Referencias]
     if has("bibliography") { render-bib(slot("bibliography"), size: 12pt, leading: lead, entry-spacing: lead, hanging-indent: 24pt) } else { slot("bib_manual") }

@@ -77,15 +77,6 @@
   }
   set heading(numbering:"1.1.",supplement:tr([Раздел],[Section]))
   let plain(c) = if c.has("text") { c.text } else if c.has("children") { c.children.map(plain).join() } else if c.has("body") { plain(c.body) } else { "" }
-  show heading.where(level:1): h => {
-    let special = lower(plain(h.body)) in ("введение","заключение","introduction","conclusion","conclusions")
-    if special and h.numbering != none {
-      let tag = h.at("label",default:none)
-      let unnumbered = heading(level:1,numbering:none,outlined:h.outlined,supplement:h.supplement,h.body)
-      if tag == none { unnumbered } else { [#unnumbered#tag] }
-      if lower(plain(h.body)) in ("введение","introduction") { counter(heading).update(0) }
-    } else { h }
-  }
   show heading:set block(above:10pt,below:lead,sticky:true)
   show heading:set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
   show heading.where(level:1):set align(center)
@@ -102,7 +93,16 @@
   show table.cell:set par(first-line-indent:0pt,leading:2pt,spacing:2pt,justify:false)
   set math.equation(numbering:"(1)",number-align:right,supplement:tr([формула],[Equation]))
   show math.equation.where(block:true):set align(left)
-  s("body")
+  let body=s("body")
+  let unnumbered-parent=false
+  for it in body.at("children",default:(body,)){
+    if it.func()==heading{
+      if it.depth==1{
+        unnumbered-parent=lower(plain(it.body)) in ("введение","заключение","introduction","conclusion","conclusions")
+      }
+      if unnumbered-parent{{set heading(numbering:none);it}}else{it}
+    }else{it}
+  }
   if has(s("appendix")){
     heading(numbering:none)[#tr([Приложение],[Appendix])]
     counter(heading).update(0)

@@ -72,7 +72,10 @@
   }
   slots.body
   for (k,title) in (("conclusion",[Conclusion]),("suggestions",[Suggestions]),("author-contributions",[Co-Author Contribution]),("acknowledgements",[Acknowledgements]),("genai-disclosure",[Declaration of AI-Generated Content])) {
-    if s(k)!=[] and (not blind or k not in ("author-contributions","acknowledgements")) {heading(level:1,title);s(k)}
+    if s(k)!=[] and (not blind or k not in ("author-contributions","acknowledgements")) {if k=="conclusion"{let section-content=s(k)
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not section-titled{heading(level:1,title)};section-content}else{heading(level:1,title);s(k)}}
   }
   if (slots.at("bibliography", default: none) not in (none, [], [ ])) {heading(level:1,[References]);set par(justify:false);render-bib(s("bibliography"),size:11pt,leading:lead,entry-spacing:lead,hanging-indent:.5in)}
 }

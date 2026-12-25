@@ -53,10 +53,11 @@
   let section(it)=block(sticky:true,above:10pt,below:7pt,text(font:zh-serif,size:10.5pt,it))
   set page(width:521.65pt,height:736.8pt,margin:(top:56.7pt,bottom:34pt,left:56.7pt,right:56.7pt),header:none,footer:none,numbering:none)
   set document(title:meta.title,author:authors.map(x=>x.name))
-  set heading(numbering:(..ns)=>context {
+  let body-nodes=slots.body.at("children",default:(slots.body,))
+  let first-heading=body-nodes.find(x=>x.func()==heading and x.at("depth",default:1)==1)
+  let intro=first-heading!=none and first-heading.body==[引言]
+  set heading(numbering:(..ns)=>{
     let xs=ns.pos()
-    let first=query(heading.where(level:1)).at(0,default:none)
-    let intro=first!=none and first.body==[引言]
     if xs.len()==4 {"("+str(xs.last())+")"}
     else {((xs.first() - if intro {1}else{0},) + xs.slice(1)).map(str).join(".")}
   })

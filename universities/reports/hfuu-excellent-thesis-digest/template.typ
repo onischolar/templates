@@ -40,9 +40,24 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set par(first-line-indent:0pt,leading:6pt,spacing:6pt)
   show figure.caption:set text(size:9pt)
-  if has("introduction"){heading([引言],numbering:none);s("introduction")}
+  if has("introduction"){let slot-nodes=if s("introduction").has("children"){s("introduction").children}else{(s("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if slot-has-title{
+      for it in slot-nodes{
+        if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+      }
+    }else{heading([引言],numbering:none);s("introduction")}}
   s("body")
-  if has("conclusion"){heading([结语],numbering:none);s("conclusion")}
+  if has("conclusion"){{
+    let section-content = s("conclusion")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if section-titled {
+      for it in section-nodes {
+        if it.func() == heading and it.depth == 1 { { set heading(numbering:none); it } } else { it }
+      }
+    } else { heading([结语],numbering:none); section-content }
+  }}
   if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading([参考文献：],numbering:none);render-bib(s("bibliography"),size:10.5pt,leading:9.5pt,entry-spacing:9.5pt)
   }

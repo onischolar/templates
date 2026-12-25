@@ -1,0 +1,95 @@
+{
+  "id": "cardiff-graduate-thesis",
+  "name": {
+    "zh": "卡迪夫大学研究学位论文",
+    "en": "Cardiff University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于卡迪夫大学研究型硕士和博士的英语学位论文。OniScholar 社区模板。",
+    "en": "English-language research master’s and doctoral theses at Cardiff University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Cardiff University, Policy on the Submission and Presentation of Research Degree Theses, v8.0 (effective 1 August 2025; linked in 2026/27 Regulations)",
+    "url": "https://www.cardiff.ac.uk/__data/assets/pdf_file/0010/1467235/Submission-and-Presentation-of-Research-Degree-Theses.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Medicine",
+        "Doctor of Engineering",
+        "other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Doctor of Engineering": {
+          "zh": "工程博士",
+          "en": "Doctor of Engineering"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      }
+    },
+    "degree_other": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Full official professional doctorate title, if Other is selected."
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of original submission or, for re-examination, resubmission.",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "preface"
+    ]
+  }
+}

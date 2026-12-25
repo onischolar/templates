@@ -62,7 +62,12 @@
       align(if d==1{center}else{left},ink(content,n:size,font:bold-face,weight:"bold")))
   }
   let section-title(label)=heading(label,numbering:none)
-  let sec(label,doc)={next();section-title(label);doc}
+  let sec(label,doc)={next();let intro-content=doc
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{for item in intro-nodes{
+      if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+    }}else{section-title(label);intro-content}}
   let kids(x)=if x.func()==[].func(){x.children}else{(x,)}
   let split(x)=x.func()==heading and x.depth==1
   let body=kids(slots.body)

@@ -1,0 +1,202 @@
+{
+  "id": "dalhousie-graduate-thesis",
+  "name": {
+    "zh": "达尔豪斯大学硕博学位论文",
+    "en": "Dalhousie University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于达尔豪斯大学研究型硕士及博士学位论文，包括论文汇编。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses, including publication-format theses, at Dalhousie University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-CA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Dalhousie FGS Thesis Format Guidelines reproduced in Graduate Handbook HAHP 2026–2027 (December 2026), pp. 66–75; 2025 DalSpace accepted thesis",
+    "url": "https://cdn.dal.ca/content/dam/dalhousie/pdf/healthprofessions/School%20of%20Health%20and%20Human%20Performance/Grad%20Handbook%20HAHP%202026-2027.pdf"
+  },
+  "slotOrder": [
+    "dedication",
+    "abstract",
+    "abstract-other",
+    "abbreviations",
+    "glossary",
+    "acknowledgements",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your registered degree title. For Other degree, enter exact degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Master of Education",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year for the thesis title page, e.g., December 2026.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "2",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "12 pt Times New Roman is preferred; 11 pt Arial or Helvetica is permitted.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "default": "12",
+      "setup": true,
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Readable size approved for your discipline.",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title for Other degree."
+    },
+    "copyright_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Copyright year on the title page.",
+      "setup": true
+    },
+    "final_order": {
+      "type": "string",
+      "default": "bibliography-first",
+      "label": {
+        "zh": "文末顺序",
+        "en": "End matter order"
+      },
+      "description": "Select the order accepted in your discipline.",
+      "options": [
+        "bibliography-first",
+        "appendix-first"
+      ],
+      "optionLabels": {
+        "bibliography-first": {
+          "zh": "书目在前",
+          "en": "Bibliography first"
+        },
+        "appendix-first": {
+          "zh": "附录在前",
+          "en": "Appendices first"
+        }
+      }
+    }
+  }
+}

@@ -62,10 +62,11 @@
   set page(columns:2,width:216mm,height:303mm,margin:(x:22mm,y:25mm),header:none,footer:none)
   set text(font:zh-serif,size:10.5pt,top-edge:10.5pt,bottom-edge:0pt,lang:"zh")
   set par(first-line-indent:(amount:2em,all:true),leading:lead,spacing:lead,justify:true)
-  set heading(numbering:(..nums)=>context{
+  let heading-parts=(slots.at("body",default:[]),slots.at("appendix",default:[])).filter(x=>x!=none).map(x=>if x.has("children"){x.children}else{(x,)}).flatten()
+  let first-heading=heading-parts.find(x=>x.func()==heading and x.depth==1)
+  let un=first-heading!=none and first-heading.body in ([引言],[前言])
+  set heading(numbering:(..nums)=>{
     let seq=nums.pos()
-    let first=query(heading.where(level:1)).at(0,default:none)
-    let un=first!=none and first.body in ([引言],[前言])
     if not (un and seq.len()==1 and seq.first()==1){
       numbering("1.1",seq.first()-if un{1}else{0},..seq.slice(1))
     }

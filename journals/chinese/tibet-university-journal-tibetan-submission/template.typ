@@ -9,11 +9,15 @@
   let authors=if meta.is_blind{()}else{meta.authors}
   set document(title:meta.title,author:authors.map(a=>a.name))
   set page(paper:"a4",margin:25mm,numbering:"1",number-align:bottom+center)
-  set text(font:zh-serif,size:14pt,lang:"bo")
+  // Tibetan stacks extend both above and below the Latin line box. Use actual
+  // glyph bounds, not a fixed baseline edge, for body text and following blocks.
+  set text(font:zh-serif,size:14pt,lang:"bo",top-edge:"bounds",bottom-edge:"bounds")
   set par(first-line-indent:(amount:2em,all:true),leading:8pt,spacing:8pt,justify:true)
   let line(c,size:14pt,weight:"regular",pos:left,language:"bo",above:5pt,below:5pt,sticky:false)=if has(c){
     block(width:100%,above:above,below:below,sticky:sticky,{
-      set text(font:if language=="en"{latin-serif}else{zh-serif},lang:language,size:size,weight:weight)
+      set text(font:if language=="en"{latin-serif}else{zh-serif},lang:language,size:size,weight:weight,
+        top-edge:if language=="bo"{"bounds"}else{"cap-height"},
+        bottom-edge:if language=="bo"{"bounds"}else{"baseline"})
       set par(first-line-indent:0pt,leading:8pt,spacing:8pt,justify:pos==left)
       align(pos,c)
     })

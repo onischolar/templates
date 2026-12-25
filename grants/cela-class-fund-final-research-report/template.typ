@@ -40,8 +40,11 @@
     else { set place(clearance: calc.max(gap.to-absolute(), place.clearance.to-absolute())); it }
   }
   let section(label, key, level: 1) = if present(key) {
-    heading(level: level, label)
-    part(key)
+    if key in ("results","conclusion"){let section-content=part(key)
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not section-titled{heading(level:level,label)};section-content}else{heading(level: level, label)
+    part(key)}
   }
   v(1.35in)
   align(center, {
@@ -72,8 +75,12 @@
   pagebreak(weak: true)
   section([Executive Summary], "abstract")
   if present("introduction") or present("prior-research") or present("problem-statement") {
-    heading[Introduction]
-    if present("introduction") { part("introduction") }
+    if present("introduction"){
+      let intro-content=part("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if not intro-titled{heading[Introduction]};intro-content
+    }else{heading[Introduction]}
     section([Prior Research], "prior-research", level: 2)
     section([Problem Statement], "problem-statement", level: 2)
   }

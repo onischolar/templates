@@ -1,0 +1,221 @@
+{
+  "id": "exeter-graduate-thesis",
+  "name": {
+    "zh": "埃克塞特大学研究学位论文",
+    "en": "University of Exeter Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于埃克塞特大学研究型硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Exeter. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Exeter PGR Handbook Chapter 11, Presentation of Theses/Dissertations, 2026–27 (updated August 2026); Preliminary Pages June 2026",
+    "url": "https://www.exeter.ac.uk/v8media/specificsites/tqa/pgr/PGR_Handbook_Chapter_11.pdf"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "dedication",
+    "abstract",
+    "accompanying_material",
+    "abbreviations",
+    "ethics",
+    "publications",
+    "contribution",
+    "prior_degree",
+    "covid_impact",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "options": [
+        "Doctor of Philosophy",
+        "Doctor of Engineering",
+        "Doctor of Business Administration",
+        "Doctor of Education",
+        "Doctor of Medicine",
+        "Master of Philosophy",
+        "Master by Research",
+        "other-thesis",
+        "other-dissertation"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Doctor of Engineering": {
+          "zh": "工程博士",
+          "en": "Doctor of Engineering"
+        },
+        "Doctor of Business Administration": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration"
+        },
+        "Doctor of Education": {
+          "zh": "教育学博士",
+          "en": "Doctor of Education"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Master by Research": {
+          "zh": "研究型硕士",
+          "en": "Master by Research"
+        },
+        "other-thesis": {
+          "zh": "其他论文研究学位",
+          "en": "Other (thesis)"
+        },
+        "other-dissertation": {
+          "zh": "其他毕业论文研究学位",
+          "en": "Other (dissertation)"
+        }
+      },
+      "description": "Research degree type as approved.",
+      "setup": true
+    },
+    "degree_other": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Official full award name, if Other is selected."
+    },
+    "programme": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Official degree title or subject, e.g. Education.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of examination submission.",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Total count rounded to the nearest 1,000, per handbook limits.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "description": "Body line spacing; footnotes may be single.",
+      "setup": true
+    },
+    "certification": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "原创认证",
+        "en": "Certification"
+      },
+      "options": [
+        "unset",
+        "confirm"
+      ],
+      "optionLabels": {
+        "confirm": {
+          "zh": "本人确认",
+          "en": "I confirm"
+        },
+        "unset": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        }
+      },
+      "description": "Select I confirm only if the title-page originality statement is accurate."
+    },
+    "ai_statement": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "AI使用声明",
+        "en": "AI declaration"
+      },
+      "options": [
+        "unset",
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "未使用",
+          "en": "Not used"
+        },
+        "yes": {
+          "zh": "已使用",
+          "en": "Used responsibly"
+        },
+        "unset": {
+          "zh": "未填写",
+          "en": "Not stated"
+        }
+      },
+      "description": "Choose the truthful status. Include an AI-use record in the appendix as required."
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "ethics",
+      "publications",
+      "contribution",
+      "prior_degree",
+      "covid_impact"
+    ]
+  }
+}

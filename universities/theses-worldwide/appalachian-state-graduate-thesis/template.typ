@@ -87,7 +87,7 @@
    (70.8pt,block(width:100%,above:0pt,below:0pt,single([APPROVED BY:]))),(35pt,signed)))
  flip()
  v(206.2pt,weak:false)
- center-lines(([Copyright #if author!="" {[by #author ]}#year],[All Rights Reserved]))
+ center-lines(([Copyright #if author not in (none, "") {[by #author ]}#year],[All Rights Reserved]))
  set page(margin:margins,numbering:"i",footer:folio("i"),footer-descent:21pt)
  counter(page).update(4)
  v(82pt,weak:false)

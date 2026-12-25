@@ -66,10 +66,18 @@
     }
     upper(h.body)
   }))
-  let section(t,content,listed:true)={
+  let section(t,content,listed:true,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,t)
-    content
+    let slot-nodes=if content.has("children"){content.children}else{(content,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      content
+    }
   }
   if named and has(s("declaration")){section([Declarație de onestitate],s("declaration"),listed:false)}
   if named and has(s("acknowledgements")){section([Mulțumiri],s("acknowledgements"),listed:false)}
@@ -122,7 +130,7 @@
   show footnote.entry:set text(size:10pt,top-edge:10pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:1.5pt,spacing:1.5pt,justify:true)
   if has(s("abbreviations")){section(tr([Lista abrevierilor],[List of abbreviations]),s("abbreviations"))}
-  if has(s("introduction")){section(tr([Introducere],[Introduction]),s("introduction"))}
+  if has(s("introduction")){section(tr([Introducere],[Introduction]),s("introduction"),owned-heading:true)}
   let groups(body)={
     let out=()
     let h=none
@@ -162,7 +170,7 @@
       }else{b.join()}
     }
   }
-  if has(s("conclusion")){section(tr([Concluzii și propuneri],[Conclusions and recommendations]),s("conclusion"))}
+  if has(s("conclusion")){section(tr([Concluzii și propuneri],[Conclusions and recommendations]),s("conclusion"),owned-heading:true)}
   if has(s("abstract")){
     section(tr([Rezumat],[Abstract]),{
       s("abstract")

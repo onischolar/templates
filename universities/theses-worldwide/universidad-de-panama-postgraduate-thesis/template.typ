@@ -119,7 +119,13 @@
   next()
   if not summary{counter(page).update(1)}
   set page(numbering:"1",header:folio("1"))
-  if has(s("introduction")){heading(level:1,numbering:none,[INTRODUCCIÓN]);s("introduction");next()}
+  if has(s("introduction")){let slot-nodes=if s("introduction").has("children"){s("introduction").children}else{(s("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if slot-has-title{
+      for it in slot-nodes{
+        if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+      }
+    }else{heading(level:1,numbering:none,[INTRODUCCIÓN]);s("introduction")};next()}
   counter(heading).update(0)
   set heading(numbering:hnum,supplement:[Capítulo])
   show heading.where(level:1):h=>block(width:100%,above:0pt,below:lead,sticky:true,align(center,[
@@ -185,7 +191,15 @@
     }
   }
   for (t,key) in (([CONCLUSIONES],"conclusion"),([RECOMENDACIONES],"recommendations"),([GLOSARIO],"glossary")){
-    if has(s(key)){section(t,s(key))}
+    if has(s(key)){if key=="conclusion"{let section-content=s(key)
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      next();
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:true);it}}else{it}
+      }
+    } else { section(t,s(key)) }}else{section(t,s(key))}}
   }
   if has(s("bibliography")) or has(s("bib_manual")){
     section([REFERENCIAS BIBLIOGRÁFICAS],{

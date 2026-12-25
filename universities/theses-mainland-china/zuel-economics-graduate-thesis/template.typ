@@ -181,9 +181,17 @@
   set footnote.entry(separator:line(length:38.75mm,stroke:.5pt))
   show footnote.entry:set text(size:9pt,font:zh-serif)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  if "introduction" in slots{heading[导论];slots.introduction;new()}
+  if "introduction" in slots{let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if not intro-titled{heading[导论]};slots.introduction;new()}
   {show heading.where(level:1):h=>{if h.numbering!=none{new()};h};slots.body}
-  if "conclusion" in slots{new();heading[研究结论];slots.conclusion}
+  if "conclusion" in slots{new();{
+    let section-content = slots.conclusion
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading[研究结论] }; section-content
+  }}
   if "summary" in slots{new();named([全文总结与研究展望]);slots.summary}
   if slots.bibliography not in (none,[]){
     new();named([参考文献])

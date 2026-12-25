@@ -33,7 +33,7 @@
       c([zur Erlangung des Grades #if g("doctor_gender") == "female" {[einer Doktorin]} else {[eines Doktors]} der Philosophie (Dr. phil.)])
       c(if approved {[genehmigte Dissertation]} else {[vorgelegte Dissertation]})
       v(14mm)
-      if named and author != "" {c([von #author])}
+      if named and author not in (none, "") {c([von #author])}
       if not approved and named {
         v(18mm)
         if g("birthdate") != "" or g("birthplace") != "" {c([geboren am #g("birthdate") in #g("birthplace")])}
@@ -52,7 +52,7 @@
         #v(8mm)
         #block(width: 100%, text(size: 18pt, weight: "bold", typ))
         #if g("program") != "" {block(width: 100%, text(size: 16pt, [im Studiengang #g("program")]))}
-        #if named and author != "" {block(width: 100%, text(size: 16pt, [von #author]))}
+        #if named and author not in (none, "") {block(width: 100%, text(size: 16pt, [von #author]))}
         #v(10mm)
         #if named {
           let r = ()

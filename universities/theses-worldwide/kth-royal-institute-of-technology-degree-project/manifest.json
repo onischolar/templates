@@ -1,0 +1,186 @@
+{
+  "id": "kth-royal-institute-of-technology-degree-project",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "瑞典皇家理工学院本硕毕业论文",
+    "en": "KTH Royal Institute of Technology Degree Project"
+  },
+  "description": {
+    "zh": "适用于瑞典皇家理工学院第一、第二阶段的本科及硕士毕业设计报告。OniScholar 社区模板。",
+    "en": "Bachelor’s and master’s degree project reports at KTH Royal Institute of Technology, in English or Swedish. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "KTH uniform degree project cover, updated 21 April 2026; Language Committee degree project report Word model (21 January 2025 webpage)",
+    "url": "https://www.kth.se/en/student/studier/examensarbete/avhandlingarochexamensarbeten/skapa-omslag-till-ditt-exjobb-1.479838"
+  },
+  "params": {
+    "cycle": {
+      "type": "string",
+      "label": {
+        "zh": "学位阶段",
+        "en": "Cycle"
+      },
+      "description": "Choose first cycle (bachelor’s) or second cycle (master’s).",
+      "setup": true,
+      "options": [
+        "first",
+        "second"
+      ],
+      "optionLabels": {
+        "first": {
+          "zh": "本科",
+          "en": "First cycle"
+        },
+        "second": {
+          "zh": "硕士",
+          "en": "Second cycle"
+        }
+      },
+      "default": "second"
+    },
+    "credits": {
+      "type": "string",
+      "label": {
+        "zh": "学分",
+        "en": "Credits"
+      },
+      "description": "Enter the approved number of higher education credits, e.g. 30.",
+      "setup": true
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "专业领域",
+        "en": "Subject area"
+      },
+      "description": "Use the official subject wording for your degree project, e.g. Industrial Management.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle of the thesis."
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the publication year, e.g. 2026.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter the actual submission date."
+    },
+    "trita": {
+      "type": "string",
+      "label": {
+        "zh": "报告编号",
+        "en": "TRITA number"
+      },
+      "description": "Enter the officially allocated TRITA report code, if assigned."
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Enter the full KTH school name, in the manuscript language.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Enter the full department name, if applicable."
+    },
+    "examiner": {
+      "type": "string",
+      "label": {
+        "zh": "评审教师",
+        "en": "Examiner"
+      },
+      "description": "Enter the appointed examiner’s name.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the academic supervisor’s name.",
+      "setup": true
+    },
+    "industry_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "外部导师",
+        "en": "External supervisor"
+      },
+      "description": "Enter the external or industrial supervisor, if applicable."
+    },
+    "cover": {
+      "type": "string",
+      "label": {
+        "zh": "封面",
+        "en": "Cover"
+      },
+      "description": "Choose front cover or inside only. Eligible KTH students may supply the approved logo in the cover-logo slot.",
+      "setup": true,
+      "options": [
+        "front",
+        "inner"
+      ],
+      "optionLabels": {
+        "front": {
+          "zh": "含封面",
+          "en": "Front cover"
+        },
+        "inner": {
+          "zh": "仅内页",
+          "en": "Inside only"
+        }
+      },
+      "default": "front"
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "keywords",
+    "abstract-other",
+    "keywords-other",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateParams": [
+      "examiner",
+      "advisor",
+      "industry_advisor"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

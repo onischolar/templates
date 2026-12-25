@@ -208,8 +208,12 @@
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:3pt,spacing:3pt)
   if has("introduction"){
-    heading(level:1,numbering:none)[Introducción]
-    part("introduction")
+    let intro-content=part("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if intro-titled{for it in intro-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+    }}else{heading(level:1,numbering:none)[Introducción];intro-content}
   }
   if has("body"){oni-run-in-headings(part("body"),levels:(5,))}
   if has("conclusions"){

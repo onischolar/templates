@@ -114,11 +114,15 @@
   show heading.where(level:1):set block(above:0pt,below:lead+18pt)
   show heading.where(level:4):set heading(numbering:none,outlined:false)
   show heading.where(level:5):set heading(numbering:none,outlined:false)
-  let front(title,body,listed:true,newpage:true)={
+  let front(title,body,listed:true,newpage:true,owned-heading:false)={
+    let slot-nodes=if owned-heading{if body.has("children"){body.children}else{(body,)}}else{()}
+    let owned-root=if owned-heading{slot-nodes.position(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))}
+    let remaining-slot=if owned-root==none{body}else{(slot-nodes.slice(0,owned-root)+slot-nodes.slice(owned-root+1)).join()}
+
     if newpage{pagebreak(weak:true)}else{v(lead+6pt)}
     if title==[BEVEZETÉS]{v(29pt)}
-    heading(numbering:none,outlined:listed,upper(title))
-    body
+    if owned-root==none{heading(numbering:none,outlined:listed,upper(title))}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}}
+    remaining-slot
   }
   {
     show outline.entry.where(level:1):it=>upper(it)
@@ -153,7 +157,7 @@
       link(it.target,[#n #e.supplement])
     }else{it}
   }
-  if has(s("introduction")){front([BEVEZETÉS],s("introduction"))}
+  if has(s("introduction")){front([BEVEZETÉS],s("introduction"),owned-heading:true)}
   counter(heading).update(0)
   {
     show heading.where(level:1,numbering:"1.1.1."):h=>{

@@ -1,0 +1,62 @@
+{
+  "id": "nsf-grfp-statements",
+  "class": "article",
+  "category": "report",
+  "lang": "en-US",
+  "name": {
+    "zh": "美国 NSF GRFP 研究生奖学金申请陈述",
+    "en": "NSF GRFP Fellowship Statements"
+  },
+  "description": {
+    "zh": "适用于美国国家科学基金会 GRFP 的个人背景与未来目标陈述、研究计划陈述。",
+    "en": "For the NSF GRFP Personal, Relevant Background and Future Goals Statement and Graduate Research Plan Statement."
+  },
+  "reference": {
+    "label": "NSF 26-526 (FY 2027) solicitation and Research.gov application instructions, steps 6–7",
+    "url": "https://www.nsf.gov/funding/opportunities/grfp-nsf-graduate-research-fellowship-program/nsf26-526/solicitation"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "elsevier-with-titles-alphabetical",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "intellectual-merit",
+    "broader-impacts",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "statement_type": {
+      "type": "string",
+      "label": {
+        "zh": "陈述类型",
+        "en": "Statement type"
+      },
+      "description": "Personal: 3 pages; research plan: 2 pages including references. Use abbreviated publication titles without DOI or URL.",
+      "setup": true,
+      "default": "personal",
+      "options": [
+        "personal",
+        "research"
+      ],
+      "optionLabels": {
+        "personal": {
+          "zh": "个人陈述",
+          "en": "Personal statement"
+        },
+        "research": {
+          "zh": "研究计划",
+          "en": "Research plan"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

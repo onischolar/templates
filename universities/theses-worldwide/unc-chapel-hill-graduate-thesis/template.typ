@@ -61,7 +61,7 @@
  row([© #rights]);v(1.8pt);row(name);v(1.8pt);row([ALL RIGHTS RESERVED]);flip()
  v(81.9pt)
  head([ABSTRACT],listed:false)
- row(if name!=""{[#name: #upper(title)]}else{upper(title)})
+ row(if name not in (none, ""){[#name: #upper(title)]}else{upper(title)})
  if advisor!=""{v(1.8pt);row([(Under the direction of #advisor)])}
  v(29.5pt);s("abstract")
  if not blind and s("dedication")!=[]{flip();v(81.6pt);align(center,single(s("dedication")))}

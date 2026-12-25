@@ -1,0 +1,270 @@
+{
+  "id": "newcastle-australia-hdr-thesis",
+  "name": {
+    "zh": "澳大利亚纽卡斯尔大学研究学位论文",
+    "en": "University of Newcastle (Australia) Higher Degree by Research Thesis"
+  },
+  "description": {
+    "zh": "适用于澳大利亚纽卡斯尔大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Higher degree by research master’s and doctoral theses at the University of Newcastle, Australia. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate Research Thesis Examination Guidelines, 2026 edition (title page February 2026), section 2; Thesis Required Statements Information and Thesis Examination Format Guidelines",
+    "url": "https://www.newcastle.edu.au/__data/assets/pdf_file/0004/459022/Thesis-Examination-Guidelines.pdf"
+  },
+  "slotOrder": [
+    "contribution-statements",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your enrolled research degree; for a named professional doctorate fill Degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        }
+      },
+      "setup": true
+    },
+    "qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学历",
+        "en": "Qualifications"
+      },
+      "description": "Abbreviate previous qualifications, e.g. BSc(Hons)(Newcastle), MA(Sydney).",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year of actual thesis submission, e.g. December 2026.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "sans",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Arial or Times New Roman are common; choose the reader-friendly discipline-specific alternative.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "signature_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Date of your actual signed originality statement; sign the printed line yourself."
+    },
+    "discipline": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "专业",
+        "en": "Discipline"
+      },
+      "description": "Enter the registered discipline if part of your degree name, e.g. Education."
+    },
+    "body_size": {
+      "type": "string",
+      "default": "12",
+      "setup": true,
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Choose a readable body size, normally 10–12 points.",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "thesis_kind": {
+      "type": "string",
+      "default": "traditional",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Choose the approved thesis type; provide the actual signed contribution declarations where applicable.",
+      "options": [
+        "traditional",
+        "publication",
+        "coauthored"
+      ],
+      "optionLabels": {
+        "traditional": {
+          "zh": "传统论文",
+          "en": "Traditional thesis"
+        },
+        "publication": {
+          "zh": "论文合集",
+          "en": "Thesis by publication"
+        },
+        "coauthored": {
+          "zh": "含共同署名作品",
+          "en": "Traditional with co-authored works"
+        }
+      },
+      "setup": true
+    },
+    "partial": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "部分满足",
+        "en": "Partial fulfilment"
+      },
+      "description": "Select Yes for required oral examination or a creative component, which uses partial fulfilment.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "否",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        }
+      },
+      "setup": true
+    },
+    "rtp": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "RTP资助",
+        "en": "RTP support"
+      },
+      "description": "Select Yes only if you receive RTP support, including fees offsets and applicable domestic or international funding.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "未获得",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "获得",
+          "en": "Yes"
+        }
+      }
+    },
+    "binding": {
+      "type": "string",
+      "default": "single",
+      "label": {
+        "zh": "打印方式",
+        "en": "Binding layout"
+      },
+      "description": "Double-sided printing mirrors the inner and outer margins.",
+      "options": [
+        "single",
+        "duplex"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single sided"
+        },
+        "duplex": {
+          "zh": "双面",
+          "en": "Double sided"
+        }
+      }
+    }
+  }
+}

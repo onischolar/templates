@@ -1,0 +1,141 @@
+{
+  "id": "cancer-research-and-treatment-korea-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "Cancer Research and Treatment 投稿稿",
+    "en": "Cancer Research and Treatment Submission"
+  },
+  "description": {
+    "zh": "适用于韩国 Cancer Research and Treatment 英文研究论文、综述和通信投稿稿。",
+    "en": "For English research, review and correspondence manuscripts submitted to Cancer Research and Treatment (Korea)."
+  },
+  "reference": {
+    "label": "Instructions for Authors, revised December 10, 2026; applicable beginning January 2027 issue",
+    "url": "https://www.e-crt.org/file/CRT_instruction_for_authors.pdf"
+  },
+  "citationStyle": "elsevier-vancouver",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-purpose",
+    "abstract-materials-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "ethical-statement",
+    "author-contributions",
+    "conflict-of-interest",
+    "funding",
+    "acknowledgements",
+    "data-availability",
+    "ai-disclosure",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary",
+    "equal-contribution"
+  ],
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the actual category. Correspondence and letters do not require an abstract; brief case reports use Correspondence.",
+      "setup": true,
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Review Article",
+        "Editorial",
+        "Special Article",
+        "Correspondence",
+        "Letter to the Editor",
+        "Erratum"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "zh": "研究论文",
+          "en": "Original Article"
+        },
+        "Review Article": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "Editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "Special Article": {
+          "zh": "专题文章",
+          "en": "Special Article"
+        },
+        "Correspondence": {
+          "zh": "通信",
+          "en": "Correspondence"
+        },
+        "Letter to the Editor": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        },
+        "Erratum": {
+          "zh": "勘误",
+          "en": "Erratum"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "文件类型",
+        "en": "Document part"
+      },
+      "description": "Choose the complete manuscript or standalone title page.",
+      "setup": true,
+      "default": "Complete manuscript",
+      "options": [
+        "Complete manuscript",
+        "Title page"
+      ],
+      "optionLabels": {
+        "Complete manuscript": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "Title page": {
+          "zh": "题名页",
+          "en": "Title page"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Enter a short title under 50 characters including spaces."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter institutional affiliation, street, city, postal code and country."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Enter the corresponding author’s telephone number."
+    }
+  }
+}

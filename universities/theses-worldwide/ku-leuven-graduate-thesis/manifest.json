@@ -1,0 +1,245 @@
+{
+  "id": "ku-leuven-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "nl-BE",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "鲁汶大学艾伦伯格博士论文",
+    "en": "KU Leuven Arenberg Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于鲁汶大学艾伦伯格博士生院博士论文，包括荷兰语、英语及联合博士。OniScholar 社区模板。",
+    "en": "Doctoral thesis at KU Leuven Arenberg Doctoral School, in Dutch or English, including joint degrees. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Arenberg Doctoral School Formal guidelines for a PhD thesis, updated 25 November 2026; linked Word cover and title pages",
+    "url": "https://set.kuleuven.be/phd/researchers/template_kaft/guidelines_PhDthesis.htm"
+  },
+  "params": {
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "160 × 240 mm default; A4 for Geology or approved alternative.",
+      "setup": true,
+      "default": "book",
+      "options": [
+        "book",
+        "a4"
+      ],
+      "optionLabels": {
+        "book": {
+          "zh": "成书尺寸",
+          "en": "160 × 240 mm"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      }
+    },
+    "cover": {
+      "type": "string",
+      "label": {
+        "zh": "外封",
+        "en": "Cover"
+      },
+      "description": "Front cover or inside-only. Supply your approved KU Leuven logo in cover-logo; joint PhD adds the partner-logo.",
+      "setup": true,
+      "default": "front",
+      "options": [
+        "front",
+        "duplex",
+        "inner"
+      ],
+      "optionLabels": {
+        "front": {
+          "zh": "含封面",
+          "en": "With front cover"
+        },
+        "inner": {
+          "zh": "仅内页",
+          "en": "Inner pages only"
+        },
+        "duplex": {
+          "zh": "双面含封面",
+          "en": "Duplex with front cover"
+        }
+      }
+    },
+    "degree_mode": {
+      "type": "string",
+      "label": {
+        "zh": "博士类型",
+        "en": "Degree type"
+      },
+      "description": "Use joint degree only under the approved agreement.",
+      "setup": true,
+      "default": "single",
+      "options": [
+        "single",
+        "joint"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "普通博士",
+          "en": "Single PhD"
+        },
+        "joint": {
+          "zh": "联合博士",
+          "en": "Joint PhD"
+        }
+      }
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Use the faculty name in the official catalogue, e.g., Faculty of Science.",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the approved Doctor of/in degree name, without the initial Doctor.",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "月份及年份",
+        "en": "Month and year"
+      },
+      "description": "Enter the approved month/year, e.g., December 2026.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisors"
+      },
+      "description": "List approved supervisors and co-supervisors, separated by semicolons.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Examination committee"
+      },
+      "description": "List all approved names, separated by semicolons.",
+      "setup": false
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "合作大学",
+        "en": "Partner university"
+      },
+      "description": "For an approved joint PhD, enter the partner university name.",
+      "setup": false
+    },
+    "partner_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "合作导师",
+        "en": "Partner supervisor"
+      },
+      "description": "For joint PhD, enter the approved partner supervisor names.",
+      "setup": false
+    },
+    "partner_degree": {
+      "type": "string",
+      "label": {
+        "zh": "合作学位",
+        "en": "Partner degree"
+      },
+      "description": "For joint PhD, enter the degree awarded by the partner.",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the actual copyright year.",
+      "setup": false
+    },
+    "publisher_place": {
+      "type": "string",
+      "label": {
+        "zh": "出版地",
+        "en": "Publication place"
+      },
+      "description": "Enter place of self-publication for the title-page verso.",
+      "setup": false
+    },
+    "series_no": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Series number"
+      },
+      "description": "Bioscience Engineering only: enter assigned dissertation number.",
+      "setup": false
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure and table lists"
+      },
+      "description": "Include automatic lists when used by your faculty manuscript.",
+      "default": "both",
+      "options": [
+        "both",
+        "none"
+      ],
+      "optionLabels": {
+        "both": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "none": {
+          "zh": "隐藏",
+          "en": "Omit"
+        }
+      },
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "partner-logo",
+    "cover-picture",
+    "title-partner-logo",
+    "colophon",
+    "preface",
+    "acknowledgements",
+    "abstract",
+    "summary-nl",
+    "summary-en",
+    "popular-abstract-en",
+    "popular-abstract-nl",
+    "abbreviations",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography",
+    "contribution",
+    "ai-use",
+    "exploitation-plan",
+    "vita"
+  ]
+}

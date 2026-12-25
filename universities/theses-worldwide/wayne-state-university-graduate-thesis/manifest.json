@@ -1,0 +1,246 @@
+{
+  "id": "wayne-state-university-graduate-thesis",
+  "name": {
+    "zh": "韦恩州立大学硕博学位论文",
+    "en": "Wayne State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于韦恩州立大学硕士学位论文及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at Wayne State University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate School Dissertation and Thesis Format Guidelines (current 2026 official link; PDF created 2019), pp.3–5, 14–25 and sample pages",
+    "url": "https://gradschool.wayne.edu/final_requirements/format_guidelines.pdf"
+  },
+  "slotOrder": [
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "body",
+    "appendix",
+    "bibliography",
+    "abstract",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your registered degree title. For Other degree, enter exact degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Master of Education",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Use a standard readable 11- or 12-point typeface consistent throughout.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title for Other degree."
+    },
+    "degree_level": {
+      "type": "string",
+      "default": "doctoral",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "description": "Used for Other degree only; selects Thesis or Dissertation title-page wording.",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "margin_size": {
+      "type": "string",
+      "default": "1",
+      "label": {
+        "zh": "页边距",
+        "en": "Margins"
+      },
+      "description": "Select consistent margins within the Graduate School allowable range.",
+      "options": [
+        "1",
+        "1.25"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "1英寸",
+          "en": "1 inch"
+        },
+        "1.25": {
+          "zh": "1.25英寸",
+          "en": "1.25 inches"
+        }
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Official major, e.g., PSYCHOLOGY.",
+      "setup": true
+    },
+    "specialization": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "研究方向",
+        "en": "Specialization"
+      },
+      "description": "Optional official specialization shown in mixed case, e.g., Clinical.",
+      "setup": false
+    },
+    "advisor": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Enter the full name of your advisor as required on the abstract.",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Enter degree conferral month and year, e.g., May 2027.",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "If copyright notice is needed, enable the unnumbered copyright page.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      },
+      "setup": false
+    },
+    "signature_lines": {
+      "type": "string",
+      "default": "yes",
+      "label": {
+        "zh": "审批签线",
+        "en": "Approval lines"
+      },
+      "description": "Official example shows blank approval lines. Candidate must obtain authentic approval; never insert invented signatures.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "留签线",
+          "en": "Include blank lines"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      },
+      "setup": false
+    }
+  }
+}

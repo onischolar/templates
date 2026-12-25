@@ -27,10 +27,11 @@
   set text(font:zh-serif,size:12pt,top-edge:12pt,bottom-edge:0pt,lang:"zh")
   set par(first-line-indent:(amount:24pt,all:true),leading:body-leading,spacing:body-leading,justify:true)
   let intro-body=( [引言], [引论], [绪论], [导言] )
-  set heading(numbering:(..args)=>context{
+  context {
+  let first=query(heading.where(level:1)).at(0,default:none)
+  let offset=if first!=none and first.body in intro-body{1}else{0}
+  set heading(numbering:(..args)=>{
     let ns=args.pos()
-    let first=query(heading.where(level:1)).at(0,default:none)
-    let offset=if first!=none and first.body in intro-body{1}else{0}
     numbering("1.1",ns.first()-offset,..ns.slice(1))
   })
   show heading:set par(first-line-indent:0pt,justify:false)
@@ -96,5 +97,6 @@
     }
     if has(s("appendix")){tag([附录]);s("appendix")}
     if named and has(s("acknowledgements")){tag([致谢]);s("acknowledgements")}
+  }
   }
 }

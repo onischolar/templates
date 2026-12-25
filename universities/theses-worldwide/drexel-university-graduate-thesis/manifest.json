@@ -1,0 +1,114 @@
+{
+  "id": "drexel-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "德雷塞尔大学学位论文",
+    "en": "Drexel University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于德雷塞尔大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Drexel University. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Drexel University Thesis Manual, publicly accessible June 2024; current 2026 Office of Graduate Studies and Libraries eForms instructions",
+    "url": "https://drexel.edu/~/media/Files/graduatecollege/forms/Thesis%20Manual.ashx?la=en"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "biography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose degree type. Insert official logo with alt text in cover-logo; Vita is doctoral only.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the precise degree, e.g. Doctor of Philosophy or Master of Science in Education.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Defense month and year"
+      },
+      "description": "Enter the month and year in which you defend, e.g. December 2026.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s name and credentials for the abstract.",
+      "default": ""
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include the copyright notice or the unnumbered blank page required in its place.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "blank"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "版权页",
+          "en": "Copyright notice"
+        },
+        "blank": {
+          "zh": "空白页",
+          "en": "Blank page"
+        }
+      }
+    }
+  }
+}

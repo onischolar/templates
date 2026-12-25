@@ -1,0 +1,204 @@
+{
+  "id": "mcgill-graduate-thesis",
+  "name": {
+    "zh": "麦吉尔大学硕博学位论文",
+    "en": "McGill University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于麦吉尔大学研究型硕士及博士的传统及论文合集学位论文。OniScholar 社区模板。",
+    "en": "Traditional and manuscript-based master’s and doctoral theses at McGill University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-CA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "McGill GPS Preparation of a Thesis, current 2026; Initial Thesis Submission Checklist v6 July 3, 2025; official Traditional and Manuscript Thesis Word templates",
+    "url": "https://www.mcgill.ca/gps/thesis/thesis-guidelines/preparation"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract-fr",
+    "abstract-other",
+    "acknowledgements",
+    "original-contribution",
+    "author-contributions",
+    "abbreviations",
+    "ai-disclosure",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "doctoral",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select degree level; doctoral candidates must supply Contributions to Original Knowledge.",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission. On the final thesis use month and year of final submission.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "2",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Select a conventional font for your discipline, 12 point as required.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "thesis_kind": {
+      "type": "string",
+      "default": "traditional",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Select the format. For manuscript-based theses include the full manuscripts, their references and bridging text in the body.",
+      "options": [
+        "traditional",
+        "publication"
+      ],
+      "optionLabels": {
+        "traditional": {
+          "zh": "传统论文",
+          "en": "Traditional thesis"
+        },
+        "publication": {
+          "zh": "论文合集",
+          "en": "Thesis by publication"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title, e.g. Doctor of Philosophy or Master of Arts. If empty, the selected generic degree is used.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "学术单位",
+        "en": "Academic unit"
+      },
+      "description": "Full name of the Department, School, Division, Institute, Faculty or University programme."
+    },
+    "copyright_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Actual year of submission for the copyright notice.",
+      "setup": true
+    },
+    "first_published": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "首次发布日期",
+        "en": "First published"
+      },
+      "description": "Only when an approved withholding request applies, enter the earliest publication date."
+    },
+    "logo": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "校徽",
+        "en": "Logo"
+      },
+      "description": "Supply the official mark in cover-logo only after obtaining McGill permission.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include when supplied"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    }
+  }
+}

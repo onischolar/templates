@@ -87,21 +87,27 @@
     if val("funding_en")!=""{note([Foundation Items: #val("funding_en")])}
   }
   }))
+  let first-primary(node) = {
+    if node.func() == heading and node.at("depth", default: 1) == 1 { node }
+    else if node.has("children") {
+      node.children.map(first-primary).find(x => x != none)
+    }
+    else if node.has("body") { first-primary(node.body) }
+    else { none }
+  }
+  let first-raw-heading = first-primary(slots.at("body", default: []))
   let hn(..xs)={
     let ns=xs.pos()
-    context{
-      let im=query(heading.where(level:1)).first(default:none)
-      let k=if im!=none and im.body==[引言]{ns.first()-1}else{ns.first()}
-      let ls=(k,)+ns.slice(1)
-      [#ls.map(str).join(".")#h(.75em)]
-    }
+    let k=if first-raw-heading!=none and first-raw-heading.body==[引言]{ns.first()-1}else{ns.first()}
+    let ls=(k,)+ns.slice(1)
+    ls.map(str).join(".")
   }
   set heading(numbering:hn)
   show heading:it=>{
     let level=it.level
     set par(first-line-indent:0pt,justify:false)
     block(sticky:true,above:if level==1{11pt}else{6pt},below:4pt,
-      fmt([#if it.numbering!=none{context numbering(it.numbering,..counter(heading).at(it.location()))}#it.body],
+      fmt([#if it.numbering!=none{context { numbering(it.numbering,..counter(heading).at(it.location())); h(.75em) }}#it.body],
         n:if level==1{12pt}else{10.5pt},f:if level < 3{hei}else{zh-kai},b:level <= 2))
   }
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])

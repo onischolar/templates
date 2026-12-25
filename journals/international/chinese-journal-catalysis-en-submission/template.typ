@@ -79,11 +79,21 @@
   if keys.len()>0{bar([Keywords],keys.join("; "))}
   contacts()
   for (key,label) in (("introduction","Introduction"),("methods","Experimental"),("results","Results"),("discussion","Discussion")){
-    if has(key){heading(label);slots.at(key)}
+    if has(key){let intro-content=slots.at(key)
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not intro-titled{heading(label)};intro-content}
   }
   slots.body
   for (key,label) in (("conclusions","Conclusions"),("nomenclature","Nomenclature"),("acknowledgements","Acknowledgments")){
-    if has(key) and (key!="acknowledgements" or not blind){heading(numbering:none,label);slots.at(key)}
+    if has(key) and (key!="acknowledgements" or not blind){if key=="conclusions"{let section-content=slots.at(key)
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1 { {set heading(numbering:none);it} } else {it}
+      }
+    } else { heading(numbering:none,label);section-content }}else{heading(numbering:none,label);slots.at(key)}}
   }
   if (slots.at("bibliography",default:none) not in (none,[],[ ])){heading(numbering:none)[References];render-bib(slots.bibliography)}
   if has("graphical-abstract"){

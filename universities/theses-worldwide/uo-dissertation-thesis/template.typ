@@ -100,7 +100,7 @@
     v(if doctoral {29.6pt} else {70.8pt})
     centerline([by])
     v(if doctoral {29.6pt} else {15.6pt})
-    centerline(if person=="" {box(height:12pt)} else {person})
+    centerline(if person in (none, "") {box(height:12pt)} else {person})
     v(if doctoral {47.7pt} else {57pt})
     let sep=if doctoral {17.85pt} else {15.6pt}
     centerline(stack(dir:ttb,spacing:sep,
@@ -142,7 +142,7 @@
   {
     set par(spacing:0pt)
     section-heading([#upper(kind) ABSTRACT],gap:0pt)
-    for field in (if person=="" {box(height:12pt)} else {person},
+    for field in (if person in (none, "") {box(height:12pt)} else {person},
       if major=="" {degree} else {[#degree in #major]},[Title: #meta.title]) {
       v(15.6pt)
       block(above:0pt,below:0pt,single(field))

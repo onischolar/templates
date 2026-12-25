@@ -86,9 +86,17 @@
   counter(page).update(1)
   [#metadata(none)<graspp-main>]
   counter(heading).update(0)
-  if "introduction" in slots{heading(if ja{[序論]}else{[Introduction]});local(slots.introduction)}
+  if "introduction" in slots{let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if not intro-titled{heading(if ja{[序論]}else{[Introduction]})};local(slots.introduction)}
   {show heading.where(level:1):hd=>{if hd.numbering!=none{pagebreak(weak:true)};hd};local(slots.body)}
-  if "conclusion" in slots{pagebreak(weak:true);heading(if ja{[結論]}else{[Conclusion]});local(slots.conclusion)}
+  if "conclusion" in slots { pagebreak(weak:true);
+    let section-content = slots.conclusion
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading(if ja{[結論]}else{[Conclusion]}) }; local(section-content)
+  }
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   if slots.bibliography not in (none,[]){

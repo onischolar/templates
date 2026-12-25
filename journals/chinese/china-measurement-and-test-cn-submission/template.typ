@@ -86,14 +86,18 @@
   show table:set par(first-line-indent:0pt,leading:3pt,spacing:3pt,justify:false)
   set math.equation(numbering:"(1)",supplement:[式],number-align:end)
   if has(s("body")){
-    show heading.where(level:1):h=>context{
-      let first=query(heading.where(level:1)).first(default:none)
-      if h.body==[引言] and first!=none and h.location()==first.location(){
-        heading(level:1,numbering:_=>"0",h.body)
-        counter(heading).update(0)
-      }else{h}
+    let content-body=s("body")
+    let first=true
+    for item in content-body.at("children",default:(content-body,)){
+      if item.func()==heading and item.depth==1{
+        if first and item.body in ([引言],[前言]){
+          set heading(numbering:none)
+          show heading:it=>[0 #it.body]
+          item
+        }else{item}
+        first=false
+      }else{item}
     }
-    s("body")
   }
   if has(s("appendix")){heading(numbering:none)[附录];s("appendix")}
   if named and has(s("acknowledgements")){heading(numbering:none)[致谢];s("acknowledgements")}

@@ -1,0 +1,195 @@
+{
+  "id": "university-of-goettingen-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "哥廷根大学自然科学博士论文",
+    "en": "University of Göttingen GAUSS Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于哥廷根大学GAUSS自然科学博士论文，含德语或英语的专著和论文集形式。OniScholar 社区模板。",
+    "en": "Doctoral dissertations at the University of Göttingen GAUSS, in German or English, monographic or manuscript-based. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "GAUSS May 2026 Doctoral Thesis Format; RerNat-O October 2025 Annex 2",
+    "url": "https://www.uni-goettingen.de/de/document/download/125da433dc88836093157abe982737f0.pdf/Handout%20Thesis%20Format_2026-05.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the doctoral degree formally approved under RerNat-O §2.",
+      "setup": true,
+      "options": [
+        "rer-nat",
+        "phd"
+      ],
+      "optionLabels": {
+        "rer-nat": {
+          "zh": "自然科学博士",
+          "en": "Dr. rer. nat."
+        },
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Ph.D."
+        }
+      },
+      "default": "rer-nat"
+    },
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Thesis form"
+      },
+      "description": "Choose monograph or approved manuscript-based dissertation.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "manuscripts"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著式",
+          "en": "Monograph"
+        },
+        "manuscripts": {
+          "zh": "论文集式",
+          "en": "Manuscript-based"
+        }
+      },
+      "default": "monograph"
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double spacing. GAUSS has no prescribed main-text spacing.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "1.5"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目",
+        "en": "Doctoral program"
+      },
+      "description": "Enter the official doctoral programme title, e.g. Mathematical Sciences.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter the date for the official title page, e.g. December 2026.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "指导委员会",
+        "en": "Thesis committee"
+      },
+      "description": "Enter each committee member and institution on a separate line.",
+      "setup": false
+    },
+    "reviewer1": {
+      "type": "string",
+      "label": {
+        "zh": "第一评审",
+        "en": "First reviewer"
+      },
+      "description": "Enter name, department or research group, and institution.",
+      "setup": false
+    },
+    "reviewer2": {
+      "type": "string",
+      "label": {
+        "zh": "第二评审",
+        "en": "Second reviewer"
+      },
+      "description": "Enter name, department or research group, and institution.",
+      "setup": false
+    },
+    "reviewer3": {
+      "type": "string",
+      "label": {
+        "zh": "附加评审",
+        "en": "Additional reviewer"
+      },
+      "description": "Enter additional reviewer only if applicable.",
+      "setup": false
+    },
+    "board": {
+      "type": "string",
+      "label": {
+        "zh": "其他委员",
+        "en": "Other board members"
+      },
+      "description": "Enter each examination board member and institution on a separate line.",
+      "setup": false
+    },
+    "oral_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Oral examination date"
+      },
+      "description": "Enter the oral examination date once confirmed.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "summary-other",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "manuscripts",
+    "contributions",
+    "discussion",
+    "summary",
+    "ai-disclosure",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "contributions",
+      "ai-disclosure"
+    ],
+    "privateParams": [
+      "committee",
+      "reviewer1",
+      "reviewer2",
+      "reviewer3",
+      "board",
+      "oral_date"
+    ]
+  }
+}

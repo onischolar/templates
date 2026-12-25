@@ -123,7 +123,21 @@
   skip()
   set page(numbering:"1",footer:pad(right:4pt,numbered("1",right)))
   counter(page).update(1)
-  if "introduction" in slots {section([はじめに]);slots.introduction;skip()}
+  if "introduction" in slots {
+    let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled {
+      set heading(numbering:none)
+      show heading.where(level:1):it=>{
+        set align(center)
+        set text(font:face,size:16pt,weight:"bold")
+        it
+      }
+      intro-content
+    }else{section([はじめに]);intro-content}
+    skip()
+  }
   {
     counter(heading).update(0)
     set heading(numbering:chapnum)

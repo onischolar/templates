@@ -1,0 +1,244 @@
+{
+  "id": "swinburne-hdr-thesis",
+  "name": {
+    "zh": "斯威本科技大学研究学位论文",
+    "en": "Swinburne University of Technology Higher Degree by Research Thesis"
+  },
+  "description": {
+    "zh": "适用于斯威本科技大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Higher degree by research master’s and doctoral theses at Swinburne University of Technology. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Current Swinburne Research Training Policy, section 7.2; Research Training Statement of Practice – Candidature Handbook v5.4 October 2024 (public indexed copy), sections 6.2 and Appendix 1; 2026 RTP conditions",
+    "url": "https://www.swinburne.edu.au/about/policies-regulations/research-training/"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "declaration-addendum",
+    "declaration-signature",
+    "authorship-contributions",
+    "abbreviations",
+    "publications",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your enrolled research degree; for a named professional doctorate fill Degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts (Research)",
+        "Master of Science (Research)",
+        "Master of Engineering (Research)",
+        "Master of Information and Communication Technologies (Research)",
+        "Other research degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts (Research)": {
+          "zh": "文学研究硕士",
+          "en": "Master of Arts (Research)"
+        },
+        "Master of Science (Research)": {
+          "zh": "理学研究硕士",
+          "en": "Master of Science (Research)"
+        },
+        "Master of Engineering (Research)": {
+          "zh": "工学研究硕士",
+          "en": "Master of Engineering (Research)"
+        },
+        "Master of Information and Communication Technologies (Research)": {
+          "zh": "信息通信研究硕士",
+          "en": "Master of Information and Communication Technologies (Research)"
+        },
+        "Other research degree": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Year of examination submission; for final thesis use the year approved by the Examinations Subcommittee.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "sans",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Choose the readable body family appropriate to your discipline.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "signature_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Actual signing date. Electronically sign the final document or provide your own signature in declaration-signature."
+    },
+    "body_size": {
+      "type": "string",
+      "default": "12",
+      "setup": true,
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Readable size approved for your discipline.",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "thesis_kind": {
+      "type": "string",
+      "default": "traditional",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Choose thesis format. Provide the actual signed authorship declaration for each co-authored paper.",
+      "options": [
+        "traditional",
+        "publication"
+      ],
+      "optionLabels": {
+        "traditional": {
+          "zh": "传统论文",
+          "en": "Traditional thesis"
+        },
+        "publication": {
+          "zh": "论文合集",
+          "en": "Thesis by publication"
+        }
+      },
+      "setup": true
+    },
+    "rtp": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "RTP资助",
+        "en": "RTP support"
+      },
+      "description": "Select Yes only if you receive RTP support, including fees offsets and applicable domestic or international funding.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "未获得",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "获得",
+          "en": "Yes"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact enrolled degree title if Other research degree is selected."
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Full name of your Swinburne school, where appropriate."
+    },
+    "supervisors": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Full names of actual supervisors if your discipline includes them."
+    }
+  }
+}

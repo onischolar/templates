@@ -1,0 +1,266 @@
+{
+  "id": "wollongong-hdr-thesis",
+  "name": {
+    "zh": "伍伦贡大学研究学位论文",
+    "en": "University of Wollongong Higher Degree by Research Thesis"
+  },
+  "description": {
+    "zh": "适用于伍伦贡大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Higher degree by research master’s and doctoral theses at University of Wollongong. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Current HDR Thesis Preparation, Submission and Examination Procedure, section 3; official 14-page thesis PDF template (September 2026 AI statement example)",
+    "url": "https://www.uow.edu.au/research/graduate-research/current-students/thesis-preparation-and-submission/"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "acknowledgements",
+    "ai-declaration",
+    "certification-addendum",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "supplementary"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your enrolled research degree; for a named professional doctorate fill Degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Master of Research",
+        "Other doctorate"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Master of Research": {
+          "zh": "研究硕士",
+          "en": "Master of Research"
+        },
+        "Other doctorate": {
+          "zh": "其他博士",
+          "en": "Other doctorate"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact registered title if Other doctorate selected."
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学系",
+        "en": "School"
+      },
+      "description": "Full name of the academic element or school.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year of actual thesis submission, e.g. December 2026.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "logo": {
+      "type": "string",
+      "default": "include",
+      "label": {
+        "zh": "封面标志",
+        "en": "Cover logo"
+      },
+      "description": "Optional authorised UOW image in cover-logo; no logo is bundled.",
+      "options": [
+        "include",
+        "omit"
+      ],
+      "optionLabels": {
+        "include": {
+          "zh": "显示自供标志",
+          "en": "Show supplied logo"
+        },
+        "omit": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    },
+    "signature_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Date of your own actual certification, e.g. 1 September 2026."
+    },
+    "supervisors": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Full names of your supervisors, in approved order."
+    },
+    "rtp": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "RTP资助",
+        "en": "RTP support"
+      },
+      "description": "Select Yes only if the Australian Government Research Training Program supported your research.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "未获得",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "获得",
+          "en": "Yes"
+        }
+      }
+    },
+    "ai_use": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "生成式AI",
+        "en": "Generative AI"
+      },
+      "description": "All HDR theses need an AI statement. Confirm no use only if true, otherwise enter detailed disclosure in ai-declaration.",
+      "options": [
+        "unset",
+        "none",
+        "disclose"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未填写",
+          "en": "Not provided"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "No use"
+        },
+        "disclose": {
+          "zh": "提供声明",
+          "en": "Disclose use"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "default": "10",
+      "setup": true,
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Select the school-approved body size; university sample permits at least 10pt.",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "subheadings": {
+      "type": "string",
+      "default": "plain",
+      "label": {
+        "zh": "小节编号",
+        "en": "Section numbering"
+      },
+      "description": "Use unnumbered subheadings as in the official sample, or numbered sections where your school requires them.",
+      "options": [
+        "plain",
+        "numbered"
+      ],
+      "optionLabels": {
+        "plain": {
+          "zh": "无编号",
+          "en": "Unnumbered"
+        },
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        }
+      }
+    }
+  }
+}

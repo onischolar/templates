@@ -138,10 +138,18 @@
   set math.equation(numbering:n=>[(#prefix().#n)],supplement:tr([Equazione],[Equation]),number-align:right)
   set table(align:left+top)
   show table.cell:set par(leading:3pt,spacing:3pt,first-line-indent:0pt)
-  let part(t,body,listed:false)={
+  let part(t,body,listed:false,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,t)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      body
+    }
   }
   context if query(heading.where(outlined:true)).len()>0{part(tr([Indice],[Contents]),outline(title:none,depth:3))}
   if has(s("abstract")){
@@ -153,7 +161,7 @@
     if en and meta.keywords.len()>0{v(18pt);strong([Keywords: ]);meta.keywords}
   }
   if named and has(s("acknowledgements")){part(tr([Ringraziamenti],[Acknowledgments]),s("acknowledgements"))}
-  if has(s("introduction")){part(tr([Introduzione],[Introduction]),s("introduction"),listed:true)}
+  if has(s("introduction")){part(tr([Introduzione],[Introduction]),s("introduction"),listed:true,owned-heading:true)}
   s("body")
   if has(s("conclusion")){part(tr([Conclusioni],[Conclusion]),s("conclusion"),listed:true)}
   let references()={

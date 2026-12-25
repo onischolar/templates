@@ -90,8 +90,12 @@
     else{numbering("（1）",n.last())}
   })
   show heading: it=>block(above:if it.level==1{10pt}else{4pt},below:4pt,sticky:true,text(it,size:if it.level==1{14pt}else{12pt},weight:"bold",font:zh-serif))
-  let section(t,c)=if c!=[]{heading(level:1,numbering:none,t);c}
-  section([引言],slot("introduction"))
+  let section(t,c,owned-heading:false)=if c!=[]{
+    let slot-nodes=if owned-heading{if c.has("children"){c.children}else{(c,)}}else{()}
+    let owned-root=if owned-heading{slot-nodes.position(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))}
+    let remaining-slot=if owned-root==none{c}else{(slot-nodes.slice(0,owned-root)+slot-nodes.slice(owned-root+1)).join()}
+if owned-root==none{heading(level:1,numbering:none,t)}else{{set heading(numbering:none);slot-nodes.at(owned-root)}};remaining-slot}
+  section([引言],slot("introduction"),owned-heading:true)
   slots.body
   section([结语],slot("conclusion"))
   if slots.bibliography not in (none,[]){

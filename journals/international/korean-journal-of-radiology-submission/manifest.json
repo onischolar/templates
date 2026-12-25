@@ -1,0 +1,211 @@
+{
+  "id": "korean-journal-of-radiology-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "Korean Journal of Radiology 投稿稿",
+    "en": "Korean Journal of Radiology Submission"
+  },
+  "description": {
+    "zh": "适用于 Korean Journal of Radiology 英文投稿稿、独立完整题名页。",
+    "en": "For English manuscripts and separate full title pages submitted to Korean Journal of Radiology."
+  },
+  "reference": {
+    "label": "Instructions for Authors, March 2026; official 2022 Full Title Page Word template",
+    "url": "https://www.kjronline.org/index.php?body=instruction"
+  },
+  "citationStyle": "elsevier-vancouver",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-objective",
+    "abstract-materials-methods",
+    "abstract-results",
+    "abstract-conclusion",
+    "body",
+    "equal-contribution",
+    "orcid-ids",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "data-availability",
+    "bibliography",
+    "appendix",
+    "tables",
+    "figure-legends",
+    "figures",
+    "supplementary"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "投稿文件",
+        "en": "Document part"
+      },
+      "description": "Export the blinded main document and the full title page as separate files.",
+      "setup": true,
+      "default": "Blinded main document",
+      "options": [
+        "Blinded main document",
+        "Full title page"
+      ],
+      "optionLabels": {
+        "Blinded main document": {
+          "zh": "匿名主稿",
+          "en": "Blinded main document"
+        },
+        "Full title page": {
+          "zh": "完整题名页",
+          "en": "Full title page"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the manuscript type required by the journal.",
+      "setup": true,
+      "default": "Original Article",
+      "options": [
+        "Original Article",
+        "Brief Research Report",
+        "Review",
+        "Pictorial Essay",
+        "Focus",
+        "Recommendation and Guideline",
+        "Editorial",
+        "Uncover This Tech Term",
+        "Emerging Rad Dx",
+        "Letter to the Editor"
+      ],
+      "optionLabels": {
+        "Original Article": {
+          "zh": "研究论文",
+          "en": "Original Article"
+        },
+        "Brief Research Report": {
+          "zh": "简短研究报告",
+          "en": "Brief Research Report"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Pictorial Essay": {
+          "zh": "图像专题",
+          "en": "Pictorial Essay"
+        },
+        "Focus": {
+          "zh": "焦点",
+          "en": "Focus"
+        },
+        "Recommendation and Guideline": {
+          "zh": "建议与指南",
+          "en": "Recommendation and Guideline"
+        },
+        "Editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "Uncover This Tech Term": {
+          "zh": "技术术语",
+          "en": "Uncover This Tech Term"
+        },
+        "Emerging Rad Dx": {
+          "zh": "新兴影像诊断",
+          "en": "Emerging Rad Dx"
+        },
+        "Letter to the Editor": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        }
+      }
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Select A4 or US Letter.",
+      "setup": true,
+      "default": "a4",
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "a4"
+        },
+        "us-letter": {
+          "zh": "美国信纸",
+          "en": "us-letter"
+        }
+      }
+    },
+    "running_head": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running head"
+      },
+      "description": "Enter a brief title of 10 words or fewer."
+    },
+    "correspondence_degree": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者学位",
+        "en": "Corresponding degree"
+      },
+      "description": "Enter the academic degree of the corresponding author, e.g. PhD."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Mailing address"
+      },
+      "description": "Enter the full postal address of the corresponding author."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Enter the corresponding author’s telephone number."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Enter the corresponding author’s fax number, when available."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the actual abstract word count."
+    },
+    "main_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Main-text word count"
+      },
+      "description": "Enter the actual main-text word count, excluding abstract, references, tables and legends."
+    }
+  }
+}

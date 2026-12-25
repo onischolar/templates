@@ -107,7 +107,13 @@
   show figure.caption:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   show table.cell:set text(font:cw,size:10.5pt)
   set math.equation(numbering:n=>[(#fmt(n))])
-  if has("introduction"){heading([绪论],numbering:none);s("introduction")}
+  if has("introduction"){let slot-nodes=if s("introduction").has("children"){s("introduction").children}else{(s("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if slot-has-title{
+      for it in slot-nodes{
+        if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+      }
+    }else{heading([绪论],numbering:none);s("introduction")}}
   s("body")
   if not blind and has("acknowledgements"){pb();heading([致　　谢],numbering:none);s("acknowledgements")}
   if has("bibliography") and slots.at("bibliography",default:none) not in (none,[]){pb();heading([参 考 文 献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:8pt,entry-spacing:8pt)}

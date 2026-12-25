@@ -1,0 +1,123 @@
+{
+  "id": "uw-madison-graduate-thesis",
+  "name": {
+    "zh": "威斯康星大学麦迪逊分校硕博学位论文",
+    "en": "University of Wisconsin–Madison Master’s Thesis and Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于威斯康星大学麦迪逊分校硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For graduate theses and doctoral dissertations at the University of Wisconsin–Madison. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UW–Madison Graduate School, Dissertation Formatting Checklist (July 2026), Master’s Guide and 2027 sample title/copyright pages",
+    "url": "https://grad.wisc.edu/academics/doctoral-guide/#dissertation-guide"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "symbols",
+    "nomenclature",
+    "introduction",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "层次",
+        "en": "Degree level"
+      },
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "description": "Select dissertation or thesis. Doctoral title pages include the final oral examination date and committee.",
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "",
+      "description": "Enter the official degree, e.g., Doctor of Philosophy or Master of Science.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "default": "",
+      "description": "Enter the official academic program, e.g., Geography.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "default": "",
+      "description": "Enter the year the degree will be granted.",
+      "setup": true
+    },
+    "oral_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Oral exam date"
+      },
+      "default": "",
+      "description": "Doctoral only: enter the final oral examination date as MM/DD/YYYY."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Oral committee"
+      },
+      "default": "",
+      "description": "Doctoral only; one member per line with name, professorial title, and academic department."
+    },
+    "copyright": {
+      "type": "boolean",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright page"
+      },
+      "default": false,
+      "description": "Include the optional, unnumbered copyright page."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "oral_date",
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

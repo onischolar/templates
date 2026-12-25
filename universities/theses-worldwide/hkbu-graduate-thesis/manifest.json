@@ -1,0 +1,87 @@
+{
+  "id": "hkbu-graduate-thesis",
+  "name": {
+    "zh": "香港浸會大學研究型碩博士學位論文",
+    "en": "Hong Kong Baptist University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "適用於香港浸會大學哲學碩士及哲學博士英文學位論文。OniScholar 社群範本",
+    "en": "For Hong Kong Baptist University English-language MPhil and PhD theses. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "HKBU Research Postgraduate Download Area and accepted MPhil / PhD theses (January 2026)",
+    "url": "https://gs.hkbu.edu.hk/tc/current-students/download-area"
+  },
+  "slotOrder": [
+    "acceptance",
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位類型",
+        "en": "Degree"
+      },
+      "description": "Select MPhil or PhD; layout follows the corresponding 2026 accepted example.",
+      "setup": true,
+      "default": "mphil",
+      "options": [
+        "mphil",
+        "phd"
+      ],
+      "optionLabels": {
+        "mphil": {
+          "zh": "哲學碩士",
+          "en": "Master of Philosophy"
+        },
+        "phd": {
+          "zh": "哲學博士",
+          "en": "Doctor of Philosophy"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Principal supervisor"
+      },
+      "description": "Enter the principal supervisor’s name and university as approved.",
+      "setup": true,
+      "default": ""
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同指導教授",
+        "en": "Co-supervisor"
+      },
+      "description": "Optional, enter name and affiliation.",
+      "setup": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Date"
+      },
+      "description": "For example, January 2027.",
+      "setup": true,
+      "default": ""
+    }
+  }
+}

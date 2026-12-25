@@ -1,0 +1,316 @@
+{
+  "id": "nus-research-degree-thesis",
+  "name": {
+    "zh": "新加坡国立大学研究型学位论文",
+    "en": "National University of Singapore Research Thesis"
+  },
+  "description": {
+    "zh": "适用于新加坡国立大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For research masters and doctoral theses at the National University of Singapore. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-SG",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NUS RO.1042/03, 1 Aug 2020; NUSGS.073/22, 15 Sep 2025 (crosschecked with public reproduction and 2026–27 handbook)",
+    "url": "https://www.math.nus.edu.sg/wp-content/uploads/sites/4/2020/08/General-Guidelines-and-Instructions-on-Format-of-Research-Thesis-and-Electronic-Submission.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the degree; select Other and enter the official degree name if needed.",
+      "default": "Doctor of Philosophy",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Engineering",
+        "Master of Science",
+        "Master of Arts",
+        "Master of Social Sciences",
+        "Master of Laws",
+        "Doctor of Engineering",
+        "Doctor of Medicine",
+        "Doctor of Pharmacy",
+        "Doctor of Dental Surgery",
+        "Doctor of Surgery",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "PhD",
+          "en": "PhD"
+        },
+        "Master of Engineering": {
+          "zh": "MEng",
+          "en": "MEng"
+        },
+        "Master of Science": {
+          "zh": "MSc",
+          "en": "MSc"
+        },
+        "Master of Arts": {
+          "zh": "MA",
+          "en": "MA"
+        },
+        "Master of Social Sciences": {
+          "zh": "MSocSci",
+          "en": "MSocSci"
+        },
+        "Master of Laws": {
+          "zh": "LLM",
+          "en": "LLM"
+        },
+        "Doctor of Engineering": {
+          "zh": "EngD",
+          "en": "EngD"
+        },
+        "Doctor of Medicine": {
+          "zh": "MD",
+          "en": "MD"
+        },
+        "Doctor of Pharmacy": {
+          "zh": "PharmD",
+          "en": "PharmD"
+        },
+        "Doctor of Dental Surgery": {
+          "zh": "DDS",
+          "en": "DDS"
+        },
+        "Doctor of Surgery": {
+          "zh": "DSurg",
+          "en": "DSurg"
+        },
+        "Other": {
+          "zh": "Other",
+          "en": "Other"
+        }
+      }
+    },
+    "degree_other": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other Degree"
+      },
+      "description": "Enter the full official degree name, if Other is selected.",
+      "default": "",
+      "setup": false
+    },
+    "submission": {
+      "type": "string",
+      "label": {
+        "zh": "提交阶段",
+        "en": "Submission Stage"
+      },
+      "description": "Exam title excludes advisors and examiners; final may include names if the university letter requests.",
+      "default": "exam",
+      "setup": true,
+      "options": [
+        "exam",
+        "final"
+      ],
+      "optionLabels": {
+        "exam": {
+          "zh": "送审",
+          "en": "Examination"
+        },
+        "final": {
+          "zh": "最终版",
+          "en": "Final"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Full department, school or graduate division name as approved by NUS.",
+      "default": "",
+      "setup": true
+    },
+    "qualification": {
+      "type": "string",
+      "label": {
+        "zh": "已有学历",
+        "en": "Qualification"
+      },
+      "description": "Previous qualification, e.g. B.Eng. (Hons.), NUS.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "首次提交年份",
+        "en": "First Submission Year"
+      },
+      "description": "Year of the first thesis submission, e.g. 2026. Retain it if resubmitted.",
+      "default": "",
+      "setup": true
+    },
+    "body_font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Choose the approved serif or sans typeface.",
+      "default": "serif",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Times-style"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Helvetica-style"
+        }
+      }
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font Size"
+      },
+      "description": "Choose a consistent 11 or 12 point main text size.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Final only. Full title and name, e.g. Professor Jane Tan.",
+      "default": "",
+      "setup": false
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Final only. Full title and name, if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "internal_examiner": {
+      "type": "string",
+      "label": {
+        "zh": "校内考官",
+        "en": "Internal Examiner"
+      },
+      "description": "Final only. Full title and name of internal examiner(s).",
+      "default": "",
+      "setup": false
+    },
+    "external_examiner": {
+      "type": "string",
+      "label": {
+        "zh": "校外考官",
+        "en": "External Examiner"
+      },
+      "description": "Final only. Full title, name and primary affiliation of external examiner(s).",
+      "default": "",
+      "setup": false
+    },
+    "sign_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration Date"
+      },
+      "description": "Date you sign the declaration.",
+      "default": "",
+      "setup": false
+    },
+    "print_cover": {
+      "type": "string",
+      "label": {
+        "zh": "装订封面",
+        "en": "Print Cover"
+      },
+      "description": "Include the separate physical binding cover if the department requests it.",
+      "default": "no",
+      "setup": false,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不包含",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "包含",
+          "en": "Yes"
+        }
+      }
+    },
+    "text_alignment": {
+      "type": "string",
+      "label": {
+        "zh": "正文对齐",
+        "en": "Text Alignment"
+      },
+      "description": "Choose one consistent alignment throughout the thesis.",
+      "default": "justify",
+      "setup": false,
+      "options": [
+        "justify",
+        "left"
+      ],
+      "optionLabels": {
+        "justify": {
+          "zh": "两端",
+          "en": "Justified"
+        },
+        "left": {
+          "zh": "左对齐",
+          "en": "Left"
+        }
+      }
+    },
+    "english_title": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English Title"
+      },
+      "description": "Optional approved English title for non-English thesis.",
+      "default": "",
+      "setup": false
+    }
+  }
+}

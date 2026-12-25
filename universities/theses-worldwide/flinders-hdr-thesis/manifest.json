@@ -1,0 +1,291 @@
+{
+  "id": "flinders-hdr-thesis",
+  "name": {
+    "zh": "弗林德斯大学研究学位论文",
+    "en": "Flinders University Higher Degree by Research Thesis"
+  },
+  "description": {
+    "zh": "适用于弗林德斯大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Higher degree by research master’s and doctoral theses at Flinders University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "HDR Thesis Rules, effective 4 July 2025, sections 3–5, 7–8, 11.3; official HDR Thesis Template revised October 2026",
+    "url": "https://www.flinders.edu.au/content/dam/documents/staff/policies/academic-students/hdr-thesis-rules.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "impact",
+    "industry-reflection",
+    "abstract",
+    "ai-disclosure",
+    "declaration-signature",
+    "acknowledgements",
+    "publications",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your degree. For a specific enrolled degree title, fill Degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master by Research",
+        "Doctor of Philosophy by Prior Published Work",
+        "Professional Doctorate",
+        "Other research degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master by Research": {
+          "zh": "研究型硕士",
+          "en": "Master by Research"
+        },
+        "Doctor of Philosophy by Prior Published Work": {
+          "zh": "既发表论文博士",
+          "en": "Doctor of Philosophy by Prior Published Work"
+        },
+        "Professional Doctorate": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate"
+        },
+        "Other research degree": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Thesis date"
+      },
+      "description": "Date submitted for examination. In the final library copy, replace it with the official date of award.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "sans",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "The official Word sample uses Arial; choose a serif family if appropriate to your discipline.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "signature_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Actual signing date. Electronically sign the final document or provide your own signature in declaration-signature."
+    },
+    "body_size": {
+      "type": "string",
+      "default": "11",
+      "setup": true,
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "Readable size approved for your discipline.",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "rtp": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "RTP资助",
+        "en": "RTP support"
+      },
+      "description": "Select Yes if you receive an RTP fee offset, stipend or allowance; acknowledgement including its DOI is added.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "未获得",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "获得",
+          "en": "Yes"
+        }
+      }
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Full enrolled award title; overrides the selected degree wording when filled."
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Full name of the College of enrolment."
+    },
+    "qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已有学位",
+        "en": "Qualifications"
+      },
+      "description": "List held degrees as required on the title page.",
+      "setup": true
+    },
+    "logo": {
+      "type": "string",
+      "default": "yes",
+      "label": {
+        "zh": "校徽",
+        "en": "Logo"
+      },
+      "description": "Add your authorised Flinders logo in cover-logo. The template does not supply a logo.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include if supplied"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    },
+    "ai_use": {
+      "type": "string",
+      "default": "unspecified",
+      "label": {
+        "zh": "AI使用",
+        "en": "AI use"
+      },
+      "description": "Select your actual AI use; if used, explain its extent in ai-disclosure.",
+      "options": [
+        "unspecified",
+        "used",
+        "none"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not yet confirmed"
+        },
+        "used": {
+          "zh": "使用",
+          "en": "Used and disclosed"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "Not used"
+        }
+      }
+    },
+    "confirm_signature": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "签署确认",
+        "en": "Signature confirmation"
+      },
+      "description": "Choose Typed only to confirm that you sign; otherwise sign the final PDF or supply your own signature.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "未签",
+          "en": "Unsigned"
+        },
+        "yes": {
+          "zh": "确认签署",
+          "en": "Typed signature"
+        }
+      }
+    }
+  }
+}

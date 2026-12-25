@@ -155,7 +155,7 @@
       if named and has(names){[#names. #strong(if ar and has(g("title_ar")){g("title_ar")}else if en and has(title-en){title-en}else{meta.title}). #work, #faculty, #year.]}
       else{strong(if ar and has(g("title_ar")){g("title_ar")}else if en and has(title-en){title-en}else{meta.title})}
       parbreak()
-      if ar{set text(lang:"ar",dir:rtl);a;parbreak();if has(g("keywords_ar")){[الكلمات المفتاحية: #g("keywords_ar")]}}else{
+      if ar{set text(lang:"ar",dir:rtl,top-edge:"bounds",bottom-edge:"bounds");a;parbreak();if has(g("keywords_ar")){[الكلمات المفتاحية: #g("keywords_ar")]}}else{
         a
         parbreak()
         let k=if en{meta.keywords_en_list}else{meta.keywords_list}
@@ -189,6 +189,8 @@
   listing([DAFTAR LAMPIRAN],heading.where(supplement:[Lampiran]))
   if ug and has(s("transliteration")){front([PEDOMAN TRANSLITERASI]);if not phd {text(font:("Times New Arabic",)+latin-serif,s("transliteration"))}else{s("transliteration")};next()}
 
+  // Keep vocalized Arabic quotations clear inside compact Indonesian book layouts.
+  show regex("[\\p{Arabic}][\\p{Arabic}\\p{M}\\u{200C}\\u{200D} ]*"): it => text(top-edge:"bounds",bottom-edge:"bounds",it)
   set page(numbering:"1")
   counter(page).update(1)
   metadata("main-start")

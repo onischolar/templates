@@ -167,12 +167,27 @@
   let part(label, c) = {
     next(right: true); phase(label); heading(label, numbering: none); c
   }
-  if "introduction" in slots { phase([引言]); heading([引言], numbering: none); slots.introduction }
+  if "introduction" in slots { phase([引言]); let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled {
+      for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+      }
+    }else{heading([引言], numbering: none); intro-content} }
   {
     show heading.where(level: 1): hd => { if hd.numbering != none { next(right: true) }; hd }
     slots.body
   }
-  if "conclusion" in slots { part([结论与展望], slots.conclusion) }
+  if "conclusion" in slots { let section-content=slots.conclusion
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      next(right:true);phase([结论与展望]);
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+      }
+    } else { part([结论与展望], slots.conclusion) } }
   if slots.bibliography not in (none,[],[ ]) { part([参考文献], render-bib(slots.bibliography, size: 10.5pt, leading: 5pt, entry-spacing: 5pt, hanging-indent: 2em)) }
   if "appendix" in slots {
     counter(figure.where(kind: image)).update(0)

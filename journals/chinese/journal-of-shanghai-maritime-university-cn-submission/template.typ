@@ -83,10 +83,12 @@
       field([通信作者：], corr.join([，]), bold: false)
     }
   }
-  let numbers(..args) = context {
+  let heading-parts = (slots.at("body", default: []), slots.at("appendix", default: [])).filter(x => x != none).map(x => if x.has("children") { x.children } else { (x,) }).flatten()
+  let first-heading = heading-parts.find(x => x.func() == heading and x.depth == 1)
+  let has-intro = first-heading != none and first-heading.body in ([引言], [前言], [绪论])
+  let numbers(..args) = {
     let ns = args.pos()
-    let first = query(heading).first()
-    let n = if first.body in ([引言], [前言], [绪论]) { ns.first() - 1 } else { ns.first() }
+    let n = if has-intro { ns.first() - 1 } else { ns.first() }
     numbering("1.1.1.1", n, ..ns.slice(1))
   }
   set heading(numbering: numbers, supplement: [节])

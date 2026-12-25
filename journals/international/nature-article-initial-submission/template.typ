@@ -27,8 +27,15 @@
   }
   let section(k, title, level: 1) = {
     if k in slots {
-      heading(level: level, numbering: none, outlined: false, title)
-      slots.at(k)
+      if k=="methods"{let section-content=slots.at(k)
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1 { {set heading(numbering:none,outlined:false);it} } else {it}
+      }
+    } else { heading(level:level,numbering:none,outlined:false,title);section-content }}else{heading(level: level, numbering: none, outlined: false, title)
+      slots.at(k)}
     }
   }
   set heading(numbering: none)

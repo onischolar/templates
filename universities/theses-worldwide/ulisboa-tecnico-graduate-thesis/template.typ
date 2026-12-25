@@ -31,6 +31,8 @@
     grid(columns:(1fr,2fr,1fr),align:(left,center,right),[
       #if has("cover-logo") {
         show image:set image(width:35mm,alt:"Instituto Superior Técnico, Universidade de Lisboa")
+        show figure.where(kind:image):set figure(numbering:none,outlined:false)
+        show figure.where(kind:image):it=>it.body
         s("cover-logo")
       }
     ],[
@@ -38,6 +40,8 @@
     ],[
       #if has("partner-logo") {
         show image:set image(width:30mm,alt:g("partner_institution",default:"Partner institution"))
+        show figure.where(kind:image):set figure(numbering:none,outlined:false)
+        show figure.where(kind:image):it=>it.body
         s("partner-logo")
       }
     ])
@@ -70,7 +74,11 @@
     logos()
     if not inner and has("cover-image") {
       v(10pt)
-      centre(s("cover-image"))
+      centre({
+        show figure.where(kind:image):set figure(numbering:none,outlined:false)
+        show figure.where(kind:image):it=>it.body
+        s("cover-image")
+      })
     } else if not inner {
       v(1fr)
     }

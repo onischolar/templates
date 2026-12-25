@@ -114,10 +114,18 @@
   }
   show heading.where(level:2):it=>align(center,it)
   show heading.where(level:3):it=>pad(left:12.5mm,it)
-  let part(title,body,listed:true,new-page:true)={
+  let part(title,body,listed:true,new-page:true,owned-heading:false)={
     if new-page{pagebreak(weak:true)}
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   let letters="АБВГДЕЖИКЛМНПРСТУФХЦШЩЭЮЯ"
   let app(n)=if not research{str(n)}else if en{numbering("A",n)}else{letters.clusters().at(n - 1,default:str(n))}
@@ -197,7 +205,7 @@
       pagebreak(weak:true)
     }
     if has(s("abbreviations")){part(tr([Обозначения и сокращения],[Abbreviations]),s("abbreviations"))}
-    if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"))}
+    if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),owned-heading:true)}
     s("body")
     if has(s("conclusion")){part(if research{tr([Выводы и рекомендации],[Conclusions and recommendations])}else{tr([Заключение],[Conclusion])},s("conclusion"))}
     if not research and has(s("ai-report")){part(tr([Аналитический отчет об использовании ИИ],[Analytical report on AI use]),s("ai-report"))}

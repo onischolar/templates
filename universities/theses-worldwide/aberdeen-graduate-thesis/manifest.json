@@ -1,0 +1,277 @@
+{
+  "id": "aberdeen-graduate-thesis",
+  "name": {
+    "zh": "阿伯丁大学研究学位论文",
+    "en": "University of Aberdeen Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于阿伯丁大学研究型硕士及博士学位论文和独立摘要。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses and separate abstracts at the University of Aberdeen. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "PGR Code of Practice Academic Year 2026/27, sections 10.2–10.3; current Thesis Deposit Guide; Registry and Library QG GEN009 November 2022 official index",
+    "url": "https://www.abdn.ac.uk/media/site/staffnet/documents/academic-quality-handbook/Code-of-Practice-Postgraduate-Research-Students.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the approved research award.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Master of Letters",
+        "Master of Science (Research)",
+        "Doctor of Engineering",
+        "Doctor of Medicine",
+        "Master of Surgery",
+        "Doctor of Education",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Master of Letters": {
+          "zh": "文学硕士",
+          "en": "Master of Letters"
+        },
+        "Master of Science (Research)": {
+          "zh": "研究型理学硕士",
+          "en": "Master of Science (Research)"
+        },
+        "Doctor of Engineering": {
+          "zh": "工程博士",
+          "en": "Doctor of Engineering"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Master of Surgery": {
+          "zh": "外科硕士",
+          "en": "Master of Surgery"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact research award if Other."
+    },
+    "submission_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Year of first examination submission.",
+      "setup": true
+    },
+    "award_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "授予年份",
+        "en": "Award year"
+      },
+      "description": "Year the degree was awarded, when known."
+    },
+    "qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已有学位",
+        "en": "Qualifications"
+      },
+      "description": "Academic qualifications and awarding institutions, e.g. MSc (University of X).",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Follow the supervisor-approved 1.5 or double spacing.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "2"
+        }
+      }
+    },
+    "export_mode": {
+      "type": "string",
+      "default": "thesis",
+      "label": {
+        "zh": "导出类型",
+        "en": "Output"
+      },
+      "description": "Use Abstract only to generate the separate required ≤300-word abstract PDF.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "abstract"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "完整论文",
+          "en": "thesis"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "abstract"
+        }
+      }
+    },
+    "declaration_confirm": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "声明确认",
+        "en": "Declaration"
+      },
+      "description": "Confirm the statement only if it is true; identify co-authorship in the declaration slot.",
+      "options": [
+        "unset",
+        "confirm"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "unset"
+        },
+        "confirm": {
+          "zh": "本人确认",
+          "en": "confirm"
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签名",
+        "en": "Signature"
+      },
+      "description": "Candidate signature or typed name if permitted; otherwise sign after generating."
+    },
+    "signature_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Actual date of signature."
+    },
+    "licence": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "许可协议",
+        "en": "Licence"
+      },
+      "description": "The library recommends a linked footer if you select a Creative Commons licence.",
+      "options": [
+        "unset",
+        "CC BY 4.0",
+        "CC BY-SA 4.0",
+        "CC BY-NC 4.0",
+        "CC BY-NC-SA 4.0",
+        "CC BY-ND 4.0",
+        "CC BY-NC-ND 4.0"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未选择",
+          "en": "unset"
+        },
+        "CC BY 4.0": {
+          "zh": "CC BY 4.0",
+          "en": "CC BY 4.0"
+        },
+        "CC BY-SA 4.0": {
+          "zh": "CC BY-SA 4.0",
+          "en": "CC BY-SA 4.0"
+        },
+        "CC BY-NC 4.0": {
+          "zh": "CC BY-NC 4.0",
+          "en": "CC BY-NC 4.0"
+        },
+        "CC BY-NC-SA 4.0": {
+          "zh": "CC BY-NC-SA 4.0",
+          "en": "CC BY-NC-SA 4.0"
+        },
+        "CC BY-ND 4.0": {
+          "zh": "CC BY-ND 4.0",
+          "en": "CC BY-ND 4.0"
+        },
+        "CC BY-NC-ND 4.0": {
+          "zh": "CC BY-NC-ND 4.0",
+          "en": "CC BY-NC-ND 4.0"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateParams": [
+      "qualifications",
+      "signature",
+      "signature_date",
+      "declaration_confirm"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

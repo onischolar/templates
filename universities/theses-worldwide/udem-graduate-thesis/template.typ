@@ -125,11 +125,19 @@
   show footnote.entry:set par(leading:2pt,spacing:2pt)
   show quote.where(block:true):set text(size:11pt)
   show quote.where(block:true):set par(leading:2pt,spacing:3pt)
-  let part(t,x,listed:true,chapter:false)={
+  let part(t,x,listed:true,chapter:false,owned-heading:false)={
     next()
     if chapter{[#metadata(none)<udem-chapter-start>]}
-    heading(numbering:none,outlined:listed,t)
-    x
+    let slot-nodes=if x.has("children"){x.children}else{(x,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      x
+    }
   }
   if "abstract" in slots{part([Résumé],{s("abstract");if meta.keywords.len()>0{parbreak();[#strong[Mots-clés :] #meta.keywords]}})}
   if "abstract-en" in slots{part([Abstract],{
@@ -166,7 +174,7 @@
       context block(width:100%,above:24pt,below:lead+12pt,sticky:true,align(center,[Chapitre #counter(heading).display("1") – #it.body]))
     }
   }
-  if "introduction" in slots{part([Introduction],s("introduction"),chapter:true)}
+  if "introduction" in slots{part([Introduction],s("introduction"),chapter:true,owned-heading:true)}
   slots.body
   if "conclusion" in slots{part([Conclusion],s("conclusion"),chapter:true)}
   if "index" in slots{part([Index],s("index"))}

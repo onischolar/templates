@@ -1,0 +1,123 @@
+{
+  "id": "zju-undergraduate-thesis",
+  "name": {
+    "zh": "浙江大学本科生毕业论文（设计）",
+    "en": "Zhejiang University Undergraduate Thesis (Design)"
+  },
+  "description": {
+    "zh": "适用于浙江大学本科生毕业论文（设计）校级通用格式。OniScholar 社区模板。",
+    "en": "University-wide undergraduate thesis and design format at Zhejiang University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "浙江大学本科生毕业论文（设计）编写规则（2018，现行）及2025年10月新版声明",
+    "url": "https://ugrs.zju.edu.cn/_upload/article/files/29/ee/a1e80c754a5ba36ec210ac13338a/846ea329-1614-45b1-ab69-6e7ef161d85e.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "preface",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "cv"
+  ],
+  "params": {
+    "student_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "setup": true
+    },
+    "year_major": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "年级与专业",
+        "en": "Year and major"
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "所在学院",
+        "en": "College"
+      },
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "setup": true
+    },
+    "classification": {
+      "type": "string",
+      "default": "public",
+      "options": [
+        "public",
+        "secret"
+      ],
+      "optionLabels": {
+        "public": {
+          "zh": "公开论文",
+          "en": "Public"
+        },
+        "secret": {
+          "zh": "涉密论文",
+          "en": "Confidential"
+        }
+      },
+      "label": {
+        "zh": "论文密级",
+        "en": "Confidentiality"
+      },
+      "setup": true
+    },
+    "duplex": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "双面印刷",
+        "en": "Duplex"
+      },
+      "setup": false,
+      "description": "纸本前置部分只用右页，电子稿可关闭。"
+    },
+    "lists": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "图表清单",
+        "en": "Lists of figures and tables"
+      },
+      "setup": false,
+      "description": "图表较多时开启。"
+    }
+  }
+}

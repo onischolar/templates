@@ -1,0 +1,173 @@
+{
+  "id": "medical-university-of-vienna-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de",
+  "requires": "0.18.4",
+  "citationStyle": "vancouver",
+  "name": {
+    "zh": "维也纳医科大学学位论文",
+    "en": "Medical University of Vienna Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于维也纳医科大学Diplomarbeit、Masterarbeit和Dissertation学位论文。OniScholar 社区模板。",
+    "en": "Diploma, master’s and doctoral theses at the Medical University of Vienna, in German or English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Leitfaden für das Erstellen von Hochschulschriften für Studierende, January 2025 (V19), pp.14–23; official Word model 22 January 2025",
+    "url": "https://www.meduniwien.ac.at/web/fileadmin/content/serviceeinrichtungen/rechtsabteilung/files/leitfaden/2025-01/MedUni_LF_HS_Stud_DE_2025-01_V19.pdf"
+  },
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Choose the actual thesis type. Supply authorised MedUni Wien artwork in the cover-logo slot.",
+      "setup": true,
+      "options": [
+        "diploma",
+        "master",
+        "doctorate"
+      ],
+      "optionLabels": {
+        "diploma": {
+          "zh": "医学文凭",
+          "en": "Diploma Thesis"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s Thesis"
+        },
+        "doctorate": {
+          "zh": "博士",
+          "en": "Doctoral Dissertation"
+        }
+      },
+      "default": "diploma"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Academic degree"
+      },
+      "description": "Enter the exact academic degree from the curriculum, e.g. Dr. med. univ.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the official programme name, e.g. Humanmedizin.",
+      "setup": true
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言题名",
+        "en": "Translated title"
+      },
+      "description": "Enter the title in the other required language (German or English).",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle of the thesis."
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Research unit"
+      },
+      "description": "Enter the institution or clinic where the work was performed.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the appointed supervisor’s full name and academic title.",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "协助导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter the co-supervisor, if appointed."
+    },
+    "orcid": {
+      "type": "string",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Optional ORCID identifier. Do not enter your matriculation number."
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the actual date of submission, e.g. 24. Dezember 2026.",
+      "setup": true
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter the date when you personally make your declaration."
+    },
+    "signature": {
+      "type": "string",
+      "label": {
+        "zh": "声明署名",
+        "en": "Declaration name"
+      },
+      "description": "Enter your own name only after accepting the declaration; the electronic endorsement is printed as eh."
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "declaration",
+    "acknowledgements",
+    "preface",
+    "abstract",
+    "abstract-other",
+    "body",
+    "abbreviations",
+    "tools",
+    "bibliography",
+    "glossary",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "declaration",
+      "acknowledgements",
+      "preface"
+    ],
+    "privateParams": [
+      "advisor",
+      "coadvisor",
+      "orcid",
+      "declaration_date",
+      "signature"
+    ]
+  }
+}

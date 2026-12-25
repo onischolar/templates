@@ -25,12 +25,7 @@
   }
   set heading(numbering:nfmt)
   show heading:h=>context{
-    let n=if h.numbering==none or h.body in ([引言],[结语],[尾声]){[]}else{
-      let nums=counter(heading).at(h.location())
-      let heads=query(heading.where(level:1)).filter(x=>x.numbering!=none)
-      if nums.len()>0 and heads.len()>0 and heads.first().body==[引言]{nums.at(0)=calc.max(1,nums.first()-1)}
-      nfmt(..nums)
-    }
+    let n=if h.numbering==none{[]}else{numbering(h.numbering,..counter(heading).at(h.location()))}
     block(width:100%,sticky:true,above:pitch,below:lead,{
       set par(first-line-indent:0pt,leading:lead,spacing:lead)
       align(if h.level==1{center}else{left},pad(left:if h.level==1{0pt}else{1em},
@@ -130,7 +125,14 @@
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   show table.cell:c=>if has-note(c.body){render-endnotes(c.body)}else{c}
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
-  render-endnotes(s("body"))
+  let content-body=s("body")
+    let unnumbered-parent=false
+    for item in content-body.at("children",default:(content-body,)){
+      if item.func()==heading{
+        if item.depth==1{unnumbered-parent=item.body in ([引言],[结语],[尾声])}
+        if item.depth==1 and unnumbered-parent{{set heading(numbering:none);render-endnotes(item)}}else{render-endnotes(item)}
+      }else{render-endnotes(item)}
+    }
   if has("appendix"){heading(numbering:none)[附录];render-endnotes(s("appendix"))}
   if has("abstract-en") or meta.keywords_en_list.len()>0{
     if has("abstract-en"){full([#strong[Abstract: ]#s("abstract-en")],font:latin-serif)}

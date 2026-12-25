@@ -1,0 +1,167 @@
+{
+  "id": "bits-pilani-graduate-thesis",
+  "name": {
+    "zh": "比拉理工学院博士学位论文",
+    "en": "BITS Pilani PhD Thesis"
+  },
+  "description": {
+    "zh": "适用于比拉理工学院（BITS Pilani）博士学位论文。OniScholar 社区模板。",
+    "en": "For doctoral theses at Birla Institute of Technology and Science, Pilani. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "BITS Pilani Guidelines for Ph.D. Candidates, Comprehensive Brochure (On Campus), current 2026, §11 / Annexures I–III and §13",
+    "url": "https://www.bits-pilani.ac.in/wp-content/uploads/On_Comprehensive-Brochure-On-campus-students.pdf"
+  },
+  "params": {
+    "roll": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "ID No."
+      },
+      "description": "Actual BITS ID number.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Approved supervisor name.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor_designation": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor designation"
+      },
+      "description": "Official position or designation of the supervisor.",
+      "default": ""
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Approved additional supervisor, if applicable.",
+      "default": ""
+    },
+    "co_supervisor_designation": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师职称",
+        "en": "Co-supervisor designation"
+      },
+      "description": "Official position of the co-supervisor.",
+      "default": ""
+    },
+    "designation": {
+      "type": "string",
+      "label": {
+        "zh": "本人职称",
+        "en": "Candidate designation"
+      },
+      "description": "Designation for the approved self-supervised programme only.",
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Actual year of thesis submission.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Actual date of signing the certificate.",
+      "default": ""
+    },
+    "supervision": {
+      "type": "string",
+      "label": {
+        "zh": "导师模式",
+        "en": "Supervision"
+      },
+      "description": "Regulation 8.20(a) permits no supervisor only for approved candidates.",
+      "default": "supervised",
+      "options": [
+        "supervised",
+        "self"
+      ],
+      "optionLabels": {
+        "supervised": {
+          "zh": "导师指导",
+          "en": "Supervised"
+        },
+        "self": {
+          "zh": "经批准无导师",
+          "en": "Approved without supervisor"
+        }
+      },
+      "setup": true
+    },
+    "printing": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Printing"
+      },
+      "description": "Single-sided by default; double-sided permitted when the thesis exceeds 350 pages.",
+      "default": "single",
+      "options": [
+        "single",
+        "duplex"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single-sided"
+        },
+        "duplex": {
+          "zh": "双面",
+          "en": "Two-sided"
+        }
+      }
+    },
+    "logo": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Emblem"
+      },
+      "description": "Supply an authorized institutional emblem with meaningful alt text in the emblem slot.",
+      "default": "show",
+      "options": [
+        "show",
+        "hide"
+      ],
+      "optionLabels": {
+        "show": {
+          "zh": "显示已填",
+          "en": "Show if supplied"
+        },
+        "hide": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    }
+  }
+}

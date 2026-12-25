@@ -1,0 +1,251 @@
+{
+  "id": "aut-graduate-thesis",
+  "name": {
+    "zh": "奥克兰理工大学硕博学位论文",
+    "en": "Auckland University of Technology Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于奥克兰理工大学研究型硕士、博士论文及学位研究报告。OniScholar 社区模板。",
+    "en": "Graduate research theses, dissertations and exegeses at Auckland University of Technology. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-NZ",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "AUT Postgraduate Handbook v1.1 January 2026, pp.53–62 and Appendix C pp.168–170",
+    "url": "https://www.aut.ac.nz/__data/assets/pdf_file/0003/796224/AUT-Postgraduate-Handbook-V1.1-January-2026-Final.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "declaration",
+    "coauthorship",
+    "collaboration",
+    "acknowledgements",
+    "intellectual-property",
+    "confidential-material",
+    "body",
+    "bibliography",
+    "glossary",
+    "appendix",
+    "copyright"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "default": "phd",
+      "description": "PhD and MPhil use fulfilment; all other postgraduate degrees use partial fulfilment.",
+      "options": [
+        "phd",
+        "mphil",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy (PhD)"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy (MPhil)"
+        },
+        "other": {
+          "zh": "其他研究生学位",
+          "en": "Other postgraduate degree"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "default": "",
+      "description": "For Other degree, enter exact registered qualification, e.g. Master of Education (MEd).",
+      "setup": false
+    },
+    "component": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Research component"
+      },
+      "default": "thesis",
+      "description": "Select the document type used in your degree.",
+      "options": [
+        "thesis",
+        "dissertation",
+        "exegesis",
+        "research project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "研究论文",
+          "en": "Dissertation"
+        },
+        "exegesis": {
+          "zh": "创作阐释",
+          "en": "Exegesis"
+        },
+        "research project": {
+          "zh": "研究项目",
+          "en": "Research project"
+        }
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "School"
+      },
+      "default": "",
+      "description": "Official school, division or department name.",
+      "setup": true
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Lodgement year"
+      },
+      "default": "",
+      "description": "Year of examination lodgement or final Tuwhera deposit, as applicable.",
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "default": "serif",
+      "description": "Readable 11 pt face such as Times New Roman or Arial.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "default": "1.5",
+      "description": "Quotations, notes, references and tables remain single-spaced.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 spacing"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订方式",
+        "en": "Binding margin"
+      },
+      "default": "digital",
+      "description": "Left margin 20 mm digital; 40 mm for binding. Other margins 20 mm.",
+      "options": [
+        "digital",
+        "bound"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子版",
+          "en": "Digital"
+        },
+        "bound": {
+          "zh": "装订版",
+          "en": "Bound copy"
+        }
+      },
+      "setup": true
+    },
+    "declaration_signed": {
+      "type": "string",
+      "label": {
+        "zh": "声明签署日期",
+        "en": "Attestation date"
+      },
+      "default": "",
+      "description": "Enter date only after you have supplied and signed the current authorship attestation.",
+      "setup": false
+    },
+    "figure_style": {
+      "type": "string",
+      "label": {
+        "zh": "图题位置",
+        "en": "Figure caption"
+      },
+      "default": "apa",
+      "description": "APA figures have caption above; choose below only if your approved style requires it.",
+      "options": [
+        "apa",
+        "other"
+      ],
+      "optionLabels": {
+        "apa": {
+          "zh": "APA图题上方",
+          "en": "Above (APA)"
+        },
+        "other": {
+          "zh": "其他批准体例下方",
+          "en": "Below (approved style)"
+        }
+      },
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "school",
+      "declaration_signed"
+    ],
+    "privateSlots": [
+      "declaration",
+      "coauthorship",
+      "collaboration",
+      "acknowledgements",
+      "intellectual-property",
+      "confidential-material",
+      "copyright"
+    ]
+  }
+}

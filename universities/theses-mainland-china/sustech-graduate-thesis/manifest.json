@@ -1,0 +1,320 @@
+{
+  "id": "sustech-graduate-thesis",
+  "name": {
+    "zh": "南方科技大学硕士、博士学位论文",
+    "en": "Southern University of Science and Technology Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于南方科技大学学术及专业学位的硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For academic and professional master’s and doctoral theses at Southern University of Science and Technology. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "南方科技大学研究生学位论文写作指南（2024年8月修订）",
+    "url": "https://gs.sustech.edu.cn/#/common/index?current_id=9&id=161&article_id=19"
+  },
+  "slotOrder": [
+    "reviewers",
+    "declaration",
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "vita",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "选择学术或专业硕士、博士。",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "master-professional",
+        "doctor",
+        "doctor-professional"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "学术硕士",
+          "en": "Academic master"
+        },
+        "master-professional": {
+          "zh": "专业硕士",
+          "en": "Professional master"
+        },
+        "doctor": {
+          "zh": "学术博士",
+          "en": "Academic doctor"
+        },
+        "doctor-professional": {
+          "zh": "专业博士",
+          "en": "Professional doctor"
+        }
+      }
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      },
+      "description": "填写论文英文题目。",
+      "setup": true,
+      "default": ""
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文题目",
+        "en": "Chinese title"
+      },
+      "description": "英文正文请填写题目的中文译名。",
+      "setup": false,
+      "default": ""
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English name"
+      },
+      "description": "姓在前，名在后，首字母大写。",
+      "setup": true,
+      "default": ""
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科或专业类别",
+        "en": "Discipline or programme"
+      },
+      "description": "填写一级学科名称或专业学位类别。",
+      "setup": true,
+      "default": ""
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "Discipline in English"
+      },
+      "description": "填写学科或专业类别英文名称。",
+      "setup": true,
+      "default": ""
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree name"
+      },
+      "description": "如理学、工学、医学；专业学位填专业类别。",
+      "setup": true,
+      "default": ""
+    },
+    "degree_name_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位类别",
+        "en": "Degree in English"
+      },
+      "description": "如Master of Science、Doctor of Philosophy。",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "School or department"
+      },
+      "description": "填写所属院系全称。",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "姓名后附职称，如王明 教授。",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "成文日期",
+        "en": "Completion date"
+      },
+      "description": "中文日期用汉字，如二〇二七年六月。",
+      "setup": true,
+      "default": ""
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "如2027年6月10日。",
+      "setup": false,
+      "default": ""
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文答辩日期",
+        "en": "Date of defence"
+      },
+      "description": "如10 June 2027。",
+      "setup": false,
+      "default": ""
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "Supervisor in English"
+      },
+      "description": "填写导师姓名及职称。",
+      "setup": false,
+      "default": ""
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副指导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "经批准的副导师姓名及职称。",
+      "setup": false,
+      "default": ""
+    },
+    "co_supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文副导师",
+        "en": "Co-supervisor in English"
+      },
+      "description": "填写副导师姓名及职称。",
+      "setup": false,
+      "default": ""
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC"
+      },
+      "description": "例如G250.7。",
+      "setup": false,
+      "default": ""
+    },
+    "udc": {
+      "type": "string",
+      "label": {
+        "zh": "国际分类号",
+        "en": "UDC"
+      },
+      "description": "按国际十进分类法填写。",
+      "setup": false,
+      "default": ""
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Classification"
+      },
+      "description": "非涉密填公开。",
+      "setup": false,
+      "default": "公开"
+    },
+    "reviewer_list": {
+      "type": "string",
+      "label": {
+        "zh": "公开评阅人",
+        "en": "Public reviewers"
+      },
+      "description": "每行姓名|职称|单位；全隐名留空。",
+      "setup": false,
+      "default": ""
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Committee chair"
+      },
+      "description": "姓名|职称|单位。",
+      "setup": false,
+      "default": ""
+    },
+    "committee_members": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员",
+        "en": "Committee members"
+      },
+      "description": "每行姓名|职称|单位。",
+      "setup": false,
+      "default": ""
+    },
+    "committee_secretary": {
+      "type": "string",
+      "label": {
+        "zh": "答辩秘书",
+        "en": "Committee secretary"
+      },
+      "description": "姓名|职称|单位。",
+      "setup": false,
+      "default": ""
+    },
+    "authorization_delay": {
+      "type": "string",
+      "label": {
+        "zh": "公开延迟年限",
+        "en": "Embargo years"
+      },
+      "description": "按实际批准年限填；未填保留当年或延迟选项。",
+      "setup": false,
+      "default": ""
+    },
+    "print_mode": {
+      "type": "boolean",
+      "label": {
+        "zh": "纸本双面",
+        "en": "Duplex print edition"
+      },
+      "description": "打印版正文第一章从奇数页开始；电子版默认不添空白页。",
+      "setup": false,
+      "default": false
+    },
+    "no_publications": {
+      "type": "boolean",
+      "label": {
+        "zh": "无学术成果",
+        "en": "No academic achievements"
+      },
+      "description": "确实没有在学期间的学术成果时开启。",
+      "setup": false,
+      "default": false
+    }
+  }
+}

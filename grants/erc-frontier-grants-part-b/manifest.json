@@ -1,0 +1,165 @@
+{
+  "id": "erc-frontier-grants-part-b",
+  "class": "article",
+  "category": "report",
+  "lang": "en-GB",
+  "name": {
+    "zh": "欧洲研究理事会 ERC 前沿研究基金 Part B",
+    "en": "ERC Frontier Research Grants Part B"
+  },
+  "description": {
+    "zh": "适用于欧洲研究理事会 Starting、Consolidator 与 Advanced Grant 的 Part B1、Part B2 科研申请正文。",
+    "en": "For Part B1 and Part B2 of ERC Starting, Consolidator and Advanced Grant proposals."
+  },
+  "reference": {
+    "label": "ERC Starting and Consolidator Grant Information for Applicants v11.0 (22 July 2026); 2027 CoG and 2026 AdG official sample forms",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/guidance/information-for-applicants_he-erc-stg-cog_en.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "cross-panel",
+    "body",
+    "bibliography",
+    "personal-details",
+    "education",
+    "current-positions",
+    "previous-positions",
+    "research-achievements",
+    "peer-recognition",
+    "career-breaks",
+    "other-contributions",
+    "cv",
+    "appendix",
+    "current-grants",
+    "pending-grants"
+  ],
+  "params": {
+    "grant_type": {
+      "type": "string",
+      "label": {
+        "zh": "基金类型",
+        "en": "Grant type"
+      },
+      "description": "Select the relevant current call. Starting and Consolidator use the 2027 rules; Advanced uses the latest 2026 format.",
+      "default": "Starting Grant 2027",
+      "setup": true,
+      "options": [
+        "Starting Grant 2027",
+        "Consolidator Grant 2027",
+        "Advanced Grant 2026"
+      ],
+      "optionLabels": {
+        "Starting Grant 2027": {
+          "zh": "启动基金 2027",
+          "en": "Starting Grant 2027"
+        },
+        "Consolidator Grant 2027": {
+          "zh": "巩固基金 2027",
+          "en": "Consolidator Grant 2027"
+        },
+        "Advanced Grant 2026": {
+          "zh": "高级基金 2026",
+          "en": "Advanced Grant 2026"
+        }
+      }
+    },
+    "part": {
+      "type": "string",
+      "label": {
+        "zh": "申请部分",
+        "en": "Proposal part"
+      },
+      "description": "Export separately. B1: Part I 5 pages, cover and CV max 4; B2: Part II 7 pages plus references and current/pending Funding ID.",
+      "default": "Part B1",
+      "setup": true,
+      "options": [
+        "Part B1",
+        "Part B2"
+      ],
+      "optionLabels": {
+        "Part B1": {
+          "zh": "B1 科研提案与履历",
+          "en": "Part B1 (proposal and CV)"
+        },
+        "Part B2": {
+          "zh": "B2 实施与基金信息",
+          "en": "Part B2 (implementation and funding ID)"
+        }
+      }
+    },
+    "pi_name": {
+      "type": "string",
+      "label": {
+        "zh": "项目负责人",
+        "en": "Principal investigator"
+      },
+      "description": "Full name of the principal investigator as used on the portal.",
+      "default": "",
+      "setup": true
+    },
+    "pi_surname": {
+      "type": "string",
+      "label": {
+        "zh": "负责人姓氏",
+        "en": "PI surname"
+      },
+      "description": "Enter the surname to appear on each page header, exactly as on the application.",
+      "default": "",
+      "setup": true
+    },
+    "host_institution": {
+      "type": "string",
+      "label": {
+        "zh": "依托机构",
+        "en": "Host institution"
+      },
+      "description": "Full official name of the PI host institution.",
+      "default": "",
+      "setup": true
+    },
+    "acronym": {
+      "type": "string",
+      "label": {
+        "zh": "项目简称",
+        "en": "Proposal acronym"
+      },
+      "description": "Enter the identical acronym used on the Funding & Tenders Portal.",
+      "default": "",
+      "setup": true
+    },
+    "duration_months": {
+      "type": "string",
+      "label": {
+        "zh": "研究月数",
+        "en": "Duration in months"
+      },
+      "description": "Number of months, for example 60.",
+      "default": "",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "pi_name",
+      "pi_surname",
+      "host_institution",
+      "acronym"
+    ],
+    "privateSlots": [
+      "personal-details",
+      "education",
+      "current-positions",
+      "previous-positions",
+      "research-achievements",
+      "peer-recognition",
+      "career-breaks",
+      "other-contributions",
+      "cv",
+      "current-grants",
+      "pending-grants"
+    ]
+  }
+}

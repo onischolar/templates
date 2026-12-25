@@ -125,10 +125,18 @@
     pagebreak(weak:true)
     h
   }
-  let section(title,body,listed:true)={
+  let section(title,body,listed:true,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   let summary(t,content,lang)={
     section(t,{
@@ -189,7 +197,7 @@
   if has(s("abbreviations")){section(tr([გამოყენებული აბრევიატურების ნუსხა],[List of Abbreviations]),s("abbreviations"))}
   if has(s("glossary")){section(tr([ანბანური საძიებელი],[Alphabetical Index]),s("glossary"))}
   if named and has(s("acknowledgements")){section(tr([მადლიერების გვერდი],[Acknowledgments]),s("acknowledgements"))}
-  if has(s("introduction")){section(tr([შესავალი],[Introduction]),s("introduction"))}
+  if has(s("introduction")){section(tr([შესავალი],[Introduction]),s("introduction"),owned-heading:true)}
   if has(s("body")){
     pagebreak(weak:true)
     counter(heading).update(0)

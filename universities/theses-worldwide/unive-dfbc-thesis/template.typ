@@ -139,14 +139,18 @@
     }else{t}
   }
   set math.equation(numbering:n=>[(#n)],supplement:tr([Equazione],[Equation]),number-align:right)
-  let part(t,body,listed:false,numbered:false)={
+  let part(t,body,listed:false,numbered:false,owned-heading:false)={
+    let slot-nodes=if owned-heading{if body.has("children"){body.children}else{(body,)}}else{()}
+    let owned-root=if owned-heading{slot-nodes.position(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))}
+    let remaining-slot=if owned-root==none{body}else{(slot-nodes.slice(0,owned-root)+slot-nodes.slice(owned-root+1)).join()}
+
     pagebreak(weak:true)
-    if numbered{heading(level:1,t)}
+    if numbered{if owned-root==none{heading(level:1,t)}else{slot-nodes.at(owned-root)}}
     else{
       show heading.where(level:1):set block(above:0pt,below:6pt,sticky:true)
-      heading(numbering:none,outlined:listed,t)
+      if owned-root==none{heading(numbering:none,outlined:listed,t)}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}}
     }
-    body
+    remaining-slot
   }
   counter(page).update(1)
   set page(numbering:"1",footer:context align(right,text(size:10pt,counter(page).display("1"))))
@@ -163,7 +167,7 @@
     if has(s("abstract-en")){part([Abstract in English],s("abstract-en"))}
   }
   if named and has(s("acknowledgements")){part(tr([Ringraziamenti],[Acknowledgments]),s("acknowledgements"))}
-  if has(s("introduction")){part(tr([Introduzione],[Introduction]),s("introduction"),numbered:true)}
+  if has(s("introduction")){part(tr([Introduzione],[Introduction]),s("introduction"),numbered:true,owned-heading:true)}
   s("body")
   if has(s("conclusion")){part(tr([Conclusioni],[Conclusion]),s("conclusion"),numbered:true)}
   if has(s("appendix")){

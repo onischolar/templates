@@ -1,0 +1,160 @@
+{
+  "id": "university-of-tuebingen-natural-sciences-doctoral-dissertation",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "图宾根大学数学与自然科学博士论文",
+    "en": "University of Tübingen Mathematics and Natural Sciences Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于图宾根大学数学与自然科学学院自然科学博士论文，德语或英语，含专著式和论文集式。OniScholar 社区模板。",
+    "en": "Doctoral dissertations (Dr. rer. nat.) of the Faculty of Science at the University of Tübingen, in German or English, monographic or cumulative. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Faculty of Science doctoral regulations 2015 (current); official title pages for examinations from 1 April 2021; cumulative dissertation recommendations",
+    "url": "https://uni-tuebingen.de/de/14836"
+  },
+  "params": {
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Dissertation form"
+      },
+      "description": "Choose a monograph or a cumulative dissertation approved by the doctoral committee.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "cumulative"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著式",
+          "en": "Monograph"
+        },
+        "cumulative": {
+          "zh": "论文集式",
+          "en": "Cumulative"
+        }
+      },
+      "default": "monograph"
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Arial 12 pt and 1.5 spacing are the basis of the cumulative thesis recommendations.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "1.5"
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Place of birth"
+      },
+      "description": "Enter city of birth; if outside Germany, include country. This is required on the approved printed title page.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "申请年份",
+        "en": "Application year"
+      },
+      "description": "Enter the year of application for admission to the doctoral procedure, e.g. 2026.",
+      "setup": true
+    },
+    "exam_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Oral examination date"
+      },
+      "description": "Enter the confirmed oral qualification date, e.g. 12.12.2026.",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Enter the dean named on the title page approved by the doctoral office.",
+      "setup": false
+    },
+    "reviewer1": {
+      "type": "string",
+      "label": {
+        "zh": "第一评审",
+        "en": "First reviewer"
+      },
+      "description": "Enter the academic title and full name.",
+      "setup": false
+    },
+    "reviewer2": {
+      "type": "string",
+      "label": {
+        "zh": "第二评审",
+        "en": "Second reviewer"
+      },
+      "description": "Enter the academic title and full name.",
+      "setup": false
+    },
+    "reviewer3": {
+      "type": "string",
+      "label": {
+        "zh": "第三评审",
+        "en": "Third reviewer"
+      },
+      "description": "Enter the academic title and name only when applicable.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "summary-other",
+    "publications",
+    "contributions",
+    "body",
+    "discussion",
+    "bibliography",
+    "appendix",
+    "manuscripts"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "contributions"
+    ],
+    "privateParams": [
+      "birthplace",
+      "exam_date",
+      "dean",
+      "reviewer1",
+      "reviewer2",
+      "reviewer3"
+    ]
+  }
+}

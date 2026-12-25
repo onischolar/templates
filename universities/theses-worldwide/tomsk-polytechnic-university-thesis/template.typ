@@ -120,10 +120,18 @@
   show heading.where(level:2):h=>if research{align(center,h)}else{pad(left:12.5mm,h)}
   show heading.where(level:3):h=>if research{align(center,h)}else{pad(left:12.5mm,h)}
   show heading.where(level:4):h=>if research{align(center,h)}else{pad(left:12.5mm,h)}
-  let part(title,body,listed:true)={
+  let part(title,body,listed:true,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   let chapter-num(n)={
     let ch=counter(heading).get().first()
@@ -209,7 +217,7 @@
       part(tr(if research{[Оглавление]}else{[Содержание]},[CONTENTS]),outline(title:none,depth:4,indent:12pt),listed:false)
       pagebreak(weak:true)
     }
-    if has(s("introduction")){part(tr(if research{[Введение]}else{[ВВЕДЕНИЕ]},[INTRODUCTION]),s("introduction"))}
+    if has(s("introduction")){part(tr(if research{[Введение]}else{[ВВЕДЕНИЕ]},[INTRODUCTION]),s("introduction"),owned-heading:true)}
     if not research and has(s("glossary")){part([Определения],s("glossary"))}
     if not research and has(s("abbreviations")){part([Обозначения, сокращения],s("abbreviations"))}
     s("body")

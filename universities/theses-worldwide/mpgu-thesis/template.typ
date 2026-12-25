@@ -112,9 +112,9 @@
   }
   show heading.where(level:2):h=>align(center,h)
   show heading.where(level:3):h=>align(left,h)
-  let part(title,body,listed:true)={
+  let part(title,body,listed:true,owned-root:none)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,upper(title))
+    if owned-root==none{heading(numbering:none,outlined:listed,upper(title))}else{{set heading(numbering:none,outlined:listed);owned-root}}
     body
   }
   set figure(numbering:n=>[#counter(heading).get().first().#n],gap:5pt)
@@ -160,12 +160,15 @@
   }
   if not research and has(s("abbreviations")){part([Обозначения и сокращения],s("abbreviations"))}
   if has(s("abstract")) or has(s("abstract-en")) or has(s("introduction")){
+    let intro-content=if has(s("introduction")){s("introduction")}else{[]}
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-root=intro-nodes.position(it=>it.func()==heading and it.depth==1)
     part([Введение],{
       if has(s("abstract")){s("abstract");parbreak()}
       if has(s("abstract-en")){text(lang:"en",s("abstract-en"));parbreak()}
       if meta.keywords_list.len()>0{[Ключевые слова: #meta.keywords_list.join(", ")];parbreak()}
-      if has(s("introduction")){s("introduction")}
-    })
+      if has(s("introduction")){if intro-root==none{intro-content}else{(intro-nodes.slice(0,intro-root)+intro-nodes.slice(intro-root+1)).join()}}
+    },owned-root:if intro-root!=none{intro-nodes.at(intro-root)})
   }
   if named and has(s("acknowledgements")){s("acknowledgements")}
   s("body")

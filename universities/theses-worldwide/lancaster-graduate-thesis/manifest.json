@@ -1,0 +1,285 @@
+{
+  "id": "lancaster-graduate-thesis",
+  "name": {
+    "zh": "兰卡斯特大学研究学位论文",
+    "en": "Lancaster University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于兰卡斯特大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at Lancaster University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "MARP 2026–27 Postgraduate Research Regulations v1.0, Appendix 2, pp. 30–33; Lancaster accessibility checklist",
+    "url": "https://www.lancaster.ac.uk/media/lancaster-university/content-assets/documents/student-based-services/asq/marp/PGR-Regs.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "acknowledgements",
+    "declaration",
+    "body",
+    "abbreviations",
+    "glossary",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the approved doctoral or research master’s degree.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Master of Arts by Research",
+        "Master of Science by Research",
+        "Master of Laws by Research",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Master of Arts by Research": {
+          "zh": "研究型文学硕士",
+          "en": "Master of Arts by Research"
+        },
+        "Master of Science by Research": {
+          "zh": "研究型理学硕士",
+          "en": "Master of Science by Research"
+        },
+        "Master of Laws by Research": {
+          "zh": "研究型法学硕士",
+          "en": "Master of Laws by Research"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact approved degree if Other."
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Full name of the School, Department or Centre.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Approved subtitle if any."
+    },
+    "volume_number": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "本卷",
+        "en": "Current volume"
+      },
+      "description": "Current volume number if multiple."
+    },
+    "volumes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "总卷",
+        "en": "Total volumes"
+      },
+      "description": "Total number of volumes if multiple."
+    },
+    "qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已有学位",
+        "en": "Qualifications"
+      },
+      "description": "Optional academic qualifications."
+    },
+    "front_numbering": {
+      "type": "string",
+      "default": "arabic",
+      "label": {
+        "zh": "前置页码",
+        "en": "Front numbering"
+      },
+      "description": "Arabic continuous or Roman front matter with Arabic main text.",
+      "setup": true,
+      "options": [
+        "arabic",
+        "roman"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "连续阿拉伯数字",
+          "en": "arabic"
+        },
+        "roman": {
+          "zh": "前置罗马数字",
+          "en": "roman"
+        }
+      }
+    },
+    "word_count": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Actual thesis word count under MARP Appendix 2 exclusions."
+    },
+    "word_limit": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "字数确认",
+        "en": "Word limit"
+      },
+      "description": "Confirm compliance, or that approval to exceed was formally obtained.",
+      "options": [
+        "unset",
+        "within",
+        "approved"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "unset"
+        },
+        "within": {
+          "zh": "未超过",
+          "en": "within"
+        },
+        "approved": {
+          "zh": "获准超限",
+          "en": "approved"
+        }
+      }
+    },
+    "declaration_confirm": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "声明确认",
+        "en": "Declaration"
+      },
+      "description": "Confirm that the thesis is your own and not submitted substantially elsewhere. Use declaration slot for joint or published work.",
+      "options": [
+        "unset",
+        "confirm"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "unset"
+        },
+        "confirm": {
+          "zh": "本人确认",
+          "en": "confirm"
+        }
+      }
+    },
+    "sponsor_logo": {
+      "type": "string",
+      "default": "yes",
+      "label": {
+        "zh": "资助方标志",
+        "en": "Sponsor logo"
+      },
+      "description": "Optional authorised sponsor logo in cover-logo slot, with descriptive alt. No mark supplied.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "yes"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "no"
+        }
+      }
+    },
+    "appendix_order": {
+      "type": "string",
+      "default": "after",
+      "label": {
+        "zh": "附录位置",
+        "en": "Appendix order"
+      },
+      "description": "Default after references; before references where supervisor-approved citation style requires.",
+      "setup": true,
+      "options": [
+        "after",
+        "before"
+      ],
+      "optionLabels": {
+        "after": {
+          "zh": "参考文献后",
+          "en": "after"
+        },
+        "before": {
+          "zh": "参考文献前",
+          "en": "before"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateParams": [
+      "qualifications",
+      "declaration_confirm",
+      "word_count",
+      "word_limit"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "id": "yale-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "耶鲁大学哲学博士学位论文",
+    "en": "Yale University Ph.D. Dissertation"
+  },
+  "description": {
+    "zh": "适用于耶鲁大学文理研究生院哲学博士学位论文。OniScholar 社区模板。",
+    "en": "For Yale University Graduate School of Arts and Sciences Ph.D. dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Yale University Registrar Dissertation Formatting Guide, fall 2026 online revision; August–September 2026 official examples",
+    "url": "https://registrar.yale.edu/student-records/dissertations/dissertation-submission/dissertation-formatting-guide"
+  },
+  "slotOrder": [
+    "other-title-statement",
+    "abstract",
+    "abstract-other",
+    "lay-summary",
+    "acknowledgements",
+    "dedication",
+    "preface",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "adviser": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Dissertation adviser"
+      },
+      "description": "Enter your dissertation adviser’s name exactly as it should appear.",
+      "default": "",
+      "setup": true
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the chair only when different from the dissertation adviser.",
+      "default": "",
+      "setup": true
+    },
+    "conferral_month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Conferral month"
+      },
+      "description": "Use the scheduled conferral month, not the submission month.",
+      "default": "May",
+      "setup": true,
+      "options": [
+        "May",
+        "September",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "五月",
+          "en": "May"
+        },
+        "September": {
+          "zh": "九月",
+          "en": "September"
+        },
+        "December": {
+          "zh": "十二月",
+          "en": "December"
+        }
+      }
+    },
+    "conferral_year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "description": "Enter the four-digit PhD conferral year, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Use one consistent typeface throughout; the official examples use sans serif.",
+      "default": "sans",
+      "options": [
+        "sans",
+        "serif"
+      ],
+      "optionLabels": {
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        },
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        }
+      }
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "Choose one size between 10 and 12 points for all text, including folios.",
+      "default": "12",
+      "setup": true,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure and table numbering"
+      },
+      "description": "Use consecutive numbers or numbering by chapter, as allowed by Yale.",
+      "default": "continuous",
+      "options": [
+        "continuous",
+        "chapter"
+      ],
+      "optionLabels": {
+        "continuous": {
+          "zh": "全文连续",
+          "en": "Continuous"
+        },
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        }
+      }
+    },
+    "title_other": {
+      "type": "string",
+      "label": {
+        "zh": "第二语言题名",
+        "en": "Other-language title"
+      },
+      "description": "For approved non-English dissertations only: enter the other-language title; supply a translated title statement in its optional slot.",
+      "default": ""
+    }
+  }
+}

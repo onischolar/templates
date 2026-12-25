@@ -49,7 +49,7 @@
   let panel=if roster.len()>0{row(roster.map(upper).map(x=>[#x]).join(linebreak()))}else{[]}
   let h(c)=measure(c,width:432pt).height
   v(82pt);title-line
-  if who!=""{v(calc.max(34pt,96.6pt - h(title-line)));row([by]);v(15.6pt);row(upper(who))}
+  if who not in (none, ""){v(calc.max(34pt,96.6pt - h(title-line)));row([by]);v(15.6pt);row(upper(who))}
   if roster.len()>0{v(calc.max(12pt,27.2pt));panel}
   v(1fr)
   intro;v(15.6pt);stmt;v(15.6pt);row([BIRMINGHAM, ALABAMA]);v(15.6pt);row(date);v(18pt)
@@ -60,7 +60,7 @@
  }
  set page(footer:folio("i"),footer-descent:10pt)
  row(upper(title))
- if who!=""{v(15.6pt);row(who)}
+ if who not in (none, ""){v(15.6pt);row(who)}
  if g("program")!=""{v(15.6pt);row(g("program"))}
  h1([ABSTRACT]);s("abstract")
  let keys=g("keywords_list",d:())

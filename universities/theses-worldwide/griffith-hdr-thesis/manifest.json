@@ -1,0 +1,192 @@
+{
+  "id": "griffith-hdr-thesis",
+  "name": {
+    "zh": "格里菲斯大学研究学位论文",
+    "en": "Griffith University Higher Degree by Research Thesis"
+  },
+  "description": {
+    "zh": "适用于格里菲斯大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Higher degree by research master’s and doctoral theses at Griffith University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Higher Degree by Research Examination Procedure, April 2026 (2026/0000515), section 3.2.1; official 2021 sample title page and contents examples",
+    "url": "https://sharepointpubstor.blob.core.windows.net/policylibrary-prod/Higher%20Degree%20by%20Research%20Examination%20Procedure.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "originality-addendum",
+    "publication-contributions",
+    "preface",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your enrolled research degree; for a named professional doctorate fill Degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Professional doctorate"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Professional doctorate": {
+          "zh": "专业博士",
+          "en": "Professional doctorate"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact registered professional doctorate name."
+    },
+    "qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学历",
+        "en": "Qualifications"
+      },
+      "description": "Your prior academic qualifications, e.g. BA, MA.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学系",
+        "en": "School"
+      },
+      "description": "Full name of the academic element or school.",
+      "setup": true
+    },
+    "group": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学部",
+        "en": "Academic group"
+      },
+      "description": "Name of the Griffith Group, e.g. Griffith Business School.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Month and year of actual thesis submission, e.g. December 2026.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "sans",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Choose the family appropriate to your discipline.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "logo": {
+      "type": "string",
+      "default": "include",
+      "label": {
+        "zh": "封面标志",
+        "en": "Cover logo"
+      },
+      "description": "Optional authorised Griffith image in cover-logo; no logo is bundled.",
+      "options": [
+        "include",
+        "omit"
+      ],
+      "optionLabels": {
+        "include": {
+          "zh": "显示自供标志",
+          "en": "Show supplied logo"
+        },
+        "omit": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    },
+    "signature_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Date of your actual signed originality statement; sign the printed line yourself."
+    }
+  }
+}

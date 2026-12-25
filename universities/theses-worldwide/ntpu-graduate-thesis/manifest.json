@@ -1,0 +1,247 @@
+{
+  "id": "ntpu-graduate-thesis",
+  "name": {
+    "zh": "國立臺北大學碩博士學位論文",
+    "en": "National Taipei University Graduate Thesis"
+  },
+  "description": {
+    "zh": "適用於國立臺北大學碩士、碩士在職專班及博士學位論文通用格式。OniScholar 社群範本",
+    "en": "For National Taipei University master’s, executive master’s and doctoral theses in the general university format. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國立臺北大學圖書館研究生論文建檔暨繳交說明（115.08.01起適用）及校級封面、提要、著作權聲明表單",
+    "url": "https://cloud.ncl.edu.tw/ntpu/download.php"
+  },
+  "slotOrder": [
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "body",
+    "bibliography",
+    "appendix",
+    "copyright",
+    "watermark"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位類型",
+        "en": "Degree"
+      },
+      "description": "選擇碩士、在職碩士或博士。",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "professional",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master"
+        },
+        "professional": {
+          "zh": "在職碩士",
+          "en": "Executive master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "正式系所名稱。",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "正式姓名。",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "畢業年月日",
+        "en": "Graduation date"
+      },
+      "description": "封面日期，如中華民國115年7月1日。",
+      "setup": true,
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題目",
+        "en": "English title"
+      },
+      "description": "填寫核定的英文題目。",
+      "setup": true,
+      "default": ""
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題目",
+        "en": "Chinese title"
+      },
+      "description": "英文稿填寫論文中文題目。",
+      "setup": false,
+      "default": ""
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "學年度",
+        "en": "Academic year"
+      },
+      "description": "如115。",
+      "setup": true,
+      "default": ""
+    },
+    "semester": {
+      "type": "string",
+      "label": {
+        "zh": "學期",
+        "en": "Semester"
+      },
+      "description": "填1或2。",
+      "setup": true,
+      "default": ""
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "學號",
+        "en": "Student ID"
+      },
+      "description": "學號。",
+      "setup": true,
+      "default": ""
+    },
+    "group_name": {
+      "type": "string",
+      "label": {
+        "zh": "組別",
+        "en": "Group"
+      },
+      "description": "系所組別，無則留空。",
+      "setup": false,
+      "default": ""
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English name"
+      },
+      "description": "姓、名依核定格式。",
+      "setup": false,
+      "default": ""
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文指導教授",
+        "en": "Advisor in English"
+      },
+      "description": "指導教授英文姓名。",
+      "setup": false,
+      "default": ""
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系所",
+        "en": "Department in English"
+      },
+      "description": "正式英文系所名稱。",
+      "setup": false,
+      "default": ""
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文研究方向",
+        "en": "Major in English"
+      },
+      "description": "不超過十個英文單字。",
+      "setup": false,
+      "default": ""
+    },
+    "degree_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文學位",
+        "en": "Degree in English"
+      },
+      "description": "正式完整英譯，例如 Master of Arts。",
+      "setup": false,
+      "default": ""
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文年月",
+        "en": "Month and year"
+      },
+      "description": "如 July 2027。",
+      "setup": false,
+      "default": ""
+    },
+    "main_font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字體",
+        "en": "Body font"
+      },
+      "description": "按所在系所要求選標楷或明體。",
+      "setup": true,
+      "default": "serif",
+      "options": [
+        "kai",
+        "serif"
+      ],
+      "optionLabels": {
+        "kai": {
+          "zh": "標楷體",
+          "en": "Kai"
+        },
+        "serif": {
+          "zh": "明體",
+          "en": "Serif"
+        }
+      }
+    },
+    "duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "章節單數頁",
+        "en": "Chapters on odd pages"
+      },
+      "description": "所在系所要求章、書目、附錄由單數頁開始時啟用。",
+      "default": true,
+      "setup": false
+    }
+  }
+}

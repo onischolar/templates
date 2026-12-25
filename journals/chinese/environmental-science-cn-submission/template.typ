@@ -149,8 +149,12 @@
   v(7pt)
   slots.body
   if "conclusion" in slots {
-    heading(level: 1)[结论]
-    slots.conclusion
+    {
+    let section-content = slots.conclusion
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading(level: 1)[结论] }; section-content
+  }
   }
   if named and "acknowledgements" in slots {
     heading(numbering: none)[致谢]

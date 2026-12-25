@@ -1,0 +1,151 @@
+{
+  "id": "durham-graduate-thesis",
+  "name": {
+    "zh": "杜伦大学研究学位论文",
+    "en": "Durham University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于杜伦大学普通英语研究型硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "English-language research master’s and doctoral theses at Durham University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Durham University, Rules for the Form of Compositions and the Submission of Work for Higher Degrees (2026–2027), §§5, 10",
+    "url": "https://www.durham.ac.uk/media/durham-university/governance/programme-regulations/postgraduate/rulesworkhd.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "declaration",
+    "copyright",
+    "acknowledgements",
+    "dedication",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Letters",
+        "Doctor of Education",
+        "Doctor of Business Administration",
+        "Doctor of Medicine",
+        "other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Letters": {
+          "zh": "文学研究硕士",
+          "en": "Master of Letters"
+        },
+        "Doctor of Education": {
+          "zh": "教育学博士",
+          "en": "Doctor of Education"
+        },
+        "Doctor of Business Administration": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      }
+    },
+    "degree_other": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Full official degree title when Other is selected."
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department or school, e.g. Department of Education.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Submission month and year.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "2倍",
+          "en": "Double"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "declaration",
+      "copyright",
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

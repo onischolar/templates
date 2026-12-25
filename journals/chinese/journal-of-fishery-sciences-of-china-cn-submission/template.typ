@@ -60,10 +60,11 @@
   set page(paper:"a4",margin:(x:90pt,y:72pt),header:none,footer:none)
   set text(font:zh-serif,lang:"zh",size:point,top-edge:point,bottom-edge:0pt)
   set par(first-line-indent:(amount:2em,all:true),leading:gap,spacing:gap,justify:true)
-  set heading(numbering:(..nums)=>context{
+  let body-nodes=slots.body.at("children",default:(slots.body,))
+  let first-heading=body-nodes.find(x=>x.func()==heading and x.at("depth",default:1)==1)
+  let intro=first-heading!=none and first-heading.body in ([前言],[引言])
+  set heading(numbering:(..nums)=>{
     let seq=nums.pos()
-    let first=query(heading.where(level:1)).at(0,default:none)
-    let intro=first!=none and first.body in ([前言],[引言])
     if not (intro and seq.first()==1){
       numbering("1.1",seq.first() - if intro{1}else{0},..seq.slice(1))
     }

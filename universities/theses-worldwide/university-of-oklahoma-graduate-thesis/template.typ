@@ -51,7 +51,7 @@
   (if phd {146.5pt}else{160.7pt},span(lines(([A #noun],[SUBMITTED TO THE GRADUATE FACULTY])),step:28.5pt)),
   (24.25pt,span(lines(([in partial fulfillment of the requirements for the],[Degree of])),step:31.8pt)),
   (13pt,span(upper(degree))),
-  (if phd {108pt}else{82pt},span(lines((if author!="" {[By #author]}else{[]},[Norman, Oklahoma],year)),step:24pt))))
+  (if phd {108pt}else{82pt},span(lines((if author not in (none, "") {[By #author]}else{[]},[Norman, Oklahoma],year)),step:24pt))))
  flip()
  let names-line=if chair!="" {([#chair, Chair],..committee)}else{committee}
  let people=if names-line.len()==0 {[]}else{align(right,block(width:55%,above:0pt,below:0pt,span(lines(names-line),step:29pt,a:right)))}
@@ -61,7 +61,7 @@
   (if names-line.len()>0 {97.4pt}else{0pt},block(width:100%,above:0pt,below:0pt,people))))
  flip()
  v(1fr)
- span(lines((if author!="" {[©Copyright by #author #year]}else{[©Copyright #year]},[All Rights Reserved.])),step:14pt)
+ span(lines((if author not in (none, "") {[©Copyright by #author #year]}else{[©Copyright #year]},[All Rights Reserved.])),step:14pt)
  let front-head(c,listed:true)=heading(c,level:1,numbering:none,outlined:listed,bookmarked:true)
  let folio(style)=context align(center,box(counter(page).display(style)))
  set page(numbering:"i",footer:folio("i"),footer-descent:21pt)

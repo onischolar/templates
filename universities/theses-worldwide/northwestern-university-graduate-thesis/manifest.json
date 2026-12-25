@@ -1,0 +1,142 @@
+{
+  "id": "northwestern-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "西北大学研究生学位论文",
+    "en": "Northwestern University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于西北大学博士论文及采用TGS通用博士格式的硕士论文。OniScholar 社区模板。",
+    "en": "For Northwestern University PhD dissertations and master’s theses that follow the TGS dissertation format. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Northwestern University TGS Dissertation Formatting Requirements, 2024 official sample PDF/Word, CS MS Manual 2025–26",
+    "url": "https://www.tgs.northwestern.edu/academic-policies-procedures/dissertation-publication/dissertation-formatting-requirements.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "glossary",
+    "dedication",
+    "introduction",
+    "body",
+    "plates",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select doctoral or a master’s thesis in a program using the TGS dissertation format.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree name, e.g. Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Enter the official TGS academic program name.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Conferral month"
+      },
+      "description": "Use the month of official conferral, not defense: March, June, September, or December.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "description": "Enter the year the degree is officially conferred.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Optional if you choose to register copyright in the manuscript.",
+      "default": "off",
+      "setup": false,
+      "options": [
+        "off",
+        "on"
+      ],
+      "optionLabels": {
+        "off": {
+          "zh": "省略",
+          "en": "Omit"
+        },
+        "on": {
+          "zh": "显示",
+          "en": "Include"
+        }
+      }
+    },
+    "copyright_note": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright statement"
+      },
+      "description": "Optional rights or license statement; leave blank for All Rights Reserved.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "biography"
+    ]
+  },
+  "requires": "0.18.4"
+}

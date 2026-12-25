@@ -1,0 +1,144 @@
+{
+  "id": "erasmus-university-rotterdam-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "nl-NL",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "鹿特丹伊拉斯姆斯大学博士论文",
+    "en": "Erasmus University Rotterdam Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于鹿特丹伊拉斯姆斯大学博士论文（英语、荷语），支持专著和论文汇编。OniScholar 社区模板。",
+    "en": "Doctoral thesis for Erasmus University Rotterdam, including monographs and article compilations in Dutch or English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Doctoral Regulations 2025, amended June 24 2026; official title page July 2026",
+    "url": "https://www.eur.nl/en/media/2026-10-doctoral-regulationd-uk-sep-2026-def-ndh"
+  },
+  "params": {
+    "translated_title": {
+      "type": "string",
+      "label": {
+        "zh": "译文题名",
+        "en": "Translated title"
+      },
+      "description": "Enter the Dutch title for English dissertations, or its English translation for Dutch dissertations.",
+      "setup": true
+    },
+    "translated_subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "译文副标题",
+        "en": "Translated subtitle"
+      },
+      "description": "Enter the translation, when the dissertation has a subtitle.",
+      "setup": false
+    },
+    "rector": {
+      "type": "string",
+      "label": {
+        "zh": "校长",
+        "en": "Rector magnificus"
+      },
+      "description": "Use the rector’s current official name and titles, as approved by the Beadle.",
+      "setup": true
+    },
+    "defence": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间",
+        "en": "Defence date and time"
+      },
+      "description": "Enter weekday, date and time, e.g., Friday 5 June 2026 at 13.00 hrs.",
+      "setup": true
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Place of birth"
+      },
+      "description": "Enter city and country in manuscript language; e.g., Rotterdam, the Netherlands.",
+      "setup": true
+    },
+    "promotor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Promotor"
+      },
+      "description": "List the approved names with titles, without affiliations; separate multiple names by semicolons.",
+      "setup": true
+    },
+    "copromotor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-promotor"
+      },
+      "description": "List approved names and titles, no affiliations; separate with semicolons.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Assessment committee"
+      },
+      "description": "List approved names and titles, no affiliations; separate with semicolons.",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权说明",
+        "en": "Copyright notice"
+      },
+      "description": "Enter the exact statement approved for this publication, if needed.",
+      "setup": false
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Choose A4 for the official title-page size or book format for print; use authorised logos in the two logo slots.",
+      "setup": true,
+      "default": "a4",
+      "options": [
+        "a4",
+        "book"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        },
+        "book": {
+          "zh": "165×240毫米",
+          "en": "165 × 240 mm"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "university-logo",
+    "erasmus-mark",
+    "copyright",
+    "dedication",
+    "preface",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "summary-en",
+    "summary-nl",
+    "index",
+    "vita",
+    "portfolio",
+    "acknowledgements"
+  ]
+}

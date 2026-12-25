@@ -1,0 +1,65 @@
+{
+  "id": "cihr-project-grant-research-proposal",
+  "class": "article",
+  "category": "report",
+  "lang": "en-CA",
+  "name": {
+    "zh": "加拿大 CIHR 项目基金研究提案",
+    "en": "CIHR Project Grant Research Proposal"
+  },
+  "description": {
+    "zh": "适用于加拿大卫生研究院 Project Grant 的英法文研究提案和项目参考文献附件。",
+    "en": "For English and French CIHR Project Grant research proposals and project-reference attachments."
+  },
+  "reference": {
+    "label": "CIHR Project Grant application instructions and PDF attachment requirements, 30 June 2026",
+    "url": "https://cihr-irsc.gc.ca/e/49560.html"
+  },
+  "citationStyle": "american-medical-association-no-url",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "attachment": {
+      "type": "string",
+      "label": {
+        "zh": "附件",
+        "en": "Attachment"
+      },
+      "description": "Research proposal: 10 pages in English, 12 in French. Project references are a separate PDF; choose the appropriate output.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "proposal",
+        "references"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "完整预览",
+          "en": "Complete draft"
+        },
+        "proposal": {
+          "zh": "研究提案",
+          "en": "Research proposal"
+        },
+        "references": {
+          "zh": "项目参考文献",
+          "en": "Project references"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

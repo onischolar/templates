@@ -108,12 +108,23 @@
     if q.attribution!=none{align(right,q.attribution)}
   })
   show footnote.entry:set text(size:9pt)
-  if "introduction" in slots{heading[绪论];slots.introduction;pagebreak(weak:true)}
+  if "introduction" in slots{let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if not intro-titled{heading[绪论]};slots.introduction;pagebreak(weak:true)}
   {
     show heading.where(level:1): q=>{if q.numbering!=none{pagebreak(weak:true)};q}
     slots.body
   }
-  if "conclusion" in slots{pagebreak(weak:true);sec([结论]);slots.conclusion}
+  if "conclusion" in slots{let section-content=slots.conclusion
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      pagebreak(weak:true);
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:true);it}}else{it}
+      }
+    } else { pagebreak(weak:true);sec([结论]);slots.conclusion }}
   if slots.bibliography not in (none,[]){
     pagebreak(weak:true)
     show heading: h=>cen(h.body,s:14pt,b:14pt)

@@ -54,7 +54,7 @@
         ..if named and (g("laboratory")!="" or g("supervisor")!="") {
           (j([(指　導：]),j([#g("laboratory") #g("supervisor") )]))
         } else {()},
-        ..if named and author!="" {(j([氏　名：]),author)} else {()},
+        ..if named and author not in (none, "") {(j([氏　名：]),author)} else {()},
       )))
     }
     if g("submission_date")!="" {v(18pt);centered(j([（#g("submission_date")　提出）]))}
@@ -86,7 +86,7 @@
       block(width:100%,meta.title)
       if g("translated_title")!="" {block(width:100%,other([(#g("translated_title"))]))}
       v(18.25pt)
-      if named and (g("laboratory")!="" or author!=""){
+      if named and (g("laboratory")!="" or author not in (none, "")){
         align(center,[#j(g("laboratory")) #h(2em) #author])
         v(18.25pt)
       }

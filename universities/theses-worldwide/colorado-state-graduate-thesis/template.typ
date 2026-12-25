@@ -86,7 +86,7 @@
  }
  flip()
  v(266pt,weak:false)
- ctl([Copyright #if not blind and author!="" {[by #author ]}#year])
+ ctl([Copyright #if not blind and author not in (none, "") {[by #author ]}#year])
  v(12.9pt,weak:false)
  ctl([All Rights Reserved])
  set page(numbering:"i",footer:auto,footer-descent:24pt)

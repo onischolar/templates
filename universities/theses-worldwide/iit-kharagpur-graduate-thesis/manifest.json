@@ -1,0 +1,248 @@
+{
+  "id": "iit-kharagpur-graduate-thesis",
+  "name": {
+    "zh": "印度理工学院克勒格布尔分校学位论文",
+    "en": "Indian Institute of Technology Kharagpur Thesis"
+  },
+  "description": {
+    "zh": "适用于印度理工学院克勒格布尔分校博士及电气工程系研究型硕士、工学硕士论文。OniScholar 社区模板。",
+    "en": "For IIT Kharagpur doctoral theses and MS by Research and M.Tech. theses in Electrical Engineering. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "IIT Kharagpur EE official thesis resources; MS/MTech 2014; doctoral Appendix XVI",
+    "url": "https://ee.iitkgp.ac.in/information"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "PhD author–date; EE MS/M.Tech. select IEEE in manuscript citation settings.",
+      "default": "phd",
+      "options": [
+        "phd",
+        "ms",
+        "mtech"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        },
+        "ms": {
+          "zh": "研究型硕士",
+          "en": "Master of Science (by Research)"
+        },
+        "mtech": {
+          "zh": "工学硕士",
+          "en": "Master of Technology"
+        }
+      },
+      "setup": true
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper"
+      },
+      "description": "Official guide uses US Letter; actual institutional thesis examples use A4.",
+      "default": "us-letter",
+      "options": [
+        "us-letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "us-letter": {
+          "zh": "Letter",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "setup": true
+    },
+    "printing": {
+      "type": "string",
+      "label": {
+        "zh": "单双面",
+        "en": "Printing"
+      },
+      "description": "Single for final library copy; double for bound initial review.",
+      "default": "single",
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single-sided"
+        },
+        "double": {
+          "zh": "双面",
+          "en": "Double-sided"
+        }
+      },
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the official allowed line interval.",
+      "default": "18",
+      "options": [
+        "18",
+        "24"
+      ],
+      "optionLabels": {
+        "18": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "24": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department or school.",
+      "setup": true
+    },
+    "specialization": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialization"
+      },
+      "description": "Optional MS/M.Tech. specialization."
+    },
+    "roll_no": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Roll number"
+      },
+      "description": "Candidate roll number.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor(s)"
+      },
+      "description": "Names and titles of your supervisor(s).",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Month and year of submission.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Year of the award for the copyright notice."
+    },
+    "signed_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Date"
+      },
+      "description": "Date of signing the declaration/certificate."
+    },
+    "place": {
+      "type": "string",
+      "label": {
+        "zh": "地点",
+        "en": "Place"
+      },
+      "description": "Place of signing."
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Emblem"
+      },
+      "description": "Provide authorized IIT Kharagpur emblem in emblem slot with alt text.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show supplied emblem"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "emblem",
+    "approval",
+    "certificate",
+    "declaration",
+    "biography",
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "abbreviations",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications"
+  ],
+  "review": {
+    "privateFields": [
+      "roll_no",
+      "supervisor",
+      "signed_date",
+      "place"
+    ],
+    "privateSlots": [
+      "emblem",
+      "approval",
+      "certificate",
+      "declaration",
+      "biography",
+      "dedication",
+      "acknowledgements",
+      "publications"
+    ]
+  }
+}

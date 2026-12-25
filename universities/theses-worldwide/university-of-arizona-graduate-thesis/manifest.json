@@ -1,0 +1,219 @@
+{
+  "id": "university-of-arizona-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "亚利桑那大学硕博学位论文",
+    "en": "University of Arizona Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于亚利桑那大学研究生院硕士学位论文与哲学博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Arizona Graduate College master’s theses and Ph.D. dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Arizona Graduate College, Dissertation Formatting Guide updated April 17, 2024, Thesis Formatting Guide revised March 20, 2024, and current official sample pages",
+    "url": "https://grad.arizona.edu/degree-services/dissertations-theses/dissertation-and-thesis-formatting-guides"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "land-acknowledgement",
+    "labor-acknowledgement",
+    "dedication",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "abstract",
+    "abstract-en",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select master’s thesis or Ph.D. dissertation.",
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Ph.D. dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter official full degree name, e.g. Doctor of Philosophy or Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系或学院",
+        "en": "Department or college"
+      },
+      "description": "Enter official department or college name, including Department of or College of.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "If the major differs from the department, enter the major name.",
+      "default": ""
+    },
+    "subplan": {
+      "type": "string",
+      "label": {
+        "zh": "方向",
+        "en": "Subplan"
+      },
+      "description": "Enter the official subplan, if listed for your doctoral degree.",
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "description": "Enter graduation year, also used in the title-page copyright notice.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the chair’s full name. For final submission use the Graduate College’s signed approval page.",
+      "default": "",
+      "setup": true
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席",
+        "en": "Co-chair"
+      },
+      "description": "Enter the full name of the other chair if you have co-chairs.",
+      "default": ""
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "List each additional member by full name; separate with semicolons. Use actual signed approval page for the final submission.",
+      "default": "",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the defense date, e.g. May 15, 2027. Signatures are not generated.",
+      "default": "",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose double or 1.5 spacing consistently; department or committee may choose.",
+      "default": "double",
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5 倍",
+          "en": "1.5 spacing"
+        }
+      }
+    },
+    "document_form": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Document form"
+      },
+      "description": "Select conventional thesis/dissertation or committee-approved manuscript/article-based format.",
+      "default": "traditional",
+      "options": [
+        "traditional",
+        "article"
+      ],
+      "optionLabels": {
+        "traditional": {
+          "zh": "传统论文",
+          "en": "Traditional"
+        },
+        "article": {
+          "zh": "论文集形式",
+          "en": "Manuscript/article-based"
+        }
+      }
+    },
+    "chapter_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "章号",
+        "en": "Chapter numbering"
+      },
+      "description": "Choose numbered or unnumbered main sections as appropriate to your discipline.",
+      "default": "numbered",
+      "options": [
+        "numbered",
+        "plain"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "plain": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      }
+    }
+  }
+}

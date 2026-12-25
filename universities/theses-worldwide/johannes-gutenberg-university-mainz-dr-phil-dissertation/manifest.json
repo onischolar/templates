@@ -1,0 +1,272 @@
+{
+  "id": "johannes-gutenberg-university-mainz-dr-phil-dissertation",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "美因茨约翰内斯·古腾堡大学哲学博士论文",
+    "en": "Johannes Gutenberg University Mainz Dr. phil. Dissertation"
+  },
+  "description": {
+    "zh": "适用于美因茨约翰内斯·古腾堡大学共同Dr. phil.条例下各学院的德语或英语博士论文。OniScholar 社区模板。",
+    "en": "Doctoral dissertations (Dr. phil.) under the joint doctoral regulations at Johannes Gutenberg University Mainz, in German or English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Joint Dr. phil. Doctoral Regulations amended 23 September 2025, and December 2026 official cover and reverse example",
+    "url": "https://www.sozialwissenschaften.uni-mainz.de/wp-content/uploads/sites/77/2025/12/PromO_02_05_06_07_09_10_HfM_KHM_aktuell-1.pdf"
+  },
+  "params": {
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Select the faculty covered by the joint Dr. phil. regulations; FB09 Geography and FB10 Anthropology only.",
+      "setup": true,
+      "options": [
+        "fb02",
+        "fb05",
+        "fb06",
+        "fb07",
+        "fb09",
+        "fb10",
+        "theology",
+        "music",
+        "art"
+      ],
+      "optionLabels": {
+        "fb02": {
+          "zh": "社会科学传媒体育",
+          "en": "FB02 Social Sciences, Media and Sport"
+        },
+        "fb05": {
+          "zh": "哲学与语言学",
+          "en": "FB05 Philosophy and Philology"
+        },
+        "fb06": {
+          "zh": "翻译语言文化",
+          "en": "FB06 Translation, Language and Culture"
+        },
+        "fb07": {
+          "zh": "历史文化",
+          "en": "FB07 History and Cultural Studies"
+        },
+        "fb09": {
+          "zh": "地理学",
+          "en": "FB09 Geography"
+        },
+        "fb10": {
+          "zh": "人类学",
+          "en": "FB10 Anthropology"
+        },
+        "theology": {
+          "zh": "天主教神学",
+          "en": "Catholic Theology"
+        },
+        "music": {
+          "zh": "音乐学院",
+          "en": "Mainz School of Music"
+        },
+        "art": {
+          "zh": "艺术学院",
+          "en": "Mainz Academy of Fine Arts"
+        }
+      },
+      "default": "fb02"
+    },
+    "degree_word": {
+      "type": "string",
+      "label": {
+        "zh": "学位称谓",
+        "en": "Degree wording"
+      },
+      "description": "Choose the German article used on the official cover.",
+      "setup": true,
+      "options": [
+        "eines",
+        "einer"
+      ],
+      "optionLabels": {
+        "eines": {
+          "zh": "eines",
+          "en": "eines"
+        },
+        "einer": {
+          "zh": "einer",
+          "en": "einer"
+        }
+      },
+      "default": "eines"
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Manuscript stage"
+      },
+      "description": "Submission omits examination date; publisher or journal publication adds D77 as required by §23.",
+      "setup": true,
+      "options": [
+        "submission",
+        "online",
+        "press"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "送审稿",
+          "en": "Submission"
+        },
+        "online": {
+          "zh": "电子归档稿",
+          "en": "Electronic deposit"
+        },
+        "press": {
+          "zh": "出版社或期刊",
+          "en": "Publisher or journal"
+        }
+      },
+      "default": "submission"
+    },
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Thesis form"
+      },
+      "description": "Choose cumulative only if the requirements of the subject-specific annex are met.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "cumulative"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著式",
+          "en": "Monograph"
+        },
+        "cumulative": {
+          "zh": "论文集式",
+          "en": "Cumulative"
+        }
+      },
+      "default": "monograph"
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "The joint regulations do not prescribe body line spacing. Choose a suitable format.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "1.5"
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Place of birth"
+      },
+      "description": "Enter place of birth as required on the official title page.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year on the official title page.",
+      "setup": true
+    },
+    "place": {
+      "type": "string",
+      "label": {
+        "zh": "出版地点",
+        "en": "Place"
+      },
+      "description": "Enter place of publication or printing if different from Mainz.",
+      "setup": false
+    },
+    "reviewer1": {
+      "type": "string",
+      "label": {
+        "zh": "第一评审",
+        "en": "First reviewer"
+      },
+      "description": "Enter the full approved reviewer name and academic title.",
+      "setup": false
+    },
+    "reviewer2": {
+      "type": "string",
+      "label": {
+        "zh": "第二评审",
+        "en": "Second reviewer"
+      },
+      "description": "Enter the full approved co-reviewer name and academic title.",
+      "setup": false
+    },
+    "oral_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Colloquium date"
+      },
+      "description": "Enter the date with month in words after the colloquium, e.g. 22. Dezember 2026.",
+      "setup": false
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "许可声明",
+        "en": "Reuse statement"
+      },
+      "description": "For electronic publication, enter the reuse permission selected in the library upload process.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "summary-other",
+    "acknowledgements",
+    "abbreviations",
+    "publications",
+    "body",
+    "contributions",
+    "bibliography",
+    "appendix",
+    "ai-use",
+    "vita"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "contributions",
+      "vita"
+    ],
+    "privateParams": [
+      "birthplace",
+      "reviewer1",
+      "reviewer2",
+      "oral_date",
+      "license"
+    ]
+  }
+}

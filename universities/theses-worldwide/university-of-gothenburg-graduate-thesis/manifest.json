@@ -1,0 +1,262 @@
+{
+  "id": "university-of-gothenburg-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "sv",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "哥德堡大学教育科学博士论文",
+    "en": "University of Gothenburg Educational Sciences Dissertation (Acta)"
+  },
+  "description": {
+    "zh": "适用于哥德堡大学 Acta 教育科学丛书博士论文，含瑞典语和英语的专著、论文集式内册及独立摘要附页。OniScholar 社区模板。",
+    "en": "Doctoral dissertation interiors in the Gothenburg Studies in Educational Sciences series (Acta), in Swedish or English, with monograph, compilation and separate abstract output. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Rules for Doctoral Education GU 2026/1757; Gupea October 2026; 2026 Gothenburg Studies in Educational Sciences 519–520",
+    "url": "https://www.gu.se/sites/default/files/2026-12/GU4969-492250492-401_0.pdf"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Output"
+      },
+      "description": "Choose the complete interior or separate abstract PDF for e-publishing (spikblad).",
+      "setup": true,
+      "options": [
+        "interior",
+        "abstract"
+      ],
+      "optionLabels": {
+        "interior": {
+          "zh": "正文内册",
+          "en": "Thesis interior"
+        },
+        "abstract": {
+          "zh": "摘要附页",
+          "en": "Separate abstract"
+        }
+      },
+      "default": "interior"
+    },
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Thesis form"
+      },
+      "description": "Compilation e-publishing includes the thesis frame only; supply study list without reproducing published articles.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "compilation"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著式",
+          "en": "Monograph"
+        },
+        "compilation": {
+          "zh": "论文集式",
+          "en": "Compilation"
+        }
+      },
+      "default": "monograph"
+    },
+    "chapter_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "章编号",
+        "en": "Chapter numbering"
+      },
+      "description": "Automatic follows the observed Swedish unnumbered and English numbered source examples; choose explicitly if preferred.",
+      "setup": true,
+      "options": [
+        "auto",
+        "numbered",
+        "none"
+      ],
+      "optionLabels": {
+        "auto": {
+          "zh": "按语种",
+          "en": "Automatic"
+        },
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "none": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "auto"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle, if applicable.",
+      "setup": true
+    },
+    "series_no": {
+      "type": "string",
+      "label": {
+        "zh": "丛书号",
+        "en": "Series number"
+      },
+      "description": "Enter the assigned Gothenburg Studies in Educational Sciences number, if received.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学系",
+        "en": "Department"
+      },
+      "description": "Enter your official department or field of study.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the publication year, e.g. 2026.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title for a Swedish-language thesis.",
+      "setup": false
+    },
+    "isbn_print": {
+      "type": "string",
+      "label": {
+        "zh": "印刷ISBN",
+        "en": "Print ISBN"
+      },
+      "description": "Enter the print ISBN assigned by the publisher.",
+      "setup": false
+    },
+    "isbn_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "电子ISBN",
+        "en": "PDF ISBN"
+      },
+      "description": "Enter the separate electronic ISBN, when assigned.",
+      "setup": false
+    },
+    "issn": {
+      "type": "string",
+      "label": {
+        "zh": "丛书ISSN",
+        "en": "Series ISSN"
+      },
+      "description": "Enter additional assigned ISSN, if applicable; the series ISSN 0436-1121 is already shown.",
+      "setup": false
+    },
+    "editors": {
+      "type": "string",
+      "label": {
+        "zh": "丛书编者",
+        "en": "Series editors"
+      },
+      "description": "Enter the names of the series editors as supplied by Acta.",
+      "setup": false
+    },
+    "repository": {
+      "type": "string",
+      "label": {
+        "zh": "存档网址",
+        "en": "Repository URL"
+      },
+      "description": "Enter the persistent official Gupea handle URL after assignment.",
+      "setup": false
+    },
+    "printing": {
+      "type": "string",
+      "label": {
+        "zh": "印刷者",
+        "en": "Printing firm"
+      },
+      "description": "Enter the print provider, place and year when known.",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题名",
+        "en": "Running title"
+      },
+      "description": "Enter a short form of the title for running page headers.",
+      "setup": false
+    },
+    "defence": {
+      "type": "string",
+      "label": {
+        "zh": "答辩信息",
+        "en": "Public defence"
+      },
+      "description": "For the separate spikblad/abstract, enter the official time and place in Swedish.",
+      "setup": false
+    },
+    "title_sv": {
+      "type": "string",
+      "label": {
+        "zh": "瑞典语题名",
+        "en": "Swedish title"
+      },
+      "description": "Enter the Swedish title for the separate Swedish abstract of an English-language thesis.",
+      "setup": false
+    },
+    "keywords_sv": {
+      "type": "string",
+      "label": {
+        "zh": "瑞语关键词",
+        "en": "Swedish keywords"
+      },
+      "description": "Enter Swedish keywords for the separate Swedish abstract of an English manuscript.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "summary-other",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "studies",
+    "body",
+    "contributions",
+    "bibliography",
+    "appendix",
+    "publication-notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "contributions",
+      "publication-notes"
+    ],
+    "privateParams": [
+      "isbn_print",
+      "isbn_pdf",
+      "repository",
+      "printing",
+      "defence"
+    ]
+  }
+}

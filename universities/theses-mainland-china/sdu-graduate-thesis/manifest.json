@@ -1,0 +1,250 @@
+{
+  "id": "sdu-graduate-thesis",
+  "name": {
+    "zh": "山东大学硕士、博士学位论文",
+    "en": "Shandong University Master’s and Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于山东大学学术及专业硕士、博士学位论文，包括学科交叉及同等学力等类型。OniScholar 社区模板。",
+    "en": "For academic and professional master’s and doctoral theses at Shandong University, including interdisciplinary and equivalent degree routes. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "山东大学学位论文模板2022及研究生院2024版学位论文封面（2026届仍采用）",
+    "url": "https://www.grad.sdu.edu.cn/info/1138/20664.htm"
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "toc-other",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree route"
+      },
+      "default": "master",
+      "setup": true,
+      "options": [
+        "master",
+        "master-professional",
+        "master-interdisciplinary",
+        "master-equivalent",
+        "master-engineering",
+        "doctor",
+        "doctor-professional",
+        "doctor-interdisciplinary",
+        "doctor-equivalent"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "学术硕士",
+          "en": "Academic master"
+        },
+        "master-professional": {
+          "zh": "专业硕士",
+          "en": "Professional master"
+        },
+        "master-interdisciplinary": {
+          "zh": "学科交叉硕士",
+          "en": "Interdisciplinary master"
+        },
+        "master-equivalent": {
+          "zh": "同等学力硕士",
+          "en": "Equivalent master"
+        },
+        "master-engineering": {
+          "zh": "工程培养专项硕士",
+          "en": "Special engineering master"
+        },
+        "doctor": {
+          "zh": "学术博士",
+          "en": "Academic doctoral"
+        },
+        "doctor-professional": {
+          "zh": "专业博士",
+          "en": "Professional doctoral"
+        },
+        "doctor-interdisciplinary": {
+          "zh": "学科交叉博士",
+          "en": "Interdisciplinary doctoral"
+        },
+        "doctor-equivalent": {
+          "zh": "同等学力博士",
+          "en": "Equivalent doctoral"
+        }
+      }
+    },
+    "engineering_type": {
+      "type": "string",
+      "label": {
+        "zh": "工程论文类型",
+        "en": "Engineering report type"
+      },
+      "default": "专题研究类论文",
+      "setup": false,
+      "options": [
+        "专题研究类论文",
+        "方案设计",
+        "案例分析报告",
+        "调研报告",
+        "产品设计（作品创作）"
+      ],
+      "optionLabels": {
+        "专题研究类论文": {
+          "zh": "专题研究类论文",
+          "en": "Thematic research"
+        },
+        "方案设计": {
+          "zh": "方案设计",
+          "en": "Design proposal"
+        },
+        "案例分析报告": {
+          "zh": "案例分析报告",
+          "en": "Case analysis"
+        },
+        "调研报告": {
+          "zh": "调研报告",
+          "en": "Survey report"
+        },
+        "产品设计（作品创作）": {
+          "zh": "产品设计（作品创作）",
+          "en": "Product design"
+        }
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "论文体例",
+        "en": "Thesis style"
+      },
+      "default": "science",
+      "setup": true,
+      "options": [
+        "science",
+        "humanities",
+        "english"
+      ],
+      "optionLabels": {
+        "science": {
+          "zh": "理工医",
+          "en": "Science"
+        },
+        "humanities": {
+          "zh": "人文社科",
+          "en": "Humanities"
+        },
+        "english": {
+          "zh": "英文论文",
+          "en": "English"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "School"
+      },
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Major"
+      },
+      "default": "",
+      "setup": true
+    },
+    "training": {
+      "type": "string",
+      "label": {
+        "zh": "培养方式",
+        "en": "Mode of study"
+      },
+      "default": "",
+      "setup": true,
+      "description": "填写全日制或非全日制。"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "default": "",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "合作导师",
+        "en": "Co-supervisor"
+      },
+      "default": "",
+      "setup": false
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "分类号",
+        "en": "Classification"
+      },
+      "default": "",
+      "setup": true
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Confidentiality"
+      },
+      "default": "",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "default": "",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      },
+      "default": "",
+      "setup": false,
+      "description": "如所在培养单位要求，填写英文译名。"
+    }
+  }
+}

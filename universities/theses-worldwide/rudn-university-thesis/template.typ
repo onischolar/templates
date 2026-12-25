@@ -135,10 +135,18 @@
   show heading.where(level:2):set block(above:if research or referat{gap}else{2*sz+3*gap},below:if research or referat{gap}else{2*sz+3*gap})
   show heading.where(level:2):it=>align(center,it)
   show heading.where(level:3):it=>align(center,it)
-  let part(title,body,listed:true,new-page:true)={
+  let part(title,body,listed:true,new-page:true,owned-heading:false)={
     if new-page{pagebreak(weak:true)}
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   let letters="АБВГДЕЖИКЛМНПРСТУФХЦШЩЭЮЯ"
   let app(n)=if research{letters.clusters().at(n - 1,default:str(n))}else{str(n)}
@@ -212,7 +220,7 @@
       s("abstract-cover-verso")
       pagebreak(weak:true)
     }
-    if has(s("introduction")){part([Общая характеристика работы],s("introduction"),listed:false)}
+    if has(s("introduction")){part([Общая характеристика работы],s("introduction"),listed:false,owned-heading:true)}
     part([Основное содержание работы],s("body"),listed:false,new-page:false)
     if has(s("conclusion")){part([Заключение],s("conclusion"),listed:false,new-page:false)}
     if has(s("publications")){part([Список работ, опубликованных по теме диссертации],s("publications"),listed:false,new-page:false)}
@@ -239,7 +247,7 @@
     }
     if has(s("abbreviations")){part([Список сокращений и условных обозначений],s("abbreviations"))}
     if has(s("glossary")){part([Словарь терминов],s("glossary"))}
-    if has(s("introduction")){part([Введение],s("introduction"))}
+    if has(s("introduction")){part([Введение],s("introduction"),owned-heading:true)}
     if research{s("body")}else{
       show heading.where(level:1):it=>{
         if it.numbering!=none{

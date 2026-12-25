@@ -93,7 +93,15 @@
       i=j
     }else{x;i+=1}
   }
-  if s("conclusion")!=[] {primary([Conclusion]);s("conclusion")}
+  if s("conclusion")!=[] {let section-content=s("conclusion")
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:true);show heading: hd => primary(hd.body);it}}else{it}
+      }
+    } else { primary([Conclusion]);s("conclusion") }}
   if (slots.at("bibliography", default: none) not in (none, [], [ ])) {
     block(width:100%,above:pitch,below:lead,sticky:true,flat(text(size:10pt,weight:"bold",[References])))
     set par(justify:true)

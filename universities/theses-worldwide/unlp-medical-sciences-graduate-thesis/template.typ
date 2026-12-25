@@ -188,13 +188,17 @@
     if meta.keywords!=""{parbreak();[*Palabras clave:* #meta.keywords]}
   }
   if has("introduction"){
-    heading(level:1)[Introducción]
-    part("introduction")
+    let intro-content=part("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not intro-titled{heading(level:1)[Introducción]};intro-content
   }
   if has("body"){part("body")}
   if has("conclusions"){
-    heading(level:1,if master{[Conclusión]}else{[Conclusiones]})
-    part("conclusions")
+    let section-content=part("conclusions")
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not section-titled{heading(level:1,if master{[Conclusión]}else{[Conclusiones]})};section-content
   }
   if has("bibliography") or has("bib_manual"){
     heading(level:1)[Bibliografía]

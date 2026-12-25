@@ -150,10 +150,14 @@
   }
   show heading.where(level:2):set block(above:sz+2*gap,below:sz+gap,sticky:true)
   show heading.where(level:2): h=>align(center,h)
-  let section(title,body,listed:true)={
+  let section(title,body,listed:true,owned-heading:false)={
+    let slot-nodes=if owned-heading{if body.has("children"){body.children}else{(body,)}}else{()}
+    let owned-root=if owned-heading{slot-nodes.position(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))}
+    let remaining-slot=if owned-root==none{body}else{(slot-nodes.slice(0,owned-root)+slot-nodes.slice(owned-root+1)).join()}
+
     pagebreak(weak:true)
-    heading(level:1,numbering:none,outlined:listed,if research{title}else{upper(title)})
-    body
+    if owned-root==none{heading(level:1,numbering:none,outlined:listed,if research{title}else{upper(title)})}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}}
+    remaining-slot
   }
   set figure(numbering:n=>[#counter(heading).get().first().#n],gap:gap)
   show figure:set block(above:gap,below:gap)
@@ -181,7 +185,7 @@
     },listed:false)
   }
   if research and has(slot("abstract")){section(tr([Аннотация],[Abstract]),slot("abstract"),listed:false)}
-  if has(slot("introduction")){section(tr([Введение],[Introduction]),slot("introduction"))}
+  if has(slot("introduction")){section(tr([Введение],[Introduction]),slot("introduction"),owned-heading:true)}
   slot("body")
   if has(slot("conclusion")){section(tr([Заключение],[Conclusion]),slot("conclusion"))}
   if has(slot("abbreviations")){section(tr([Список сокращений и условных обозначений],[List of abbreviations]),slot("abbreviations"))}

@@ -249,7 +249,14 @@
   set footnote.entry(separator:line(length:32%,stroke:.5pt),clearance:6pt)
   show footnote.entry:set text(size:9pt)
   show math.equation.where(block:true):set align(left)
-  s("body")
+  let content-body=s("body")
+    let unnumbered-parent=false
+    for item in content-body.at("children",default:(content-body,)){
+      if item.func()==heading{
+        if item.depth==1{unnumbered-parent=skip(item)}
+        if item.depth==1 and unnumbered-parent{{set heading(numbering:none);item}}else{item}
+      }else{item}
+    }
   let part(l,x)={br();heading(numbering:none,l);x}
   if has(s("bibliography")){part([参考文献],render-bib(s("bibliography"),size:12pt,leading:body-leading,entry-spacing:body-leading))}
   if not blind and has(s("acknowledgements")){part([谢辞],s("acknowledgements"))}

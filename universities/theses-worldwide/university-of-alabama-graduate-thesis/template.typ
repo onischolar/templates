@@ -44,8 +44,12 @@
   lines(m("committee")).filter(x=>x not in (m("chair"),m("cochair"))).dedup())
  }
  let pyramid= context {
-  let flat(s)=s.split(regex("\\s+")).filter(x=>x!="").join(" ")
-  let t=upper(flat(title))
+  let flat(s)={
+   let words=s.split(regex("\\s+")).filter(x=>x!="")
+   if words.len()==0{""}else{words.join(" ")}
+  }
+  let normalized=flat(title)
+  let t=if normalized==""{""}else{upper(normalized)}
   let given=lines(m("title_lines")).map(upper)
   let w(x)=measure(box(x)).width
   let desc(xs)=range(1,xs.len()).all(i=>w(xs.at(i - 1))>=w(xs.at(i)))

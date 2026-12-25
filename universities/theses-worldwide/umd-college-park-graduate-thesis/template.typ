@@ -41,7 +41,7 @@
       {
         set par(first-line-indent: 0pt, leading: 1.8pt, spacing: 1.8pt)
         grid(columns: (2.6in, 1fr), align: left + top, column-gutter: 10pt, row-gutter: 15.6pt,
-          [Title of #kind:], caps, [], [#who#if who != "" [, ]#degree#if year != "" [, #year]],
+          [Title of #kind:], caps, [], [#who#if who not in (none, "") [, ]#degree#if year != "" [, #year]],
           [#kind directed by:], if blind { [] } else { val("advisors") })
       }
       v(27.6pt)
@@ -74,7 +74,7 @@
       v(41.4pt - reduction)
       align(center, [by])
       v(27.6pt - reduction)
-      if who != "" { align(center, who) }
+      if who not in (none, "") { align(center, who) }
       v(69pt - reduction)
       align(center, statement)
       v(1fr)
@@ -82,7 +82,7 @@
       v(84pt - reduction)
     }
   })
-  if not blind and who != "" and val("copyright", d: true) {
+  if not blind and who not in (none, "") and val("copyright", d: true) {
     leaf({
       set par(first-line-indent: 0pt, leading: 1.8pt, spacing: 1.8pt)
       align(center + horizon, [© Copyright by \ #who \ #year])

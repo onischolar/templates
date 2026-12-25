@@ -52,7 +52,7 @@
     v(1fr)
     if not b{
       let author=if p("author_en")==""{a.join("、")}else{p("author_en")}
-      if author!=""{c([By],size:14pt);v(10pt);c(author,size:14pt);v(10pt)}
+      if author not in (none, ""){c([By],size:14pt);v(10pt);c(author,size:14pt);v(10pt)}
       if p("advisor_en")!=""{c([Under the Supervision of #p("advisor_en")],size:14pt)}
     }
     v(1fr);c(g("date_en"),size:14pt);v(16mm)

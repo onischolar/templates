@@ -1,0 +1,179 @@
+{
+  "id": "ivyspring-journals-research-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "Ivyspring 英文医学与生物学期刊投稿稿",
+    "en": "Ivyspring Biomedical Journals Submission"
+  },
+  "description": {
+    "zh": "适用于Ivyspring出版社同格式英文投稿：Theranostics, Nanotheranostics, International Journal of Biological Sciences, Journal of Cancer, International Journal of Medical Sciences。",
+    "en": "For submissions to the Ivyspring journals Theranostics, Nanotheranostics, International Journal of Biological Sciences, Journal of Cancer, International Journal of Medical Sciences."
+  },
+  "reference": {
+    "label": "Theranostics manuscript format and matching Ivyspring journal Instructions for Authors, December 2026",
+    "url": "https://www.thno.org/ms/author"
+  },
+  "citationStyle": "nlm-citation-sequence-brackets",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "abstract",
+    "abstract-rationale",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "graphical-abstract",
+    "body",
+    "abbreviations",
+    "equal-contribution",
+    "acknowledgements",
+    "funding",
+    "ethical-statement",
+    "data-availability",
+    "ai-disclosure",
+    "author-contributions",
+    "conflict-of-interest",
+    "bibliography",
+    "tables",
+    "figures",
+    "appendix",
+    "supplementary",
+    "author-biography"
+  ],
+  "params": {
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "description": "Select the target journal. Use sentence case for Theranostics/Nanotheranostics and journal-required capitalization elsewhere.",
+      "setup": true,
+      "default": "Theranostics",
+      "options": [
+        "Theranostics",
+        "Nanotheranostics",
+        "International Journal of Biological Sciences",
+        "Journal of Cancer",
+        "International Journal of Medical Sciences"
+      ],
+      "optionLabels": {
+        "Theranostics": {
+          "zh": "Theranostics",
+          "en": "Theranostics"
+        },
+        "Nanotheranostics": {
+          "zh": "Nanotheranostics",
+          "en": "Nanotheranostics"
+        },
+        "International Journal of Biological Sciences": {
+          "zh": "International Journal of Biological Sciences",
+          "en": "International Journal of Biological Sciences"
+        },
+        "Journal of Cancer": {
+          "zh": "Journal of Cancer",
+          "en": "Journal of Cancer"
+        },
+        "International Journal of Medical Sciences": {
+          "zh": "International Journal of Medical Sciences",
+          "en": "International Journal of Medical Sciences"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Select the accepted article type at the target journal. Case reports are not accepted by several of these journals.",
+      "setup": true,
+      "default": "Research Paper",
+      "options": [
+        "Research Paper",
+        "Review",
+        "Mini-Review",
+        "Short Research Communication",
+        "Letter to the Editor",
+        "Editorial"
+      ],
+      "optionLabels": {
+        "Research Paper": {
+          "zh": "研究论文",
+          "en": "Research Paper"
+        },
+        "Review": {
+          "zh": "综述",
+          "en": "Review"
+        },
+        "Mini-Review": {
+          "zh": "短综述",
+          "en": "Mini-Review"
+        },
+        "Short Research Communication": {
+          "zh": "短篇研究通讯",
+          "en": "Short Research Communication"
+        },
+        "Letter to the Editor": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        },
+        "Editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        }
+      }
+    },
+    "structured_abstract": {
+      "type": "boolean",
+      "label": {
+        "zh": "结构式摘要",
+        "en": "Structured abstract"
+      },
+      "description": "Use optional structured abstracts for Journal of Cancer and IJMS as specified by the editor; IJBS uses a single paragraph.",
+      "default": false,
+      "setup": true
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author actual full postal address.",
+      "setup": false,
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "description": "Enter an actual phone number if applicable.",
+      "setup": false,
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Enter an actual fax number if applicable.",
+      "setup": false,
+      "default": ""
+    },
+    "abbreviations": {
+      "type": "string",
+      "label": {
+        "zh": "缩略语",
+        "en": "Abbreviations"
+      },
+      "description": "Enter abbreviations and definitions separated by semicolons, e.g. QA: quality assurance.",
+      "setup": false,
+      "default": ""
+    }
+  }
+}

@@ -104,10 +104,18 @@
   show table:t=>{
     if t.columns.len()>6{show table.cell:set text(size:10pt);t}else{t}
   }
-  let part(t,body,listed:false)={
+  let part(t,body,listed:false,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,t)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      body
+    }
   }
   let abstracts()={
     if en and not med and has(s("abstract-en")){
@@ -138,7 +146,7 @@
   if not med{counter(page).update(1)}
   set page(numbering:"1",footer:context align(if med{right}else{center},text(size:10pt,counter(page).display("1"))))
   if not med{abstracts()}
-  if has(s("introduction")){part(tr([Introduzione],[Introduction]),s("introduction"),listed:true)}
+  if has(s("introduction")){part(tr([Introduzione],[Introduction]),s("introduction"),listed:true,owned-heading:true)}
   s("body")
   if has(s("conclusion")){part(tr([Conclusioni],[Conclusion]),s("conclusion"),listed:true)}
   let appendix()={

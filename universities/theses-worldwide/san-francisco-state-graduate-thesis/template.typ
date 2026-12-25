@@ -64,7 +64,7 @@
  front([Certification of Approval],gap:if phd {44.7pt}else{51.6pt},listed:false)
  {
    set par(first-line-indent:0pt,justify:false)
-   [I certify that I have read #title#if author!="" [ by #author], and that in my opinion this work meets the criteria for approving a #lower(noun) submitted in partial fulfillment of the requirements for the degree of #degree#if major!="" [ in #major] at San Francisco State University.]
+   [I certify that I have read #title#if author not in (none, "") [ by #author], and that in my opinion this work meets the criteria for approving a #lower(noun) submitted in partial fulfillment of the requirements for the degree of #degree#if major!="" [ in #major] at San Francisco State University.]
  }
  let people=((chair,m("chair-rank")),)+members.map(value=>{
    let a=value.split("|")

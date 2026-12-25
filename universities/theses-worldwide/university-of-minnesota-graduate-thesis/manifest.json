@@ -1,0 +1,286 @@
+{
+  "id": "university-of-minnesota-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "明尼苏达大学双城分校硕博学位论文",
+    "en": "University of Minnesota Twin Cities Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于明尼苏达大学双城分校Plan A硕士论文与博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Minnesota Twin Cities Plan A master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "University of Minnesota GSSP Formatting & Submission Guidelines, updated January 2023, current One Stop link",
+    "url": "https://onestop.umn.edu/academics/grad-and-professional/thesis-or-dissertation-submission"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "dedication",
+    "abstract",
+    "abbreviations",
+    "glossary",
+    "introduction",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the Plan A master’s thesis or doctoral dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s Plan A thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Use your official degree name, e.g. Doctor of Philosophy, Doctor of Education, Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Enter the advisor’s name as it should appear on the title page.",
+      "default": "",
+      "setup": true
+    },
+    "coadvisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Enter the co-advisor’s name if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "description": "Enter the year degree requirements were met, not the defense date.",
+      "default": "",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "The university permits double or 1.5 line spacing.",
+      "default": "double",
+      "setup": false,
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      }
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "description": "Select a recommended standard font. The complete standard group remains as fallback.",
+      "default": "times",
+      "setup": false,
+      "options": [
+        "times",
+        "arial",
+        "helvetica",
+        "courier"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "helvetica": {
+          "zh": "Helvetica",
+          "en": "Helvetica"
+        },
+        "courier": {
+          "zh": "Courier",
+          "en": "Courier"
+        }
+      }
+    },
+    "size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "Use 10 points or larger per the official guide.",
+      "default": "12",
+      "setup": false,
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      }
+    },
+    "print_margin": {
+      "type": "string",
+      "label": {
+        "zh": "装订边距",
+        "en": "Binding margin"
+      },
+      "description": "For printed copies, the university recommends a 1.5-inch left margin.",
+      "default": "standard",
+      "setup": false,
+      "options": [
+        "standard",
+        "binding"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "标准1英寸",
+          "en": "1 inch"
+        },
+        "binding": {
+          "zh": "左1.5英寸",
+          "en": "Left 1.5 inches"
+        }
+      }
+    },
+    "folio": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Page numbers must be inside the one-inch margin boundary, never on the left.",
+      "default": "bottom-center",
+      "setup": false,
+      "options": [
+        "bottom-center",
+        "bottom-right",
+        "top-center",
+        "top-right"
+      ],
+      "optionLabels": {
+        "bottom-center": {
+          "zh": "页底居中",
+          "en": "Bottom center"
+        },
+        "bottom-right": {
+          "zh": "页底右侧",
+          "en": "Bottom right"
+        },
+        "top-center": {
+          "zh": "页首居中",
+          "en": "Top center"
+        },
+        "top-right": {
+          "zh": "页首右侧",
+          "en": "Top right"
+        }
+      }
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Optional, not numbered or counted.",
+      "default": "off",
+      "setup": false,
+      "options": [
+        "off",
+        "on"
+      ],
+      "optionLabels": {
+        "off": {
+          "zh": "省略",
+          "en": "Omit"
+        },
+        "on": {
+          "zh": "印版权页",
+          "en": "Include"
+        }
+      }
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "版权许可",
+        "en": "Copyright or license"
+      },
+      "description": "Optional rights or license text, printed on the copyright page.",
+      "default": "",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "coadvisor"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication"
+    ]
+  },
+  "requires": "0.18.4"
+}

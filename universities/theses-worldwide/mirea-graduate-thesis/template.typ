@@ -224,7 +224,12 @@
   set math.equation(numbering: n => [(#num(n))], supplement: [Формула], number-align: right)
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(first-line-indent: 0pt, leading: 3pt, spacing: 3pt)
-  if has(s("introduction")) { part([Введение], s("introduction")) }
+  if has(s("introduction")) { let intro-content=s("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+  if intro-titled{for item in intro-nodes{
+      if item.func()==heading and item.depth==1{{set heading(numbering:none,outlined:true);item}}else{item}
+    };next()}else{part([Введение], s("introduction"))} }
   counter(heading).update(0)
   {
     set heading(numbering: (..ns) => if ns.pos().len() == 1 { [Глава #ns.pos().first().] } else { numbering("1.1", ..ns.pos()) })
@@ -241,7 +246,10 @@
   }
   if has(s("conclusion")) {
     next()
-    part([Заключение], s("conclusion"))
+    let section-content=s("conclusion")
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled{for it in section-nodes{if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:true);it}}else{it}};next()}else{part([Заключение],s("conclusion"))}
   }
   if has(s("glossary")) { next(); part([Словарь терминов], s("glossary")) }
   if has(s("bib_manual")) and slots.at("bib_entries", default: ()).len() == 0 {

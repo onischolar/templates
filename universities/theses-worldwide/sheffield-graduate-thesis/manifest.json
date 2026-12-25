@@ -1,0 +1,242 @@
+{
+  "id": "sheffield-graduate-thesis",
+  "name": {
+    "zh": "谢菲尔德大学研究学位论文",
+    "en": "University of Sheffield Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于谢菲尔德大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Sheffield. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "University of Sheffield RPI Formatting and Binding and official Example of a Thesis Format (October 2026, including GenAI self-declaration)",
+    "url": "https://sheffield.ac.uk/rpi/pgr/examination/formatting"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "acknowledgements",
+    "abstract",
+    "illustrations",
+    "accompanying_material",
+    "preface",
+    "genai_details",
+    "publications",
+    "declaration",
+    "body",
+    "appendix",
+    "abbreviations",
+    "bibliography",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Medicine",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact approved degree if Other is selected."
+    },
+    "faculty": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official Faculty name.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "School"
+      },
+      "description": "Official School name.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission.",
+      "setup": true
+    },
+    "volume": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "卷次",
+        "en": "Volume"
+      },
+      "description": "Volume number if this thesis has several volumes."
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "setup": true,
+      "options": [
+        "1",
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "单倍",
+          "en": "1"
+        },
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "2": {
+          "zh": "2倍",
+          "en": "2"
+        }
+      }
+    },
+    "cover_logo": {
+      "type": "string",
+      "default": "yes",
+      "label": {
+        "zh": "校徽",
+        "en": "Cover logo"
+      },
+      "description": "Supply a university logo you are authorised to use in the cover-logo slot, with alt text.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "yes"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "no"
+        }
+      }
+    },
+    "genai_use": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "生成式AI",
+        "en": "GenAI declaration"
+      },
+      "description": "Select the true declaration. Used requires all uses and tool details in the GenAI details slot.",
+      "options": [
+        "unset",
+        "none",
+        "used"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "unset"
+        },
+        "none": {
+          "zh": "未生成内容",
+          "en": "none"
+        },
+        "used": {
+          "zh": "已使用",
+          "en": "used"
+        }
+      }
+    },
+    "genai_purposes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "AI用途",
+        "en": "GenAI purposes"
+      },
+      "description": "All uses, if the Used declaration is selected."
+    },
+    "integrity": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "学术诚信",
+        "en": "Academic integrity"
+      },
+      "description": "Confirm only if the official Sheffield academic integrity statement is true.",
+      "options": [
+        "unset",
+        "confirm"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "unset"
+        },
+        "confirm": {
+          "zh": "本人确认",
+          "en": "confirm"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateParams": [
+      "genai_use",
+      "integrity"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "genai_details",
+      "publications",
+      "declaration"
+    ]
+  }
+}

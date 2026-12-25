@@ -90,21 +90,20 @@
     if meta.keywords_en_list.len()>0{note([#strong[Keywords]　#meta.keywords_en_list.join("; ")],f:latin-serif)}
   }))
   if foot!=[]{place(bottom+left,scope:"parent",float:true,clearance:4pt,block(width:100%,foot))}
+  let heading-parts=(slots.at("body",default:[]),slots.at("appendix",default:[])).filter(x=>x!=none).map(x=>if x.has("children"){x.children}else{(x,)}).flatten()
+  let first-heading=heading-parts.find(x=>x.func()==heading and x.depth==1)
+  let intro=first-heading!=none and first-heading.body==[引言]
   let hn(..xs)={
     let ns=xs.pos()
-    context{
-      let im=query(heading.where(level:1)).first(default:none)
-      let k=if im!=none and im.body==[引言]{ns.first()-1}else{ns.first()}
-      let ls=(k,)+ns.slice(1)
-      [#ls.map(str).join(".")#h(.75em)]
-    }
+    let k=ns.first() - if intro {1}else{0}
+    ((k,)+ns.slice(1)).map(str).join(".")
   }
   set heading(numbering:hn)
   show heading:it=>{
     let level=it.level
     let n=if level==1{14pt}else{10.5pt}
     let numeral=if it.numbering==none{[]}else{
-      context fmt(numbering(it.numbering,..counter(heading).at(it.location())),n:n,f:hei,b:true)
+      context fmt([#numbering(it.numbering,..counter(heading).at(it.location()))#h(.75em)],n:n,f:hei,b:true)
     }
     set par(first-line-indent:0pt,justify:false)
     block(sticky:true,above:if level==1{11pt}else{6pt},below:4pt,

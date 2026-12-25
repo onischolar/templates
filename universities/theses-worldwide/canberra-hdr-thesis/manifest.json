@@ -1,0 +1,196 @@
+{
+  "id": "canberra-hdr-thesis",
+  "name": {
+    "zh": "堪培拉大学研究学位论文",
+    "en": "University of Canberra Higher Degree by Research Thesis"
+  },
+  "description": {
+    "zh": "适用于堪培拉大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Higher degree by research master’s and doctoral theses at the University of Canberra. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "HDR Thesis Submission and Examination Guidelines, official 15 October 2025, v1.0 §§1.33–1.47; Certificate of Authorship of Thesis, 12 January 2026; Course Completion Guide 23 April 2026",
+    "url": "https://www.canberra.edu.au/uc-research/graduate-research/current-research-students/resources/guides-and-templates/Thesis-Submission-and-Examination-Guidelines_15.10.2025.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "ai-disclosure",
+    "candidate-signature",
+    "supervisor-signature",
+    "coauthor-declarations",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the research degree. For a precise award title, fill Degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master by Research",
+        "Professional Doctorate",
+        "Other research degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master by Research": {
+          "zh": "研究型硕士",
+          "en": "Master by Research"
+        },
+        "Professional Doctorate": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate"
+        },
+        "Other research degree": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "论文日期",
+        "en": "Thesis date"
+      },
+      "description": "Examination: submission month and year. Final: approval date of course completion.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the spacing approved for your discipline.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact enrolled award title, overriding the selection when filled."
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Faculty or research institute, if used on your title page."
+    },
+    "stage": {
+      "type": "string",
+      "default": "examination",
+      "label": {
+        "zh": "论文阶段",
+        "en": "Thesis stage"
+      },
+      "description": "Final thesis places all main sections on odd pages and numbers blank pages.",
+      "setup": true,
+      "options": [
+        "examination",
+        "final"
+      ],
+      "optionLabels": {
+        "examination": {
+          "zh": "送审",
+          "en": "Examination"
+        },
+        "final": {
+          "zh": "最终定稿",
+          "en": "Final approved thesis"
+        }
+      }
+    },
+    "qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已有学位",
+        "en": "Qualifications"
+      },
+      "description": "Optional previous degrees if included in your faculty title page."
+    },
+    "candidate_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "作者签署日期",
+        "en": "Candidate signing date"
+      },
+      "description": "Actual date signed by candidate. Add your own signature in candidate-signature or sign the final PDF."
+    },
+    "supervisor_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "导师签署日期",
+        "en": "Supervisor signing date"
+      },
+      "description": "Actual date signed by primary supervisor. Add authorised signature in supervisor-signature or sign the final PDF."
+    },
+    "logo": {
+      "type": "string",
+      "default": "yes",
+      "label": {
+        "zh": "校徽",
+        "en": "Logo"
+      },
+      "description": "If needed, add your authorised UC mark in cover-logo; no logo supplied.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include when supplied"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    }
+  }
+}

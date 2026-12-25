@@ -48,13 +48,14 @@
   set footnote.entry(separator:line(length:75pt,stroke:.45pt))
   show footnote.entry:set text(font:zh-serif,size:9pt,top-edge:9pt,bottom-edge:0pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
-  set heading(numbering:(..n)=>context {
+  context {
+  let list=query(heading.where(level:1))
+  let intro=list.len()>0 and list.first().body==[引言]
+  set heading(numbering:(..n)=>{
     let ns=n.pos()
-    let list=query(heading.where(level:1))
-    let intro=list.len()>0 and list.first().body==[引言]
     if ns.len()==1 {
       let x=ns.first() - (if intro {1}else{0})
-      if x>0 {numbering("一、",x)}
+      if x>0 {numbering("一、",x)}else {""}
     } else {numbering(if ns.len()==2 {"（一）"}else if ns.len()==3 {"1."}else if ns.len()==4 {"（1）"}else{"1)"},ns.last())}
   })
   show heading:set block(sticky:true,above:9pt,below:6pt)
@@ -119,5 +120,6 @@
   if "appendix" in slots {
     block(sticky:true,above:12pt,below:6pt,text(font:zh-sans,size:12pt,[附录]))
     style(slots.appendix,indent:21pt,just:true)
+  }
   }
 }

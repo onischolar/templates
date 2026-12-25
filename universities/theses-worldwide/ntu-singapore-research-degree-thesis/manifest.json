@@ -1,0 +1,384 @@
+{
+  "id": "ntu-singapore-research-degree-thesis",
+  "name": {
+    "zh": "南洋理工大学研究型学位论文",
+    "en": "Nanyang Technological University Research Thesis"
+  },
+  "description": {
+    "zh": "适用于新加坡南洋理工大学研究型硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For research masters and doctoral theses at Nanyang Technological University, Singapore. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-SG",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NTU Office of Academic Services and Research Integrity declaration revision, 25 Nov 2025; Library submission guidance, Dec 2026",
+    "url": "https://www.ntu.edu.sg/research/theses-dissertations"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the official research degree.",
+      "default": "Doctor of Philosophy",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Engineering",
+        "Master of Science",
+        "Master of Arts",
+        "Master of Education",
+        "Master of Communication Studies",
+        "Doctor of Education",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "PhD",
+          "en": "PhD"
+        },
+        "Master of Engineering": {
+          "zh": "MEng",
+          "en": "MEng"
+        },
+        "Master of Science": {
+          "zh": "MSc",
+          "en": "MSc"
+        },
+        "Master of Arts": {
+          "zh": "MA",
+          "en": "MA"
+        },
+        "Master of Education": {
+          "zh": "MEd",
+          "en": "MEd"
+        },
+        "Master of Communication Studies": {
+          "zh": "MCS",
+          "en": "MCS"
+        },
+        "Doctor of Education": {
+          "zh": "EdD",
+          "en": "EdD"
+        },
+        "Other": {
+          "zh": "Other",
+          "en": "Other"
+        }
+      }
+    },
+    "degree_other": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other Degree"
+      },
+      "description": "Full official degree name, if Other is selected.",
+      "default": "",
+      "setup": false
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Official school name, e.g. School of Biological Sciences.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission Year"
+      },
+      "description": "Year the thesis is submitted, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Main supervisor name and title, e.g. Professor Jane Tan.",
+      "default": "",
+      "setup": true
+    },
+    "student_date": {
+      "type": "string",
+      "label": {
+        "zh": "学生签署日期",
+        "en": "Student Date"
+      },
+      "description": "Date the student signs the originality and attribution statements.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor_date": {
+      "type": "string",
+      "label": {
+        "zh": "导师签署日期",
+        "en": "Supervisor Date"
+      },
+      "description": "Date the main supervisor signs the declaration.",
+      "default": "",
+      "setup": false
+    },
+    "ai_use": {
+      "type": "string",
+      "label": {
+        "zh": "AI使用",
+        "en": "AI Use"
+      },
+      "description": "Select the actual use; if B or C, fill the tool and usage details.",
+      "default": "unspecified",
+      "setup": true,
+      "options": [
+        "unspecified",
+        "none",
+        "writing",
+        "method",
+        "both"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "未使用",
+          "en": "A: No use"
+        },
+        "writing": {
+          "zh": "写作辅助",
+          "en": "B: Writing"
+        },
+        "method": {
+          "zh": "研究方法",
+          "en": "C: Methods"
+        },
+        "both": {
+          "zh": "两者",
+          "en": "B and C"
+        }
+      }
+    },
+    "ai_tool": {
+      "type": "string",
+      "label": {
+        "zh": "AI工具",
+        "en": "AI Tool"
+      },
+      "description": "Full name and version of the tool, e.g. tool name, version 2.",
+      "default": "",
+      "setup": false
+    },
+    "ai_purpose": {
+      "type": "string",
+      "label": {
+        "zh": "AI用途",
+        "en": "AI Purpose"
+      },
+      "description": "Actual writing, idea or literature review assistance; disclose research usage in Methods.",
+      "default": "",
+      "setup": false
+    },
+    "authorship": {
+      "type": "string",
+      "label": {
+        "zh": "署名情况",
+        "en": "Authorship"
+      },
+      "description": "Select A or B; if B, enter complete publication details and contributions in the attribution section.",
+      "default": "unspecified",
+      "setup": true,
+      "options": [
+        "unspecified",
+        "none",
+        "published"
+      ],
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "none": {
+          "zh": "无已发表文章",
+          "en": "A: None"
+        },
+        "published": {
+          "zh": "有已发表文章",
+          "en": "B: Published work"
+        }
+      }
+    },
+    "print_cover": {
+      "type": "string",
+      "label": {
+        "zh": "装订封面",
+        "en": "Print Cover"
+      },
+      "description": "Include separate outer binding cover when the school requires it.",
+      "default": "no",
+      "setup": false,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不包含",
+          "en": "No"
+        },
+        "yes": {
+          "zh": "包含",
+          "en": "Yes"
+        }
+      }
+    },
+    "printing": {
+      "type": "string",
+      "label": {
+        "zh": "单双面",
+        "en": "Printing"
+      },
+      "description": "Binding margin is mirrored on double-sided pages.",
+      "default": "single",
+      "setup": false,
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single-sided"
+        },
+        "double": {
+          "zh": "双面",
+          "en": "Double-sided"
+        }
+      }
+    },
+    "signing_folios": {
+      "type": "string",
+      "label": {
+        "zh": "声明页码",
+        "en": "Declaration Folios"
+      },
+      "description": "Use Hidden only if the school-approved format starts roman numbering at acknowledgements.",
+      "default": "roman",
+      "setup": false,
+      "options": [
+        "roman",
+        "hidden"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "罗马页码",
+          "en": "Roman"
+        },
+        "hidden": {
+          "zh": "声明不编号",
+          "en": "Hidden"
+        }
+      }
+    },
+    "appendix_mode": {
+      "type": "string",
+      "label": {
+        "zh": "附录数量",
+        "en": "Appendices"
+      },
+      "description": "One appendix is unlettered; multiple appendices are A, B, C.",
+      "default": "single",
+      "setup": false,
+      "options": [
+        "single",
+        "multiple"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单个",
+          "en": "Single"
+        },
+        "multiple": {
+          "zh": "多个",
+          "en": "Multiple"
+        }
+      }
+    },
+    "emblem": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "University Emblem"
+      },
+      "description": "Supply the authorized NTU emblem with alt text in the emblem slot if your school requires it.",
+      "default": "",
+      "setup": false
+    },
+    "student_signature": {
+      "type": "string",
+      "label": {
+        "zh": "学生签署图",
+        "en": "Student Signature"
+      },
+      "description": "Optional signed originality statement watermark image with alt text in student_signature slot.",
+      "default": "",
+      "setup": false
+    },
+    "supervisor_signature": {
+      "type": "string",
+      "label": {
+        "zh": "导师签署图",
+        "en": "Supervisor Signature"
+      },
+      "description": "Optional actual signed NTU watermark image with alt text in supervisor_signature slot.",
+      "default": "",
+      "setup": false
+    },
+    "attribution_signature": {
+      "type": "string",
+      "label": {
+        "zh": "署名声明签署图",
+        "en": "Attribution Signature"
+      },
+      "description": "Optional separately signed NTU watermark image with alt text in attribution_signature slot.",
+      "default": "",
+      "setup": false
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line Spacing"
+      },
+      "description": "Use normal 1.5 spacing or the double spacing approved by your school.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "1.5",
+      "setup": true
+    }
+  }
+}

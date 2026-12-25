@@ -1,0 +1,103 @@
+{
+  "id": "whu-undergraduate-thesis",
+  "name": {
+    "zh": "武汉大学本科毕业论文（设计）",
+    "en": "Wuhan University Undergraduate Thesis (Design)"
+  },
+  "description": {
+    "zh": "适用于武汉大学本科毕业论文（设计）校级格式。OniScholar 社区模板。",
+    "en": "University-wide format for undergraduate theses and designs at Wuhan University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "requires": "0.18.4",
+  "lang": "zh-CN",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "武汉大学本科生毕业论文（设计）参考模板（2024-03-15）及2024版书写印制规范（2027届仍施行）",
+    "url": "https://www.sgg.whu.edu.cn/info/1380/40861.htm"
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "publications",
+    "acknowledgements",
+    "appendix"
+  ],
+  "params": {
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor and title"
+      },
+      "setup": true,
+      "description": "姓名后附职称，例如：李明 教授。"
+    },
+    "date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "完成年月",
+        "en": "Completion date"
+      },
+      "setup": true,
+      "description": "例如：2027年6月。"
+    },
+    "heading_style": {
+      "type": "string",
+      "default": "numeric",
+      "options": [
+        "numeric",
+        "chinese"
+      ],
+      "optionLabels": {
+        "numeric": {
+          "zh": "1、1.1、1.1.1",
+          "en": "Arabic decimal"
+        },
+        "chinese": {
+          "zh": "第一章、第一节、一",
+          "en": "Chinese hierarchy"
+        }
+      },
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "setup": true
+    }
+  }
+}

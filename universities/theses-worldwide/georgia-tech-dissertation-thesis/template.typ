@@ -58,7 +58,7 @@
    (0pt,focused(text(size:14pt,top-edge:13.1pt,weight:"bold",upper(ttl)))),
    (165.9pt,focused(if doctoral {[A Dissertation\ Presented to\ The Academic Faculty]} else {[A Thesis\ Presented to\ The Academic Faculty]})),
    (69pt,focused([by])),
-   (55.2pt,focused(if author==""{box(height:12pt)}else{author})),
+   (55.2pt,focused(if author in (none, ""){box(height:12pt)}else{author})),
    (82.8pt,focused([In Partial Fulfillment\ of the Requirements for the Degree\ #degree#if school!=""{[ in the\ #school]}])),
    (110.4pt,focused([Georgia Institute of Technology#if date!=""{[\ #date]}])),
    ..if named and year!="" {((43.3pt,focused(text(size:14pt,top-edge:13.1pt,weight:"bold",[COPYRIGHT © #year BY #upper(author)]))),)}else{()},

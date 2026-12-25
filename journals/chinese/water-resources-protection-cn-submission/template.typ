@@ -48,10 +48,12 @@
  set page(paper:"a4",margin:25.4mm,header:none,footer:none,numbering:none)
  set text(font:(..latin-serif,..zh-serif).dedup(),lang:"zh",size:10.5pt,top-edge:10.5pt,bottom-edge:0pt)
  set par(justify:true,first-line-indent:(amount:21pt,all:true),leading:5.5pt,spacing:5.5pt)
- set heading(numbering:(..xs)=>context {
+ context {
+ let first=query(heading.where(level:1)).first(default:none)
+ let intro=first!=none and first.body==[引言]
+ set heading(numbering:(..xs)=>{
   let n=xs.pos()
-  let first=query(heading.where(level:1)).first(default:none)
-  if first!=none and first.body==[引言] {n.at(0)-=1}
+  if intro {n.at(0)-=1}
   if n.len()==4 {numbering("a.",n.last())}else{numbering("1.1",..n)}
  })
  show heading:it=>context {
@@ -110,4 +112,5 @@
  if named and "acknowledgements" in slots {section[致谢]; slots.acknowledgements}
  if slots.bib_entries.len()>0 or slots.at("bibliography",default:none) not in (none,[]) {section[参考文献];set text(size:9pt,top-edge:9pt,bottom-edge:0pt);(slots.at("bib_manual", default: none));oni-bib-default(mode:"hanging",entries:slots.bib_entries,leading:5pt,entry-spacing:5pt)}
  if "appendix" in slots {section[附录]; slots.appendix}
+  }
 }

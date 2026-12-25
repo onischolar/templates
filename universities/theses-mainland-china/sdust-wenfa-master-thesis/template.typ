@@ -22,7 +22,7 @@
     if title-en!=""{cen(title-en,n:18pt,font:latin-serif,w:"regular")}
     v(1fr)
     if not blind{
-      if author!=""{cen([作　者 #author],n:16pt,font:face,w:"regular")}
+      if author not in (none, ""){cen([作　者 #author],n:16pt,font:face,w:"regular")}
       if p("advisor")!=""{v(8pt);cen([导　师 #p("advisor") #p("advisor_rank")],n:16pt,font:face,w:"regular")}
     }
     v(1fr);cen([山东科技大学],n:18pt,font:zh-kai,w:"regular")
@@ -53,7 +53,7 @@
     cen(if kind=="公共管理硕士"{[Master of Public Administration]}else if kind=="法律硕士"{[Juris Master]}else{[Master of Law]},n:16pt,font:latin-serif)
     v(16pt)
     if not blind{
-      if p("author_en")!="" or author!=""{cen([By #if p("author_en")==""{author}else{p("author_en")}],n:14pt,font:latin-serif,w:"regular")}
+      if p("author_en")!="" or author not in (none, ""){cen([By #if p("author_en")==""{author}else{p("author_en")}],n:14pt,font:latin-serif,w:"regular")}
       if p("advisor_en")!=""{v(8pt);cen([Supervisor: #p("advisor_en")],n:14pt,font:latin-serif,w:"regular")}
     }
     v(1fr);cen(g("date_en"),n:14pt,font:latin-serif,w:"regular");v(17mm)

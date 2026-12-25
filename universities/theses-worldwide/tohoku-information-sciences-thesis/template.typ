@@ -51,7 +51,7 @@
         j([提　出　者]),j([東北大学大学院情報科学研究科]),
         [],block(width:100%,stroke:(bottom:0.5pt),inset:(bottom:3pt),j([#g("department")　専攻])),
         ..if review and g("student_id")!="" {(j([学籍番号]),block(width:100%,stroke:(bottom:0.5pt),g("student_id")))} else {()},
-        ..if named and author!="" {(j([氏　名]),block(width:100%,stroke:(bottom:0.5pt),author))} else {()},
+        ..if named and author not in (none, "") {(j([氏　名]),block(width:100%,stroke:(bottom:0.5pt),author))} else {()},
       ))
     }
   }

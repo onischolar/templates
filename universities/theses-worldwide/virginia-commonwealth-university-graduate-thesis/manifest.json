@@ -1,0 +1,152 @@
+{
+  "id": "virginia-commonwealth-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "弗吉尼亚联邦大学学位论文",
+    "en": "Virginia Commonwealth University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于弗吉尼亚联邦大学采用研究生院通用规范的硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations using the general VCU Graduate School guidelines. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "VCU Graduate School Thesis & Dissertation Manual, current publicly linked document, 2026–27 checklist; historic sample templates August 2018",
+    "url": "https://docs.google.com/document/d/1uuNulNPy-mUzGYiEIfdbYdD0_0PkYLFD/edit"
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "symbols",
+    "abstract",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select master’s thesis or doctoral dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Full degree, e.g. Doctor of Philosophy or Master of Science.",
+      "default": "",
+      "setup": true
+    },
+    "degree_abbr": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Degree abbreviation for the abstract, e.g. Ph.D. or M.S.",
+      "default": "",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Date the advisory committee approved the thesis, e.g. December 18, 2026.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既有学位",
+        "en": "Previous degrees"
+      },
+      "description": "Degree, institution, year; separate earned degrees with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Director"
+      },
+      "description": "Full name of the thesis or dissertation director.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_position": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称及单位",
+        "en": "Director’s title and department"
+      },
+      "description": "Director’s professional title and department, e.g. Professor, Department of English.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include copyright statement, or omit if directed by your program.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "保留",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "省略",
+          "en": "Omit"
+        }
+      }
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "版权声明",
+        "en": "Copyright statement"
+      },
+      "description": "Enter a different license statement if applicable.",
+      "default": ""
+    }
+  }
+}

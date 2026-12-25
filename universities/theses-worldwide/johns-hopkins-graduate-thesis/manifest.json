@@ -1,0 +1,170 @@
+{
+  "id": "johns-hopkins-graduate-thesis",
+  "name": {
+    "zh": "约翰霍普金斯大学硕博学位论文",
+    "en": "Johns Hopkins University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于约翰霍普金斯大学硕士学位论文与博士学位论文。OniScholar 社区模板。",
+    "en": "For Johns Hopkins University master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Johns Hopkins Sheridan Libraries ETD Formatting Requirements (current 2026 website; annotated title 2019 and front matter 2021)",
+    "url": "https://www.library.jhu.edu/library-services/electronic-theses-dissertations/formatting-requirements/"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "epigraph",
+    "preface",
+    "introduction",
+    "body",
+    "plates",
+    "appendix",
+    "bibliography",
+    "biography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "default": "doctoral",
+      "description": "Select the document type.",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the full degree name, e.g. Doctor of Philosophy or Master of Science, without a major.",
+      "default": "",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month"
+      },
+      "description": "Enter the month and year of electronic submission, e.g. December 2026. Do not include a day.",
+      "default": "",
+      "setup": true
+    },
+    "primary_reader": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Enter the primary reader and advisor’s full name.",
+      "default": "",
+      "setup": true
+    },
+    "secondary_readers": {
+      "type": "string",
+      "label": {
+        "zh": "审阅人",
+        "en": "Readers"
+      },
+      "description": "Enter one additional reader per line; they will be listed after the abstract.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter a year to include the optional copyright statement. Leave blank to omit it.",
+      "default": "",
+      "setup": false
+    },
+    "print_format": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Print format"
+      },
+      "default": "digital",
+      "description": "Print copies require a 1.5-inch left binding margin; digital-only copies use 1 inch.",
+      "options": [
+        "digital",
+        "print"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子版",
+          "en": "Digital only"
+        },
+        "print": {
+          "zh": "印刷版",
+          "en": "Print binding"
+        }
+      },
+      "setup": true
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "default": "sans",
+      "description": "The library recommends common sans-serif typefaces for accessibility.",
+      "options": [
+        "sans",
+        "serif"
+      ],
+      "optionLabels": {
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans-serif"
+        },
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        }
+      },
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "primary_reader",
+      "secondary_readers"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication",
+      "epigraph",
+      "preface",
+      "biography"
+    ]
+  },
+  "class": "thesis"
+}

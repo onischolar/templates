@@ -1,0 +1,283 @@
+{
+  "id": "rmit-hdr-thesis",
+  "name": {
+    "zh": "皇家墨尔本理工大学研究学位论文",
+    "en": "RMIT University Higher Degree by Research Thesis"
+  },
+  "description": {
+    "zh": "适用于皇家墨尔本理工大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Higher degree by research master’s and doctoral theses at RMIT University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Current RMIT HDR submission formatting and Submitting for Examination (December 2026); prescribed official title-page DOCX; current HDR Submission and Examination Procedure",
+    "url": "https://www.rmit.edu.au/students/my-course/research-students/submission-examination/finalising-your-candidature/modes-of-submission-and-formatting"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "ai-declaration",
+    "acknowledgements",
+    "impact",
+    "abbreviations",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose your registered graduate research degree.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Applied Science",
+        "Master of Business",
+        "Master of Design",
+        "Master of Education",
+        "Master of Engineering",
+        "Master of Fine Arts",
+        "Master of Science",
+        "Master of Social Science",
+        "Master of Technology"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Applied Science": {
+          "zh": "应用科学硕士",
+          "en": "Master of Applied Science"
+        },
+        "Master of Business": {
+          "zh": "商学硕士",
+          "en": "Master of Business"
+        },
+        "Master of Design": {
+          "zh": "设计硕士",
+          "en": "Master of Design"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Master of Engineering": {
+          "zh": "工程硕士",
+          "en": "Master of Engineering"
+        },
+        "Master of Fine Arts": {
+          "zh": "美术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Social Science": {
+          "zh": "社会科学硕士",
+          "en": "Master of Social Science"
+        },
+        "Master of Technology": {
+          "zh": "技术硕士",
+          "en": "Master of Technology"
+        }
+      }
+    },
+    "qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已有学位",
+        "en": "Qualifications"
+      },
+      "description": "Prior qualifications and awarding institutions, e.g. BSc (Example University)."
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "School"
+      },
+      "description": "Full name of the school associated with the work.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year for examination, e.g. December 2026.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Use the spacing agreed with your supervisor.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    },
+    "rtp": {
+      "type": "string",
+      "default": "no",
+      "label": {
+        "zh": "RTP资助",
+        "en": "RTP funding"
+      },
+      "description": "Include for domestic candidates or holders of Australian government-funded RRS scholarships only.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不包含",
+          "en": "Not included"
+        },
+        "yes": {
+          "zh": "包含",
+          "en": "Include RTP statement"
+        }
+      }
+    },
+    "signature_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Actual date of submission for examination. Enter only after confirming the declaration."
+    },
+    "college": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Full name of the RMIT college."
+    },
+    "location": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "校区地点",
+        "en": "Location"
+      },
+      "description": "Location of study, e.g. Melbourne, Australia."
+    },
+    "orcid": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID iD"
+      },
+      "description": "Your ORCID identifier, e.g. 0000-0000-0000-0000; linked on the cover."
+    },
+    "thesis_kind": {
+      "type": "string",
+      "default": "thesis",
+      "setup": true,
+      "label": {
+        "zh": "文稿类型",
+        "en": "Submission type"
+      },
+      "description": "Select the approved thesis or project.",
+      "options": [
+        "thesis",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis"
+        },
+        "project": {
+          "zh": "研究项目",
+          "en": "Project"
+        }
+      }
+    },
+    "declaration_confirm": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "确认声明",
+        "en": "Confirm declaration"
+      },
+      "description": "Select Confirm only after reviewing your actual authorship declaration; RMIT requires typed name, not a signature image.",
+      "options": [
+        "unset",
+        "confirm"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "Not confirmed"
+        },
+        "confirm": {
+          "zh": "确认",
+          "en": "Confirm"
+        }
+      }
+    },
+    "logo": {
+      "type": "string",
+      "default": "include",
+      "label": {
+        "zh": "封面校徽",
+        "en": "Authorised cover logo"
+      },
+      "description": "Optional authorised RMIT image in cover-logo; no logo is bundled.",
+      "options": [
+        "include",
+        "omit"
+      ],
+      "optionLabels": {
+        "include": {
+          "zh": "显示自供标志",
+          "en": "Show supplied logo"
+        },
+        "omit": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    }
+  }
+}

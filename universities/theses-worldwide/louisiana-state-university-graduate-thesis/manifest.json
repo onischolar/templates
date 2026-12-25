@@ -1,0 +1,299 @@
+{
+  "id": "louisiana-state-university-graduate-thesis",
+  "name": {
+    "zh": "路易斯安那州立大学硕博学位论文",
+    "en": "Louisiana State University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于路易斯安那州立大学硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s theses and doctoral dissertations at Louisiana State University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "LSU Pinkie Gordon Lane Graduate School Thesis & Dissertation Handbook, February 2026, pp.7–17, 24–37; Science/Humanities/Fine Arts guide sheets",
+    "url": "https://lsu.edu/graduateschool/students/files/thesisanddissertationhandbook_feb2026.pdf"
+  },
+  "slotOrder": [
+    "copyright",
+    "dedication",
+    "epigraph",
+    "acknowledgements",
+    "nomenclature",
+    "abstract",
+    "body",
+    "exhibition",
+    "appendix",
+    "bibliography",
+    "vita"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the registered degree, or enter exact degree and level under Other degree.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Master of Education",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "2",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select single or double line spacing, as permitted by the Graduate School.",
+      "options": [
+        "1",
+        "2"
+      ],
+      "optionLabels": {
+        "1": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Use one consistent font family throughout.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif (Times New Roman)"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif (Arial)"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title for Other degree."
+    },
+    "degree_level": {
+      "type": "string",
+      "default": "doctoral",
+      "label": {
+        "zh": "学位层次",
+        "en": "Degree level"
+      },
+      "description": "Used for Other degree only; selects Thesis or Dissertation title-page wording.",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "default": "chapter",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure numbering"
+      },
+      "description": "Choose chapter-based or continuous numbering consistently.",
+      "options": [
+        "chapter",
+        "continuous"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "按章",
+          "en": "Chapter-based"
+        },
+        "continuous": {
+          "zh": "全文连续",
+          "en": "Continuous"
+        }
+      },
+      "setup": false
+    },
+    "discipline": {
+      "type": "string",
+      "default": "science",
+      "label": {
+        "zh": "论文体例",
+        "en": "Thesis style"
+      },
+      "description": "Choose the official numbered, unnumbered or MFA studio arts layout.",
+      "options": [
+        "science",
+        "humanities",
+        "finearts"
+      ],
+      "optionLabels": {
+        "science": {
+          "zh": "理工编号",
+          "en": "Numbered science"
+        },
+        "humanities": {
+          "zh": "人文不编号",
+          "en": "Unnumbered humanities"
+        },
+        "finearts": {
+          "zh": "艺术展览",
+          "en": "Studio art MFA"
+        }
+      },
+      "setup": true
+    },
+    "heading_case": {
+      "type": "string",
+      "default": "headline",
+      "label": {
+        "zh": "标题大小写",
+        "en": "Heading case"
+      },
+      "description": "Use one consistent main-heading capitalization style.",
+      "options": [
+        "headline",
+        "upper"
+      ],
+      "optionLabels": {
+        "headline": {
+          "zh": "标题式",
+          "en": "Headline case"
+        },
+        "upper": {
+          "zh": "全大写",
+          "en": "All capitals"
+        }
+      },
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Use the exact department name including its article, e.g., The Department of History.",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Enter the expected graduation month and year, e.g., May 2027.",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已有学位",
+        "en": "Prior degrees"
+      },
+      "description": "Enter prior degrees, institutions and years, one per line.",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "If registered copyright, enter the publication year, e.g., 2027.",
+      "setup": false
+    },
+    "mfa_layout": {
+      "type": "string",
+      "default": "woven",
+      "label": {
+        "zh": "艺术作品位置",
+        "en": "Studio art placement"
+      },
+      "description": "MFA only: choose images woven into the essay, or a separate exhibition gallery.",
+      "options": [
+        "woven",
+        "gallery"
+      ],
+      "optionLabels": {
+        "woven": {
+          "zh": "正文配图",
+          "en": "Images in essay"
+        },
+        "gallery": {
+          "zh": "独立展览",
+          "en": "Separate gallery"
+        }
+      }
+    }
+  }
+}

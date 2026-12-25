@@ -40,11 +40,19 @@
   })
   counter(page).update(0)
   set document(title:meta.title,author:aa.map(a=>a.name))
-  set heading(numbering:(..ns)=>context {
+  let first-primary(node) = {
+    if node.func() == heading and node.at("depth", default: 1) == 1 { node }
+    else if node.has("children") {
+      node.children.map(first-primary).find(x => x != none)
+    }
+    else if node.has("body") { first-primary(node.body) }
+    else { none }
+  }
+  let first-raw-heading = first-primary(slots.at("body", default: []))
+  set heading(numbering:(..ns)=>{
     let xs=ns.pos()
-    let h=query(heading.where(level:1)).at(0,default:none)
-    let shift=if h!=none and h.body==[引言]{1}else{0}
-    if xs.first()==1 and shift==1{[]}else{
+    let shift=if first-raw-heading!=none and first-raw-heading.body==[引言]{1}else{0}
+    if xs.first()==1 and shift==1{""}else{
       numbering("1.1",xs.first() - shift,..xs.slice(1))
     }
   })

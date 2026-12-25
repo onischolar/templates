@@ -1,0 +1,243 @@
+{
+  "id": "washington-university-in-st-louis-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "圣路易斯华盛顿大学硕博学位论文",
+    "en": "Washington University in St. Louis Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于圣路易斯华盛顿大学校级博士学位论文及文理学院研究生硕士学位论文。OniScholar 社区模板。",
+    "en": "For WashU university-wide Ph.D. dissertations and Arts & Sciences graduate master’s theses. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "WashU PhD Dissertation Guide, October 2026; official Dissertation Template 2022 update; Arts & Sciences Master’s Thesis Guide June 2016 and Thesis Template January 2023 (currently linked)",
+    "url": "https://provost.washu.edu/vpge/phd-education-and-governance/"
+  },
+  "slotOrder": [
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "acknowledgements",
+    "dedication",
+    "abstract",
+    "preface",
+    "epigraph",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix",
+    "biography"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose Ph.D. dissertation or Arts & Sciences master’s thesis.",
+      "default": "doctoral",
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official degree name, e.g. Doctor of Philosophy or Master of Arts.",
+      "default": "",
+      "setup": true
+    },
+    "unit": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "Administrative unit"
+      },
+      "description": "Enter the official department, school or division, e.g. Department of Chemistry.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Enter the second line for your program or department when appropriate.",
+      "default": ""
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位专业",
+        "en": "Degree field"
+      },
+      "description": "Enter the official degree field for the abstract, e.g. Chemistry; it may differ from the unit.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter full name, without Ph.D. or academic titles.",
+      "default": "",
+      "setup": true
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席",
+        "en": "Co-chair"
+      },
+      "description": "Enter co-chair’s full name if applicable, without academic titles.",
+      "default": ""
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "其他委员",
+        "en": "Committee members"
+      },
+      "description": "Doctoral only: list other committee members alphabetically by last name, separated by semicolons; omit Ph.D.",
+      "default": ""
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Conferral month"
+      },
+      "description": "Select the actual degree-conferral month.",
+      "default": "May",
+      "options": [
+        "May",
+        "August",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "5 月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "8 月",
+          "en": "August"
+        },
+        "December": {
+          "zh": "12 月",
+          "en": "December"
+        }
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "description": "Enter four-digit conferral year.",
+      "default": "",
+      "setup": true
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Show the optional copyright page. It is neither counted nor numbered.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "不显示",
+          "en": "Omit"
+        }
+      }
+    },
+    "bib_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Bibliography heading"
+      },
+      "description": "Select the label customary in your discipline.",
+      "default": "References",
+      "options": [
+        "References",
+        "Bibliography",
+        "Works Cited"
+      ],
+      "optionLabels": {
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Bibliography": {
+          "zh": "文献目录",
+          "en": "Bibliography"
+        },
+        "Works Cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      }
+    },
+    "figure_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表编号",
+        "en": "Figure numbering"
+      },
+      "description": "Choose sequential figures and tables across the document or chapter-based numbers as shown in the template.",
+      "default": "chapter",
+      "options": [
+        "chapter",
+        "continuous"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "按章",
+          "en": "By chapter"
+        },
+        "continuous": {
+          "zh": "连续",
+          "en": "Continuous"
+        }
+      }
+    }
+  }
+}

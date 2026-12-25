@@ -1,0 +1,171 @@
+{
+  "id": "temple-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "天普大学学位论文",
+    "en": "Temple University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于天普大学研究生院硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master's theses and doctoral dissertations at Temple University. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Temple University Dissertation and Thesis Handbook, revised November 11, 2025, with publicly linked Appendix G1–G3 samples",
+    "url": "https://grad.temple.edu/resources/dissertation-thesis-handbook"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "illustrations",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose the degree category.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Full official degree name, as on your academic record.",
+      "default": "",
+      "setup": true
+    },
+    "diploma_date": {
+      "type": "string",
+      "label": {
+        "zh": "学位授予日期",
+        "en": "Diploma date"
+      },
+      "description": "Official diploma month and year: May, August or December 2026, not defense date.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Advisory chair"
+      },
+      "description": "Name, Advisory Chair, department; include affiliation.",
+      "default": "",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Each full name, title and affiliation; separate entries by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题格式",
+        "en": "Heading format"
+      },
+      "description": "Numbered headings are permitted only in hard-science fields.",
+      "default": "apa",
+      "setup": true,
+      "options": [
+        "apa",
+        "numeric"
+      ],
+      "optionLabels": {
+        "apa": {
+          "zh": "APA格式",
+          "en": "APA-based"
+        },
+        "numeric": {
+          "zh": "数字编号",
+          "en": "Numbered"
+        }
+      }
+    },
+    "copyright": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Copyright page"
+      },
+      "description": "Include the optional copyright page.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "保留",
+          "en": "Include"
+        },
+        "no": {
+          "zh": "省略",
+          "en": "Omit"
+        }
+      }
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "书目标题",
+        "en": "Source list title"
+      },
+      "description": "Choose the title prescribed by your discipline.",
+      "default": "references",
+      "options": [
+        "references",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        }
+      }
+    }
+  }
+}

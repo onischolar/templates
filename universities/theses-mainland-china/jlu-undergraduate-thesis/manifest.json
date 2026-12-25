@@ -1,0 +1,159 @@
+{
+  "id": "jlu-undergraduate-thesis",
+  "name": {
+    "zh": "吉林大学本科生毕业论文（设计）",
+    "en": "Jilin University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于吉林大学本科生毕业论文（设计）。OniScholar 社区模板。",
+    "en": "For undergraduate theses and graduation projects at Jilin University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "吉林大学2026届本科生毕业论文（设计）工作手册，第五部分（2025年11月13日）",
+    "url": "https://wxy.jlu.edu.cn/info/1051/20533.htm"
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "preface",
+    "abstract",
+    "symbols",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "notes",
+    "appendix",
+    "acknowledgements"
+  ],
+  "params": {
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题目",
+        "en": "English title"
+      },
+      "description": "填写题目的外文翻译。",
+      "setup": true,
+      "default": ""
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      },
+      "description": "填写实际班级。",
+      "setup": true,
+      "default": ""
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "填写学校统一编排的学号。",
+      "setup": true,
+      "default": ""
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "填写学院全称。",
+      "setup": true,
+      "default": ""
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "填写专业全称。",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "填写导师姓名。",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor_title": {
+      "type": "string",
+      "label": {
+        "zh": "职称",
+        "en": "Academic title"
+      },
+      "description": "校外导师请填写职称及单位。",
+      "setup": true,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "如2027年6月。",
+      "setup": true,
+      "default": ""
+    },
+    "duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "双面印刷",
+        "en": "Duplex printing"
+      },
+      "description": "双面印刷时正文右页开始，奇偶页码分别靠右、左。",
+      "setup": true,
+      "default": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "校规允许小四号或四号宋体。",
+      "setup": true,
+      "default": "12",
+      "options": [
+        "12",
+        "14"
+      ],
+      "optionLabels": {
+        "12": {
+          "zh": "小四",
+          "en": "12 pt"
+        },
+        "14": {
+          "zh": "四号",
+          "en": "14 pt"
+        }
+      }
+    },
+    "lists": {
+      "type": "boolean",
+      "label": {
+        "zh": "图表清单",
+        "en": "Lists of figures and tables"
+      },
+      "description": "图表较多时生成清单。",
+      "setup": false,
+      "default": false
+    }
+  },
+  "class": "thesis"
+}

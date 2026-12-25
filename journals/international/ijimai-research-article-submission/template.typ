@@ -173,7 +173,17 @@
     words.slice(take).join(" ")
     parts.slice(i + 1).join()
   })
-  if "introduction" in slots { heading(level: 1)[Introduction]; wrap-text(slots.introduction) }
+  if "introduction" in slots { let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let first-heading=intro-nodes.position(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if first-heading==none {
+      heading(level: 1)[Introduction]
+      wrap-text(intro-content)
+    } else {
+      intro-nodes.slice(0,first-heading+1).join()
+      wrap-text(intro-nodes.slice(first-heading+1).join())
+    }
+  }
   slots.body
   if "appendix" in slots {
     major([Appendix]); counter(heading).update(0)

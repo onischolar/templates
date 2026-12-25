@@ -32,7 +32,7 @@
     c(text(size:18pt,meta.title))
     if g("subtitle")!="" {c(text(size:14pt,g("subtitle")))}
     v(1fr)
-    if named and author!="" {
+    if named and author not in (none, "") {
       c(text(size:11pt,[verfasst von / submitted by]))
       c(text(size:14pt,[#author#if g("prior_degrees")!="" {[, #g("prior_degrees")]}]))
     }

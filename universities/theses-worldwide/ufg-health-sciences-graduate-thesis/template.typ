@@ -270,7 +270,9 @@
   show table: set text(size: 11pt)
   show table.cell: set par(first-line-indent: 0pt, leading: 2pt, spacing: 2pt, justify: false)
   set math.equation(numbering: "(1)", supplement: [Equação])
-  if has("introduction") { heading(level: 1)[Introdução]; slot("introduction") }
+  if has("introduction") { let slot-nodes=if slot("introduction").has("children"){slot("introduction").children}else{(slot("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not slot-has-title{heading(level: 1)[Introdução]};slot("introduction") }
   if has("body") { slot("body") }
   if has("publications") and article { heading(level: 1)[Publicações]; slot("publications") }
   if has("conclusions") { heading(level: 1, if article { [Considerações finais] } else { [Conclusões] }); slot("conclusions") }

@@ -123,15 +123,7 @@
     if ar.len()>3{numbering("(1)",ar.last())}else{ar.map(str).join(".")}
   }
   let is-intro(it)=it.level==1 and it.body==[引言]
-  let count-h(it)={
-    let a=counter(heading).at(it.location())
-    let x=query(heading.where(level:1)).find(is-intro)
-    if x!=none and a.len()>0 and not is-intro(it){
-      if x.location().page() < it.location().page() or (x.location().page()==it.location().page() and x.location().position().y < it.location().position().y){
-        (calc.max(1,a.first()-1),..a.slice(1))
-      }else{a}
-    }else{a}
-  }
+  let count-h(it)=counter(heading).at(it.location())
   let head-no(it)=if it.numbering==none or is-intro(it){[]}else{context [#numbering(nums,..count-h(it))#h(.6em)]}
   let tb=figure.where(kind:table)
   let pic=figure.where(kind:image)
@@ -231,8 +223,18 @@
   set footnote.entry(clearance:10mm,gap:6pt,indent:1em,separator:line(length:30%,stroke:1pt))
   show footnote.entry:set text(size:9pt)
   let section(l,c)={br();heading(l,numbering:none);c}
-  if has(s("introduction")){heading([引言],numbering:none);s("introduction")}
-  s("body")
+  if has(s("introduction")){let intro-content=s("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{set heading(numbering:none);intro-content}else{heading([引言],numbering:none);intro-content}}
+  let body=s("body")
+    let unnumbered-parent=false
+    for it in body.at("children",default:(body,)){
+      if it.func()==heading{
+        if it.depth==1{unnumbered-parent=it.body==[引言]}
+        if unnumbered-parent{{set heading(numbering:none);it}}else{it}
+      }else{it}
+    }
   if has(s("conclusion")){section([结论],s("conclusion"))}
   if has(s("bibliography")){section([参考文献],render-bib(s("bibliography"),size:12pt,leading:lead,entry-spacing:lead))}
   if not blind and has(s("acknowledgements")){section([致谢],s("acknowledgements"))}

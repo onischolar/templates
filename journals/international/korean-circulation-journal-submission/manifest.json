@@ -1,0 +1,243 @@
+{
+  "id": "korean-circulation-journal-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "Korean Circulation Journal 投稿稿",
+    "en": "Korean Circulation Journal Submission"
+  },
+  "description": {
+    "zh": "适用于 Korean Circulation Journal 英文投稿稿及题名页、勘误稿。",
+    "en": "For English manuscripts, title pages and errata submitted to Korean Circulation Journal."
+  },
+  "reference": {
+    "label": "Instructions for Authors, July 2026 revision; official Title Page and Erratum Word style guides",
+    "url": "https://www.e-kcj.org/index.php?body=instructions"
+  },
+  "citationStyle": "american-medical-association",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "author-summary",
+    "abstract",
+    "abstract-background-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "body",
+    "acknowledgements",
+    "funding",
+    "conflict-of-interest",
+    "author-contributions",
+    "equal-contribution",
+    "bibliography",
+    "appendix",
+    "figure-legends",
+    "figures",
+    "tables",
+    "supplementary",
+    "graphical-abstract",
+    "representative-image",
+    "erratum-before",
+    "erratum-after"
+  ],
+  "params": {
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Article type"
+      },
+      "description": "Research Letters cannot include supplemental materials; do not remove genuine authors.",
+      "setup": true,
+      "default": "Original Research",
+      "options": [
+        "Original Research",
+        "State of the Art Review",
+        "Clinical Practice Guideline",
+        "Special Issue",
+        "Perspective for Outbreaking Issues",
+        "Editorial",
+        "Images in Cardiovascular Medicine",
+        "Letter to the Editor",
+        "Research Letter",
+        "Erratum"
+      ],
+      "optionLabels": {
+        "Original Research": {
+          "zh": "研究论文",
+          "en": "Original Research"
+        },
+        "State of the Art Review": {
+          "zh": "综述",
+          "en": "State of the Art Review"
+        },
+        "Clinical Practice Guideline": {
+          "zh": "临床指南",
+          "en": "Clinical Practice Guideline"
+        },
+        "Special Issue": {
+          "zh": "专题",
+          "en": "Special Issue"
+        },
+        "Perspective for Outbreaking Issues": {
+          "zh": "热点观点",
+          "en": "Perspective for Outbreaking Issues"
+        },
+        "Editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "Images in Cardiovascular Medicine": {
+          "zh": "心血管影像",
+          "en": "Images in Cardiovascular Medicine"
+        },
+        "Letter to the Editor": {
+          "zh": "读者来信",
+          "en": "Letter to the Editor"
+        },
+        "Research Letter": {
+          "zh": "研究通信",
+          "en": "Research Letter"
+        },
+        "Erratum": {
+          "zh": "勘误",
+          "en": "Erratum"
+        }
+      }
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "文件类型",
+        "en": "Document part"
+      },
+      "description": "Select the complete manuscript, separate title page, or anonymous main manuscript.",
+      "setup": true,
+      "default": "Complete manuscript",
+      "options": [
+        "Complete manuscript",
+        "Title page",
+        "Blinded main manuscript"
+      ],
+      "optionLabels": {
+        "Complete manuscript": {
+          "zh": "完整稿",
+          "en": "Complete manuscript"
+        },
+        "Title page": {
+          "zh": "题名页",
+          "en": "Title page"
+        },
+        "Blinded main manuscript": {
+          "zh": "匿名主稿",
+          "en": "Blinded main manuscript"
+        }
+      }
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Select A4 or US Letter.",
+      "setup": true,
+      "default": "a4",
+      "options": [
+        "a4",
+        "us-letter"
+      ],
+      "optionLabels": {
+        "a4": {
+          "zh": "A4",
+          "en": "a4"
+        },
+        "us-letter": {
+          "zh": "美国信纸",
+          "en": "us-letter"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Running title"
+      },
+      "description": "Enter a title of 45 characters or fewer, including spaces."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "作者学位",
+        "en": "Author degrees"
+      },
+      "description": "Enter degrees in author order, separated by semicolons without spaces, e.g. MD;PhD;MD, PhD. Leave missing entries empty."
+    },
+    "correspondence_degree": {
+      "type": "string",
+      "label": {
+        "zh": "通讯作者学位",
+        "en": "Corresponding degree"
+      },
+      "description": "Enter the academic degrees of the corresponding author."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter institutional affiliation, street, city, postal code and country."
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "电话",
+        "en": "Telephone"
+      },
+      "description": "Enter the corresponding author’s telephone number."
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Fax"
+      },
+      "description": "Enter the corresponding author’s fax number, if available."
+    },
+    "total_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "总词数",
+        "en": "Total word count"
+      },
+      "description": "Enter actual main text, acknowledgements, references and legends word count; exclude title, abstract and tables."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the actual abstract word count."
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Figure and table count"
+      },
+      "description": "Enter the actual number of figures and tables, including supplemental items."
+    },
+    "erratum_subject": {
+      "type": "string",
+      "label": {
+        "zh": "勘误内容",
+        "en": "Correction subject"
+      },
+      "description": "Enter the affected part of the article, e.g. funding statement or Figure 2."
+    }
+  }
+}

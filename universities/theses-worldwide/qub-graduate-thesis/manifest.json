@@ -1,0 +1,147 @@
+{
+  "id": "qub-graduate-thesis",
+  "name": {
+    "zh": "贝尔法斯特女王大学研究学位论文",
+    "en": "Queen's University Belfast Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于贝尔法斯特女王大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at Queen's University Belfast. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Queen's University Belfast Student Centre, Thesis Format (current pre-viva and Pure final submission guidance, accessed December 2026)",
+    "url": "https://www.qub.ac.uk/directorates/sgc/srecords/Examinations/Postgraduate-Research/ThesisFormat/"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract_en",
+    "declaration",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Medicine",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact approved degree if Other is selected."
+    },
+    "prior_degrees": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已有学位",
+        "en": "Degrees held"
+      },
+      "description": "Your qualifications already awarded, e.g. BSc, MSc.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "School"
+      },
+      "description": "Official School name, e.g. School of Social Sciences, Education and Social Work.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year of submission.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "2": {
+          "zh": "2倍",
+          "en": "2"
+        }
+      }
+    },
+    "english_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "English translation only if your thesis is in another officially approved language."
+    }
+  },
+  "review": {
+    "privateParams": [
+      "prior_degrees"
+    ],
+    "privateSlots": [
+      "declaration",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

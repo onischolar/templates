@@ -42,7 +42,12 @@
     v(15pt)
   }
   slots.body
-  if innovation and "conclusion" in slots {heading[结束语];slots.conclusion}
+  if innovation and "conclusion" in slots {{
+    let section-content = slots.conclusion
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading[结束语] }; section-content
+  }}
   if slots.bibliography not in (none,[]) {label([参考文献],centred:true);render-bib(slots.bibliography)}
   if innovation and "appendix" in slots {heading(numbering:none,outlined:false)[附录];slots.appendix}
 }

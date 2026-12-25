@@ -44,7 +44,7 @@
       v(1.5fr)
       c(strong([Inaugural-Dissertation zur Erlangung der Doktorwürde der #if dental {[Zahnmedizin]} else {[Humanmedizin]} der Medizinischen Fakultät der Universität Bern]))
       v(1fr)
-      if named and author!="" {c([vorgelegt von]);v(6mm);c(author)}
+      if named and author not in (none, "") {c([vorgelegt von]);v(6mm);c(author)}
       v(1fr)
       if named and g("origin")!="" {c(g("origin"))}
       if g("publication_state") not in ("","unpublished") and g("publication")!="" {
@@ -64,7 +64,7 @@
       c(text(size:20pt,meta.title))
       if g("study_design")!="" {v(4pt);c(text(size:14pt,g("study_design")))}
       v(7pt)
-      if named and author!="" {
+      if named and author not in (none, "") {
         c(if de {[Vorgelegt am #g("submission_date") von]} else {[Master Thesis submitted by]})
         c(text(size:14pt,weight:"bold",author))
         if g("student_id")!="" {c(text(size:11pt,if de {[Matrikelnummer #g("student_id")]} else {[Immatriculation No. #g("student_id")]}))}

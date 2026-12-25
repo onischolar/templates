@@ -32,7 +32,7 @@
       centered([am Fachbereich Philosophie und Geisteswissenschaften])
       centered([der Freien Universität Berlin])
       v(15mm)
-      if names != "" {
+      if names not in (none, "") {
         centered([vorgelegt von])
         centered(names)
       }
@@ -64,7 +64,7 @@
     if named {
       align(right, {
         if g("submission_date") != "" { block([Abgabedatum: #g("submission_date")]) }
-        if names != "" { block(names) }
+        if names not in (none, "") { block(names) }
         if g("email") != "" { block(g("email")) }
         v(13pt)
         if g("semester") != "" { block(g("semester")) }
@@ -157,7 +157,7 @@
     if named and has("contribution") { part([Erklärung über den Eigenanteil], s("contribution")) }
     if named and has("biography") { part([Lebenslauf], s("biography")) }
   }
-  if named and (names != "" or has("declaration")) {
+  if named and (names not in (none, "") or has("declaration")) {
     next()
     plain([Eigenständigkeitserklärung])
     if has("declaration") {

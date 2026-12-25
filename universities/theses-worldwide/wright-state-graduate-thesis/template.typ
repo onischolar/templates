@@ -67,7 +67,7 @@
  let date-row=block(width:100%,above:0pt,below:0pt,align(right,single(if blind {[]}else{m("defense-date")})))
  date-row
  v(4pt,weak:false)
- let statement=block(width:100%,above:0pt,below:0pt,single([I HEREBY RECOMMEND THAT THE #upper(noun) PREPARED UNDER MY SUPERVISION#if author!="" [ BY #author], ENTITLED #title, BE ACCEPTED IN PARTIAL FULFILLMENT OF THE REQUIREMENTS FOR THE DEGREE OF #degree.]))
+ let statement=block(width:100%,above:0pt,below:0pt,single([I HEREBY RECOMMEND THAT THE #upper(noun) PREPARED UNDER MY SUPERVISION#if author not in (none, "") [ BY #author], ENTITLED #title, BE ACCEPTED IN PARTIAL FULFILLMENT OF THE REQUIREMENTS FOR THE DEGREE OF #degree.]))
  statement
  let short-rule=if l==108pt {180pt}else{199pt}
  let signup(person,role:[],step:18pt,factor:1)=block(width:100%,above:0pt,below:0pt,breakable:false,{

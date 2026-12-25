@@ -216,7 +216,15 @@
     }
   }
   let tail(t)= {mb(); heading(t,numbering:none)}
-  if "conclusion" in slots{tail([Conclusion]);x("conclusion")}
+  if "conclusion" in slots{let section-content=x("conclusion")
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      mb();
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+      }
+    } else { tail([Conclusion]);x("conclusion") }}
   if slots.bibliography not in (none,[]){tail([References]);render-bib(slots.bibliography,size:12pt,leading:8pt,entry-spacing:8pt)}
   if "appendix" in slots{
     let i=0

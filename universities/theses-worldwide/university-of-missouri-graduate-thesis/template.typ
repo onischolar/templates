@@ -64,7 +64,7 @@
    }
  }
  flip()
- let appro=if author!="" {[presented by #author,]}else{[]}
+ let appro=if author not in (none, "") {[presented by #author,]}else{[]}
  let declaration(c)=block(width:100%,above:0pt,below:0pt,{set par(first-line-indent:0pt,leading:1.8pt);c})
  {set page(margin:bm)
   declaration([The undersigned, appointed by the dean of the Graduate School, have examined the #lower(noun) entitled])
@@ -122,7 +122,7 @@
  {
    set page(margin:1in,numbering:"i",footer:context align(center,move(dx:18pt,box(counter(page).display("i")))),footer-descent:21pt)
    span(upper(title),step:13.8pt)
-   if author!=""{v(15.6pt,weak:false);span(author,step:13.8pt)}
+   if author not in (none, ""){v(15.6pt,weak:false);span(author,step:13.8pt)}
    if supervisors!=[]{v(15.6pt,weak:false);span(supervisors,step:13.8pt)}
    {show heading:set block(below:36.6pt,sticky:true);head([ABSTRACT])}
    {set par(first-line-indent:(amount:28.8pt,all:true));s("abstract")}
@@ -205,6 +205,6 @@
  }
  if not blind and (phd or has("biography")){
    flip();v(23.8pt,weak:false);{show heading:set block(below:51.2pt,sticky:true);head([VITA])}
-   if has("biography"){s("biography")}else if author!=""{author}
+   if has("biography"){s("biography")}else if author not in (none, ""){author}
  }
 }

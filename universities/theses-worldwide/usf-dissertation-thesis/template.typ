@@ -100,7 +100,7 @@
   v(43.2pt)
   c-line([by])
   v(43.2pt)
-  c-line(if person=="" {box(height:12pt)} else {person})
+  c-line(if person in (none, "") {box(height:12pt)} else {person})
   v(57pt)
   c-line(single({
     [A #if doctoral { "dissertation" } else { "thesis" } submitted in partial fulfillment]
@@ -122,7 +122,7 @@
   c-line([Keywords: #g("keywords")])
   v(15.6pt)
   let year=g("copyright_year")
-  if blind or person=="" {c-line([Copyright © #year])}
+  if blind or person in (none, "") {c-line([Copyright © #year])}
   else {c-line([Copyright © #year, #person])}
   if not blind and s("dedication")!=[] {
     part([Dedication],if g("dedication_alignment")=="center" {align(center,noindent(s("dedication")))} else {s("dedication")},listed:false)

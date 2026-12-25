@@ -28,7 +28,10 @@
   if title != "" {
     block(width:100%,below:9.96pt,sticky:true,text(size:21.96pt,weight:"bold",title))
   }
-  let sec(h,k) = if has(k) { heading(h); s(k) }
+  let sec(h,k) = if has(k) { if k=="introduction"{let intro-content=s(k)
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if not intro-titled{heading(h)};intro-content}else{heading(h); s(k)} }
   sec([Abstract:], "abstract")
   sec([Introduction:], "introduction")
   sec([Objectives of the Study:], "objectives")

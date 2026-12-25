@@ -76,14 +76,7 @@
   set heading(numbering:section)
   show heading:h=>context{
     let intro=h.level==1 and h.body in ([引言],[引 言],[引　言])
-    let n=if h.numbering==none or intro{[]}else{
-      let counts=counter(heading).at(h.location())
-      let heads=query(heading.where(level:1)).filter(x=>x.numbering!=none)
-      if counts.len()>0 and heads.len()>0 and heads.first().body in ([引言],[引 言],[引　言]){
-        counts.at(0)=calc.max(1,counts.first()-1)
-      }
-      section(..counts)
-    }
+    let n=if h.numbering==none{[]}else{numbering(h.numbering,..counter(heading).at(h.location()))}
     block(width:100%,sticky:true,above:if h.level==1{10pt}else{lead},below:if h.level==1{10pt}else{lead},{
       set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
       if h.level==1{align(center,text(font:zh-sans,size:14pt,weight:"bold",[#n#h.body]))}
@@ -110,7 +103,14 @@
   show table.cell:set text(size:10.5pt)
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
   set math.equation(numbering:"(1)",number-align:right,supplement:[式])
-  s("body")
+  let content-body=s("body")
+    let unnumbered-parent=false
+    for item in content-body.at("children",default:(content-body,)){
+      if item.func()==heading{
+        if item.depth==1{unnumbered-parent=item.body in ([引言],[引 言],[引　言])}
+        if item.depth==1 and unnumbered-parent{{set heading(numbering:none);item}}else{item}
+      }else{item}
+    }
   if has("appendix"){heading(numbering:none)[附录];s("appendix")}
   if has("bibliography"){
     block(width:100%,sticky:true,above:pitch,below:lead,text(font:zh-sans)[参考文献：])

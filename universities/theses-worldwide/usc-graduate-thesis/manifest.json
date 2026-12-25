@@ -1,0 +1,232 @@
+{
+  "id": "usc-graduate-thesis",
+  "name": {
+    "zh": "南加州大学硕博学位论文",
+    "en": "University of Southern California Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于南加州大学硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Southern California theses and dissertations. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "USC Graduate School Thesis and Dissertation Guidelines (March 2020 PDF, linked from current Graduate School site)",
+    "url": "https://graduateschool.usc.edu/wp-content/uploads/2020/11/Manuscript_Formatting_and_Documentation_Styles.pdf"
+  },
+  "slotOrder": [
+    "epigraph",
+    "dedication",
+    "acknowledgements",
+    "abbreviations",
+    "abstract",
+    "preface",
+    "introduction",
+    "body",
+    "glossary",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the degree title matching the official title-page example.",
+      "default": "phd",
+      "options": [
+        "phd",
+        "edd",
+        "professional",
+        "ma",
+        "ms",
+        "other_master"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "EdD"
+        },
+        "professional": {
+          "zh": "其他专业博士",
+          "en": "Other doctorate"
+        },
+        "ma": {
+          "zh": "文学硕士",
+          "en": "MA"
+        },
+        "ms": {
+          "zh": "理学硕士",
+          "en": "MS"
+        },
+        "other_master": {
+          "zh": "其他硕士",
+          "en": "Other master’s"
+        }
+      },
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "For professional doctorates and master’s degrees, enter the school name without USC, e.g. Viterbi School of Engineering.",
+      "default": "",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Enter the degree program, e.g. Education. For other degrees, use the full field following Doctor of or Master of.",
+      "default": "",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter an optional subtitle; leave blank if none.",
+      "default": "",
+      "setup": false
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Conferral month"
+      },
+      "description": "Choose the degree conferral month.",
+      "default": "unspecified",
+      "options": [
+        "unspecified",
+        "December",
+        "May",
+        "August"
+      ],
+      "optionLabels": {
+        "December": {
+          "zh": "十二月",
+          "en": "December"
+        },
+        "May": {
+          "zh": "五月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "八月",
+          "en": "August"
+        },
+        "unspecified": {
+          "zh": "未填",
+          "en": "Not set"
+        }
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the four-digit conferral year, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "folio_align": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Choose the same bottom page number position throughout the manuscript.",
+      "default": "center",
+      "options": [
+        "center",
+        "right"
+      ],
+      "optionLabels": {
+        "center": {
+          "zh": "居中",
+          "en": "Centered"
+        },
+        "right": {
+          "zh": "靠右",
+          "en": "Right aligned"
+        }
+      },
+      "setup": false
+    },
+    "body_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body size"
+      },
+      "description": "The official guide allows 11 or 12 point body text.",
+      "default": "12",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      },
+      "setup": false
+    },
+    "bib_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Choose the heading expected by your discipline.",
+      "default": "references",
+      "options": [
+        "references",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        }
+      },
+      "setup": false
+    }
+  },
+  "class": "thesis",
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "epigraph"
+    ]
+  }
+}

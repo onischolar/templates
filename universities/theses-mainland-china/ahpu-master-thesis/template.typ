@@ -123,7 +123,13 @@
   show figure.caption:set text(size:10.5pt)
   show table.cell:set text(size:10.5pt)
   set math.equation(numbering:n=>[(#figfmt(n))])
-  if has("introduction"){heading([引言],numbering:none);s("introduction")}
+  if has("introduction"){let slot-nodes=if s("introduction").has("children"){s("introduction").children}else{(s("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if slot-has-title{
+      for it in slot-nodes{
+        if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+      }
+    }else{heading([引言],numbering:none);s("introduction")}}
   s("body")
   let start(t)={pb();heading(t,numbering:none)}
   if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){start([参考文献]);render-bib(s("bibliography"),size:10.5pt,leading:7pt,entry-spacing:7pt)}

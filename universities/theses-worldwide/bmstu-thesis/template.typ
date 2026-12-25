@@ -163,10 +163,18 @@
   }
   set math.equation(numbering:n=>[(#n)],supplement:tr([Формула],[Equation]),number-align:right)
   show footnote.entry:set text(size:10pt)
-  let part(title,body,listed:true)={
+  let part(title,body,listed:true,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   if referat and has(s("abstract-cover-verso")){s("abstract-cover-verso");pagebreak(weak:true)}
   if not research{
@@ -181,7 +189,7 @@
     }
   }
   if not research and has(s("abbreviations")){part([СПИСОК ОБОЗНАЧЕНИЙ И СОКРАЩЕНИЙ],s("abbreviations"))}
-  if has(s("introduction")){part(tr([ВВЕДЕНИЕ],[INTRODUCTION]),s("introduction"))}
+  if has(s("introduction")){part(tr([ВВЕДЕНИЕ],[INTRODUCTION]),s("introduction"),owned-heading:true)}
   s("body")
   if has(s("conclusion")){part(tr([ЗАКЛЮЧЕНИЕ],[CONCLUSION]),s("conclusion"))}
   if research and not referat and has(s("abbreviations")){part(tr([СПИСОК СОКРАЩЕНИЙ И УСЛОВНЫХ ОБОЗНАЧЕНИЙ],[LIST OF ABBREVIATIONS]),s("abbreviations"))}

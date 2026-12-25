@@ -71,7 +71,7 @@
   let unnumbered = ([引言],[前言],[绪论],[引语],[结语],[结论],[结束语],[Introduction],[Conclusion])
   let section-number(..args) = {
     let n = args.pos()
-    let v = if intro { (calc.max(1,n.first()-1),)+n.slice(1) } else { n }
+    let v = n
     if n.len() == 1 { numbering("一、", v.last()) }
     else if n.len() == 2 { numbering("（一）", v.last()) }
     else if n.len() == 3 { numbering("1、", v.last()) }
@@ -141,7 +141,14 @@
   {
     show footnote:note-render
     show table.cell:c=>if has-note(c.body){endnoted(c.body)}else{c}
-    if has(s("body")){endnoted(s("body"))}
+    if has(s("body")){let content-body=s("body")
+    let unnumbered-parent=false
+    for item in content-body.at("children",default:(content-body,)){
+      if item.func()==heading{
+        if item.depth==1{unnumbered-parent=item.body in unnumbered}
+        if item.depth==1 and unnumbered-parent{{set heading(numbering:none);endnoted(item)}}else{endnoted(item)}
+      }else{endnoted(item)}
+    }}
     if has(s("appendix")){heading(numbering: none)[附录]; endnoted(s("appendix"))}
     if not meta.is_blind and has(s("acknowledgements")){field([致谢：],endnoted(s("acknowledgements")))}
   }

@@ -1,0 +1,110 @@
+{
+  "id": "nova-southeastern-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "诺瓦东南大学哈尔莫斯文理学院硕博学位论文",
+    "en": "Nova Southeastern University Halmos College Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于诺瓦东南大学哈尔莫斯文理学院海洋与环境科学、生物科学方向的传统硕士论文和博士学位论文。OniScholar 社区模板。",
+    "en": "For traditional master’s theses and Ph.D. dissertations in Marine and Environmental Sciences or Biological Sciences at NSU’s Halmos College of Arts and Sciences. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NSU Halmos College of Arts & Sciences ETD Submission Guide, current Traditional ETD Formatting and official thesis/dissertation title page templates, accessed December 2026",
+    "url": "https://libguides.nova.edu/hcas-ETD-submission-guide/traditional"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "preface",
+    "abbreviations",
+    "symbols",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select the traditional thesis or dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "master_degree": {
+      "type": "string",
+      "label": {
+        "zh": "硕士学位",
+        "en": "Master’s degree"
+      },
+      "description": "For the thesis, enter the full degree name, e.g. Master of Science.",
+      "default": "Master of Science"
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "专业方向",
+        "en": "Specialty"
+      },
+      "description": "Enter the exact degree specialty recorded in NSUWorks.",
+      "default": "",
+      "setup": true
+    },
+    "defense_month": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Defense month"
+      },
+      "description": "Enter your defense month and year, e.g. May 2026.",
+      "default": "",
+      "setup": true
+    },
+    "lists": {
+      "type": "string",
+      "label": {
+        "zh": "图表目录",
+        "en": "Figure and table lists"
+      },
+      "description": "Include separate lists when figures or tables are present.",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ],
+      "optionLabels": {
+        "on": {
+          "zh": "显示",
+          "en": "Include"
+        },
+        "off": {
+          "zh": "省略",
+          "en": "Omit"
+        }
+      }
+    }
+  }
+}

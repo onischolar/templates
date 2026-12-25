@@ -1,0 +1,35 @@
+{
+  "id": "nserc-discovery-grant-research-proposal",
+  "class": "article",
+  "category": "report",
+  "lang": "en-CA",
+  "name": {"zh": "加拿大 NSERC 发现基金申请附件", "en": "NSERC Discovery Grants Research Proposal"},
+  "description": {
+    "zh": "适用于加拿大 NSERC Discovery Grants 个人项目研究计划、参考文献、预算说明及法语补充附件。",
+    "en": "For NSERC Discovery Grants (individual) research proposals, references, budget justification and French supplemental attachment."
+  },
+  "reference": {
+    "label": "NSERC Discovery Grants program (individual), 2027 competition (2026 application), full application instructions and Research Portal standards",
+    "url": "https://nserc-crsng.canada.ca/en/funding-opportunity/discovery-grants-program-individual"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "american-sociological-association",
+  "slotOrder": ["abstract", "recent-progress", "objectives", "literature-review", "methodology", "impact", "introduction", "body", "conclusion", "appendix", "bibliography", "budget-justification", "french-supplement"],
+  "params": {
+    "attachment": {
+      "type": "string",
+      "label": {"zh": "附件类型", "en": "Attachment"},
+      "description": "Proposal 5 pages; references/budget each 2 pages; French-only supplemental proposal 1 page. Select manuscript language; no hyperlinks.",
+      "default": "proposal",
+      "setup": true,
+      "options": ["proposal","references","budget","french-supplement"],
+      "optionLabels": {
+        "proposal": {"zh":"研究计划","en":"Proposal"},
+        "references": {"zh":"参考文献","en":"List of references"},
+        "budget": {"zh":"预算说明","en":"Budget justification"},
+        "french-supplement": {"zh":"法语补充计划","en":"French supplemental proposal"}
+      }
+    }
+  },
+  "review": {"privateFields":["authors"],"privateSlots":["acknowledgements"]}
+}

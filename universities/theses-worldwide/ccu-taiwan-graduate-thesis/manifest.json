@@ -1,0 +1,132 @@
+{
+  "id": "ccu-taiwan-graduate-thesis",
+  "name": {
+    "zh": "國立中正大學碩博士學位論文",
+    "en": "National Chung Cheng University Graduate Thesis"
+  },
+  "description": {
+    "zh": "適用於國立中正大學研究生碩士及博士學位論文通用格式。OniScholar 社群範本",
+    "en": "For National Chung Cheng University master’s and doctoral theses in the university-wide general format. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國立中正大學圖書館電子論文撰寫格式操作指南（2026下載版）",
+    "url": "https://ndltdcc.ncl.edu.tw/userfiles/CCU00/files/%E9%9B%BB%E5%AD%90%E8%AB%96%E6%96%87%E6%92%B0%E5%AF%AB%E6%A0%BC%E5%BC%8F%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97.docx"
+  },
+  "slotOrder": [
+    "approval",
+    "authorization",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "body",
+    "bibliography",
+    "appendix",
+    "watermark"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位類型",
+        "en": "Degree"
+      },
+      "description": "選擇碩士或博士。",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "填寫正式學系或研究所全名；本文依各系所規定。",
+      "setup": true,
+      "default": ""
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Supervisor"
+      },
+      "description": "填寫指導教授姓名及職稱。",
+      "setup": true,
+      "default": ""
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文題目",
+        "en": "English title"
+      },
+      "description": "中文稿件填英文題目。",
+      "setup": true,
+      "default": ""
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題目",
+        "en": "Chinese title"
+      },
+      "description": "英文稿件填中文題目。",
+      "setup": false,
+      "default": ""
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Date"
+      },
+      "description": "如中華民國115年6月。",
+      "setup": true,
+      "default": ""
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "標題編次",
+        "en": "Heading numbering"
+      },
+      "description": "中文數字或阿拉伯數字；英文稿用西式。",
+      "setup": true,
+      "default": "chinese",
+      "options": [
+        "chinese",
+        "western"
+      ],
+      "optionLabels": {
+        "chinese": {
+          "zh": "中式",
+          "en": "Chinese"
+        },
+        "western": {
+          "zh": "西式",
+          "en": "Western"
+        }
+      }
+    }
+  }
+}

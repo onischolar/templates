@@ -1,0 +1,90 @@
+{
+  "id": "wellcome-discovery-awards-research-proposal",
+  "name": {
+    "zh": "Wellcome Discovery Awards 研究计划书",
+    "en": "Wellcome Discovery Awards Research Proposal"
+  },
+  "description": {
+    "zh": "适用于 Wellcome Discovery Awards 研究构想、补充材料及参考文献等长文内容。",
+    "en": "Research vision, additional information and references for Wellcome Discovery Awards applications."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Wellcome Discovery Award sample full application, 23 September 2026, pp.4, 6–7",
+    "url": "https://cms.wellcome.org/sites/default/files/2021-08/sample-full-app-form-wellcome-discovery-award.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "aims",
+    "outcomes",
+    "background",
+    "approach",
+    "workplan",
+    "body",
+    "additional-information",
+    "bibliography"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "文档用途",
+        "en": "Document part"
+      },
+      "description": "Vision ≤3000 words, no figures/tables. Additional ≤2 A4 pages (except Gantt). Summary ≤200 words. Refs ≤3000 words; all ≤10 authors.",
+      "default": "vision",
+      "options": [
+        "vision",
+        "additional",
+        "references",
+        "summary"
+      ],
+      "optionLabels": {
+        "vision": {
+          "zh": "研究构想PDF",
+          "en": "Research vision PDF"
+        },
+        "additional": {
+          "zh": "补充材料PDF",
+          "en": "Additional information PDF"
+        },
+        "references": {
+          "zh": "参考文献文本",
+          "en": "References text"
+        },
+        "summary": {
+          "zh": "研究摘要文本",
+          "en": "Research summary text"
+        }
+      },
+      "setup": true
+    },
+    "include_title": {
+      "type": "string",
+      "label": {
+        "zh": "显示题名",
+        "en": "Show title"
+      },
+      "description": "Show the project title when needed; references and summary are separate text fields, not upload PDFs.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "Show"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    }
+  }
+}

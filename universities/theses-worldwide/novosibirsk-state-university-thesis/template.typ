@@ -133,10 +133,18 @@
   show heading.where(level:2):it=>if research{align(center,it)}else{pad(left:12.5mm,it)}
   show heading.where(level:3):it=>if research{align(center,it)}else{pad(left:12.5mm,it)}
   show heading.where(level:4):it=>pad(left:12.5mm,it)
-  let part(title,body,listed:true,new-page:true)={
+  let part(title,body,listed:true,new-page:true,owned-heading:false)={
     if new-page{pagebreak(weak:true)}
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   let letters="АБВГДЕЖИКЛМНПРСТУФХЦШЩЭЮЯ"
   let app(n)=letters.clusters().at(n - 1,default:str(n))
@@ -216,7 +224,7 @@
       part([Оглавление],{set par(first-line-indent:0pt);outline(title:none,depth:4,indent:12pt)},listed:false)
       pagebreak(weak:true)
     }
-    if has(s("introduction")){part([Введение],s("introduction"))}
+    if has(s("introduction")){part([Введение],s("introduction"),owned-heading:true)}
     s("body")
     if has(s("conclusion")){part([Заключение],s("conclusion"))}
     if research and has(s("research-sources")){part([Список источников],s("research-sources"))}

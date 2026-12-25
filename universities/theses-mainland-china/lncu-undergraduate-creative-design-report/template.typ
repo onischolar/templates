@@ -123,7 +123,14 @@
     text(size:10.5pt)[辽宁传媒学院本科毕业设计创作报告];v(0pt);line(length:100%,stroke:.5pt)
   }))
   counter(page).update(1)
-  if s("introduction")!=none {v(26pt);heading(numbering:none)[绪　论];v(12pt);s("introduction");pagebreak(weak:true)}
+  if s("introduction")!=none {v(26pt)
+    let intro-content=s("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let root= intro-nodes.position(it=>it.func()==heading and it.depth==1)
+    if root==none{heading(numbering:none)[绪　论]}else{{set heading(numbering:none);intro-nodes.at(root)}}
+    v(12pt)
+    if root==none{intro-content}else{(intro-nodes.slice(0,root)+intro-nodes.slice(root+1)).join()}
+    pagebreak(weak:true)}
   {
     show heading.where(level:1): h=>{
       if h.numbering!=none {counter(figure.where(kind:image)).update(0);counter(figure.where(kind:table)).update(0)}

@@ -1,0 +1,273 @@
+{
+  "id": "university-of-helsinki-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fi-FI",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "赫尔辛基大学博士论文",
+    "en": "University of Helsinki Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于赫尔辛基大学博士论文，含芬兰语、瑞典语与英语专著式及论文合集。OniScholar 社区模板。",
+    "en": "Doctoral theses for the University of Helsinki in Finnish, Swedish or English, including monographs and article-based theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "University of Helsinki / Unigrafia writing template and accessibility guide, December 2026 (English, Finnish, Swedish)",
+    "url": "https://unigrafia.fi/en/services/support-services/dissertations-university-of-helsinki/"
+  },
+  "params": {
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "For an article-based thesis, include the original publication list and author contributions.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "articles"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著式",
+          "en": "Monograph"
+        },
+        "articles": {
+          "zh": "论文合集",
+          "en": "Article-based"
+        }
+      },
+      "default": "monograph"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty"
+      },
+      "description": "Enter the faculty name in the form used in the official public-examination sentence, e.g. Humanistisen tiedekunnan.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "部门",
+        "en": "Department"
+      },
+      "description": "Enter your department or research unit.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目",
+        "en": "Programme"
+      },
+      "description": "Enter the doctoral programme name.",
+      "setup": true
+    },
+    "defense_venue": {
+      "type": "string",
+      "label": {
+        "zh": "答辩地点",
+        "en": "Defence venue"
+      },
+      "description": "Enter the examination venue in the thesis language.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the date and time in the thesis language.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of publication.",
+      "setup": true
+    },
+    "series": {
+      "type": "string",
+      "label": {
+        "zh": "出版系列",
+        "en": "Series"
+      },
+      "description": "Enter the publication series, e.g. Dissertationes Universitatis Helsingiensis.",
+      "setup": false
+    },
+    "series_id": {
+      "type": "string",
+      "label": {
+        "zh": "系列编号",
+        "en": "Series number"
+      },
+      "description": "Enter the series year and number issued by Unigrafia.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter a subtitle if applicable.",
+      "setup": false
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Enter each supervisor and affiliation on a separate line.",
+      "setup": false
+    },
+    "custos": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Custos"
+      },
+      "description": "Enter the custos name and affiliation.",
+      "setup": false
+    },
+    "examiners": {
+      "type": "string",
+      "label": {
+        "zh": "预审专家",
+        "en": "Preliminary examiners"
+      },
+      "description": "Enter each preliminary examiner and affiliation on a separate line.",
+      "setup": false
+    },
+    "opponent": {
+      "type": "string",
+      "label": {
+        "zh": "答辩评审",
+        "en": "Opponent"
+      },
+      "description": "Enter the opponent name and affiliation.",
+      "setup": false
+    },
+    "isbn_print": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN纸本",
+        "en": "Print ISBN"
+      },
+      "description": "Enter the ISBN for the printed thesis.",
+      "setup": false
+    },
+    "isbn_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN电子版",
+        "en": "PDF ISBN"
+      },
+      "description": "Enter the ISBN for the electronic thesis.",
+      "setup": false
+    },
+    "issn_print": {
+      "type": "string",
+      "label": {
+        "zh": "ISSN纸本",
+        "en": "Print ISSN"
+      },
+      "description": "Enter the ISSN for the printed series.",
+      "setup": false
+    },
+    "issn_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "ISSN电子版",
+        "en": "PDF ISSN"
+      },
+      "description": "Enter the ISSN for the electronic series.",
+      "setup": false
+    },
+    "printer": {
+      "type": "string",
+      "label": {
+        "zh": "印刷单位",
+        "en": "Printer"
+      },
+      "description": "Enter the printing house confirmed by Unigrafia.",
+      "setup": false
+    },
+    "printing_place": {
+      "type": "string",
+      "label": {
+        "zh": "印刷地点",
+        "en": "Printing location"
+      },
+      "description": "Enter city of printing.",
+      "setup": false
+    },
+    "cover_credit": {
+      "type": "string",
+      "label": {
+        "zh": "封面署名",
+        "en": "Cover credit"
+      },
+      "description": "Enter the name of the cover image creator or designer.",
+      "setup": false
+    },
+    "keywords": {
+      "type": "string",
+      "label": {
+        "zh": "关键词",
+        "en": "Keywords"
+      },
+      "description": "Enter comma-separated keywords for the abstract.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter comma-separated English keywords for the additional English abstract.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "abstract",
+    "summary-en",
+    "preface",
+    "acknowledgements",
+    "abbreviations",
+    "publications",
+    "contributions",
+    "body",
+    "bibliography",
+    "appendix",
+    "papers"
+  ],
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "preface",
+      "acknowledgements",
+      "contributions"
+    ],
+    "privateParams": [
+      "supervisors",
+      "custos",
+      "examiners",
+      "opponent",
+      "cover_credit"
+    ]
+  }
+}

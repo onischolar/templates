@@ -156,10 +156,18 @@
   set math.equation(numbering:n=>[(#n)],supplement:tr([Формула],[Equation]),number-align:right)
   show math.equation.where(block:true):set block(above:24.15pt,below:24.15pt)
   show footnote.entry:set text(size:10pt)
-  let part(title,body,listed:true)={
+  let part(title,body,listed:true,owned-heading:false)={
     pagebreak(weak:true)
-    heading(numbering:none,outlined:listed,title)
-    body
+    let slot-nodes=if body.has("children"){body.children}else{(body,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,title)
+      body
+    }
   }
   context if query(heading.where(outlined:true)).len()>0{
     part(tr(if research{[Оглавление]}else{[СОДЕРЖАНИЕ]},if research{[Table of contents]}else{[CONTENTS]}),outline(title:none,depth:if research{3}else{4},indent:12pt),listed:false)
@@ -183,7 +191,7 @@
     if has(s("abbreviations")){part(tr([СПИСОК СОКРАЩЕНИЙ И УСЛОВНЫХ ОБОЗНАЧЕНИЙ],[LIST OF ABBREVIATIONS AND SYMBOLS]),s("abbreviations"))}
     if has(s("glossary")){part(tr([ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ],[TERMS AND DEFINITIONS]),s("glossary"))}
   }
-  if has(s("introduction")){part(tr(if research{[Введение]}else{[ВВЕДЕНИЕ]},if research{[Introduction]}else{[INTRODUCTION]}),s("introduction"))}
+  if has(s("introduction")){part(tr(if research{[Введение]}else{[ВВЕДЕНИЕ]},if research{[Introduction]}else{[INTRODUCTION]}),s("introduction"),owned-heading:true)}
   s("body")
   if has(s("conclusion")){part(tr(if research{[Заключение]}else{[ЗАКЛЮЧЕНИЕ]},if research{[Conclusion]}else{[CONCLUSION]}),s("conclusion"))}
   if research and has(s("abbreviations")){part(tr([Список сокращений и условных обозначений],[List of abbreviations]),s("abbreviations"))}

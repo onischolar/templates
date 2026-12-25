@@ -1,0 +1,231 @@
+{
+  "id": "chalmers-university-of-technology-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "查尔姆斯理工大学本科及硕士学位论文",
+    "en": "Chalmers University of Technology Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于查尔姆斯理工大学通用本科及硕士学位论文（英语、瑞典语）。OniScholar 社区模板。",
+    "en": "English and Swedish common-format bachelor’s and master’s degree projects at Chalmers University of Technology. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Regulations for degree projects, effective 31 August 2026, §8.2; Chalmers current design and publication guidance with official cover and title/imprint/abstract samples",
+    "url": "https://www.chalmers.se/en/education/your-studies/masters-and-bachelors-thesis/master-thesis/design-and-publish-master-thesis/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the common Bachelor’s or Master’s degree-project format; Architecture Master uses separate rules.",
+      "setup": true,
+      "options": [
+        "master",
+        "bachelor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor’s"
+        }
+      },
+      "default": "master"
+    },
+    "lang_code": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Master’s thesis normally English; Swedish is allowed for designated programmes.",
+      "setup": true,
+      "options": [
+        "en",
+        "sv"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "sv": {
+          "zh": "瑞典语",
+          "en": "Swedish"
+        }
+      },
+      "default": "en"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Full official department name, e.g. Department of Technology Management and Economics.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Official programme name; for Swedish bachelor, enter the programme wording after “inom”.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of publication, e.g. 2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional thesis subtitle.",
+      "setup": false
+    },
+    "division": {
+      "type": "string",
+      "label": {
+        "zh": "研究部门",
+        "en": "Division"
+      },
+      "description": "Division or equivalent, if applicable.",
+      "setup": false
+    },
+    "report_no": {
+      "type": "string",
+      "label": {
+        "zh": "报告编号",
+        "en": "Report number"
+      },
+      "description": "Official series name and serial number, if assigned.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Full name and department of supervisor.",
+      "setup": false
+    },
+    "examiner": {
+      "type": "string",
+      "label": {
+        "zh": "考官",
+        "en": "Examiner"
+      },
+      "description": "Full name and department of examiner.",
+      "setup": false
+    },
+    "printer": {
+      "type": "string",
+      "label": {
+        "zh": "印制单位",
+        "en": "Printer"
+      },
+      "description": "Printer or department, e.g. Chalmers Reproservice.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "For Swedish manuscripts, enter the English title for the English abstract.",
+      "setup": false
+    },
+    "cover_credit": {
+      "type": "string",
+      "label": {
+        "zh": "封面图说明",
+        "en": "Cover image credit"
+      },
+      "description": "Use cover-photo for your licensed image, cover-logo for authorised Chalmers mark. Enter image credit here.",
+      "setup": false
+    },
+    "print_layout": {
+      "type": "string",
+      "label": {
+        "zh": "印刷方式",
+        "en": "Printing layout"
+      },
+      "description": "Choose facing-page printing to add a blank cover verso and a separate back cover. Odd folios print at the outer right.",
+      "setup": false,
+      "options": [
+        "electronic",
+        "duplex"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子稿",
+          "en": "Electronic"
+        },
+        "duplex": {
+          "zh": "双面印刷",
+          "en": "Facing pages"
+        }
+      },
+      "default": "electronic"
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "院系英文名",
+        "en": "Department in English"
+      },
+      "description": "Official English department name for the English abstract of a Swedish thesis.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Up to ten English keywords for the English abstract, separated by commas.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "cover-photo",
+    "abstract",
+    "summary-other",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ],
+    "privateParams": [
+      "supervisor",
+      "examiner"
+    ]
+  }
+}

@@ -85,7 +85,7 @@
   let no-intro=first!=none and first.depth==1 and first.body in ([引言],[前言],[绪论],[Introduction]) and (headings.len()==1 or headings.at(1).depth==1)
   set heading(numbering:(..vs)=>{
     let vs=vs.pos()
-    if no-intro{vs.enumerate().map(((i,n))=>str(if i==0{calc.max(1,n - 1)}else{n})).join(".")}else{vs.map(str).join(".")}
+    vs.map(str).join(".")
   })
   show heading:t=>context{
     if not (no-intro and t.depth==1 and t.body==first.body){
@@ -146,7 +146,14 @@
       place(top,scope:"parent",float:true,clearance:10pt,full-front())
       if has-notes and not fits-footer{notes()}
     }
-    body
+    let content-body=body
+    let unnumbered-parent=false
+    for item in content-body.at("children",default:(content-body,)){
+      if item.func()==heading{
+        if item.depth==1{unnumbered-parent=no-intro and item.body==first.body}
+        if item.depth==1 and unnumbered-parent{{set heading(numbering:none);item}}else{item}
+      }else{item}
+    }
     if named and ok(sl("acknowledgements")){row([#strong[致谢：]#sl("acknowledgements")],fs:10.5pt,pitch:14.5pt)}
     if ok(get("supplement_url")){heading(numbering:none)[补充材料];row([本文相关补充材料：#get("supplement_url")],fs:10.5pt,pitch:14.5pt)}
     if ok(sl("bibliography")){

@@ -94,7 +94,18 @@
     }
   }
   let tail(c)={mb();title(c,size:16pt);v(20pt)}
-  if "conclusion" in slots{tail([结论]);slots.conclusion}
+  if "conclusion" in slots { 
+    let section-content = slots.conclusion
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if section-titled {
+      for it in section-nodes {
+        if it.func() == heading and it.depth == 1 {
+          { set heading(numbering:none); show heading: hd => tail(hd.body); it }
+        } else { it }
+      }
+    } else { tail([结论]); section-content }
+  }
   if slots.bibliography not in (none,[]){tail([参考文献]);render-bib(slots.bibliography,size:12pt,leading:4.1pt,entry-spacing:4.1pt)}
   if not blind{
     mb()

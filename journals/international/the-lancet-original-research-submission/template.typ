@@ -26,7 +26,12 @@
   let evidence = (("context-before", "Evidence before this study"), ("context-added", "Added value of this study"),
     ("context-implications", "Implications of all the available evidence"))
   let section(k, title) = {
-    if k in slots { heading(outlined: false, title); slots.at(k) }
+    if k in slots { let intro-content=slots.at(k)
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if intro-titled{for it in intro-nodes{
+      if it.func()==heading and it.depth==1{{set heading(outlined:false);it}}else{it}
+    }}else{heading(outlined: false, title);intro-content} }
   }
   set document(title: meta.title, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 25.4mm, numbering: "1", number-align: bottom + right)

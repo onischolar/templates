@@ -1,0 +1,184 @@
+{
+  "id": "iisc-bangalore-graduate-thesis",
+  "name": {
+    "zh": "印度科学理工学院硕博士学位论文",
+    "en": "Indian Institute of Science Graduate Thesis and Project Report"
+  },
+  "description": {
+    "zh": "适用于印度科学理工学院硕士、博士学位论文与硕士项目报告。OniScholar 社区模板。",
+    "en": "For master’s and doctoral theses and master’s project reports at the Indian Institute of Science. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-IN",
+  "requires": "0.18.4",
+  "citationStyle": "association-for-computing-machinery",
+  "reference": {
+    "label": "IISc CSA current student resources, July 2024 institute thesis template",
+    "url": "https://www.csa.iisc.ac.in/academics-all/resources/current-students-resources/"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the research degree or master’s project report.",
+      "setup": true,
+      "default": "phd",
+      "options": [
+        "phd",
+        "mtech-research",
+        "mtech"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mtech-research": {
+          "zh": "研究型硕士",
+          "en": "Master of Technology (Research)"
+        },
+        "mtech": {
+          "zh": "授课型硕士",
+          "en": "Master of Technology"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学部",
+        "en": "Faculty"
+      },
+      "description": "Official faculty name, e.g. Faculty of Engineering.",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "SR No."
+      },
+      "description": "Student registration number.",
+      "setup": true
+    },
+    "month_year": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Month and year"
+      },
+      "description": "Month and year of submission.",
+      "setup": true
+    },
+    "years": {
+      "type": "string",
+      "label": {
+        "zh": "研究年份",
+        "en": "Research years"
+      },
+      "description": "Research period, e.g. 2023–2026."
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Name of the research advisor.",
+      "setup": true
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "签署日期",
+        "en": "Declaration date"
+      },
+      "description": "Date of signature; leave blank until signing."
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "校徽",
+        "en": "Cover emblem"
+      },
+      "description": "Supply the official emblem in cover-logo slot with alt text.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示已提供校徽",
+          "en": "Show supplied emblem"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "Hide"
+        }
+      }
+    },
+    "keywords_page": {
+      "type": "string",
+      "label": {
+        "zh": "关键词页",
+        "en": "Keywords page"
+      },
+      "description": "Use a separate keywords page if required by your program.",
+      "default": "yes",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "独立一页",
+          "en": "Separate page"
+        },
+        "no": {
+          "zh": "摘要页",
+          "en": "On abstract page"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "publications",
+    "nomenclature",
+    "abbreviations",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "student_id",
+      "advisor",
+      "years",
+      "declaration_date"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "dedication",
+      "acknowledgements",
+      "publications"
+    ]
+  },
+  "class": "thesis"
+}

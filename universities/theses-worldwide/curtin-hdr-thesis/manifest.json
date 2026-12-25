@@ -1,0 +1,149 @@
+{
+  "id": "curtin-hdr-thesis",
+  "name": {
+    "zh": "科廷大学研究学位论文",
+    "en": "Curtin University Higher Degree by Research Thesis"
+  },
+  "description": {
+    "zh": "适用于科廷大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Higher degree by research master’s and doctoral theses at Curtin University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Guidelines for Thesis Preparation and Submission, November 2022 (current linked), §§1 and 4; HDR Thesis Examination Procedures §2.3.5–7; official title-page Word 10 September 2020 and declaration PDF",
+    "url": "https://www.curtin.edu.au/wp-content/uploads/sites/8/2022/11/Guidelines-for-Thesis-Preparation-and-Submission.pdf"
+  },
+  "slotOrder": [
+    "ethics-declaration",
+    "country-acknowledgement",
+    "copyright-statement",
+    "dedication",
+    "attribution",
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose your registered graduate research degree.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Education",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "School"
+      },
+      "description": "Full name of the enrolling school or area.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "signature_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "签署日期",
+        "en": "Signature date"
+      },
+      "description": "Fill only the date of the actual declaration signing."
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact registered higher research degree title."
+    },
+    "faculty": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Optional parent faculty, printed below the enrolling school."
+    },
+    "orcid": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID iD"
+      },
+      "description": "Your ORCID identifier, e.g. 0000-0000-0000-0000."
+    },
+    "font_family": {
+      "type": "string",
+      "default": "Arial",
+      "setup": true,
+      "label": {
+        "zh": "正文字体",
+        "en": "Font family"
+      },
+      "description": "Select either examiner-preferred Arial or Times New Roman.",
+      "options": [
+        "Arial",
+        "Times New Roman"
+      ],
+      "optionLabels": {
+        "Arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "Times New Roman": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        }
+      }
+    }
+  }
+}

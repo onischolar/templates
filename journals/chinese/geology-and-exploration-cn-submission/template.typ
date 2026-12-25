@@ -98,12 +98,6 @@
     complete-front
   }
   set heading(numbering:"1.1",supplement:[节])
-  show heading.where(level:1,numbering:"1.1"):it=>{
-    if it.body in ([引言],[前言]){
-      heading(numbering:_=>[0],it.body)
-      counter(heading).update(0)
-    }else{it}
-  }
   show heading:set text(font:zh-strong,size:10.5pt,weight:"regular")
   show heading.where(level:1):set text(font:zh-fangsong,size:12pt,weight:"regular")
   show heading.where(level:2):set text(font:zh-strong,size:10.5pt,weight:"bold")
@@ -132,7 +126,18 @@
   set table(align:left+top,inset:(x:3pt,top:3pt,bottom:6pt))
   show table.cell:set text(font:zh-serif,size:10.5pt,weight:"regular")
   show table.cell:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
-  slot("body")
+  let content-body=slot("body")
+  let first=true
+  for item in content-body.at("children",default:(content-body,)){
+    if item.func()==heading and item.depth==1{
+      if first and item.body in ([引言],[前言]){
+        set heading(numbering:none)
+        show heading:it=>[0 #it.body]
+        item
+      }else{item}
+      first=false
+    }else{item}
+  }
   if not meta.is_blind and filled(slot("acknowledgements")){line([#strong[致谢：]#slot("acknowledgements")])}
   if filled(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
   let entries=slots.bib_entries.sorted(key:e=>e.order)

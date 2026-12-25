@@ -1,0 +1,297 @@
+{
+  "id": "southampton-graduate-thesis",
+  "name": {
+    "zh": "南安普顿大学研究学位论文",
+    "en": "University of Southampton Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于南安普顿大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Southampton. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Producing and submitting your thesis – student guidance, February 2026; official Quality Handbook title/abstract examples and University Library copyright statement",
+    "url": "https://www.southampton.ac.uk/~assets/doc/quality-handbook/Producing%20and%20submitting%20your%20thesis%20-%20student%20guidance.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "abstract_en",
+    "accompanying_material",
+    "declaration",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "appendix",
+    "glossary",
+    "bibliography",
+    "bibliography_extra"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Medicine",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact approved degree if Other is selected."
+    },
+    "faculty": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Official Faculty name.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "School"
+      },
+      "description": "Official School or discipline name.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year; update after examination.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Approved subtitle, if any."
+    },
+    "thesis_doi": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "论文DOI",
+        "en": "Thesis DOI"
+      },
+      "description": "Optional published DOI, e.g. 10.5258/SOTON/T0001."
+    },
+    "orcid": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "ORCID",
+        "en": "ORCID"
+      },
+      "description": "Optional candidate ORCID, four hyphenated groups."
+    },
+    "qualifications": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "已有学位",
+        "en": "Qualifications"
+      },
+      "description": "Optional qualifications or distinctions following your name."
+    },
+    "volume_number": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "本卷",
+        "en": "Current volume"
+      },
+      "description": "Current volume number, if multiple."
+    },
+    "volumes": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "总卷",
+        "en": "Total volumes"
+      },
+      "description": "Total number of volumes, if multiple."
+    },
+    "line_spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "2": {
+          "zh": "2倍",
+          "en": "2"
+        }
+      }
+    },
+    "abstract_spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "摘要行距",
+        "en": "Abstract spacing"
+      },
+      "description": "Single spacing is allowed if needed to fit the abstract on one page.",
+      "options": [
+        "1.5",
+        "1"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "1": {
+          "zh": "单倍",
+          "en": "1"
+        }
+      }
+    },
+    "stage": {
+      "type": "string",
+      "default": "final",
+      "label": {
+        "zh": "提交阶段",
+        "en": "Submission stage"
+      },
+      "description": "Final inserts the required unnumbered repository copyright statement before the title.",
+      "setup": true,
+      "options": [
+        "final",
+        "exam"
+      ],
+      "optionLabels": {
+        "final": {
+          "zh": "最终存档",
+          "en": "final"
+        },
+        "exam": {
+          "zh": "送审",
+          "en": "exam"
+        }
+      }
+    },
+    "cover_logo": {
+      "type": "string",
+      "default": "yes",
+      "label": {
+        "zh": "校徽",
+        "en": "Repository logo"
+      },
+      "description": "Optional authorised logo in cover-logo slot, with alt text. No institutional logo is supplied.",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "显示",
+          "en": "yes"
+        },
+        "no": {
+          "zh": "隐藏",
+          "en": "no"
+        }
+      }
+    },
+    "editorial_help": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "编辑协助",
+        "en": "Editorial assistance"
+      },
+      "description": "Confirm only if the official acknowledgement of editorial advice is true.",
+      "options": [
+        "unset",
+        "confirm"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "unset"
+        },
+        "confirm": {
+          "zh": "本人确认",
+          "en": "confirm"
+        }
+      }
+    },
+    "thesis_language": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "论文语言",
+        "en": "Thesis language"
+      },
+      "description": "Approved non-English language, if applicable to the English abstract translation."
+    }
+  },
+  "review": {
+    "privateParams": [
+      "orcid",
+      "qualifications"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

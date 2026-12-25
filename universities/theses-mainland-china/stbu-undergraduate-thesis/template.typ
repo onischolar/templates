@@ -118,18 +118,19 @@
   let short-main=not present(abs) and not present(eng)
   let intro-name(b)=b == [前言] or b == [引言] or b == [绪论] or b == [概述]
   let first-head()=query(heading).filter(h=>h.numbering!=none and h.depth==1).at(0,default:none)
-  let adjust(..args)=context {
+  context {
+  let first=first-head()
+  let intro=first!=none and intro-name(first.body)
+  let adjust(..args) = {
     let ns=args.pos()
-    let first=first-head()
-    let intro=first!=none and intro-name(first.body)
     let value=ns.last()
     if ns.len()<=3 and not art {
       if not (intro and ns.len()==1 and value==1) {
         let out=if intro { (ns.first() - 1,) + ns.slice(1) }else {ns}
         numbering("1.1",..out)
-      }
+      }else {""}
     }else if ns.len()==1 {
-      if not intro or value>1 {numbering("一、",if intro {value - 1}else {value})}
+      if not intro or value>1 {numbering("一、",if intro {value - 1}else {value})}else {""}
     }else if ns.len()==2 {numbering("（一）",value)}
     else if ns.len()==3 {numbering("1.",value)}
     else if ns.len()==4 {numbering("（1）",value)}
@@ -271,11 +272,12 @@
       heading(level:1,numbering:none,[附录])
     }
     counter(heading).update(0)
-    set heading(numbering:"1",outlined:false)
+    set heading(numbering:"1",outlined:false,supplement:[附录])
     show heading.where(level:1): it=>context {
       let idx=counter(heading).at(it.location()).first()
       part([附录#idx：#it.body])
     }
     get("appendix")
+  }
   }
 }

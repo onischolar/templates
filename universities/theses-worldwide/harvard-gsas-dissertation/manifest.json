@@ -1,0 +1,190 @@
+{
+  "id": "harvard-gsas-dissertation",
+  "name": {
+    "zh": "哈佛大学 GSAS 博士学位论文",
+    "en": "Harvard University GSAS Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于哈佛大学 Kenneth C. Griffin 文理研究生院博士论文。OniScholar 社区模板。",
+    "en": "For Harvard Kenneth C. Griffin Graduate School of Arts and Sciences doctoral dissertations. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Harvard Griffin GSAS Handbook for Students 2026–2027, pp. 18–21; Dissertation Formatting Guidance",
+    "url": "https://gsas.harvard.edu/sites/default/files/2026-07/202627_GSAS_Handbook_for_Students_final.pdf"
+  },
+  "slotOrder": [
+    "acceptance-certificate",
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "preface",
+    "epigraph",
+    "glossary",
+    "introduction",
+    "body",
+    "appendix",
+    "bibliography",
+    "supplementary",
+    "index"
+  ],
+  "params": {
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the full department or division name as used by your degree program, e.g. The Department of History.",
+      "default": "",
+      "setup": true
+    },
+    "subject": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Subject"
+      },
+      "description": "Enter the formal subject of your Doctor of Philosophy degree.",
+      "default": "",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Defense month"
+      },
+      "description": "Enter the month and year shown on your signed TAC, e.g. November 2026.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Enter the dissertation advisor name; the abstract allows at most two advisors.",
+      "default": "",
+      "setup": true
+    },
+    "advisor2": {
+      "type": "string",
+      "label": {
+        "zh": "第二导师",
+        "en": "Second advisor"
+      },
+      "description": "Enter the second advisor name if applicable.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the year of first publication. Leave blank until known.",
+      "default": "",
+      "setup": false
+    },
+    "copyright_license": {
+      "type": "string",
+      "label": {
+        "zh": "许可方式",
+        "en": "Copyright license"
+      },
+      "description": "Choose reserved rights or the specific Creative Commons license actually selected.",
+      "default": "reserved",
+      "options": [
+        "reserved",
+        "cc-by",
+        "cc-by-sa",
+        "cc-by-nc",
+        "cc-by-nc-sa",
+        "cc-by-nd",
+        "cc-by-nc-nd"
+      ],
+      "optionLabels": {
+        "reserved": {
+          "zh": "保留所有权利",
+          "en": "All rights reserved"
+        },
+        "cc-by": {
+          "zh": "署名",
+          "en": "CC BY 4.0"
+        },
+        "cc-by-sa": {
+          "zh": "署名相同方式",
+          "en": "CC BY-SA 4.0"
+        },
+        "cc-by-nc": {
+          "zh": "署名非商业",
+          "en": "CC BY-NC 4.0"
+        },
+        "cc-by-nc-sa": {
+          "zh": "署名非商业相同方式",
+          "en": "CC BY-NC-SA 4.0"
+        },
+        "cc-by-nd": {
+          "zh": "署名禁止演绎",
+          "en": "CC BY-ND 4.0"
+        },
+        "cc-by-nc-nd": {
+          "zh": "署名非商业禁止演绎",
+          "en": "CC BY-NC-ND 4.0"
+        }
+      },
+      "setup": false
+    },
+    "font_style": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "description": "Choose a consistent text font. Official guidance permits 10–12 pt.",
+      "default": "serif",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线12磅",
+          "en": "Serif, 12 pt"
+        },
+        "sans": {
+          "zh": "无衬线10磅",
+          "en": "Sans serif, 10 pt"
+        }
+      },
+      "setup": false
+    },
+    "include_certificate": {
+      "type": "boolean",
+      "label": {
+        "zh": "签署证书",
+        "en": "Signed TAC"
+      },
+      "default": true,
+      "description": "Include the supplied signed TAC in the Acceptance Certificate section as the first, uncounted page. Disable for draft only."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "advisor",
+      "advisor2"
+    ],
+    "privateSlots": [
+      "acceptance-certificate",
+      "acknowledgements",
+      "dedication"
+    ]
+  },
+  "class": "thesis"
+}

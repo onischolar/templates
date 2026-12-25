@@ -266,10 +266,17 @@
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:2pt,spacing:2pt,first-line-indent:0pt)
   set footnote.entry(clearance:pitch)
-  if present("introduction"){heading(level:1,[Introducción]);slot("introduction")}
+  if present("introduction"){let slot-nodes=if slot("introduction").has("children"){slot("introduction").children}else{(slot("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not slot-has-title{heading(level:1,[Introducción])};slot("introduction")}
   slot("body")
   if d and present("publications"){heading(level:1,[Publicaciones]);slot("publications")}
-  if present("conclusions"){heading(level:1,[Conclusiones]);slot("conclusions")}
+  if present("conclusions"){{
+    let section-content = slot("conclusions")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading(level:1,[Conclusiones]) }; section-content
+  }}
   if present("bibliography") or slots.at("bib_entries",default:()).len()>0{
     next()
     heading(numbering:none,level:1,[Referencias bibliográficas])

@@ -108,7 +108,12 @@
     if meta.keywords_en_list.len()>0{parbreak();v(9.6pt);[*Keywords:* #meta.keywords_en_list.join("; ")]}
     pagebreak(weak:true)
   }
-  let part(key,title) = if key in slots{pagebreak(weak:true);h(title);slots.at(key)}
+  let part(key,title) = if key in slots{pagebreak(weak:true);if key in ("introduction","conclusion"){let intro-content=slots.at(key)
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{for item in intro-nodes{
+      if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+    }}else{h(title);intro-content}}else{h(title);slots.at(key)}}
   part("introduction",[前言])
   pagebreak(weak:true)
   if slots.body.func()==[].func() {

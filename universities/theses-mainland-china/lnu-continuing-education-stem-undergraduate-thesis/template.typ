@@ -178,7 +178,12 @@
     else{kind not in (marker.func(),metadata,[ ].func(),parbreak,linebreak)}
   }
   if "introduction" in slots{
-    special([序　言]);slots.introduction
+    let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled{for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+      }}else{special([序　言]);intro-content}
   }else if opening.any(authored) or ownintro{
     special([序　言])
     for item in opening{item}
@@ -194,7 +199,15 @@
     }
   }
   if "conclusion" in slots{
-    next();special([结论与建议]);slots.conclusion
+    let section-content=slots.conclusion
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      next();
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:true);it}}else{it}
+      }
+    } else { next();special([结论与建议]);slots.conclusion }
   }
   if slots.at("bibliography",default:none) not in (none,[],[ ]){
     next();special([参考文献])

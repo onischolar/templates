@@ -144,7 +144,12 @@
   let in-main=main.position(x=>captioned(x) and plaintext(x.body).replace(regex("\s"),"")=="引言")
   let first=main.position(captioned)
   let has-leading=first==none
-  if has("introduction"){heading([引　　言],numbering:none);slots.introduction}
+  if has("introduction"){let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled{for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+      }}else{heading([引　　言],numbering:none);intro-content}}
   else if in-main!=none{none}
   else if has-leading{heading([引　　言],numbering:none)}
   else{none}

@@ -97,7 +97,9 @@
   pb()
   set page(..paper,header:header([湖州学院本科毕业论文（设计）]),numbering:"1",footer:foot("1"))
   counter(page).update(1)
-  if has("introduction"){heading([绪　　论]);s("introduction")}
+  if has("introduction"){let slot-nodes=if s("introduction").has("children"){s("introduction").children}else{(s("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not slot-has-title{heading([绪　　论])};s("introduction")}
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)

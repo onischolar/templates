@@ -88,7 +88,20 @@
     slots.at("abstract-en")
     if meta.keywords_en_list.len()>0{v(8pt);txt([#strong([Keywords]): #meta.keywords_en_list.join("; ")])}
   }
-  if has-head{next();ctr([目次]);v(8mm);outline(title:none,depth:3,indent:1em)}
+  let intro-content=slots.at("introduction",default:[])
+  let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+  let intro-headings=intro-nodes.filter(c=>c.func()==heading and c.depth==1).map(c=>c.body)
+  if has-head{
+    next()
+    ctr([目次])
+    v(8mm)
+    show outline.entry:it=>{
+      if it.element.func()==heading and it.element.numbering==none and it.element.body in intro-headings{
+        link(it.element.location(),it.indented(it.prefix(),[#text([0 #it.body()])#h(.2em)#box(width:1fr,it.fill)#it.page()]))
+      }else{it}
+    }
+    outline(title:none,depth:3,indent:1em)
+  }
   if g("list_figures")==true{next();ctr([插图清单]);v(8mm);outline(title:none,target:figure.where(kind:image))}
   if g("list_tables")==true{next();ctr([附表清单]);v(8mm);outline(title:none,target:figure.where(kind:table))}
   front("symbols",[符号和缩略语说明])
@@ -97,7 +110,7 @@
   counter(page).update(1)
   set heading(numbering:"1.1")
   show heading:hd=>{
-    let c=if hd.numbering==none{hd.body}else{context [#counter(heading).display(hd.numbering)#h(1em)#hd.body]}
+    let c=if hd.numbering==none{if hd.body in intro-headings{[0 #hd.body]}else{hd.body}}else{context [#counter(heading).display(hd.numbering)#h(1em)#hd.body]}
     block(above:10pt,below:6pt,sticky:true,width:100%,txt(text(c,font:zh-sans,size:10.5pt,weight:"bold")))
   }
   show figure.caption:set text(font:zh-sans,size:10.5pt,weight:"bold")
@@ -111,11 +124,30 @@
   set math.equation(numbering:"(1)")
   show footnote.entry:set text(font:face,size:9pt)
   if "introduction" in slots{
-    sec([0 引言]);slots.introduction
+    let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled{for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{
+          set heading(numbering:none)
+          item
+        }}else{item}
+      }}else{sec([0 引言]);intro-content}
     counter(heading).update(0)
   }
   slots.body
-  if "conclusion" in slots{sec([结论]);slots.conclusion}
+  if "conclusion" in slots { 
+    let section-content = slots.conclusion
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if section-titled {
+      for it in section-nodes {
+        if it.func() == heading and it.depth == 1 {
+          { set heading(numbering:none); it }
+        } else { it }
+      }
+    } else { sec([结论]); section-content }
+  }
   if "recommendations" in slots{sec([建议]);slots.recommendations}
   if slots.bibliography not in (none,[]){sec([参考文献]);render-bib(slots.bibliography,size:10.5pt,leading:4.5pt,entry-spacing:4.5pt)}
   if "appendix" in slots{

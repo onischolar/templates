@@ -30,10 +30,24 @@
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.caption:set par(first-line-indent:0pt,leading:12pt,spacing:12pt)
   for (k,t) in (("introduction",[引言]),("role-overview",[岗位概况])){
-    if has(k){heading(t,numbering:none);s(k)}
+    if has(k){if k=="introduction"{let intro-content=s(k)
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{for item in intro-nodes{
+      if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+    }}else{heading(t,numbering:none);intro-content}}else{heading(t,numbering:none);s(k)}}
   }
   s("body")
-  if has("conclusion"){heading([结论],numbering:none);s("conclusion")}
+  if has("conclusion"){{
+    let section-content = s("conclusion")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if section-titled {
+      for it in section-nodes {
+        if it.func() == heading and it.depth == 1 { { set heading(numbering:none); it } } else { it }
+      }
+    } else { heading([结论],numbering:none); section-content }
+  }}
   if not meta.is_blind and has("acknowledgements"){heading([致谢],numbering:none);s("acknowledgements")}
   if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){heading([参考文献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:12pt,entry-spacing:12pt)}
   if has("appendix"){heading([附录],numbering:none);counter(heading).update(0);set heading(numbering:"A.1");s("appendix")}

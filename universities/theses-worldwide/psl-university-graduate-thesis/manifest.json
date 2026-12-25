@@ -1,0 +1,133 @@
+{
+  "id": "psl-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-FR",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "巴黎文理研究大学博士论文",
+    "en": "Université PSL Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于巴黎文理研究大学博士论文，包括国际联合培养。OniScholar 社区模板。",
+    "en": "Doctoral dissertations at Université PSL, including international cotutelle. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "PSL doctoral college rules; doctoral cover and back cover (2026 version, EPHE–PSL); national manuscript guidance",
+    "url": "https://www.ephe.psl.eu/sites/default/files/2026-08/CouvertureThese_doctorat_version2026.docx"
+  },
+  "params": {
+    "institution": {
+      "type": "string",
+      "label": {
+        "zh": "培养单位",
+        "en": "Preparing institution"
+      },
+      "description": "Enter your PSL member institution, e.g. Université Paris Dauphine – PSL.",
+      "setup": true
+    },
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter school number and full name, e.g. 543 – Sciences de la Décision.",
+      "setup": true
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialty"
+      },
+      "description": "Enter the official doctoral discipline.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Enter the date with month in full, e.g. 12 décembre 2026.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter full name, institution and title.",
+      "setup": true
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会",
+        "en": "Jury"
+      },
+      "description": "Enter one member per line: name and title/institution | role. President first; omit invited members.",
+      "setup": false
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养单位",
+        "en": "Cotutelle institution"
+      },
+      "description": "Enter the partner institution for international cotutelle; otherwise leave empty.",
+      "setup": false
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter full name, title and institution if applicable.",
+      "setup": false
+    },
+    "lab": {
+      "type": "string",
+      "label": {
+        "zh": "实验室名称及地址",
+        "en": "Laboratory and address"
+      },
+      "description": "Enter the research unit’s full name and postal address.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English version of the thesis title.",
+      "setup": false
+    },
+    "confidentiality": {
+      "type": "string",
+      "label": {
+        "zh": "保密期限",
+        "en": "Confidentiality"
+      },
+      "description": "If applicable, enter the embargo end date.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "institution-logo",
+    "partner-logo",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "french-summary",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

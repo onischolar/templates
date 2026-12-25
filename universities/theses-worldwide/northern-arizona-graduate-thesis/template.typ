@@ -48,7 +48,7 @@
    let committee=if (cs+others).len()>0{center-lines(grouped(([Approved:],)+cs+others))}else{[]}
    let blocks=(
      (11.2pt,center-lines(upper(title),lead:27.6pt)),
-     (90.4pt,if author!=""{center-lines([By #author])}else{[]}),
+     (90.4pt,if author not in (none, ""){center-lines([By #author])}else{[]}),
      (173.2pt,center-lines(grouped(([A #(if phd{"Dissertation"}else{"Thesis"})],[Submitted in Partial Fulfillment],
           [of the Requirements for the Degree of],degree)+if program!=""{([in #program],)}else{()}))),
      (366.4pt,center-lines(grouped(([Northern Arizona University],date)))),

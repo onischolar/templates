@@ -1,0 +1,255 @@
+{
+  "id": "massey-graduate-thesis",
+  "name": {
+    "zh": "梅西大学硕博学位论文",
+    "en": "Massey University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于梅西大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at Massey University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Massey Library current Thesis Presentation Guide (December 2026 access) and University Calendar Assessment and Examination Regulations; official title-page sample",
+    "url": "https://www.massey.ac.nz/study/library/researcher-support/publish-and-share-your-research/thesis-presentation-guide/"
+  },
+  "slotOrder": [
+    "copyright",
+    "abstract",
+    "preface",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your registered degree title. For Other degree, enter exact degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Master of Education",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Use a standard readable 11- or 12-point typeface consistent throughout.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title for Other degree."
+    },
+    "spacing": {
+      "type": "string",
+      "default": "2",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Doctoral examination: double spacing recommended; final copies may use 1.5 or double. Masters per College.",
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "setup": true
+    },
+    "body_size": {
+      "type": "string",
+      "default": "12",
+      "label": {
+        "zh": "字号",
+        "en": "Text size"
+      },
+      "description": "Select a clear body-text size in the recommended 10–12 pt range.",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      },
+      "setup": true
+    },
+    "campus": {
+      "type": "string",
+      "default": "not-specified",
+      "label": {
+        "zh": "校区",
+        "en": "Campus"
+      },
+      "description": "Select campus as officially enrolled, or enter the exact campus under Other campus.",
+      "options": [
+        "not-specified",
+        "Auckland (Albany)",
+        "Manawatū",
+        "Wellington",
+        "Other campus"
+      ],
+      "optionLabels": {
+        "Auckland (Albany)": {
+          "zh": "奥克兰",
+          "en": "Auckland (Albany)"
+        },
+        "Manawatū": {
+          "zh": "马纳瓦图",
+          "en": "Manawatū"
+        },
+        "Wellington": {
+          "zh": "惠灵顿",
+          "en": "Wellington"
+        },
+        "Other campus": {
+          "zh": "其他",
+          "en": "Other campus"
+        },
+        "not-specified": {
+          "zh": "选择校区",
+          "en": "Select campus"
+        }
+      },
+      "setup": true
+    },
+    "campus_name": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他校区",
+        "en": "Other campus"
+      },
+      "description": "Exact campus designation, if Other campus is selected.",
+      "setup": false
+    },
+    "subject": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学科",
+        "en": "Subject"
+      },
+      "description": "Enter the approved subject title, e.g., Education.",
+      "setup": true
+    },
+    "completion_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "完成年份",
+        "en": "Completion year"
+      },
+      "description": "Year in which the thesis reached its approved final version.",
+      "setup": true
+    },
+    "work_type": {
+      "type": "string",
+      "default": "thesis",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Document type"
+      },
+      "description": "Select the registered document type according to the qualification.",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "研究论文",
+          "en": "Dissertation"
+        }
+      },
+      "setup": false
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "id": "simon-fraser-graduate-thesis",
+  "name": {
+    "zh": "西蒙菲莎大学硕博学位论文",
+    "en": "Simon Fraser University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于西蒙菲莎大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Master’s and doctoral theses at Simon Fraser University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-CA",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "SFU Graduate General Regulations (Fall 2026); SFU Library thesis format and styles reference; actual Fall 2026 thesis specimen",
+    "url": "https://www.sfu.ca/students/calendar/2026/fall/fees-and-regulations/grad-regulation/"
+  },
+  "slotOrder": [
+    "previous-degrees",
+    "committee",
+    "ethics",
+    "abstract",
+    "dedication",
+    "quotation",
+    "preface",
+    "acknowledgements",
+    "abbreviations",
+    "glossary",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select your registered degree title. For Other degree, enter exact degree title.",
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Arts",
+        "Master of Science",
+        "Master of Fine Arts",
+        "Master of Education",
+        "Other degree"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Arts": {
+          "zh": "文学硕士",
+          "en": "Master of Arts"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Master of Fine Arts": {
+          "zh": "艺术硕士",
+          "en": "Master of Fine Arts"
+        },
+        "Master of Education": {
+          "zh": "教育硕士",
+          "en": "Master of Education"
+        },
+        "Other degree": {
+          "zh": "其他学位",
+          "en": "Other degree"
+        }
+      },
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "完成学期",
+        "en": "Completion term"
+      },
+      "description": "Semester and year, e.g., Fall 2026.",
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "default": "serif",
+      "label": {
+        "zh": "正文字体",
+        "en": "Text family"
+      },
+      "description": "Choose the serif layout shown by the 2026 repository specimen or sans serif used in the SFU Word specimen.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "setup": true
+    },
+    "degree_title": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Exact degree title for Other degree."
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "院系或项目",
+        "en": "Department or program"
+      },
+      "description": "Official department, school or program name, including the word Department if applicable."
+    },
+    "copyright_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Copyright year of this thesis.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "default": "",
+      "setup": true,
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Full official faculty name, e.g., Faculty of Education."
+    },
+    "document_type": {
+      "type": "string",
+      "default": "Thesis",
+      "label": {
+        "zh": "文档类型",
+        "en": "Document type"
+      },
+      "description": "Select the type approved for your program.",
+      "options": [
+        "Thesis",
+        "Research Project",
+        "Extended Essays"
+      ],
+      "optionLabels": {
+        "Thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "Research Project": {
+          "zh": "研究项目",
+          "en": "Research Project"
+        },
+        "Extended Essays": {
+          "zh": "长论文集",
+          "en": "Extended Essays"
+        }
+      },
+      "setup": true
+    },
+    "chapter_numbering": {
+      "type": "string",
+      "default": "numbered",
+      "label": {
+        "zh": "章节编号",
+        "en": "Chapter numbering"
+      },
+      "description": "Use the numbered or unnumbered format approved by your department.",
+      "options": [
+        "numbered",
+        "unnumbered"
+      ],
+      "optionLabels": {
+        "numbered": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "unnumbered": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      }
+    },
+    "report_number": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "报告编号",
+        "en": "Report number"
+      },
+      "description": "Resource and Environmental Management project report number, if applicable."
+    }
+  }
+}

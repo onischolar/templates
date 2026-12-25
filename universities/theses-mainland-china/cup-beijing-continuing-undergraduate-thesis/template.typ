@@ -64,8 +64,12 @@
   show heading.where(level:1):set text(size:15pt,top-edge:15pt)
   show heading.where(level:1):set block(above:0pt,below:11pt,sticky:true)
   show heading.where(level:2):set text(size:14pt,top-edge:14pt)
-  let part(t,c,body:false)={
-    new();mark(t,body:body);heading(t,numbering:none);c
+  let part(t,c,body:false,owned-heading:false)={
+    let slot-nodes=if owned-heading{if c.has("children"){c.children}else{(c,)}}else{()}
+    let owned-root=if owned-heading{slot-nodes.position(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))}
+    let remaining-slot=if owned-root==none{c}else{(slot-nodes.slice(0,owned-root)+slot-nodes.slice(owned-root+1)).join()}
+
+    new();mark(t,body:body);if owned-root==none{heading(t,numbering:none)}else{{set heading(numbering:none);slot-nodes.at(owned-root)}};remaining-slot
   }
   let kw(label,items,sep)=if items.len()>0{
     v(18pt)
@@ -86,7 +90,7 @@
   let intro=[前　言]
   let fore=s("foreword")
   if fore!=[]{part(intro,fore,body:true)}
-  else if s("introduction")!=[]{part(intro,s("introduction"),body:true)}
+  else if s("introduction")!=[]{part(intro,s("introduction"),body:true,owned-heading:true)}
   show figure.where(kind:image):set figure(supplement:[图])
   show figure.where(kind:table):set figure(supplement:[表])
   show figure.where(kind:table):set figure.caption(position:top)

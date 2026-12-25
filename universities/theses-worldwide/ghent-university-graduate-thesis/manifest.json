@@ -1,0 +1,220 @@
+{
+  "id": "ghent-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "nl-BE",
+  "requires": "0.18.4",
+  "citationStyle": "ieee",
+  "name": {
+    "zh": "根特大学工程与建筑学院博士论文",
+    "en": "Ghent University Engineering and Architecture Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于根特大学工程与建筑学院博士论文（荷语、英语），包括联合博士及印刷内页。OniScholar 社区模板。",
+    "en": "Doctoral thesis for the Faculty of Engineering and Architecture of Ghent University, including joint doctorates and printable interiors. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "FEA Design Requirements for Doctoral Dissertations, Version 5 November 2025 (currently linked in 2026)",
+    "url": "https://www.ugent.be/ea/en/for-phd-candidates-and-students/styleguide.pdf"
+  },
+  "params": {
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Manuscript version"
+      },
+      "description": "Printed interior includes the required blank end leaves; review draft omits the binding leaves.",
+      "setup": true,
+      "default": "print",
+      "options": [
+        "print",
+        "draft"
+      ],
+      "optionLabels": {
+        "print": {
+          "zh": "印刷内页",
+          "en": "Printed interior"
+        },
+        "draft": {
+          "zh": "审阅稿",
+          "en": "Review draft"
+        }
+      }
+    },
+    "degree_mode": {
+      "type": "string",
+      "label": {
+        "zh": "博士类型",
+        "en": "Degree type"
+      },
+      "description": "Use joint only if the approved degree differs or partner university is designated.",
+      "setup": true,
+      "default": "single",
+      "options": [
+        "single",
+        "joint"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "普通博士",
+          "en": "Single PhD"
+        },
+        "joint": {
+          "zh": "联合博士",
+          "en": "Joint PhD"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "博士学位",
+        "en": "Doctoral degree"
+      },
+      "description": "Enter the approved degree, e.g., Doctor of Engineering (full wording).",
+      "setup": true
+    },
+    "partner_degree": {
+      "type": "string",
+      "label": {
+        "zh": "合作学位",
+        "en": "Partner degree"
+      },
+      "description": "Enter other institution’s full approved academic degree, including institution short name.",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "导师单位",
+        "en": "Supervisor affiliation"
+      },
+      "description": "Enter official department, faculty and university. Separate affiliations by semicolons.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisors"
+      },
+      "description": "Enter names with academic titles and affiliation marks if needed; use semicolons.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "出版年月",
+        "en": "Publication date"
+      },
+      "description": "Month and year of public defence, e.g., March 2026.",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Chair"
+      },
+      "description": "Enter full title, name and affiliation; country if outside Belgium.",
+      "setup": true
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Voting members"
+      },
+      "description": "Separate full title, name and affiliations by semicolons.",
+      "setup": false
+    },
+    "committee_supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "委员会导师",
+        "en": "Supervisor affiliations"
+      },
+      "description": "List supervisors with full affiliation for examination committee page.",
+      "setup": false
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "description": "Enter assigned ISBN only.",
+      "setup": false
+    },
+    "nur": {
+      "type": "string",
+      "label": {
+        "zh": "NUR编号",
+        "en": "NUR code"
+      },
+      "description": "Enter assigned NUR code(s).",
+      "setup": false
+    },
+    "deposit": {
+      "type": "string",
+      "label": {
+        "zh": "法定存档号",
+        "en": "Legal deposit no."
+      },
+      "description": "Enter assigned legal depot number.",
+      "setup": false
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷次",
+        "en": "Volume"
+      },
+      "description": "If multiple volumes, enter i/n.",
+      "setup": false
+    },
+    "logo_mode": {
+      "type": "string",
+      "label": {
+        "zh": "学院标识",
+        "en": "Faculty logo"
+      },
+      "description": "Use authorised images in faculty-logo and university-logo. In joint supervision omit faculty logo if required.",
+      "setup": false,
+      "default": "exclusive",
+      "options": [
+        "exclusive",
+        "shared"
+      ],
+      "optionLabels": {
+        "exclusive": {
+          "zh": "本院独立指导",
+          "en": "Exclusive FEA supervision"
+        },
+        "shared": {
+          "zh": "共同指导",
+          "en": "Shared supervision"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "faculty-logo",
+    "university-logo",
+    "partner-logo",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "abstract",
+    "summary-nl",
+    "summary-en",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita",
+    "publications",
+    "funding"
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "id": "buaa-masters-thesis",
+  "name": {
+    "zh": "北京航空航天大学硕士学位论文",
+    "en": "Beihang University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于北京航空航天大学学术硕士及专业硕士学位论文。OniScholar 社区模板。",
+    "en": "For academic and professional master’s theses at Beihang University. A community template by OniScholar."
+  },
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "zh-CN",
+  "requires": "0.18.4",
+  "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "北京航空航天大学研究生学位论文撰写规范（2025年9月）",
+    "url": "https://graduate.buaa.edu.cn/__local/F/07/7D/C071175E3C3B55A01B9BE5961A6_8C8696D1_83B89.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "publications",
+    "acknowledgements"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "选择学术硕士或专业硕士。",
+      "default": "academic-master",
+      "setup": true,
+      "options": [
+        "academic-master",
+        "professional-master"
+      ],
+      "optionLabels": {
+        "academic-master": {
+          "zh": "学术硕士",
+          "en": "Academic master’s"
+        },
+        "professional-master": {
+          "zh": "专业硕士",
+          "en": "Professional master’s"
+        }
+      }
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题体例",
+        "en": "Heading style"
+      },
+      "description": "理工类章节或文科类标题编号。",
+      "default": "science",
+      "setup": true,
+      "options": [
+        "science",
+        "humanities"
+      ],
+      "optionLabels": {
+        "science": {
+          "zh": "理工类",
+          "en": "Science and engineering"
+        },
+        "humanities": {
+          "zh": "人文社科类",
+          "en": "Humanities and social sciences"
+        }
+      }
+    },
+    "duplex": {
+      "type": "boolean",
+      "label": {
+        "zh": "双面印刷",
+        "en": "Duplex"
+      },
+      "description": "百页以下可以单面排版；双面时每部分从右页开始。",
+      "default": false,
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "英文题名，实词首字母大写。",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "Author name in English"
+      },
+      "description": "作者英文姓名。",
+      "setup": false
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "填写研究生学号，论文编号自动加10006。",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "学科专业",
+        "en": "Major"
+      },
+      "description": "授位专业或专业领域名称。",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "姓名与职务，多个导师用换行分隔。",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "培养学院",
+        "en": "School"
+      },
+      "description": "学院全名，不含学校名称。",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位",
+        "en": "Degree name"
+      },
+      "description": "例如工学硕士、电子信息硕士。",
+      "setup": true
+    },
+    "degree_name_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位名",
+        "en": "Degree in English"
+      },
+      "description": "英文授位名，如 Master of Science。"
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学院名",
+        "en": "School in English"
+      },
+      "description": "英文学院名称。"
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "Supervisor in English"
+      },
+      "description": "英文姓名与职务，多个导师换行分隔。"
+    },
+    "clc": {
+      "type": "string",
+      "label": {
+        "zh": "中图分类号",
+        "en": "CLC number"
+      },
+      "description": "按《中国图书馆分类法》填写。"
+    },
+    "classification": {
+      "type": "string",
+      "label": {
+        "zh": "密级",
+        "en": "Classification"
+      },
+      "description": "保密论文填写密级及期限，公开不填。"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "仅有副标题时填写。"
+    },
+    "primary_discipline": {
+      "type": "string",
+      "label": {
+        "zh": "一级学科",
+        "en": "Primary discipline"
+      },
+      "description": "学术学位适用。"
+    },
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "学科方向",
+        "en": "Discipline direction"
+      },
+      "description": "学术学位所属学科方向。"
+    },
+    "research": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Research directions"
+      },
+      "description": "不超过两个研究方向。"
+    },
+    "supervisor_rank": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Supervisor rank"
+      },
+      "description": "例如教授。"
+    },
+    "study_from": {
+      "type": "string",
+      "label": {
+        "zh": "入学日期",
+        "en": "Study start"
+      },
+      "description": "阿拉伯数字日期。"
+    },
+    "study_to": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Study end"
+      },
+      "description": "阿拉伯数字日期。"
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "例如 2027年5月。"
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "例如 2027年6月。"
+    },
+    "degree_date": {
+      "type": "string",
+      "label": {
+        "zh": "授位日期",
+        "en": "Degree award date"
+      },
+      "description": "尚未授予可不填。"
+    },
+    "lists": {
+      "type": "boolean",
+      "label": {
+        "zh": "图表清单",
+        "en": "List of figures and tables"
+      },
+      "description": "图表较多时开启。",
+      "default": false
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学科名",
+        "en": "Discipline in English"
+      },
+      "description": "学术硕士填写授位学科英文名称，如 Public Administration。"
+    },
+    "special_plan": {
+      "type": "string",
+      "label": {
+        "zh": "专项计划",
+        "en": "Special programme"
+      },
+      "description": "仅专项计划研究生填写实际计划名称。"
+    },
+    "separate_lists": {
+      "type": "boolean",
+      "default": false,
+      "label": {
+        "zh": "分列图表清单",
+        "en": "Separate figure and table lists"
+      },
+      "description": "图、表均较多时分别生成清单。"
+    }
+  }
+}

@@ -201,7 +201,14 @@
       }
     }
   }
-  if "introduction" in slots{linked([引言]);slots.introduction;new()}
+  if "introduction" in slots{let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled {
+      for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+      }
+    }else{linked([引言]); intro-content};new()}
   if "literature-review" in slots{linked([文献综述]);slots.at("literature-review");new()}
   series(nodes(body))
   if "conclusion" in slots{section([结语],slots.conclusion)}

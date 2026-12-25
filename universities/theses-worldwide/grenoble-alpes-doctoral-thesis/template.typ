@@ -109,10 +109,18 @@
   set math.equation(numbering:"(1)",supplement:[Équation])
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:2pt,first-line-indent:0pt)
-  let part(t,x,listed:true)={
+  let part(t,x,listed:true,owned-heading:false)={
     next()
-    heading(numbering:none,outlined:listed,t)
-    x
+    let slot-nodes=if x.has("children"){x.children}else{(x,)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if owned-heading and slot-has-title{
+      for it in slot-nodes{
+      if it.func()==heading and it.depth==1{{set heading(numbering:none,outlined:listed);it}}else{it}
+    }
+    }else{
+      heading(numbering:none,outlined:listed,t)
+      x
+    }
   }
   if "abstract" in slots{part([Résumé],{s("abstract");if meta.keywords.len()>0{[Mots clés : #meta.keywords]}},listed:false)}
   if "abstract-en" in slots{part([Abstract],{set text(lang:"en",region:"GB");s("abstract-en");if g("keywords_en")!=""{[Keywords: #g("keywords_en")]}},listed:false)}
@@ -121,7 +129,7 @@
   context if query(heading.where(outlined:true)).len()>0{
     part([Sommaire],outline(title:none,depth:3,indent:1em),listed:false)
   }
-  if "introduction" in slots{part([Introduction],s("introduction"))}
+  if "introduction" in slots{part([Introduction],s("introduction"),owned-heading:true)}
   next()
   {
     show heading.where(level:1):it=>{
@@ -130,7 +138,7 @@
     }
     slots.body
   }
-  if "conclusion" in slots{part([Conclusion],s("conclusion"))}
+  if "conclusion" in slots{part([Conclusion],s("conclusion"),owned-heading:true)}
   if "appendix" in slots{
     part([Annexes],{
       set heading(numbering:(..ns)=>[Annexe #numbering("1.1",..ns.pos()) –])

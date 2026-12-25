@@ -1,0 +1,237 @@
+{
+  "id": "university-of-houston-class-thesis",
+  "category": "thesis",
+  "class": "thesis",
+  "name": {
+    "zh": "休斯敦大学文理与社会科学学院学位论文",
+    "en": "University of Houston CLASS Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于休斯敦大学文理与社会科学学院硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations in the University of Houston College of Liberal Arts and Social Sciences. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "UH CLASS Companion Guide: Preparing your Document Front Matter, September 2026; CLASS Accessibility Formatting Guide, September 2026; official CLASS Title Page Fillable Form (2026–27)",
+    "url": "https://www.uh.edu/class/admissions/graduate/thesis-dissertation-info/"
+  },
+  "slotOrder": [
+    "dedication",
+    "epigraph",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose thesis or dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the full official degree, e.g. Doctor of Philosophy or Master of Arts.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the official department or school, e.g. Department of English.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the major as listed by UH, e.g. Sociology.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter full name and academic title, e.g. Alex Example, Ph.D.",
+      "default": "",
+      "setup": true
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席",
+        "en": "Co-chair"
+      },
+      "description": "Enter full name and academic title if there is a co-chair.",
+      "default": ""
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Enter full names and academic titles. Separate each member by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Conferral month"
+      },
+      "description": "Choose the month of graduation, not the date of defense.",
+      "default": "May",
+      "setup": true,
+      "options": [
+        "May",
+        "August",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "5月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "8月",
+          "en": "August"
+        },
+        "December": {
+          "zh": "12月",
+          "en": "December"
+        }
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "description": "Enter the actual year of graduation, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "body_folio": {
+      "type": "string",
+      "label": {
+        "zh": "正文页码",
+        "en": "Body page numbers"
+      },
+      "description": "Choose the position required by your disciplinary style guide.",
+      "default": "bottom",
+      "options": [
+        "bottom",
+        "top"
+      ],
+      "optionLabels": {
+        "bottom": {
+          "zh": "页底",
+          "en": "Bottom center"
+        },
+        "top": {
+          "zh": "页首",
+          "en": "Top center"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body spacing"
+      },
+      "description": "Choose your advisor’s disciplinary style; double spacing is the standard default.",
+      "default": "double",
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      }
+    },
+    "bib_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Enter the heading required by your disciplinary style, e.g. References.",
+      "default": "References"
+    },
+    "front_note": {
+      "type": "string",
+      "label": {
+        "zh": "题词或献辞",
+        "en": "Dedication or epigraph"
+      },
+      "description": "UH permits only one. Fill the corresponding manuscript section; this choice resolves which appears if both are provided.",
+      "default": "dedication",
+      "options": [
+        "dedication",
+        "epigraph"
+      ],
+      "optionLabels": {
+        "dedication": {
+          "zh": "献辞",
+          "en": "Dedication"
+        },
+        "epigraph": {
+          "zh": "题词",
+          "en": "Epigraph"
+        }
+      }
+    }
+  }
+}

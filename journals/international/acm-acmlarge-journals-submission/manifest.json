@@ -1,0 +1,22 @@
+{
+  "id":"acm-acmlarge-journals-submission",
+  "class":"article",
+  "category":"journal",
+  "lang":"en",
+  "name":{"zh":"ACM 大开本单栏期刊论文","en":"ACM Large Single-Column Journal Article"},
+  "description":{"zh":"适用于 ACM 的 IMWUT、JOCCH、POMACS、TAP 等官方大开本单栏期刊，包含初审稿与 acmlarge 作者终稿两种版式。","en":"For IMWUT, JOCCH, POMACS, TAP and other ACM journals using large single-column format, with manuscript-for-review and acmlarge author-final modes."},
+  "citationStyle":"acm-sig-proceedings-long-author-list",
+  "requires":"0.18.4",
+  "reference":{"label":"ACM official large trim sample and generic manuscript, acmart v2.19 (2026-07-02)","url":"https://www.overleaf.com/latex/templates/association-for-computing-machinery-acm-large-1-column-format-template/fsyrjmfzcwyy"},
+  "slotOrder":["abstract","body","acknowledgements","bibliography","appendix","author-contributions"],
+  "params":{
+    "format":{"type":"string","label":{"zh":"稿件版式","en":"Manuscript format"},"description":"Choose manuscript for initial review, or acmlarge for an author-final proof.","setup":true,"options":["manuscript","acmlarge"],"default":"manuscript","optionLabels":{"manuscript":{"zh":"初审稿","en":"Review manuscript"},"acmlarge":{"zh":"大开本终稿","en":"Large-trim author version"}}},
+    "subtitle":{"type":"string","label":{"zh":"副题名","en":"Subtitle"},"description":"Enter the optional subtitle."},
+    "running_title":{"type":"string","label":{"zh":"短题名","en":"Running title"},"description":"Enter a short title for later-page headers."},
+    "ccs_concepts":{"type":"string","label":{"zh":"CCS 概念","en":"CCS Concepts"},"description":"Enter the selected ACM CCS concepts, separated by semicolons."},
+    "reference_format":{"type":"string","label":{"zh":"ACM 著录","en":"ACM Reference Format"},"description":"Enter the ACM reference-format statement supplied for your accepted paper."},
+    "rights_notice":{"type":"string","label":{"zh":"版权声明","en":"Rights notice"},"description":"Enter the actual rights confirmation text supplied by ACM; leave blank if not yet assigned."},
+    "publication_line":{"type":"string","label":{"zh":"出版信息","en":"Publication line"},"description":"Enter the actual journal, volume, issue, article number and publication date, if assigned."},
+    "submission_id":{"type":"string","label":{"zh":"稿件编号","en":"Submission ID"},"description":"Enter the identifier assigned by the submission system, if any."}
+  }
+}

@@ -222,13 +222,19 @@
     ("objectives", [Objetivos y alcance del trabajo]),
     ("sustainability", [Beneficios, principios democráticos y Objetivos de Desarrollo Sostenible])
   ) {
-    if present(k) { heading(level:1,title); slot(k) }
+    if present(k) { let intro-content=slot(k)
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not intro-titled{heading(level:1,title)};intro-content }
   }
   slot("body")
   for (k, title) in (
     ("schedule", [Diagrama de Gantt]), ("budget", [Presupuesto y gastos]), ("conclusions", [Conclusiones])
   ) {
-    if present(k) { heading(level: 1, title); slot(k) }
+    if present(k) {if k=="conclusions"{let section-content=slot(k)
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not section-titled{heading(level: 1, title)};section-content}else{heading(level: 1, title);slot(k)}}
   }
   if present("bibliography") or slots.at("bib_entries",default:()).len()>0 {
     next()

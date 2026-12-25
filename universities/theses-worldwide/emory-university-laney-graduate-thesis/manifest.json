@@ -1,0 +1,159 @@
+{
+  "id": "emory-university-laney-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "埃默里大学学位论文",
+    "en": "Emory University Laney Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于埃默里大学兰尼研究生院硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Emory University’s Laney Graduate School. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "Laney Graduate School Submitting Your Thesis or Dissertation, current linked Word guidelines and templates; June 2022 PDF sample pages",
+    "url": "https://gs.emory.edu/_includes/documents/sections/academics/completion/submitting-your-thesis-or-dissertation-guidelines-and-template_word-documents-new-dean.docx"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "non-print-sources",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select master’s thesis or doctoral dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree"
+      },
+      "description": "Full degree without the subject, e.g. Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "field": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Field"
+      },
+      "description": "Official subject, without the word Program; separate division and field with a semicolon.",
+      "default": "",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Calendar year of graduation, e.g. 2026.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既有学位",
+        "en": "Previous degrees"
+      },
+      "description": "Degree, university, year; separate several earned degrees with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Advisor"
+      },
+      "description": "Names without credentials, alphabetically by surname; separate co-advisors with semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "advisor_credentials": {
+      "type": "string",
+      "label": {
+        "zh": "导师及学位",
+        "en": "Advisor and degree"
+      },
+      "description": "Advisor name with their preferred degree, e.g. Jane Doe, Ph.D.; separate multiple with semicolons.",
+      "default": ""
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Names, alphabetical by surname; separate by semicolons. Exclude advisor(s).",
+      "default": "",
+      "setup": true
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院院长",
+        "en": "Graduate School Dean"
+      },
+      "description": "Full current dean name and degrees as used on the approval page.",
+      "default": "Kimberly Jacob Arriola, Ph.D, MPH"
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Text size"
+      },
+      "description": "Choose one body text size consistently.",
+      "default": "12",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      }
+    }
+  }
+}

@@ -58,7 +58,7 @@
    (if phd{153.6pt}else{139.8pt},stack-lines(([A #noun],[Submitted in Partial Fulfillment of the Requirements for the],[#degree Degree]))),
    (181.2pt,stack-lines((school,[in the Graduate School],inst,date)))))
  flip()
- if m("copyright",d:false) and not blind and author!=""{
+ if m("copyright",d:false) and not blind and author not in (none, ""){
    v(if phd{268.6pt}else{280.6pt},weak:false)
    stack-lines(([Copyright by #author, #year],[All Rights Reserved]))
    flip()
@@ -78,7 +78,7 @@
  let abs-title=[AN ABSTRACT OF THE #upper(noun) OF]
  head(abs-title)
  block(width:100%,above:0pt,below:0pt,single([
-   #if author!="" [#author, ]for the #degree degree#if major!="" [ in #major], presented#if defense!="" [ on #defense], at #inst.
+   #if author not in (none, "") [#author, ]for the #degree degree#if major!="" [ in #major], presented#if defense!="" [ on #defense], at #inst.
  ]))
  v(15.6pt,weak:false)
  block(width:100%,above:0pt,below:0pt,minor-title(title))
@@ -203,7 +203,7 @@
  stack-lines(([Graduate School],inst))
  v(15.6pt,weak:false)
  let units=if blind{()}else{m("vita-education").split(regex("\\s*\\n\\s*")).filter(a=>a!="")}
- if not blind and author!=""{
+ if not blind and author not in (none, ""){
    stack-lines((author,..if m("vita-email")!=""{(m("vita-email"),)}else{()}),al:left)
    v(15.6pt,weak:false)
  }

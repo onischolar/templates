@@ -53,9 +53,17 @@
   }
   if "abstract" in slots {named([概要]);slots.abstract}
   if "abstract-en" in slots {named([Abstract]);slots.at("abstract-en")}
-  if "introduction" in slots{heading[緒言];slots.introduction}
+  if "introduction" in slots{let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if not intro-titled{heading[緒言]};slots.introduction}
   slots.body
-  if "conclusion" in slots {heading[結論];slots.conclusion}
+  if "conclusion" in slots { 
+    let section-content = slots.conclusion
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading[結論] }; section-content
+  }
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:4pt,spacing:4pt,first-line-indent:0pt)
   if slots.bibliography not in (none,[]) {

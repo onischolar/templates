@@ -85,8 +85,16 @@
   show table: set par(first-line-indent: 0pt, leading: 4pt, spacing: 4pt)
   show footnote.entry: set text(size: 9pt)
   if "introduction" in slots {
-    heading(numbering: none)[0　引言]
-    slots.introduction
+    let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled{for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{
+          set heading(numbering:none)
+          show heading:it=>[0 #it.body]
+          item
+        }}else{item}
+      }}else{heading(numbering:none)[0　引言];intro-content}
     counter(heading).update(0)
   }
   slots.body

@@ -66,14 +66,9 @@
   if ok(g("thesis_note")){row(g("thesis_note"),n:10pt,above:9pt,j:true)}
   if front{sep();pagebreak(weak:true)}
   set heading(numbering:"1.1")
-  let heads=counter("cp-headings")
-  show heading:hd=>{
-   let special=hd.body in ([Introduction],[Conclusion],[Conclusions],[References])
-   if not special and hd.numbering!=none{heads.step(level:hd.level)}
-   context{
-    let pre=if special or hd.numbering==none or heads.get().first()==0{[]}else{[#heads.display(hd.numbering)#if hd.level==1{[.]} ]}
-   row(strong(pre+hd.body),n:if hd.level==1{14pt}else{12pt},above:12pt,below:6pt,sticky:true)
-   }
+  show heading:hd=>context{
+    let pre=if hd.numbering==none{[]}else{[#numbering(hd.numbering,..counter(heading).at(hd.location()))#if hd.level==1{[.]} ]}
+    row(strong(pre+hd.body),n:if hd.level==1{14pt}else{12pt},above:12pt,below:6pt,sticky:true)
   }
   show figure:f=>{
    show block.where(above:.35em):b=>{
@@ -91,7 +86,14 @@
   show figure.caption:c=>context row([#strong[#c.supplement #c.counter.display(c.numbering)]#if c.body!=[]{[: #c.body]}],a:center,above:5pt,below:5pt,sticky:true)
   show table:set par(leading:2pt,first-line-indent:0pt,justify:false)
   show table.cell:set align(left+top)
-  if ok(s("body")){s("body")}
+  if ok(s("body")){let content-body=s("body")
+    let unnumbered-parent=false
+    for item in content-body.at("children",default:(content-body,)){
+      if item.func()==heading{
+        if item.depth==1{unnumbered-parent=item.body in ([Introduction],[Conclusion],[Conclusions],[References])}
+        if unnumbered-parent{{set heading(numbering:none);item}}else{item}
+      }else{item}
+    }}
   if ok(s("bibliography")){
    sep()
    row([REFERENCES],above:7pt,below:5pt,sticky:true)

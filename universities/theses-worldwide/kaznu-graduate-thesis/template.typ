@@ -213,7 +213,12 @@
   }
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:2pt)
-  if has("introduction"){heading(level:1,numbering:none)[Введение];section("introduction")}
+  if has("introduction"){let intro-content=section("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{for item in intro-nodes{
+      if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+    }}else{heading(level:1,numbering:none)[Введение];intro-content}}
   if has("body"){if international{oni-run-in-headings(section("body"))}else{section("body")}}
   if has("conclusions"){heading(level:1,numbering:none)[Заключение];section("conclusions")}
   if has("bibliography") or has("bib_manual"){

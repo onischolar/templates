@@ -71,10 +71,11 @@
   set text(font:zh-serif,lang:"zh",size:point,top-edge:point,bottom-edge:0pt)
   set par(first-line-indent:(amount:2.5em,all:true),leading:gap,spacing:gap,justify:true)
   show regex("【(研究意义|前人研究进展|本研究切入点|拟解决的关键问题)】"):strong
-  set heading(numbering:(..nums)=>context{
+  let heading-parts=(slots.at("body",default:[]),slots.at("appendix",default:[])).filter(x=>x!=none).map(x=>if x.has("children"){x.children}else{(x,)}).flatten()
+  let first-heading=heading-parts.find(x=>x.func()==heading and x.depth==1)
+  let intro=first-heading!=none and first-heading.body in ([前言],[引言])
+  set heading(numbering:(..nums)=>{
     let ns=nums.pos()
-    let first=query(heading.where(level:1)).at(0,default:none)
-    let intro=first!=none and first.body in ([前言],[引言])
     if not (intro and ns.first()==1){numbering("1.1",ns.first() - if intro{1}else{0},..ns.slice(1))}
   })
   show heading:it=>context{

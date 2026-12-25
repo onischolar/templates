@@ -1,0 +1,216 @@
+{
+  "id": "strathclyde-graduate-thesis",
+  "name": {
+    "zh": "斯特拉斯克莱德大学研究学位论文",
+    "en": "University of Strathclyde Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于斯特拉斯克莱德大学研究型硕士和博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Strathclyde. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Policy and Code of Practice for Postgraduate Research Study v6 June 2026, §§256–269, pp. 35–37",
+    "url": "https://www.strath.ac.uk/media/ps/cs/gmap/academicaffairs/policies/Policy_and_Code_of_Practice_for_Postgraduate_Research_Study.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "contribution",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the registered research degree.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Master of Research",
+        "Master of Letters",
+        "Master of Science",
+        "Doctor of Engineering",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Master of Research": {
+          "zh": "研究型硕士",
+          "en": "Master of Research"
+        },
+        "Master of Letters": {
+          "zh": "文学硕士",
+          "en": "Master of Letters"
+        },
+        "Master of Science": {
+          "zh": "理学硕士",
+          "en": "Master of Science"
+        },
+        "Doctor of Engineering": {
+          "zh": "工程博士",
+          "en": "Doctor of Engineering"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Enter the registered degree when Other is selected."
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "School or department"
+      },
+      "description": "Full name of the School or Department.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter the full faculty name if appropriate."
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "E.g. December 2026.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Select the approved line spacing.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "2"
+        }
+      }
+    },
+    "front_numbering": {
+      "type": "string",
+      "default": "roman",
+      "label": {
+        "zh": "前置页码",
+        "en": "Preliminary folios"
+      },
+      "description": "Separate Roman folios or continuous Arabic numbering.",
+      "options": [
+        "roman",
+        "continuous"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "罗马数字",
+          "en": "roman"
+        },
+        "continuous": {
+          "zh": "连续阿拉伯数字",
+          "en": "continuous"
+        }
+      }
+    },
+    "declaration_type": {
+      "type": "string",
+      "default": "standard",
+      "label": {
+        "zh": "原创性声明",
+        "en": "Declaration type"
+      },
+      "description": "Choose the applicable unsigned declaration; complete and sign before submission.",
+      "options": [
+        "standard",
+        "previous"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "未曾提交",
+          "en": "standard"
+        },
+        "previous": {
+          "zh": "曾提交部分材料",
+          "en": "previous"
+        }
+      }
+    },
+    "previous_institution": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "原机构",
+        "en": "Previous institution"
+      },
+      "description": "Institution for any previously submitted material."
+    },
+    "previous_year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "原年份",
+        "en": "Previous year"
+      },
+      "description": "Year for any previously submitted material."
+    },
+    "declaration_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Date of actual signature of the authenticity declaration."
+    }
+  }
+}

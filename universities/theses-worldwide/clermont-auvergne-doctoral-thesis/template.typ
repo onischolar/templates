@@ -99,12 +99,16 @@
     heading(numbering:none,outlined:listed,t)
     x
   }
-  let part(t,x,listed:true)={
+  let part(t,x,listed:true,owned-heading:false)={
+    let slot-nodes=if owned-heading{if x.has("children"){x.children}else{(x,)}}else{()}
+    let owned-root=if owned-heading{slot-nodes.position(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))}
+    let remaining-slot=if owned-root==none{x}else{(slot-nodes.slice(0,owned-root)+slot-nodes.slice(owned-root+1)).join()}
+
     next()
     show heading:set align(right)
-    heading(numbering:none,outlined:listed,t)
+    if owned-root==none{heading(numbering:none,outlined:listed,t)}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}}
     v(24pt)
-    x
+    remaining-slot
   }
   if "abstract" in slots{front([Résumé],{s("abstract");if meta.keywords.len()>0{parbreak();[#strong[Mots clés :] #meta.keywords]}})}
   if "abstract-en" in slots{front([Abstract],{
@@ -141,7 +145,7 @@
       })
     }
   }
-  if "introduction" in slots{part([Introduction],s("introduction"))}
+  if "introduction" in slots{part([Introduction],s("introduction"),owned-heading:true)}
   slots.body
   if "conclusion" in slots{part([Conclusion],s("conclusion"))}
   if "appendix" in slots{

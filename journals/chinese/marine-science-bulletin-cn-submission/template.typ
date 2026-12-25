@@ -90,7 +90,12 @@
   let nodes=rawbody.fields().at("children",default:(rawbody,))
   let i=nodes.position(x=>x.func()==heading)
   let intro=i!=none and nodes.at(i).depth==1 and nodes.at(i).body in ([引言],[前言],[绪论],[Introduction]) and (nodes.slice(i+1).find(x=>x.func()==heading)==none or nodes.slice(i+1).find(x=>x.func()==heading).depth==1)
-  let body=if intro{nodes.slice(0,i).join()+nodes.slice(i+1).join()}else{rawbody}
+  let body=if intro{
+    let original=nodes.at(i)
+    let target=original.at("label",default:none)
+    let retained=heading(level:1,numbering:none,outlined:false,original.body)
+    nodes.slice(0,i).join()+if target==none{retained}else{[#retained#target]}+nodes.slice(i+1).join()
+  }else{rawbody}
   set heading(numbering:"1.1")
   show heading:set text(font:hei,size:11.76pt,weight:"regular",top-edge:1em,bottom-edge:0pt)
   show heading.where(level:2):set text(size:10.3pt)
@@ -98,6 +103,11 @@
   show heading.where(level:4):set text(font:cn,size:10.3pt)
   show heading:set par(first-line-indent:0pt,leading:5.46pt,spacing:5.46pt,justify:false)
   show heading:set block(sticky:true,above:7.8pt,below:5.46pt)
+  show heading.where(level:1,numbering:none,outlined:false): h => {
+    if intro and h.body==nodes.at(i).body {
+      counter(heading).update(0)
+    } else { h }
+  }
   set math.equation(numbering:"(1)",number-align:right)
   set figure(gap:5pt)
   show figure.where(kind:image):set figure(supplement:[图]);show figure.where(kind:table):set figure(supplement:[表])

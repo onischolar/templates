@@ -1,0 +1,188 @@
+{
+  "id": "surrey-graduate-thesis",
+  "name": {
+    "zh": "萨里大学研究学位论文",
+    "en": "University of Surrey Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于萨里大学研究型硕士与博士标准学位论文。OniScholar 社区模板。",
+    "en": "Standard research master’s and doctoral theses at the University of Surrey. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Faculty of Arts, Business and Social Sciences PGR Handbook 2026–27, pp. 61–62 and official title/declaration DOCX",
+    "url": "https://my.surrey.ac.uk/sites/default/files/2026-10/faculty-of-arts-business-and-social-sciences-pgr-handbook-2026-27.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the registered research degree.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Doctor of Medicine",
+        "Doctor of Engineering",
+        "Doctor of Psychology",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Doctor of Medicine": {
+          "zh": "医学博士",
+          "en": "Doctor of Medicine"
+        },
+        "Doctor of Engineering": {
+          "zh": "工程博士",
+          "en": "Doctor of Engineering"
+        },
+        "Doctor of Psychology": {
+          "zh": "心理学博士",
+          "en": "Doctor of Psychology"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact registered degree if Other."
+    },
+    "school": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "School"
+      },
+      "description": "Full School, Centre or Department name.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Full Faculty name.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交年份",
+        "en": "Submission year"
+      },
+      "description": "Year the thesis is presented, e.g. 2026.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisors"
+      },
+      "description": "Names of the approved supervisors.",
+      "setup": true
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Select 1.5 or double spacing.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "2"
+        }
+      }
+    },
+    "declaration_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Actual signature date for the Statement of Originality."
+    },
+    "logo": {
+      "type": "string",
+      "default": "include",
+      "label": {
+        "zh": "封面校徽",
+        "en": "Cover logo"
+      },
+      "description": "Place the authorised University crest in the cover-logo slot, with alternative text. No crest is bundled.",
+      "options": [
+        "include",
+        "omit"
+      ],
+      "optionLabels": {
+        "include": {
+          "zh": "显示自供校徽",
+          "en": "include"
+        },
+        "omit": {
+          "zh": "预览不显示校徽",
+          "en": "omit"
+        }
+      }
+    },
+    "first_page": {
+      "type": "string",
+      "default": "1",
+      "label": {
+        "zh": "起始页码",
+        "en": "First page"
+      },
+      "description": "First volume starts at 1; continue numbering for later volumes."
+    }
+  }
+}

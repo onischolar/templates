@@ -1,0 +1,142 @@
+{
+  "id": "autonomous-university-of-barcelona-doctoral-dissertation",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "es",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "巴塞罗那自治大学博士论文",
+    "en": "Autonomous University of Barcelona Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于巴塞罗那自治大学加泰罗尼亚语、西班牙语及英语博士论文，含专著式和论文集式。OniScholar 社区模板。",
+    "en": "Catalan, Spanish and English doctoral theses at Universitat Autònoma de Barcelona, including monographs and compilations of publications. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UAB Academic Regulations 2026, Arts.330–331; doctoral formal criteria, amendment of 12 March 2024; Library Preparation Guide",
+    "url": "https://www.uab.cat/doc/criteris_formals_exemplars_tesi.pdf"
+  },
+  "params": {
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Thesis form"
+      },
+      "description": "Choose a monograph or a compilation of publications approved by your doctoral programme.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "compendium"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著式",
+          "en": "Monograph"
+        },
+        "compendium": {
+          "zh": "论文集式",
+          "en": "Compilation"
+        }
+      },
+      "default": "monograph"
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "博士项目",
+        "en": "Doctoral programme"
+      },
+      "description": "Enter the official programme name without the prefix, e.g. Sociologia.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department or institute"
+      },
+      "description": "Enter the official name, e.g. Departament de Sociologia.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Enter your UAB faculty name where applicable.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisors"
+      },
+      "description": "Enter each supervisor’s full name on a separate line.",
+      "setup": true
+    },
+    "tutor": {
+      "type": "string",
+      "label": {
+        "zh": "学术导师",
+        "en": "Academic tutor"
+      },
+      "description": "Enter the full name of your academic tutor.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "提交年份",
+        "en": "Deposit year"
+      },
+      "description": "Enter the year in which the thesis is deposited, e.g. 2026.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if applicable.",
+      "setup": false
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷号",
+        "en": "Volume number"
+      },
+      "description": "Enter the volume number only for a thesis in multiple volumes.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "summary-ca",
+    "summary-es",
+    "summary-en",
+    "abbreviations",
+    "publications",
+    "body",
+    "bibliography",
+    "appendix",
+    "manuscripts"
+  ],
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ],
+    "privateParams": [
+      "supervisor",
+      "tutor"
+    ]
+  }
+}

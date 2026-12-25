@@ -74,7 +74,18 @@
   set math.equation(numbering:"(1)")
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
-  if has(slot("introduction")){heading(numbering:none)[0 引言];slot("introduction")}
+  if has(slot("introduction")){let intro-content=slot("introduction")
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let root=intro-nodes.position(it=>it.func()==heading and it.depth==1)
+    if root==none{heading(numbering:none)[0 引言];intro-content}else{
+      for it in intro-nodes{
+        if it.func()==heading and it.depth==1{{
+          set heading(numbering:none)
+          show heading:h=>[0 #h.body]
+          it
+        }}else{it}
+      }
+    }}
   slot("body")
   if has(slot("appendix")){heading(numbering:none)[附录];slot("appendix")}
   if has(slot("bib_manual")) or has(slot("bibliography")){

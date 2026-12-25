@@ -81,7 +81,7 @@
   next()
 
   set page(margin: (top: 6cm, bottom: 2.5cm, x: 4cm))
-  textline([이 論文을 #if author != "" { [#author 의 ] }#degree 學位論文으로 認定함])
+  textline([이 論文을 #if author not in (none, "") { [#author 의 ] }#degree 學位論文으로 認定함])
   v(2cm)
   align(right, textline(g("approval_date"), size: 14pt, alignment: right))
   v(1fr)

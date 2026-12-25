@@ -156,7 +156,12 @@
     pagebreak(weak:true);outline(title:if lang-en{[List of Figures]}else{[图录]},target:figure.where(kind:image))
     pagebreak(weak:true);outline(title:if lang-en{[List of Tables]}else{[表录]},target:figure.where(kind:table))
   }
-  let part(key,t) = if key in slots{pagebreak(weak:true);h(t);slots.at(key)}
+  let part(key,t) = if key in slots{pagebreak(weak:true);if key in ("introduction","conclusion"){let intro-content=slots.at(key)
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if intro-titled{for item in intro-nodes{
+      if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+    }}else{h(t);intro-content}}else{h(t);slots.at(key)}}
   part("symbols",if lang-en{[List of Symbols]}else{[符号说明]})
   pagebreak(weak:true)
   set page(footer:f("1"))

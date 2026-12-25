@@ -129,12 +129,20 @@
   show figure.caption: set par(first-line-indent:0pt,leading:5pt,spacing:5pt,justify:false)
   show figure: set block(above:20pt,below:20pt)
   show math.equation.where(block:true): set block(above:20pt,below:20pt)
-  if "introduction" in slots {heading[引言];slots.introduction}
+  if "introduction" in slots {let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if not intro-titled{heading[引言]};slots.introduction}
   {
     show heading.where(level:1): h=>{if h.numbering!=none{recto()};h}
     slots.body
   }
-  if "conclusion" in slots {recto();heading[结论];slots.conclusion}
+  if "conclusion" in slots {recto();{
+    let section-content = slots.conclusion
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading[结论] }; section-content
+  }}
   let rear=slots.bibliography not in (none,[]) or "appendix" in slots or "research-paper" in slots
   if rear {
     set page(..frame,numbering:"I",header:none,footer:context folio(here(),"I",<smart-rear>),footer-descent:5.4mm)

@@ -1,0 +1,220 @@
+{
+  "id": "university-of-amsterdam-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "nl-NL",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "阿姆斯特丹大学博士学位论文",
+    "en": "University of Amsterdam Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于阿姆斯特丹大学博士论文，英语或荷兰语评审内稿与排版校样，含双语摘要。OniScholar 社区模板。",
+    "en": "Doctoral theses for the University of Amsterdam in English or Dutch, with manuscript and print-proof modes and bilingual summaries. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UvA Doctorate Regulations 2020 (July 2024 version), Arts. 15, 29 and 2026 current submission flowchart",
+    "url": "https://www.uva.nl/asset/doctorateregulationsuvaen2020july2024-pdf"
+  },
+  "params": {
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "稿件类型",
+        "en": "Output type"
+      },
+      "description": "Review manuscript omits the title page. In print proof, replace the draft ceremonial page with the official Beadle-issued title page.",
+      "setup": true,
+      "options": [
+        "proof",
+        "manuscript"
+      ],
+      "optionLabels": {
+        "proof": {
+          "zh": "排版校样",
+          "en": "Print-layout proof"
+        },
+        "manuscript": {
+          "zh": "评审内稿",
+          "en": "Review manuscript"
+        }
+      },
+      "default": "proof"
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Select 170 × 240 mm book format or A4 manuscript according to your supervisor.",
+      "setup": true,
+      "options": [
+        "book",
+        "a4"
+      ],
+      "optionLabels": {
+        "book": {
+          "zh": "170×240毫米",
+          "en": "170 × 240 mm"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "default": "book"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty"
+      },
+      "description": "Enter the exact Dutch faculty name used for the formal committee page.",
+      "setup": true
+    },
+    "place_birth": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Birthplace"
+      },
+      "description": "Enter the place of birth in the wording of the Beadle’s title page.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter Dutch day, date and time as supplied by the Beadle, e.g. maandag 19 oktober 2026, te 13.00 uur.",
+      "setup": true
+    },
+    "defense_venue": {
+      "type": "string",
+      "label": {
+        "zh": "答辩地点",
+        "en": "Defence venue"
+      },
+      "description": "Enter the official Dutch venue phrase (e.g. in de Agnietenkapel).",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisors"
+      },
+      "description": "Enter name and institution on each line separated by |, e.g. Prof. A. Example | Universiteit van Amsterdam.",
+      "setup": true
+    },
+    "cosupervisors": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisors"
+      },
+      "description": "Enter name | institution on each line.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee members"
+      },
+      "description": "Enter name | institution on each line in the approved order.",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the copyright year for the colophon.",
+      "setup": false
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "description": "Enter the assigned ISBN, if applicable.",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助",
+        "en": "Funding"
+      },
+      "description": "Enter the funding organisation and grant details; the required separate acknowledgement is added.",
+      "setup": false
+    },
+    "publisher": {
+      "type": "string",
+      "label": {
+        "zh": "印刷单位",
+        "en": "Printer"
+      },
+      "description": "Enter your printer or publisher for the colophon.",
+      "setup": false
+    },
+    "cover_credit": {
+      "type": "string",
+      "label": {
+        "zh": "封面署名",
+        "en": "Cover credit"
+      },
+      "description": "Enter the cover designer attribution when applicable.",
+      "setup": false
+    },
+    "layout_credit": {
+      "type": "string",
+      "label": {
+        "zh": "排版署名",
+        "en": "Layout credit"
+      },
+      "description": "Enter the layout designer when applicable.",
+      "setup": false
+    },
+    "title_nl": {
+      "type": "string",
+      "label": {
+        "zh": "荷兰语标题",
+        "en": "Dutch title"
+      },
+      "description": "Enter the Dutch thesis title for the Dutch summary.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英语标题",
+        "en": "English title"
+      },
+      "description": "Enter the English thesis title for the English summary.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "preface",
+    "papers",
+    "contributions",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract",
+    "summary-nl",
+    "summary-en",
+    "vita",
+    "acknowledgements",
+    "publications"
+  ]
+}

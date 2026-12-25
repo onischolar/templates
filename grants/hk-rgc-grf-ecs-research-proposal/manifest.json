@@ -1,0 +1,94 @@
+{
+  "id": "hk-rgc-grf-ecs-research-proposal",
+  "name": {
+    "zh": "香港研資局 GRF／ECS 研究計劃正文",
+    "en": "Hong Kong RGC GRF / ECS Research Proposal Attachments"
+  },
+  "description": {
+    "zh": "適用於香港研究資助局優配研究金及傑出青年學者計劃研究正文、影響路徑及參考文獻附件。",
+    "en": "For the Research Grants Council General Research Fund and Early Career Scheme proposal statement, impact and references attachments."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "american-sociological-association",
+  "reference": {
+    "url": "https://www.ugc.edu.hk/eng/rgc/funding_opport/grf/how_to_apply.html",
+    "label": "2027/28 GRF1/2 and ECS1/2 (Aug 2026), Part II §§4–6 and standard RGC format"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "timetable",
+    "figures",
+    "impact",
+    "bibliography"
+  ],
+  "params": {
+    "scheme": {
+      "type": "string",
+      "label": {
+        "zh": "資助計劃",
+        "en": "Scheme"
+      },
+      "options": [
+        "grf",
+        "ecs"
+      ],
+      "default": "grf",
+      "setup": true,
+      "optionLabels": {
+        "grf": {
+          "zh": "優配研究金",
+          "en": "General Research Fund"
+        },
+        "ecs": {
+          "zh": "傑出青年學者計劃",
+          "en": "Early Career Scheme"
+        }
+      },
+      "description": "Choose the scheme; both use the same RGC format."
+    },
+    "attachment": {
+      "type": "string",
+      "label": {
+        "zh": "輸出附件",
+        "en": "Attachment"
+      },
+      "options": [
+        "statement",
+        "impact",
+        "references",
+        "working"
+      ],
+      "default": "statement",
+      "setup": true,
+      "optionLabels": {
+        "statement": {
+          "zh": "研究計劃正文",
+          "en": "Research Project Statement"
+        },
+        "impact": {
+          "zh": "影響路徑",
+          "en": "Pathways to Impact"
+        },
+        "references": {
+          "zh": "參考文獻",
+          "en": "References"
+        },
+        "working": {
+          "zh": "合併備稿",
+          "en": "Combined working draft"
+        }
+      },
+      "description": "Statement: 10 pages (7+1+2); impact: 2; references: 3. Working draft is not a separate submission attachment."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  }
+}

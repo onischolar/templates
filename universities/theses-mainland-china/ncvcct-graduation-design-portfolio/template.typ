@@ -63,7 +63,14 @@
   }
   title(meta.title);v(9pt)
   let top(s)=heading(numbering:none,outlined:true,level:1,s)
-  if "introduction" in slots {top[引言];slots.introduction}
+  if "introduction" in slots {let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled {
+      for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+      }
+    }else{top[引言]; intro-content}}
   show figure.caption: set align(center)
   show figure.caption: set text(font:song,size:10.5pt)
   show figure.caption: set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)

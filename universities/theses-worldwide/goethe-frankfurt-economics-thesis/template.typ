@@ -31,7 +31,7 @@
       centerline([am Fachbereich Wirtschaftswissenschaften])
       centerline([der Johann Wolfgang Goethe-Universität Frankfurt am Main])
       v(1fr)
-      if names != "" {
+      if names not in (none, "") {
         centerline([vorgelegt von])
         centerline(names, size: 14pt)
       }
@@ -44,7 +44,7 @@
       centerline([Goethe-Universität Frankfurt am Main])
       v(1fr)
       let rows = if named {(
-        if names != "" { ([Vorgelegt von:], names) },
+        if names not in (none, "") { ([Vorgelegt von:], names) },
         if g("student_id") != "" { ([Matrikelnummer:], g("student_id")) },
         if g("programme") != "" { ([Studiengang:], g("programme")) },
         if g("semester") != "" { ([Fachsemester:], g("semester")) },

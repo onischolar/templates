@@ -193,9 +193,16 @@
     show heading.where(level:3):set text(weight:"bold",style:"italic")
     show heading.where(level:4):set text(weight:"regular",style:"italic")
     show heading.where(level:5):set text(weight:"regular")
-    if has("introduction") {heading(level:1,tr([Introdução],[Introduction]));s("introduction")}
+    if has("introduction") {let slot-nodes=if s("introduction").has("children"){s("introduction").children}else{(s("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not slot-has-title{heading(level:1,tr([Introdução],[Introduction]))};s("introduction")}
     s("body")
-    if has("conclusions") {heading(level:1,tr([Conclusão],[Conclusion]));s("conclusions")}
+    if has("conclusions") {{
+    let section-content = s("conclusions")
+    let section-nodes = if section-content.has("children") { section-content.children } else { (section-content,) }
+    let section-titled = section-nodes.any(it => it.func() == heading and (it.fields().at("level", default: auto) == 1 or (it.fields().at("level", default: auto) == auto and it.fields().at("depth", default: 1) == 1)))
+    if not section-titled { heading(level:1,tr([Conclusão],[Conclusion])) }; section-content
+  }}
   }
   if has("bibliography") or has("bib_manual") {
     next()

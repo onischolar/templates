@@ -1,0 +1,219 @@
+{
+  "id": "texas-am-college-station-graduate-thesis",
+  "name": {
+    "zh": "德州农工大学硕博学位论文",
+    "en": "Texas A&M University Thesis, Dissertation and Record of Study"
+  },
+  "description": {
+    "zh": "适用于德州农工大学 College Station 硕士论文、博士论文和研究记录。OniScholar 社区模板。",
+    "en": "For Texas A&M University theses, dissertations and records of study. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Texas A&M TDS Guidelines for Theses, Dissertations, and Records of Study (June 3, 2026); Word Manuscript Template (May 27, 2026)",
+    "url": "https://grad.tamu.edu/degree-completion/thesis-and-dissertation/writing-tools/20260603-tamu-tds-guidelines.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "contributors",
+    "funding",
+    "nomenclature",
+    "introduction",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "work_type": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis, dissertation or record of study.",
+      "default": "dissertation",
+      "options": [
+        "dissertation",
+        "thesis",
+        "record"
+      ],
+      "optionLabels": {
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "record": {
+          "zh": "研究记录",
+          "en": "Record of Study"
+        }
+      },
+      "setup": true
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the exact degree name, e.g., Doctor of Philosophy.",
+      "default": "",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "主修专业",
+        "en": "Major subject"
+      },
+      "description": "Enter the university-approved major subject.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Graduation month"
+      },
+      "description": "Select the graduation semester’s official degree month.",
+      "default": "May",
+      "options": [
+        "May",
+        "August",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "五月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "八月",
+          "en": "August"
+        },
+        "December": {
+          "zh": "十二月",
+          "en": "December"
+        }
+      },
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Degree year"
+      },
+      "description": "Enter the year the degree is awarded.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the official chair’s name, with no degree titles.",
+      "default": "",
+      "setup": true
+    },
+    "cochair": {
+      "type": "string",
+      "label": {
+        "zh": "共同主席",
+        "en": "Committee co-chair"
+      },
+      "description": "Enter another committee chair if officially designated.",
+      "default": ""
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "List each other committee member, one name per line.",
+      "default": "",
+      "setup": true
+    },
+    "department_head": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Head of department"
+      },
+      "description": "Enter the department head’s full name.",
+      "default": "",
+      "setup": true
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Select the accessible preset font: Arial (Word) or EB Garamond (LaTeX).",
+      "default": "arial",
+      "options": [
+        "arial",
+        "garamond"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "garamond": {
+          "zh": "EB Garamond",
+          "en": "EB Garamond"
+        }
+      },
+      "setup": true
+    },
+    "contributors_note": {
+      "type": "string",
+      "label": {
+        "zh": "贡献声明",
+        "en": "Contributors"
+      },
+      "default": "",
+      "description": "Describe committee and individual research contributions. Use the Contributors manuscript section for longer text."
+    },
+    "funding_note": {
+      "type": "string",
+      "label": {
+        "zh": "经费来源",
+        "en": "Funding sources"
+      },
+      "default": "",
+      "description": "List research funding, or explicitly state if no outside funding was received."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "chair",
+      "cochair",
+      "committee",
+      "department_head",
+      "contributors_note",
+      "funding_note"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "contributors",
+      "funding"
+    ]
+  },
+  "class": "thesis"
+}

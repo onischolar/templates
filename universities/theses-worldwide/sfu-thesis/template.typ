@@ -213,10 +213,13 @@
   }
   show heading.where(level:2):h=>if research{align(center,h)}else{pad(left:indent,h)}
   show heading.where(level:3).or(heading.where(level:4)):h=>pad(left:indent,h)
-  let part(title,body,listed:true,new-page:true)={
+  let part(title,body,listed:true,new-page:true,owned-heading:false)={
+    let slot-nodes=if owned-heading{if body.has("children"){body.children}else{(body,)}}else{()}
+    let owned-root=if owned-heading{slot-nodes.position(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))}
+    let remaining-slot=if owned-root==none{body}else{(slot-nodes.slice(0,owned-root)+slot-nodes.slice(owned-root+1)).join()}
     if new-page{pagebreak(weak:true)}
-    if referat and not new-page{block(width:100%,sticky:true,heading(numbering:none,outlined:listed,title))}else{heading(numbering:none,outlined:listed,title)}
-    body
+    if referat and not new-page{block(width:100%,sticky:true,if owned-root==none{heading(numbering:none,outlined:listed,title)}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}})}else{if owned-root==none{heading(numbering:none,outlined:listed,title)}else{{set heading(numbering:none,outlined:listed);slot-nodes.at(owned-root)}}}
+    remaining-slot
   }
   show heading.where(numbering:none):h=>align(center,text(weight:"bold",upper(h.body)))
   let letters="АБВГДЕЖИКЛМНПРСТУФХЦШЩЭЮЯ"
@@ -329,7 +332,7 @@
         outline(title:none,depth:3,indent:7pt)
       },listed:false)
     }
-    if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"))}
+    if has(s("introduction")){part(tr([Введение],[Introduction]),s("introduction"),owned-heading:true)}
     s("body")
     if has(s("conclusion")){part(tr([Заключение],[Conclusion]),s("conclusion"))}
     if has(s("abbreviations")){part(tr([Список сокращений],[Abbreviations]),s("abbreviations"))}

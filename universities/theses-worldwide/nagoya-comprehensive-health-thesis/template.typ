@@ -51,11 +51,11 @@
     {
       set text(size:14pt)
       if doctoral {
-        if author!="" {c(author)}
+        if author not in (none, "") {c(author)}
       } else {
         align(center,block(width:65%,grid(columns:(auto,1fr),gutter:10pt,align:(right+top,left+top),
           ..if named and g("student_id")!="" {(j([学生番号：]),g("student_id"))} else {()},
-          ..if named and author!="" {(j([氏　名：]),author)} else {()},
+          ..if named and author not in (none, "") {(j([氏　名：]),author)} else {()},
         )))
       }
     }
@@ -74,7 +74,7 @@
       if is-ja {j([医学系研究科　総合保健学専攻　#course-ja])}
       else {[Graduate School of Medicine, Comprehensive Health Sciences — #course-en]}
       if named and not doctoral and g("student_id")!="" {parbreak();if is-ja {j([学生番号：#g("student_id")])} else {[Student ID: #g("student_id")]}}
-      if named and author!="" {parbreak();author}
+      if named and author not in (none, "") {parbreak();author}
       if named and g("supervisor")!="" {parbreak();if is-ja {j([指導教員：#g("supervisor")])} else {[Supervisor: #g("supervisor")]}}
     })
   }

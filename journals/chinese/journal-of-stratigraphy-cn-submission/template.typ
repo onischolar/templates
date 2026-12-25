@@ -20,7 +20,7 @@
   let people(en:false)=aa.enumerate().map(((i,a))=>{
     let n=if en{en-auth.at(i,default:"")}else{a.name}
     let ids=rows.at(i).map(r=>str(units.position(x=>x==r)+1)).join(",")
-    if n!=""{[ #n#if ids!="" and units.len()>1{super(ids + ")")} ]}else{[]}
+    if n!=""{[ #n#if ids not in (none, "") and units.len()>1{super(ids + ")")} ]}else{[]}
   }).filter(x=>x!=[]).join(if en{[, ]}else{[，]})
   let affiliations(en:false)={
     let data=units.enumerate().map(((i,u))=>{

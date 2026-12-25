@@ -1,0 +1,242 @@
+{
+  "id": "asco-jco-journals-submission",
+  "class": "article",
+  "category": "journal",
+  "lang": "en",
+  "name": {
+    "zh": "ASCO JCO 期刊群投稿稿",
+    "en": "ASCO JCO Journals Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Clinical Oncology、JCO Oncology Practice、JCO Global Oncology、JCO Clinical Cancer Informatics、JCO Precision Oncology、JCO Oncology Advances 的投稿及修订稿。",
+    "en": "For submissions and revisions to Journal of Clinical Oncology, JCO Oncology Practice, JCO Global Oncology, JCO Clinical Cancer Informatics, JCO Precision Oncology and JCO Oncology Advances."
+  },
+  "reference": {
+    "label": "ASCO JCO Journals Manuscript Format, current December 2026",
+    "url": "https://ascopubs.org/authors/manuscript-format"
+  },
+  "citationStyle": "journal-of-clinical-oncology",
+  "requires": "0.18.4",
+  "slotOrder": [
+    "context-objective",
+    "context-knowledge",
+    "context-relevance",
+    "abstract",
+    "abstract-background",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "graphical-abstract",
+    "body",
+    "data-availability",
+    "code-availability",
+    "equal-contribution",
+    "conflict-of-interest",
+    "author-contributions",
+    "acknowledgements",
+    "funding",
+    "ai-disclosure",
+    "ethical-statement",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix",
+    "supplementary"
+  ],
+  "params": {
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "description": "Select the journal. JCO/CCI/OA editors supply Relevance; OP/GO/PO authors provide it at revision.",
+      "setup": true,
+      "default": "Journal of Clinical Oncology",
+      "options": [
+        "Journal of Clinical Oncology",
+        "JCO Oncology Practice",
+        "JCO Global Oncology",
+        "JCO Clinical Cancer Informatics",
+        "JCO Precision Oncology",
+        "JCO Oncology Advances"
+      ],
+      "optionLabels": {
+        "Journal of Clinical Oncology": {
+          "zh": "Journal of Clinical Oncology",
+          "en": "Journal of Clinical Oncology"
+        },
+        "JCO Oncology Practice": {
+          "zh": "JCO Oncology Practice",
+          "en": "JCO Oncology Practice"
+        },
+        "JCO Global Oncology": {
+          "zh": "JCO Global Oncology",
+          "en": "JCO Global Oncology"
+        },
+        "JCO Clinical Cancer Informatics": {
+          "zh": "JCO Clinical Cancer Informatics",
+          "en": "JCO Clinical Cancer Informatics"
+        },
+        "JCO Precision Oncology": {
+          "zh": "JCO Precision Oncology",
+          "en": "JCO Precision Oncology"
+        },
+        "JCO Oncology Advances": {
+          "zh": "JCO Oncology Advances",
+          "en": "JCO Oncology Advances"
+        }
+      }
+    },
+    "article_type": {
+      "type": "string",
+      "label": {
+        "zh": "文章类型",
+        "en": "Article type"
+      },
+      "description": "Select the accepted article type. Original reports need a context summary at revision. Reviews may use Design.",
+      "setup": true,
+      "default": "Original Report",
+      "options": [
+        "Original Report",
+        "Review Article",
+        "Clinical Trial Update",
+        "Case Report",
+        "Commentary",
+        "Comments and Controversies",
+        "Editorial",
+        "Correspondence",
+        "Oncology Grand Rounds",
+        "Art of Oncology",
+        "Biology of Neoplasia"
+      ],
+      "optionLabels": {
+        "Original Report": {
+          "zh": "原著",
+          "en": "Original Report"
+        },
+        "Review Article": {
+          "zh": "综述",
+          "en": "Review Article"
+        },
+        "Clinical Trial Update": {
+          "zh": "临床试验更新",
+          "en": "Clinical Trial Update"
+        },
+        "Case Report": {
+          "zh": "病例报告",
+          "en": "Case Report"
+        },
+        "Commentary": {
+          "zh": "评论",
+          "en": "Commentary"
+        },
+        "Comments and Controversies": {
+          "zh": "争鸣",
+          "en": "Comments and Controversies"
+        },
+        "Editorial": {
+          "zh": "社论",
+          "en": "Editorial"
+        },
+        "Correspondence": {
+          "zh": "通信",
+          "en": "Correspondence"
+        },
+        "Oncology Grand Rounds": {
+          "zh": "临床讨论",
+          "en": "Oncology Grand Rounds"
+        },
+        "Art of Oncology": {
+          "zh": "医学人文",
+          "en": "Art of Oncology"
+        },
+        "Biology of Neoplasia": {
+          "zh": "肿瘤生物学",
+          "en": "Biology of Neoplasia"
+        }
+      }
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短标题",
+        "en": "Running title"
+      },
+      "description": "Enter a running title of no more than 65 characters.",
+      "setup": true,
+      "default": ""
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author complete mailing address.",
+      "setup": false,
+      "default": ""
+    },
+    "total_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Word count"
+      },
+      "description": "Enter actual main-text word count according to the target journal.",
+      "setup": false,
+      "default": ""
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数量",
+        "en": "Figure and table count"
+      },
+      "description": "Enter the actual total number of figures and tables.",
+      "setup": false,
+      "default": ""
+    },
+    "disclaimers": {
+      "type": "string",
+      "label": {
+        "zh": "稿件说明",
+        "en": "Other notes"
+      },
+      "description": "Enter other manuscript notes, if applicable.",
+      "setup": false,
+      "default": ""
+    },
+    "correspondence_phone": {
+      "type": "string",
+      "label": {
+        "zh": "通讯电话",
+        "en": "Correspondence phone"
+      },
+      "description": "Enter the corresponding author telephone number.",
+      "setup": false,
+      "default": ""
+    },
+    "correspondence_fax": {
+      "type": "string",
+      "label": {
+        "zh": "传真",
+        "en": "Correspondence fax"
+      },
+      "description": "Enter the corresponding author fax number, if applicable.",
+      "setup": false,
+      "default": ""
+    },
+    "presentation": {
+      "type": "string",
+      "label": {
+        "zh": "先前报告",
+        "en": "Prior presentation"
+      },
+      "description": "Enter the earlier presentation details if applicable.",
+      "setup": false,
+      "default": ""
+    }
+  }
+}

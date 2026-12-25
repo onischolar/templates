@@ -1,0 +1,226 @@
+{
+  "id": "reading-graduate-thesis",
+  "name": {
+    "zh": "雷丁大学研究学位论文",
+    "en": "University of Reading Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于雷丁大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at the University of Reading. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Rules for Submission of Theses for Research Degrees, November 2025, §§6–8 (current official link); optional official thesis cover DOT",
+    "url": "https://www.reading.ac.uk/doctoral-researcher-college/-/media/project/uor-main/schools-departments/graduate-school/documents/pgr_rules_for_submission_of_theses_nov2025.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "abstract",
+    "acknowledgements",
+    "contribution",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "default": "Doctor of Philosophy",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select the registered research degree.",
+      "setup": true,
+      "options": [
+        "Doctor of Philosophy",
+        "Master of Philosophy",
+        "Master of Laws by Thesis",
+        "Doctor of Education",
+        "Doctor of Business Administration",
+        "Doctor of Engineering",
+        "Other"
+      ],
+      "optionLabels": {
+        "Doctor of Philosophy": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "Master of Philosophy": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "Master of Laws by Thesis": {
+          "zh": "法学研究硕士",
+          "en": "Master of Laws by Thesis"
+        },
+        "Doctor of Education": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "Doctor of Business Administration": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration"
+        },
+        "Doctor of Engineering": {
+          "zh": "工程博士",
+          "en": "Doctor of Engineering"
+        },
+        "Other": {
+          "zh": "其他",
+          "en": "Other"
+        }
+      }
+    },
+    "other_degree": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "其他学位",
+        "en": "Other degree"
+      },
+      "description": "Exact approved degree if Other."
+    },
+    "department": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "院系",
+        "en": "School or department"
+      },
+      "description": "Full name of the School or Department.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "default": "",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Month and year, e.g. December 2026.",
+      "setup": true
+    },
+    "font_size": {
+      "type": "string",
+      "default": "12",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "description": "Choose 11 or 12 point, as appropriate for the discipline.",
+      "setup": true,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11pt",
+          "en": "11"
+        },
+        "12": {
+          "zh": "12pt",
+          "en": "12"
+        }
+      }
+    },
+    "spacing": {
+      "type": "string",
+      "default": "1.5",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose one-and-a-half or double spacing.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "2"
+        }
+      }
+    },
+    "front_numbering": {
+      "type": "string",
+      "default": "roman",
+      "label": {
+        "zh": "前置页码",
+        "en": "Preliminary numbering"
+      },
+      "description": "Separate Roman folios or continuous Arabic folios.",
+      "options": [
+        "roman",
+        "continuous"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "罗马数字",
+          "en": "roman"
+        },
+        "continuous": {
+          "zh": "连续阿拉伯数字",
+          "en": "continuous"
+        }
+      }
+    },
+    "declaration_confirm": {
+      "type": "string",
+      "default": "unset",
+      "label": {
+        "zh": "确认原创声明",
+        "en": "Confirm declaration"
+      },
+      "description": "Confirm only your own actual authorship declaration; the University accepts your typed name as the signature.",
+      "options": [
+        "unset",
+        "confirm"
+      ],
+      "optionLabels": {
+        "unset": {
+          "zh": "未确认",
+          "en": "unset"
+        },
+        "confirm": {
+          "zh": "确认",
+          "en": "confirm"
+        }
+      }
+    },
+    "logo": {
+      "type": "string",
+      "default": "include",
+      "label": {
+        "zh": "封面校徽",
+        "en": "Cover crest"
+      },
+      "description": "Optional authorised crest in cover-logo slot; no emblem is bundled.",
+      "options": [
+        "include",
+        "omit"
+      ],
+      "optionLabels": {
+        "include": {
+          "zh": "显示自供校徽",
+          "en": "include"
+        },
+        "omit": {
+          "zh": "不显示",
+          "en": "omit"
+        }
+      }
+    }
+  }
+}

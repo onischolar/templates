@@ -178,7 +178,9 @@
   show footnote.entry: set text(size: 10pt)
   show footnote.entry: set par(leading: 3pt, spacing: 4pt, first-line-indent: 0pt)
   show quote.where(block: true): set par(leading: 4pt)
-  if has("introduction") { heading(level: 1)[Introducción]; slot("introduction") }
+  if has("introduction") { let slot-nodes=if slot("introduction").has("children"){slot("introduction").children}else{(slot("introduction"),)}
+    let slot-has-title=slot-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if not slot-has-title{heading(level: 1)[Introducción]};slot("introduction") }
   if has("body") { slot("body") }
   if has("conclusions") { heading(level: 1, numbering: none)[Conclusiones]; slot("conclusions") }
   if has("glossary") { heading(level: 1, numbering: none)[Glosario]; slot("glossary") }

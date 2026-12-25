@@ -46,7 +46,10 @@
   show figure.caption:set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   show figure.caption:set text(size:10.5pt)
   for (k,a) in (("introduction",[序言]),("company",[实习单位介绍]),("internship-period",[实习时间]),("location",[实习地点]),("body",if ("introduction","company","internship-period","location","reflection").any(has){[实习内容与过程]}else{none}),("reflection",[心得体会与收获])){
-    if has(k){if a!=none{heading(a)};s(k)}
+    if has(k){if k=="introduction"{let intro-content=s(k)
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(it=>it.func()==heading and it.depth==1)
+    if not intro-titled{heading(a)};intro-content}else{if a!=none{heading(a)};s(k)}}
   }
   if has("bibliography") and (slots.at("bibliography",default:none) not in (none,[],[ ])){
     heading([参考文献],numbering:none);render-bib(s("bibliography"),size:12pt,leading:8pt,entry-spacing:8pt)

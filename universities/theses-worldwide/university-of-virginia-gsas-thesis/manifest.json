@@ -1,0 +1,196 @@
+{
+  "id": "university-of-virginia-gsas-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "name": {
+    "zh": "弗吉尼亚大学文理研究生院学位论文",
+    "en": "University of Virginia GSAS Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于弗吉尼亚大学文理研究生院硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations in the University of Virginia Graduate School of Arts & Sciences. A community template by OniScholar."
+  },
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "UVA Graduate School of Arts & Sciences Example Title Page (2017); UVA Library Accessible General Dissertation Word Template (current 2026 edition, comments and style definitions)",
+    "url": "https://guides.lib.virginia.edu/accessiblePDFs/word"
+  },
+  "slotOrder": [
+    "dedication",
+    "abbreviations",
+    "symbols",
+    "glossary",
+    "acknowledgements",
+    "abstract",
+    "preface",
+    "introduction",
+    "body",
+    "conclusion",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose thesis or dissertation.",
+      "default": "doctoral",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "masters"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s thesis"
+        }
+      }
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the full official degree name, e.g. Doctor of Philosophy or Master of Arts.",
+      "default": "",
+      "setup": true
+    },
+    "hometown": {
+      "type": "string",
+      "label": {
+        "zh": "籍贯",
+        "en": "Hometown"
+      },
+      "description": "Enter your hometown and state, e.g. Charlottesville, Virginia.",
+      "default": "",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既获学位",
+        "en": "Prior degrees"
+      },
+      "description": "List previous degree, institution and year. Separate degrees by semicolons.",
+      "default": "",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the full name, e.g. Department of English.",
+      "default": "",
+      "setup": true
+    },
+    "month": {
+      "type": "string",
+      "label": {
+        "zh": "授予月份",
+        "en": "Conferral month"
+      },
+      "description": "UVA confers degrees only in May, August and December.",
+      "default": "May",
+      "setup": true,
+      "options": [
+        "May",
+        "August",
+        "December"
+      ],
+      "optionLabels": {
+        "May": {
+          "zh": "5月",
+          "en": "May"
+        },
+        "August": {
+          "zh": "8月",
+          "en": "August"
+        },
+        "December": {
+          "zh": "12月",
+          "en": "December"
+        }
+      }
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "授予年份",
+        "en": "Conferral year"
+      },
+      "description": "Enter the actual degree-conferral year, e.g. 2027.",
+      "default": "",
+      "setup": true
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "导师或主席",
+        "en": "Advisor or chair"
+      },
+      "description": "Optional committee list: enter the advisor or chair first. Names only; no signatures.",
+      "default": ""
+    },
+    "members": {
+      "type": "string",
+      "label": {
+        "zh": "委员",
+        "en": "Committee members"
+      },
+      "description": "Optional committee names separated by semicolons. No signatures.",
+      "default": ""
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Body spacing"
+      },
+      "description": "Choose the line spacing recommended by your program. Default matches UVA Library’s general template.",
+      "default": "double",
+      "setup": true,
+      "options": [
+        "double",
+        "one-half",
+        "single"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      }
+    },
+    "bib_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Enter the title used by your discipline, e.g. Works Cited or Bibliography.",
+      "default": "REFERENCES"
+    }
+  }
+}

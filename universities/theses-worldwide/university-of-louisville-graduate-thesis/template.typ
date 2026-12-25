@@ -195,9 +195,9 @@
      content.join()
    }
  }
- if not blind and (has("biography") or author!=""){
+ if not blind and (has("biography") or author not in (none, "")){
    flip();start([CURRICULUM VITA])
-   if author!="" {
+   if author not in (none, "") {
      block(width:100%,grid(columns:(80pt,1fr),align:left+top,[NAME:],author))
    }
    s("biography")

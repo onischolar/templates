@@ -122,8 +122,12 @@
   set page(numbering:"1",footer:page-foot("1"))
   counter(page).update(1)
   if "introduction" in slots {
-    heading(numbering:none)[Introduction]
-    slots.introduction
+    let intro-content=slots.introduction
+    let intro-nodes=if intro-content.has("children"){intro-content.children}else{(intro-content,)}
+    let intro-titled=intro-nodes.any(c=>c.func()==heading and (c.fields().at("level",default:auto)==1 or (c.fields().at("level",default:auto)==auto and c.fields().at("depth",default:1)==1)))
+    if intro-titled{for item in intro-nodes{
+        if item.func()==heading and item.depth==1{{set heading(numbering:none);item}}else{item}
+      }}else{heading(numbering:none)[Introduction];intro-content}
     next()
   }
   {
@@ -137,7 +141,15 @@
     }
     slots.body
   }
-  if "conclusion" in slots {next();heading(numbering:none)[Conclusion];slots.conclusion}
+  if "conclusion" in slots {let section-content=slots.conclusion
+    let section-nodes=if section-content.has("children"){section-content.children}else{(section-content,)}
+    let section-titled=section-nodes.any(it=>it.func()==heading and (it.fields().at("level",default:auto)==1 or (it.fields().at("level",default:auto)==auto and it.fields().at("depth",default:1)==1)))
+    if section-titled {
+      next();
+      for it in section-nodes {
+        if it.func()==heading and it.depth==1{{set heading(numbering:none);it}}else{it}
+      }
+    } else { next();heading(numbering:none)[Conclusion];slots.conclusion }}
   if slots.bibliography not in (none,[]) {
     next()
     heading(numbering:none)[Bibliography]
