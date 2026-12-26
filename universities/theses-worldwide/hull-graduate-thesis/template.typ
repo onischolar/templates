@@ -97,7 +97,10 @@
     set page(numbering:"1")
     counter(heading).update(0)
     set heading(numbering:(..ns)=>if ns.pos().len()==1 {"Chapter "+str(ns.pos().first())} else if numbered {numbering("1.1",..ns.pos())} else {[]})
-    show heading:set block(sticky:true,above:6pt,below:lead+6pt)
+    // Word Normal has 12pt after; preserve that interval before section headings.
+    show heading:set block(sticky:true,above:gap,below:lead+6pt)
+    show heading.where(level:4):set block(below:lead+2pt)
+    show heading.where(level:5).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(below:lead)
     show heading:set par(leading:0pt)
     show heading.where(level:1):h=>{
       flip()

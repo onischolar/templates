@@ -1,0 +1,177 @@
+{
+  "id": "orebro-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "厄勒布鲁大学博士论文",
+    "en": "Örebro University Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于厄勒布鲁大学校级博士论文内部页与完整作者稿（英语或瑞典语）。OniScholar 社区模板。",
+    "en": "Doctoral thesis manuscript at Örebro University in Swedish or English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "ORU Thesis template.dotx and formatting guide, 2026 printing instructions",
+    "url": "https://www.oru.se/english/study/doctoral-studies/thesis-production/structure/"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select the language for fixed labels.",
+      "setup": true,
+      "options": [
+        "en",
+        "sv"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "sv": {
+          "zh": "瑞典语",
+          "en": "Swedish"
+        }
+      },
+      "default": "en"
+    },
+    "original_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Dissertation type"
+      },
+      "description": "Select the monograph or article-based dissertation. Upload original articles separately where the university requires them.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "compilation"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著型",
+          "en": "Monograph"
+        },
+        "compilation": {
+          "zh": "论文合集型",
+          "en": "Article-based"
+        }
+      },
+      "default": "monograph"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    },
+    "series": {
+      "type": "string",
+      "label": {
+        "zh": "丛书名称",
+        "en": "Publication series"
+      },
+      "description": "Enter the publication series name and assigned number, e.g. Örebro Studies in Chemistry 35.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "出版年份",
+        "en": "Year"
+      },
+      "description": "Enter year of publication.",
+      "setup": true
+    },
+    "isbn_print": {
+      "type": "string",
+      "label": {
+        "zh": "印刷 ISBN",
+        "en": "Print ISBN"
+      },
+      "description": "Enter only when assigned by the publisher.",
+      "setup": false
+    },
+    "isbn_pdf": {
+      "type": "string",
+      "label": {
+        "zh": "PDF ISBN",
+        "en": "PDF ISBN"
+      },
+      "description": "Enter only when assigned by the publisher.",
+      "setup": false
+    },
+    "issn": {
+      "type": "string",
+      "label": {
+        "zh": "ISSN",
+        "en": "ISSN"
+      },
+      "description": "Enter when assigned by the publisher.",
+      "setup": false
+    },
+    "cover_credit": {
+      "type": "string",
+      "label": {
+        "zh": "封面署名",
+        "en": "Cover image credit"
+      },
+      "description": "Enter the illustrator or photographer if the cover contains an image.",
+      "setup": false
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页脚短题名",
+        "en": "Short running title"
+      },
+      "description": "Enter a shorter title for the footer to avoid long title truncation.",
+      "setup": false
+    },
+    "numbered": {
+      "type": "string",
+      "label": {
+        "zh": "章节编号",
+        "en": "Heading numbering"
+      },
+      "description": "Choose numbered or unnumbered headings as agreed in your discipline.",
+      "setup": true,
+      "options": [
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "yes": {
+          "zh": "编号",
+          "en": "Numbered"
+        },
+        "no": {
+          "zh": "不编号",
+          "en": "Unnumbered"
+        }
+      },
+      "default": "yes"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "original_publications",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "article-title-pages"
+  ],
+  "requires": "0.18.4"
+}

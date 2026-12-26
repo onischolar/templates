@@ -2,7 +2,7 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:)) = {
   let s(k)=slots.at(k,default:none)
-  let da=meta.lang=="da"
+  let da=meta.at("lang_code", default: "en") == "da"
   let title=meta.title
   let names=if not meta.is_blind {meta.authors.map(a=>a.name).filter(a=>a not in (none,""))} else {()}
   let references=meta.at("export_part",default:"proposal")=="references"

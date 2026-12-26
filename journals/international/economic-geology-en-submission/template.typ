@@ -36,6 +36,17 @@
   show table.cell: set par(first-line-indent: 0pt, leading: 1.8pt, spacing: 1.8pt)
   let enunit(u) = if u.at("name_en",default:"") in (none,"") {u.name} else {u.name_en}
   let units = authors.map(a => a.affiliation_list.map(enunit)).flatten().filter(x=>x!="").dedup()
+  if val("document_type") == "supplement" {
+    align(center, block(sticky: true, below: 12pt, text(size: 14pt, weight: "bold")[Appendix #meta.at("appendix_number", default: 1)]))
+    align(center, block(below: 12pt, text(size: 12pt, weight: "bold", meta.title)))
+    if authors.len() > 0 { align(center, authors.map(a => a.name).join(", ")) }
+    show figure.where(kind: table): set figure(numbering: n => "A" + str(n), supplement: [Appendix Table])
+    show figure.where(kind: image): set figure(numbering: n => "A" + str(n), supplement: [Figure])
+    if has("appendix") { oni-run-in-headings(slot("appendix"), levels: (3,)) }
+    else { oni-run-in-headings(slot("body"), levels: (3,)) }
+    if has("bibliography") { heading(level: 1)[References]; render-bib(slot("bibliography"), hanging-indent: 1em) }
+    return
+  }
   align(center, text(size: 16pt, weight: "bold", meta.title))
   if authors.len() > 0 {
     set footnote(numbering: n => "*")

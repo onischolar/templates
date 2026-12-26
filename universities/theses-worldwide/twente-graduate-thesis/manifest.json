@@ -1,0 +1,194 @@
+{
+  "id": "twente-graduate-thesis",
+  "name": {
+    "zh": "特温特大学博士学位论文",
+    "en": "University of Twente Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于特温特大学博士学位论文。OniScholar 社区模板。",
+    "en": "Doctoral theses at University of Twente. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Doctoral Regulations, 1 January 2026, amended 29 January 2026, Arts. 13–16,20–22 and Annex 3 pp36–39",
+    "url": "https://www.utwente.nl/en/education/tgs/downloads-forms/phd-downloads/ut-doctoral-regulations.pdf"
+  },
+  "slotOrder": [
+    "copyright-statement",
+    "abstract",
+    "abstract-nl",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "data-statement",
+    "vita"
+  ],
+  "params": {
+    "rector": {
+      "type": "string",
+      "label": {
+        "zh": "校长",
+        "en": "Rector magnificus"
+      },
+      "description": "Enter incumbent name and title according to the approved title page.",
+      "setup": true,
+      "default": "prof.dr.ir. A. Veldkamp"
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "For example, on Friday the 11th of December 2026.",
+      "setup": true
+    },
+    "defense_time": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间",
+        "en": "Defence time"
+      },
+      "description": "For example at 14:30 hours.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Promotor(s)"
+      },
+      "description": "List title, initials and surname, plus affiliation for committee.",
+      "setup": true
+    },
+    "co_supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-promotor(s)"
+      },
+      "description": "List title, initials, surname and affiliation.",
+      "setup": false
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Committee chair"
+      },
+      "description": "Dean or authorised substitute and affiliation.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "List academic titles, initials, surname and affiliation, one per line.",
+      "setup": false
+    },
+    "isbn_print": {
+      "type": "string",
+      "label": {
+        "zh": "印刷版ISBN",
+        "en": "ISBN (print)"
+      },
+      "description": "Assigned print ISBN.",
+      "setup": false
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "电子版ISBN",
+        "en": "ISBN (digital)"
+      },
+      "description": "Assigned digital ISBN.",
+      "setup": false
+    },
+    "doi": {
+      "type": "string",
+      "label": {
+        "zh": "DOI",
+        "en": "DOI or URL"
+      },
+      "description": "Enter the publication DOI link.",
+      "setup": false
+    },
+    "cover_design": {
+      "type": "string",
+      "label": {
+        "zh": "封面设计",
+        "en": "Cover design"
+      },
+      "description": "Credit if applicable.",
+      "setup": false
+    },
+    "printer": {
+      "type": "string",
+      "label": {
+        "zh": "印刷单位",
+        "en": "Printer"
+      },
+      "description": "Print service name if applicable.",
+      "setup": false
+    },
+    "layout": {
+      "type": "string",
+      "label": {
+        "zh": "排版",
+        "en": "Layout"
+      },
+      "description": "Layout credit if applicable.",
+      "setup": false
+    },
+    "title_nl": {
+      "type": "string",
+      "label": {
+        "zh": "荷兰语题名",
+        "en": "Dutch title"
+      },
+      "description": "Enter the approved Dutch translation of the title.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the approved English translation of the title.",
+      "setup": false
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "description": "Choose Dutch or English for body headings and labels.",
+      "setup": true,
+      "options": [
+        "en",
+        "nl"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        },
+        "nl": {
+          "zh": "荷兰语",
+          "en": "Dutch"
+        }
+      },
+      "default": "en"
+    }
+  }
+}

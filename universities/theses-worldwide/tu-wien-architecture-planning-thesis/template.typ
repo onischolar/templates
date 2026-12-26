@@ -89,7 +89,7 @@
   set page(margin:(inside:if compact {20mm} else {30mm},outside:if compact {15mm} else {25mm},top:if compact {16mm} else {25mm},bottom:if compact {16mm} else {25mm}))
   set heading(numbering:"1.1",supplement:[Abschnitt])
   show heading: set text(size:sz,weight:"bold")
-  show heading: set block(sticky:true,above:if doctor {8pt} else {12pt},below:if doctor {lead} else {lead+6pt})
+  show heading: set block(sticky:true,above:if doctor {8pt} else {lead+6pt},below:if doctor {lead} else {lead+6pt})
   show heading: set par(first-line-indent:0pt)
   show heading.where(level:1): set text(size:14pt)
   show heading.where(level:2): set text(size:13pt,weight:"regular")

@@ -1,0 +1,63 @@
+{
+  "id": "ynnu-regular-undergraduate-thesis",
+  "name": {
+    "zh": "云南师范大学全日制本科毕业论文",
+    "en": "Yunnan Normal University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于云南师范大学全日制本科文科及理科毕业论文的目录、摘要、正文和文后材料。OniScholar 社区模板。",
+    "en": "For bound manuscript pages of humanities and science undergraduate theses at Yunnan Normal University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "云南师范大学本科生毕业论文（设计）撰写规范（2013-09-10；2021修订管理规定第十四条）",
+    "url": "https://math.ynnu.edu.cn/__local/A/64/FA/AB92C58F2CA3170907044F07950_013A30B7_461FC.pdf?e=.pdf"
+  },
+  "params": {
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科类别",
+        "en": "Discipline"
+      },
+      "description": "选择理科数字标题或文科汉字标题。",
+      "setup": true,
+      "options": [
+        "science",
+        "humanities"
+      ],
+      "optionLabels": {
+        "science": {
+          "zh": "理科",
+          "en": "Science"
+        },
+        "humanities": {
+          "zh": "文科",
+          "en": "Humanities"
+        }
+      },
+      "default": "science"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "论文有副标题时填写。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "abstract-en",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

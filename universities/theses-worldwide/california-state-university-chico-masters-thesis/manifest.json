@@ -1,0 +1,193 @@
+{
+  "id": "california-state-university-chico-masters-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "加州州立大学奇科分校硕士论文与项目",
+    "en": "Chico State Master’s Thesis and Project"
+  },
+  "description": {
+    "zh": "适用于加州州立大学奇科分校研究生院通用硕士论文及研究项目。OniScholar 社区模板。",
+    "en": "For Chico State master’s theses and projects following Graduate Studies formatting guidelines. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Chico State Graduate Studies Master’s Thesis and Project Formatting (current 2026); Accessible Thesis and Project templates, December 2025",
+    "url": "https://www.csuchico.edu/graduatestudies/current-students/thesis-project/formatting.shtml"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "project": {
+          "zh": "研究项目",
+          "en": "Project"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Arts in English.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业学期",
+        "en": "Graduation term"
+      },
+      "description": "Example: Spring 2027.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "指导委员会",
+        "en": "Advisory committee"
+      },
+      "description": "One member and role per line. The signed approval form is a separate official submission."
+    },
+    "publication_rights": {
+      "type": "string",
+      "label": {
+        "zh": "版权页",
+        "en": "Publication rights"
+      },
+      "description": "Enable if you want the optional university publication-rights statement.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "不加",
+          "en": "Omit"
+        },
+        "yes": {
+          "zh": "加版权声明",
+          "en": "Include statement"
+        }
+      },
+      "default": "no"
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Choose one recommended sans-serif font.",
+      "setup": true,
+      "options": [
+        "aptos",
+        "helvetica",
+        "calibri",
+        "arial"
+      ],
+      "optionLabels": {
+        "aptos": {
+          "zh": "Aptos",
+          "en": "Aptos"
+        },
+        "helvetica": {
+          "zh": "Helvetica",
+          "en": "Helvetica"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri (11 pt)"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial (11 pt)"
+        }
+      },
+      "default": "arial"
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "Arial and Calibri use 11 pt per official recommendation.",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      },
+      "default": "12"
+    },
+    "bibliography_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References heading"
+      },
+      "options": [
+        "references",
+        "works-cited"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "works-cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      },
+      "default": "references"
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "symbols",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "preface"
+    ]
+  }
+}

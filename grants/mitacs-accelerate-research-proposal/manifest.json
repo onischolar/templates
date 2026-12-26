@@ -1,0 +1,264 @@
+{
+  "id": "mitacs-accelerate-research-proposal",
+  "name": {
+    "zh": "加拿大Mitacs Accelerate科研实习项目研究计划",
+    "en": "Mitacs Accelerate Research Proposal"
+  },
+  "description": {
+    "zh": "适用于加拿大 Mitacs Accelerate 科研实习合作项目2026版研究计划，支持英文、法文以及周/月横排工作计划。",
+    "en": "For Mitacs Accelerate research internship project proposals in English or French, with weekly or monthly landscape workplans."
+  },
+  "category": "report",
+  "class": "article",
+  "lang": "en-CA",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Mitacs Accelerate Research Proposal Word forms (April 2026), current ground; September 2026 Application Guidelines",
+    "url": "https://www.mitacs.ca/our-programs/accelerate/"
+  },
+  "params": {
+    "document_language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select official English or French form.",
+      "options": [
+        "en",
+        "fr"
+      ],
+      "default": "en",
+      "setup": true,
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fr": {
+          "zh": "法语",
+          "en": "Français"
+        }
+      }
+    },
+    "timeline_period": {
+      "type": "string",
+      "label": {
+        "zh": "项目周期",
+        "en": "Project timeline"
+      },
+      "description": "One-year or shorter: weeks; longer projects: months across the selected duration.",
+      "options": [
+        "weekly",
+        "two",
+        "three",
+        "four",
+        "five"
+      ],
+      "default": "weekly",
+      "setup": true,
+      "optionLabels": {
+        "weekly": {
+          "zh": "一年以内（周）",
+          "en": "Up to one year (weeks)"
+        },
+        "two": {
+          "zh": "两年（月）",
+          "en": "Two years (months)"
+        },
+        "three": {
+          "zh": "三年（月）",
+          "en": "Three years (months)"
+        },
+        "four": {
+          "zh": "四年（月）",
+          "en": "Four years (months)"
+        },
+        "five": {
+          "zh": "五年（月）",
+          "en": "Five years (months)"
+        }
+      }
+    },
+    "interns": {
+      "type": "string",
+      "label": {
+        "zh": "实习人员",
+        "en": "Interns"
+      },
+      "description": "One row per line: name|academic level|internship units|months. Example: Priya Sharma|MSc|2|8.",
+      "setup": false
+    },
+    "timeline": {
+      "type": "string",
+      "label": {
+        "zh": "工作计划",
+        "en": "Timeline rows"
+      },
+      "description": "One per line: task|intern|periods. Example: Collect data|MSc 1|1-6,9. Number periods from 1 without spaces.",
+      "setup": false
+    },
+    "policy_confirmed": {
+      "type": "string",
+      "label": {
+        "zh": "AI政策确认",
+        "en": "AI policy read"
+      },
+      "description": "Select Yes only after reading Mitacs’ AI proposal policy yourself.",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "default": "unspecified",
+      "setup": false,
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未回答",
+          "en": "Not answered"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "deliverables": {
+      "type": "string",
+      "label": {
+        "zh": "预期成果",
+        "en": "Deliverables"
+      },
+      "description": "Comma-separated checklist numbers shown in form order, e.g. 1,4,11. Use additional slot for Other.",
+      "setup": false
+    },
+    "benefits": {
+      "type": "string",
+      "label": {
+        "zh": "预期效益",
+        "en": "Expected benefits"
+      },
+      "description": "Comma-separated checklist numbers shown in form order, e.g. 1,3,5. Explain in benefits-detail.",
+      "setup": false
+    },
+    "interaction": {
+      "type": "string",
+      "label": {
+        "zh": "合作形式",
+        "en": "Partner interaction"
+      },
+      "description": "Select one interaction type.",
+      "options": [
+        "unspecified",
+        "onsite",
+        "virtual",
+        "hybrid"
+      ],
+      "default": "unspecified",
+      "setup": false,
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未回答",
+          "en": "Not answered"
+        },
+        "onsite": {
+          "zh": "现场",
+          "en": "Onsite"
+        },
+        "virtual": {
+          "zh": "远程",
+          "en": "Virtual"
+        },
+        "hybrid": {
+          "zh": "混合",
+          "en": "Hybrid"
+        }
+      }
+    },
+    "current_project": {
+      "type": "string",
+      "label": {
+        "zh": "在申项目",
+        "en": "Current projects"
+      },
+      "description": "Indicate whether participants have other current or upcoming submissions.",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "default": "unspecified",
+      "setup": false,
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未回答",
+          "en": "Not answered"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    },
+    "past_project": {
+      "type": "string",
+      "label": {
+        "zh": "既往项目",
+        "en": "Past projects"
+      },
+      "description": "Indicate whether team has previously submitted to Mitacs.",
+      "options": [
+        "unspecified",
+        "yes",
+        "no"
+      ],
+      "default": "unspecified",
+      "setup": false,
+      "optionLabels": {
+        "unspecified": {
+          "zh": "未回答",
+          "en": "Not answered"
+        },
+        "yes": {
+          "zh": "是",
+          "en": "Yes"
+        },
+        "no": {
+          "zh": "否",
+          "en": "No"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "objectives",
+    "timeline-notes",
+    "body",
+    "appendix",
+    "deliverables-extra",
+    "partner-interaction",
+    "benefits-detail",
+    "indigenous",
+    "current-project",
+    "past-project",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "interns",
+      "timeline"
+    ],
+    "privateSlots": []
+  }
+}

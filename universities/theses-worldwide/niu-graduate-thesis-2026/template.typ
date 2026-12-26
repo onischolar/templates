@@ -71,7 +71,7 @@
       [#text(font:f,size:12pt,weight:w,style:if l>=6{"italic"}else{"normal"},t)#h(.35em)]
     }
     else{
-      block(width:100%,above:0pt,below:gap,sticky:true,
+      block(width:100%,above:if l==1{0pt}else{gap},below:gap,sticky:true,
         align(if l <= 2{center}else{left},text12(v.body,w:w,italic:l==4)))
     }
   }

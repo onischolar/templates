@@ -76,8 +76,13 @@
     block(sticky: true, below: 12pt, text(size: 15pt, weight: "bold")[Supplementary Material for])
     block(below: 10pt, strong(meta.title))
     pad(left: .5in, named)
-    show link: item => if repr(item.dest).starts-with("<oni-ref-") { item.body } else { item }
-    slots.at("supplementary-content", default: [])
+    if "supplementary-content" in slots { slots.at("supplementary-content") }
+    else if "appendix" in slots { slots.appendix }
+    else { slots.body }
+    if slots.at("bibliography",default:none) not in (none,[]) {
+      heading(outlined:false,numbering:none)[References]
+      render-bib(slots.bibliography, size:12pt, leading:6pt, entry-spacing:4pt)
+    }
   } else {
     if meta.at("preprint_identifier", default: "") != "" {
       align(right, text(size: 10pt, meta.preprint_identifier))

@@ -116,7 +116,7 @@
     let at=it.location()
     let serial=if it.numbering==none {[]}else {[#numbering(it.numbering,..counter(heading).at(at))#h(sz)]}
     let trailing=if d==1 {46.2pt}else {12pt}
-    block(width:100%,sticky:true,above:if d==1 {12pt}else {0pt},below:trailing,{
+    block(width:100%,sticky:true,above:if d==1 {12pt}else {bodygap},below:trailing,{
       set par(first-line-indent:0pt,justify:false,leading:trailing,spacing:trailing)
       let t=text(font:if d < 4 {he}else {song},size:sz,top-edge:sz,weight:"regular",serial+it.body)
       if d==1 {align(center,t)}else {pad(left:if d==2 {30pt}else if d==3 {28pt}else {24pt},t)}

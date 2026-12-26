@@ -60,6 +60,10 @@
   if supplement {
     set heading(numbering: none)
     if has(s("appendix")) { s("appendix") } else { s("body") }
+    if has(s("bibliography")) {
+      heading(numbering: none)[References]
+      render-bib(s("bibliography"), size: 11pt, leading: 4pt, entry-spacing: 5pt)
+    }
   } else {
     if has(s("abstract")) or has(s("body")) { pagebreak(weak: true) }
     if has(s("abstract")) { section([Abstract], s("abstract")) }

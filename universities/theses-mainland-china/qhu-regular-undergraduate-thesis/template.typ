@@ -63,7 +63,7 @@
     let prefix=if hd.numbering==none{[]}else{context [#counter(heading).display(hd.numbering)#h(1em)]}
     set text(size:n,weight:if l<=2{"bold"}else{"regular"})
     set par(first-line-indent:0pt,leading:20pt - n,spacing:20pt - n,justify:false)
-    block(sticky:true,width:100%,above:if l==2{10pt}else{0pt},below:if l==1{20pt}else if l==2{10pt}else{0pt},
+    block(sticky:true,width:100%,above:if l==2{10pt}else{20pt - n},below:if l==1{20pt}else if l==2{10pt}else{8pt},
       align(if l==1{center}else{left},[#prefix#hd.body]))
   }
   let seq(c)=if c.func()==[].func(){c.children}else{(c,)}

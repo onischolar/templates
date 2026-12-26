@@ -81,7 +81,7 @@
   show heading: set text(font: zh-serif, size: 10.5pt, weight: "bold")
   show heading.where(level: 1): set text(size: 12pt)
   show heading: set par(first-line-indent: 0pt, leading: 16.7pt, justify: false)
-  show heading: set block(above: 8pt, below: 16.7pt, sticky: true)
+  show heading: set block(above: 16.7pt, below: 16.7pt, sticky: true)
   set figure(numbering: "1", gap: 5pt)
   show figure.where(kind: image): set figure(supplement: [图])
   show figure.where(kind: table): set figure(supplement: [表])

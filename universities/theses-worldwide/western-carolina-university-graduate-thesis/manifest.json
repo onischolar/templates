@@ -1,0 +1,150 @@
+{
+  "id": "western-carolina-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "西卡罗来纳大学硕士学位论文",
+    "en": "Western Carolina University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于西卡罗来纳大学研究生院硕士及专科研究生学位论文共通格式。OniScholar 社区模板。",
+    "en": "For Western Carolina University Graduate School master’s and specialist theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "WCU Graduate School Thesis Formatting Guide, 2026",
+    "url": "https://www.wcu.edu/apply/graduate-school/students/resources/FormattingGuide2026.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science or Doctor of Philosophy.",
+      "setup": true
+    },
+    "degree_abbreviation": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Example: M.A., M.S., or M.F.A.",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Director"
+      },
+      "description": "Use full name and title.",
+      "setup": true
+    },
+    "director_details": {
+      "type": "string",
+      "label": {
+        "zh": "导师职务",
+        "en": "Director details"
+      },
+      "description": "Role and department, one per line.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee members"
+      },
+      "description": "List names and departments, one member per line.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Defense date"
+      },
+      "description": "Month and year of thesis defense, e.g. May 2027.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional: leave blank to omit copyright.",
+      "setup": false
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Use one consistent font family.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "default": "serif"
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "11 or 12 point, consistent throughout.",
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      },
+      "default": "12",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "director_details"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

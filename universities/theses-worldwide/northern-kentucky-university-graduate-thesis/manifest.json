@@ -1,0 +1,174 @@
+{
+  "id": "northern-kentucky-university-graduate-thesis",
+  "name": {
+    "zh": "北肯塔基大学研究生学位论文及项目",
+    "en": "Northern Kentucky University Graduate Thesis, Project and Dissertation"
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "description": {
+    "zh": "适用于北肯塔基大学研究生论文、项目报告及博士论文。OniScholar 社区模板。",
+    "en": "For graduate theses, projects and dissertations at Northern Kentucky University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Guidelines: Theses, Final Projects, Dissertations, Spring 2026, pp. 3–14",
+    "url": "https://www.nku.edu/admissions-aid/choose-your-path/graduate/current-students/thesis/thesis_guidelines_ge26_002.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Select thesis, project or dissertation.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "project",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "project": {
+          "zh": "研究项目",
+          "en": "Project"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official name, e.g. Master of Science.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the degree programme.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Enter the graduation date, e.g. May 2026.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee"
+      },
+      "description": "Enter each committee member and role on a new line.",
+      "setup": false
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Enter the department-specific heading, e.g. Works Cited.",
+      "setup": false
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订方式",
+        "en": "Binding"
+      },
+      "description": "Choose electronic (1-inch margins) or bound (1.5-inch left margin).",
+      "setup": true,
+      "options": [
+        "electronic",
+        "bound"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子版",
+          "en": "Electronic"
+        },
+        "bound": {
+          "zh": "装订版",
+          "en": "Bound"
+        }
+      },
+      "default": "electronic"
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Director"
+      },
+      "description": "Enter the director name, e.g. Dr. Jane Example.",
+      "setup": false
+    },
+    "director_title": {
+      "type": "string",
+      "label": {
+        "zh": "导师职称",
+        "en": "Director title"
+      },
+      "description": "Enter the director’s official academic title.",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year appearing on the title page.",
+      "setup": true
+    },
+    "origin": {
+      "type": "string",
+      "label": {
+        "zh": "地点",
+        "en": "Location"
+      },
+      "description": "Enter the location if different from Highland Heights, Kentucky.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "copyright",
+    "repository_license",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "irb_approval",
+    "bibliography",
+    "vita"
+  ],
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "review": {
+    "privateParams": [
+      "committee",
+      "director",
+      "director_title"
+    ]
+  },
+  "class": "thesis"
+}

@@ -44,7 +44,7 @@
     let v=if x.numbering==none{x.body}else{context [#counter(heading).display(x.numbering)#h(.35em)#x.body]}
     set par(first-line-indent:0pt,leading:6pt,justify:false)
     if d==1{block(width:100%,sticky:true,above:8pt,below:8pt,centered(v))}
-    else{block(sticky:true,above:if d==2{5pt}else{3pt},{
+    else{block(sticky:true,above:if d==2{14pt}else{8pt},below:if d==2{14pt}else{8pt},{
       if d>=3{h(1em)}
       fmt(v,n:if d==2{14pt}else{12pt},f:if d < 4{zh-sans}else{face},w:if d < 4{"bold"}else{"regular"})
     })}

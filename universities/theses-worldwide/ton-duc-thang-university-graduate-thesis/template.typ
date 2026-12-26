@@ -1,6 +1,21 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
+  // Same-language abstract aliases share one section; keep both distinct texts.
+  let same-abstract-key = if meta.at("degree_type",default:"")=="doctor" or meta.at("lang_code",default:"vi")=="en" { "abstract-en" } else { "abstract-vi" }
+  if same-abstract-key != none {
+    let primary-abstract = slots.at("abstract", default: none)
+    let language-abstract = slots.at(same-abstract-key, default: none)
+    if language-abstract not in (none, [], [ ], "") {
+      slots.insert("abstract", if primary-abstract in (none, [], [ ], "") or primary-abstract == language-abstract {
+        language-abstract
+      } else {
+        [#primary-abstract #parbreak() #language-abstract]
+      })
+      slots.insert(same-abstract-key, none)
+    }
+  }
+
   show: oni-academic-defaults
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[])
@@ -126,7 +141,7 @@
   }
   if has("abstract") or has("abstract-en") or has("abstract-vi"){
     let section(t,body,title,keywords,label,l)={
-      heading-title(upper(title),outlined:false)
+      if title not in ("",none,[],[ ]) { heading-title(upper(title),outlined:false) }
       heading-title(t,outlined:false)
       set text(lang:l,size:body-size)
       body

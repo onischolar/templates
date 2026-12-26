@@ -5,8 +5,8 @@
     "en": "Economic Geology Manuscript Submission"
   },
   "description": {
-    "zh": "适用于 Economic Geology 的英文研究论文投稿。",
-    "en": "For English research manuscript submissions to Economic Geology."
+    "zh": "适用于 Economic Geology 的英文研究论文投稿。 附录仅作网上附加文件，切换「导出文件」单独生成。",
+    "en": "For English research manuscript submissions to Economic Geology. Appendices are supplied online in a separate file, selectable under Export file."
   },
   "class": "article",
   "category": "journal",
@@ -31,6 +31,39 @@
         "en": "Present address"
       },
       "description": "If an author moved after completing the research, identify that author and give their current address."
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Write in Appendix, then export it separately. Use a new supplement manuscript for independent references.",
+      "options": [
+        "article",
+        "supplement"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "正文（不含附录）",
+          "en": "Article (excludes appendix)"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement (appendix)"
+        }
+      },
+      "default": "article",
+      "setup": true
+    },
+    "appendix_number": {
+      "type": "number",
+      "default": 1,
+      "label": {
+        "zh": "附录序号",
+        "en": "Appendix number"
+      },
+      "description": "For the separate supplemental file; number simple appendices 1, 2, and so on."
     }
   },
   "slotOrder": [
@@ -39,7 +72,8 @@
     "acknowledgements",
     "bibliography",
     "figure_captions",
-    "tables"
+    "tables",
+    "appendix"
   ],
   "review": {
     "privateFields": [

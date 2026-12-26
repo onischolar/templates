@@ -1,0 +1,170 @@
+{
+  "id": "california-state-university-dominguez-hills-graduate-thesis",
+  "name": {
+    "zh": "加州州立大学多明格斯山分校硕士论文及项目",
+    "en": "CSU Dominguez Hills Thesis and Project"
+  },
+  "category": "thesis",
+  "lang": "en-US",
+  "description": {
+    "zh": "适用于加州州立大学多明格斯山分校硕士论文及研究项目。OniScholar 社区模板。",
+    "en": "For master’s theses and projects at California State University, Dominguez Hills. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "CSUDH Thesis and Project Guide, August 2019, ch. 3 (current university-linked guide); 2018 Template Instructions",
+    "url": "https://www.csudh.edu/Assets/csudh-sites/graduate-studies/docs/thesis/Thesis-and-Project-Guide/thesis%20and%20project%20guide%202019v2_final.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Select the type of graduate work.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "project": {
+          "zh": "硕士项目",
+          "en": "Project"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official name, e.g. Master of Science.",
+      "setup": true
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Programme"
+      },
+      "description": "Enter the degree programme.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业日期",
+        "en": "Graduation date"
+      },
+      "description": "Enter the graduation date, e.g. May 2026.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee"
+      },
+      "description": "Enter each committee member and role on a new line.",
+      "setup": false
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Enter the department-specific heading, e.g. Works Cited.",
+      "setup": false
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题格式",
+        "en": "Heading style"
+      },
+      "description": "Choose the university default or APA headings; the department sets the style.",
+      "setup": true,
+      "options": [
+        "university",
+        "apa"
+      ],
+      "optionLabels": {
+        "university": {
+          "zh": "学校默认",
+          "en": "University"
+        },
+        "apa": {
+          "zh": "APA 7",
+          "en": "APA 7"
+        }
+      },
+      "default": "university"
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the copyright year only if including the optional copyright page.",
+      "setup": false
+    },
+    "toc_depth": {
+      "type": "string",
+      "label": {
+        "zh": "目录层级",
+        "en": "Contents depth"
+      },
+      "description": "Choose the number of body heading levels in the contents.",
+      "setup": true,
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "optionLabels": {
+        "2": {
+          "zh": "两级",
+          "en": "2"
+        },
+        "3": {
+          "zh": "三级",
+          "en": "3"
+        },
+        "4": {
+          "zh": "四级",
+          "en": "4"
+        }
+      },
+      "default": "2"
+    }
+  },
+  "slotOrder": [
+    "copyright",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "symbols",
+    "abstract",
+    "body",
+    "endnotes",
+    "bibliography",
+    "appendix"
+  ],
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "review": {
+    "privateParams": [
+      "committee"
+    ]
+  },
+  "class": "thesis"
+}

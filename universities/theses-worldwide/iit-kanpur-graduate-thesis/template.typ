@@ -115,7 +115,7 @@
   set par(spacing:24pt)
   show heading.where(level:2):set block(above:36pt)
   show heading.where(level:3):set block(above:36pt)
-  show heading.where(level:4):set block(above:36pt)
+  show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(above:36pt)
   show figure.caption:set par(first-line-indent:0pt,leading:1pt,spacing:1pt,justify:false)
   set table(align:left+top,inset:(x:4pt,y:4pt))
   show table:set text(size:11pt)

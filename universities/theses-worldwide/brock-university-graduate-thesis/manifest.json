@@ -1,0 +1,189 @@
+{
+  "id": "brock-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "name": {
+    "zh": "布鲁克大学硕博学位论文（专著格式）",
+    "en": "Brock University Monograph-Format Thesis"
+  },
+  "description": {
+    "zh": "适用于布鲁克大学硕士及博士专著格式学位论文（Monograph Format）。OniScholar 社区模板。",
+    "en": "For Brock University master’s and doctoral monograph-format theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Brock FGSPA E-Thesis Format Specifications, May 2026 (main format sections November 2021)",
+    "url": "https://brocku.ca/graduate-studies/wp-content/uploads/sites/181/E-Thesis-Format-Specifications-May-2026-1.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "previous_degree": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Awarded degree"
+      },
+      "description": "Only already-awarded degree(s), e.g. BSc."
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "研究生专业",
+        "en": "Graduate program"
+      },
+      "description": "Example: Biological Sciences.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science or Doctor of Philosophy.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Example: Mathematics and Science.",
+      "setup": true
+    },
+    "defence_year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年份",
+        "en": "Defence year"
+      },
+      "description": "Example: 2027. Use the year of thesis defence.",
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Use one consistent font family.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "default": "serif"
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      },
+      "default": "12"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Abstract remains double-spaced as required.",
+      "setup": true,
+      "options": [
+        "single",
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "double"
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "纸本装订",
+        "en": "Binding"
+      },
+      "description": "Left margin 1.5 inches for binding; electronic requires a minimum of 1 inch.",
+      "options": [
+        "electronic",
+        "bound"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子稿",
+          "en": "Electronic"
+        },
+        "bound": {
+          "zh": "装订稿",
+          "en": "Bound copy"
+        }
+      },
+      "default": "electronic"
+    }
+  },
+  "slotOrder": [
+    "frontispiece",
+    "dedication",
+    "abstract-en",
+    "abstract",
+    "preface",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "previous_degree"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

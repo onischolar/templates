@@ -1,11 +1,26 @@
 #import "/__oni__/prelude.typ": *
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta:(:),slots:(:)) = {
+  // Same-language abstract aliases share one section; keep both distinct texts.
+  let same-abstract-key = if meta.at("lang_code", default: "en") == "fi" { "abstract-fi" } else { "abstract-en" }
+  if same-abstract-key != none {
+    let primary-abstract = slots.at("abstract", default: none)
+    let language-abstract = slots.at(same-abstract-key, default: none)
+    if language-abstract not in (none, [], [ ], "") {
+      slots.insert("abstract", if primary-abstract in (none, [], [ ], "") or primary-abstract == language-abstract {
+        language-abstract
+      } else {
+        [#primary-abstract #parbreak() #language-abstract]
+      })
+      slots.insert(same-abstract-key, none)
+    }
+  }
+
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[],[ ])
   let val(k)=meta.at(k,default:"")
   let filled(k)=val(k) not in (none,"",[])
-  let fi=meta.lang=="fi"
+  let fi=meta.at("lang_code", default: "en") == "fi"
   let tr(a,b)=if fi {a}else{b}
   let degree=val("degree")
   let degree-label(l:fi)=if degree=="bachelor" {if l {[Kandidaatintutkielma]}else{[Bachelor’s thesis]}}

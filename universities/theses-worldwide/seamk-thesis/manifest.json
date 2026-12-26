@@ -1,0 +1,195 @@
+{
+  "id": "seamk-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "塞伊奈约基应用科学大学本科及硕士学位论文",
+    "en": "Seinäjoki University of Applied Sciences Bachelor and Master Thesis"
+  },
+  "description": {
+    "zh": "适用于塞伊奈约基应用科学大学本科及硕士论文（芬兰文和英文）。OniScholar 社区模板。",
+    "en": "For bachelor and master theses at Seinäjoki University of Applied Sciences in Finnish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "SEAMK Instructions for Written Work (2026-12 current) including responsibility statement effective 2026-02-09",
+    "url": "https://seamk.libguides.com/KirjallistenToidenOhje/ulkoasu"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose English or the local language for headings and fixed labels.",
+      "setup": true,
+      "options": [
+        "en",
+        "fi"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fi": {
+          "zh": "芬兰语",
+          "en": "Finnish"
+        }
+      },
+      "default": "en"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select AMK bachelor or YAMK master thesis.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor (AMK)"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master (YAMK)"
+        }
+      },
+      "default": "bachelor"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree programme"
+      },
+      "description": "Enter the full degree programme.",
+      "setup": true
+    },
+    "option": {
+      "type": "string",
+      "label": {
+        "zh": "方向",
+        "en": "Specialisation"
+      },
+      "description": "Enter your specialisation if applicable.",
+      "setup": false
+    },
+    "term": {
+      "type": "string",
+      "label": {
+        "zh": "学期和年份",
+        "en": "Semester and year"
+      },
+      "description": "Enter e.g. Autumn 2027.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter your thesis completion year.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter supervisor name(s).",
+      "setup": true
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文页数",
+        "en": "Number of pages"
+      },
+      "description": "Enter final page count, excluding appendices.",
+      "setup": false
+    },
+    "appendix_count": {
+      "type": "string",
+      "label": {
+        "zh": "附录数",
+        "en": "Number of appendices"
+      },
+      "description": "Enter final number of appendices, e.g. 3.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title if the manuscript is in the local language.",
+      "setup": false
+    },
+    "title_local": {
+      "type": "string",
+      "label": {
+        "zh": "本地语题名",
+        "en": "Local-language title"
+      },
+      "description": "Enter the translated title for the second abstract.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter comma-separated keywords for the English abstract.",
+      "setup": false
+    },
+    "keywords_local": {
+      "type": "string",
+      "label": {
+        "zh": "本地语关键词",
+        "en": "Local-language keywords"
+      },
+      "description": "Enter comma-separated keywords for the local-language abstract.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "abstract-fi",
+    "abstract-en",
+    "abbreviations",
+    "special-symbols",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateParams": [
+      "supervisor"
+    ]
+  }
+}

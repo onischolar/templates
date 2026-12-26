@@ -1,0 +1,139 @@
+{
+  "id": "california-state-university-east-bay-masters-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "加州州立大学东湾分校校级硕士论文",
+    "en": "CSU East Bay University Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于加州州立大学东湾分校校级硕士学位论文（University Thesis）。OniScholar 社区模板。",
+    "en": "For the CSU East Bay University Thesis, at master’s degree level. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "CSUEB University Thesis Writing Guide, August 2021; current Graduate Student Handbook 2026–2027 (new 2024 AdobeSign procedure)",
+    "url": "https://www.csueastbay.edu/aps/files/docs/grad-studies/university-thesis-writing-guide-2021.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Use the official name, e.g. Master of Science in Biological Science.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee members"
+      },
+      "description": "One full name per line. Use the approved AdobeSign process for final signatures."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Example: 2027. Leave empty to omit optional copyright page."
+    },
+    "font_choice": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Use one of the guide-approved fonts throughout.",
+      "setup": true,
+      "options": [
+        "times",
+        "palatino",
+        "courier",
+        "geneva",
+        "helvetica"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times Roman 12 pt",
+          "en": "Times Roman 12 pt"
+        },
+        "palatino": {
+          "zh": "Palatino 12 pt",
+          "en": "Palatino 12 pt"
+        },
+        "courier": {
+          "zh": "Courier 12 pt",
+          "en": "Courier 12 pt"
+        },
+        "geneva": {
+          "zh": "Geneva 10 pt",
+          "en": "Geneva 10 pt"
+        },
+        "helvetica": {
+          "zh": "Helvetica 12 pt",
+          "en": "Helvetica 12 pt"
+        }
+      },
+      "default": "times"
+    },
+    "bibliography_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference section"
+      },
+      "options": [
+        "references",
+        "bibliography",
+        "works-cited"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "works-cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      },
+      "default": "references"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

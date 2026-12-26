@@ -67,7 +67,7 @@
  show heading:it=>context{
    let n=if it.numbering==none{[]}else{[#numbering(it.numbering,..counter(heading).at(it.location())) #h(.24em)]}
    let c=T(n+it.body,w:if it.level==1{"bold"}else{"regular"},sty:if it.level==1{"normal"}else{"italic"})
-   B(align(if it.level==1{left}else{center},c),above:12pt,below:20.1pt,sticky:true)
+   B(align(if it.level==1{left}else{center},c),above:27.6pt,below:20.1pt,sticky:true)
  }
  show figure.where(kind:image):set figure(supplement:[Fig.])
  show figure.where(kind:table):set figure(supplement:[Table])

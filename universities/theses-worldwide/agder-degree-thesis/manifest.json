@@ -1,0 +1,171 @@
+{
+  "id": "agder-degree-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "阿格德大学本科、硕士论文",
+    "en": "University of Agder Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于阿格德大学本科和硕士论文的学校通用封面及一般正文稿。OniScholar 社区模板。",
+    "en": "For University of Agder bachelor’s and master’s degree projects using the common cover and ordinary manuscript layout. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UiA Information about Bachelor’s and Master’s Theses in WISEflow (29 Oct 2026) and official cover templates",
+    "url": "https://www.uia.no/english/studies/for-students/examinations/submitting-thesis.html"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose English, Norwegian Bokmål or Nynorsk.",
+      "setup": true,
+      "options": [
+        "en",
+        "no",
+        "nn"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "no": {
+          "zh": "书面挪威语",
+          "en": "Bokmål"
+        },
+        "nn": {
+          "zh": "新挪威语",
+          "en": "Nynorsk"
+        }
+      },
+      "default": "en"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位阶段",
+        "en": "Degree"
+      },
+      "description": "Select the official bachelor or master cover.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        }
+      },
+      "default": "master"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter supervisor names.",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Example: 2027.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty or department"
+      },
+      "description": "Enter the official faculty or department.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Exact official department name.",
+      "setup": true
+    },
+    "course_code": {
+      "type": "string",
+      "label": {
+        "zh": "课程代码",
+        "en": "Course code"
+      },
+      "description": "Example: ME-500.",
+      "setup": true
+    },
+    "course_name": {
+      "type": "string",
+      "label": {
+        "zh": "课程名称",
+        "en": "Course name"
+      },
+      "description": "Example: Master’s Thesis.",
+      "setup": false
+    },
+    "credits": {
+      "type": "string",
+      "label": {
+        "zh": "学分",
+        "en": "ECTS credits"
+      },
+      "description": "Example: 30.",
+      "setup": true
+    },
+    "candidate_number": {
+      "type": "string",
+      "label": {
+        "zh": "考生编号",
+        "en": "Candidate number"
+      },
+      "description": "If instructed to submit anonymously, enter your candidate number instead of your name.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-no",
+    "acknowledgements",
+    "dedication",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateParams": [
+      "supervisor"
+    ]
+  }
+}

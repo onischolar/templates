@@ -1,0 +1,117 @@
+{
+  "id": "qust-undergraduate-thesis",
+  "name": {
+    "zh": "青岛科技大学本科毕业设计（论文）",
+    "en": "Qingdao University of Science and Technology Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于青岛科技大学理工类及人文社科类本科毕业设计与毕业论文。OniScholar 社区模板。",
+    "en": "For undergraduate theses and projects in science and engineering, humanities and social sciences at Qingdao University of Science and Technology. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2025-numeric",
+  "reference": {
+    "label": "青科大字〔2026〕165号本科毕业设计（论文）管理办法系列文件（2026-11-16修订；理工和人文社科撰写规范）",
+    "url": "https://jw.qust.edu.cn/info/1069/10262.htm"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科类别",
+        "en": "Discipline"
+      },
+      "description": "按本专业所属理工类或人文社科类选择。",
+      "setup": true,
+      "options": [
+        "science",
+        "humanities"
+      ],
+      "optionLabels": {
+        "science": {
+          "zh": "理工类",
+          "en": "Science and engineering"
+        },
+        "humanities": {
+          "zh": "人文社科类",
+          "en": "Humanities and social sciences"
+        }
+      },
+      "default": "science"
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "填写学校注册学号。",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院（校区）",
+        "en": "College / campus"
+      },
+      "description": "填写学院或校区全称。",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "填写专业全称。",
+      "setup": true
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      },
+      "description": "填写班级名称。",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "填写指导教师姓名。",
+      "setup": true
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "辅导教师",
+        "en": "Co-supervisor"
+      },
+      "description": "填写辅导教师姓名，没有可留空。",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      },
+      "description": "例如：2026年6月。",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ]
+}

@@ -79,7 +79,7 @@
     let n=it.level
     set text(font:sans,size:(18pt,14pt,12pt).at(n - 1,default:12pt),weight:"bold")
     set par(first-line-indent:0pt,spacing:0pt,leading:6pt,justify:false)
-    block(width:100%,sticky:true,above:0pt,below:6pt,{
+    block(width:100%,sticky:true,above:if n==1{0pt}else{24pt - (18pt,14pt,12pt).at(n - 1,default:12pt)},below:if n==1{6pt}else{12pt},{
       [#metadata(it.location())<nwu-dst>]
       align(if n==1{center}else{left},it)
     })

@@ -62,8 +62,14 @@
   set heading(numbering:(..args)=>{
     let n=args.pos()
     let k=n.last()
-    let f=("壹、","一、","（一）","1、","（1）","甲、","（甲）").at(calc.min(n.len()-1,6))
-    if n.len()==1{str(numbering(f,k)).replace("贰","貳").replace("叁","參").replace("陆","陸").replace("万","萬").replace("亿","億")}else{numbering(f,k)}
+    let d=n.len()
+    if d>=6 {
+      let stem=("甲","乙","丙","丁","戊","己","庚","辛","壬","癸").at(k - 1,default:str(k))
+      if d==6 {stem+"、"}else{"（"+stem+"）"}
+    }else{
+      let f=("壹、","一、","（一）","1、","（1）").at(d - 1)
+      if d==1{str(numbering(f,k)).replace("贰","貳").replace("叁","參").replace("陆","陸").replace("万","萬").replace("亿","億")}else{numbering(f,k)}
+    }
   },supplement:[節])
   show heading:set text(font:zh-serif,size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,justify:false)

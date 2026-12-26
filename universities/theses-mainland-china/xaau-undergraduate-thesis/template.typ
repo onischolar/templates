@@ -53,7 +53,7 @@
     let x=context if it.numbering!=none{[#counter(heading).display(it.numbering)#h(if v==1{1em}else{.5em})]}
     let size=if it.numbering==none{16pt}else{(16pt,14pt,12pt,12pt).at(calc.min(v,4)-1)}
     let line=paint([#x#it.body],n:size,f:face,w:if v < 4{"bold"}else{"regular"},l:20pt-size)
-    block(width:100%,above:if v==2{10pt}else{0pt},below:if v==1{20pt}else if v==2{10pt}else{6pt},sticky:true,
+    block(width:100%,above:if v==1{0pt}else if v==2{10pt}else{8pt},below:if v==1{20pt}else if v==2{10pt}else{8pt},sticky:true,
       if v==1{align(center,line)}
       else if v>=5{pad(left:24pt,line)}else{line})
   }

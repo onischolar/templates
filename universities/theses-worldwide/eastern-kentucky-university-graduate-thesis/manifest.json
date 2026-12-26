@@ -1,0 +1,274 @@
+{
+  "id": "eastern-kentucky-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "name": {
+    "zh": "东肯塔基大学硕博学位论文",
+    "en": "Eastern Kentucky University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于东肯塔基大学硕士论文、专家学位项目与博士学位论文，含独立签字页导出选项。OniScholar 社区模板。",
+    "en": "For Eastern Kentucky University master’s theses, specialist projects and doctoral dissertations, with a separate signature-sheet export option. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "EKU Guide to the Preparation of Theses, Specialist Projects, and Doctoral Dissertations (2024); official Word thesis template (June 2023)",
+    "url": "https://files.eku.edu/public/AcademicAffairs/GraduateSchool/2024_Thesis_Dissertation-Formatting-Guidelines.pdf"
+  },
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Document type"
+      },
+      "description": "Choose master’s thesis, specialist project, or doctoral dissertation.",
+      "setup": true,
+      "options": [
+        "master",
+        "specialist",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士论文",
+          "en": "Master’s thesis"
+        },
+        "specialist": {
+          "zh": "专家项目",
+          "en": "Specialist project"
+        },
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "Doctoral dissertation"
+        }
+      },
+      "default": "master"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Enter the official DegreeWorks name, e.g. MASTER OF ARTS.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Enter month and year of commencement, e.g. May 2027.",
+      "setup": true
+    },
+    "committee_count": {
+      "type": "string",
+      "label": {
+        "zh": "委员人数",
+        "en": "Committee size"
+      },
+      "description": "Total signing committee members including the chair; the Dean signs separately.",
+      "setup": true,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "optionLabels": {
+        "2": {
+          "zh": "2人",
+          "en": "2"
+        },
+        "3": {
+          "zh": "3人",
+          "en": "3"
+        },
+        "4": {
+          "zh": "4人",
+          "en": "4"
+        },
+        "5": {
+          "zh": "5人",
+          "en": "5"
+        },
+        "6": {
+          "zh": "6人",
+          "en": "6"
+        }
+      },
+      "default": "4"
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Choose one base font for the entire manuscript.",
+      "setup": true,
+      "options": [
+        "calibri",
+        "times",
+        "arial",
+        "courier"
+      ],
+      "optionLabels": {
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        },
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "courier": {
+          "zh": "Courier New",
+          "en": "Courier New"
+        }
+      },
+      "default": "calibri"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double spacing as permitted by the guide.",
+      "setup": true,
+      "options": [
+        "1.5",
+        "2"
+      ],
+      "optionLabels": {
+        "1.5": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "2": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "2"
+    },
+    "folio": {
+      "type": "string",
+      "label": {
+        "zh": "页码位置",
+        "en": "Page number position"
+      },
+      "description": "Keep numbering at the bottom centre or bottom right.",
+      "setup": false,
+      "options": [
+        "center",
+        "right"
+      ],
+      "optionLabels": {
+        "center": {
+          "zh": "底部居中",
+          "en": "Bottom centre"
+        },
+        "right": {
+          "zh": "右下",
+          "en": "Bottom right"
+        }
+      },
+      "default": "center"
+    },
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Complete thesis, electronic manuscript without signatures, or both signature pages alone for separate PDF upload.",
+      "setup": true,
+      "options": [
+        "full",
+        "manuscript",
+        "signature"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整稿",
+          "en": "Complete thesis"
+        },
+        "manuscript": {
+          "zh": "电子稿不含签字页",
+          "en": "Manuscript only"
+        },
+        "signature": {
+          "zh": "独立签字页",
+          "en": "Signature sheets only"
+        }
+      },
+      "default": "full"
+    },
+    "reference_title": {
+      "type": "string",
+      "label": {
+        "zh": "书目标题",
+        "en": "Reference heading"
+      },
+      "description": "Choose the heading agreed with your committee.",
+      "setup": false,
+      "options": [
+        "references",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "References",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "Bibliography",
+          "en": "Bibliography"
+        }
+      },
+      "default": "references"
+    },
+    "sign_date": {
+      "type": "string",
+      "label": {
+        "zh": "签字日期",
+        "en": "Signature date"
+      },
+      "description": "Optional signature date on the Permission to Use page.",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter the year of deposit (e.g. 2027), if different from the graduation year.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "permission",
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "preface",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ]
+}

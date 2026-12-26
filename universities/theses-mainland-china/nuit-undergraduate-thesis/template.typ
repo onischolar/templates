@@ -70,7 +70,7 @@
     let x=context if it.numbering!=none{[#counter(heading).display(it.numbering)#h(if v==1{1em}else{.5em})]}
     let size=if it.numbering==none{16pt}else{(22pt,16pt,14pt,12pt).at(calc.min(v,4)-1)}
     let line=paint([#x#it.body],n:size,f:zh-sans+latin-serif,w:"bold",l:if v==1{2pt}else{size/2})
-    block(width:100%,above:0pt,below:if v==1{22pt}else{6pt},sticky:true,
+    block(width:100%,above:if v==1{0pt}else{6pt},below:if v==1{22pt}else{6pt},sticky:true,
       if v==1 and true and it.body!=[参考文献：]{align(center,line)}
       else if v>=4 and true{pad(left:24pt,line)}else{line})
   }

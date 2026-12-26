@@ -1,0 +1,183 @@
+{
+  "id": "west-chester-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "西切斯特大学硕博学位论文与结业项目",
+    "en": "West Chester University Graduate Thesis and Culminating Project"
+  },
+  "description": {
+    "zh": "适用于西切斯特大学硕博学位论文及DNP结业项目校级通用前置页和正文基础格式。OniScholar 社区模板。",
+    "en": "For West Chester University graduate theses, dissertations and DNP culminating projects using common Graduate School front matter and adaptable body formatting. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "WCU Graduate School Thesis, Dissertation and Culminating Project Formatting and Publishing Guide, effective September 2025",
+    "url": "https://www.wcupa.edu/_admissions/SCH_DGR/documents/Manual_2025.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science or Doctor of Philosophy.",
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Use one consistent font family.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "default": "serif"
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10磅",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12磅",
+          "en": "12 pt"
+        }
+      },
+      "default": "12"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Body line spacing follows program’s prescribed style; preliminary pages always double.",
+      "setup": true,
+      "options": [
+        "single",
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "double"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "setup": true,
+      "description": "Example: Public Policy and Administration."
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "options": [
+        "thesis",
+        "dissertation",
+        "dnp"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "dnp": {
+          "zh": "DNP项目",
+          "en": "DNP project"
+        }
+      },
+      "default": "thesis",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Month and year of graduation, not defense or submission (e.g. May 2027).",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional year of first publication, matching graduation year. Leave blank to omit."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract-en",
+    "abstract",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ],
+    "privateFields": [
+      "copyright_year"
+    ]
+  }
+}

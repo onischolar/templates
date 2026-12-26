@@ -72,7 +72,8 @@
   show heading.where(level:1):h=>context{if intro and h.numbering!=none and counter(heading).get().first()==1{[]}else{h}}
   show heading:set text(font:zh-serif,size:12pt,weight:"bold")
   show heading:set par(first-line-indent:0pt,leading:pitch - 12pt,spacing:pitch - 12pt,justify:false)
-  show heading:set block(sticky:true,above:6pt,below:pitch - 12pt)
+  show heading:set block(sticky:true,above:pitch - 12pt,below:pitch - 12pt)
+  show heading.where(level:1):set block(above:pitch - 12pt + 6pt)
   set math.equation(numbering:"(1)")
   show footnote.entry:set text(font:zh-serif,size:10.5pt)
   show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)

@@ -1,0 +1,165 @@
+{
+  "id": "oulu-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "奥卢大学 Acta 系列博士论文",
+    "en": "University of Oulu Acta Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于奥卢大学 Acta Universitatis Ouluensis 系列博士论文作者稿（芬兰语或英语）。OniScholar 社区模板。",
+    "en": "Doctoral thesis manuscripts in the Acta Universitatis Ouluensis series, in Finnish or English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Acta Universitatis Ouluensis pre-filled document template and Acta guide, current 2026",
+    "url": "https://libguides.oulu.fi/Acta_Universitatis_Ouluensis_EN/Document_templates_and_instructions"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose English or the local language for headings and fixed labels.",
+      "setup": true,
+      "options": [
+        "en",
+        "fi"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fi": {
+          "zh": "芬兰语",
+          "en": "Finnish"
+        }
+      },
+      "default": "en"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty or department"
+      },
+      "description": "Enter the official faculty or department.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter public-defence or submission date.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    },
+    "title_local": {
+      "type": "string",
+      "label": {
+        "zh": "本地语题名",
+        "en": "Local-language title"
+      },
+      "description": "Enter the translated title for the second abstract.",
+      "setup": false
+    },
+    "keywords_local": {
+      "type": "string",
+      "label": {
+        "zh": "本地语关键词",
+        "en": "Local-language keywords"
+      },
+      "description": "Enter comma-separated keywords for the local-language abstract.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title if the manuscript is in the local language.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter comma-separated keywords for the English abstract.",
+      "setup": false
+    },
+    "original_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Dissertation type"
+      },
+      "description": "Select the monograph or article-based dissertation. Upload original articles separately where the university requires them.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "compilation"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著型",
+          "en": "Monograph"
+        },
+        "compilation": {
+          "zh": "论文合集型",
+          "en": "Article-based"
+        }
+      },
+      "default": "monograph"
+    },
+    "series": {
+      "type": "string",
+      "label": {
+        "zh": "丛书编号",
+        "en": "Acta series"
+      },
+      "description": "Enter an assigned Acta series reference, e.g. Acta Univ. Oul. C 957. The editorial office assembles the final cover.",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the year of publication if assigned.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-fi",
+    "dedication",
+    "acknowledgements",
+    "ai_statement",
+    "abbreviations",
+    "original_publications",
+    "body",
+    "bibliography",
+    "appendix",
+    "article-title-pages"
+  ],
+  "requires": "0.18.4"
+}

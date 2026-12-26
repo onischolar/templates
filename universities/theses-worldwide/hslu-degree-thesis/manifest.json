@@ -1,0 +1,162 @@
+{
+  "id": "hslu-degree-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "卢塞恩应用科学与艺术大学学位论文",
+    "en": "Lucerne University of Applied Sciences and Arts Thesis"
+  },
+  "description": {
+    "zh": "适用于卢塞恩应用科学与艺术大学按校级科学写作指南撰写的本科、硕士和项目论文。OniScholar 社区模板。",
+    "en": "For bachelor’s and master’s theses and project papers following HSLU’s general academic-writing guide. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Wissenschaftliche Arbeiten konstruieren und gliedern (Eulenskript 2023), §§ 2–4",
+    "url": "https://www.hslu.ch/-/media/campus/common/files/dokumente/w/w-ibr/master-modul/eulenskript-2023.pdf/?sc_lang=de-ch"
+  },
+  "params": {
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter public-defence or submission date.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter supervisor names.",
+      "setup": false
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty or department"
+      },
+      "description": "Enter the official faculty or department.",
+      "setup": true
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose German or English.",
+      "setup": true,
+      "options": [
+        "de",
+        "en"
+      ],
+      "optionLabels": {
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "de"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Thesis type"
+      },
+      "description": "Choose the degree level or a project paper.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master",
+        "project"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "project": {
+          "zh": "项目",
+          "en": "Project"
+        }
+      },
+      "default": "bachelor"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree programme"
+      },
+      "description": "Enter the official degree programme.",
+      "setup": true
+    },
+    "group": {
+      "type": "string",
+      "label": {
+        "zh": "学习小组",
+        "en": "Study group"
+      },
+      "description": "Enter the cohort or learning group.",
+      "setup": false
+    },
+    "author_contact": {
+      "type": "string",
+      "label": {
+        "zh": "作者联系方式",
+        "en": "Author contact"
+      },
+      "description": "Enter the author address, phone and email for the inner title page.",
+      "setup": false
+    },
+    "supervisor_contact": {
+      "type": "string",
+      "label": {
+        "zh": "导师联系方式",
+        "en": "Supervisor contact"
+      },
+      "description": "Enter the supervisor address, phone and email.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "interviews",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "declaration"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateParams": [
+      "supervisor"
+    ]
+  }
+}

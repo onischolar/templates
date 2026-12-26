@@ -5,8 +5,8 @@
     "en": "AAAI-27 Conference Manuscript"
   },
   "description": {
-    "zh": "适用于 AAAI 的双栏投稿稿和会议终稿。",
-    "en": "For two-column submissions and final papers for AAAI."
+    "zh": "适用于 AAAI 的双栏投稿稿和会议终稿。 评审补材另行导出；会议终稿不得附独立补材。",
+    "en": "For two-column submissions and final papers for AAAI. Export supplementary material separately for review; do not merge it into the proceedings file."
   },
   "class": "article",
   "category": "journal",
@@ -38,9 +38,10 @@
       "type": "boolean",
       "default": false,
       "label": {
-        "zh": "会议允许在文献后附补充材料",
-        "en": "Conference permits in-paper supplementary material"
-      }
+        "zh": "正文内补材",
+        "en": "In-paper supplement"
+      },
+      "description": "Enable only where a track permits in-paper material; for the separate review PDF use Export file."
     },
     "aaai_checklist": {
       "type": "boolean",
@@ -49,6 +50,30 @@
         "zh": "单独导出可复现核对表",
         "en": "Standalone reproducibility checklist"
       }
+    },
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "For review, write extra material in supplementary-material and select Separate supplement. Keep it out of the proceedings file.",
+      "options": [
+        "article",
+        "supplement"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "会议论文",
+          "en": "Conference paper"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        }
+      },
+      "default": "article",
+      "setup": true
     }
   },
   "requires": "0.18.4"

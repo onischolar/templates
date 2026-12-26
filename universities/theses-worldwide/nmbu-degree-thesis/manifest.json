@@ -1,0 +1,196 @@
+{
+  "id": "nmbu-degree-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "挪威生命科学大学博士学位论文",
+    "en": "NMBU Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于挪威生命科学大学博士学位论文作者稿，含独立A4扉页导出选项。OniScholar 社区模板。",
+    "en": "For NMBU monograph and article-based doctoral theses, with a separate A4 title page export option. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "NMBU PhD thesis template 17×24 cm (13 Jan 2026) and official bilingual front page templates (June 2023)",
+    "url": "https://www.nmbu.no/en/research/forms-phd-education"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose English or Norwegian Bokmål.",
+      "setup": true,
+      "options": [
+        "en",
+        "no"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "no": {
+          "zh": "挪威语",
+          "en": "Norwegian"
+        }
+      },
+      "default": "en"
+    },
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Complete 17 × 24 cm thesis or separate A4 title pages. Add official logo with alt text in Cover logo; no logo is bundled.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "title-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "学位论文",
+          "en": "Full manuscript"
+        },
+        "title-page": {
+          "zh": "单独扉页",
+          "en": "A4 title page"
+        }
+      },
+      "default": "manuscript"
+    },
+    "original_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Dissertation type"
+      },
+      "description": "For article-based theses use Synopsis as the body heading. Supply published papers separately to the printer.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "compilation"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著型",
+          "en": "Monograph"
+        },
+        "compilation": {
+          "zh": "论文合集型",
+          "en": "Article-based"
+        }
+      },
+      "default": "compilation"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty or department"
+      },
+      "description": "Enter the official faculty or department.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department name if used.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Example: 2027.",
+      "setup": true
+    },
+    "title_no": {
+      "type": "string",
+      "label": {
+        "zh": "挪威语题名",
+        "en": "Norwegian title"
+      },
+      "description": "Fill the Norwegian translation when the primary title is English.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title if the manuscript is in the local language.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter supervisor names.",
+      "setup": false
+    },
+    "reviewers": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员会",
+        "en": "Evaluation committee"
+      },
+      "description": "One member and affiliation per line.",
+      "setup": false
+    },
+    "thesis_number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Thesis number"
+      },
+      "description": "Enter the assigned NMBU number, e.g. 2027:32.",
+      "setup": false
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "description": "Assigned ISBN only; do not invent a number.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "acknowledgements",
+    "ai_statement",
+    "abbreviations",
+    "original_publications",
+    "abstract",
+    "abstract-en",
+    "abstract-no",
+    "body",
+    "bibliography",
+    "original-articles",
+    "appendix",
+    "errata"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateParams": [
+      "supervisor",
+      "reviewers"
+    ]
+  }
+}

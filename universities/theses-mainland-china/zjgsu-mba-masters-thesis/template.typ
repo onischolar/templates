@@ -195,8 +195,8 @@
     }
     let inner=[#tag(it.location(),heading-mark)#pre(it)#if it.numbering!=none {h(12pt)}#it.body]
     let sz=level-style.at(calc.min(lev - 1,5))
-    block(width:100%,above:if lev==2 {31.2pt} else if lev==1 {20.6pt} else {0pt},
-      below:if lev==2 {17.2pt} else if lev==1 {20.6pt} else {5pt},sticky:true,
+    block(width:100%,above:if lev==2 {31.2pt} else if lev==1 {20.6pt} else {11.4pt},
+      below:if lev==2 {17.2pt} else if lev==1 {20.6pt} else {11.4pt},sticky:true,
       if lev <= 2 {align(center,plain(tx(inner,z:sz,f:black,b:lev==1)))}
       else {pad(left:24pt,plain(tx(inner,z:sz,f:black,b:lev>=4)))})
   }

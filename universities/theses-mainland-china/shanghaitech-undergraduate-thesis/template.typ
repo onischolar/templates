@@ -162,7 +162,7 @@
     set text(font:if (ug and ordinary and n>=3) or (not ordinary and it.body==[Abstract]){face}else{latin-serif.slice(0, -2) + zh-sans},weight:if ordinary and n>=2{"regular"}else{"bold"},
       size:if ug{(16pt,14pt,12pt).at(n - 1,default:12pt)}else{if n==1{14pt}else{12pt}})
     set par(first-line-indent:0pt,leading:4pt,spacing:0pt,justify:false)
-    let gap=if ug{(7pt,18pt,12pt).at(n - 1,default:0pt)}else{(7pt,24pt,12pt).at(n - 1,default:0pt)}
+    let gap=if ug{(7pt,18pt,12pt).at(n - 1,default:8pt)}else{(7pt,24pt,12pt).at(n - 1,default:8pt)}
     align(if n==1{center}else{left},block(inset:(left:if (ug and n>1) or n>=4{21pt}else{0pt}),above:gap,below:if n==1{18pt}else if n>=4{.75 * 10.5pt}else{6pt},sticky:true,it))
   }
   let kw(t,k,sep)=if k.len()>0{v(8pt);block({set par(first-line-indent:0pt);strong(t);k.join(sep)})}

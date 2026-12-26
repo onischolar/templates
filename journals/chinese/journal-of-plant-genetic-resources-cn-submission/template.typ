@@ -137,6 +137,17 @@
   show footnote.entry:set par(first-line-indent:0pt,leading:3.3pt,spacing:3.3pt,justify:false)
   show raw:set text(font:mono-stack,size:.9em)
   show raw.where(block:true):oni-raw-block
+  if val("document_type")=="supplement"{
+    set heading(numbering:"1.1")
+    center-line([附加材料],16pt,font:zh-sans,weight:"bold")
+    center-line(meta.title,14pt,weight:"bold")
+    if has(part("appendix")){part("appendix")}else{part("body")}
+    if has(part("bibliography")){
+      block(sticky:true,above:gap,below:4pt,run([参考文献],caption-size,font:zh-sans,weight:"bold"))
+      render-bib(part("bibliography"),size:tiny,leading:4pt,entry-spacing:4pt)
+    }
+    return
+  }
   let notes=if named{
     (val("first_author_bio"),val("corresponding_author_bio"),val("funding"),val("funding_en"))
   }else{()}
@@ -160,7 +171,6 @@
     block(sticky:true,below:gap,run([致谢],caption-size,font:zh-sans,weight:"bold"))
     part("acknowledgements")
   }
-  if has(part("appendix")){part("appendix")}
   if has(part("bibliography")){
     block(sticky:true,above:gap,below:4pt,run([参考文献],caption-size,font:zh-sans,weight:"bold"))
     set text(font:zh-serif,size:tiny,top-edge:tiny,bottom-edge:0pt)

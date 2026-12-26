@@ -1,0 +1,101 @@
+{
+  "id": "ahut-undergraduate-thesis",
+  "name": {
+    "zh": "安徽工业大学本科毕业设计（论文）正文",
+    "en": "Anhui University of Technology Undergraduate Thesis and Design Report"
+  },
+  "description": {
+    "zh": "适用于安徽工业大学本科毕业设计（论文）的摘要、目录、正文及附录。OniScholar 社区模板。",
+    "en": "For the abstract, contents, text and appendices of undergraduate theses and design reports at Anhui University of Technology. A community template by OniScholar."
+  },
+  "lang": "zh-CN",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "安徽工业大学本科毕业设计（论文）工作管理规定（2021年修订）附件：毕业设计（论文）撰写规范",
+    "url": "https://jwc.ahut.edu.cn/__local/D/B4/06/0760E325525986218330B2E49A5_093FB8C4_EBE4C.pdf"
+  },
+  "params": {
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "理工科建议第四种；四种均为学校规范允许的编号。",
+      "setup": true,
+      "options": [
+        "chinese",
+        "mixed",
+        "named",
+        "decimal"
+      ],
+      "optionLabels": {
+        "chinese": {
+          "zh": "一、→（一）",
+          "en": "Chinese ordinal"
+        },
+        "mixed": {
+          "zh": "第一章→一、",
+          "en": "Chapter/Chinese"
+        },
+        "named": {
+          "zh": "第一章→第一节",
+          "en": "Chapter/section"
+        },
+        "decimal": {
+          "zh": "1．→1.1",
+          "en": "Decimal"
+        }
+      },
+      "default": "decimal"
+    },
+    "numbering": {
+      "type": "string",
+      "label": {
+        "zh": "图表公式编号",
+        "en": "Figure, table and equation numbering"
+      },
+      "description": "学校允许按章编号或全文连续编号。",
+      "setup": true,
+      "options": [
+        "chapter",
+        "continuous"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "按章编号",
+          "en": "By chapter"
+        },
+        "continuous": {
+          "zh": "全文编号",
+          "en": "Continuous"
+        }
+      },
+      "default": "chapter"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "必要时填写副标题。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover",
+    "assignment",
+    "declaration",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ]
+}

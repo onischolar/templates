@@ -1,0 +1,153 @@
+{
+  "id": "university-of-lethbridge-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "name": {
+    "zh": "莱斯布里奇大学硕博学位论文与研究项目",
+    "en": "University of Lethbridge Graduate Thesis and Project"
+  },
+  "description": {
+    "zh": "适用于莱斯布里奇大学研究生院硕士及博士学位论文、研究项目的共通格式。OniScholar 社区模板。",
+    "en": "For University of Lethbridge graduate theses and projects following School of Graduate Studies formatting regulations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "ULethbridge Thesis/Project Submission Regulations, current 2026; Example Thesis v5.1 (November 2025)",
+    "url": "https://www.ulethbridge.ca/graduate-studies/thesisproject-submission-regulations"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "学位论文",
+          "en": "Thesis"
+        },
+        "project": {
+          "zh": "研究项目",
+          "en": "Project"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science or Doctor of Philosophy.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Example: Biological Sciences.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Example: Department of Sociology.",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Previous degrees"
+      },
+      "description": "One degree, institution and year per line."
+    },
+    "defence_year": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年份",
+        "en": "Defence year"
+      },
+      "description": "Example: 2027.",
+      "setup": true
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Example: July 20, 2027.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会",
+        "en": "Examination committee"
+      },
+      "description": "One member per line: name | rank | degree | role | affiliation/address. Only enter actual committee information."
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订方式",
+        "en": "Binding"
+      },
+      "description": "Electronic submission uses a minimum 1-inch margin; bound copies have 1.5-inch left.",
+      "options": [
+        "electronic",
+        "bound"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子稿",
+          "en": "Electronic"
+        },
+        "bound": {
+          "zh": "装订稿",
+          "en": "Bound copy"
+        }
+      },
+      "default": "electronic"
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "abstract-en",
+    "abstract",
+    "contributions",
+    "ethics",
+    "ai-disclosure",
+    "preface",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "prior_degrees"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

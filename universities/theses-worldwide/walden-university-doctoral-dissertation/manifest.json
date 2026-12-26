@@ -1,0 +1,138 @@
+{
+  "id": "walden-university-doctoral-dissertation",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "瓦尔登大学哲学博士学位论文",
+    "en": "Walden University PhD Dissertation"
+  },
+  "description": {
+    "zh": "适用于瓦尔登大学PhD学位论文和前三章学位论文计划稿（APA 7；不含其他专业博士独立模板）。OniScholar 社区模板。",
+    "en": "For Walden University PhD dissertation and dissertation proposal manuscripts (APA 7), excluding separate professional-doctorate templates. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Walden Form and Style PhD Dissertation (APA 7), official Academic Answers and ScholarWorks PhD record 19736, 2026",
+    "url": "https://academicanswers.waldenu.edu/faq/279136"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "博士专业",
+        "en": "Program"
+      },
+      "description": "Example: Forensic Psychology.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month/year"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "prior_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Previous degrees"
+      },
+      "description": "One degree, university and year per line. Example: MA, Example University, 2020."
+    },
+    "fulfillment": {
+      "type": "string",
+      "label": {
+        "zh": "学位说明",
+        "en": "Fulfillment wording"
+      },
+      "options": [
+        "partial",
+        "complete"
+      ],
+      "optionLabels": {
+        "partial": {
+          "zh": "部分完成",
+          "en": "Partial Fulfillment"
+        },
+        "complete": {
+          "zh": "完成",
+          "en": "Fulfillment"
+        }
+      },
+      "default": "partial"
+    },
+    "certification": {
+      "type": "string",
+      "label": {
+        "zh": "审核证明页",
+        "en": "Certification page"
+      },
+      "description": "Use only after the university approves the dissertation. Leave off for proposal/draft; enter verified committee and provost details.",
+      "setup": true,
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "草稿不印批准页",
+          "en": "Omit certification (draft/proposal)"
+        },
+        "yes": {
+          "zh": "已批准论文证明页",
+          "en": "Approved final dissertation certificate"
+        }
+      },
+      "default": "no"
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Use the official college name for the approved certification."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审核委员",
+        "en": "Review committee"
+      },
+      "description": "One verified member with title, role and discipline per line."
+    },
+    "provost": {
+      "type": "string",
+      "label": {
+        "zh": "教务长",
+        "en": "Provost"
+      },
+      "description": "Name of the Chief Academic Officer and Provost shown on the official approval."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "prior_degrees",
+      "college",
+      "committee",
+      "provost"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

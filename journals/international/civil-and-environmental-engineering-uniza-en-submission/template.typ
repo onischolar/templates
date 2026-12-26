@@ -52,7 +52,7 @@
  set heading(numbering:"1.1.")
  show heading:it=>context{
   let v=if it.numbering==none{[]}else{[#numbering(it.numbering,..counter(heading).at(it.location())) #h(8pt)]}
-  p(pad(left:if it.level==1{0pt}else{18pt},v+it.body),above:10pt,below:16.7pt,sticky:true,weight:"bold",size:12pt)
+  p(pad(left:if it.level==1{0pt}else{18pt},v+it.body),above:15.65pt,below:16.7pt,sticky:true,weight:"bold",size:12pt)
  }
  set figure(gap:6pt)
  show figure.where(kind:image):f=>{

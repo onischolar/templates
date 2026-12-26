@@ -1,0 +1,201 @@
+{
+  "id": "st-gallen-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "圣加仑大学博士论文",
+    "en": "University of St.Gallen Doctoral Dissertation"
+  },
+  "description": {
+    "zh": "适用于圣加仑大学一般博士论文印刷稿。OniScholar 社区模板。",
+    "en": "For regular printed doctoral dissertations at the University of St.Gallen. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Vorschrift über den Druck von Dissertationen, Stand 1. Januar 2025 (II.E.13), Art. 8–26",
+    "url": "https://erlasse.unisg.ch/lex-II_E_13/lex-II_E_13.pdf?change-id=0&effective-from=20250101"
+  },
+  "params": {
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter public-defence or submission date.",
+      "setup": true
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title if the manuscript is in the local language.",
+      "setup": false
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty or department"
+      },
+      "description": "Enter the official faculty or department.",
+      "setup": true
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select German or English.",
+      "setup": true,
+      "options": [
+        "de",
+        "en"
+      ],
+      "optionLabels": {
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "de"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the exact title of the doctoral degree.",
+      "setup": true
+    },
+    "paper": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "A5 is standard; choose A4 only with university approval.",
+      "setup": true,
+      "options": [
+        "a5",
+        "a4"
+      ],
+      "optionLabels": {
+        "a5": {
+          "zh": "A5",
+          "en": "A5"
+        },
+        "a4": {
+          "zh": "A4（需批准）",
+          "en": "A4 (approved)"
+        }
+      },
+      "default": "a5"
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "description": "Choose the official Times Roman or Helvetica family.",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times Roman",
+          "en": "Times Roman"
+        },
+        "sans": {
+          "zh": "Helvetica",
+          "en": "Helvetica"
+        }
+      },
+      "default": "serif"
+    },
+    "origin": {
+      "type": "string",
+      "label": {
+        "zh": "籍贯",
+        "en": "Place of origin"
+      },
+      "description": "Enter the place of origin as required for the inner title page.",
+      "setup": false
+    },
+    "number": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Dissertation number"
+      },
+      "description": "Enter the dissertation number assigned by the university.",
+      "setup": false
+    },
+    "printer": {
+      "type": "string",
+      "label": {
+        "zh": "印刷信息",
+        "en": "Printing information"
+      },
+      "description": "Enter the actual printer, location and year when available.",
+      "setup": false
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the commission approval date, if issued.",
+      "setup": false
+    },
+    "title_local": {
+      "type": "string",
+      "label": {
+        "zh": "德文题名",
+        "en": "German title"
+      },
+      "description": "Enter the German translated title if required.",
+      "setup": false
+    },
+    "approved_by": {
+      "type": "string",
+      "label": {
+        "zh": "批准提议人",
+        "en": "Approval proposers"
+      },
+      "description": "Enter names only once the university has confirmed the approval.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-de",
+    "abstract-en",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateParams": [
+      "approved_by"
+    ]
+  }
+}

@@ -81,7 +81,7 @@
     let ns=counter(heading).at(h.location())
     let prefix=if a{[]}else{[#(if h.numbering=="A.1" and d==1{[附录 ]}else{[]})#numbering(h.numbering,..ns)#box(width:1em)]}
     set par(justify:false,first-line-indent:0pt,leading:20pt - sz,spacing:20pt - sz)
-    block(sticky:true,width:100%,above:0pt,below:after,align(if d==1{center}else{left},rr(prefix + h.body,size:sz,font:ch,weight:"bold")))
+    block(sticky:true,width:100%,above:if d==1{0pt}else{20pt - sz},below:after,align(if d==1{center}else{left},rr(prefix + h.body,size:sz,font:ch,weight:"bold")))
   }
   let tail(t,k,listed:true)={pb();heading(t,numbering:none,outlined:listed);s(k)}
   let nodes(c)=if c.func()==[].func(){c.children}else{(c,)}

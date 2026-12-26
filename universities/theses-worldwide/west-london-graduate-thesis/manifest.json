@@ -1,0 +1,97 @@
+{
+  "id": "west-london-graduate-thesis",
+  "name": {
+    "zh": "西伦敦大学研究学位论文",
+    "en": "University of West London Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于西伦敦大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at University of West London. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Academic Regulations 2024–25 §10.11.1–5 and Appendix 2–3 pp110–111 (last publicly retrievable detailed format); 2026–27 §10 general regulations",
+    "url": "https://www.uwl.ac.uk/sites/uwl/files/2024-09/Academic%20Regulations%2024-25%20%28web%29.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "dnurs",
+        "dba",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "dnurs": {
+          "zh": "护理学博士",
+          "en": "Doctor of Nursing"
+        },
+        "dba": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration"
+        },
+        "other": {
+          "zh": "其他学位",
+          "en": "Other research degree"
+        }
+      },
+      "default": "phd"
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位名称",
+        "en": "Other degree title"
+      },
+      "description": "Enter the official degree name if Other is selected.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, December 2026.",
+      "setup": true
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作单位",
+        "en": "Collaborating establishment"
+      },
+      "description": "Enter institutional name if applicable.",
+      "setup": false
+    }
+  }
+}

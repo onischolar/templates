@@ -115,6 +115,9 @@
   if not supplement and (slots.at("bibliography",default:none) not in (none,[],[ ])){section([References],render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))}
   if "appendix" in slots and g("output_part")!="main"{
     if r and not supplement{pagebreak(weak:true)}
-    section(if r{[Supplementary Material]}else{[Appendix]},slots.appendix)
+    section(if supplement or r{[Supplementary Material]}else{[Appendix]},slots.appendix)
+  }else if supplement{section([Supplementary Material],slots.body)}
+  if supplement and (slots.at("bibliography",default:none) not in (none,[],[ ])){
+    section([References],render-bib(slots.bibliography,size:9pt,leading:2pt,entry-spacing:2pt,hanging-indent:14pt))
   }
 }

@@ -159,7 +159,7 @@
     if h3!=none {prose(h3,run)}
   }
   if supp and "supplementary-material" in slots {flow(slots.at("supplementary-material"))} else {flow(slots.body)}
-  if "appendix" in slots {counter(heading).update(0);set heading(numbering:"A.1.");flow(slots.appendix,pattern:"A.1.")}
+  if "appendix" in slots and (not supp or "supplementary-material" not in slots) {counter(heading).update(0);set heading(numbering:"A.1.");flow(slots.appendix,pattern:"A.1.")}
   let ai=slots.at("ai-declaration",default:none)
   if not rebuttal and not supp {
     if blind and conf=="CVPR" and ai!=none {heading(numbering:none)[LLM Usage Statement];ai}

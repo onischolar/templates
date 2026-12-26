@@ -91,7 +91,7 @@
   show heading.where(level: 1): set text(size: 18pt); show heading.where(level: 1): set align(center)
   show heading.where(level: 1): set block(above: 1em, below: 0.8em, sticky: true)
   show heading.where(level: 2): set text(size: 15pt); show heading.where(level: 3): set text(size: 14pt)
-  show heading.where(level: 4): set text(size: 12pt); show heading.where(level: 4): set block(above: 0pt, below: 5.4pt, sticky: true)
+  show heading.where(level: 4): set text(size: 12pt); show heading.where(level: 4): set block(above: 5.4pt, below: 5.4pt, sticky: true)
   show heading.where(level: 2): set block(above: 0.5em, below: 0.5em, sticky: true)
   show heading.where(level: 3): set block(above: 0.5em, below: 0.5em, sticky: true)
   show table: set text(font: zh-serif, size: 10.5pt)

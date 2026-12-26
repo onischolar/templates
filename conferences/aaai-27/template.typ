@@ -137,6 +137,20 @@
       }
     }
   }
+  if meta.at("output_part",default:"article")=="supplement" {
+    // Review supplementary PDF is anonymous and excludes the ordinary manuscript.
+    set document(title:metadata_title,author:())
+    align(center,block(sticky:true,below:12pt,text(size:14.4pt,weight:"bold",metadata_title)))
+    align(center,block(sticky:true,below:12pt,strong[Supplementary Material]))
+    if "supplementary-material" in slots {oni-run-in-headings(slots.at("supplementary-material"),levels:(3,4))}
+    else if "appendix" in slots {oni-run-in-headings(slots.appendix,levels:(3,4))}
+    else {oni-run-in-headings(slots.body,levels:(3,4))}
+    if slots.bibliography != none {
+      heading(numbering:none)[References]
+      render-bib(slots.bibliography,size:10pt,leading:3.4pt,entry-spacing:3pt,hanging-indent:0pt)
+    }
+    return
+  }
   if checklist {
     heading(numbering:none)[Reproducibility Checklist]
     v(6pt);line(length:100%,stroke:.4pt)

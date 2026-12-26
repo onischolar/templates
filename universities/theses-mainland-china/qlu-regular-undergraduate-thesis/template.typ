@@ -154,7 +154,7 @@
     context{
       let x=heading-no(it)
       let y=tx(if it.level==1{16pt}else if it.level <= 3{14pt}else{12pt},it.body,font:(..latin-serif.slice(0,3), ..zh-sans),b:it.level==1)
-      block(width:100%,above:if it.level==1{0pt}else{7pt},below:11.4pt,
+      block(width:100%,above:if it.level==1{0pt}else{11.4pt},below:11.4pt,
         if it.level==1{mid([#x#if it.numbering!=none{h(5pt)}#y])}else{no([#if it.level==4{h(24pt)}#x#h(5pt)#y])})
     }
   }

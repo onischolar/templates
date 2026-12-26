@@ -1,0 +1,142 @@
+{
+  "id": "aalborg-degree-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "奥尔堡大学博士学位论文",
+    "en": "Aalborg University PhD Thesis"
+  },
+  "description": {
+    "zh": "适用于奥尔堡大学博士学位论文作者稿，出版社另配印刷封面。OniScholar 社区模板。",
+    "en": "For Aalborg University PhD thesis author manuscripts; the university press supplies the printed cover. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Aalborg VBN, Guide to minimum requirements for Word files and official thesis formatting tips",
+    "url": "https://www.en.team.vbn.aau.dk/phd-submission/layout-formatting/requirements-for-format/Word/DownloadAsset.action?assetKey=Guide+to+minimum+requirements+for+Word+files&contentId=367015&languageId=1"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose English or Danish.",
+      "setup": true,
+      "options": [
+        "en",
+        "da"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "da": {
+          "zh": "丹麦语",
+          "en": "Danish"
+        }
+      },
+      "default": "en"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty or department"
+      },
+      "description": "Enter the official faculty or department.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter supervisor names.",
+      "setup": false
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter public-defence or submission date.",
+      "setup": true
+    },
+    "assistant_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "副导师",
+        "en": "Assistant supervisor"
+      },
+      "description": "Enter assistant supervisor name and affiliation.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员会",
+        "en": "Assessment committee"
+      },
+      "description": "Enter names and affiliations if provided by the press.",
+      "setup": false
+    },
+    "series": {
+      "type": "string",
+      "label": {
+        "zh": "丛书",
+        "en": "PhD series"
+      },
+      "description": "Leave blank if assigned by Aalborg University Press.",
+      "setup": false
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "description": "Leave blank if assigned by the press.",
+      "setup": false
+    },
+    "issn": {
+      "type": "string",
+      "label": {
+        "zh": "ISSN",
+        "en": "ISSN"
+      },
+      "description": "Leave blank if assigned by the press.",
+      "setup": false
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题名",
+        "en": "Running title"
+      },
+      "description": "Provide a short running title, normally 50 characters or fewer.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-da",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "cv"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateParams": [
+      "supervisor"
+    ]
+  }
+}

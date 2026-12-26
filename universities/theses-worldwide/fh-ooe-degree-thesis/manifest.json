@@ -1,0 +1,169 @@
+{
+  "id": "fh-ooe-degree-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "de-DE",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "上奥地利应用科学大学本科及硕士学位论文",
+    "en": "FH Upper Austria Bachelor and Master Thesis"
+  },
+  "description": {
+    "zh": "适用于上奥地利应用科学大学2024年科学论文通用格式的本科、硕士学位论文。OniScholar 社区模板。",
+    "en": "For bachelor and master theses using the FH Upper Austria scientific writing format. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "FH OÖ scientific writing template PDF and DOTM, updated 2024-08-09; master submission rules",
+    "url": "https://fh-ooe.at/campus-wels/campus-services/richtlinien"
+  },
+  "params": {
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Month and year"
+      },
+      "description": "Enter the place and month/year on the title page, e.g. Wels, August 2027.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter full supervisor name(s).",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the translated title if necessary.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter comma-separated keywords for the English abstract.",
+      "setup": false
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose German or English for manuscript labels. The official 2024 sample has both abstracts.",
+      "setup": true,
+      "options": [
+        "de",
+        "en"
+      ],
+      "optionLabels": {
+        "de": {
+          "zh": "德语",
+          "en": "German"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "de"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Select bachelor or master thesis.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        }
+      },
+      "default": "master"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Degree programme"
+      },
+      "description": "Enter the official programme name.",
+      "setup": true
+    },
+    "award": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Full degree award"
+      },
+      "description": "Enter the official degree, e.g. Master of Science in Engineering (MSc).",
+      "setup": true
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校区",
+        "en": "Campus"
+      },
+      "description": "Enter the campus for your programme, e.g. Wels.",
+      "setup": true
+    },
+    "declaration_date": {
+      "type": "string",
+      "label": {
+        "zh": "声明日期",
+        "en": "Declaration date"
+      },
+      "description": "Enter date of declaration; sign by hand on printed submission.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "declaration",
+    "abstract",
+    "abstract-de",
+    "abstract-en",
+    "body",
+    "abbreviations",
+    "glossary",
+    "equations-list",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateParams": [
+      "supervisor"
+    ]
+  }
+}

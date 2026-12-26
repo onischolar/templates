@@ -5,8 +5,8 @@
     "en": "IEEE/CVF Computer Vision Paper"
   },
   "description": {
-    "zh": "适用于采用 IEEE/CVF 共用双栏格式的 CVPR、ICCV 和 WACV 会议论文。",
-    "en": "For CVPR, ICCV, and WACV papers that use the shared IEEE/CVF two-column format."
+    "zh": "适用于采用 IEEE/CVF 共用双栏格式的 CVPR、ICCV 和 WACV 会议论文。 独立补充材料栏 supplementary-material 需启用独立补材选项输出。",
+    "en": "For CVPR, ICCV, and WACV papers that use the shared IEEE/CVF two-column format. Enable Separate supplement to export the supplementary-material section."
   },
   "class": "article",
   "category": "journal",
@@ -48,9 +48,11 @@
       "type": "boolean",
       "label": {
         "zh": "独立补充材料",
-        "en": "Separate supplemental material"
+        "en": "Separate supplement"
       },
-      "default": false
+      "default": false,
+      "description": "Write separate material in supplementary-material, enable this option, and export. Leave off for the main paper.",
+      "setup": true
     },
     "cvf_rebuttal": {
       "type": "boolean",

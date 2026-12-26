@@ -113,7 +113,8 @@
     show heading.where(level:1):set text(size:16pt,weight:"bold")
     show heading.where(level:2):set text(size:14pt)
     show heading.where(level:3):set text(size:13pt)
-    show heading:set block(width:100%,sticky:true,above:10pt,below:24pt)
+    show heading:set block(width:100%,sticky:true,above:leading+18pt,below:24pt)
+    show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):set block(below:leading)
     show heading.where(level:1):set block(above:24pt,below:24pt)
     show heading:set par(justify:false,leading:3pt,first-line-indent:0pt)
     context if main and query(heading.where(outlined:true)).len()>0 {

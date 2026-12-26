@@ -102,7 +102,7 @@
     }
   }
   let doi=if blind{""}else{meta.at("doi",default:"").replace(regex("^https?://(dx\\.)?doi\\.org/"),"")}
-  let has-doi=doi.match(regex("^10\\.14722/ndss\\.2027\\.2[34][0-9]{4}$"))!=none
+  let has-doi=not blind and doi.match(regex("^10\\.14722/ndss\\.2027\\.2[34][0-9]{4}$"))!=none
   if has-doi{
     place(bottom+left,scope:"column",float:true,clearance:3pt,block(width:252pt,{
       set text(size:8pt)

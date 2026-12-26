@@ -71,7 +71,7 @@
     let l=it.level
     set text(font:face,weight:"bold",size:if l<=2{15pt}else{12pt})
     set par(first-line-indent:0pt,leading:4pt,spacing:0pt,justify:false)
-    align(if l<=2{center}else{left},block(above:3pt,below:22pt,sticky:true,it))
+    align(if l<=2{center}else{left},block(above:if it.numbering==none{3pt}else{22pt},below:22pt,sticky:true,it))
   }
   let body=nodes(slots.body)
   if body.any(root){

@@ -7,8 +7,8 @@
   "category": "journal",
   "lang": "zh-CN",
   "description": {
-    "zh": "适用于《化学学报》采用 A4 格式的研究论文投稿。",
-    "en": "For research article submissions to Acta Chimica Sinica in the A4 submission format."
+    "zh": "适用于《化学学报》采用 A4 格式的研究论文投稿。 支持信息使用独立导出，不并入正文。",
+    "en": "For research article submissions to Acta Chimica Sinica in the A4 submission format. Supporting Information is exported as a separate file."
   },
   "reference": {
     "label": "《化学学报》编辑部作者指南 §3",
@@ -18,10 +18,26 @@
     "manuscript_part": {
       "type": "string",
       "label": {
-        "zh": "稿件模式",
-        "en": "Main manuscript or supporting information"
+        "zh": "导出文件",
+        "en": "Export file"
       },
-      "description": "稿件模式（main 或 supporting）"
+      "description": "支持信息写入 supporting-information 栏，切换独立支持信息另存。独立书目则另建稿。",
+      "options": [
+        "main",
+        "supporting"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "正文（不含支持信息）",
+          "en": "Main manuscript"
+        },
+        "supporting": {
+          "zh": "独立支持信息",
+          "en": "Separate supporting information"
+        }
+      },
+      "default": "main",
+      "setup": true
     },
     "funding": {
       "type": "string",

@@ -126,7 +126,7 @@
     let level=it.level
     let tx=if level<=2{hfont(it,size:if level==1{15pt}else{14pt})}
            else{text(size:12pt,weight:if level==3{"bold"}else{"regular"},font:zh-serif,it)}
-    block(width:100%,above:0pt,below:9pt,pad(left:24pt,plain(tx)))
+    block(width:100%,above:12.45pt,below:9pt,pad(left:24pt,plain(tx)))
   }
   set figure(gap:5pt)
   show figure.where(kind:table):set figure.caption(position:top)

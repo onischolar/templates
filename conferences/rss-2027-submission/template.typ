@@ -79,9 +79,12 @@
       }
     }
   }))
+  let supplement=meta.at("output_part",default:"combined")=="supplement"
+  let main-only=meta.at("output_part",default:"combined")=="main" or meta.at("main_only",default:false)==true
   let front={
     set par(first-line-indent:0pt,leading:4pt,justify:false)
     align(center,block(below:10pt,text(size:24pt,weight:"regular",meta.title)))
+    if supplement {align(center,block(below:8pt,text(size:11pt)[Supplementary Material]))}
     if blind{
       align(center,text(size:11pt,[Author Names Omitted for Anonymous Review.#if paper-id!=""{[ Paper-ID #paper-id]}]))
     }else if authors.len()>0{
@@ -105,12 +108,17 @@
   let fund=if blind{""}else{meta.at("funding",default:"")}
   if fund!=""{footnote(numbering:n=>none,fund);counter(footnote).update(0)}
   let abstracts=("abstract","abstract-en").map(k=>slots.at(k,default:none)).filter(x=>x!=none and x!=[])
-  if abstracts.len()>0{
+  if not supplement and abstracts.len()>0{
     block({set text(size:9pt,weight:"bold");set par(first-line-indent:0pt,leading:2pt)
       [#emph[Abstract]—#abstracts.join(parbreak())]})
   }
-  oni-run-in-headings(slots.body,levels:(3,4))
-  if "appendix" in slots and meta.at("main_only",default:false)!=true{heading(numbering:none)[Appendix];oni-run-in-headings(slots.appendix,levels:(3,4))}
-  if not blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgments];slots.acknowledgements}
+  if supplement {
+    if "appendix" in slots {oni-run-in-headings(slots.appendix,levels:(3,4))}
+    else {oni-run-in-headings(slots.body,levels:(3,4))}
+  }else{
+    oni-run-in-headings(slots.body,levels:(3,4))
+    if "appendix" in slots and not main-only{heading(numbering:none)[Appendix];oni-run-in-headings(slots.appendix,levels:(3,4))}
+    if not blind and "acknowledgements" in slots{heading(numbering:none)[Acknowledgments];slots.acknowledgements}
+  }
   if slots.bibliography!=none{heading(numbering:none)[References];render-bib(slots.bibliography,size:8pt,leading:2pt,entry-spacing:2pt)}
 }

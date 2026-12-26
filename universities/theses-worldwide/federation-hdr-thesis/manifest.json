@@ -1,0 +1,175 @@
+{
+  "id": "federation-hdr-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "澳大利亚联邦大学研究型学位论文",
+    "en": "Federation University Australia HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于澳大利亚联邦大学研究型硕士和博士学位论文及阐释报告。OniScholar 社区模板。",
+    "en": "For higher degree by research theses and exegeses at Federation University Australia. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "HDR Candidature Guidelines RS2097, current 10 September 2026, §4 Thesis presentation",
+    "url": "https://policy.federation.edu.au/research/procedures/hdrguidelines/ch01.php"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the full name of the research degree.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Submission month and year"
+      },
+      "description": "Enter the initial examination month and year, or award date for the final copy.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师组",
+        "en": "Supervisory panel"
+      },
+      "description": "Optional names of supervisory panel.",
+      "setup": false
+    },
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "成果形式",
+        "en": "Manuscript form"
+      },
+      "description": "Choose thesis or exegesis.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "exegesis"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "论文",
+          "en": "Thesis"
+        },
+        "exegesis": {
+          "zh": "阐释报告",
+          "en": "Exegesis"
+        }
+      },
+      "default": "thesis"
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Use double spacing for APA, or 1.5 for Harvard.",
+      "setup": true,
+      "options": [
+        "double",
+        "onehalf"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "APA 双倍",
+          "en": "APA — double"
+        },
+        "onehalf": {
+          "zh": "Harvard 1.5 倍",
+          "en": "Harvard — 1.5"
+        }
+      },
+      "default": "double"
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Select one of the preferred typefaces.",
+      "setup": true,
+      "options": [
+        "tnr",
+        "arial",
+        "calibri"
+      ],
+      "optionLabels": {
+        "tnr": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman 12 pt"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial 11 pt"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri 12 pt"
+        }
+      },
+      "default": "tnr"
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "装订方式",
+        "en": "Page layout"
+      },
+      "description": "Select one-sided or mirrored two-sided page layout.",
+      "setup": true,
+      "options": [
+        "single",
+        "duplex"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "One-sided"
+        },
+        "duplex": {
+          "zh": "双面",
+          "en": "Two-sided mirrored"
+        }
+      },
+      "default": "single"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "declaration",
+    "copyright",
+    "published_work",
+    "additional_publications",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "review": {
+    "privateParams": [
+      "supervisor"
+    ]
+  }
+}

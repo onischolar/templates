@@ -1,0 +1,158 @@
+{
+  "id": "nord-university-degree-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "诺德大学本科、硕士学位论文",
+    "en": "Nord University Bachelor’s and Master’s Thesis"
+  },
+  "description": {
+    "zh": "适用于诺德大学本科、硕士学位论文（英语及挪威语），含单独附录输出方式。OniScholar 社区模板。",
+    "en": "For Nord University bachelor’s and master’s theses in English or Norwegian, with an option to export a separate appendix. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Nord University 2026-04 official Bachelor/Master thesis with index templates and current thesis submission instructions",
+    "url": "https://www.nord.no/en/student/examinations-and-assessment/cover-page-templates"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose English, Norwegian Bokmål or Nynorsk.",
+      "setup": true,
+      "options": [
+        "en",
+        "no",
+        "nn"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "no": {
+          "zh": "书面挪威语",
+          "en": "Bokmål"
+        },
+        "nn": {
+          "zh": "新挪威语",
+          "en": "Nynorsk"
+        }
+      },
+      "default": "en"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位阶段",
+        "en": "Cycle"
+      },
+      "description": "Select the cover for the bachelor’s or master’s thesis.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        }
+      },
+      "default": "master"
+    },
+    "course_code": {
+      "type": "string",
+      "label": {
+        "zh": "课程代码",
+        "en": "Course code"
+      },
+      "description": "Use the official course code.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Enter the thesis submission date.",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the thesis word count.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    },
+    "output": {
+      "type": "string",
+      "label": {
+        "zh": "导出部件",
+        "en": "Export part"
+      },
+      "description": "Choose complete, main or appendix PDF. Separate files show cross-file labels; replace those with final manual numbers where needed.",
+      "setup": true,
+      "options": [
+        "full",
+        "main",
+        "appendix"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整论文含附录",
+          "en": "Complete thesis with appendices"
+        },
+        "main": {
+          "zh": "正文（附录另交）",
+          "en": "Main thesis — appendix separate"
+        },
+        "appendix": {
+          "zh": "单独附录",
+          "en": "Appendix only"
+        }
+      },
+      "default": "full"
+    },
+    "total_pages": {
+      "type": "string",
+      "label": {
+        "zh": "总页数",
+        "en": "Total number of pages"
+      },
+      "description": "Enter the final PDF page count including the cover, preliminary pages, references and appendices.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-no",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

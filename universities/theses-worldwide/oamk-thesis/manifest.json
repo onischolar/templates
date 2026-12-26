@@ -1,0 +1,161 @@
+{
+  "id": "oamk-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "harvard-cite-them-right",
+  "name": {
+    "zh": "奥卢应用科学大学本科及硕士学位论文",
+    "en": "Oulu University of Applied Sciences Bachelor and Master Thesis"
+  },
+  "description": {
+    "zh": "适用于奥卢应用科学大学AMK本科及YAMK硕士学位论文（芬兰语和英语）。OniScholar 社区模板。",
+    "en": "For Bachelor (AMK) and Master (YAMK) theses at Oulu University of Applied Sciences in Finnish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Oamk official thesis Word template dated 2026-04-09 and university referencing instructions",
+    "url": "https://oamk.fi/opiskelu/opinnaytetyo/"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose English or the local language for headings and fixed labels.",
+      "setup": true,
+      "options": [
+        "en",
+        "fi"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fi": {
+          "zh": "芬兰语",
+          "en": "Finnish"
+        }
+      },
+      "default": "en"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose Bachelor (AMK) or Master (YAMK).",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor (AMK)"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master (YAMK)"
+        }
+      },
+      "default": "bachelor"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Degree programme"
+      },
+      "description": "Enter the full degree programme name.",
+      "setup": true
+    },
+    "option": {
+      "type": "string",
+      "label": {
+        "zh": "方向",
+        "en": "Specialisation"
+      },
+      "description": "Enter the specialisation if your programme has one.",
+      "setup": false
+    },
+    "term": {
+      "type": "string",
+      "label": {
+        "zh": "毕业学期",
+        "en": "Completion term"
+      },
+      "description": "Enter e.g. Autumn 2027.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    },
+    "pages": {
+      "type": "string",
+      "label": {
+        "zh": "页数",
+        "en": "Page count"
+      },
+      "description": "Enter the final page and appendix count, e.g. 40 + 3 appendices.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title if the manuscript is in the local language.",
+      "setup": false
+    },
+    "title_local": {
+      "type": "string",
+      "label": {
+        "zh": "本地语题名",
+        "en": "Local-language title"
+      },
+      "description": "Enter the translated title for the second abstract.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter comma-separated keywords for the English abstract.",
+      "setup": false
+    },
+    "keywords_local": {
+      "type": "string",
+      "label": {
+        "zh": "本地语关键词",
+        "en": "Local-language keywords"
+      },
+      "description": "Enter comma-separated keywords for the local-language abstract.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fi",
+    "abstract-en",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

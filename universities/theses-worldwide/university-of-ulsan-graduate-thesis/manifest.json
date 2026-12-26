@@ -1,0 +1,160 @@
+{
+  "id": "university-of-ulsan-graduate-thesis",
+  "name": {
+    "zh": "蔚山大学硕士和博士学位论文",
+    "en": "University of Ulsan Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于蔚山大学一般大学院韩文或英文硕博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Ulsan Graduate School master’s and doctoral theses in Korean or English. A community template by OniScholar."
+  },
+  "lang": "ko-KR",
+  "class": "thesis",
+  "category": "thesis",
+  "citationStyle": "vancouver",
+  "reference": {
+    "label": "울산대학교 일반대학원 학위논문 작성방법 (한국어·English, 2023-04-13 공지)",
+    "url": "https://grad.ulsan.ac.kr/boardDownload.do?no=305947"
+  },
+  "params": {
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "论文语言",
+        "en": "Manuscript language"
+      },
+      "description": "Choose the Korean or English official cover and front/back abstract order.",
+      "setup": true,
+      "options": [
+        "korean",
+        "english"
+      ],
+      "optionLabels": {
+        "korean": {
+          "zh": "韩语",
+          "en": "Korean"
+        },
+        "english": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "korean"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose a master’s or doctoral degree.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctorate"
+        }
+      },
+      "default": "master"
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "韩文学位全称",
+        "en": "Korean degree name"
+      },
+      "description": "Enter the approved Korean degree classification, e.g. 공학석사.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "韩文系名",
+        "en": "Department"
+      },
+      "description": "Enter the department’s Korean name, e.g. 기계공학과.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the name of the thesis supervisor.",
+      "setup": true
+    },
+    "conferral_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予日期",
+        "en": "Korean conferral date"
+      },
+      "description": "Enter the graduation month and year, e.g. 2026년 8월.",
+      "setup": true
+    },
+    "degree_field_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位全称",
+        "en": "English degree name"
+      },
+      "description": "For English format, enter the complete awarded degree name.",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系名",
+        "en": "English department name"
+      },
+      "description": "Enter the English name without the words Department of.",
+      "setup": false
+    },
+    "conferral_date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文授予日期",
+        "en": "English conferral date"
+      },
+      "description": "Enter the month and year of graduation, e.g. August 2026.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English translation for the Korean cover.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee"
+      },
+      "description": "Enter one committee member per line in the order approved by the school.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "abstract-en",
+    "abstract-ko"
+  ]
+}

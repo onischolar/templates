@@ -1,0 +1,153 @@
+{
+  "id": "franche-comte-doctoral-thesis",
+  "name": {
+    "zh": "玛丽与路易·巴斯德大学博士学位论文",
+    "en": "Université Marie et Louis Pasteur Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于玛丽与路易·巴斯德大学博士学位论文及联合培养论文。OniScholar 社区模板。",
+    "en": "Doctoral and cotutelle theses at Université Marie et Louis Pasteur. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Collège Doctoral UBFC, UMLP 2026–27 front and fourth-cover Word models (August 2026)",
+    "url": "https://collegedoctoral.ubfc.fr/ressources-faq-2/documents/"
+  },
+  "params": {
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "École doctorale"
+      },
+      "description": "Dénomination complète de l’école doctorale.",
+      "setup": true
+    },
+    "school_number": {
+      "type": "string",
+      "label": {
+        "zh": "学院编号",
+        "en": "N° école doctorale"
+      },
+      "description": "Numéro d’accréditation de l’école doctorale.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Spécialité"
+      },
+      "description": "Intitulé exact du doctorat de spécialité.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Laboratoire"
+      },
+      "description": "Nom officiel du laboratoire.",
+      "setup": false
+    },
+    "defense_place": {
+      "type": "string",
+      "label": {
+        "zh": "答辩地点",
+        "en": "Lieu de soutenance"
+      },
+      "description": "Lieu de soutenance, par exemple Dijon ou Besançon.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Date de soutenance"
+      },
+      "description": "Par exemple, le 11 décembre 2026.",
+      "setup": true
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会",
+        "en": "Composition du jury"
+      },
+      "description": "Une ligne par membre : Nom prénom | titre et établissement | rôle. Inclure le président après soutenance.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "合作大学",
+        "en": "Cotutelle"
+      },
+      "description": "Établissement codélivrant le doctorat en cotutelle, si applicable.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Sous-titre"
+      },
+      "description": "Sous-titre de la thèse si applicable.",
+      "setup": false
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "分卷",
+        "en": "Tome"
+      },
+      "description": "Numéro du volume si nécessaire.",
+      "setup": false
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文题名",
+        "en": "Titre français"
+      },
+      "description": "Titre en français.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "Titre anglais"
+      },
+      "description": "Titre en anglais.",
+      "setup": false
+    },
+    "logos": {
+      "type": "string",
+      "label": {
+        "zh": "标识说明",
+        "en": "Logos"
+      },
+      "description": "Ajouter les logos officiels université, laboratoire et ED dans leurs emplacements; logo de cotutelle si applicable.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "laboratory-logo",
+    "school-logo",
+    "partner-logo",
+    "abstract",
+    "abstract-en",
+    "extended-abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

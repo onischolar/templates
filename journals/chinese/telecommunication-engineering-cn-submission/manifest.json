@@ -5,8 +5,8 @@
     "en": "Telecommunication Engineering Submission"
   },
   "description": {
-    "zh": "适用于《电讯技术》的中文论文投稿。",
-    "en": "For Chinese-language manuscript submissions to Telecommunication Engineering."
+    "zh": "适用于《电讯技术》的中文论文投稿。 论文附加说明可单独导出。",
+    "en": "For Chinese-language manuscript submissions to Telecommunication Engineering. Separate supplementary attachments can also be exported."
   },
   "class": "article",
   "category": "journal",
@@ -108,13 +108,38 @@
         "en": "OSID"
       },
       "description": "真实开放科学（资源服务）标识码，首发稿按编辑部确认填写"
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "article",
+      "options": [
+        "article",
+        "supplement"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "论文正文",
+          "en": "Main manuscript"
+        },
+        "supplement": {
+          "zh": "独立附加说明（附录）",
+          "en": "Separate supplementary attachment"
+        }
+      },
+      "setup": true,
+      "description": "附加说明写在附录，另选独立附加说明生成文件；可按编辑部说明作为OSID论文附加资料上传。"
     }
   },
   "slotOrder": [
     "abstract",
     "abstract-en",
     "body",
-    "bibliography"
+    "bibliography",
+    "appendix"
   ],
   "review": {
     "privateFields": [

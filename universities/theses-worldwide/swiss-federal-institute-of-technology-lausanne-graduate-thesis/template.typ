@@ -2,6 +2,31 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  // Same-language abstract aliases share one section; keep both distinct texts.
+  let same-abstract-key = if meta.at("lang_code", default: "en") == "fr" { "abstract-fr" } else { "abstract-en" }
+  // Keep original-language keywords with the merged abstract, even when they came from the alias.
+  let main-abstract-keywords = meta.keywords_list
+  if slots.at(same-abstract-key, default: none) not in (none, [], [ ], "") {
+    let alias-keywords = if same-abstract-key == "abstract-en" {
+      meta.keywords_en_list
+    } else {
+      str(meta.at("keywords_fr", default: "")).split(regex("\\s*,\\s*")).filter(k => k != "")
+    }
+    main-abstract-keywords = (main-abstract-keywords + alias-keywords).fold((), (acc, k) => if k in acc { acc } else { acc + (k,) })
+  }
+  if same-abstract-key != none {
+    let primary-abstract = slots.at("abstract", default: none)
+    let language-abstract = slots.at(same-abstract-key, default: none)
+    if language-abstract not in (none, [], [ ], "") {
+      slots.insert("abstract", if primary-abstract in (none, [], [ ], "") or primary-abstract == language-abstract {
+        language-abstract
+      } else {
+        [#primary-abstract #parbreak() #language-abstract]
+      })
+      slots.insert(same-abstract-key, none)
+    }
+  }
+
   let val(k, default: "") = {
     let x = meta.at(k, default: default)
     if x == none { default } else { x }
@@ -95,7 +120,7 @@
     if has("abstract") {
       heading(level: 1, numbering: none, tr([Résumé], [Abstract]))
       s("abstract")
-      if meta.keywords_list.len() > 0 { block([*#tr([Mots-clés :], [Keywords:])* #meta.keywords_list.join(", ")]) }
+      if main-abstract-keywords.len() > 0 { block([*#tr([Mots-clés :], [Keywords:])* #main-abstract-keywords.join(", ")]) }
     }
     if has("abstract-en") {
       heading(level: 1, numbering: none, [Abstract])

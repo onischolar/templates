@@ -83,7 +83,7 @@
     let n=it.level
     set text(font:sans,size:(15pt,14pt,12pt).at(n - 1,default:12pt),weight:"bold")
     set par(first-line-indent:0pt,spacing:0pt,leading:5pt,justify:false)
-    block(width:100%,sticky:true,above:0pt,below:5pt,inset:(left:if n==1{0pt}else{24pt}),{
+    block(width:100%,sticky:true,above:6pt,below:6pt,inset:(left:if n==1{0pt}else{24pt}),{
       [#metadata(it.location())<gzu-dst>]
       align(if n==1{center}else{left},it)
     })

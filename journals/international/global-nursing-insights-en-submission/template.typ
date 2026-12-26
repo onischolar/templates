@@ -6,8 +6,8 @@
   let s(k)=slots.at(k,default:none)
   let ok(x)=x not in (none,"",[],[ ])
   let output=g("output")
-  let cover=not meta.is_blind and output!="manuscript"
-  let paper=output!="title-page" or meta.is_blind
+  let cover=not meta.is_blind and output not in ("manuscript","supplement")
+  let paper=(output!="title-page" or meta.is_blind) and output!="supplement"
   let people=if cover{meta.authors}else{()}
   let corr=g("corresponding_author")
   let aff(u)=if ok(u.at("name_en",default:"")){u.name_en}else{u.name}
@@ -47,6 +47,18 @@
     show table.cell:set text(size:8pt)
     show table.cell:set par(first-line-indent:0pt,leading:1.2pt,spacing:1.2pt,justify:false)
     c
+  }
+  if output=="supplement"{
+    set page(paper:"us-letter",margin:70.85pt,numbering:"1",number-align:bottom+center)
+    row(strong([SUPPLEMENTARY MATERIAL]),size:12pt,a:center,below:12pt,keep:true)
+    row(strong(meta.title),size:14pt,a:center,below:12pt,keep:true)
+    if ok(s("appendix")){objects(s("appendix"))}
+    else if ok(s("body")){objects(s("body"))}
+    if ok(s("bibliography")){
+      head([References])
+      render-bib(s("bibliography"),size:9pt,leading:2pt,hanging-indent:36pt,entry-spacing:2pt)
+    }
+    return
   }
   if cover{
     page(paper:"a4",margin:70.85pt,numbering:none,{

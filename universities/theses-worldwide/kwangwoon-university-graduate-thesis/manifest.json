@@ -1,0 +1,201 @@
+{
+  "id": "kwangwoon-university-graduate-thesis",
+  "name": {
+    "zh": "光云大学硕士与博士学位论文",
+    "en": "Kwangwoon University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于光云大学一般大学院韩英文学位论文，自然科学及人文社科分支。OniScholar 社区模板。",
+    "en": "For Kwangwoon University Graduate School Korean and English master’s and doctoral theses in natural sciences and humanities. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "ieee",
+  "reference": {
+    "label": "광운대학교 대학원 학위논문 작성요령, 유의사항 안내 (2023학년도 전기 2023-11-07)",
+    "url": "https://grd.kw.ac.kr/notice/news.php?BoardMode=view&UID=70623"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "description": "Select Korean or English; English may omit the Korean abstract.",
+      "setup": true,
+      "options": [
+        "korean",
+        "english"
+      ],
+      "optionLabels": {
+        "korean": {
+          "zh": "韩文",
+          "en": "Korean"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "korean"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "description": "Select master or doctorate.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科类型",
+        "en": "Discipline"
+      },
+      "description": "Natural sciences use below-figure captions; humanities put chart headings above.",
+      "setup": true,
+      "options": [
+        "science",
+        "humanities"
+      ],
+      "optionLabels": {
+        "science": {
+          "zh": "自然科学",
+          "en": "Natural sciences"
+        },
+        "humanities": {
+          "zh": "人文社科",
+          "en": "Humanities"
+        }
+      },
+      "default": "science"
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年度",
+        "en": "Academic year"
+      },
+      "description": "Enter the relevant academic year, e.g. 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系名",
+        "en": "Department"
+      },
+      "description": "Enter the exact department name in the selected language.",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位学科",
+        "en": "Degree field"
+      },
+      "description": "Enter the academic degree field, e.g. 공학.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the name of the supervisor.",
+      "setup": true
+    },
+    "submit_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Enter the date of submission shown on the title page.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "批准日期",
+        "en": "Approval date"
+      },
+      "description": "Enter the committee approval date.",
+      "setup": true
+    },
+    "heading_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading style"
+      },
+      "description": "Select the official chapter/section/paragraph method or Roman hierarchy.",
+      "setup": false,
+      "options": [
+        "chapter",
+        "roman"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "章节目",
+          "en": "Chapter/section"
+        },
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman numerals"
+        }
+      },
+      "default": "chapter"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if applicable.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee members"
+      },
+      "description": "Enter one approved committee member per line; chair first.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "abstract-ko",
+    "abstract-en",
+    "photos",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ]
+}

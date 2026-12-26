@@ -81,7 +81,7 @@
     section([Conflict of Interest],if meta.is_blind{"conflict-of-interest-blind"}else{"conflict-of-interest"})
     section([Data Availability Statement],if meta.is_blind{"data-availability-blind"}else{"data-availability"})
   }
-  if "appendix" in slots{slots.appendix}
+  if "appendix" in slots and (not support or "supporting-information" not in slots){slots.appendix}
   if slots.bibliography!=none and slots.bibliography!=[]{
     heading[References]
     render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:2pt)

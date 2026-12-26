@@ -1,0 +1,96 @@
+{
+  "id": "roehampton-graduate-thesis",
+  "name": {
+    "zh": "罗汉普顿大学研究学位论文",
+    "en": "University of Roehampton Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于罗汉普顿大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at University of Roehampton. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Research Degrees Handbook 2025–26, Thesis Presentation Guidance and Order of Thesis pp32–33 (latest publicly accessible)",
+    "url": "https://www.roehampton.ac.uk/globalassets/documents/graduate-school/current-students/research-degrees-handbook-2025-26.pdf/"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "ethics",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      },
+      "default": "phd"
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位名称",
+        "en": "Other degree title"
+      },
+      "description": "Enter the official degree name if Other is selected.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, December 2026.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Enter your registered School.",
+      "setup": true
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "既获学位",
+        "en": "Qualifications"
+      },
+      "description": "For example BA, MA. Enter only your actual qualifications.",
+      "setup": false
+    }
+  }
+}

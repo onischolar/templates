@@ -5,8 +5,8 @@
     "en": "Robotics: Science and Systems 2027 Paper"
   },
   "description": {
-    "zh": "适用于 Robotics: Science and Systems（RSS）2027 会议各阶段论文投稿的排版。",
-    "en": "For formatting paper submissions at all stages of Robotics: Science and Systems (RSS) 2027."
+    "zh": "适用于 Robotics: Science and Systems（RSS）2027 会议各阶段论文投稿的排版。 第一阶段附录计入正文页数；第二阶段可单独导出补材。",
+    "en": "For formatting paper submissions at all stages of Robotics: Science and Systems (RSS) 2027. Stage 1 appendices count toward content pages; Stage 2 permits separate supplement files."
   },
   "class": "article",
   "category": "journal",
@@ -27,10 +27,40 @@
     "main_only": {
       "type": "boolean",
       "label": {
-        "zh": "只生成会务主稿，不合并附录",
-        "en": "Main conference file only; omit separate appendix content"
+        "zh": "仅正文（兼容旧稿）",
+        "en": "Main only (legacy)"
       },
-      "default": false
+      "default": false,
+      "description": "Leave off when using Export file. Previously saved Main only settings continue to omit appendix."
+    },
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Stage 2: write in Appendix; enable anonymous review for submission. Stage 1 appendix must fit within the five-page content limit.",
+      "options": [
+        "combined",
+        "main",
+        "supplement"
+      ],
+      "optionLabels": {
+        "combined": {
+          "zh": "正文与附录",
+          "en": "Paper with Appendix"
+        },
+        "main": {
+          "zh": "正文（不含附录）",
+          "en": "Main paper only"
+        },
+        "supplement": {
+          "zh": "第二阶段独立补材",
+          "en": "Separate supplement (Stage 2)"
+        }
+      },
+      "default": "combined",
+      "setup": true
     }
   },
   "slotOrder": [

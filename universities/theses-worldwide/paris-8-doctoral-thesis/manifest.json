@@ -1,0 +1,223 @@
+{
+  "id": "paris-8-doctoral-thesis",
+  "name": {
+    "zh": "巴黎第八大学博士学位论文",
+    "en": "Université Paris 8 Vincennes–Saint-Denis Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于巴黎第八大学博士论文及联合培养博士论文。OniScholar 社区模板。",
+    "en": "Doctoral and cotutelle theses at Université Paris 8 Vincennes–Saint-Denis. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Recommandations pour la rédaction de la thèse (2025, official 2026 publication), and 2025 optional institutional Word style sheet",
+    "url": "https://www.bu.univ-paris8.fr/services/depot-de-vos-travaux/"
+  },
+  "params": {
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "École doctorale"
+      },
+      "description": "Choisir l’école doctorale inscrite au dossier.",
+      "setup": true,
+      "options": [
+        "224",
+        "159",
+        "31",
+        "401"
+      ],
+      "optionLabels": {
+        "224": {
+          "zh": "224",
+          "en": "224 Cognition, Langage, Interaction"
+        },
+        "159": {
+          "zh": "159",
+          "en": "159 Esthétique, Sciences et Technologies des Arts"
+        },
+        "31": {
+          "zh": "31",
+          "en": "31 Pratiques et Théories du Sens"
+        },
+        "401": {
+          "zh": "401",
+          "en": "401 Sciences Sociales"
+        }
+      },
+      "default": "401"
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Intitulé du doctorat conforme à l’inscription Apogée.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Laboratoire"
+      },
+      "description": "Unité de recherche, partenaires institutionnels, un par ligne.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Direction de thèse"
+      },
+      "description": "Prénom NOM du directeur ou de la directrice.",
+      "setup": true
+    },
+    "co_advisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-direction"
+      },
+      "description": "Prénom NOM du codirecteur ou de la codirectrice.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Date de soutenance"
+      },
+      "description": "Par exemple, 11 décembre 2026.",
+      "setup": true
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Composition du jury"
+      },
+      "description": "Une ligne par personne : Prénom NOM | affiliation | rôle.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "合作大学",
+        "en": "Cotutelle"
+      },
+      "description": "Nom de l’établissement partenaire de cotutelle.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Sous-titre"
+      },
+      "description": "Sous-titre officiel si applicable.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "Titre anglais"
+      },
+      "description": "Traduction du titre en anglais.",
+      "setup": false
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文题名",
+        "en": "Titre français"
+      },
+      "description": "Titre français si la thèse est en langue étrangère.",
+      "setup": false
+    },
+    "contents": {
+      "type": "string",
+      "label": {
+        "zh": "目录位置",
+        "en": "Sommaire / table"
+      },
+      "description": "Sommaire en début, table des matières en fin, ou les deux.",
+      "setup": true,
+      "options": [
+        "front",
+        "end",
+        "both"
+      ],
+      "optionLabels": {
+        "front": {
+          "zh": "仅前置目录",
+          "en": "Sommaire"
+        },
+        "end": {
+          "zh": "仅末尾目录",
+          "en": "Table des matières"
+        },
+        "both": {
+          "zh": "双目录",
+          "en": "Les deux"
+        }
+      },
+      "default": "front"
+    },
+    "structure": {
+      "type": "string",
+      "label": {
+        "zh": "章节结构",
+        "en": "Structure"
+      },
+      "description": "Choisir chapitres simples ou parties et chapitres hiérarchisés.",
+      "setup": true,
+      "options": [
+        "chapters",
+        "parts"
+      ],
+      "optionLabels": {
+        "chapters": {
+          "zh": "章节",
+          "en": "Chapitres"
+        },
+        "parts": {
+          "zh": "部和章节",
+          "en": "Parties et chapitres"
+        }
+      },
+      "default": "chapters"
+    },
+    "logo": {
+      "type": "string",
+      "label": {
+        "zh": "校徽说明",
+        "en": "Logos"
+      },
+      "description": "Ajouter les logos autorisés dans cover-logo, partner-logo et footer-logos; garder les proportions.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "partner-logo",
+    "footer-logos",
+    "abstract",
+    "abstract-en",
+    "extended-abstract",
+    "acknowledgements",
+    "abbreviations",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "appendix"
+  ]
+}

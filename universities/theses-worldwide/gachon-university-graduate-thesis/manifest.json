@@ -1,0 +1,267 @@
+{
+  "id": "gachon-university-graduate-thesis",
+  "name": {
+    "zh": "嘉泉大学硕博士学位论文",
+    "en": "Gachon University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于嘉泉大学一般大学院韩文或英文学位论文，含理工及人文社会编号。OniScholar 社区模板。",
+    "en": "For Korean and English master’s theses and doctoral dissertations at Gachon University, with science and humanities heading styles. A community template by OniScholar."
+  },
+  "lang": "ko-KR",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Graduate School: 학위논문 작성지침/양식 (Korean and English guides, current 2026)",
+    "url": "https://www.gachon.ac.kr/korean/3089/subview.do"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Language"
+      },
+      "description": "Choose the official Korean (190×260 mm) or English (182×257 mm) layout.",
+      "setup": true,
+      "options": [
+        "korean",
+        "english"
+      ],
+      "optionLabels": {
+        "korean": {
+          "zh": "韩文",
+          "en": "Korean"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "korean"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "description": "Master’s or doctoral thesis.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科类型",
+        "en": "Discipline"
+      },
+      "description": "Science numbering or humanities numbering; English follows decimal headings.",
+      "setup": true,
+      "options": [
+        "science",
+        "humanities"
+      ],
+      "optionLabels": {
+        "science": {
+          "zh": "理工自然",
+          "en": "Science"
+        },
+        "humanities": {
+          "zh": "人文社会艺术",
+          "en": "Humanities"
+        }
+      },
+      "default": "science"
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "装订模式",
+        "en": "Edition"
+      },
+      "description": "Digital manuscript or printed binding with flyleaf and final blank leaf.",
+      "setup": true,
+      "options": [
+        "digital",
+        "bound"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子版",
+          "en": "Electronic"
+        },
+        "bound": {
+          "zh": "印刷装订",
+          "en": "Bound print"
+        }
+      },
+      "default": "digital"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Standard: Korean 180%, English 1.5; double: 200%.",
+      "setup": true,
+      "options": [
+        "standard",
+        "double"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "标准",
+          "en": "Standard"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "standard"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "韩文院系",
+        "en": "Department in Korean"
+      },
+      "description": "Enter the official Korean department name.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文院系",
+        "en": "Department in English"
+      },
+      "description": "Enter the official English department name.",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "韩文学位领域",
+        "en": "Degree field in Korean"
+      },
+      "description": "Examples: 공학, 문학.",
+      "setup": true
+    },
+    "degree_field_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位名",
+        "en": "Degree name in English"
+      },
+      "description": "Enter complete degree name, e.g. Doctor of Philosophy in Engineering.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Degree month"
+      },
+      "description": "YYYY-MM, February or August, e.g. 2027-02.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "韩文专业",
+        "en": "Major in Korean"
+      },
+      "description": "Enter Korean major if applicable.",
+      "setup": false
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "Major in English"
+      },
+      "description": "Enter English major if applicable.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Use the name in the selected manuscript language.",
+      "setup": false
+    },
+    "translated_name": {
+      "type": "string",
+      "label": {
+        "zh": "姓名译名",
+        "en": "Translated name"
+      },
+      "description": "Enter the author name in the other language.",
+      "setup": false
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Title in Korean"
+      },
+      "description": "For English manuscripts, enter the Korean abstract title.",
+      "setup": false
+    },
+    "keywords_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文关键词",
+        "en": "Korean keywords"
+      },
+      "description": "For English manuscripts, enter 7–8 Korean keywords.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Optional subtitle.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Committee members"
+      },
+      "description": "One name per line, chair first; 3 masters or 5 doctoral members.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements",
+    "abstract-ko",
+    "abstract-en"
+  ]
+}

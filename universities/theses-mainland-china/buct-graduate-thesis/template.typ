@@ -80,7 +80,7 @@
     let l=it.level
     set text(font:latin-serif.slice(0, -2) + zh-sans,weight:"bold",size:(16pt,14pt,12pt,12pt).at(l - 1,default:12pt))
     set par(first-line-indent:0pt,leading:4pt,spacing:0pt,justify:false)
-    align(if l==1{center}else{left},block(above:3pt,below:if l==1{40pt}else{20pt},sticky:true,it))
+    align(if l==1{center}else{left},block(above:if l==1{3pt}else if l==2{24pt}else{12pt},below:if l==1{40pt}else{6pt},sticky:true,it))
   }
   let mark(t)=heading(t,numbering:none,outlined:false)
   let kw(t,k,sep,english:false)=if k.len()>0{

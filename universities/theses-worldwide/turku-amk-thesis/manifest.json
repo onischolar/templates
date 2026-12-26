@@ -1,0 +1,176 @@
+{
+  "id": "turku-amk-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "图尔库应用科学大学本科及硕士学位论文",
+    "en": "Turku University of Applied Sciences Bachelor and Master Thesis"
+  },
+  "description": {
+    "zh": "适用于图尔库应用科学大学本科及硕士学位论文（芬兰语与英语）。OniScholar 社区模板。",
+    "en": "For Turku University of Applied Sciences bachelor and master theses in Finnish and English. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Turku UAS 2025 degree regulations, 2026 thesis course instructions and three 2026 institution repository thesis originals",
+    "url": "https://www.turkuamk.fi/en/education/for-students/"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose English or the local language for headings and fixed labels.",
+      "setup": true,
+      "options": [
+        "en",
+        "fi"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "fi": {
+          "zh": "芬兰语",
+          "en": "Finnish"
+        }
+      },
+      "default": "en"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "Choose bachelor or master thesis.",
+      "setup": true,
+      "options": [
+        "bachelor",
+        "master"
+      ],
+      "optionLabels": {
+        "bachelor": {
+          "zh": "本科",
+          "en": "Bachelor"
+        },
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        }
+      },
+      "default": "bachelor"
+    },
+    "programme": {
+      "type": "string",
+      "label": {
+        "zh": "专业名称",
+        "en": "Degree programme"
+      },
+      "description": "Enter the official degree programme.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter completion year.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    },
+    "page_count": {
+      "type": "string",
+      "label": {
+        "zh": "页数",
+        "en": "Number of pages"
+      },
+      "description": "Enter the total number of pages shown on the abstract.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English title if the manuscript is in the local language.",
+      "setup": false
+    },
+    "title_local": {
+      "type": "string",
+      "label": {
+        "zh": "本地语题名",
+        "en": "Local-language title"
+      },
+      "description": "Enter the translated title for the second abstract.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter comma-separated keywords for the English abstract.",
+      "setup": false
+    },
+    "keywords_local": {
+      "type": "string",
+      "label": {
+        "zh": "本地语关键词",
+        "en": "Local-language keywords"
+      },
+      "description": "Enter comma-separated keywords for the local-language abstract.",
+      "setup": false
+    },
+    "justify": {
+      "type": "string",
+      "label": {
+        "zh": "对齐方式",
+        "en": "Paragraph alignment"
+      },
+      "description": "Choose left or justified according to the programme.",
+      "setup": false,
+      "options": [
+        "left",
+        "justify"
+      ],
+      "optionLabels": {
+        "left": {
+          "zh": "左对齐",
+          "en": "Left"
+        },
+        "justify": {
+          "zh": "两端对齐",
+          "en": "Justified"
+        }
+      },
+      "default": "left"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-fi",
+    "abstract-en",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

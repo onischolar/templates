@@ -1,0 +1,148 @@
+{
+  "id": "notre-dame-australia-hdr-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "澳大利亚圣母大学研究型学位论文",
+    "en": "The University of Notre Dame Australia HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于澳大利亚圣母大学研究型硕士及博士论文、研究成果发表式论文。OniScholar 社区模板。",
+    "en": "For research master’s and doctoral theses, including theses by publication, at The University of Notre Dame Australia. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Guideline: Presentation and Submission of Research Theses v3, effective 1 December 2024, §§3.3, 4.5, Attachments 1–2",
+    "url": "https://www.notredame.edu.au/__data/assets/pdf_file/0009/2007/GUIDELINE-Presentation-and-Submission-of-Research-Theses.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Enter the full research degree name.",
+      "setup": true
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Enter school name, including School of where appropriate.",
+      "setup": true
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校区",
+        "en": "Campus"
+      },
+      "description": "Enter the campus name.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Submission month and year"
+      },
+      "description": "Enter month and year of submission.",
+      "setup": true
+    },
+    "form": {
+      "type": "string",
+      "label": {
+        "zh": "完成方式",
+        "en": "Fulfilment"
+      },
+      "description": "Choose partial for a degree that includes coursework, exhibition or performance.",
+      "setup": true,
+      "options": [
+        "full",
+        "partial"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "全部",
+          "en": "Full fulfilment"
+        },
+        "partial": {
+          "zh": "部分",
+          "en": "Partial fulfilment"
+        }
+      },
+      "default": "full"
+    },
+    "binding": {
+      "type": "string",
+      "label": {
+        "zh": "纸面版本",
+        "en": "Page layout"
+      },
+      "description": "Use the examination margins or the final hard-copy spine margin.",
+      "setup": true,
+      "options": [
+        "exam",
+        "hardcopy"
+      ],
+      "optionLabels": {
+        "exam": {
+          "zh": "电子送审",
+          "en": "Examination"
+        },
+        "hardcopy": {
+          "zh": "实体装订",
+          "en": "Hard copy"
+        }
+      },
+      "default": "exam"
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Select Times New Roman or Arial for the entire document.",
+      "setup": true,
+      "options": [
+        "tnr",
+        "arial"
+      ],
+      "optionLabels": {
+        "tnr": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      },
+      "default": "tnr"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "coauthor_statements"
+  ],
+  "requires": "0.18.4"
+}

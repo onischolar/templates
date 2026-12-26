@@ -1,0 +1,147 @@
+{
+  "id": "california-state-university-stanislaus-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "加州州立大学斯坦尼斯劳斯分校学位论文与项目",
+    "en": "Stanislaus State Thesis, Project and Dissertation"
+  },
+  "description": {
+    "zh": "适用于加州州立大学斯坦尼斯劳斯分校硕士论文、研究项目及博士学位论文，可分别导出官方要求的前置页与正文部分。OniScholar 社区模板。",
+    "en": "For Stanislaus State graduate theses, projects and dissertations, with separate front-matter and main-text exports. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Stanislaus State Master’s Thesis/Project Doctoral Dissertation Preparation Guidelines, 2023–24; current university submission instructions (Template A and Template B)",
+    "url": "https://www.csustan.edu/sites/default/files/2023-09/guidelines.thesis.dissertation_2324_0.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Choose A for front matter, B for contents/abstract/chapters/references/appendices. Export both PDFs separately for submission.",
+      "setup": true,
+      "options": [
+        "complete",
+        "front",
+        "body"
+      ],
+      "optionLabels": {
+        "complete": {
+          "zh": "完整稿预览",
+          "en": "Complete draft"
+        },
+        "front": {
+          "zh": "A 前置页（单独交）",
+          "en": "Template A — Front matter"
+        },
+        "body": {
+          "zh": "B 正文及附录（单独交）",
+          "en": "Template B — Main text and appendices"
+        }
+      },
+      "default": "complete"
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "project",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "project": {
+          "zh": "研究项目",
+          "en": "Project"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science in Biology.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation month/year"
+      },
+      "description": "Example: May 2027. Do not use a comma.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员及职称",
+        "en": "Committee members"
+      },
+      "description": "One block per member: name and official rank/discipline, separated by blank lines."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Example: 2027; blank omits optional copyright."
+    },
+    "front_pages": {
+      "type": "string",
+      "label": {
+        "zh": "前置页页数",
+        "en": "Template A page count"
+      },
+      "description": "When exporting Part B, enter the actual number of pages in Part A if different from the default count."
+    },
+    "acknowledgements_page": {
+      "type": "string",
+      "label": {
+        "zh": "致谢页码",
+        "en": "Acknowledgments page"
+      },
+      "description": "If dedication spans pages, enter the actual numeric page in Template A for Template B table of contents."
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

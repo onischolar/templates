@@ -102,7 +102,7 @@
   show heading: hd => context {
     let lv=hd.level
     if lv==1 { centered([#prefix(hd)#hd.body],a:0pt,b:11pt) }
-    else { block(width:100%,above:0pt,below:6pt,sticky:true,{
+    else { block(width:100%,above:if lv>=4{14pt}else{rate},below:if lv>=4{14.5pt}else{6pt},sticky:true,{
       set par(justify:false,first-line-indent:0pt,leading:5pt,spacing:5pt)
       text(font:zh-sans,weight:"bold",size:(15pt,14pt,12pt).at(lv - 2,default:12pt))[#prefix(hd)#hd.body]
     })}

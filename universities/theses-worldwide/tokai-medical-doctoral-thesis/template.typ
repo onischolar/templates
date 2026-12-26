@@ -2,6 +2,19 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:),slots: (:)) = {
+  if meta.at("lang_code", default: "ja") == "en" {
+    let primary-abstract = slots.at("abstract", default: none)
+    let english-abstract = slots.at("abstract-en", default: none)
+    if english-abstract not in (none, [], [ ], "") {
+      slots.insert("abstract", if primary-abstract in (none, [], [ ], "") or primary-abstract == english-abstract {
+        english-abstract
+      } else {
+        [#primary-abstract #parbreak() #english-abstract]
+      })
+      slots.insert("abstract-en", none)
+    }
+  }
+
   show: oni-academic-defaults
   let g(k,default:"")=meta.at(k,default:default)
   let s(k)=slots.at(k,default:none)
@@ -75,7 +88,7 @@
   }
   if has("abstract-en") {
     h([Summary])
-    oni-passage("en",s("abstract-en"))
+    text(font: latin-serif, lang: "en", s("abstract-en"))
   }
   s("body")
   if named and has("acknowledgements") {

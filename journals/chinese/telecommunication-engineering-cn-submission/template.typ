@@ -92,7 +92,12 @@
     [#if valid(g("corresponding")) {text(font:kai,[通信作者：#g("corresponding")])}
     #if valid(g("corresponding_email")) {[ Email: #link("mailto:"+g("corresponding_email"),g("corresponding_email"))]}]
   }else{[]}
+  let supplement=g("document_type")=="supplement"
   let idnotes=if blind {()}else{(dates,support,contact).filter(valid)}
+  if supplement {
+    center-line([论文附加说明],16pt,cn,weight:"bold",below:gap)
+    center-line(title,14pt,cn,weight:"bold",below:gap)
+  }else{
   if not blind and valid(g("doi")) {
     v(8pt)
     block(above:0pt,below:6pt,[#set par(first-line-indent:0pt);#strong([DOI:]) #g("doi")])
@@ -124,6 +129,7 @@
   field([Abstract: ],s("abstract-en"),en,"en")
   let kwe=meta.at("keywords_en_list",default:())
   if kwe.len()>0 {field([Key Words: ],kwe.join("; "),en,"en")}
+  }
   set heading(numbering:(..ns)=>ns.pos().map(str).join("."))
   show heading:it=>context {
     let nums=counter(heading).at(it.location())
@@ -180,7 +186,9 @@
   show table:set text(font:cn,size:note,top-edge:note)
   show table:set par(first-line-indent:0pt,leading:line - note,spacing:line - note,justify:false)
   counter(footnote).update(0)
-  s("body")
+  if supplement{
+    if valid(s("appendix")){s("appendix")}else{s("body")}
+  }else{s("body")}
   let refs=slots.at("bib_entries",default:())
   if refs.len()>0 or (slots.at("bibliography",default:none) not in (none,[],[ ])) {
     block(sticky:true,above:7.8pt,below:gap,text(font:black,size:point,weight:"bold",[参考文献：]))
@@ -189,7 +197,7 @@
     {set par(first-line-indent:0pt,hanging-indent:2em,leading:line - note,spacing:line - note); slots.at("bib_manual",default:none)}
     if refs.len()>0 {oni-bib-default(mode:"hanging",entries:refs,leading:line - note,entry-spacing:line - note)}
   }
-  if not blind {
+  if not blind and not supplement {
     let notes=rows(g("author_bios")).filter(x=>x.len()==2)
     let bios=people.map(a=>{
       let n=person(a,"name")

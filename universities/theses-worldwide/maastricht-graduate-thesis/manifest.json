@@ -1,0 +1,140 @@
+{
+  "id": "maastricht-graduate-thesis",
+  "name": {
+    "zh": "马斯特里赫特大学博士学位论文",
+    "en": "Maastricht University Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于马斯特里赫特大学博士学位论文。OniScholar 社区模板。",
+    "en": "Doctoral theses at Maastricht University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "UM Doctoral Regulations 2023, Article 20 and Annex 4; Model Letter 7, title page and reverse (2024), current university regulations page",
+    "url": "https://www.maastrichtuniversity.nl/file/um240036model-letter-7pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "summary-en",
+    "summary-nl",
+    "impact",
+    "vita"
+  ],
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Enter subtitle if applicable.",
+      "setup": false
+    },
+    "rector": {
+      "type": "string",
+      "label": {
+        "zh": "校长",
+        "en": "Rector magnificus"
+      },
+      "description": "Use the name on the approved title page.",
+      "setup": true,
+      "default": "Prof. dr. Pamela Habibović"
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "For example, Friday 11 December 2026.",
+      "setup": true
+    },
+    "defense_time": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间",
+        "en": "Defence time"
+      },
+      "description": "For example, 14:00 hours.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor(s)"
+      },
+      "description": "Enter title, complete name and affiliation, one per line.",
+      "setup": true
+    },
+    "co_supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor(s)"
+      },
+      "description": "Enter title, complete name and affiliation, one per line.",
+      "setup": false
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "委员会主席",
+        "en": "Assessment chair"
+      },
+      "description": "Enter title, full name, affiliation.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter title, full name and affiliation, sorted by surname.",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助单位",
+        "en": "Funding organizations"
+      },
+      "description": "List supporting organizations.",
+      "setup": false
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "description": "Choose Dutch or English for body headings and labels.",
+      "setup": true,
+      "options": [
+        "en",
+        "nl"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        },
+        "nl": {
+          "zh": "荷兰语",
+          "en": "Dutch"
+        }
+      },
+      "default": "en"
+    }
+  }
+}

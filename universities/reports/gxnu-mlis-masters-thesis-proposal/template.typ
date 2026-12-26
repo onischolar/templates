@@ -16,7 +16,7 @@
   set text(font:serif,lang:"zh",size:bs,top-edge:1em,bottom-edge:0pt,overhang:false)
   set par(leading:pitch - bs,spacing:pitch - bs,first-line-indent:(amount:2em,all:true),justify:false)
   set heading(numbering:none)
-  show heading: h=>block(above:if h.level==1{pitch/2}else{0pt},below:pitch - bs,sticky:true,inset:(left:2em),text(font:if h.level>=5{serif}else{hei},size:bs,weight:if h.level==4{"regular"}else{"bold"},h.body))
+  show heading: h=>block(above:if h.level==1{pitch/2}else{pitch - bs},below:pitch - bs,sticky:true,inset:(left:2em),text(font:if h.level>=5{serif}else{hei},size:bs,weight:if h.level==4{"regular"}else{"bold"},h.body))
   show figure.where(kind:table):set figure.caption(position:top)
   show figure.where(kind:table):set block(breakable:true)
   show figure.where(kind:image):it=>context {

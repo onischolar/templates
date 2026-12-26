@@ -1,0 +1,138 @@
+{
+  "id": "karlstad-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "卡尔斯塔德大学 KUS 博士及研究报告",
+    "en": "Karlstad University Studies Dissertation and Research Report"
+  },
+  "description": {
+    "zh": "适用于 Karlstad University Studies 系列博士论文、副博士论文与研究报告作者稿。OniScholar 社区模板。",
+    "en": "Manuscripts for doctoral and licentiate theses and research reports in the Karlstad University Studies series. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "KUS official formatting recommendations, Word 2010 and 2026-09-28 printing checklist",
+    "url": "https://www.kau.se/en/library/researchers/publish/publish-karlstad-university/publish-reports-dissertations-and"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Select the language for fixed labels.",
+      "setup": true,
+      "options": [
+        "en",
+        "sv"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "sv": {
+          "zh": "瑞典语",
+          "en": "Swedish"
+        }
+      },
+      "default": "en"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "出版类型",
+        "en": "Publication type"
+      },
+      "description": "The common Karlstad University Studies manuscript layout is used for theses and reports.",
+      "setup": true,
+      "options": [
+        "doctoral",
+        "licentiate",
+        "report"
+      ],
+      "optionLabels": {
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral dissertation"
+        },
+        "licentiate": {
+          "zh": "副博士",
+          "en": "Licentiate thesis"
+        },
+        "report": {
+          "zh": "研究报告",
+          "en": "Research report"
+        }
+      },
+      "default": "doctoral"
+    },
+    "faculty": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Faculty or department"
+      },
+      "description": "Enter the official faculty or department.",
+      "setup": true
+    },
+    "series": {
+      "type": "string",
+      "label": {
+        "zh": "丛书编号",
+        "en": "Series number"
+      },
+      "description": "Enter the publication series number, if assigned.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Enter the publication year.",
+      "setup": true
+    },
+    "title_local": {
+      "type": "string",
+      "label": {
+        "zh": "本地语题名",
+        "en": "Local-language title"
+      },
+      "description": "Enter the translated title for the second abstract.",
+      "setup": false
+    },
+    "keywords_local": {
+      "type": "string",
+      "label": {
+        "zh": "本地语关键词",
+        "en": "Local-language keywords"
+      },
+      "description": "Enter comma-separated keywords for the local-language abstract.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "article-title-pages"
+  ],
+  "requires": "0.18.4"
+}

@@ -1,0 +1,185 @@
+{
+  "id": "sookmyung-womens-university-graduate-thesis",
+  "name": {
+    "zh": "淑明女子大学硕博士学位论文",
+    "en": "Sookmyung Women's University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于淑明女子大学研究生院韩文和英文学位论文。OniScholar 社区模板。",
+    "en": "For Korean and English master's theses and doctoral dissertations at Sookmyung Women's University. A community template by OniScholar."
+  },
+  "lang": "ko-KR",
+  "category": "thesis",
+  "class": "thesis",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "숙명여자대학교 대학원 학위논문작성법 및 부록 (2026.7 수정)",
+    "url": "https://gss.sookmyung.ac.kr/gss/life/forms.do?articleNo=27801&attachNo=119220&mode=download"
+  },
+  "params": {
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "description": "Choose Korean or English. Korean abstract precedes the body; English abstract follows appendices.",
+      "setup": true,
+      "options": [
+        "korean",
+        "english"
+      ],
+      "optionLabels": {
+        "korean": {
+          "zh": "韩文",
+          "en": "Korean"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "korean"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master or doctorate.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位领域",
+        "en": "Degree field"
+      },
+      "description": "Enter your official degree field, e.g. 경제학 or Economics.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系专业",
+        "en": "Department/major"
+      },
+      "description": "Enter department and major in Korean.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文院系专业",
+        "en": "Department/major in English"
+      },
+      "description": "Enter department and major in English.",
+      "setup": true
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名译名",
+        "en": "Translated name"
+      },
+      "description": "Enter the applicant name in the other language.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the name in Korean.",
+      "setup": true
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "Supervisor in English"
+      },
+      "description": "Enter the supervisor name in English.",
+      "setup": true
+    },
+    "approval_month": {
+      "type": "string",
+      "label": {
+        "zh": "送审年月",
+        "en": "Approval month"
+      },
+      "description": "YYYY-MM (e.g. 2026-12 for February 2027 graduation). Signature copy is separate.",
+      "setup": true
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean title"
+      },
+      "description": "For an English manuscript, enter the Korean title.",
+      "setup": false
+    },
+    "keywords_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文关键词",
+        "en": "Korean keywords"
+      },
+      "description": "For an English manuscript, enter 5–8 Korean keywords.",
+      "setup": false
+    },
+    "numbering": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Choose Roman hierarchy or named chapters/sections.",
+      "setup": true,
+      "options": [
+        "roman",
+        "chapter"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "罗马数字",
+          "en": "Roman numerals"
+        },
+        "chapter": {
+          "zh": "章节目",
+          "en": "Chapter/section/clause"
+        }
+      },
+      "default": "roman"
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract-ko",
+    "abstract",
+    "abstract-en",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ]
+}

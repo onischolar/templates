@@ -1,0 +1,181 @@
+{
+  "id": "chaoyang-university-of-technology-graduate-thesis",
+  "name": {
+    "zh": "朝陽科技大學博碩士學位論文",
+    "en": "Chaoyang University of Technology Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於朝陽科技大學博碩士學位論文紙本與電子版。OniScholar 社群範本",
+    "en": "For master’s theses and doctoral dissertations at Chaoyang University of Technology, print and electronic editions. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "朝陽科技大學博碩士學位論文格式規範（民國115年10月）",
+    "url": "https://acad.cyut.edu.tw/var/file/2/1002/img/749/396099777.pdf"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "本文語言",
+        "en": "Language"
+      },
+      "description": "選擇中文或英文；兩種均保留中英文書名頁。",
+      "setup": true,
+      "options": [
+        "chinese",
+        "english"
+      ],
+      "optionLabels": {
+        "chinese": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "chinese"
+    },
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "選擇碩士論文或博士論文。",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        }
+      },
+      "default": "master"
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "輸出版本",
+        "en": "Edition"
+      },
+      "description": "紙本無浮水印；電子版填浮水印區。授權書、中英審定書簽名後放在相應區域。",
+      "setup": true,
+      "options": [
+        "paper",
+        "electronic"
+      ],
+      "optionLabels": {
+        "paper": {
+          "zh": "紙本論文",
+          "en": "Printed thesis"
+        },
+        "electronic": {
+          "zh": "電子論文",
+          "en": "Electronic thesis"
+        }
+      },
+      "default": "paper"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "填寫中文系所全稱，如資訊管理系。",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系所",
+        "en": "Department in English"
+      },
+      "description": "例如 Department of Information Management。",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "填寫中文姓名及學位，如王明博士。",
+      "setup": true
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文名",
+        "en": "Advisor in English"
+      },
+      "description": "如 Ming Wang。",
+      "setup": true
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "研究生譯名",
+        "en": "Author name translation"
+      },
+      "description": "填寫研究生另一語言姓名。",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "提送年月",
+        "en": "Submission date"
+      },
+      "description": "西元年月如2027-02；自動產生民國及英文日期。",
+      "setup": true
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "英文撰寫之論文，填中文題名。",
+      "setup": false
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿件請填中文關鍵詞，以頓號分隔。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "watermark",
+    "authorization",
+    "approval",
+    "approval-en",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "cv"
+  ],
+  "requires": "0.18.4"
+}

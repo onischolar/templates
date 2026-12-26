@@ -1,0 +1,172 @@
+{
+  "id": "gloucestershire-graduate-thesis",
+  "name": {
+    "zh": "格洛斯特郡大学研究学位论文",
+    "en": "University of Gloucestershire Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于格洛斯特郡大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at University of Gloucestershire. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Academic Regulations for Research Degree Provision 2026–27, §12.10 and Appendix One/Two specimens",
+    "url": "https://www.glos.ac.uk/information/knowledge-base/academic-regulations-for-research-degree-provision-2026-27/"
+  },
+  "slotOrder": [
+    "abstract",
+    "declaration",
+    "signature",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "mres",
+        "msc",
+        "ma",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "mres": {
+          "zh": "研究硕士",
+          "en": "Master of Research"
+        },
+        "msc": {
+          "zh": "研究型理学硕士",
+          "en": "Master of Science by Research"
+        },
+        "ma": {
+          "zh": "研究型文学硕士",
+          "en": "Master of Arts by Research"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      },
+      "default": "phd"
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位名称",
+        "en": "Other degree title"
+      },
+      "description": "Enter the official degree name if Other is selected.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, December 2026.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Enter your registered School.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double spacing.",
+      "setup": true,
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "one-half"
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作单位",
+        "en": "Collaborating establishment"
+      },
+      "description": "Official collaborating institution name if applicable.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Enter approved subtitle if applicable.",
+      "setup": false
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "分卷",
+        "en": "Volume"
+      },
+      "description": "For example, Volume I.",
+      "setup": false
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the word count excluding appendices, tables, diagrams, bibliography and references.",
+      "setup": true
+    },
+    "signature_date": {
+      "type": "string",
+      "label": {
+        "zh": "签字日期",
+        "en": "Signature date"
+      },
+      "description": "Enter actual declaration signature date.",
+      "setup": false
+    }
+  }
+}

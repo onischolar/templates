@@ -1,0 +1,152 @@
+{
+  "id": "radford-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "拉德福德大学硕博学位论文",
+    "en": "Radford University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于拉德福德大学硕士及博士学位论文，可单独导出标题签字页。OniScholar 社区模板。",
+    "en": "For Radford University master’s theses and doctoral dissertations, with separately exportable signature title page. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Radford University Thesis & Dissertation Preparation Manual, revised October 2024",
+    "url": "https://www.radford.edu/graduate-affairs/_documents/these-dissertation-prep-manual.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Select master’s thesis or doctoral dissertation.",
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis",
+      "setup": true
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出范围",
+        "en": "Export part"
+      },
+      "description": "Use separate title page for signatures; manuscript includes the unsigned title page.",
+      "options": [
+        "manuscript",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "完整稿件",
+          "en": "Full manuscript"
+        },
+        "title": {
+          "zh": "签字用标题页",
+          "en": "Title page for signatures"
+        }
+      },
+      "default": "manuscript",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science or Doctor of Philosophy.",
+      "setup": true
+    },
+    "degree_abbreviation": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Example: M.A. or Ph.D.",
+      "setup": false
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "研究生专业",
+        "en": "Graduate program"
+      },
+      "description": "Example: Biological Sciences.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "完成年月",
+        "en": "Acceptance month and year"
+      },
+      "description": "Use month and year final draft accepted.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Actual adviser name.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee"
+      },
+      "description": "Names for signature lines, adviser first, one per line.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional. Leave blank to omit.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "torrens-hdr-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "托伦斯大学研究型学位论文",
+    "en": "Torrens University Australia HDR Thesis"
+  },
+  "description": {
+    "zh": "适用于澳大利亚托伦斯大学研究型硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For higher degree by research master’s and doctoral theses at Torrens University Australia. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Torrens University Library Thesis Submission Formatting (current 2026) and 2023 institutional repository dissertation example",
+    "url": "https://library.torrens.edu.au/research/thesissubmission/formatting"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Research degree"
+      },
+      "description": "Enter the full degree title, e.g. Doctor of Philosophy.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "年月",
+        "en": "Submission month and year"
+      },
+      "description": "Enter the month and year of submission.",
+      "setup": true
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the subtitle if relevant.",
+      "setup": false
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Choose one of the preferred typefaces.",
+      "setup": true,
+      "options": [
+        "tnr",
+        "calibri"
+      ],
+      "optionLabels": {
+        "tnr": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        }
+      },
+      "default": "tnr"
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose 1.5 or double line spacing.",
+      "setup": true,
+      "options": [
+        "onehalf",
+        "double"
+      ],
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 line spacing"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double spacing"
+        }
+      },
+      "default": "onehalf"
+    },
+    "font_size": {
+      "type": "string",
+      "label": {
+        "zh": "正文字号",
+        "en": "Body font size"
+      },
+      "description": "Choose 11 pt or 12 pt (the official minimum is 11 pt).",
+      "setup": true,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 磅",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 磅",
+          "en": "12 pt"
+        }
+      },
+      "default": "12"
+    },
+    "hrec": {
+      "type": "string",
+      "label": {
+        "zh": "伦理审批号",
+        "en": "HREC number"
+      },
+      "description": "Enter the approved HREC identifier if applicable.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "access_statement",
+    "ethics_statement",
+    "acknowledgements",
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4"
+}

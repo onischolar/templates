@@ -1,0 +1,261 @@
+{
+  "id": "bretagne-occidentale-doctoral-thesis",
+  "name": {
+    "zh": "西布列塔尼大学博士学位论文",
+    "en": "Université de Bretagne Occidentale Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于西布列塔尼大学各博士学院学位论文及联合培养论文。OniScholar 社区模板。",
+    "en": "Doctoral and cotutelle theses at Université de Bretagne Occidentale. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Collège doctoral Bretagne: V2 Word models, all UBO doctoral schools, and cover instructions current 2026",
+    "url": "https://www.doctorat-bretagne.fr/modeles-de-couverture-de-these"
+  },
+  "params": {
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "École doctorale"
+      },
+      "description": "Choisir l’école doctorale inscrite dans le dossier ADUM.",
+      "setup": true,
+      "options": [
+        "all",
+        "dsp",
+        "edge",
+        "egaal",
+        "elicce",
+        "esc",
+        "mathstic",
+        "s3m",
+        "sml",
+        "spi",
+        "spi-enib",
+        "svs"
+      ],
+      "optionLabels": {
+        "all": {
+          "zh": "ALL",
+          "en": "ALL: Arts, Lettres, Langues"
+        },
+        "dsp": {
+          "zh": "DSP",
+          "en": "DSP: Droit et Science politique - Bretagne"
+        },
+        "edge": {
+          "zh": "EDGE",
+          "en": "EDGE: Sciences économiques et sciences de gestion - Bretagne"
+        },
+        "egaal": {
+          "zh": "EGAAL",
+          "en": "EGAAL: Écologie, Géosciences, Agronomie, Alimentation"
+        },
+        "elicce": {
+          "zh": "ELICCE",
+          "en": "ELICCE: Éducation, Langages, Interactions, Cognition, Clinique, Expertise"
+        },
+        "esc": {
+          "zh": "ESC",
+          "en": "ESC: Espaces, Sociétés, Civilisations"
+        },
+        "mathstic": {
+          "zh": "MATHSTIC",
+          "en": "MATHSTIC: Mathématiques et Sciences et Technologies de l’Information et de la Communication en Bretagne Océane"
+        },
+        "s3m": {
+          "zh": "S3M",
+          "en": "S3M: Sciences de la Matière, des Molécules et Matériaux"
+        },
+        "sml": {
+          "zh": "SML",
+          "en": "SML: Sciences de la Mer et du Littoral"
+        },
+        "spi": {
+          "zh": "SPI",
+          "en": "SPI: Sciences pour l’Ingénieur"
+        },
+        "spi-enib": {
+          "zh": "SPI-ENIB",
+          "en": "SPI-ENIB: Sciences pour l’Ingénieur"
+        },
+        "svs": {
+          "zh": "SVS",
+          "en": "SVS: Sciences de la Vie et de la Santé"
+        }
+      },
+      "default": "all"
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Spécialité"
+      },
+      "description": "Nom officiel de la spécialité figurant dans la liste de l’école doctorale.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Unité de recherche"
+      },
+      "description": "Nom de l’unité de recherche ou du laboratoire.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Date de soutenance"
+      },
+      "description": "Par exemple, le 11 décembre 2026.",
+      "setup": true
+    },
+    "defense_place": {
+      "type": "string",
+      "label": {
+        "zh": "答辩地点",
+        "en": "Lieu de soutenance"
+      },
+      "description": "Lieu officiel où la thèse est présentée.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Direction de thèse"
+      },
+      "description": "Une personne par ligne : Prénom NOM | titre, établissement.",
+      "setup": true
+    },
+    "reporters": {
+      "type": "string",
+      "label": {
+        "zh": "评审人",
+        "en": "Rapporteurs"
+      },
+      "description": "Une personne par ligne : Prénom NOM | titre, établissement.",
+      "setup": true
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Jury"
+      },
+      "description": "Une ligne par personne : rôle | Prénom NOM | titre, établissement.",
+      "setup": true
+    },
+    "guest": {
+      "type": "string",
+      "label": {
+        "zh": "受邀人员",
+        "en": "Invités"
+      },
+      "description": "Une personne par ligne : Prénom NOM | titre, établissement.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Sous-titre"
+      },
+      "description": "Sous-titre officiel, si nécessaire.",
+      "setup": false
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "联合大学",
+        "en": "Cotutelle"
+      },
+      "description": "Nom de l’établissement étranger, si cotutelle internationale.",
+      "setup": false
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "分卷",
+        "en": "Tome"
+      },
+      "description": "Indiquer par exemple Tome 1 : Texte.",
+      "setup": false
+    },
+    "thesis_no": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "N° de thèse"
+      },
+      "description": "Numéro attribué par l’établissement, s’il est fourni.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "Titre en anglais"
+      },
+      "description": "Traduction anglaise exacte du titre.",
+      "setup": false
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法语题名",
+        "en": "Titre en français"
+      },
+      "description": "Titre français si le manuscrit est rédigé dans une autre langue.",
+      "setup": false
+    },
+    "lab_address": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位地址",
+        "en": "Adresse du laboratoire"
+      },
+      "description": "Nom et adresse de l’unité si absents en page de titre.",
+      "setup": false
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "校徽说明",
+        "en": "Logos"
+      },
+      "description": "Ajouter les logos officiels de l’école et de l’université dans cover-logo; texte de remplacement pour le brouillon.",
+      "setup": false
+    },
+    "summary_logo": {
+      "type": "string",
+      "label": {
+        "zh": "摘要页校徽",
+        "en": "Logos du résumé"
+      },
+      "description": "Ajouter les logos officiels dans summary-logo pour la quatrième de couverture.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "summary-logo",
+    "abstract",
+    "abstract-en",
+    "extended-abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "usn-degree-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "东南挪威大学博士学位论文作者稿",
+    "en": "University of South-Eastern Norway PhD Author Manuscript"
+  },
+  "description": {
+    "zh": "适用于东南挪威大学博士论文作者稿（海事运营专业除外），出版封面、扉页和版权页由图书馆提供。OniScholar 社区模板。",
+    "en": "For USN doctoral author manuscripts, excluding Maritime Operations; the library supplies the publication cover, title page and colophon. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "University Library Preparing the manuscript, changes effective 16 October 2026",
+    "url": "https://bibliotek.usn.no/research-support/doctoral-dissertations/preparing-manuscript/"
+  },
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Language"
+      },
+      "description": "Choose English, Norwegian Bokmål or Nynorsk.",
+      "setup": true,
+      "options": [
+        "en",
+        "no",
+        "nn"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "no": {
+          "zh": "书面挪威语",
+          "en": "Bokmål"
+        },
+        "nn": {
+          "zh": "新挪威语",
+          "en": "Nynorsk"
+        }
+      },
+      "default": "en"
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Typeface"
+      },
+      "description": "Select a font recommended by the university library.",
+      "setup": true,
+      "options": [
+        "arial",
+        "calibri",
+        "aptos",
+        "times"
+      ],
+      "optionLabels": {
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        },
+        "aptos": {
+          "zh": "Aptos",
+          "en": "Aptos"
+        },
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        }
+      },
+      "default": "times"
+    },
+    "text_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Body text size"
+      },
+      "description": "Choose 11 or 12 pt.",
+      "setup": true,
+      "options": [
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "11": {
+          "zh": "11 pt",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        }
+      },
+      "default": "12"
+    },
+    "original_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文形式",
+        "en": "Dissertation type"
+      },
+      "description": "The library supplies cover, title page and colophon. Supply published papers as their original separate files.",
+      "setup": true,
+      "options": [
+        "monograph",
+        "compilation"
+      ],
+      "optionLabels": {
+        "monograph": {
+          "zh": "专著型",
+          "en": "Monograph"
+        },
+        "compilation": {
+          "zh": "论文合集型",
+          "en": "Article-based"
+        }
+      },
+      "default": "monograph"
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abstract-no",
+    "abbreviations",
+    "body",
+    "original_publications",
+    "bibliography",
+    "errata",
+    "appendix",
+    "original-articles"
+  ],
+  "requires": "0.18.4"
+}

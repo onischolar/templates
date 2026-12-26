@@ -2,6 +2,21 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta:(:),slots:(:))={
+  // Same-language abstract aliases share one section; keep both distinct texts.
+  let same-abstract-key = if meta.at("lang_code", default: "en") == "sv" or meta.at("thesis_language", default: "") == "sv" { "abstract-sv" } else { "abstract-en" }
+  if same-abstract-key != none {
+    let primary-abstract = slots.at("abstract", default: none)
+    let language-abstract = slots.at(same-abstract-key, default: none)
+    if language-abstract not in (none, [], [ ], "") {
+      slots.insert("abstract", if primary-abstract in (none, [], [ ], "") or primary-abstract == language-abstract {
+        language-abstract
+      } else {
+        [#primary-abstract #parbreak() #language-abstract]
+      })
+      slots.insert(same-abstract-key, none)
+    }
+  }
+
   let s(k)=slots.at(k,default:none)
   let has(k)=s(k) not in (none,[],[ ])
   let val(k)={

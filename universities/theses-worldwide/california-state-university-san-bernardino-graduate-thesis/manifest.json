@@ -1,0 +1,175 @@
+{
+  "id": "california-state-university-san-bernardino-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "加州州立大学圣贝纳迪诺分校学位论文及项目",
+    "en": "CSUSB Thesis, Project and Dissertation"
+  },
+  "description": {
+    "zh": "适用于加州州立大学圣贝纳迪诺分校研究生院一般论文、研究项目及博士学位论文（数学专业除外）。OniScholar 社区模板。",
+    "en": "For CSUSB graduate theses, projects and dissertations (excluding Mathematics). A community template by OniScholar."
+  },
+  "reference": {
+    "label": "CSUSB A Guide to Thesis, Project, and Dissertation Formatting, 2026–2027 (August 6, 2026 update); Manuscript Master Template v8",
+    "url": "https://www.csusb.edu/sites/default/files/upload/file/2026/26-27%20Guidebook%20%28editing%29-8-6-2026-update.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "setup": true,
+      "options": [
+        "thesis",
+        "project",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "project": {
+          "zh": "研究项目",
+          "en": "Project"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Example: Computer Science.",
+      "setup": true
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "研究方向",
+        "en": "Concentration"
+      },
+      "description": "Leave empty when the degree has no concentration."
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee members"
+      },
+      "description": "One member and role per line, e.g. Alex Smith, Committee Chair, Psychology."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Example: 2027.",
+      "setup": true
+    },
+    "toc_depth": {
+      "type": "string",
+      "label": {
+        "zh": "目录层级",
+        "en": "TOC depth"
+      },
+      "description": "Level one denotes chapters; level two denotes first-level subheadings.",
+      "options": [
+        "2",
+        "3",
+        "4"
+      ],
+      "optionLabels": {
+        "2": {
+          "zh": "章和一级小节",
+          "en": "Chapters and first-level headings"
+        },
+        "3": {
+          "zh": "至二级小节",
+          "en": "Through second-level headings"
+        },
+        "4": {
+          "zh": "至三级小节",
+          "en": "Through third-level headings"
+        }
+      },
+      "default": "2"
+    },
+    "bibliography_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference section"
+      },
+      "options": [
+        "references",
+        "bibliography",
+        "works-cited"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "works-cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      },
+      "default": "references"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "dedication",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "copyright_year"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

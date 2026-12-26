@@ -1,0 +1,237 @@
+{
+  "id": "chapman-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "查普曼大学硕博学位论文",
+    "en": "Chapman University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于查普曼大学 MA/MS、MFA 与 PhD 学位论文。OniScholar 社区模板。",
+    "en": "For Chapman University MA/MS and MFA theses and PhD dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Leatherby Libraries Dissertation and Thesis Guidelines, MA/MS, MFA and PhD Checklists (08/18/2025); respective optional Word templates",
+    "url": "https://libguides.chapman.edu/dissertations/initial_steps"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Select degree type. For MFA, choose Chicago or MLA in the citation style settings.",
+      "setup": true,
+      "options": [
+        "masters",
+        "mfa",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "MA/MS 硕士论文",
+          "en": "MA/MS Thesis"
+        },
+        "mfa": {
+          "zh": "MFA 硕士论文",
+          "en": "MFA Thesis"
+        },
+        "doctoral": {
+          "zh": "博士论文",
+          "en": "PhD Dissertation"
+        }
+      },
+      "default": "masters"
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School or college"
+      },
+      "description": "Example: Wilkinson College of Arts, Humanities, and Social Sciences.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Arts in English.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Degree conferral"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩年月",
+        "en": "Defense date"
+      },
+      "description": "Example: April 2027. May differ from conferral date."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee members"
+      },
+      "description": "One name and title per line; label the chair, e.g. Jane Smith, PhD, Chair."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Example: 2027.",
+      "setup": true
+    },
+    "campus": {
+      "type": "string",
+      "label": {
+        "zh": "校区",
+        "en": "Campus"
+      },
+      "description": "MFA always uses Orange, CA.",
+      "setup": true,
+      "options": [
+        "orange",
+        "irvine"
+      ],
+      "optionLabels": {
+        "orange": {
+          "zh": "Orange",
+          "en": "Orange"
+        },
+        "irvine": {
+          "zh": "Irvine",
+          "en": "Irvine"
+        }
+      },
+      "default": "orange"
+    },
+    "roman_case": {
+      "type": "string",
+      "label": {
+        "zh": "前置页码",
+        "en": "Front matter folios"
+      },
+      "description": "MFA always uses lowercase Roman numerals.",
+      "options": [
+        "lower",
+        "upper"
+      ],
+      "optionLabels": {
+        "lower": {
+          "zh": "小写罗马数字",
+          "en": "Lowercase Roman"
+        },
+        "upper": {
+          "zh": "大写罗马数字",
+          "en": "Uppercase Roman"
+        }
+      },
+      "default": "lower"
+    },
+    "mfa_toc": {
+      "type": "boolean",
+      "default": true,
+      "label": {
+        "zh": "MFA 目录",
+        "en": "MFA table of contents"
+      },
+      "description": "MFA only: turn off if your creative thesis does not need a table of contents."
+    },
+    "bibliography_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "MFA uses Works Cited; choose the title for other degree tracks.",
+      "options": [
+        "references",
+        "bibliography",
+        "works-cited"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "works-cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      },
+      "default": "references"
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "封面校徽",
+        "en": "Cover logo"
+      },
+      "description": "Add the official college logo with alt text in Cover logo; mandatory for MFA, optional otherwise.",
+      "options": [
+        "show",
+        "hide"
+      ],
+      "optionLabels": {
+        "show": {
+          "zh": "显示已填校徽",
+          "en": "Show supplied logo"
+        },
+        "hide": {
+          "zh": "不显示（非 MFA）",
+          "en": "Hide (non-MFA)"
+        }
+      },
+      "default": "show"
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "dedication",
+    "acknowledgements",
+    "vita",
+    "publications",
+    "abstract",
+    "abbreviations",
+    "symbols",
+    "body",
+    "appendix",
+    "artist-statement",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "copyright_year",
+      "defense_date"
+    ],
+    "privateSlots": [
+      "cover-logo",
+      "acknowledgements",
+      "vita",
+      "dedication"
+    ]
+  }
+}

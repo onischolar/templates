@@ -148,7 +148,7 @@
     }
     show heading.where(level:2):h=>block(above:15pt,below:7.5pt,sticky:true,text(size:12pt,weight:"bold",[#numbering(h.numbering,..counter(heading).at(h.location())) #titlecase(h.body)]))
     show heading.where(level:3):h=>block(above:15pt,below:7.5pt,sticky:true,text(size:12pt,weight:"bold",[#numbering(h.numbering,..counter(heading).at(h.location())) #titlecase(h.body)]))
-    show heading.where(level:4):h=>block(above:15pt,below:7.5pt,sticky:true,text(size:12pt,weight:"bold",[#numbering(h.numbering,..counter(heading).at(h.location())) #titlecase(h.body)]))
+    show heading.where(level:4).or(heading.where(level:5)).or(heading.where(level:6)).or(heading.where(level:7)).or(heading.where(level:8)).or(heading.where(level:9)):h=>block(above:15pt,below:7.5pt,sticky:true,text(size:12pt,weight:"bold",[#numbering(h.numbering,..counter(heading).at(h.location())) #titlecase(h.body)]))
     s("body")
   }
   if has("bibliography"){

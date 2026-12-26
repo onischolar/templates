@@ -1,0 +1,175 @@
+{
+  "id": "glasgow-caledonian-graduate-thesis",
+  "name": {
+    "zh": "格拉斯哥卡利多尼安大学研究学位论文",
+    "en": "Glasgow Caledonian University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于格拉斯哥卡利多尼安大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at Glasgow Caledonian University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Guidelines for Thesis Preparation, updated November 2024, §§2–4; sample title page p14",
+    "url": "https://www.gcu.ac.uk/__data/assets/pdf_file/0033/277584/Thesis_Prep_Guidelines_Research_Nov24.pdf"
+  },
+  "slotOrder": [
+    "cover-logo",
+    "declaration",
+    "abstract",
+    "preface",
+    "acknowledgements",
+    "abbreviations",
+    "definitions",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      },
+      "default": "phd"
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位名称",
+        "en": "Other degree title"
+      },
+      "description": "Enter the official degree name if Other is selected.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, December 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Official department name.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Official school name.",
+      "setup": true
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "分卷",
+        "en": "Volume"
+      },
+      "description": "If applicable, enter e.g. Volume 1 of 2.",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助机构",
+        "en": "Funding"
+      },
+      "description": "Enter funding institution if applicable.",
+      "setup": false
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作单位",
+        "en": "Collaboration"
+      },
+      "description": "Enter collaborating institutions, if applicable.",
+      "setup": false
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "封面校徽",
+        "en": "Cover logo"
+      },
+      "description": "Add the official logo image in cover-logo; select Draft for text-only draft cover.",
+      "default": "provided",
+      "options": [
+        "provided",
+        "draft"
+      ],
+      "optionLabels": {
+        "provided": {
+          "zh": "使用校徽",
+          "en": "Use supplied logo"
+        },
+        "draft": {
+          "zh": "纯文字草稿",
+          "en": "Text-only draft"
+        }
+      }
+    },
+    "abstract_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "摘要行距",
+        "en": "Abstract spacing"
+      },
+      "description": "Choose single if needed to fit the abstract on one page.",
+      "setup": false,
+      "options": [
+        "one-half",
+        "single"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        }
+      },
+      "default": "one-half"
+    }
+  }
+}

@@ -2,6 +2,34 @@
 #import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
+  // Same-language abstract aliases share one section; keep both distinct texts.
+  let same-abstract-key = if meta.at("lang_code", default: "pt") == "en" { "abstract-en" } else { "abstract-pt" }
+  // Preserve distinct keywords entered alongside the same-language alias.
+  let main-abstract-keywords = meta.at("keywords", default: "")
+  if slots.at(same-abstract-key, default: none) not in (none, [], [ ], "") {
+    let source-keywords = meta.keywords_list
+    let alias-keywords = if same-abstract-key == "abstract-en" {
+      meta.keywords_en_list
+    } else {
+      str(meta.at("keywords_pt", default: "")).split(regex("\\s*;\\s*")).filter(k => k != "")
+    }
+    if alias-keywords.len() > 0 {
+      main-abstract-keywords = (source-keywords + alias-keywords).fold((), (acc, k) => if k in acc { acc } else { acc + (k,) }).join("; ")
+    }
+  }
+  if same-abstract-key != none {
+    let primary-abstract = slots.at("abstract", default: none)
+    let language-abstract = slots.at(same-abstract-key, default: none)
+    if language-abstract not in (none, [], [ ], "") {
+      slots.insert("abstract", if primary-abstract in (none, [], [ ], "") or primary-abstract == language-abstract {
+        language-abstract
+      } else {
+        [#primary-abstract #parbreak() #language-abstract]
+      })
+      slots.insert(same-abstract-key, none)
+    }
+  }
+
   show: oni-academic-defaults
   let g(k,default:"")=meta.at(k,default:default)
   let s(k)=slots.at(k,default:none)
@@ -171,7 +199,7 @@
     }
     next()
   }
-  abstract("abstract",en,meta.at("keywords",default:""))
+  abstract("abstract",en,main-abstract-keywords)
   abstract("abstract-en",true,g("keywords_en"))
   abstract("abstract-pt",false,g("keywords_pt"))
   context if query(heading.where(outlined:true)).len()>0 {

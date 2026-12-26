@@ -5,8 +5,8 @@
     "en": "Journal of Plant Genetic Resources — Chinese Manuscript"
   },
   "description": {
-    "zh": "适用于《植物遗传资源学报》中文研究论文和综述投稿。",
-    "en": "For Chinese-language research articles and reviews submitted to the Journal of Plant Genetic Resources."
+    "zh": "适用于《植物遗传资源学报》中文研究论文和综述投稿。 支持增强出版附加材料，附录通过「导出文件」另存。",
+    "en": "For Chinese-language research articles and reviews submitted to the Journal of Plant Genetic Resources. For enhanced publication, export appendices as separate attachment files."
   },
   "class": "article",
   "category": "journal",
@@ -21,7 +21,8 @@
     "abstract-en",
     "body",
     "acknowledgements",
-    "bibliography"
+    "bibliography",
+    "appendix"
   ],
   "params": {
     "title_en": {
@@ -61,6 +62,30 @@
         "en": "Funding in English"
       },
       "description": "对应英文基金项目类别（编号）；多项用分号隔开"
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "附加材料写在附录，切换独立补充材料另存；附件文件名按实际顺序编号。独立引文编号请另建稿。",
+      "options": [
+        "article",
+        "supplement"
+      ],
+      "optionLabels": {
+        "article": {
+          "zh": "正文（不含附录）",
+          "en": "Article (excludes appendix)"
+        },
+        "supplement": {
+          "zh": "独立附加材料（附录）",
+          "en": "Separate attachment (appendix)"
+        }
+      },
+      "default": "article",
+      "setup": true
     }
   },
   "review": {

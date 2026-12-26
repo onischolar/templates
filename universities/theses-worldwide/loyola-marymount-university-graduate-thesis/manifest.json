@@ -1,0 +1,206 @@
+{
+  "id": "loyola-marymount-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "洛约拉马利蒙特大学学位论文及研究项目",
+    "en": "Loyola Marymount University Graduate Thesis and Research Project"
+  },
+  "description": {
+    "zh": "适用于洛约拉马利蒙特大学硕士、博士学位论文及研究项目的图书馆通用版式。OniScholar 社区模板。",
+    "en": "For Loyola Marymount University graduate theses, dissertations and research projects following the library’s general formatting guidelines. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Hannon Library, Mastering Your Thesis: Formatting, Copyright, and Submission Made Easy; Thesis and Research Project Submission Checklist (March 2025)",
+    "url": "https://libguides.lmu.edu/thesis"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Select the degree or research manuscript type.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "project": {
+          "zh": "研究项目",
+          "en": "Research project"
+        }
+      },
+      "default": "thesis"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Example: Psychology.",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Arts.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Completion date"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会",
+        "en": "Committee members"
+      },
+      "description": "Required for final submission. One name and credentials per line, e.g. Alex Smith, PhD."
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Optional. Example: 2027."
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "许可协议",
+        "en": "Copyright license"
+      },
+      "description": "Optional. Example: CC BY 4.0."
+    },
+    "typeface": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Choose an approved typeface.",
+      "setup": true,
+      "options": [
+        "times",
+        "arial",
+        "calibri"
+      ],
+      "optionLabels": {
+        "times": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "arial": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "calibri": {
+          "zh": "Calibri",
+          "en": "Calibri"
+        }
+      },
+      "default": "times"
+    },
+    "text_size": {
+      "type": "string",
+      "label": {
+        "zh": "字号",
+        "en": "Font size"
+      },
+      "description": "Choose a uniform approved text size in points.",
+      "options": [
+        "10",
+        "11",
+        "12"
+      ],
+      "optionLabels": {
+        "10": {
+          "zh": "10 pt",
+          "en": "10 pt"
+        },
+        "11": {
+          "zh": "11 pt",
+          "en": "11 pt"
+        },
+        "12": {
+          "zh": "12 pt",
+          "en": "12 pt"
+        }
+      },
+      "default": "12"
+    },
+    "bibliography_heading": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "Reference heading"
+      },
+      "description": "Select the heading for your discipline.",
+      "options": [
+        "references",
+        "bibliography",
+        "works-cited"
+      ],
+      "optionLabels": {
+        "references": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "works-cited": {
+          "zh": "引用文献",
+          "en": "Works Cited"
+        }
+      },
+      "default": "references"
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "copyright_year",
+      "license"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "id": "rouen-normandie-doctoral-thesis",
+  "name": {
+    "zh": "鲁昂诺曼底大学博士学位论文",
+    "en": "Université de Rouen Normandie Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于鲁昂诺曼底大学博士学位论文，含完整样稿及SyGAL无封面提交版。OniScholar 社区模板。",
+    "en": "Doctoral theses at Université de Rouen Normandie, with complete preview and cover-free SyGAL deposit modes. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "fr-FR",
+  "citationStyle": "iso690-author-date-fr",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "Normandie Université SyGAL official deposit guide January 2021 and generated-cover example p12; current university library/doctoral workflow",
+    "url": "https://bibliotheques.univ-rouen.fr/accompagnement-des-chercheurs/doctorat/theses-de-doctorat/"
+  },
+  "params": {
+    "export_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出模式",
+        "en": "Mode de sortie"
+      },
+      "description": "SyGAL ajoute la couverture officielle. Choisir Sans couverture pour le dépôt, Aperçu complet pour relire.",
+      "setup": true,
+      "options": [
+        "preview",
+        "deposit"
+      ],
+      "optionLabels": {
+        "preview": {
+          "zh": "完整样稿",
+          "en": "Aperçu complet"
+        },
+        "deposit": {
+          "zh": "SyGAL提交版（无封面）",
+          "en": "Dépôt SyGAL (sans couverture)"
+        }
+      },
+      "default": "preview"
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Spécialité"
+      },
+      "description": "Spécialité de doctorat indiquée dans SyGAL.",
+      "setup": true
+    },
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "École doctorale"
+      },
+      "description": "Nom officiel et numéro de l’école doctorale.",
+      "setup": true
+    },
+    "laboratory": {
+      "type": "string",
+      "label": {
+        "zh": "实验室",
+        "en": "Laboratoire"
+      },
+      "description": "Unité de recherche de rattachement.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Direction de thèse"
+      },
+      "description": "Nom(s) des directeurs ou directrices de thèse.",
+      "setup": true
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Date de soutenance"
+      },
+      "description": "Date de soutenance publique, par exemple 11 décembre 2026.",
+      "setup": true
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会",
+        "en": "Jury"
+      },
+      "description": "Une ligne par personne : Nom prénom | fonction et établissement | rôle.",
+      "setup": true
+    },
+    "partner": {
+      "type": "string",
+      "label": {
+        "zh": "合作大学",
+        "en": "Cotutelle"
+      },
+      "description": "Nom officiel de l’établissement partenaire, si applicable.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Sous-titre"
+      },
+      "description": "Sous-titre approuvé, si applicable.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "Titre anglais"
+      },
+      "description": "Titre anglais obligatoire pour la quatrième de couverture.",
+      "setup": false
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文题名",
+        "en": "Titre français"
+      },
+      "description": "Titre français si manuscrit rédigé dans une autre langue.",
+      "setup": false
+    },
+    "cover_logo": {
+      "type": "string",
+      "label": {
+        "zh": "校徽说明",
+        "en": "Logos"
+      },
+      "description": "Ajouter les logos institutionnels autorisés dans cover-logo et footer-logos; SyGAL génère sa propre couverture au dépôt.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "footer-logos",
+    "abstract",
+    "abstract-en",
+    "extended-abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
+}

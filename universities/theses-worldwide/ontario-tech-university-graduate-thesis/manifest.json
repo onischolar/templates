@@ -1,0 +1,241 @@
+{
+  "id": "ontario-tech-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-CA",
+  "name": {
+    "zh": "安大略理工大学硕博学位论文",
+    "en": "Ontario Tech University Graduate Thesis"
+  },
+  "description": {
+    "zh": "适用于安大略理工大学研究生硕士及博士学位论文的校级通用版式。OniScholar 社区模板。",
+    "en": "For Ontario Tech University master’s and doctoral theses following School of Graduate and Postdoctoral Studies format. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Ontario Tech SGPS Thesis Checklist and Formatting Guidelines, June 3, 2020; official Thesis Template updated October 4, 2021, current 2026 site",
+    "url": "https://shared.ontariotechu.ca/shared/faculty/grad/documents/thesis-checklist-and-formatting-guidelines.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "degree_type": {
+      "type": "string",
+      "label": {
+        "zh": "学位类型",
+        "en": "Degree type"
+      },
+      "description": "The doctoral examination lists university/external examiners, and the master’s lists a thesis examiner.",
+      "setup": true,
+      "options": [
+        "masters",
+        "doctoral"
+      ],
+      "optionLabels": {
+        "masters": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "masters"
+    },
+    "degree_program": {
+      "type": "string",
+      "label": {
+        "zh": "学位及专业",
+        "en": "Degree and program"
+      },
+      "description": "Example: Master of Science in Computer Science.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Official department, school or faculty name.",
+      "setup": true
+    },
+    "approval_month": {
+      "type": "string",
+      "label": {
+        "zh": "批准年月",
+        "en": "Approval month/year"
+      },
+      "description": "Example: May 2027; use the final thesis approval date.",
+      "setup": true
+    },
+    "defence_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Example: April 1, 2027."
+    },
+    "approved": {
+      "type": "string",
+      "label": {
+        "zh": "审批状态",
+        "en": "Approval"
+      },
+      "description": "Use approved only after the examining committee accepts the thesis.",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "optionLabels": {
+        "no": {
+          "zh": "草稿",
+          "en": "Draft"
+        },
+        "yes": {
+          "zh": "已批准",
+          "en": "Approved"
+        }
+      },
+      "default": "no"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "setup": true,
+      "options": [
+        "double",
+        "one-half"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "double"
+    },
+    "references_position": {
+      "type": "string",
+      "label": {
+        "zh": "文献位置",
+        "en": "Reference position"
+      },
+      "description": "Choose the order according to your discipline.",
+      "options": [
+        "before",
+        "after"
+      ],
+      "optionLabels": {
+        "before": {
+          "zh": "附录前",
+          "en": "Before appendices"
+        },
+        "after": {
+          "zh": "附录后",
+          "en": "After appendices"
+        }
+      },
+      "default": "before"
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "答辩主席",
+        "en": "Examining committee chair"
+      },
+      "description": "Enter verified name and affiliation when applicable."
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Research supervisor"
+      },
+      "description": "Enter verified name and affiliation when applicable."
+    },
+    "co_supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "联合导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter verified name and affiliation when applicable."
+    },
+    "member_one": {
+      "type": "string",
+      "label": {
+        "zh": "委员一",
+        "en": "Examining member 1"
+      },
+      "description": "Enter verified name and affiliation when applicable."
+    },
+    "member_two": {
+      "type": "string",
+      "label": {
+        "zh": "委员二",
+        "en": "Examining member 2"
+      },
+      "description": "Enter verified name and affiliation when applicable."
+    },
+    "thesis_examiner": {
+      "type": "string",
+      "label": {
+        "zh": "硕士评审",
+        "en": "Master’s thesis examiner"
+      },
+      "description": "Enter verified name and affiliation when applicable."
+    },
+    "university_examiner": {
+      "type": "string",
+      "label": {
+        "zh": "校内评审",
+        "en": "University examiner"
+      },
+      "description": "Enter verified name and affiliation when applicable."
+    },
+    "external_examiner": {
+      "type": "string",
+      "label": {
+        "zh": "校外评审",
+        "en": "External examiner"
+      },
+      "description": "Enter verified name and affiliation when applicable."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "declaration",
+    "contributions",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary"
+  ],
+  "review": {
+    "privateFields": [
+      "chair",
+      "supervisor",
+      "co_supervisor",
+      "member_one",
+      "member_two",
+      "thesis_examiner",
+      "university_examiner",
+      "external_examiner"
+    ],
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

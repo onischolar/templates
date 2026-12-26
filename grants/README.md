@@ -1,6 +1,6 @@
 # 项目申报与结题 · Grant applications and reports
 
-355 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
+357 templates · [全部分类](../README.zh-CN.md#模板分类) · [All categories](../README.md#template-categories)
 
 | 模板 | Template | 引文样式 Citation style | 依据 Based on |
 |---|---|---|---|
@@ -189,6 +189,8 @@
 | [加拿大 SSHRC 洞见基金科研申请](sshrc-insight-grant-research-proposal) | SSHRC Insight Grants Research Proposal | `american-sociological-association` | [SSHRC Insight Grants October 2026 applicant instructions, updated 11 September 2026; co-applicant instructions 1 June 2026](https://sshrc-crsh.canada.ca/en/funding/opportunities/insight-grants/2026/competition/instructions/applicant.aspx) |
 | [加拿大女性健康基金会科研基金申请正文](cfwh-research-grant-proposal) | Canadian Foundation for Women’s Health Research Grant Proposal | `apa` | [CFWH 2026–2027 General Research Grant and Kitty Carr Grant — Research Proposal Guidelines](https://cfwh.org/grants-and-awards/) |
 | [加拿大营养学研究基金会科研项目完整申请书](cfdr-full-research-grant-proposal-2027) | Canadian Foundation for Dietetic Research Full Research Grant Proposal | `canadian-journal-of-dietetic-practice-and-research` | [2026–2027 CFDR Research Proposal Guidelines](https://cfdr.ca/wp-content/uploads/2026/09/2026-2027-CFDR-ResearchProposalGuidelines-Final.pdf) |
+| [加拿大Mitacs Accelerate科研实习项目研究计划](mitacs-accelerate-research-proposal) | Mitacs Accelerate Research Proposal | `apa` | [Mitacs Accelerate Research Proposal Word forms (April 2026), current ground; September 2026 Application Guidelines](https://www.mitacs.ca/our-programs/accelerate/) |
+| [加拿大NSERC Alliance科研合作基金研究计划](nserc-alliance-grant-research-proposal) | NSERC Alliance Grant Research Proposal | `apa` | [NSERC Alliance grants Form 101; official English/French proposal templates (December 2026); presentation standards (July 2025)](https://nserc-crsng.canada.ca/en/alliance-grants-instructions-completing-application-form-101) |
 | [江苏高校哲学社会科学研究项目课题论证活页](jiangsu-university-philosophy-social-science-project-rationale) | Jiangsu University Philosophy and Social Sciences Project Rationale | `gb-t-7714-2015-numeric` | [江苏省教育厅办公室2026年高校哲学社会科学研究项目申报通知附件4](https://xxgk.seu.edu.cn/_upload/article/files/09/7b/2ba063584021a1b021868496622b/1e69559d-94aa-4f0b-a7d4-ca3825783111.doc) |
 | [江苏理工学院学生教育管理研究课题结题报告书](jsut-student-education-management-research-project-final) | Jiangsu University of Technology Student Education Management Project Final Report | `gb-t-7714-2025-numeric` | [江苏理工学院学生教育管理研究课题结项通知附件1](https://xgc.jsut.edu.cn/2026/1210/c1570a220709/page.htm) |
 | [江苏省社会科学基金年度项目课题论证活页](jiangsu-social-science-fund-annual-project-rationale) | Jiangsu Social Science Fund Annual Project Rationale | `gb-t-7714-2025-numeric` | [江苏省社会科学基金2026年年度项目官方申报公告附件3](https://www.jsxc.gov.cn/zxsk/tzgg/202606/t20260625_93730.shtml) |

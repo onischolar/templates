@@ -1,0 +1,178 @@
+{
+  "id": "tilburg-graduate-thesis",
+  "name": {
+    "zh": "蒂尔堡大学博士学位论文",
+    "en": "Tilburg University Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于蒂尔堡大学博士学位论文。OniScholar 社区模板。",
+    "en": "Doctoral theses at Tilburg University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "PhD Regulations June 2023 Arts.7.3–7.7; March 2026 Information Guide & Doctorate Board Appendix 2–3, §4.3",
+    "url": "https://www.tilburguniversity.edu/education/phd-programs/regulations"
+  },
+  "slotOrder": [
+    "copyright-statement",
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "summary-en",
+    "summary-nl",
+    "citizens-summary-en",
+    "citizens-summary-nl"
+  ],
+  "params": {
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副题名",
+        "en": "Subtitle"
+      },
+      "description": "Approved subtitle, if applicable.",
+      "setup": false
+    },
+    "rector": {
+      "type": "string",
+      "label": {
+        "zh": "校长",
+        "en": "Rector magnificus"
+      },
+      "description": "Enter the name on the approved title page.",
+      "setup": true,
+      "default": "prof. dr. W.B.H.J. van de Donk"
+    },
+    "defense_location": {
+      "type": "string",
+      "label": {
+        "zh": "答辩地点",
+        "en": "Defence location"
+      },
+      "description": "Aula or Ruth Firstzaal, as arranged.",
+      "setup": true,
+      "default": "Aula"
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "For example vrijdag 11 december 2026.",
+      "setup": true
+    },
+    "defense_time": {
+      "type": "string",
+      "label": {
+        "zh": "答辩时间",
+        "en": "Defence time"
+      },
+      "description": "For example 14:00.",
+      "setup": true
+    },
+    "birthplace": {
+      "type": "string",
+      "label": {
+        "zh": "出生地",
+        "en": "Birthplace"
+      },
+      "description": "Town and country if outside the Netherlands.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Promotor(es)"
+      },
+      "description": "Academic title, initials, surname and affiliation.",
+      "setup": true
+    },
+    "co_supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Copromotor(es)"
+      },
+      "description": "Academic title, initials, surname and affiliation.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员会",
+        "en": "Promotiecommissie"
+      },
+      "description": "Names, academic titles and affiliations, one per line.",
+      "setup": false
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助单位",
+        "en": "Supporting organization"
+      },
+      "description": "Enter the supporting organization if applicable.",
+      "setup": false
+    },
+    "isbn": {
+      "type": "string",
+      "label": {
+        "zh": "ISBN",
+        "en": "ISBN"
+      },
+      "description": "Optional assigned ISBN.",
+      "setup": false
+    },
+    "printer": {
+      "type": "string",
+      "label": {
+        "zh": "印刷单位",
+        "en": "Printer"
+      },
+      "description": "Enter the print shop if applicable.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter translation of title if thesis is not written in English.",
+      "setup": false
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "description": "Choose Dutch or English for body headings and labels.",
+      "setup": true,
+      "options": [
+        "en",
+        "nl"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英文",
+          "en": "English"
+        },
+        "nl": {
+          "zh": "荷兰语",
+          "en": "Dutch"
+        }
+      },
+      "default": "en"
+    }
+  }
+}

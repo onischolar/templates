@@ -56,6 +56,11 @@
     show heading:hd=>head(hd.body,hd.depth)
     head([Appendix],1)
     if intact(s("appendix")){render-objects(s("appendix"))}
+    else if intact(s("body")){render-objects(s("body"))}
+    if intact(s("bibliography")){
+      head([References],1)
+      render-bib(s("bibliography"),size:11pt,leading:2.8pt,hanging-indent:14.4pt,entry-spacing:2.8pt)
+    }
   }else{
     row(text(font:latin-sans,strong(meta.title)),sz:14pt,below:18pt,keep:true)
     for person in people{author-line(person)}

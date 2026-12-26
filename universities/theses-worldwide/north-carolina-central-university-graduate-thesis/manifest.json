@@ -1,0 +1,147 @@
+{
+  "id": "north-carolina-central-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "北卡罗来纳中央大学硕博学位论文与研究项目",
+    "en": "North Carolina Central University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于北卡罗来纳中央大学硕士、博士学位论文及研究项目。OniScholar 社区模板。",
+    "en": "For North Carolina Central University master’s theses, projects and doctoral dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "NCCU School of Graduate Studies Guide for the Preparation of Theses, Projects and Dissertations, 2021 official guide",
+    "url": "https://myeol.nccu.edu/sites/default/files/2021-04/Thesis-and-Project-Guidelines.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Select graduate manuscript type.",
+      "options": [
+        "thesis",
+        "dissertation",
+        "project"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "project": {
+          "zh": "研究项目",
+          "en": "Project"
+        }
+      },
+      "default": "thesis",
+      "setup": true
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "申请学位",
+        "en": "Degree"
+      },
+      "description": "Example: Master of Science or Doctor of Philosophy.",
+      "setup": true
+    },
+    "degree_abbreviation": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Example: M.S., Ph.D.",
+      "setup": false
+    },
+    "abstract_name": {
+      "type": "string",
+      "label": {
+        "zh": "摘要署名",
+        "en": "Abstract name"
+      },
+      "description": "Last name first, e.g. SHARMA, PRIYA A.",
+      "setup": false
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Year of degree award, e.g. 2027.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Actual adviser name.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "签字委员会",
+        "en": "Committee members"
+      },
+      "description": "One member per line. Chair first, then committee members; leave blanks for actual signatures.",
+      "setup": true
+    },
+    "font_family": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Typeface"
+      },
+      "description": "Use one consistent font family.",
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "default": "serif"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "committee",
+      "abstract_name"
+    ],
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}
