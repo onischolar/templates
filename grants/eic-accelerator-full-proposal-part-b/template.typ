@@ -4,17 +4,32 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults.with(table-align: left)
   show: oni-figures
-  let short = meta.at("stage", default: "full") == "short"
+  let legacy-part = meta.at("document_part", default: "")
+  let combined = legacy-part == "draft"
+  let stage = if legacy-part == "stage2" or combined { "full" } else if legacy-part in ("short", "implementation") { legacy-part } else { meta.at("stage", default: "full") }
+  let short = stage == "short"
+  let implementation = stage == "implementation"
   let topic = meta.at("topic", default: "open")
   let funding = meta.at("funding", default: "blended")
   let company = meta.at("company", default: "")
   let country = meta.at("country", default: "")
   let title = meta.at("title", default: "")
-  let src(k) = slots.at(k, default: none)
+  // Earlier and alternate draft section names share one official destination.
+  let aliases = ("participants": ("company",), "novelty": ("technology",), "ip-strategy": ("ip",), "market": ("opportunity",), "business-model": ("revenue",), "broader-impact": ("impact",), "challenge-impact": ("challenge",), "step-impact": ("step",), "team": ("team-capacity",), "investment": ("finance",), "risk-management": ("risks",),)
+  let src(k) = {
+    let values = ((k,) + aliases.at(k, default: ())).map(key => slots.at(key, default: none))
+    let unique = ()
+    for value in values {
+      if value not in (none, "", [], [ ]) and not unique.contains(value) {
+        unique.push(value)
+      }
+    }
+    if unique.len() == 0 { none } else { unique.join(parbreak()) }
+  }
   let present(k) = src(k) not in (none, "", [], [ ])
   let call = if short { "HORIZON-EIC-2027-ACCELERATOR-01" } else if topic == "open" { "HORIZON-EIC-2027-ACCELERATOROPEN-01" } else { "HORIZON-EIC-2027-ACCELERATORCHALLENGES-01" }
   let version = if short { "V3.0 – 23.10.2026" } else { "V2.2 – 26.10.2026" }
-  let pagelimit = if short { 12 } else { 20 }
+  let pagelimit = if implementation { 10 } else if short { 12 } else { 20 }
   let topics = (
     open: "EIC Accelerator Open",
     ocean: "Advanced in-situ Ocean Observation Technologies for Scalable, High-Resolution Marine Monitoring",
@@ -27,18 +42,18 @@
     src(k)
     parbreak()
   }
-  set document(title: title)
+  set document(title: if title in (none, "") { "Research proposal" } else { title })
   set page(paper: "a4", margin: 15mm, numbering: none,
     header: {
       set text(font: latin-sans, size: 7pt)
       grid(columns: (1fr, auto), column-gutter: 8pt,
         [Call: #call],
-        [EU Grants: EIC Accelerator #version],
+        if implementation { [EIC Accelerator — Implementation plan] } else { [EU Grants: EIC Accelerator #version] },
       )
     },
     footer: context {
       block(width: 100%, fill: luma(215), stroke: 0.5pt, inset: 2pt,
-        align(center, text(font: latin-sans, size: 8.5pt, [Part B - Page #counter(page).display() of #pagelimit])))
+        align(center, text(font: latin-sans, size: 8.5pt, [#if combined { [Combined working draft] } else if implementation { [Implementation plan] } else { [Part B] } - Page #counter(page).display()#if not combined { [ of #pagelimit] }])))
     },
   )
   // The written instructions prescribe Times-family body text; sample headings are sans serif.
@@ -80,6 +95,12 @@
     ))
     parbreak()
   }
+  if implementation {
+    major("Implementation Plan")
+    if title != "" { text(weight: "bold", title); parbreak() }
+    put("implementation", parent: 1)
+    if not present("implementation") { put("body", parent: 1) }
+  } else {
   block(width: 100%, stroke: 0.65pt, inset: 6pt, align(center,
     text(font: latin-sans, size: 14pt, weight: "bold", title)))
   field-head([List of participants])
@@ -110,8 +131,8 @@
   if not short {
     section("2.2 Business and revenue model and growth strategy", "business-model")
     section("2.3 Broader impact", "broader-impact")
-    if topic != "open" { section("2.4 Challenge alignment", "challenge-impact") }
-    if topic != "open" and (meta.at("step_impact", default: false) or present("step-impact")) {
+    if topic != "open" or (combined and present("challenge-impact")) { section("2.4 Challenge alignment", "challenge-impact") }
+    if (topic != "open" or combined) and (meta.at("step_impact", default: false) or present("step-impact")) {
       section("2.5 STEP Impact", "step-impact")
     }
   }
@@ -151,5 +172,11 @@
   if present("bibliography") or slots.at("bib_manual", default: none) != none or slots.at("bib_entries", default: ()).len() > 0 {
     major("References")
     render-bib(slots.bibliography, size: 11pt, leading: 2pt, entry-spacing: 3pt)
+  }
+    if combined and present("implementation") {
+      pagebreak(weak: true)
+      major("Implementation Plan (separate attachment)")
+      put("implementation", parent: 1)
+    }
   }
 }

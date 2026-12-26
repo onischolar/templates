@@ -26,6 +26,7 @@
   let titles=slots.at("contributors",default:none)
   let tags=f("subject_codes")
   let keywords=meta.at("keywords_list",default:())
+  set document(title:if present(meta.title){meta.title}else{"Untitled manuscript"},author:aa.map(a=>a.name))
   let ser=latin-serif
   set page(paper:"a4",margin:(y:25mm,x:30mm),numbering:none)
   set text(font:ser,size:12pt,lang:"en",top-edge:12pt,bottom-edge:0pt)

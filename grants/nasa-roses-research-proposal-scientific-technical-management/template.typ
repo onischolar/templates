@@ -4,11 +4,25 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   show: oni-figures
-  let attachment = meta.at("attachment", default: "proposal")
-  let anonymous = (meta.at("review", default: "named") == "dapr" or meta.at("is_blind", default: false)) and attachment != "expertise"
+  let legacy-part = meta.at("document_part", default: "")
+  let attachment = if legacy-part == "resources" { "expertise" } else if legacy-part in ("standard", "anonymous") { "proposal" } else if legacy-part in ("draft", "budget") { legacy-part } else { meta.at("attachment", default: "proposal") }
+  let combined = attachment == "draft"
+  let anonymous = (legacy-part == "anonymous" or meta.at("review", default: "named") == "dapr" or meta.at("is_blind", default: false)) and attachment != "expertise"
   let title = meta.at("title", default: "")
   let authors = meta.at("authors", default: ())
-  let src(k) = slots.at(k, default: none)
+  // Earlier and alternate draft section names share one official destination.
+  let base-aliases = ("body": ("technical",), "work-effort-anonymous": ("effort-anon",), "work-effort": ("effort",), "biosketches": ("biosketch",), "current-pending": ("support",), "support-letters": ("letters",),)
+  let aliases = if attachment == "budget" { base-aliases + ("total-budget": ("budget-details",)) } else if anonymous { base-aliases + ("redacted-budget": ("budget-justification", "budget-details")) } else { base-aliases }
+  let src(k) = {
+    let values = ((k,) + aliases.at(k, default: ())).map(key => slots.at(key, default: none))
+    let unique = ()
+    for value in values {
+      if value not in (none, "", [], [ ]) and not unique.contains(value) {
+        unique.push(value)
+      }
+    }
+    if unique.len() == 0 { none } else { unique.join(parbreak()) }
+  }
   let has(k) = src(k) not in (none, "", [], [ ])
   let bib = has("bibliography") or slots.at("bib_manual", default: none) != none or slots.at("bib_entries", default: ()).len() > 0
   let inline-plan = meta.at("osdmp_location", default: "separate") == "within"
@@ -18,7 +32,7 @@
     parbreak()
   }
   let aff(a) = a.at("affiliation_list", default: ()).map(u => if u.at("name_en", default: "") != "" { u.name_en } else { u.at("name", default: "") }).filter(x => x != "").dedup().join("; ")
-  set document(title: title)
+  set document(title: if title in (none, "") { "Research proposal" } else { title })
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: center + bottom)
   // The solicitation limits solid text to 15 characters/inch and 5.5 lines/inch.
   set text(font: latin-sans, size: 12pt, fill: black, lang: "en", top-edge: 1em, bottom-edge: 0pt)
@@ -63,6 +77,8 @@
     if title != "" { text(weight: "bold", title); parbreak() }
     if has("abstract") { src("abstract") }
     else if has("body") { src("body") }
+  } else if attachment == "budget" {
+    section("Total Budget", "total-budget")
   } else if attachment == "expertise" {
     heading(level: 1, "Expertise and Resources Not Anonymized")
     put("expertise")
@@ -72,6 +88,11 @@
     section("Statements of Commitment and Support", "support-letters")
     section("Facilities and Equipment", "facilities")
   } else {
+    if combined {
+      heading(level: 1, "Combined working draft (not a submission attachment)")
+      section("Online Summary", "abstract")
+      if has("abstract") { pagebreak(weak: true) }
+    }
     if meta.at("contents", default: false) {
       outline(title: "Table of Contents", depth: 2)
       pagebreak(weak: true)
@@ -94,8 +115,19 @@
       section("Current and Pending Support", "current-pending")
       section("Statements of Commitment and Support", "support-letters")
     }
-    section("Budget Narrative", "budget-justification")
-    section("Budget Details", "budget-details")
+    if anonymous {
+      section("Redacted Budget Narrative", "redacted-budget")
+    } else {
+      section("Budget Narrative", "budget-justification")
+      section("Budget Details", "budget-details")
+    }
+    put("appendix")
+    if combined and not anonymous {
+      section("Anonymized Personnel and Work Effort (separate draft)", "work-effort-anonymous")
+      section("Redacted budget (separate draft)", "redacted-budget")
+      section("Expertise and Resources Not Anonymized (separate attachment)", "expertise")
+      section("Total Budget (separate attachment)", "total-budget")
+    }
     if not anonymous {
       section("Facilities and Equipment", "facilities")
       // Optional acknowledgement text is retained in an ordinary named proposal.

@@ -1,0 +1,123 @@
+{
+  "id": "softwarex-submission",
+  "name": {
+    "zh": "SoftwareX 软件论文",
+    "en": "SoftwareX Software Article"
+  },
+  "description": {
+    "zh": "适用于《SoftwareX》软件论文，包含代码元数据、软件描述与影响等专属栏目。",
+    "en": "For SoftwareX software articles with code metadata, software description and impact sections."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "SoftwareX Guide for Authors (accessed 2026); Nov 2023 article format and SoftwareX 29 (2025) article 102048",
+    "url": "https://www.sciencedirect.com/journal/softwarex/publish/guide-for-authors"
+  },
+  "citationStyle": "elsevier-vancouver",
+  "requires": "0.18.4",
+  "params": {
+    "code_version": {
+      "type": "string",
+      "label": {
+        "zh": "代码版本",
+        "en": "Current code version"
+      },
+      "description": "Enter current code version."
+    },
+    "repository_code": {
+      "type": "string",
+      "label": {
+        "zh": "代码仓库",
+        "en": "Permanent link to code/repository"
+      },
+      "description": "Enter permanent link to code/repository."
+    },
+    "capsule": {
+      "type": "string",
+      "label": {
+        "zh": "复现链接",
+        "en": "Permanent link to reproducible capsule"
+      },
+      "description": "Enter permanent link to reproducible capsule."
+    },
+    "code_license": {
+      "type": "string",
+      "label": {
+        "zh": "代码许可",
+        "en": "Legal Code License"
+      },
+      "description": "Enter legal code license."
+    },
+    "vcs": {
+      "type": "string",
+      "label": {
+        "zh": "版本控制",
+        "en": "Code versioning system used"
+      },
+      "description": "Enter code versioning system used."
+    },
+    "tools": {
+      "type": "string",
+      "label": {
+        "zh": "语言与工具",
+        "en": "Software code languages, tools and services"
+      },
+      "description": "Enter software code languages, tools and services."
+    },
+    "requirements": {
+      "type": "string",
+      "label": {
+        "zh": "运行依赖",
+        "en": "Compilation requirements, operating environments and dependencies"
+      },
+      "description": "Enter compilation requirements, operating environments and dependencies."
+    },
+    "documentation": {
+      "type": "string",
+      "label": {
+        "zh": "文档链接",
+        "en": "Link to developer documentation/manual"
+      },
+      "description": "Enter link to developer documentation/manual."
+    },
+    "support_email": {
+      "type": "string",
+      "label": {
+        "zh": "支持邮箱",
+        "en": "Support email"
+      },
+      "description": "Enter support email."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "motivation-significance",
+    "body",
+    "illustrative-examples",
+    "impact",
+    "conclusions",
+    "limitations",
+    "ethics-statement",
+    "cr-edit",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "author-contact",
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

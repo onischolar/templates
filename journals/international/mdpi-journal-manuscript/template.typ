@@ -17,7 +17,7 @@
   let inset = 130.5pt
   let lead = 8.8pt
   let shown = if value("article_type") == "" { "Article" } else { value("article_type") }
-  set document(title: meta.title, author: names)
+  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: names)
   set text(lang: meta.lang_code, font: latin-serif, size: 10pt, top-edge: 0.8em, bottom-edge: 0pt)
   set par(justify: true, first-line-indent: (amount: 21pt, all: true), leading: lead, spacing: lead)
   set page(paper: "a4", margin: m,

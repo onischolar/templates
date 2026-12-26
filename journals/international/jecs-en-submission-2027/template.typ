@@ -45,7 +45,7 @@
             #if present(g("manuscript_id")){[#strong([Manuscript ID:]) #g("manuscript_id")#linebreak()]}
             #if present(g("submission_date")){[Submission date: #g("submission_date")#linebreak()]}
             #if not is-cover and present(g("word_count")){[Word count: #g("word_count")#linebreak()]}
-            #link("https://ejecs.org/index.php/JECS")[ejecs.org/index.php/JECS]
+            ejecs.org/index.php/JECS
           ])
         v(7pt)
         

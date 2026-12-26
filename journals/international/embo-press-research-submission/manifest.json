@@ -1,0 +1,119 @@
+{
+  "id": "embo-press-research-submission",
+  "name": {
+    "zh": "The EMBO Journal, EMBO Reports, Molecular Systems Biology, EMBO Molecular Medicine 投稿稿",
+    "en": "The EMBO Journal, EMBO Reports, Molecular Systems Biology, EMBO Molecular Medicine Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 The EMBO Journal, EMBO Reports, Molecular Systems Biology, EMBO Molecular Medicine 的研究论文投稿稿件。",
+    "en": "Research submission manuscript for The EMBO Journal, EMBO Reports, Molecular Systems Biology, EMBO Molecular Medicine."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "the-embo-journal",
+  "reference": {
+    "label": "EMBO Press 2025 official editorial revision instructions for structured Methods (four journals, see source list)",
+    "url": "https://www.embopress.org/action/downloadSupplement?doi=10.1038%2Fs44318-025-00484-3&file=44318_2025_484_MOESM2_ESM.pdf"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degree for each author in author-list order, separated by semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Review copy includes supplementary materials. Select Supplementary materials to export the separate supporting file.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript (supporting material separate)",
+          "zh": "投稿正文（补充材料另付）"
+        },
+        "review-copy": {
+          "en": "Complete review copy (includes figures)",
+          "zh": "完整核对稿（含图）"
+        },
+        "supplement": {
+          "en": "Supplementary materials (separate file)",
+          "zh": "补充材料（单独文件）"
+        }
+      },
+      "default": "review-copy"
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "impact",
+    "introduction",
+    "results",
+    "body",
+    "discussion",
+    "methods",
+    "reagents-tools",
+    "methods-protocols",
+    "data-availability",
+    "acknowledgements",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

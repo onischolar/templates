@@ -5,10 +5,12 @@
   let authors = if meta.is_blind { () } else { meta.authors }
   let get(k) = meta.at(k, default: "")
   let short = if meta.is_blind { "" } else { get("short_author") }
+  let journal = get("journal")
+  let journal-heading = if journal == "tran" {[TRANSACTIONS OF THE#linebreak()AMERICAN MATHEMATICAL SOCIETY]} else if journal == "jams" {[JOURNAL OF THE#linebreak()AMERICAN MATHEMATICAL SOCIETY]} else {[PROCEEDINGS OF THE#linebreak()AMERICAN MATHEMATICAL SOCIETY]}
   let head = context {
     let p = counter(page).get().first()
     if p == 1 {
-      align(left, text(size: 6pt)[PROCEEDINGS OF THE#linebreak()AMERICAN MATHEMATICAL SOCIETY])
+      align(left, text(size: 6pt, journal-heading))
     } else {
       grid(columns: (1fr, 8fr, 1fr), align: (left, center, right),
         if calc.even(p) { text(size: 8pt,str(p)) } else { [] },
@@ -16,7 +18,7 @@
         if calc.odd(p) { text(size: 8pt,str(p)) } else { [] })
     }
   }
-  set document(title: meta.title, author: authors.map(a => a.name))
+  set document(title: if meta.title in ("", none, []) { "Untitled manuscript" } else { meta.title }, author: authors.map(a => a.name))
   set page(paper: "a4", margin: (left: 127pt, right: 110pt, top: 117pt, bottom: 151pt),
     header: head, header-ascent: 13%,
     footer: context { if counter(page).get().first() == 1 { align(center, text(size: 7pt)[1]) } })

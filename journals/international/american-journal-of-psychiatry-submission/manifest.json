@@ -1,0 +1,141 @@
+{
+  "id": "american-journal-of-psychiatry-submission",
+  "name": {
+    "zh": "American Journal of Psychiatry 投稿稿",
+    "en": "American Journal of Psychiatry Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 American Journal of Psychiatry 的研究论文投稿稿件。",
+    "en": "Research submission manuscript for American Journal of Psychiatry."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "the-american-journal-of-psychiatry",
+  "reference": {
+    "label": "American Journal of Psychiatry – official author instructions (accessed 2026-12-27)",
+    "url": "https://psychiatryonline.org/ajp/ajp_ifora"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degree for each author in author-list order, separated by semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "figure_count": {
+      "type": "string",
+      "label": {
+        "zh": "图数",
+        "en": "Figure count"
+      },
+      "description": "Enter the number of figures."
+    },
+    "table_count": {
+      "type": "string",
+      "label": {
+        "zh": "表数",
+        "en": "Table count"
+      },
+      "description": "Enter the number of tables."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Put all separate tables in Tables for matching numbering. Main manuscript keeps figure legends; upload original figures separately.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "review-copy",
+        "figures-file",
+        "tables-file"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript (figure legends only)",
+          "zh": "投稿正文（仅图题，原图另付）"
+        },
+        "review-copy": {
+          "en": "Complete review copy (includes figures)",
+          "zh": "完整核对稿（含图）"
+        },
+        "figures-file": {
+          "en": "Figure-slot proof (upload source images separately)",
+          "zh": "独立图件槽核对稿（原图另传）"
+        },
+        "tables-file": {
+          "en": "Tables (separate file)",
+          "zh": "表格（单独文件）"
+        }
+      },
+      "default": "review-copy"
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "funding",
+    "competing-interests",
+    "acknowledgements",
+    "abstract",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "data-availability",
+    "ethics",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

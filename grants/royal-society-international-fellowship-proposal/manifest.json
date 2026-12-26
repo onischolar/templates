@@ -1,0 +1,77 @@
+{
+  "id": "royal-society-international-fellowship-proposal",
+  "name": {
+    "zh": "皇家学会 Newton International Fellowship 研究计划",
+    "en": "Royal Society International Fellowships (Newton International)"
+  },
+  "description": {
+    "zh": "适用于皇家学会 Newton International Fellowship 初筛摘要、完整科研计划和参考文献。",
+    "en": "For Royal Society Newton International Fellowships research outline and full proposal."
+  },
+  "category": "report",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Newton International Fellowships 2026 Scheme Notes, pp.17–21; 2027 official scheme page",
+    "url": "https://www.royalsociety.org/-/media/grants/newton-fellowships/newton-international-fellowships-scheme-notes.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "lay-summary",
+    "personal",
+    "host",
+    "context",
+    "outputs",
+    "methods",
+    "milestones",
+    "risks",
+    "data",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "文档部分"
+      },
+      "description": "Export the selected attachment alone. Draft includes all sections for editing; follow the specific call limits.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "part-a",
+        "part-b",
+        "data"
+      ],
+      "optionLabels": {
+        "draft": {
+          "en": "Combined working draft",
+          "zh": "Combined working draft"
+        },
+        "part-a": {
+          "en": "Part A outline",
+          "zh": "Part A outline"
+        },
+        "part-b": {
+          "en": "Part B full proposal (3 pages plus references)",
+          "zh": "Part B full proposal (3 pages plus references)"
+        },
+        "data": {
+          "en": "Data management and sharing",
+          "zh": "Data management and sharing"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

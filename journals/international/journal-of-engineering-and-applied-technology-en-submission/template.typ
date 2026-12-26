@@ -33,7 +33,7 @@
      }
    },footer:context{
      rect(width:100%,height:6pt,stroke:none,fill:gradient.linear(white,rgb("#f4b083")))
-     if here().page()==1{row([#link("mailto:jeatech@uny.ac.id","jeatech@uny.ac.id") #h(1fr) #link(url)[JEATech] #h(8pt) #counter(page).display()],n:9pt)}else{row(counter(page).display(),a:right,n:9pt)}
+     if here().page()==1{row([#text("jeatech@uny.ac.id") #h(1fr) JEATech #h(8pt) #counter(page).display()],n:9pt)}else{row(counter(page).display(),a:right,n:9pt)}
    })
  set par(justify:true,first-line-indent:(amount:18pt,all:true),leading:1.65pt,spacing:1.65pt)
  v(34pt)

@@ -1,0 +1,78 @@
+{
+  "id": "royal-society-research-grants-proposal",
+  "name": {
+    "zh": "皇家学会 Research Grants 研究计划",
+    "en": "Royal Society Research Grants"
+  },
+  "description": {
+    "zh": "适用于皇家学会 Research Grants 科研计划、研究摘要与相关线上科研字段。",
+    "en": "For Royal Society Research Grants proposal, summaries and related research fields."
+  },
+  "category": "report",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "Royal Society Research Grants Scheme Notes 2026, pp.15–17",
+    "url": "https://www.royalsociety.org/-/media/grants/research-grants/research-grants-scheme-notes.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "lay-summary",
+    "questions",
+    "methods",
+    "novelty",
+    "feasibility",
+    "earlier-work",
+    "difference",
+    "motivation",
+    "collaboration",
+    "data",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "文档部分"
+      },
+      "description": "Export the selected attachment alone. Draft includes all sections for editing; follow the specific call limits.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "proposal",
+        "summary",
+        "support"
+      ],
+      "optionLabels": {
+        "draft": {
+          "en": "Combined working draft",
+          "zh": "Combined working draft"
+        },
+        "proposal": {
+          "en": "Research proposal (2 A4 pages)",
+          "zh": "Research proposal (2 A4 pages)"
+        },
+        "summary": {
+          "en": "Scientific and lay summaries",
+          "zh": "Scientific and lay summaries"
+        },
+        "support": {
+          "en": "Other research fields",
+          "zh": "Other research fields"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

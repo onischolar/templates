@@ -59,7 +59,35 @@
   show footnote.entry: set text(size:10pt)
   show footnote.entry: set par(first-line-indent:0pt,leading:5pt,spacing:5pt)
   set footnote.entry(clearance:18pt,gap:5pt)
-  show figure.where(kind:image): it => if is-main and it.caption != none { it.caption } else { it }
+  // In the text-only manuscript export, the numbered legend remains a meaningful
+  // tagged placeholder for the source image submitted separately. Keep the original image
+  // and its author's alternative text unchanged in complete review copies.
+  show figure.where(kind:image): set figure(alt: "Legend for a separately supplied figure; the original image is intentionally omitted.") if is-main
+  show figure.where(kind:image): it => context {
+    // A bare Markdown figure is a native image figure, not an oni-parts wrapper.
+    // Read its own caption instead of looking up the preceding figure's parts.
+    let parts = if is-main and it.body.func() != image { oni-parts(it) } else { none }
+    if parts == none {
+      if is-main and it.caption != none { it.caption } else { it }
+    } else {
+      block(width: 100%, above: 8pt, below: 8pt, sticky: parts.body.func() == grid or parts.translated != none or parts.note != none, align(left, {
+        if parts.number != none { parts.number }
+        if parts.title != none {
+          if parts.number != none { [. ] }
+          parts.title
+        } else { [ (image supplied separately)] }
+      }))
+      // Retain real panel text and labels for cross-references, omitting only images.
+      if parts.body.func() == grid {
+        show image: none
+        show figure.where(kind: "oni-subfigure"): set figure(alt: "Legend for a separately supplied panel; the original panel image is omitted.")
+        parts.body
+      }
+      if parts.translated != none { block(width: 100%, above: 0.35em, sticky: parts.note != none, align(left, parts.translated)) }
+      if parts.note != none { block(width: 100%, above: 0.35em, align(left, text(size: 0.85em, parts.note))) }
+      parts.footnotes
+    }
+  }
   if not is-main or not false {
     {
       set par(first-line-indent:0pt,leading:2.4pt,spacing:2.4pt)

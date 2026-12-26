@@ -2,6 +2,8 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  let document-type = meta.at("document_type", default: "full")
+  let supplement-only = document-type == "supplement"
   let authors = if meta.is_blind { () } else { meta.authors }
   let affiliations(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup()
   let units=authors.map(affiliations).flatten().dedup()
@@ -20,7 +22,7 @@
   }
   let parts = (("abstract-background", "Background"), ("abstract-methods", "Methods"),
     ("abstract-results", "Results"), ("abstract-conclusions", "Conclusions"))
-  set document(title: meta.title, author: authors.map(a => a.name))
+  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: authors.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: top + right)
   set text(font: latin-serif, size: 12pt, lang: "en", region: "US", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 12pt, all: false), justify: false, leading: 12pt, spacing: 12pt)
@@ -38,6 +40,7 @@
   set math.equation(numbering: "(1)")
   show figure.where(kind: image): f => block(f)
   show regex("[!-~]{56,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
+  if not supplement-only {
   block(sticky: true, below: 12pt, text(size: 15pt, weight: "bold", meta.title))
   if authors.len() > 0 {
     block(below: 9pt, authors.enumerate().map(((i, a)) => {
@@ -81,5 +84,20 @@
   }
   show-part("figure-legends", [Figure Legends])
   show-part("tables", [Tables])
-  show-part("appendix", [Supplementary Appendix])
+  }
+  if document-type == "full" { show-part("appendix", [Supplementary Appendix]) }
+  if supplement-only {
+    block(width: 100%, sticky: true, below: 12pt, text(size: 15pt, weight: "bold")[Supplementary Appendix])
+    if meta.title != "" { block(width: 100%, below: 12pt, text(weight: "bold", meta.title)) }
+    set heading(numbering: none)
+    show figure.where(kind: table): set figure(numbering: "S1")
+    show figure.where(kind: image): set figure(numbering: "S1")
+    set math.equation(numbering: "(S1)")
+    context if query(heading).len() > 0 { outline(title: [Table of Contents], target: heading.where(outlined: true)) }
+    if "appendix" in slots { slots.appendix } else { slots.body }
+    if slots.at("bibliography", default: none) not in (none, [], [ ]) {
+      heading(outlined: false)[References]
+      render-bib(slots.bibliography, size: 12pt, leading: 12pt, entry-spacing: 7pt)
+    }
+  }
 }

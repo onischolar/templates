@@ -13,7 +13,19 @@
   let call = if call-id != "" { call-id } else if challenge { "HORIZON-EIC-2027-PATHFINDERCHALLENGES" } else { "HORIZON-EIC-2027-PATHFINDEROPEN-two-stage" }
   let version = if short { "HE EIC Pathfinder Open 1st stage: V5.1 – 15.11.2025" } else if challenge { "HE EIC Pathfinder Challenges: V4.2 – 17.06.2026" } else { "HE EIC Pathfinder Open: V7.2 – 15.11.2026" }
   let pagelimit = if short { 10 } else if challenge { 30 } else { 23 }
-  let src(k) = slots.at(k, default: none)
+  // Earlier and alternate draft section names share one official destination.
+  let base-aliases = ("consortium": ("participants",), "methodology": ("interdisciplinarity",), "potential-impact": ("impact",), "innovation-potential": ("innovation",), "work-plan": ("implementation",), "wp-description": ("work-packages",),)
+  let aliases = if challenge { base-aliases + ("plausibility": ("interdisciplinarity",)) } else { base-aliases + ("transformative-effects": ("impact",), "disruptive-innovation": ("innovation",)) }
+  let src(k) = {
+    let values = ((k,) + aliases.at(k, default: ())).map(key => slots.at(key, default: none))
+    let unique = ()
+    for value in values {
+      if value not in (none, "", [], [ ]) and not unique.contains(value) {
+        unique.push(value)
+      }
+    }
+    if unique.len() == 0 { none } else { unique.join(parbreak()) }
+  }
   let has(k) = src(k) not in (none, "", [], [ ])
   let bib = has("bibliography") or slots.at("bib_manual", default: none) != none or slots.at("bib_entries", default: ()).len() > 0
   let put(k, parent: 2) = if has(k) {
@@ -21,7 +33,7 @@
     src(k)
     parbreak()
   }
-  set document(title: title)
+  set document(title: if title in (none, "") { "Research proposal" } else { title })
   set page(paper: "a4", margin: 15mm, numbering: none,
     header: {
       set text(font: latin-sans, size: 8pt)
@@ -159,6 +171,7 @@
     form([Table 3.1h: Purchase costs items], "purchase-costs", (1fr,0.8fr,2fr),
       ([Participant / equipment], [Cost (€)], [Justification]), rows: 1)
   }
+  put("appendix", parent: 1)
   if bib {
     heading(level: 1, "References")
     render-bib(slots.bibliography, size: 11pt, leading: 2pt, entry-spacing: 3pt)

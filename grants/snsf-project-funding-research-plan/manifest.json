@@ -4,17 +4,17 @@
   "category": "report",
   "lang": "en",
   "requires": "0.18.4",
-  "citationStyle": "apa",
+  "citationStyle": "american-sociological-association",
   "name": {
-    "zh": "瑞士国家科学基金会（SNSF）项目研究计划",
-    "en": "SNSF Project Funding Research Plan"
+    "zh": "SNSF 项目及 Starting Grants 研究计划",
+    "en": "SNSF Project Funding and Starting Grants Research Plan"
   },
   "description": {
-    "zh": "适用于瑞士国家科学基金会（SNSF）个人和合作研究项目申请的科研计划。",
-    "en": "Research plan for individual and collaborative projects under the SNSF Project Funding scheme."
+    "zh": "适用于瑞士国家科学基金会个人、合作研究项目及 Starting Grants 研究计划；研究计划和书目分别导出。",
+    "en": "Research plans for SNSF individual and collaborative Project Funding and Starting Grants, with separate bibliography export."
   },
   "reference": {
-    "label": "SNSF requirements for the research plan, current 2026 project funding call",
+    "label": "SNSF General Research Plan Requirements, 2026; Starting Grants 2027 Call Document §4.2.3",
     "url": "https://www.snf.ch/en/257qx6wxjo72ODHy/page/funding/documents-downloads/regulations-requirements-for-the-research-plan"
   },
   "params": {
@@ -24,10 +24,11 @@
         "zh": "项目类别",
         "en": "Project type"
       },
-      "description": "Individual: 15 pages/60,000 characters; collaborative: 17 pages/68,000. Bibliography is excluded; portal count is binding.",
+      "description": "Individual and Starting: 15 pages/60,000 characters; collaborative: 17/68,000. Starting must be in English.",
       "options": [
         "individual",
-        "collaborative"
+        "collaborative",
+        "starting"
       ],
       "optionLabels": {
         "individual": {
@@ -37,9 +38,42 @@
         "collaborative": {
           "zh": "合作项目",
           "en": "Collaborative"
+        },
+        "starting": {
+          "zh": "Starting Grants",
+          "en": "Starting Grants"
         }
       },
       "default": "individual"
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Document part"
+      },
+      "description": "Choose a combined editing draft or either independent PDF. Submit research plan and bibliography separately.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "plan",
+        "bibliography"
+      ],
+      "optionLabels": {
+        "draft": {
+          "zh": "完整草稿",
+          "en": "Combined working draft"
+        },
+        "plan": {
+          "zh": "研究计划",
+          "en": "Research plan only"
+        },
+        "bibliography": {
+          "zh": "参考文献",
+          "en": "Bibliography only"
+        }
+      }
     }
   },
   "slotOrder": [

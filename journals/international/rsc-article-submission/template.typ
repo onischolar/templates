@@ -13,7 +13,7 @@
   let odd(n) = calc.odd(n)
   let sn = numbering.with("a")
   let lead = 5.05pt
-  set document(title: meta.title, author: authors.map(a => a.name))
+  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: authors.map(a => a.name))
   set text(font: latin-serif, size: 9pt, lang: meta.lang_code, top-edge: 0.8em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 9pt, all: true), leading: lead, spacing: lead, justify: true)
   set page(paper: "us-letter", margin: (x: 42.5pt, top: 53pt, bottom: 49pt), columns: 2,

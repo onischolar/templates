@@ -2,6 +2,8 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  let document-type = meta.at("document_type", default: "full")
+  let supplement-only = document-type == "supplement"
   let authors = if meta.is_blind { () } else { meta.authors }
   let affiliations(a)=a.affiliation_list.map(u=>if u.at("name_en",default:"")!=""{u.name_en}else{u.name}).filter(x=>x!="").dedup()
   let units=authors.map(affiliations).flatten().dedup()
@@ -20,7 +22,7 @@
     if "equal-contribution" in slots and a.name in meta.at("equal_contributors", default: "").split(";") { mark += "†" }
     [#a.name#if mark != "" { super(mark) }]
   }).join(", ")
-  set document(title: meta.title, author: authors.map(a => a.name))
+  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: authors.map(a => a.name))
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: bottom + center)
   set text(font: latin-serif, size: 12pt, lang: "en", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: (amount: 17pt, all: false), justify: true, leading: 9.7pt, spacing: 9pt)
@@ -47,6 +49,7 @@
   }
   set table(inset: (x: 3pt, y: 3pt))
   show regex("[!-~]{53,}"): s => s.text.clusters().chunks(10).map(x => x.join("")).join(sym.zws)
+  if not supplement-only {
   v(53pt)
   align(center)[
     #block(below: 22pt, text(size: 20.7pt, weight: "bold", meta.title))
@@ -87,8 +90,9 @@
     heading(level: 1, outlined: false)[Supplementary materials]
     slots.at("supplement-list")
   }
-  if "supplement-list" in slots or "materials-and-methods" in slots or "appendix" in slots {
-    pagebreak(weak: true)
+  }
+  if document-type != "article" and (supplement-only or "supplement-list" in slots or "materials-and-methods" in slots or "appendix" in slots) {
+    if not supplement-only { pagebreak(weak: true) }
     set page(numbering: "S1")
     counter(page).update(1)
     align(center)[
@@ -115,6 +119,11 @@
       heading(level: 1, outlined: false)[Materials and Methods]
       slots.at("materials-and-methods")
     }
-    slots.at("appendix", default: [])
+    if "appendix" in slots { slots.appendix }
+    else if supplement-only and "materials-and-methods" not in slots { slots.body }
+    if supplement-only and slots.at("bibliography", default: none) not in (none, [], [ ]) {
+      block(sticky: true, below: 10pt, text(size: 17.2pt, weight: "bold")[References and Notes])
+      render-bib(slots.bibliography, size: 12pt, leading: 9.7pt, entry-spacing: 10pt)
+    }
   }
 }

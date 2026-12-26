@@ -1,0 +1,133 @@
+{
+  "id": "ajph-research-submission",
+  "name": {
+    "zh": "American Journal of Public Health 投稿稿",
+    "en": "American Journal of Public Health Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 American Journal of Public Health 的研究论文投稿稿件。可独立导出题名页和匿名正文。",
+    "en": "Research submission manuscript for American Journal of Public Health. Includes separate title-page and anonymous manuscript exports."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-journal-of-public-health",
+  "reference": {
+    "label": "AJPH Author Guidelines (official text archived in University of Toledo 2023 thesis appendix, pp. 116–118)",
+    "url": "https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send%3Faccession%3Dtoledo1683235900093888%26disposition%3Dinline#page=133"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degree for each author in author-list order, separated by semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select anonymous manuscript, named title page, or full review copy. Do not include identifying text in review sections.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Anonymous manuscript (separate title page)",
+          "zh": "匿名正文（独立题名页）"
+        },
+        "review-copy": {
+          "en": "Complete review copy (includes figures)",
+          "zh": "完整核对稿（含图）"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        }
+      },
+      "default": "review-copy"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "ethics",
+    "trial-registration",
+    "abstract",
+    "abstract-objectives",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-policy-implications",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "public-health-implications",
+    "data-availability",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

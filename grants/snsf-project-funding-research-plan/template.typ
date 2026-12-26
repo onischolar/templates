@@ -3,7 +3,9 @@
 #let oni-template(meta:(:),slots:(:)) = {
   let part(k)=slots.at(k,default:none)
   let has(k)=part(k) not in (none,[],[ ])
-  let lang=meta.at("lang_code",default:"en")
+  let is-starting=meta.at("project_type",default:"individual")=="starting"
+  let mode=meta.at("document_part",default:"draft")
+  let lang=if is-starting{"en"}else{meta.at("lang_code",default:"en")}
   let tr(e,d,f)=if lang=="de" {d} else if lang=="fr" {f} else {e}
   let names=if not meta.is_blind {meta.authors.map(a=>a.name).filter(x=>x!="")} else {()}
   let title=if meta.title in (none,[], "") {tr([Research plan],[Forschungsplan],[Plan de recherche])} else {meta.title}
@@ -30,10 +32,10 @@
   show table.cell:set text(size:10pt)
   show footnote.entry:set text(size:10pt)
   show footnote.entry:set par(leading:5pt)
-  if meta.title not in (none,[], "") {
+  if mode!="bibliography" and meta.title not in (none,[], "") {
     block(text(size:14pt,weight:"bold",meta.title))
   }
-  if names.len()>0 {block(names.join(", "))}
+  if mode!="bibliography" and names.len()>0 {block(names.join(", "))}
   let sections=(
     ("state-of-research",tr([Current state of research in the field],[Stand der Forschung im Fachgebiet],[État de la recherche dans la discipline concernée])),
     ("own-research",tr([Current state of your own research],[Stand der eigenen Forschung],[État de vos propres travaux de recherche])),
@@ -41,7 +43,7 @@
     ("schedule",tr([Schedule and milestones],[Zeitplan und Etappenziel],[Calendrier et étapes])),
     ("impact",tr([Relevance and impact],[Bedeutsamkeit der Forschungsarbeit],[Portée du travail de recherche])),
   )
-  if sections.any(x=>has(x.first())) {
+  if mode!="bibliography" and sections.any(x=>has(x.first())) {
     for (i,(k,label)) in sections.enumerate() {
       counter(heading).update(i)
       heading(level:1,label)
@@ -57,8 +59,8 @@
       }
     }
   }
-  if has("bibliography") {
-    pagebreak(weak:true)
+  if mode!="plan" and has("bibliography") {
+    if mode=="draft"{pagebreak(weak:true)}
     set heading(numbering:none)
     heading(level:1,tr([Bibliography],[Literaturverzeichnis],[Bibliographie]))
     render-bib(part("bibliography"),size:10.5pt,leading:5.25pt,entry-spacing:5.25pt)

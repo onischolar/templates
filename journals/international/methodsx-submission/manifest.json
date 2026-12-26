@@ -1,0 +1,90 @@
+{
+  "id": "methodsx-submission",
+  "name": {
+    "zh": "MethodsX 方法论文",
+    "en": "MethodsX Method Article"
+  },
+  "description": {
+    "zh": "适用于《MethodsX》方法论文，含图形摘要、规范信息表、方法步骤、验证、局限和伦理声明。",
+    "en": "For MethodsX method articles with graphical abstract, specifications, method details, validation and ethics statements."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "MethodsX official Guide for Authors, 2026 author template pre-proof sample",
+    "url": "https://www.sciencedirect.com/journal/methodsx/publish/guide-for-authors"
+  },
+  "citationStyle": "methodsx",
+  "requires": "0.18.4",
+  "params": {
+    "subject_area": {
+      "type": "string",
+      "label": {
+        "zh": "学科方向",
+        "en": "Subject area"
+      },
+      "description": "Enter subject area."
+    },
+    "specific_area": {
+      "type": "string",
+      "label": {
+        "zh": "具体方向",
+        "en": "More specific subject area"
+      },
+      "description": "Enter more specific subject area."
+    },
+    "method_name": {
+      "type": "string",
+      "label": {
+        "zh": "方法名称",
+        "en": "Name of your method"
+      },
+      "description": "Enter name of your method."
+    },
+    "original_method": {
+      "type": "string",
+      "label": {
+        "zh": "原方法与引文",
+        "en": "Name and reference of original method"
+      },
+      "description": "Enter name and reference of original method."
+    },
+    "resources": {
+      "type": "string",
+      "label": {
+        "zh": "资源链接",
+        "en": "Resource availability"
+      },
+      "description": "Enter resource availability."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "graphical-abstract",
+    "background",
+    "body",
+    "method-validation",
+    "limitations",
+    "ethics-statement",
+    "cr-edit",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "author-contact",
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

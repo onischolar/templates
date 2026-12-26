@@ -5,8 +5,8 @@
     "en": "Science Research Article Submission"
   },
   "description": {
-    "zh": "适用于《Science》正刊研究论文投稿。",
-    "en": "For submissions of Research Articles to Science."
+    "zh": "适用于《Science》正刊研究论文投稿。可导出完整核对稿、正文或独立补材。",
+    "en": "For submissions of Research Articles to Science. Export a full review copy, article, or separate supplementary materials."
   },
   "class": "article",
   "category": "journal",
@@ -25,6 +25,35 @@
       },
       "default": "",
       "description": "Enter full author names, separated by semicolons without spaces."
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Full for review; Article omits supplement; Supplement exports it with the shared reference list. Use text for cross-file references.",
+      "options": [
+        "full",
+        "article",
+        "supplement"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整核对稿",
+          "en": "Full review copy"
+        },
+        "article": {
+          "zh": "正文（不含补材）",
+          "en": "Article (no supplement)"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        }
+      },
+      "default": "full",
+      "setup": true
     }
   },
   "review": {

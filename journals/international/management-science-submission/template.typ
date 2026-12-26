@@ -90,9 +90,9 @@
     heading(numbering:none)[Appendix]
     {
       set heading(numbering:"A.1.")
-      set figure(numbering:"A1")
-      show figure.where(kind:table):set figure(numbering:"A1")
-      set math.equation(numbering:"(A1)",number-align:right)
+      set figure(numbering:n=>[A.#n])
+      show figure.where(kind:table):set figure(numbering:n=>[A.#n])
+      set math.equation(numbering:n=>[(A.#n)],number-align:right)
       counter(heading).update(0)
       counter(figure.where(kind:table)).update(0)
       counter(figure.where(kind:image)).update(0)

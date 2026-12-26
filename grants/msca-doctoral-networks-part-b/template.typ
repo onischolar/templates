@@ -3,16 +3,39 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults.with(table-align: left)
   show: oni-figures
-  let part = meta.at("part", default: "b1")
+  let legacy-part = meta.at("document_part", default: "")
+  let part = if legacy-part == "part-b1" { "b1" } else if legacy-part == "part-b2" { "b2" } else if legacy-part == "draft" { "draft" } else { meta.at("part", default: "b1") }
   let mode = meta.at("mode", default: "DN")
-  let call = meta.at("call", default: "HORIZON-MSCA-2026-DN-01-01")
+  let imported-call = meta.at("call_id", default: "")
+  let call = if imported-call != "" { imported-call } else { meta.at("call", default: "HORIZON-MSCA-2026-DN-01-01") }
   let acronym = meta.at("acronym", default: "")
   let title = meta.at("title", default: "")
   let proposal = if acronym != "" { acronym } else { title }
   let margin = if meta.at("margins", default: "sample") == "minimum" { 15mm } else { 25mm }
   let offset = if part == "b2" { int(meta.at("b1_pages", default: 0)) } else { 0 }
   let add = if part == "b1" { int(meta.at("b2_pages", default: 0)) } else { 0 }
-  let src(k) = slots.at(k, default: none)
+  // Earlier and alternate draft section names share one official destination.
+  let base-aliases = ("organisations": ("participants",), "nonacademic-organisations": ("nonacademic",), "excellence-objectives": ("objectives",), "excellence-methodology": ("methods",), "excellence-training": ("training",), "excellence-supervision": ("supervision",), "impact-structuring": ("structuring",), "impact-careers": ("careers",), "impact-dissemination": ("dissemination",), "impact-magnitude": ("impact",), "implementation-workplan": ("work-plan",), "implementation-participants": ("capacity",), "dc-table": ("doctoral-candidates",), "project-risks": ("risks",), "environmental": ("environment",),)
+  // The rejected draft used organisations for B2, whereas the published
+  // version uses the same name for the B1 organisation list. Its explicit
+  // document_part field disambiguates imported manuscripts.
+  let src(k) = {
+    let keys = if legacy-part != "" and k == "organisations" {
+      ("participants",)
+    } else if legacy-part != "" and k == "participating-organisations" {
+      ("participating-organisations", "organisations")
+    } else {
+      (k,) + base-aliases.at(k, default: ())
+    }
+    let values = keys.map(key => slots.at(key, default: none))
+    let unique = ()
+    for value in values {
+      if value not in (none, "", [], [ ]) and not unique.contains(value) {
+        unique.push(value)
+      }
+    }
+    if unique.len() == 0 { none } else { unique.join(parbreak()) }
+  }
   let present(k) = src(k) not in (none, "", [], [ ])
   let callname = if call == "HORIZON-RAISE-2026-01-MSCA" { "RAISE Doctoral Networks" } else { "MSCA Doctoral Networks" }
   let put(k, parent: 1) = if present(k) {
@@ -21,7 +44,7 @@
     src(k)
     parbreak()
   }
-  set document(title: title)
+  set document(title: if title in (none, "") { "Research proposal" } else { title })
   set page(paper: "a4", margin: margin, numbering: none,
     header: {
       set text(size: 8pt)
@@ -216,6 +239,7 @@
       }
     }
     if mode == "DN-JD" { h1("9. Letters of pre-agreement (for DN-JD)"); put("pre-agreement") }
+    if present("other") { put("other") }
     h1("10. Declaration on the use of AI")
     put("ai-declaration")
     if call == "HORIZON-RAISE-2026-01-MSCA" { h1("11. RAISE DN"); put("raise-scope") }

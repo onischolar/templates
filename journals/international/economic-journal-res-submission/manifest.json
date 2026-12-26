@@ -1,0 +1,130 @@
+{
+  "id": "economic-journal-res-submission",
+  "name": {
+    "zh": "The Economic Journal 投稿稿",
+    "en": "The Economic Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 The Economic Journal 的研究论文投稿。",
+    "en": "For research manuscript submissions to The Economic Journal."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "The Economic Journal current Instructions; Guide for Accepted Authors 31 May 2019",
+    "url": "https://academic.oup.com/ej/pages/General_Instructions"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Submission manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Complete named review copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supplementary material"
+        }
+      },
+      "description": "Submit the complete named manuscript with appendices. Export Supplement separately if needed after acceptance.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL代码",
+        "en": "JEL codes"
+      },
+      "description": "Enter classification codes, e.g. D12, C23."
+    },
+    "appendix_type": {
+      "type": "string",
+      "label": {
+        "zh": "附录用途",
+        "en": "Appendix destination"
+      },
+      "default": "online",
+      "options": [
+        "online",
+        "print"
+      ],
+      "optionLabels": {
+        "online": {
+          "zh": "线上附录",
+          "en": "Online appendix"
+        },
+        "print": {
+          "zh": "刊内附录",
+          "en": "Print appendix"
+        }
+      },
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

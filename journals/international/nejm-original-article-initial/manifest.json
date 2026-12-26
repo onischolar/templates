@@ -5,8 +5,8 @@
     "en": "NEJM Original Article Initial Submission"
   },
   "description": {
-    "zh": "适用于《新英格兰医学杂志》原创研究论文的初次投稿。",
-    "en": "For initial submissions of Original Articles to The New England Journal of Medicine."
+    "zh": "适用于《新英格兰医学杂志》原创研究论文的初次投稿。可独立导出补充材料；补材须独立重编文献时新建补材稿。",
+    "en": "For initial submissions of Original Articles to The New England Journal of Medicine. Export the supplement separately; use a standalone draft for independent reference numbering."
   },
   "class": "article",
   "category": "journal",
@@ -32,6 +32,35 @@
         "en": "Trial registry and registration number, if applicable"
       },
       "description": "Trial registry and registration number, if applicable"
+    },
+    "document_type": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Full for review; Article omits supplement; Supplement only. Separate draft for independent references; type cross-file labels as text.",
+      "options": [
+        "full",
+        "article",
+        "supplement"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "完整核对稿",
+          "en": "Full review copy"
+        },
+        "article": {
+          "zh": "正文（不含补材）",
+          "en": "Article (no supplement)"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplement"
+        }
+      },
+      "default": "full",
+      "setup": true
     }
   },
   "review": {

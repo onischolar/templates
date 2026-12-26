@@ -51,7 +51,7 @@
   },
   footer:context {
    set par(first-line-indent:0pt,leading:1.55pt,spacing:1.55pt)
-   if counter(page).get().first()==1{p(emph([#strong[Journal homepage:] #link(home,home)]))}
+   if counter(page).get().first()==1{p(emph([#strong[Journal homepage:] #home]))}
   })
  {
   set par(first-line-indent:0pt,leading:2.4pt,spacing:2.4pt,justify:false)
@@ -84,6 +84,7 @@
      rr()
      v(8.1pt)
      p({set text(size:9pt,top-edge:9pt,bottom-edge:0pt);set par(leading:1.35pt,spacing:1.35pt,justify:true);get("abstract")})
+     v(6pt)
      rr()
     }
     for a in aa.filter(a=>a.at("corresponding",default:false)==true and yes(a.at("email",default:""))){

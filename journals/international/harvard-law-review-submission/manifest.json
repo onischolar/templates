@@ -1,0 +1,102 @@
+{
+  "id": "harvard-law-review-submission",
+  "name": {
+    "zh": "哈佛法律评论、耶鲁法律期刊投稿稿",
+    "en": "Harvard Law Review and Yale Law Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Harvard Law Review 及 Yale Law Journal 的匿名法律论文投稿（Bluebook 脚注）。",
+    "en": "For anonymous legal scholarship submissions to Harvard Law Review and Yale Law Journal (Bluebook footnotes)."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "bluebook-law-review",
+  "reference": {
+    "label": "Harvard Law Review Volume 140 submissions; Yale Law Journal submissions and formatting rules",
+    "url": "https://harvardlawreview.org/homepage/submissions/"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "review-copy",
+        "supplement"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "投稿正文",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "review-copy": {
+          "zh": "完整具名核对稿",
+          "en": "Complete named review copy"
+        },
+        "supplement": {
+          "zh": "补充材料",
+          "en": "Separate supplementary material"
+        }
+      },
+      "description": "Export the anonymous text for review and a complete named copy or cover page for editors. Use Supplement for AI-use disclosure if required.",
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter a short title if required by the journal."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the manuscript word count if required."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "biography",
+    "ai-disclosure"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics",
+      "biography"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

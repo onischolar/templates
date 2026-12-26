@@ -4,7 +4,18 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   show: oni-figures
-  let src(k) = slots.at(k, default: none)
+  // Earlier and alternate draft section names share one official destination.
+  let aliases = ("methods": ("approach",), "significance": ("contribution",),)
+  let src(k) = {
+    let values = ((k,) + aliases.at(k, default: ())).map(key => slots.at(key, default: none))
+    let unique = ()
+    for value in values {
+      if value not in (none, "", [], [ ]) and not unique.contains(value) {
+        unique.push(value)
+      }
+    }
+    if unique.len() == 0 { none } else { unique.join(parbreak()) }
+  }
   let present(k) = src(k) not in (none, "", [], [ ])
   let paper = meta.at("paper", default: "us-letter")
   let fr = meta.at("document_language", default: "en") == "fr" or meta.at("lang", default: "en").starts-with("fr")
@@ -16,7 +27,7 @@
     heading(numbering: none, level: 2, outlined: false, name)
     src(k)
   }
-  set document(title: title, author: if author == "" { () } else { (author,) })
+  set document(title: if title in (none, "") { "Research proposal" } else { title }, author: if author == "" { () } else { (author,) })
   set page(paper: paper, margin: 2cm, numbering: none, header: if author == "" { none } else { align(right, text(size: 12pt, author)) })
   set text(font: latin-serif, size: 12pt, fill: black, lang: if fr { "fr" } else { "en" }, top-edge: 1em, bottom-edge: 0pt)
   set par(leading: 3pt, spacing: 6pt, first-line-indent: 0pt, justify: false)

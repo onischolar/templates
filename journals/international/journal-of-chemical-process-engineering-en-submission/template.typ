@@ -41,10 +41,10 @@
      grid(columns:(1.4fr,1fr),gutter:12pt,
        {row(strong[Published by],n:9pt,below:3pt)
         row([Department of Chemical Engineering #linebreak() Faculty of Industrial Technology #linebreak() Universitas Muslim Indonesia, Makassar],n:9pt)},
-       {if authors.len()>0 and ok(g("email")){row(strong[Corresponding Author],n:9pt,a:right,below:3pt);row(link("mailto:"+g("email"),g("email")),n:9pt,a:right)}})
+       {if authors.len()>0 and ok(g("email")){row(strong[Corresponding Author],n:9pt,a:right,below:3pt);row(g("email"),n:9pt,a:right)}})
     }else{
      line(length:100%,stroke:.45pt)
-     row([#link(url)[JCPE] #h(1fr) #counter(page).display()],n:9pt)
+     row([JCPE #h(1fr) #counter(page).display()],n:9pt)
     }
   })
  set par(justify:true,first-line-indent:(amount:25.2pt,all:true),leading:1.65pt,spacing:1.65pt)

@@ -4,7 +4,7 @@
   show: oni-academic-defaults
   let authors = if meta.is_blind { () } else { meta.authors }
   let contacts = authors.filter(a => a.at("corresponding", default: false))
-  set document(title: meta.title, author: authors.map(a => a.name))
+  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 25mm, numbering: "1", number-align: bottom + right)
   set text(font: latin-serif, size: 11pt, lang: "en", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: 0pt, justify: false, leading: 5pt, spacing: 8pt)

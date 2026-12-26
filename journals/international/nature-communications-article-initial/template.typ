@@ -2,6 +2,8 @@
 #import "/__oni__/bib.typ": render-bib
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
+  let document-type = meta.at("document_type", default: "full")
+  let supplement-only = document-type == "supplement"
   let authors = if meta.is_blind { () } else { meta.authors }
   let contacts = authors.filter(a => a.at("corresponding", default: false))
   let section(k, title) = {
@@ -14,7 +16,7 @@
     }}else{heading(level: 1, outlined: false, title);intro-content}
     }
   }
-  set document(title: meta.title, author: authors.map(a => a.name))
+  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: authors.map(a => a.name))
   set page(paper: "a4", margin: 25mm, numbering: "1", number-align: bottom + right)
   set text(font: latin-serif, size: 11pt, lang: "en", top-edge: 1em, bottom-edge: 0pt)
   set par(first-line-indent: 0pt, justify: false, leading: 5pt, spacing: 8pt)
@@ -37,6 +39,7 @@
   show table: set text(size: 10pt)
   show figure.where(kind: image): f => block(f)
   show regex("[!-~]{50,}"): s => s.text.clusters().chunks(9).map(x => x.join("")).join(sym.zws)
+  if not supplement-only {
   block(sticky: true, below: 14pt, text(font: latin-sans, size: 17pt, weight: "bold", meta.title))
   if authors.len() > 0 {
     let membership(a)=a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.at("name",default:"")}}).filter(x=>x!="").dedup()
@@ -81,8 +84,9 @@
   }
   section("figure-legends", [Figure Legends])
   section("tables", [Tables])
-  if "supplementary-information" in slots or "appendix" in slots {
-    pagebreak(weak: true)
+  }
+  if document-type != "article" and (supplement-only or "supplementary-information" in slots or "appendix" in slots) {
+    if not supplement-only { pagebreak(weak: true) }
     block(below: 12pt, text(font: latin-sans, size: 15pt, weight: "bold", meta.title))
     heading(outlined: false)[Supplementary Information]
     counter(figure.where(kind: image)).update(0)
@@ -92,5 +96,12 @@
     show figure.where(kind: table): set figure(supplement: [Supplementary Table])
     slots.at("supplementary-information", default: [])
     slots.at("appendix", default: [])
+    if supplement-only {
+      if "appendix" not in slots and "supplementary-information" not in slots { slots.body }
+      if slots.at("bibliography", default: none) not in (none, [], [ ]) {
+        heading(outlined: false)[Supplementary References]
+        render-bib(slots.bibliography, size: 10pt, leading: 4pt, entry-spacing: 3pt)
+      }
+    }
   }
 }

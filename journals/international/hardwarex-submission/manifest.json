@@ -1,0 +1,109 @@
+{
+  "id": "hardwarex-submission",
+  "name": {
+    "zh": "HardwareX 开放硬件论文",
+    "en": "HardwareX Hardware Article"
+  },
+  "description": {
+    "zh": "适用于《HardwareX》开放硬件论文，包含规格表、设计文件、材料清单、装配操作与验证栏目。",
+    "en": "For HardwareX hardware articles with specifications, design files, bill of materials, assembly, operation and validation sections."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "HardwareX Guide for Authors (accessed 2026); HardwareX 25 (2026) e00739",
+    "url": "https://www.sciencedirect.com/journal/hardwarex/publish/guide-for-authors"
+  },
+  "citationStyle": "hardwarex",
+  "requires": "0.18.4",
+  "params": {
+    "hardware_name": {
+      "type": "string",
+      "label": {
+        "zh": "硬件名称",
+        "en": "Hardware name"
+      },
+      "description": "Enter hardware name."
+    },
+    "subject_area": {
+      "type": "string",
+      "label": {
+        "zh": "学科方向",
+        "en": "Subject area"
+      },
+      "description": "Enter subject area."
+    },
+    "hardware_type": {
+      "type": "string",
+      "label": {
+        "zh": "硬件类型",
+        "en": "Hardware type"
+      },
+      "description": "Enter hardware type."
+    },
+    "commercial_analog": {
+      "type": "string",
+      "label": {
+        "zh": "类似商品",
+        "en": "Closest commercial analog"
+      },
+      "description": "Enter closest commercial analog."
+    },
+    "license": {
+      "type": "string",
+      "label": {
+        "zh": "开源许可",
+        "en": "Open-source license"
+      },
+      "description": "Enter open-source license."
+    },
+    "cost": {
+      "type": "string",
+      "label": {
+        "zh": "硬件成本",
+        "en": "Cost of hardware"
+      },
+      "description": "Enter cost of hardware."
+    },
+    "repository": {
+      "type": "string",
+      "label": {
+        "zh": "源文件仓库",
+        "en": "Source file repository"
+      },
+      "description": "Enter source file repository."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "hardware-context",
+    "body",
+    "design-files",
+    "materials",
+    "build-instructions",
+    "operation-instructions",
+    "validation",
+    "limitations",
+    "ethics-statement",
+    "cr-edit",
+    "acknowledgements",
+    "funding",
+    "competing-interests",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "author-contact",
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

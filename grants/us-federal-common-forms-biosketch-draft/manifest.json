@@ -1,0 +1,92 @@
+{
+  "id": "us-federal-common-forms-biosketch-draft",
+  "name": {
+    "zh": "美国联邦基金学术简历及 NIH 补充学术陈述草稿",
+    "en": "Federal Common Forms research biosketch (NIH/NSF)"
+  },
+  "description": {
+    "zh": "适用于 NSF、NIH 等联邦基金 Biographical Sketch 学术资料整理及 NIH 补充陈述，供录入 SciENcv。",
+    "en": "Collect academic information for federal Biographical Sketch Common Form and NIH Supplement before entry into SciENcv."
+  },
+  "category": "report",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NSF Common Form for the Biographical Sketch; NIH November 2026 Common Form / Supplement; NOT-OD-26-018",
+    "url": "https://www.nsf.gov/policies/nspm-33/common-form-biosketch"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "preparation",
+    "appointments",
+    "related-products",
+    "other-products",
+    "statement",
+    "honors",
+    "contribution-1",
+    "contribution-2",
+    "contribution-3",
+    "contribution-4",
+    "contribution-5",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "文档部分"
+      },
+      "description": "Export the selected attachment alone. Draft includes all sections for editing; follow the specific call limits.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "common",
+        "nih"
+      ],
+      "optionLabels": {
+        "draft": {
+          "en": "Combined academic working draft",
+          "zh": "Combined academic working draft"
+        },
+        "common": {
+          "en": "Common Form academic information",
+          "zh": "Common Form academic information"
+        },
+        "nih": {
+          "en": "NIH Supplement narrative",
+          "zh": "NIH Supplement narrative"
+        }
+      }
+    },
+    "position": {
+      "type": "string",
+      "label": {
+        "zh": "职务",
+        "en": "Position title"
+      },
+      "description": "Current position or academic title.",
+      "default": ""
+    },
+    "organization": {
+      "type": "string",
+      "label": {
+        "zh": "机构",
+        "en": "Organization"
+      },
+      "description": "Primary research organization and location.",
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

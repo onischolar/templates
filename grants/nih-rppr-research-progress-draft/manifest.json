@@ -1,0 +1,84 @@
+{
+  "id": "nih-rppr-research-progress-draft",
+  "name": {
+    "zh": "NIH 科研进展报告（RPPR）科研正文草稿",
+    "en": "NIH Research Performance Progress Report"
+  },
+  "description": {
+    "zh": "适用于 NIH 年度、中期和结题 RPPR 科研进展的起草与线上填报。",
+    "en": "Draft scientific narrative fields and attachments for NIH annual, interim, and final RPPRs."
+  },
+  "category": "report",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NIH and Other PHS Agency RPPR Instruction Guide, January 2026, ch. 4, 6–7",
+    "url": "https://grants.nih.gov/sites/default/files/rppr_instruction_guide.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "goals",
+    "goals-change",
+    "accomplishments",
+    "revision",
+    "training",
+    "dissemination",
+    "plans",
+    "products",
+    "dms",
+    "participants",
+    "infrastructure",
+    "technology",
+    "approach",
+    "problems",
+    "special",
+    "outcomes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "文档部分"
+      },
+      "description": "Export the selected attachment alone. Draft includes all sections for editing; follow the specific call limits.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "annual",
+        "final",
+        "support"
+      ],
+      "optionLabels": {
+        "draft": {
+          "en": "Working draft (all scientific fields)",
+          "zh": "Working draft (all scientific fields)"
+        },
+        "annual": {
+          "en": "Annual report scientific narrative",
+          "zh": "Annual report scientific narrative"
+        },
+        "final": {
+          "en": "Interim / final scientific narrative",
+          "zh": "Interim / final scientific narrative"
+        },
+        "support": {
+          "en": "Supporting PDF attachment only",
+          "zh": "Supporting PDF attachment only"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

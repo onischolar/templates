@@ -1,0 +1,83 @@
+{
+  "id": "rsc-research-fund-proposal",
+  "name": {
+    "zh": "英国皇家化学会 Research Fund 研究计划与简历",
+    "en": "RSC Research Fund – Research Project and CV"
+  },
+  "description": {
+    "zh": "适用于英国皇家化学会 Research Fund 的独立研究计划及申请人简历附件。",
+    "en": "For the Royal Society of Chemistry Research Fund research project and applicant CV attachments."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "RSC Research Fund Guidance for Applicants, 30 Nov 2026–15 Mar 2027 §5.3; current linked example application form pp6–7",
+    "url": "https://www.rsc.org/funding-and-support/funding/research-fund"
+  },
+  "slotOrder": [
+    "abstract",
+    "background",
+    "objectives",
+    "methods",
+    "body",
+    "outcomes",
+    "bibliography",
+    "appendix",
+    "lead-cv",
+    "employment",
+    "education",
+    "awards",
+    "current-funding",
+    "publications",
+    "co-cv",
+    "case-support",
+    "career-benefit",
+    "expenditure",
+    "other-expenses"
+  ],
+  "params": {
+    "part": {
+      "type": "string",
+      "label": {
+        "zh": "附件类型",
+        "en": "Attachment"
+      },
+      "description": "Project: maximum two A4 pages, 10 pt. Each applicant CV: one A4 page. Combined working draft is not one submission file.",
+      "setup": true,
+      "default": "project",
+      "options": [
+        "project",
+        "cv",
+        "co-cv",
+        "draft"
+      ],
+      "optionLabels": {
+        "project": {
+          "zh": "研究计划",
+          "en": "Research project"
+        },
+        "cv": {
+          "zh": "申请人简历",
+          "en": "Lead applicant CV"
+        },
+        "co-cv": {
+          "zh": "共同申请人简历",
+          "en": "Co-applicant CV"
+        },
+        "draft": {
+          "zh": "合并工作稿",
+          "en": "Combined working draft"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  }
+}

@@ -9,7 +9,7 @@
   let author-name(a)={let en=a.at("name_en",default:"");if en not in (none,""){en}else{a.name}}
   let unit-name(u)={let en=u.at("name_en",default:"");if en not in (none,""){en}else{u.name}}
   let units=authors.map(a=>a.affiliation_list.map(unit-name)).flatten().filter(u=>u not in (none,"")).dedup()
-  set document(title:meta.title,author:authors.map(author-name))
+  set document(title:if meta.title == "" {"Untitled manuscript"} else {meta.title},author:authors.map(author-name))
   set text(font:latin-serif,size:10pt,top-edge:0.8em,bottom-edge:0pt,lang:"en")
   set page(paper:get("paper",default:"us-letter"),margin:1in,numbering:none,
     header:context if counter(page).get().first()>1 {

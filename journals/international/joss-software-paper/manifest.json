@@ -1,0 +1,64 @@
+{
+  "id": "joss-software-paper",
+  "name": {
+    "zh": "Journal of Open Source Software 软件论文",
+    "en": "Journal of Open Source Software Paper"
+  },
+  "description": {
+    "zh": "适用于 JOSS 开源软件论文，按官方论文栏目制作 PDF 预览。",
+    "en": "For PDF previews of JOSS software papers using the required software-paper sections."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "JOSS Paper Format (2026) and FIRECODE, JOSS 11(124), 2026",
+    "url": "https://joss.readthedocs.io/en/latest/paper.html"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "repository_url": {
+      "type": "string",
+      "label": {
+        "zh": "软件仓库",
+        "en": "Repository URL"
+      },
+      "description": "Open-source repository link, e.g. https://github.com/org/project"
+    },
+    "archive_url": {
+      "type": "string",
+      "label": {
+        "zh": "存档链接",
+        "en": "Archive URL"
+      },
+      "description": "Permanent archive URL or DOI"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "statement-of-need",
+    "state-of-field",
+    "software-design",
+    "body",
+    "research-impact",
+    "ai-disclosure",
+    "acknowledgements",
+    "funding",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "author-contact",
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

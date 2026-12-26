@@ -71,13 +71,8 @@
   show figure:set block(above:8pt,below:8pt)
   show table:set par.line(numbering:none)
   show table:set par(first-line-indent:0pt,leading:2pt,spacing:2pt)
-  set table(stroke:none,inset:3pt)
-  show table:t=>{
-    let h=t.children.at(0,default:none)
-    if h!=none and h.func()==table.header and not t.children.any(k=>k.func()==table.hline){
-      table(columns:t.columns,table.header(table.hline(stroke:.7pt),..h.children,table.hline(stroke:.5pt)),..t.children.slice(1),table.hline(stroke:.7pt))
-    }else{t}
-  }
+  // Use the engine’s accessible repeated-header table rules, without nesting tables.
+  set table(inset:3pt)
   set math.equation(numbering:"(1)",number-align:right)
   slots.body
   let open-data=if meta.is_blind{get("anonymous_data_availability")}else{get("data_availability")}

@@ -26,7 +26,7 @@
      place(top+left,dx:12.75pt,dy:15pt,image("jice-emblem.png",width:43.5pt,alt:"JICE journal emblem"))
      place(top+right,dx:-6pt,dy:22pt,block(width:365pt,{
       row(strong(name),n:11pt,a:right,below:3pt)
-      row([available online at: #link(url,url)],n:9pt,a:right)
+      row([available online at: #url],n:9pt,a:right)
      }))
      place(top+left,dy:63pt,line(length:100%,stroke:1pt))
     }else{
@@ -56,7 +56,7 @@
      if ok(a){row(strong[Abstract],n:11pt,above:6pt,below:6pt,sticky:true);row(a,n:11pt,j:true)}
      if kw.len()>0{row([*Keywords:* #kw.join(", ")],n:11pt,above:6pt,below:6pt)}
    })
-   block(width:100%,above:0pt,below:6pt,line(length:100%,stroke:.5pt))
+   block(width:100%,above:6pt,below:6pt,line(length:100%,stroke:.5pt))
  }
  set heading(numbering:none)
  show heading:h=>row(if h.level==1{strong(upper(h.body))}else if h.level==2{strong(h.body)}else{strong(emph(h.body))},

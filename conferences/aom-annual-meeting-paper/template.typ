@@ -114,8 +114,8 @@
   if available("appendix"){
     pagebreak(weak:true)
     heading(numbering:none)[APPENDIX A]
-    set figure(numbering:"A1")
-    set math.equation(numbering:"(A1)")
+    set figure(numbering:n=>[A#n])
+    set math.equation(numbering:n=>[(A#n)])
     counter(figure.where(kind:table)).update(0)
     counter(figure.where(kind:image)).update(0)
     counter(math.equation).update(0)

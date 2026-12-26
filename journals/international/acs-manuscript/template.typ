@@ -13,7 +13,7 @@
   let cm=latin-serif.at(4)
   let lead=if dbl {12pt} else {4pt}
   let footer-offset=22pt
-  set document(title:title,author:authors.map(a=>a.name))
+  set document(title: if title == "" {"Untitled manuscript"} else {title},author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in,footer-descent:footer-offset,
     footer:context align(center,text(font:cm,size:10pt,counter(page).display("1"))))
   set text(font:cm,size:10pt,lang:meta.lang_code,hyphenate:true,top-edge:.8em,bottom-edge:0pt)

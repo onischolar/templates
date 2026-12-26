@@ -4,12 +4,24 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   show: oni-figures
-  let mode = meta.at("attachment", default: "draft")
+  let legacy-part = meta.at("document_part", default: "")
+  let mode = if legacy-part == "data-sample" { "data" } else if legacy-part == "data-management" { "dmp" } else if legacy-part != "" { legacy-part } else { meta.at("attachment", default: "draft") }
   let blind = meta.at("is_blind", default: false)
   let title = meta.at("title", default: "")
   let authors = if blind { () } else { meta.at("authors", default: ()) }
   let applicant = if authors.len() > 0 { authors.first().at("name", default: "") } else { "" }
-  let src(k) = slots.at(k, default: none)
+  // Earlier and alternate draft section names share one official destination.
+  let aliases = ("organization": ("methods",), "translated-text": ("translation",),)
+  let src(k) = {
+    let values = ((k,) + aliases.at(k, default: ())).map(key => slots.at(key, default: none))
+    let unique = ()
+    for value in values {
+      if value not in (none, "", [], [ ]) and not unique.contains(value) {
+        unique.push(value)
+      }
+    }
+    if unique.len() == 0 { none } else { unique.join(parbreak()) }
+  }
   let has(k) = src(k) not in (none, "", [], [ ])
   let bib = has("bibliography") or slots.at("bib_manual", default: none) != none or slots.at("bib_entries", default: ()).len() > 0
   let put(k, parent: 1) = if has(k) {
@@ -17,7 +29,7 @@
     src(k)
     parbreak()
   }
-  set document(title: title)
+  set document(title: if title in (none, "") { "Research proposal" } else { title })
   // The 2026 programme explicitly prohibits running headers and cover pages in narrative.pdf.
   set page(paper: "us-letter", margin: 1in, numbering: "1", number-align: center + bottom)
   set text(font: latin-serif, size: 11pt, fill: black, lang: "en", top-edge: 1em, bottom-edge: 0pt)
@@ -64,17 +76,18 @@
   }
   let resume = {
     if applicant != "" { align(center, text(weight: "bold", size: 12pt, applicant)) }
-    section("Current and past positions", "positions")
-    section("Education", "education")
-    section("Awards and honors", "honors")
-    section("Publications", "publications")
-    section("Professional activities", "activities")
-    section("Skills and languages", "skills")
+    put("resume")
+    optional("Current and past positions", "positions")
+    optional("Education", "education")
+    optional("Awards and honors", "honors")
+    optional("Publications", "publications")
+    optional("Professional activities", "activities")
+    optional("Skills and languages", "skills")
   }
   let translation = {
-    section("Original text", "original-text")
+    if has("original-text") { section("Original text", "original-text") }
     if has("translated-text") {
-      pagebreak(weak: true)
+      if has("original-text") { pagebreak(weak: true) }
       section("Edited or translated text", "translated-text")
     }
   }
@@ -93,10 +106,11 @@
     narrative
     if has("workplan") { pagebreak(weak: true); workplan }
     if bib { pagebreak(weak: true); references }
-    if ("positions", "education", "honors", "publications", "activities", "skills").any(has) { pagebreak(weak: true); resume }
+    if ("resume", "positions", "education", "honors", "publications", "activities", "skills").any(has) { pagebreak(weak: true); resume }
     if has("original-text") or has("translated-text") { pagebreak(weak: true); translation }
     if has("visual") { pagebreak(weak: true); put("visual", parent: 0) }
     if has("data-sample") { pagebreak(weak: true); put("data-sample", parent: 0) }
     if has("data-management") { pagebreak(weak: true); section("Data Management Plan", "data-management") }
+    if has("appendix") { pagebreak(weak: true); optional("Working appendix (draft only)", "appendix") }
   }
 }

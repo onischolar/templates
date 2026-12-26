@@ -66,12 +66,13 @@
       for u in units{align(center,text(size:9pt,u))}
     }
     if has(s("abstract")) or has(s("ccs-concepts")){
-      block(width:100%,inset:(x:24pt),{
+      block(width:100%,inset:(x:24pt),above:if authors.len()>0 and units.len()>0{8pt}else{0pt},{
         line(length:100%,stroke:0.5pt)
         block(above:5pt,below:3pt,strong([Abstract]))
         text(style:"italic",s("abstract"))
         if has(s("ccs-concepts")){parbreak();[*CCS Concepts*];parbreak();s("ccs-concepts")}
         if meta.keywords_list.len()>0{parbreak();[*Keywords:* #meta.keywords_list.join(", ")]}
+        v(6pt)
         line(length:100%,stroke:0.5pt)
       })
     }

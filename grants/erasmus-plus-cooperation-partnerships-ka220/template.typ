@@ -1,4 +1,5 @@
 #import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
 
 #let oni-template(meta: (:), slots: (:)) = {
   let has(x)=x not in (none,"",[],[ ])
@@ -8,17 +9,20 @@
     if v==none{default}else{str(v)}
   }
   let title=meta.at("title",default:"")
-  let sector=vmeta("sector",default:"hed")
+  let action-mode=vmeta("action",default:"ka220")
+  let small=action-mode.starts-with("ka210-")
+  let sector=if small { action-mode.slice(6) } else { vmeta("sector",default:"hed") }
   let fields=(hed:"higher education",sch:"school education",vet:"vocational education and training",adu:"adult education",you:"youth")
-  let action=[Cooperation partnerships in #fields.at(sector,default:"higher education") (KA220-#upper(sector))]
+  let action=[#if small { [Small-scale partnerships] } else { [Cooperation partnerships] } in #fields.at(sector,default:"higher education") (#if small { [KA210] } else { [KA220] }-#upper(sector))]
   let field=fields.at(sector,default:"higher education")
   let year=vmeta("call_year",default:"2027")
   let round=vmeta("round",default:"Round 1")
   let blind=meta.at("is_blind",default:false)
-  let any-content=("abstract","summary-objectives","summary-implementation","summary-results","project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en","partnership-composition","budget","grant-distribution","applicant-organisation","partner-organisations","priorities-topics","project-description","needs-analysis","partnership-arrangements","impact-dissemination","work-package-overview","project-management","work-packages","activities","activity-description","body","appendix","bibliography","bib_manual").any(k=>has(s(k)))
+  let any-content=("abstract","summary-objectives","summary-implementation","summary-results","project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en","partnership-composition","budget","grant-distribution","applicant-organisation","partner-organisations","priorities-topics","project-description","needs-analysis","partnership-arrangements","impact-dissemination","work-package-overview","project-management","work-packages","activities","activity-description","body","appendix","bibliography","bib_manual","small-objectives","small-target-groups","small-motivation","small-organisational-needs","small-transnational","small-horizontal","small-partnership-formation","small-management","small-platforms","small-tasks","activity-targets","activity-objectives","activity-results","activity-cost","impact-evaluation","impact-sustainability","impact-sharing").any(k=>has(s(k)))
   let blue=rgb("#315b88")
   let light=rgb("#2f7bbb")
   show:oni-academic-defaults.with(table-align:left)
+  show: oni-figures
   set document(title:if has(title){title}else{[Cooperation partnerships]})
   let header={
     set text(size:8pt,font:("Arial",)+latin-sans,fill:rgb("#666666"))
@@ -94,6 +98,84 @@
     kv([National Agency],vmeta("agency"))
     kv([Language used in the form],vmeta("application_language"))
     kv([Project lump sum (EUR)],vmeta("lump_sum"))
+    if small {
+      let answer(label,k)=if has(s(k)){
+        block(width:100%,fill:luma(230),inset:(x:4pt,y:4pt),sticky:true,above:6pt,below:4pt,label)
+        s(k)
+        parbreak()
+      }
+      if has(s("priorities-topics")){
+        major([Priorities and topics])
+        s("priorities-topics")
+      }
+      if ("project-description","small-objectives","small-target-groups","small-motivation","needs-analysis","small-organisational-needs","small-transnational","small-horizontal","body").any(k=>has(s(k))) {
+        major([Project description])
+        answer([Concrete objectives, outcomes and priorities], "small-objectives")
+        if has(s("project-description")) { s("project-description"); parbreak() }
+        if has(s("body")) { s("body"); parbreak() }
+        answer([Target groups and identified needs], "small-target-groups")
+        answer([Motivation and funding rationale], "small-motivation")
+        answer([Needs and goals of participating organisations and target groups], "small-organisational-needs")
+        if has(s("needs-analysis")) { s("needs-analysis"); parbreak() }
+        answer([Benefits of transnational cooperation], "small-transnational")
+        answer([Inclusion, sustainability, digital dimension and civic engagement], "small-horizontal")
+      }
+      if (not blind and ("applicant-organisation","partner-organisations","partnership-composition").any(k=>has(s(k)))) or ("partnership-arrangements","small-partnership-formation","small-management","small-platforms","small-tasks").any(k=>has(s(k))) {
+        major([Participating organisations])
+        if not blind {
+          sub([Applicant organisation],"applicant-organisation")
+          sub([Partner organisations],"partner-organisations")
+          if has(s("partnership-composition")) { s("partnership-composition") }
+        }
+        heading(level:2,[Cooperation arrangements])
+        if has(s("partnership-arrangements")) { s("partnership-arrangements"); parbreak() }
+        answer([Partnership formation and strengths], "small-partnership-formation")
+        answer([Project management and communication], "small-management")
+        answer([Use of Erasmus+ platforms], "small-platforms")
+        answer([Partner tasks and responsibilities], "small-tasks")
+      }
+      if ("activities","activity-description","activity-targets","activity-objectives","activity-results","activity-cost","work-package-overview","project-management","work-packages").any(k=>has(s(k))) {
+        major([Activities])
+        data([Planned activities],"activities")
+        // The published KA220's more generic work-plan fields remain usable as part of activity planning.
+        if has(s("work-package-overview")) { s("work-package-overview"); parbreak() }
+        if has(s("project-management")) { s("project-management"); parbreak() }
+        if has(s("work-packages")) { s("work-packages"); parbreak() }
+        heading(level:2,[Activity details])
+        answer([Content of the proposed activity],"activity-description")
+        answer([Target groups and beneficiaries],"activity-targets")
+        answer([Contribution to project objectives],"activity-objectives")
+        answer([Expected results],"activity-results")
+        answer([Determination of grant amount],"activity-cost")
+      }
+      if has(s("budget")) or has(s("grant-distribution")) {
+        major([Budget summary])
+        data([Activities and estimated costs (EUR)],"budget")
+        if has(s("grant-distribution")) { s("grant-distribution") }
+        kv([Project lump sum (EUR)],vmeta("lump_sum"))
+      }
+      if ("impact-dissemination","impact-evaluation","impact-sustainability","impact-sharing").any(k=>has(s(k))) {
+        major([Impact and follow-up])
+        if has(s("impact-dissemination")) { s("impact-dissemination"); parbreak() }
+        answer([Evaluation and measurement of objectives],"impact-evaluation")
+        answer([Long-term development and continued use],"impact-sustainability")
+        answer([Sharing and use of results],"impact-sharing")
+      }
+      if ("abstract","summary-objectives","summary-implementation","summary-results","project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en").any(k=>has(s(k))) {
+        major([Project summary])
+        if has(s("abstract")) { s("abstract") }
+        answer([Objectives],"summary-objectives")
+        answer([Implementation],"summary-implementation")
+        answer([Results],"summary-results")
+        if ("project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en").any(k=>has(s(k))){
+          heading(level:2,[English translation])
+          if has(s("project-summary-en")) and s("project-summary-en")!=s("abstract"){s("project-summary-en")}
+          answer([Objectives],"summary-objectives-en")
+          answer([Implementation],"summary-implementation-en")
+          answer([Results],"summary-results-en")
+        }
+      }
+    } else {
     let sumkeys=("abstract","summary-objectives","summary-implementation","summary-results","project-summary-en","summary-objectives-en","summary-implementation-en","summary-results-en")
     if sumkeys.any(k=>has(s(k))) {
       major([Project summary])
@@ -157,10 +239,11 @@
       if has(s("activity-description")){sub([Description of the activities],"activity-description")}
     }
     if has(s("body")){s("body")}
+    }
     if has(s("appendix")){major([Annexes]);s("appendix")}
-    if has(s("bibliography")) or has(s("bib_manual")){
+    if has(s("bibliography")) or has(s("bib_manual")) or slots.at("bib_entries",default:()).len()>0 {
       major([References])
-      if has(s("bibliography")){s("bibliography")}else{s("bib_manual")}
+      render-bib(slots.bibliography,size:10pt,leading:2pt,entry-spacing:3pt)
     }
   }
 }

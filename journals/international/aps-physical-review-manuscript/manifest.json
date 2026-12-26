@@ -1,0 +1,86 @@
+{
+  "id": "aps-physical-review-manuscript",
+  "name": {
+    "zh": "APS Physical Review 常规论文",
+    "en": "APS Physical Review Regular Article"
+  },
+  "description": {
+    "zh": "适用于 Physical Review A–E、Physical Review Applied、Fluids、Materials、Research、X 等常规论文，含双栏与单栏稿。",
+    "en": "For regular articles in Physical Review A–E, Applied, Fluids, Materials, Research and X in one- or two-column manuscript format."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "APS REVTeX 4.2f author guide and current Physical Review journal author instructions",
+    "url": "https://journals.aps.org/revtex/revtex-faq"
+  },
+  "citationStyle": "american-physics-society",
+  "requires": "0.18.4",
+  "params": {
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "版式",
+        "en": "Layout"
+      },
+      "description": "Select the manuscript layout",
+      "options": [
+        "reprint",
+        "preprint"
+      ],
+      "optionLabels": {
+        "reprint": {
+          "zh": "双栏重印稿",
+          "en": "Two-column reprint"
+        },
+        "preprint": {
+          "zh": "单栏预印稿",
+          "en": "Single-column preprint"
+        }
+      },
+      "default": "reprint"
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作组",
+        "en": "Collaboration"
+      },
+      "description": "Name of a collaboration, if applicable"
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Date"
+      },
+      "description": "Manuscript date, e.g. January 15, 2026"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "competing-interests",
+    "data-availability",
+    "appendix",
+    "bibliography",
+    "supplementary-material"
+  ],
+  "review": {
+    "privateFields": [
+      "correspondence",
+      "repository_url",
+      "archive_url"
+    ],
+    "privateSlots": [
+      "author-contact",
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  }
+}

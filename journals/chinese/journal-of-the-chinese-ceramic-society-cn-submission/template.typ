@@ -43,7 +43,7 @@
         place(top+right,dx:-7pt,dy:24.8pt,den)
         place(top+center,dy:34.55pt,line(length:306pt,stroke:.5pt))
         place(top+center,dy:35.55pt,line(length:306pt,stroke:.5pt))
-        place(top+center,dy:42.5pt,link("https://jccsoc.cbpt.cnki.net")[http://www.gxyb.cbpt.cnki.net])
+        place(top+center,dy:42.5pt,text("http://www.gxyb.cbpt.cnki.net"))
         if p(g("doi")){place(top+right,dy:42.5pt,box(width:190pt,align(right,[DOI: #g("doi")])))}
       }))
     }else{

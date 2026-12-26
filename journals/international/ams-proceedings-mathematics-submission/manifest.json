@@ -1,22 +1,51 @@
 {
   "id": "ams-proceedings-mathematics-submission",
   "name": {
-    "zh": "《Proceedings of the American Mathematical Society》投稿稿",
-    "en": "Proceedings of the American Mathematical Society Submission"
+    "zh": "美国数学学会 AMS 期刊论文投稿稿",
+    "en": "AMS Proceedings, Transactions and Journal Submission"
   },
   "description": {
-    "zh": "适用于《Proceedings of the American Mathematical Society》的研究论文投稿。",
-    "en": "For research article submissions to the Proceedings of the American Mathematical Society."
+    "zh": "适用于 Proceedings of the American Mathematical Society、Transactions of the American Mathematical Society 与 Journal of the American Mathematical Society 的研究论文投稿。",
+    "en": "For research submissions to Proceedings of the AMS, Transactions of the AMS and Journal of the AMS."
   },
   "class": "article",
   "category": "journal",
   "lang": "en-US",
   "citationStyle": "elsevier-with-titles-alphabetical",
   "reference": {
-    "label": "American Mathematical Society official PROC author template",
+    "label": "AMS official PROC, TRAN and JAMS manuscript topmatter templates",
     "url": "https://www.overleaf.com/latex/templates/latex-template-for-the-proceedings-of-the-american-mathematical-society-proc/cgzwtjhcqtwf"
   },
   "params": {
+    "journal": {
+      "type": "string",
+      "label": {
+        "zh": "期刊",
+        "en": "Journal"
+      },
+      "description": "Choose the AMS journal for the manuscript header.",
+      "default": "proc",
+      "options": [
+        "proc",
+        "tran",
+        "jams"
+      ],
+      "optionLabels": {
+        "proc": {
+          "zh": "Proceedings of the AMS",
+          "en": "Proceedings of the AMS"
+        },
+        "tran": {
+          "zh": "Transactions of the AMS",
+          "en": "Transactions of the AMS"
+        },
+        "jams": {
+          "zh": "Journal of the AMS",
+          "en": "Journal of the AMS"
+        }
+      },
+      "setup": true
+    },
     "msc_primary": {
       "type": "string",
       "label": {

@@ -1,0 +1,90 @@
+{
+  "id": "jsps-invitational-fellowship-research-plan",
+  "name": {
+    "zh": "日本学术振兴会 JSPS 外国人招へい研究者 L-2/S-2 研究计划调书（英文表）",
+    "en": "JSPS Invitational Fellowships L-2/S-2 Research Proposal"
+  },
+  "description": {
+    "zh": "适用于 JSPS FY2027 长期与短期外国人邀请研究计划调书英文表，正文可选英语或日语。",
+    "en": "For the FY2027 JSPS Invitational Fellowship long-term L-2 and short-term S-2 English forms; English or Japanese entries."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "en",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "JSPS FY2027 Invitational Fellowships Application Instructions and L-2/S-2 English Word forms",
+    "url": "https://www.jsps.go.jp/english/e-inv/application/guideline.html"
+  },
+  "slotOrder": [
+    "abstract",
+    "purpose",
+    "body",
+    "invitation-plan",
+    "plan-page-two",
+    "plan-page-three",
+    "preparation",
+    "hosting",
+    "contribution",
+    "ethics",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "scheme": {
+      "type": "string",
+      "label": {
+        "zh": "邀请类型",
+        "en": "Fellowship"
+      },
+      "description": "L-2 long term: seven pages; S-2 short term: five. Use the continuation slots only for L-2.",
+      "setup": true,
+      "default": "long",
+      "options": [
+        "long",
+        "short"
+      ],
+      "optionLabels": {
+        "long": {
+          "zh": "长期邀请（L-2）",
+          "en": "Long-term L-2"
+        },
+        "short": {
+          "zh": "短期邀请（S-2）",
+          "en": "Short-term S-2"
+        }
+      }
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Text language"
+      },
+      "description": "The official English form allows Japanese or English entries.",
+      "setup": true,
+      "default": "en",
+      "options": [
+        "en",
+        "ja"
+      ],
+      "optionLabels": {
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        },
+        "ja": {
+          "zh": "日语",
+          "en": "Japanese"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  }
+}

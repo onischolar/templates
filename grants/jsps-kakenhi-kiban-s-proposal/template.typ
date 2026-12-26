@@ -91,7 +91,7 @@
   show table.cell:set par(leading:2pt,spacing:2pt)
   let fixed(items,h)=block(width:100%,inset:0pt,above:3pt,below:4pt,{
     set par(spacing:0pt,leading:0pt,first-line-indent:0pt)
-    block(width:100%,height:h,stroke:1.4pt,inset:0pt,{
+    block(width:100%,height:calc.max(h, calc.max(..items.map(item => item.at(1) + 2pt + item.at(2) + 6pt))),stroke:1.4pt,inset:0pt,{
       for (x,y,z,t) in items {
         context {
           let off=calc.max(0pt,x - 4pt)
@@ -104,7 +104,7 @@
       }
     })
   })
-  let label-title(x)=block(above:0pt,below:3pt,sticky:true,text(font:hf,weight:"bold",x))
+  let label-title(x,above:0pt)=block(above:above,below:3pt,sticky:true,text(font:hf,weight:"bold",x))
   let previous()={
     grid(columns:(1.2fr,.75fr,2.3fr,1fr),stroke:.5pt,inset:4pt,align:left+top,
       bi([研究種目名],[Research Category]),bi([課題番号],[Project Number]),bi([研究課題名],[Title of the Research Project]),bi([研究期間],[Research Period]),
@@ -151,7 +151,7 @@
     if i==0{
       label-title(bi([（概要）],[[SUMMARY]]))
       if has(s("abstract")){s("abstract")}else{v(54pt)}
-      label-title(bi([（本文）],[[MAIN TEXT]]))
+      label-title(bi([（本文）],[[MAIN TEXT]]),above:if has(s("abstract")){10pt}else{0pt})
       s("body")
       bib()
     }else if i==1{s("ethics")}

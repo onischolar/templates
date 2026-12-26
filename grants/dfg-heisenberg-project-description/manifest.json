@@ -1,0 +1,84 @@
+{
+  "id": "dfg-heisenberg-project-description",
+  "name": {
+    "zh": "DFG Heisenberg 项目申请正文",
+    "en": "DFG Heisenberg Project Description"
+  },
+  "description": {
+    "zh": "适用于德国研究基金会 Heisenberg 53.19 elan 德语和英语项目说明。",
+    "en": "German and English DFG 53.19 elan project description."
+  },
+  "category": "report",
+  "lang": "de",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "DFG form 53.19 elan 09/22; 54.02 03/25; official DE/EN RTF",
+    "url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/heisenberg/forms-guidelines"
+  },
+  "slotOrder": [
+    "profile",
+    "research-topics",
+    "body",
+    "relevance",
+    "grant-title",
+    "grant-links",
+    "grant-relevance",
+    "bibliography",
+    "host",
+    "publication-cost",
+    "cooperation",
+    "past-cooperation",
+    "dfg-funding",
+    "third-party",
+    "other-proposals"
+  ],
+  "params": {
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "城市",
+        "en": "City"
+      },
+      "description": "Enter the applicant city.",
+      "default": "",
+      "setup": true
+    },
+    "proposal_type": {
+      "type": "string",
+      "label": {
+        "zh": "申请类型",
+        "en": "Proposal type"
+      },
+      "description": "Select new grant or renewal.",
+      "default": "none",
+      "setup": true,
+      "options": [
+        "none",
+        "new",
+        "renewal"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "未选择",
+          "en": "Not selected"
+        },
+        "new": {
+          "zh": "新申请",
+          "en": "New application"
+        },
+        "renewal": {
+          "zh": "续期",
+          "en": "Renewal"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

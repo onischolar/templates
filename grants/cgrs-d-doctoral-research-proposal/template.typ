@@ -4,13 +4,25 @@
 #let oni-template(meta: (:), slots: (:)) = {
   show: oni-academic-defaults
   show: oni-figures
-  let src(k) = slots.at(k, default: none)
+  // Earlier and alternate draft section names share one official destination.
+  let aliases = ("background": ("context",), "methods": ("methodology",), "significance": ("contribution",),)
+  let src(k) = {
+    let values = ((k,) + aliases.at(k, default: ())).map(key => slots.at(key, default: none))
+    let unique = ()
+    for value in values {
+      if value not in (none, "", [], [ ]) and not unique.contains(value) {
+        unique.push(value)
+      }
+    }
+    if unique.len() == 0 { none } else { unique.join(parbreak()) }
+  }
   let present(k) = src(k) not in (none, "", [], [ ])
-  let agency = meta.at("agency", default: "nserc")
+  let legacy-part = meta.at("document_part", default: "")
+  let agency = if legacy-part != "" { "sshrc" } else { meta.at("agency", default: "nserc") }
   let cihr = agency == "cihr"
   let nserc = agency == "nserc"
   let sshrc = agency == "sshrc"
-  let selected = meta.at("attachment", default: "draft")
+  let selected = if legacy-part != "" { legacy-part } else { meta.at("attachment", default: "draft") }
   let fr = meta.at("document_language", default: "en") == "fr" or meta.at("lang", default: "en").starts-with("fr")
   let translate(en, french) = if fr { french } else { en }
   let title = meta.at("title", default: "")
@@ -23,7 +35,7 @@
     heading(numbering: none, level: 2, outlined: false, name)
     src(k)
   }
-  set document(title: title, author: if author == "" { () } else { (author,) })
+  set document(title: if title in (none, "") { "Research proposal" } else { title }, author: if author == "" { () } else { (author,) })
   set page(
     paper: "us-letter",
     margin: 2cm,
@@ -93,6 +105,25 @@
     heading1(translate([Justification for eligibility of proposed research], [Justification de l’admissibilité de la recherche proposée]))
     if present("research-eligibility") { src("research-eligibility") }
   }
+  let contributions = {
+    heading1(translate([Research contributions, relevant experience and activities], [Contributions à la recherche, expérience et activités pertinentes]))
+    section("research-contributions", translate([Part I — Research contributions], [Partie I — Contributions à la recherche]))
+    if present("experience") or present("activities") {
+      heading(numbering: none, level: 2, outlined: false, translate([Part II — Applicant’s statement], [Partie II — Déclaration de la personne candidate]))
+      if present("experience") {
+        heading(numbering: none, level: 3, outlined: false, translate([Relevant experience], [Expérience pertinente]))
+        src("experience")
+      }
+      if present("activities") {
+        heading(numbering: none, level: 3, outlined: false, translate([Relevant activities], [Activités pertinentes]))
+        src("activities")
+      }
+    }
+  }
+  let inclusions = {
+    heading1(translate([Allowable inclusions], [Circonstances particulières]))
+    if present("inclusions") { src("inclusions") }
+  }
   let summary = {
     proposal
     // CIHR includes references in the proposal page limit, not a separate file.
@@ -102,15 +133,17 @@
     summary
     if not cihr and (bib or present("bibliography-extra")) { pagebreak(weak: true); references }
     if cihr and present("training-expectations") { pagebreak(weak: true); training }
+    if sshrc and (present("research-contributions") or present("experience") or present("activities")) { pagebreak(weak: true); contributions }
+    if sshrc and present("inclusions") { pagebreak(weak: true); inclusions }
     if nserc and present("research-eligibility") { pagebreak(weak: true); eligibility }
   } else if selected == "proposal" { summary }
   else if selected == "references" { references }
+  else if selected == "contributions" { contributions }
+  else if selected == "inclusions" { inclusions }
   else if selected == "training" {
     training
-    if not has-proposal and (bib or present("bibliography-extra")) { references }
   }
   else if selected == "eligibility" {
     eligibility
-    if not has-proposal and (bib or present("bibliography-extra")) { references }
   }
 }

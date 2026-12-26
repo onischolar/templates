@@ -54,8 +54,7 @@
         counter(page).display("1")
         if licence in licence-set {
           linebreak()
-          let id = lower(licence.replace("CC ", "").replace(" 4.0", ""))
-          link("https://creativecommons.org/licenses/" + id + "/4.0/")[Licence: #licence]
+          [Licence: #licence]
         }
       })
     })

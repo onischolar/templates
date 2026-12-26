@@ -11,14 +11,14 @@
   let affiliation(u) = numbering("a", units.position(x => x == u) + 1)
   let pnas-color = rgb("#283d56")
   let has-classification = m("classification") != ""
-  set document(title: meta.title, author: authors.map(a => a.name))
+  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: authors.map(a => a.name))
   let full-opening = "opening" in slots
   set page(columns: if full-opening { 1 } else { 2 }, width: 585pt, height: 782.64pt, margin: (left: 37pt, right: 37pt, top: 55pt, bottom: 40pt),
     footer: context {
       set text(font: latin-sans, size: 7pt, fill: pnas-color)
       let pg = counter(page).get().first()
       let count = [#pg of #counter(page).final().first()]
-      let link-text = if m("doi") != "" { link("https://doi.org/" + m("doi"), "https://doi.org/" + m("doi")) } else { link("https://www.pnas.org", "pnas.org") }
+      let link-text = if m("doi") != "" { "https://doi.org/" + m("doi") } else { "pnas.org" }
       if calc.odd(pg) { [#strong[PNAS] #h(9pt) #link-text #h(1fr) #count] }
       else { [#count #h(9pt) #link-text #h(1fr) #strong[PNAS]] }
     })

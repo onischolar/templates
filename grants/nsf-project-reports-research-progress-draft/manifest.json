@@ -1,0 +1,80 @@
+{
+  "id": "nsf-project-reports-research-progress-draft",
+  "name": {
+    "zh": "NSF Research.gov 科研进展报告草稿",
+    "en": "NSF Research.gov Project Reports"
+  },
+  "description": {
+    "zh": "适用于 NSF 年度、最终年度、中期科研进展报告和公众成果报告的线上起草。",
+    "en": "Draft NSF Research.gov annual, final annual, interim project reports, and public outcomes."
+  },
+  "category": "report",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NSF PAPPG 24-1 Chapter VII.D; Research.gov Project Report Getting Started Guide",
+    "url": "https://www.nsf.gov/awards/report-your-outcomes"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "goals",
+    "accomplishments",
+    "training",
+    "dissemination",
+    "next-period",
+    "products",
+    "participants",
+    "impact",
+    "change",
+    "problems",
+    "special",
+    "public-outcomes",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "文档部分"
+      },
+      "description": "Export the selected attachment alone. Draft includes all sections for editing; follow the specific call limits.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "progress",
+        "public",
+        "support"
+      ],
+      "optionLabels": {
+        "draft": {
+          "en": "Working draft (all research fields)",
+          "zh": "Working draft (all research fields)"
+        },
+        "progress": {
+          "en": "Annual / interim / final annual narrative",
+          "zh": "Annual / interim / final annual narrative"
+        },
+        "public": {
+          "en": "Public outcomes report (800 words)",
+          "zh": "Public outcomes report (800 words)"
+        },
+        "support": {
+          "en": "Supporting PDF (tables or charts)",
+          "zh": "Supporting PDF (tables or charts)"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

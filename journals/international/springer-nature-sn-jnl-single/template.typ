@@ -34,7 +34,7 @@
   }
   let declarations = ("funding","competing-interests","ethics","consent-publication","data-availability","materials-availability","code-availability","author-contribution")
   let lab = ([Funding], [Competing interests], [Ethics approval and consent to participate], [Consent for publication], [Data availability], [Materials availability], [Code availability], [Author contribution])
-  set document(title: meta.title, author: names)
+  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: names)
   set columns(gutter: 8mm)
   set page(paper: "a4", columns: if double {2} else {1},
     margin: (inside: inner, outside: outer, top: 26mm, bottom: if double {55mm} else {76.75mm}),

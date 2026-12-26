@@ -4,15 +4,15 @@
   "category": "report",
   "lang": "en",
   "name": {
-    "zh": "Erasmus+ KA220 合作伙伴项目申请书",
-    "en": "Erasmus+ KA220 Cooperation Partnerships Application Draft"
+    "zh": "Erasmus+ KA220/KA210 合作伙伴项目申请书",
+    "en": "Erasmus+ KA220 / KA210 Partnerships Application Draft"
   },
   "description": {
-    "zh": "适用于 Erasmus+ 2027 高等教育、学校教育、职业教育、成人教育及青年合作伙伴项目（KA220）在线申请的项目正文草稿。",
-    "en": "Draft application content for Erasmus+ 2027 KA220 cooperation partnerships in higher, school, vocational and adult education and youth."
+    "zh": "适用于 Erasmus+ 2027 KA220 合作伙伴项目及 KA210 小型合作伙伴项目各教育与青年领域的在线申请正文草稿。",
+    "en": "For Erasmus+ 2027 KA220 cooperation partnerships and KA210 small-scale partnerships in the applicable education and youth sectors."
   },
   "reference": {
-    "label": "European Commission, 2027 KA220-HED/SCH/VET/ADU/YOU official information templates (18 Nov 2026), Round 1",
+    "label": "European Commission 2027 KA220/KA210 information templates 18 Nov 2026, Round 1 (KA210-SCH/VET/ADU/YOU)",
     "url": "https://erasmus-plus.ec.europa.eu/resources-and-tools/documents-and-guidelines/2027-template-application-form-cooperation-partnerships-in-higher-education-ka220-hed"
   },
   "citationStyle": "apa",
@@ -156,6 +156,45 @@
       "description": "Enter the selected fixed lump sum.",
       "setup": false,
       "default": ""
+    },
+    "action": {
+      "type": "string",
+      "label": {
+        "en": "Action",
+        "zh": "项目类别"
+      },
+      "description": "Choose KA220 and use its Field option, or select a KA210 field directly. Draft for transfer to the online application.",
+      "default": "ka220",
+      "setup": true,
+      "options": [
+        "ka220",
+        "ka210-sch",
+        "ka210-vet",
+        "ka210-adu",
+        "ka210-you"
+      ],
+      "optionLabels": {
+        "ka220": {
+          "en": "KA220 Cooperation partnerships",
+          "zh": "KA220 合作伙伴"
+        },
+        "ka210-sch": {
+          "en": "KA210 School education",
+          "zh": "KA210 学校教育"
+        },
+        "ka210-vet": {
+          "en": "KA210 Vocational education",
+          "zh": "KA210 职业教育"
+        },
+        "ka210-adu": {
+          "en": "KA210 Adult education",
+          "zh": "KA210 成人教育"
+        },
+        "ka210-you": {
+          "en": "KA210 Youth",
+          "zh": "KA210 青年"
+        }
+      }
     }
   },
   "slotOrder": [
@@ -184,7 +223,24 @@
     "activity-description",
     "body",
     "appendix",
-    "bibliography"
+    "bibliography",
+    "small-objectives",
+    "small-target-groups",
+    "small-motivation",
+    "small-organisational-needs",
+    "small-transnational",
+    "small-horizontal",
+    "small-partnership-formation",
+    "small-management",
+    "small-platforms",
+    "small-tasks",
+    "activity-targets",
+    "activity-objectives",
+    "activity-results",
+    "activity-cost",
+    "impact-evaluation",
+    "impact-sustainability",
+    "impact-sharing"
   ],
   "review": {
     "privateFields": [

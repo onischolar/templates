@@ -23,7 +23,7 @@
     })
    }
    else if calc.rem(n,2)==0 {
-    B([#link("https://callej.org",[https://callej.org]) #h(1fr) #if named and ok(p("short_author")){p("short_author")}#h(1fr)])
+    B([#text("https://callej.org") #h(1fr) #if named and ok(p("short_author")){p("short_author")}#h(1fr)])
    }else{[E-ISSN: 2187-9036 #h(1fr) CALL-EJ]}
   },
   footer:context{
@@ -68,14 +68,14 @@
     table.hline(y:0,stroke:.5pt),
     [],if ok(s("abstract")){abstract-head}else{[]},[],
     table.hline(y:1,stroke:1pt),
-    table.cell(align:bottom+left,inset:(left:0.3pt,right:5.4pt,top:3.5pt,bottom:3.5pt),{
+    table.cell(align:bottom+left,inset:(left:0.3pt,right:5.4pt,top:3.5pt,bottom:9.5pt),{
      set par(leading:1.8pt,spacing:1.8pt,justify:false)
      if kw.len()>0{[#text([Keywords],fill:orange,weight:"bold"): #kw.join(", ")]}
     }),
-    {
+    table.cell(inset:(left:5.4pt,right:5.4pt,top:3.5pt,bottom:9.5pt),{
      set par(leading:1.8pt,spacing:1.8pt,justify:true)
      if ok(s("abstract")){s("abstract")}
-    },[],
+    }),[],
     table.hline(y:2,stroke:1pt),
    )
   },above:9pt,below:12pt)

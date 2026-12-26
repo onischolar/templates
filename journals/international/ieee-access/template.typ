@@ -26,16 +26,16 @@
     while n>0 and measure(box(f(shorten(n)))).width>405pt { n-=1 }
     f(shorten(n))
   }
-  set document(title: meta.title, author: names)
+  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: names)
   set columns(gutter: 20pt)
   set page(width:8in, height:783pt, margin:(x:margins, top:65pt, bottom:52pt), columns:2,
     foreground: context {
       let n=counter(page).get().first()
       let odd=calc.odd(n)
       if n==1 {
-        place(top+left, dx: 446.9pt, dy: 18pt, image("access-title-logo.jpeg",width:92pt))
+        place(top+left, dx: 446.9pt, dy: 18pt, image("access-title-logo.jpeg",width:92pt,alt:"IEEE Access"))
       } else {
-        place(top+left, dx:if odd {462pt} else {37pt}, dy:18pt, image("access-running-logo.jpeg",width:77pt))
+        place(top+left, dx:if odd {462pt} else {37pt}, dy:18pt, image("access-running-logo.jpeg",width:77pt,alt:"IEEE Access"))
         place(top+left, dx:if odd {37pt} else {130pt}, dy:22pt, block(width:405pt,align(if odd {left} else {right},compact(if author-head=="" {head}else{author-head+": "+head}))))
       }
       place(top+left, dx:margins, dy:if n==1 {44.7pt}else{36.5pt},line(length:width,stroke:0.5pt))

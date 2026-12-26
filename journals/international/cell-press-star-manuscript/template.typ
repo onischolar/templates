@@ -31,7 +31,7 @@ if x!=none{x.name_en}else{n}}).filter(s=>s not in ("",none)).dedup()
     if a in corr {m.push("*" * (corr.position(b=>b==a)+1))}
     m.join(",")
   }
-  set document(title:meta.title,author:authors.map(a=>a.name))
+  set document(title:if meta.title == "" {"Untitled manuscript"} else {meta.title},author:authors.map(a=>a.name))
   set page(paper:"us-letter",margin:1in)
   set text(font:sans,size:10pt,lang:meta.lang_code,top-edge:.8em,bottom-edge:0pt,hyphenate:true)
   set par(justify:true,leading:3.5pt,spacing:9.5pt,first-line-indent:0pt)

@@ -24,7 +24,7 @@
   }
   let first-title(..args)={
     let c=args.pos().first(default:meta.title)
-    if has(c){block(width:100%,above:0pt,below:12pt,sticky:true,align(center,strong(c)))}
+    if has(c){block(width:100%,above:10pt,below:12pt,sticky:true,align(center,strong(c)))}
   }
   let flow(x,levels:())={
     if has(x){if levels.len()>0{oni-run-in-headings(x,levels:levels)}else{x}}
