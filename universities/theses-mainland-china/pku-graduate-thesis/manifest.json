@@ -13,7 +13,7 @@
   "lang": "zh-CN",
   "citationStyle": "china-national-standard-gb-t-7714-2015-numeric",
   "reference": {
-    "label": "北京大学研究生院学位论文模板及现行终稿提交要求",
+    "label": "北京大学研究生院2024学位论文格式模板；2026年11月及2027年1月终版论文提交要求",
     "url": "https://grs.pku.edu.cn/xwgz11/xwsy11/bsxw111/gztz09/59697373f2ba40acbc95918ac3fb9d36.htm"
   },
   "params": {
@@ -126,6 +126,30 @@
       },
       "kind": "asset-pdf",
       "description": "可上传院系正式匿名封面 PDF；未提供则使用模板排版。"
+    },
+    "submission_version": {
+      "type": "string",
+      "label": {
+        "zh": "导出版本",
+        "en": "Export version"
+      },
+      "description": "主PDF不含声明；签字附件从校内门户下载后另传，纸本按通知附原件。",
+      "options": [
+        "electronic",
+        "print"
+      ],
+      "optionLabels": {
+        "electronic": {
+          "zh": "电子主体（封面至致谢）",
+          "en": "Electronic main PDF (cover–acknowledgements)"
+        },
+        "print": {
+          "zh": "纸本排版稿（含声明页）",
+          "en": "Print layout (includes declaration page)"
+        }
+      },
+      "default": "electronic",
+      "setup": true
     }
   },
   "review": {

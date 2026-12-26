@@ -8,7 +8,7 @@
 
   show:oni-academic-defaults
   let people=if meta.is_blind{()}else{meta.authors}
-  set document(title:meta.title,author:people.map(a=>a.name))
+  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:people.map(a=>a.name))
   set page(paper:"us-letter",margin:(x:1in,y:1.5in),header:none,footer:none,numbering:none)
   set text(font:latin-serif,lang:"en",size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(leading:12pt,spacing:12pt,first-line-indent:(amount:12pt,all:true),justify:true)
@@ -50,12 +50,17 @@
     if people.len()>0{
       let units=people.map(a=>a.at("affiliation_list",default:()).map(u=>{let en=u.at("name_en",default:"");if en!=""{en}else{u.name}}).filter(u=>u!="").dedup()).flatten().dedup()
       let note=(units.join("; "),slots.at("author-note",default:none),slots.at("acknowledgements",default:none),slots.at("funding",default:none)).filter(x=>x!=none and x!="" and x!=[]).join(parbreak())
-      align(center,[#people.map(a=>a.name).join(", ",last:if people.len()==2{" and "}else{", and "})#if note!=[]{footnote(note,numbering:"*");counter(footnote).update(0)}])
+      align(center,[#people.map(a=>a.name).join(", ",last:if people.len()==2{" and "}else{", and "})#if note not in (none,[],[ ]){footnote(note,numbering:"*");counter(footnote).update(0)}])
     }
     if "abstract" in slots{
       block(width:100%,above:12pt,below:9pt,sticky:true,align(center,strong[ABSTRACT]))
       block(inset:(x:12pt),{set par(justify:true,leading:12pt);slots.abstract})
     }
+  }
+  if not meta.is_blind and slots.at("conflicts",default:none) not in (none,[],[ ]) {
+    pagebreak(weak:true)
+    block(width:100%,below:12pt,sticky:true,align(center,strong[Conflict-of-Interest Disclosure Statement]))
+    slots.conflicts
   }
   pagebreak(weak:true)
   let nodes(x)=if x.has("children"){x.children}else{(x,)}

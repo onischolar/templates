@@ -1,0 +1,124 @@
+{
+  "id": "bmj-open-research-article-submission",
+  "name": {
+    "zh": "BMJ Open 投稿稿",
+    "en": "BMJ Open Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 BMJ Open 的研究论文投稿稿。",
+    "en": "Research submission manuscript for BMJ Open."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-GB",
+  "citationStyle": "bmj",
+  "reference": {
+    "label": "BMJ Open – official author instructions (accessed 2026-12-27)",
+    "url": "https://bmjopen.bmj.com/pages/authors/"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degree for each author in author-list order, separated by semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Review copy includes images. Manuscript keeps figure captions; upload original figures separately.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript (figure legends only)",
+          "zh": "投稿稿（图题）"
+        },
+        "review-copy": {
+          "en": "Complete review copy (includes figures)",
+          "zh": "完整核对稿（含图）"
+        }
+      },
+      "default": "review-copy"
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "abstract",
+    "abstract-objective",
+    "abstract-design",
+    "abstract-setting",
+    "abstract-participants",
+    "abstract-interventions",
+    "abstract-outcomes",
+    "abstract-results",
+    "abstract-conclusions",
+    "abstract-registration",
+    "strengths-limitations",
+    "introduction",
+    "methods",
+    "patient-public-involvement",
+    "results",
+    "body",
+    "discussion",
+    "author-contributions",
+    "funding",
+    "competing-interests",
+    "ethics",
+    "consent-publication",
+    "data-availability",
+    "acknowledgements",
+    "bibliography",
+    "figure-legends",
+    "tables",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "eage-annual-extended-abstract-submission",
+  "name": {
+    "zh": "EAGE 年会扩展摘要",
+    "en": "EAGE Annual Extended Abstract"
+  },
+  "description": {
+    "zh": "适用于第 88 届 EAGE 年会的四页扩展摘要；另选独立概要以导出封面录入内容。",
+    "en": "For the 88th EAGE Annual four-page extended abstract. Select Separate summary for the portal cover information."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "EAGE Annual 2027 mandatory extended-abstract Word and LaTeX kit",
+    "url": "https://eageannual.org/technical-programme/"
+  },
+  "citationStyle": "geophysics",
+  "requires": "0.18.4",
+  "params": {
+    "export_type": {
+      "type": "string",
+      "label": {
+        "zh": "导出内容",
+        "en": "Export content"
+      },
+      "description": "Main abstract excludes authors and summary; the summary is exported for the submission portal.",
+      "options": [
+        "body",
+        "summary"
+      ],
+      "optionLabels": {
+        "body": {
+          "zh": "四页正文",
+          "en": "Four-page manuscript"
+        },
+        "summary": {
+          "zh": "独立概要",
+          "en": "Separate summary"
+        }
+      },
+      "default": "body"
+    },
+    "header_text": {
+      "type": "string",
+      "label": {
+        "zh": "会议页眉",
+        "en": "Conference header"
+      },
+      "description": "Use official event wording. Place the organizer-supplied graphic in Event banner if required."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_note",
+      "speaker",
+      "corresponding_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "author-contact",
+      "contact-information",
+      "author-biography",
+      "teaser"
+    ]
+  },
+  "slotOrder": [
+    "event-banner",
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ]
+}

@@ -14,7 +14,7 @@
   "citationStyle": "emerald-harvard",
   "reference": {
     "label": "Montenegrin Journal of Economics – Guidelines for Authors",
-    "url": "https://www.mnje.com/guidelines_for_authors"
+    "url": "https://mnje.com/guidelines_for_authors"
   },
   "params": {
     "document_part": {
@@ -23,7 +23,7 @@
         "zh": "输出内容",
         "en": "Document output"
       },
-      "default": "manuscript",
+      "default": "anonymous",
       "options": [
         "manuscript",
         "anonymous",
@@ -31,8 +31,8 @@
       ],
       "optionLabels": {
         "manuscript": {
-          "zh": "正文稿",
-          "en": "Manuscript"
+          "zh": "具名本地预览",
+          "en": "Named local preview"
         },
         "anonymous": {
           "zh": "匿名正文稿",
@@ -43,7 +43,8 @@
           "en": "Separate article title page"
         }
       },
-      "setup": true
+      "setup": true,
+      "description": "Submit the anonymous manuscript and separate named title page; named preview is private."
     },
     "jel_classification": {
       "type": "string",
@@ -81,5 +82,23 @@
         "en": "Structured abstract: Findings (title page)"
       }
     }
-  }
+  },
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "author-contributions"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "author-contributions",
+    "body",
+    "bibliography",
+    "appendix"
+  ]
 }

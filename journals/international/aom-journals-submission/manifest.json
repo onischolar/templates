@@ -1,0 +1,62 @@
+{
+  "id": "aom-journals-submission",
+  "name": {
+    "zh": "Academy of Management 期刊投稿稿",
+    "en": "Academy of Management Journal Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Academy of Management Journal、Review、Perspectives、Learning & Education、Discoveries 和 Annals 的完整受审论文。",
+    "en": "For full manuscripts to Academy of Management Journal, Review, Perspectives, Learning & Education, Discoveries and Annals."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "academy-of-management-journal",
+  "reference": {
+    "label": "AOM Style Guide for Authors",
+    "url": "https://www.aom.org/publications/journals/publishing-with-aom/author-and-reviewer-resources/author-resources/author-resources-editorial-style-guides/"
+  },
+  "params": {
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版本",
+        "en": "Manuscript stage"
+      },
+      "default": "review",
+      "options": [
+        "review",
+        "accepted"
+      ],
+      "optionLabels": {
+        "review": {
+          "zh": "匿名初稿",
+          "en": "Anonymous review"
+        },
+        "accepted": {
+          "zh": "具名录用稿",
+          "en": "Named accepted manuscript"
+        }
+      },
+      "description": "Review excludes identifying title page; accepted adds it.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

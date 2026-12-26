@@ -115,7 +115,7 @@
     show heading.where(level:1):set heading(supplement:[Chapter])
     show heading:set text(size:sz,weight:"bold")
     show heading:set par(first-line-indent:0pt,leading:lead,spacing:lead)
-    show heading:set block(width:100%,above:lead+3pt,below:lead,sticky:true)
+    show heading:set block(width:100%,above:lead+15pt,below:lead,sticky:true)
     show heading:set text(size:12pt,weight:"regular")
     show heading.where(level:1):it=>block(width:100%,above:0pt,below:lead+12pt,sticky:true,align(center,[
       #text(size:16pt)[Chapter #counter(heading).display("1")]

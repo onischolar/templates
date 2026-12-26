@@ -1,0 +1,63 @@
+{
+  "id": "review-of-financial-studies-submission",
+  "name": {
+    "zh": "《The Review of Financial Studies》投稿稿",
+    "en": "The Review of Financial Studies Manuscript"
+  },
+  "description": {
+    "zh": "适用于 The Review of Financial Studies 匿名主稿、独立具名题名页；网络附录随主稿。",
+    "en": "For The Review of Financial Studies anonymous manuscript, named cover page and in-file Internet Appendix."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "SFS current submission guidelines and official cover/manuscript examples",
+    "url": "https://sfs.org/guidelines-for-submissions/"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named cover page"
+        }
+      },
+      "description": "Export two files; keep the Internet Appendix in the anonymous manuscript.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "body",
+    "appendix",
+    "bibliography",
+    "internet-appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

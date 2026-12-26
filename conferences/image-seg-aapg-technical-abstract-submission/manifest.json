@@ -1,0 +1,107 @@
+{
+  "id": "image-seg-aapg-technical-abstract-submission",
+  "name": {
+    "zh": "SEG/AAPG IMAGE 扩展与简短摘要",
+    "en": "SEG/AAPG IMAGE Abstract Manuscript"
+  },
+  "description": {
+    "zh": "适用于 IMAGE 2026 短摘要与扩展摘要。参考文献单独导出，可供复制到投稿系统。",
+    "en": "For IMAGE 2026 short or expanded abstracts. Export references separately for the online references field."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "IMAGE 2026 official abstract kit pp.11–12, expanded and short Word templates",
+    "url": "https://2026.imageevent.org/call-for-abstracts"
+  },
+  "citationStyle": "geophysics",
+  "requires": "0.18.4",
+  "params": {
+    "export_file": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "The reference list is entered in the portal separately; select Separate references to export it.",
+      "options": [
+        "main",
+        "references"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "正文摘要",
+          "en": "Abstract manuscript (excludes references)"
+        },
+        "references": {
+          "zh": "独立参考文献",
+          "en": "Separate references"
+        }
+      },
+      "default": "main"
+    },
+    "abstract_type": {
+      "type": "string",
+      "label": {
+        "zh": "摘要类型",
+        "en": "Abstract type"
+      },
+      "description": "Short: one page; expanded: two to four pages excluding references.",
+      "options": [
+        "expanded",
+        "short"
+      ],
+      "optionLabels": {
+        "expanded": {
+          "zh": "扩展摘要",
+          "en": "Expanded"
+        },
+        "short": {
+          "zh": "短摘要",
+          "en": "Short"
+        }
+      },
+      "default": "expanded"
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "description": "Short title displayed on later pages."
+    },
+    "speaker": {
+      "type": "string",
+      "label": {
+        "zh": "报告作者",
+        "en": "Presenting author"
+      },
+      "description": "Use the exact name from the author list to add an asterisk."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_note",
+      "speaker",
+      "corresponding_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "author-contact",
+      "contact-information",
+      "author-biography",
+      "teaser"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ]
+}

@@ -6,7 +6,7 @@
   let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
   let s(k)=slots.at(k,default:none)
   let has(x)=x not in (none,"",[],[ ],())
-  set document(title:m("title"))
+  set document(title:if has(m("title")){m("title")}else{[Project Description]})
   set page(paper:"a4",margin:25mm,numbering:none)
   set text(font:latin-serif,size:12pt,lang:"en",region:"AU",fill:black,top-edge:1em,bottom-edge:0pt)
   set par(leading:2pt,spacing:6pt,justify:false,first-line-indent:0pt)
@@ -24,10 +24,14 @@
   show footnote.entry:set text(size:10pt)
   let section(label,it)=if has(it){heading(level:1,label);it}
   if m("document_part",d:"description")=="capability"{
-    if has(s("capability")){s("capability")}else if has(s("body")){s("body")}else if has(m("title")){m("title")}
+    if m("scheme",d:"dp27")=="de27"{
+      if has(s("support-letter")){s("support-letter")}else if has(s("body")){s("body")}else if has(m("title")){m("title")}
+    }else{
+      if has(s("capability")){s("capability")}else if has(s("body")){s("body")}else if has(m("title")){m("title")}
+    }
   }else{
     if has(m("title")){heading(level:1,[PROJECT TITLE]);m("title")}
-    let quality=if has(s("project-quality")){s("project-quality")}else{s("body")}
+    let quality=if has(s("project-quality")){s("project-quality");if has(s("body")){parbreak();s("body")}}else{s("body")}
     section([PROJECT QUALITY AND INNOVATION],quality)
     section([BENEFIT],s("benefit"))
     section([COMMUNICATION OF RESULTS],s("communication"))

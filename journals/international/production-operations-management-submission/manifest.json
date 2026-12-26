@@ -1,0 +1,55 @@
+{
+  "id": "production-operations-management-submission",
+  "name": {
+    "zh": "《Production and Operations Management》投稿稿",
+    "en": "Production and Operations Management Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Production and Operations Management 匿名主稿和独立 E-Companion。",
+    "en": "For the anonymous Production and Operations Management manuscript and separate E-Companion."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "production-and-operations-management",
+  "reference": {
+    "label": "POM Journal Author Instructions",
+    "url": "https://www.poms.org/journal/author_instructions"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "web"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "web": {
+          "zh": "独立补充材料",
+          "en": "Separate E-Companion"
+        }
+      },
+      "description": "For supporting material, create a separate manuscript and choose E-Companion.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": []
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

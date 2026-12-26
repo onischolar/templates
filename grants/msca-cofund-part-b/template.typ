@@ -1,0 +1,87 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta:(:),slots:(:))={
+  show: oni-academic-defaults
+  show: oni-figures
+  let m(k,d:"")=meta.at(k,default:d)
+  let s(k)=slots.at(k,default:none)
+  let has(x)=x not in (none,"",[],[ ],())
+  set document(title:if has(m("title")){m("title")}else{"Research proposal"})
+  set page(paper:"a4",margin:15mm,numbering:"1",number-align:center+bottom,header:context align(left,text(size:9pt,[#if has(m("call_id")){m("call_id")} #h(1fr) HE MSCA COFUND ])))
+  set text(font:latin-serif,size:11pt,lang:"en",fill:black,top-edge:1em,bottom-edge:0pt)
+  set par(leading:2pt,spacing:6pt,justify:false,first-line-indent:0pt)
+  set heading(numbering:none)
+  show heading:set text(size:11pt,weight:"bold")
+  show heading:set block(sticky:true,above:10pt,below:5pt)
+  set figure(gap:7pt)
+  show figure.caption:set text(size:11pt)
+  show figure.caption:set par(leading:2pt,spacing:4pt)
+  show figure.where(kind:table):set figure.caption(position:top)
+  show figure.where(kind:image):set figure.caption(position:bottom)
+  show table.cell:set text(size:11pt)
+  show table.cell:set par(leading:2pt,spacing:3pt)
+  show footnote.entry:set text(size:10pt)
+  let sec(k,label)={if has(s(k)){heading(level:1,label);s(k);parbreak()}}
+  let refs()={if has(s("bibliography")){heading(level:1,[References]);render-bib(s("bibliography"),size:11pt,leading:2pt,entry-spacing:3pt,hanging-indent:8mm)}}
+  let all()={
+    sec("abstract",[Summary])
+    sec("programme","GENERAL DESCRIPTION OF THE PROGRAMME")
+    sec("beneficiary","INFORMATION ON THE BENEFICIARY")
+    sec("objectives","1.1 Research and innovation objectives")
+    sec("recruitment","1.2 Selection, recruitment and appointment conditions")
+    sec("research-options","1.3 Research options and open science practices")
+    sec("training","1.4 Research training programme")
+    sec("supervision","1.5 Supervision and career development")
+    sec("human-resources","2.1 Human resources good practices")
+    sec("careers","2.2 Career perspectives and employability")
+    sec("dissemination","2.3 Dissemination, exploitation and communication")
+    sec("work-plan","3.1 Work plan, risks and allocation of effort")
+    sec("capacity","3.2 Capacity and hosting arrangements")
+    sec("work-packages","Work packages")
+    sec("deliverables","Deliverables")
+    sec("milestones","Milestones")
+    sec("risks","Risks")
+    sec("ethics","4. Ethics")
+    sec("partners","5. Partner organisations")
+    sec("environment","6. Environmental considerations")
+    if has(s("body")){s("body")}
+    refs()
+    sec("appendix",[Appendix])
+  }
+  let mode=m("document_part",d:"draft")
+  if mode=="draft"{all()}
+  else if mode=="part-b1"{
+    if has(m("title")){
+      align(center,{v(25mm);text(size:14pt,weight:"bold",[MARIE SKŁODOWSKA-CURIE ACTIONS]);v(9mm);text(size:14pt,[COFUND]);v(14mm);text(size:14pt,weight:"bold",[PART B1]);v(14mm);text(size:14pt,weight:"bold",m("title"));if has(m("acronym")){v(9mm);m("acronym")}})
+      pagebreak(weak:true)
+      heading([TABLE OF CONTENTS]);outline(title:none,depth:2);pagebreak(weak:true)
+    }
+    sec("programme","GENERAL DESCRIPTION OF THE PROGRAMME")
+    sec("beneficiary","INFORMATION ON THE BENEFICIARY")
+    sec("objectives","1.1 Research and innovation objectives")
+    sec("recruitment","1.2 Selection, recruitment and appointment conditions")
+    sec("research-options","1.3 Research options and open science practices")
+    sec("training","1.4 Research training programme")
+    sec("supervision","1.5 Supervision and career development")
+    sec("human-resources","2.1 Human resources good practices")
+    sec("careers","2.2 Career perspectives and employability")
+    sec("dissemination","2.3 Dissemination, exploitation and communication")
+    sec("work-plan","3.1 Work plan, risks and allocation of effort")
+    sec("capacity","3.2 Capacity and hosting arrangements")
+    sec("work-packages","Work packages")
+    sec("deliverables","Deliverables")
+    sec("milestones","Milestones")
+    sec("risks","Risks")
+    if has(s("body")){s("body")}
+    refs()
+  }
+  else if mode=="part-b2"{
+    if has(m("title")){align(center,{v(25mm);text(size:14pt,weight:"bold",[MARIE SKŁODOWSKA-CURIE ACTIONS]);v(12mm);text(size:14pt,weight:"bold",[PART B2]);v(12mm);text(size:14pt,weight:"bold",m("title"))});pagebreak(weak:true)}
+    sec("ethics","4. Ethics")
+    sec("partners","5. Partner organisations")
+    sec("environment","6. Environmental considerations")
+    if has(s("body")){s("body")}
+    refs()
+  }
+  if not ("abstract","body","programme","beneficiary","objectives","recruitment","research-options","training","supervision","human-resources","careers","dissemination","work-plan","capacity","work-packages","deliverables","milestones","risks","ethics","partners","environment","bibliography","appendix",).any(k=>has(s(k))) and has(m("title")){m("title")}
+}

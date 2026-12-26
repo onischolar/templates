@@ -1,0 +1,138 @@
+{
+  "id": "dfg-walter-benjamin-research-proposal",
+  "name": {
+    "zh": "DFG Walter Benjamin 项目申请正文",
+    "en": "DFG Walter Benjamin Project Description"
+  },
+  "description": {
+    "zh": "适用于德国研究基金会 Walter Benjamin Programme 项目说明，德语和英语。",
+    "en": "German and English project description for the DFG Walter Benjamin Programme (53.24 elan)."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "de",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "DFG 50.10 and Project Description 53.24 elan, September 2026, official German/English RTF",
+    "url": "https://www.dfg.de/en/research-funding/funding-opportunities/programmes/individual/walter-benjamin/forms-guidelines"
+  },
+  "slotOrder": [
+    "starting-point",
+    "duration",
+    "objectives",
+    "body",
+    "career",
+    "locations",
+    "research-data",
+    "diversity",
+    "bibliography",
+    "ethics",
+    "animals",
+    "genetic-resources",
+    "safety",
+    "dual-use",
+    "international-risks",
+    "sustainability",
+    "employment",
+    "cooperation",
+    "past-collaboration",
+    "commercial-cooperation",
+    "commercial-participation",
+    "other-submissions",
+    "other-information",
+    "fellowship",
+    "position",
+    "clinician-substitute",
+    "publication-costs"
+  ],
+  "params": {
+    "city": {
+      "type": "string",
+      "label": {
+        "zh": "申请人城市",
+        "en": "Applicant city"
+      },
+      "description": "Enter the applicant’s city.",
+      "setup": true
+    },
+    "proposal_type": {
+      "type": "string",
+      "label": {
+        "zh": "申请类型",
+        "en": "Proposal type"
+      },
+      "description": "Select the applicable declaration; no selection means all boxes are blank.",
+      "setup": true,
+      "options": [
+        "none",
+        "new",
+        "renewal",
+        "refugee"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "未选",
+          "en": "Not selected"
+        },
+        "new": {
+          "zh": "初次申请",
+          "en": "New proposal"
+        },
+        "renewal": {
+          "zh": "续期",
+          "en": "Renewal"
+        },
+        "refugee": {
+          "zh": "难民研究者",
+          "en": "Refugee researcher"
+        }
+      },
+      "default": "none"
+    },
+    "grant_reference": {
+      "type": "string",
+      "label": {
+        "zh": "前项编号",
+        "en": "Prior grant reference"
+      },
+      "description": "Enter the preceding grant number for a renewal.",
+      "setup": false
+    },
+    "ethics_statement": {
+      "type": "string",
+      "label": {
+        "zh": "伦理委员会意见",
+        "en": "Ethics committee statement"
+      },
+      "description": "Select whether a statement from an ethics committee is required. Leave undecided until confirmed.",
+      "options": [
+        "none",
+        "yes",
+        "no"
+      ],
+      "optionLabels": {
+        "none": {
+          "zh": "未确定",
+          "en": "Undecided"
+        },
+        "yes": {
+          "zh": "需要",
+          "en": "Required"
+        },
+        "no": {
+          "zh": "不需要",
+          "en": "Not required"
+        }
+      },
+      "default": "none",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  }
+}

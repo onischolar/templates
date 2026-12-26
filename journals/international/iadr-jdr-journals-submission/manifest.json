@@ -1,0 +1,128 @@
+{
+  "id": "iadr-jdr-journals-submission",
+  "name": {
+    "zh": "Journal of Dental Research 投稿稿",
+    "en": "Journal of Dental Research Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Dental Research 的研究论文投稿稿件。",
+    "en": "Research submission manuscript for Journal of Dental Research."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "journal-of-dental-research",
+  "reference": {
+    "label": "Journal of Dental Research – official author instructions (accessed 2026-12-27)",
+    "url": "https://www.iadr.org/sites/default/files/2026-02/JDRInstructionstoAuthors%20Edit%202.25.26.pdf"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degree for each author in author-list order, separated by semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "figure_table_count": {
+      "type": "string",
+      "label": {
+        "zh": "图表数",
+        "en": "Figure and table count"
+      },
+      "description": "Enter total number of figures and tables."
+    },
+    "reference_count": {
+      "type": "string",
+      "label": {
+        "zh": "参考文献数",
+        "en": "Reference count"
+      },
+      "description": "Enter total number of references."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Review copy includes images. Manuscript keeps figure captions; upload original figures separately.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript (figure legends only)",
+          "zh": "投稿稿（图题）"
+        },
+        "review-copy": {
+          "en": "Complete review copy (includes figures)",
+          "zh": "完整核对稿（含图）"
+        }
+      },
+      "default": "review-copy"
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "data-availability",
+    "abstract",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "author-contributions",
+    "acknowledgements",
+    "competing-interests",
+    "funding",
+    "ethics",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

@@ -1,0 +1,76 @@
+{
+  "id": "hk-hmrf-grant-research-proposal",
+  "name": {
+    "zh": "香港医疗卫生研究基金科研提案",
+    "en": "Hong Kong HMRF research proposal"
+  },
+  "description": {
+    "zh": "适用于2025香港医疗卫生研究基金科研项目第10(a)–(h)及单独第10(i)图表附件，不含健康推广。",
+    "en": "For Hong Kong HMRF 2025 research-project sections 10(a)–(h) and separate 10(i) figure/table attachments; not health promotion."
+  },
+  "category": "report",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "vancouver",
+  "reference": {
+    "label": "HMRF Proposed Research Project 2025 Word and Explanatory Notes v8 December 2025, §10",
+    "url": "https://rfs2.healthbureau.gov.hk/images/HMRF/HMRF_Proposed_Research_Project_2025.docx"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "context-evidence",
+    "context-value",
+    "introduction",
+    "aims",
+    "design",
+    "methods",
+    "subjects",
+    "analysis",
+    "pitfalls",
+    "facilities",
+    "requirements",
+    "dissemination",
+    "figures",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "文档部分"
+      },
+      "description": "Use the figures and tables slot for separate Section 10(i) attachments. Do not include them in the research proposal text.",
+      "default": "draft",
+      "setup": true,
+      "options": [
+        "draft",
+        "proposal",
+        "supplement"
+      ],
+      "optionLabels": {
+        "draft": {
+          "en": "Complete draft",
+          "zh": "整稿"
+        },
+        "proposal": {
+          "en": "Sections 10(a)–(h)",
+          "zh": "研究申请10(a)–(h)"
+        },
+        "supplement": {
+          "en": "Section 10(i) figure/table attachment",
+          "zh": "图表附件10(i)"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

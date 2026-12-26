@@ -1,0 +1,103 @@
+{
+  "id": "aib-2027-conference-paper",
+  "name": {
+    "zh": "AIB 2027 年会论文",
+    "en": "AIB 2027 Annual Meeting Paper"
+  },
+  "description": {
+    "zh": "适用于 Academy of International Business 2027 年会 Competitive 与 Interactive 论文投稿。",
+    "en": "For Competitive and Interactive paper submissions to the AIB 2027 Annual Meeting."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "journal-of-international-business-studies",
+  "reference": {
+    "label": "AIB 2027 Submission Guide; JIBS-format companion AJBS call for papers (2026-10)",
+    "url": "https://www.aib.world/2027-annual-meeting/contribute/submission-guide/"
+  },
+  "params": {
+    "track": {
+      "type": "string",
+      "label": {
+        "zh": "分会主题",
+        "en": "Track"
+      },
+      "description": "Use the number and title from the official call for papers, e.g., Track 1: ...",
+      "setup": true
+    },
+    "session": {
+      "type": "string",
+      "label": {
+        "zh": "会议场次",
+        "en": "Session format"
+      },
+      "default": "Competitive",
+      "options": [
+        "Competitive",
+        "Interactive"
+      ],
+      "optionLabels": {
+        "Competitive": {
+          "zh": "竞争场",
+          "en": "Competitive"
+        },
+        "Interactive": {
+          "zh": "互动场",
+          "en": "Interactive"
+        }
+      },
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名投稿稿",
+          "en": "Anonymous submission"
+        },
+        "review-copy": {
+          "zh": "具名内部核对稿",
+          "en": "Named internal review copy"
+        }
+      },
+      "description": "Upload the anonymous manuscript only; the named copy is for your own review.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

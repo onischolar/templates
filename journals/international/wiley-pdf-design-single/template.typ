@@ -23,7 +23,7 @@
   let tidy(a)=a.affiliation_list.map(u=>u.name).filter(x=>x!="")
   let affs=authors.map(tidy).flatten().dedup()
   let gray=rgb("#e6e6e6"); let rule=rgb("#a6a6a6")
-  set document(title:meta.title,author:authors.map(a=>a.name))
+  set document(title:if meta.title==""{ "Untitled manuscript" }else{ meta.title },author:authors.map(a=>a.name))
   set text(font:latin-serif,size:size,lang:meta.lang_code,hyphenate:true,top-edge:.8em,bottom-edge:0pt)
   set par(leading:pitch - 0.8 * size,spacing:pitch - 0.8 * size,justify:true,first-line-indent:1em)
   show regex("\\S{34,}"): token=>token.text.clusters().chunks(7).map(cs=>cs.join("")).join(sym.zws)
@@ -110,12 +110,12 @@
   let front={
     set par(justify:false,first-line-indent:0pt,leading:4pt,spacing:4pt)
     grid(columns:(1fr,26.5mm),gutter:4mm,align:(left,right),
-      text(size:10pt,style:"italic",weight:"bold",journal),image("Wiley-publisher-mark.png",width:26.5mm))
+      text(size:10pt,style:"italic",weight:"bold",journal),image("Wiley-publisher-mark.png",width:26.5mm,alt:"Wiley"))
     if journal!="" {line(length:100%,stroke:.35pt+rule)}
     if art!="" {
       v(21mm)
       block([#box(width:4pt,height:15pt,baseline:4pt,fill:black)#h(7.5pt)#text(weight:"bold",tracking:1pt,size:10pt,upper(art))#if named and meta.at("open_access",default:false) {
-        h(6pt); box(baseline:2pt,image("wiley-open-access.png",width:50.4pt))
+        h(6pt); box(baseline:2pt,image("wiley-open-access.png",width:50.4pt,alt:"Open Access"))
       }])
     }
     if subart!="" {block(text(size:8pt,style:"italic",subart))}

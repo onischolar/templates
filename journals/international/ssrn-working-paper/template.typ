@@ -12,7 +12,7 @@
   let toc=get("include_toc",default:false)
   let separate=get("title_page",default:"separate")=="separate" or toc
   let hasmain=has("body") or has("bibliography") or slots.at("bib_entries",default:()).len()>0 or has("appendix")
-  set document(title:meta.title,author:authors.map(author-name))
+  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:authors.map(author-name))
   set page(paper:"us-letter",margin:1in,numbering:none,header:none,
     footer:context{
       let start=query(<ssrn-main>)

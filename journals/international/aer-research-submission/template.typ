@@ -3,8 +3,8 @@
 #let oni-template(meta:(:),slots:(:))={
   show:oni-academic-defaults
   let mode=meta.at("output_part",default:"manuscript")
-  let people=if meta.is_blind or mode=="supplement"{()}else{meta.authors}
-  set document(title:meta.title,author:people.map(a=>a.name))
+  let people=if meta.is_blind or mode!="title"{()}else{meta.authors}
+  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:people.map(a=>a.name))
   set page(paper:"us-letter",margin:1.5in,header:none,footer:none,numbering:none)
   set text(font:latin-serif,lang:"en",size:12pt,top-edge:1em,bottom-edge:0pt)
   set par(leading:6pt,spacing:6pt,first-line-indent:(amount:10.1pt,all:true),justify:true)
@@ -39,7 +39,7 @@
   show table:t=>block(breakable:true,stroke:(bottom:.5pt),t)
   show raw.where(block:true):oni-raw-block
   show link:l=>{show regex("\\S{32,}"):p=>p.text.clusters().chunks(8).map(c=>c.join()).join(sym.zws);l}
-  let title_sheet=not meta.is_blind and mode=="title"
+  let title_sheet=mode=="title"
   let supplemental=mode=="supplement"
 
   {
@@ -52,9 +52,9 @@
         let e=a.at("email",default:"")
         if u not in ("",none) or e!=""{[#a.name#if u not in ("",none){[: #u]}#if e!=""{[ (#e)]}]}else{[]}
       }).filter(x=>x!=[]).join("; ")
-      let note=(if title_sheet{[]}else{contacts},slots.at("author-note",default:none),slots.at("acknowledgements",default:none),slots.at("funding",default:none)).filter(x=>x!=none and x!=[]).join(parbreak())
+      let note=(if title_sheet{[]}else{contacts},slots.at("author-note",default:none),slots.at("acknowledgements",default:none),slots.at("funding",default:none),slots.at("author-contributions",default:none)).filter(x=>x!=none and x!=[]).join(parbreak())
       v(8pt)
-      align(center,[By #smallcaps(author-line)#if note!=[]{footnote(note,numbering:"*");counter(footnote).update(0)}])
+      align(center,[By #smallcaps(author-line)#if note not in (none,[],[ ]){footnote(note,numbering:"*");counter(footnote).update(0)}])
       if title_sheet and contacts!=[]{v(12pt);contacts}
     }
     if not title_sheet and not supplemental and "abstract" in slots{

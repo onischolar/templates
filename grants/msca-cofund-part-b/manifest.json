@@ -1,0 +1,100 @@
+{
+  "id": "msca-cofund-part-b",
+  "name": {
+    "zh": "MSCA COFUND Part B 草稿",
+    "en": "MSCA COFUND"
+  },
+  "description": {
+    "zh": "适用于欧洲 MSCA COFUND V4.3 8 December 2026 Part B-1 与 B-2 原件结构的独立起草稿；定稿转入申报系统要求的官方文件。",
+    "en": "Draft MSCA COFUND Part B-1 and B-2 using the V4.3 8 December 2026 structure; transfer to official submission template and preserve required tags."
+  },
+  "category": "report",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "EU Grants HE MSCA COFUND V4.3 8 December 2026 official application form, Part B",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/temp-form/af/af_he-msca-cofund_en.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "programme",
+    "beneficiary",
+    "objectives",
+    "recruitment",
+    "research-options",
+    "training",
+    "supervision",
+    "human-resources",
+    "careers",
+    "dissemination",
+    "work-plan",
+    "capacity",
+    "work-packages",
+    "deliverables",
+    "milestones",
+    "risks",
+    "ethics",
+    "partners",
+    "environment",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "文档部分"
+      },
+      "description": "Export the selected attachment alone. Draft includes all sections for editing; follow the specific call limits.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "part-b1",
+        "part-b2"
+      ],
+      "optionLabels": {
+        "draft": {
+          "en": "Combined working draft",
+          "zh": "Combined working draft"
+        },
+        "part-b1": {
+          "en": "Part B-1 (separate draft)",
+          "zh": "Part B-1 (separate draft)"
+        },
+        "part-b2": {
+          "en": "Part B-2 (separate draft)",
+          "zh": "Part B-2 (separate draft)"
+        }
+      }
+    },
+    "call_id": {
+      "type": "string",
+      "label": {
+        "zh": "征集编号",
+        "en": "Call ID"
+      },
+      "description": "Enter the actual call identifier from the portal.",
+      "default": ""
+    },
+    "acronym": {
+      "type": "string",
+      "label": {
+        "zh": "项目简称",
+        "en": "Proposal acronym"
+      },
+      "description": "Use the official proposal acronym.",
+      "default": ""
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

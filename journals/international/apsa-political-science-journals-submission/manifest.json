@@ -1,0 +1,63 @@
+{
+  "id": "apsa-political-science-journals-submission",
+  "name": {
+    "zh": "《American Political Science Review》投稿稿",
+    "en": "American Political Science Review Manuscript"
+  },
+  "description": {
+    "zh": "适用于 American Political Science Review 匿名论文及独立在线附录。",
+    "en": "For anonymous American Political Science Review submissions and a separate online appendix."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "chicago-author-date",
+  "reference": {
+    "label": "APSR Preparing Your Materials, current author instructions",
+    "url": "https://www.cambridge.org/core/journals/american-political-science-review/information/author-instructions/preparing-your-materials"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "web"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "web": {
+          "zh": "独立在线附录",
+          "en": "Separate online appendix"
+        }
+      },
+      "description": "Create a separate manuscript for supplemental online appendices.",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文字数",
+        "en": "Word count"
+      },
+      "description": "Include in-text tables, figures and footnotes; exclude references and supplement."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": []
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

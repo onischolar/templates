@@ -11,7 +11,7 @@
  let number=get("working_paper_number")
  let issued=not meta.is_blind and get("series_stage")=="issued" and number not in ("",none) and number.match(regex("^[0-9]+$"))!=none
  let hasmain=has("body") or has("bibliography") or slots.at("bib_entries",default:()).len()>0 or has("appendix")
- set document(title:meta.title,author:authors.map(name))
+ set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:authors.map(name))
  set text(font:latin-serif,size:12pt,top-edge:.8333em,bottom-edge:0pt,lang:"en")
  set page(paper:"us-letter",margin:1in,header:none,footer:none,numbering:none)
  set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)

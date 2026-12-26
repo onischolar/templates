@@ -1,0 +1,86 @@
+{
+  "id": "iac-conference-paper-submission",
+  "name": {
+    "zh": "国际宇航大会 IAC 会议论文",
+    "en": "International Astronautical Congress (IAC) Technical Paper"
+  },
+  "description": {
+    "zh": "适用于 IAC 国际宇航大会技术会议论文，按官方 2026 稿件模板。",
+    "en": "For IAC technical papers using the official 2026 manuscript layout."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "IAC 2026 official manuscript guidelines and 2026 Word sample",
+    "url": "https://www.iafastro.org/assets/files/events/iac/2026/IAC_2026_Manuscript_Guidelines.pdf"
+  },
+  "citationStyle": "elsevier-with-titles",
+  "requires": "0.18.4",
+  "params": {
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "description": "Choose US Letter (preferred) or A4 as specified by IAC.",
+      "options": [
+        "letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "letter": {
+          "zh": "US Letter",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "default": "letter"
+    },
+    "paper_code": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper code"
+      },
+      "description": "Assigned paper code, e.g. IAC-26-A1.2.8."
+    },
+    "meeting_line": {
+      "type": "string",
+      "label": {
+        "zh": "会议页眉",
+        "en": "Meeting line"
+      },
+      "description": "Use the event wording and dates from the official author kit."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_note",
+      "speaker",
+      "corresponding_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "author-contact",
+      "contact-information",
+      "author-biography",
+      "teaser"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "nomenclature",
+    "abbreviations",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ]
+}

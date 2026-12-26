@@ -1,0 +1,74 @@
+{
+  "id": "erc-synergy-grant-part-b",
+  "name": {
+    "zh": "ERC Synergy Grant Part B 草稿",
+    "en": "ERC Synergy Grant"
+  },
+  "description": {
+    "zh": "适用于 ERC 2027 Synergy 多负责人 Part B1、B2 及资源附表起草，定稿转入官方文件。",
+    "en": "Draft ERC Synergy Grant 2027 Part B1 and B2, for transfer to the official application template."
+  },
+  "category": "report",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ERC Synergy Grant 2027 Information for Applicants, official guide §§3.1–3.3",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/guidance/information-for-applicants_he-erc-syg_en.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "part-i",
+    "cv",
+    "part-ii",
+    "resources",
+    "funding-id",
+    "budget",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "文档部分"
+      },
+      "description": "Export the selected attachment alone. Draft includes all sections for editing; follow the specific call limits.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "b1",
+        "b2",
+        "budget"
+      ],
+      "optionLabels": {
+        "draft": {
+          "en": "Combined draft",
+          "zh": "Combined draft"
+        },
+        "b1": {
+          "en": "Part B1: scientific proposal and PI CVs",
+          "zh": "Part B1: scientific proposal and PI CVs"
+        },
+        "b2": {
+          "en": "Part B2: implementation and funding ID",
+          "zh": "Part B2: implementation and funding ID"
+        },
+        "budget": {
+          "en": "Budget table annex",
+          "zh": "Budget table annex"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

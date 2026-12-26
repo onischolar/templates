@@ -1,0 +1,77 @@
+{
+  "id": "journal-of-financial-economics-submission",
+  "name": {
+    "zh": "《Journal of Financial Economics》投稿稿",
+    "en": "Journal of Financial Economics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Financial Economics 匿名初稿、独立具名题名页和利益冲突声明。",
+    "en": "For Journal of Financial Economics anonymous initial submissions, named title page and author disclosure statements."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "journal-of-financial-economics",
+  "reference": {
+    "label": "JFE current editorial submission information and author disclosure policy",
+    "url": "https://www.jfinec.com/submissions"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "disclosure"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名正文",
+          "en": "Anonymous manuscript"
+        },
+        "title": {
+          "zh": "具名题名页",
+          "en": "Named title page"
+        },
+        "disclosure": {
+          "zh": "利益冲突声明",
+          "en": "Conflict of interest PDF"
+        }
+      },
+      "description": "Export manuscript, title page, and disclosure statements separately.",
+      "setup": true
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL分类号",
+        "en": "JEL codes"
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "body",
+    "appendix",
+    "bibliography",
+    "internet-appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

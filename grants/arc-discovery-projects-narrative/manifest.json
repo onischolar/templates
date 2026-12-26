@@ -1,12 +1,12 @@
 {
   "id": "arc-discovery-projects-narrative",
   "name": {
-    "zh": "ARC Discovery Projects 项目说明书",
-    "en": "ARC Discovery Projects Project Description"
+    "zh": "ARC Discovery Projects 与 DECRA 项目说明",
+    "en": "ARC Discovery Projects and DECRA Project Description"
   },
   "description": {
-    "zh": "适用于澳大利亚研究委员会 Discovery Projects DP27 完整申请的 C1 项目说明及 C2 能力陈述草稿。",
-    "en": "Draft the C1 Project Description and separate C2 Capability Statement for ARC Discovery Projects DP27."
+    "zh": "适用于 ARC Discovery Projects DP27 和 DECRA DE27 的共同 C1 项目说明，以及各自的 C2 附件草稿。",
+    "en": "Shared C1 Project Description for ARC DP27 and DE27; separate DP27 Capability Statement or DE27 support-letter draft."
   },
   "category": "report",
   "class": "article",
@@ -24,7 +24,8 @@
     "body",
     "bibliography",
     "acknowledgements",
-    "capability"
+    "capability",
+    "support-letter"
   ],
   "params": {
     "document_part": {
@@ -34,7 +35,7 @@
         "en": "Document part"
       },
       "default": "description",
-      "description": "DP27 C1 max 7 A4 pages including references. C2 is a separate 3,000-character field. DP28 instructions are pending.",
+      "description": "C1: 7 A4 pages. C2: DP27 3,000-character capability field; DE27 2-page support letter requiring institutional approval.",
       "setup": true,
       "options": [
         "description",
@@ -46,10 +47,34 @@
           "en": "Project Description (C1)"
         },
         "capability": {
-          "zh": "能力陈述",
-          "en": "Capability Statement (C2)"
+          "zh": "C2 能力／支持信",
+          "en": "C2 Capability / Support letter"
         }
       }
+    },
+    "scheme": {
+      "type": "string",
+      "label": {
+        "zh": "申报类别",
+        "en": "Scheme"
+      },
+      "description": "Select DP27 or DE27. Later rounds may have new requirements.",
+      "setup": true,
+      "options": [
+        "dp27",
+        "de27"
+      ],
+      "optionLabels": {
+        "dp27": {
+          "zh": "Discovery Projects DP27",
+          "en": "Discovery Projects DP27"
+        },
+        "de27": {
+          "zh": "DECRA DE27",
+          "en": "DECRA DE27"
+        }
+      },
+      "default": "dp27"
     }
   },
   "review": {

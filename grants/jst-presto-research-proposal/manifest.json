@@ -1,0 +1,77 @@
+{
+  "id": "jst-presto-research-proposal",
+  "name": {
+    "zh": "日本 JST PRESTO / ACT-X 研究提案正文",
+    "en": "JST PRESTO / ACT-X Research Proposal Narrative"
+  },
+  "description": {
+    "zh": "适用于2026年度PRESTO / ACT-X研究提案的研究构想、原创性和实施计划正文（非行政表）。",
+    "en": "2026 PRESTO / ACT-X proposal narrative: research concept, originality and objectives/implementation plan."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "ja-JP",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "JST 2026 PRESTO / ACT-X official research proposal Word, Forms 2–4",
+    "url": "https://www.jst.go.jp/kisoken/boshuu/teian/koubo/2026youshiki_presto.docx"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "description": "Official forms 2–4; 2/1/3-page limits. Combine with mandatory JST administrative forms in official Word. References in text follow form 2 no",
+      "default": "all",
+      "setup": true,
+      "options": [
+        "all",
+        "concept",
+        "originality",
+        "plan"
+      ],
+      "optionLabels": {
+        "all": {
+          "zh": "全部正文",
+          "en": "All narrative forms"
+        },
+        "concept": {
+          "zh": "研究构想",
+          "en": "Research concept"
+        },
+        "originality": {
+          "zh": "独创性・优越性",
+          "en": "Originality"
+        },
+        "plan": {
+          "zh": "目标・实施计划",
+          "en": "Objectives and implementation"
+        }
+      }
+    },
+    "start_page": {
+      "type": "number",
+      "label": {
+        "zh": "起始页码",
+        "en": "Start page"
+      },
+      "description": "Set to 2 after official Form 1; adjust if exporting a later section independently.",
+      "default": 2,
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "concept",
+    "body",
+    "bibliography",
+    "originality",
+    "final-objective",
+    "work-plan"
+  ],
+  "updatedAt": "2026-12-29",
+  "status": "stable"
+}

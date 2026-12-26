@@ -1,0 +1,99 @@
+{
+  "id": "ama-marketing-journals-submission",
+  "name": {
+    "zh": "AMA 营销学会期刊投稿",
+    "en": "American Marketing Association Journal Submission"
+  },
+  "description": {
+    "zh": "适用于 Journal of Marketing、Journal of Marketing Research、Journal of International Marketing、Journal of Public Policy & Marketing；标题页和网络附录分别导出。",
+    "en": "For Journal of Marketing, Journal of Marketing Research, Journal of International Marketing and Journal of Public Policy & Marketing. Separate title page and Web Appendix exports."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "journal-of-marketing",
+  "reference": {
+    "label": "AMA Journals Submission Guidelines and official Word sample templates",
+    "url": "https://www.ama.org/submission-guidelines-american-marketing-association-journals/"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "title",
+        "web"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名正文",
+          "en": "Anonymous main document"
+        },
+        "title": {
+          "zh": "具名标题页",
+          "en": "Named title page"
+        },
+        "web": {
+          "zh": "独立网络附录",
+          "en": "Separate Web Appendix"
+        }
+      },
+      "description": "Write the Web Appendix in a separate manuscript and choose Web Appendix.",
+      "setup": true
+    },
+    "policy_contribution": {
+      "type": "string",
+      "label": {
+        "zh": "政策贡献",
+        "en": "Policy contribution"
+      },
+      "description": "JPP&M only. Up to 300 words."
+    },
+    "web_multiple": {
+      "type": "boolean",
+      "label": {
+        "zh": "多节网络附录",
+        "en": "Multiple web sections"
+      },
+      "default": false
+    },
+    "web_accepted": {
+      "type": "boolean",
+      "label": {
+        "zh": "录用网络附录",
+        "en": "Accepted web appendix"
+      },
+      "default": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "author-note",
+    "acknowledgements",
+    "ethics",
+    "consent",
+    "conflicts",
+    "funding",
+    "data-availability",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "ethics",
+      "consent",
+      "conflicts",
+      "funding",
+      "data-availability"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

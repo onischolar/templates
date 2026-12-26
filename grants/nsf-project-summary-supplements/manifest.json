@@ -1,0 +1,85 @@
+{
+  "id": "nsf-project-summary-supplements",
+  "name": {
+    "zh": "NSF 项目摘要及常用独立附件",
+    "en": "NSF PAPPG Project Summary and Supplemental Attachments"
+  },
+  "description": {
+    "zh": "适用于 NSF PAPPG 通用项目摘要、指导计划、预算说明、资源说明和协同活动附件。",
+    "en": "For NSF PAPPG Project Summary, Mentoring Plan, Budget Justification, Facilities and Synergistic Activities."
+  },
+  "category": "report",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NSF PAPPG 24-1 Ch II.D.2 plus NSF 26-202",
+    "url": "https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "overview",
+    "intellectual-merit",
+    "broader-impacts",
+    "mentoring",
+    "budget",
+    "facilities",
+    "activities",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "文档部分"
+      },
+      "description": "Export the selected attachment alone. Draft includes all sections for editing; follow the specific call limits.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "summary",
+        "mentoring",
+        "budget",
+        "facilities",
+        "activities"
+      ],
+      "optionLabels": {
+        "draft": {
+          "en": "Combined working draft",
+          "zh": "Combined working draft"
+        },
+        "summary": {
+          "en": "Project Summary (1 page)",
+          "zh": "Project Summary (1 page)"
+        },
+        "mentoring": {
+          "en": "Mentoring Plan (1 page)",
+          "zh": "Mentoring Plan (1 page)"
+        },
+        "budget": {
+          "en": "Budget Justification",
+          "zh": "Budget Justification"
+        },
+        "facilities": {
+          "en": "Facilities, equipment and other resources",
+          "zh": "Facilities, equipment and other resources"
+        },
+        "activities": {
+          "en": "Synergistic Activities (1 page)",
+          "zh": "Synergistic Activities (1 page)"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

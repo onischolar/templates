@@ -4,6 +4,7 @@
   show: oni-academic-defaults
   set footnote(numbering: page-footnotes("①"))
   let doctor = meta.at("doctoral", default: false) == true
+  let print-version = meta.at("submission_version", default: "electronic") == "print"
   let degree = if doctor {"博士"} else {"硕士"}
   let university = "北京大学"
   let thesis = university + degree + "学位论文"
@@ -251,7 +252,10 @@
       })
     }
     if present("acknowledgements") { section([致谢], slots.acknowledgements) }
-    section([北京大学学位论文原创性声明和使用授权说明],{
+    if print-version {
+      pagebreak(weak: true)
+      set page(header:none,footer:none,numbering:none)
+      heading(numbering:none,[北京大学学位论文原创性声明和使用授权说明])
       set par(leading:8pt,spacing:8pt,first-line-indent:(amount:2em,all:true),justify:true)
       align(center,text(font:zh-serif,size:14pt,weight:"bold")[原创性声明])
       v(12pt)
@@ -278,6 +282,6 @@
       v(12pt)
       align(center,[论文作者签名：　　　　　导师签名：　　　　　])
       align(center,[日期：　　年　月　日])
-    })
+    }
   }
 }

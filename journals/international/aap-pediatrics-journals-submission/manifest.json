@@ -1,0 +1,136 @@
+{
+  "id": "aap-pediatrics-journals-submission",
+  "name": {
+    "zh": "Pediatrics 投稿稿",
+    "en": "Pediatrics Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Pediatrics 的研究论文投稿稿。可独立导出题名页和匿名正文。",
+    "en": "Research submission manuscript for Pediatrics. Includes separate title-page and anonymous manuscript exports."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "american-medical-association",
+  "reference": {
+    "label": "Pediatrics – official author instructions (accessed 2026-12-27)",
+    "url": "https://publications.aap.org/pediatrics/pages/author-instructions"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degree for each author in author-list order, separated by semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Select anonymous manuscript, separate named title page, or a complete named review copy. Upload original image files separately.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "review-copy",
+        "title-page"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Main manuscript (anonymous; upload title and figures separately)",
+          "zh": "匿名正文（题名页及图另附）"
+        },
+        "review-copy": {
+          "en": "Complete review copy (includes figures)",
+          "zh": "完整核对稿（含图）"
+        },
+        "title-page": {
+          "en": "Separate title page",
+          "zh": "独立题名页"
+        }
+      },
+      "default": "review-copy"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "funding",
+    "competing-interests",
+    "abbreviations",
+    "trial-registration",
+    "author-contributions",
+    "abstract",
+    "abstract-background",
+    "abstract-objective",
+    "abstract-methods",
+    "abstract-results",
+    "abstract-conclusions",
+    "what-known",
+    "what-adds",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "ethics",
+    "data-availability",
+    "acknowledgements",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

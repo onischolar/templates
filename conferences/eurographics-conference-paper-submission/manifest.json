@@ -1,0 +1,62 @@
+{
+  "id": "eurographics-conference-paper-submission",
+  "name": {
+    "zh": "Eurographics / Computer Graphics Forum 投稿",
+    "en": "Eurographics / Computer Graphics Forum Submission"
+  },
+  "description": {
+    "zh": "适用于 Eurographics 协会公开 CGF regular submission 双栏版式；使用该版式的会议亦适用。",
+    "en": "For Eurographics Computer Graphics Forum regular submissions and events using this published CGF layout."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "Eurographics official CGF regular-submission author sample, 15 November 2024",
+    "url": "https://www.eg.org/wp/eurographics-publications/guidelines/"
+  },
+  "citationStyle": "din-1505-2-alphanumeric",
+  "requires": "0.18.4",
+  "params": {
+    "submission_id": {
+      "type": "string",
+      "label": {
+        "zh": "稿号",
+        "en": "Submission ID"
+      },
+      "description": "Use the paper number assigned by the review system."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "description": "Short running title supplied by the author."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_note",
+      "speaker",
+      "corresponding_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "author-contact",
+      "contact-information",
+      "author-biography",
+      "teaser"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "ccs-concepts",
+    "body",
+    "acknowledgements",
+    "appendix",
+    "bibliography"
+  ]
+}

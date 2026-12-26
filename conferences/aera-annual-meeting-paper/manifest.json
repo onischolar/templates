@@ -1,0 +1,55 @@
+{
+  "id": "aera-annual-meeting-paper",
+  "name": {
+    "zh": "AERA 年会论文",
+    "en": "AERA Annual Meeting Paper"
+  },
+  "description": {
+    "zh": "适用于 AERA 年会匿名叙述式投稿稿和独立短摘要。",
+    "en": "For the AERA Annual Meeting anonymous narrative paper and separate short abstract."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "AERA 2027 Annual Meeting Call for Submissions, updated July 9 2026",
+    "url": "https://www.aera.net/Portals/38/2027%20AM%20Call%20for%20Submissions_updated_7_9.pdf"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出部分",
+        "en": "Export part"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "abstract"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "匿名论文",
+          "en": "Anonymous paper"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        }
+      },
+      "description": "Paper upload: 2,000 words; separate abstract field: 120 words.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": []
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

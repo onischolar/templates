@@ -1,0 +1,130 @@
+{
+  "id": "aao-ophthalmology-journals-submission",
+  "name": {
+    "zh": "Ophthalmology 投稿稿",
+    "en": "Ophthalmology Submission Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Ophthalmology 的研究论文投稿稿。",
+    "en": "Research submission manuscript for Ophthalmology."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "ophthalmology",
+  "reference": {
+    "label": "Ophthalmology – official author instructions (accessed 2026-12-27)",
+    "url": "https://www.aaojournal.org/content/authorinfo"
+  },
+  "params": {
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "Enter the short title or running head requested for this article."
+    },
+    "author_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Author degrees"
+      },
+      "description": "Highest degree for each author in author-list order, separated by semicolons."
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "正文词数",
+        "en": "Text word count"
+      },
+      "description": "Enter the word count of the main text."
+    },
+    "abstract_word_count": {
+      "type": "string",
+      "label": {
+        "zh": "摘要词数",
+        "en": "Abstract word count"
+      },
+      "description": "Enter the abstract word count."
+    },
+    "correspondence_address": {
+      "type": "string",
+      "label": {
+        "zh": "通讯地址",
+        "en": "Correspondence address"
+      },
+      "description": "Enter the corresponding author's full mailing address."
+    },
+    "document_mode": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Review copy includes images. Manuscript keeps figure captions; upload original figures separately.",
+      "setup": true,
+      "options": [
+        "manuscript",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "en": "Manuscript (figure legends only)",
+          "zh": "投稿稿（图题）"
+        },
+        "review-copy": {
+          "en": "Complete review copy (includes figures)",
+          "zh": "完整核对稿（含图）"
+        }
+      },
+      "default": "review-copy"
+    },
+    "line_numbers": {
+      "type": "boolean",
+      "label": {
+        "zh": "行号",
+        "en": "Line numbers"
+      },
+      "description": "Number manuscript lines for editorial review.",
+      "default": true,
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "correspondence",
+    "funding",
+    "competing-interests",
+    "abstract",
+    "abstract-purpose",
+    "abstract-design",
+    "abstract-participants",
+    "abstract-methods",
+    "abstract-outcomes",
+    "abstract-results",
+    "abstract-conclusions",
+    "precis",
+    "introduction",
+    "methods",
+    "results",
+    "body",
+    "discussion",
+    "ethics",
+    "acknowledgements",
+    "author-contributions",
+    "data-availability",
+    "bibliography",
+    "tables",
+    "figure-legends",
+    "figures",
+    "appendix"
+  ],
+  "review": {
+    "privateFields": [
+      "author_degrees",
+      "correspondence_address"
+    ]
+  },
+  "requires": "0.18.4"
+}

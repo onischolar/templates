@@ -1,0 +1,108 @@
+{
+  "id": "pmlr-proceedings-manuscript",
+  "name": {
+    "zh": "PMLR 机器学习会议论文",
+    "en": "Proceedings of Machine Learning Research Paper"
+  },
+  "description": {
+    "zh": "适用于采用 PMLR 官方单栏或双栏示例版式的会议和研讨会论文。",
+    "en": "For workshops and conferences using the PMLR standard single- or double-column author examples."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "PMLR FAQ and official single- and double-column sample PDFs",
+    "url": "https://proceedings.mlr.press/faq"
+  },
+  "citationStyle": "chicago-author-date",
+  "requires": "0.18.4",
+  "params": {
+    "column_layout": {
+      "type": "string",
+      "label": {
+        "zh": "分栏",
+        "en": "Columns"
+      },
+      "description": "Select the format required by the PMLR volume editors.",
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单栏",
+          "en": "Single column"
+        },
+        "double": {
+          "zh": "双栏",
+          "en": "Double column"
+        }
+      },
+      "default": "single"
+    },
+    "proceedings_volume": {
+      "type": "string",
+      "label": {
+        "zh": "卷页年份",
+        "en": "Volume and year"
+      },
+      "description": "Proceedings header, e.g. 123:1–10, 2027."
+    },
+    "event_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Event name"
+      },
+      "description": "As supplied by the volume editor."
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "页眉短题",
+        "en": "Running title"
+      },
+      "description": "Short running title for later pages."
+    },
+    "editors": {
+      "type": "string",
+      "label": {
+        "zh": "编辑",
+        "en": "Editors"
+      },
+      "description": "Editors as supplied by the proceedings chair."
+    },
+    "copyright_line": {
+      "type": "string",
+      "label": {
+        "zh": "版权行",
+        "en": "Copyright line"
+      },
+      "description": "Use the exact author copyright line supplied by the proceedings editor."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_note",
+      "speaker",
+      "corresponding_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "author-contact",
+      "contact-information",
+      "author-biography",
+      "teaser"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ]
+}

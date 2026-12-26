@@ -1,0 +1,78 @@
+{
+  "id": "journal-of-consumer-research-submission",
+  "name": {
+    "zh": "《Journal of Consumer Research》投稿稿",
+    "en": "Journal of Consumer Research Manuscript"
+  },
+  "description": {
+    "zh": "适用于 Journal of Consumer Research 匿名初稿、修订稿、具名录用稿及独立网络附录。",
+    "en": "For Journal of Consumer Research review, revision, accepted manuscript and separate Web Appendix."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "journal-of-consumer-research",
+  "reference": {
+    "label": "JCR current manuscript preparation instructions (September 2026 ethics revision) and official sample manuscript",
+    "url": "https://consumerresearcher.com/manuscript-preparation"
+  },
+  "params": {
+    "output_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件阶段",
+        "en": "Manuscript stage"
+      },
+      "default": "new",
+      "options": [
+        "new",
+        "revision",
+        "accepted",
+        "web"
+      ],
+      "optionLabels": {
+        "new": {
+          "zh": "匿名初稿",
+          "en": "Anonymous new submission"
+        },
+        "revision": {
+          "zh": "匿名修订稿",
+          "en": "Anonymous revision"
+        },
+        "accepted": {
+          "zh": "具名录用稿",
+          "en": "Named accepted manuscript"
+        },
+        "web": {
+          "zh": "独立网络附录",
+          "en": "Separate Web Appendix"
+        }
+      },
+      "description": "For a Web Appendix, start a separate manuscript and choose Web Appendix.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "consumer-contribution",
+    "abstract",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "body",
+    "data-availability",
+    "data-collection",
+    "appendix",
+    "bibliography",
+    "supplement-summary"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "data-availability",
+      "data-collection"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

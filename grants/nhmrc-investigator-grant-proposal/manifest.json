@@ -1,0 +1,82 @@
+{
+  "id": "nhmrc-investigator-grant-proposal",
+  "name": {
+    "zh": "NHMRC Investigator Grants 研究计划（起草稿）",
+    "en": "NHMRC Investigator Grants Research Proposal (Draft)"
+  },
+  "description": {
+    "zh": "适用于澳大利亚 NHMRC Investigator Grants 的研究计划与参考文献起草稿，依据2026年版格式。",
+    "en": "Research proposal and references draft for NHMRC Investigator Grants, based on the verified 2026 format."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NHMRC Investigator Grants 2026 Guidelines v3-0, June 2025, Tables 2–3, pp.90–92; 2027 full template not publicly retrievable",
+    "url": "https://research-support.uq.edu.au/files/95063/Investigator%20Grants%202026%20Guidelines%20v3-0.pdf"
+  },
+  "slotOrder": [
+    "body",
+    "variables",
+    "bibliography"
+  ],
+  "params": {
+    "application_id": {
+      "type": "string",
+      "label": {
+        "zh": "申请编号",
+        "en": "Application ID"
+      },
+      "description": "Enter the ID shown in the NHMRC application system.",
+      "setup": true
+    },
+    "surname": {
+      "type": "string",
+      "label": {
+        "zh": "申请人姓氏",
+        "en": "Applicant surname"
+      },
+      "description": "Enter the chief investigator’s surname only.",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "稿件用途",
+        "en": "Draft part"
+      },
+      "description": "2026 layout: research 5 pages, references 2; submit one combined PDF. Transfer to the latest official grant template before applying.",
+      "options": [
+        "combined",
+        "research",
+        "references"
+      ],
+      "optionLabels": {
+        "combined": {
+          "zh": "合并起草稿",
+          "en": "Combined draft"
+        },
+        "research": {
+          "zh": "正文草稿",
+          "en": "Research draft"
+        },
+        "references": {
+          "zh": "书目草稿",
+          "en": "References draft"
+        }
+      },
+      "default": "combined",
+      "setup": true
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors",
+      "surname",
+      "application_id"
+    ],
+    "privateSlots": []
+  }
+}

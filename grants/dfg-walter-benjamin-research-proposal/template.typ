@@ -1,0 +1,106 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta:(:),slots:(:))={
+  show: oni-academic-defaults
+  show: oni-figures
+  let m(k,d:"")={let x=meta.at(k,default:d);if x==none{d}else{x}}
+  let s(k)=slots.at(k,default:none)
+  let has(x)=x not in (none,"",[],[ ],())
+  set document(title:if has(m("title")){m("title")}else{[Walter Benjamin Project Description]})
+  let de = m("lang_code",d:"de")=="de"
+  let tr(d,e)=if de{d}else{e}
+  let names=if meta.is_blind{()}else{meta.authors.map(a=>a.name).filter(x=>x!="")}
+  let folio(max)=context {
+    let n=if max==8 {here().page()-locate(<dfg-wb-supplement-start>).page()+1}else{here().page()}
+    text(size:8.5pt,[#tr([DFG-Vordruck],[DFG form]) 53.24 – 09/26 #h(1fr) #tr([Seite],[page]) #n #tr([von max.],[of max.]) #max])
+  }
+  set page(paper:"a4",margin:(left:25mm,right:20mm,top:25mm,bottom:15mm),header:folio(17),footer:none,numbering:none,header-ascent:12mm)
+  set text(font:("Arial",)+latin-sans,size:11pt,lang:tr("de","en"),top-edge:1em,bottom-edge:0pt)
+  set par(leading:4.2pt,spacing:7.6pt,justify:false)
+  set heading(numbering:none)
+  show heading:set text(size:11pt,weight:"bold")
+  show heading:set block(above:11pt,below:4.2pt,sticky:true)
+  set figure(gap:7pt)
+  show figure.caption:set text(size:11pt)
+  show figure.where(kind:table):set figure.caption(position:top)
+  set table(align:left+top,inset:3pt)
+  let sec(level,n,d,e)=heading(level:level,[#n #h(0.5em)#tr(d,e)])
+  let body(k)=if has(s(k)){s(k)}
+  let ck(k,t)=block(text(weight:"bold",[#text(if m("proposal_type") == k { "[x]" } else { "[ ]" }) #t]))
+  block(text(weight:"bold",tr([Beschreibung des Vorhabens - Walter Benjamin-Programm],[Project Description – Walter Benjamin Programme])))
+  if names.len()>0 {block(above:15pt,text(weight:"bold",names.join(", ") + if has(m("city")){", "+m("city")}else{""}))}
+  if has(m("title")){block(above:15pt,text(weight:"bold",m("title")))}
+  block(above:18pt,text(weight:"bold",tr([Beschreibung des Vorhabens],[Project Description])))
+  text(size:9pt,style:"italic",tr([Kapitel 1-3 insgesamt maximal 17 Seiten],[Sections 1–3 must not exceed 17 pages in total.]))
+  ck("new",tr([Es wird ein neuer Antrag im Walter Benjamin-Programm gestellt.],[I am submitting a new proposal under the Walter Benjamin Programme.]))
+  ck("renewal",tr([Es wird ein Antrag gestellt, der eine Fortsetzung der bisherigen Förderung darstellt. Geschäftszeichen des bewilligten Antrags:],[I am submitting a proposal to renew my existing funding. Reference number of the preceding grant:]) + if has(m("grant_reference")){[ #m("grant_reference")]}else{[]})
+  ck("refugee",tr([Bei diesem Antrag handelt es sich um den Antrag eines*einer geflüchteten Wissenschaftler*in auf eine Walter Benjamin-Stelle.],[This proposal is submitted by a refugee researcher for a Walter Benjamin position.]))
+  sec(1,"1",[Ausgangslage],[Starting Point])
+  block(text(weight:"bold",tr([Stand der Forschung und ggf. erste eigene Vorarbeiten],[State of the art and any preliminary work])))
+  body("starting-point")
+  sec(1,"2",[Ziele und Arbeitsprogramm],[Objectives and work programme])
+  sec(2,"2.1",[Voraussichtliche Gesamtdauer des Vorhabens],[Anticipated total duration of the project])
+  body("duration")
+  sec(2,"2.2",[Ziele],[Objectives])
+  body("objectives")
+  sec(2,"2.3",[Arbeitsprogramm inkl. vorgesehener Untersuchungsmethoden],[Work programme incl. proposed research methods])
+  {set heading(offset:2);body("body")}
+  sec(2,"2.4",[Bedeutung des Forschungsvorhabens für die weiteren wissenschaftlichen und beruflichen Pläne],[Relevance of the project to ongoing academic and career plans])
+  body("career")
+  sec(2,"2.5",[Begründung für die Auswahl des Forschungsortes/der Forschungsorte],[Rationale for the selection of the research location(s)])
+  body("locations")
+  sec(2,"2.6",[Umgang mit Forschungsdaten],[Handling of research data])
+  body("research-data")
+  sec(2,"2.7",[Relevanz von Geschlecht und/oder Diversität im Forschungsvorhaben],[Relevance of sex, gender and/or diversity in the research project])
+  body("diversity")
+  sec(1,"3",[Projekt- und Themenbezogenes Literaturverzeichnis],[Project- and subject-related list of publications])
+  if has(s("bibliography")){render-bib(s("bibliography"),size:9pt,leading:3.5pt,entry-spacing:4.2pt)}
+  pagebreak(weak:true)
+  set page(header:folio(8))
+  [#metadata(none)#<dfg-wb-supplement-start>]
+  sec(1,"4",[Begleitinformationen zum Forschungskontext],[Supplementary information on the research context])
+  text(size:9pt,style:"italic",tr([Kapitel 4 ff. insgesamt maximal 8 Seiten],[Section 4 et seq. must not exceed 8 pages in total.]))
+  sec(2,"4.1",[Angaben zu ethischen und/oder rechtlichen Aspekten des Vorhabens],[Ethical and/or legal aspects of the project])
+  sec(3,"4.1.1",[Allgemeine ethische Aspekte und Verpflichtungen],[General ethical aspects and obligations])
+  body("ethics")
+  let ethics-choice=m("ethics_statement",d:"none")
+  block([
+    #tr([Die Stellungnahme einer Ethikkommission ist notwendig:],[A statement by an ethics committee is required:])
+    #(if ethics-choice=="yes" {tr([ja],[yes])}else if ethics-choice=="no"{tr([nein],[no])}else{tr([ja / nein],[yes / no])})
+  ])
+  sec(3,"4.1.2",[Erläuterungen zu den vorgesehenen Untersuchungen bei Versuchen an Tieren],[Descriptions of proposed investigations involving experiments on animals])
+  body("animals")
+  sec(3,"4.1.3",[Erläuterungen zu Forschungsvorhaben an genetischen Ressourcen (oder darauf bezogenem traditionellen Wissen) aus dem Ausland],[Descriptions of projects involving genetic resources (or associated traditional knowledge) from a foreign country])
+  body("genetic-resources")
+  sec(3,"4.1.4",[Erläuterungen zu möglichen sicherheitsrelevanten Aspekten],[Explanations regarding any possible safety-related aspects])
+  body("safety")
+  sec(4,"4.1.4.1",[„Dual-Use Research of Concern“; Außenwirtschaftsrecht],[“Dual Use Research of Concern”; foreign trade law])
+  body("dual-use")
+  sec(4,"4.1.4.2",[Risiken in internationalen Kooperationen],[Risks in international cooperation])
+  body("international-risks")
+  sec(3,"4.1.5",[Reflexion zu ökologischen Nachhaltigkeitsaspekten in der Planung und Durchführung des Vorhabens],[Considerations on aspects of ecological sustainability in the planning and implementation of the project])
+  body("sustainability")
+  sec(2,"4.2",[Angaben zu Ihrem aktuellen Beschäftigungsverhältnis],[Employment status information])
+  body("employment")
+  sec(2,"4.3",[Zusammenarbeit mit Wissenschaftler*innen im In- und Ausland für dieses Vorhaben],[Researchers in Germany and abroad with whom you have agreed to cooperate on this project])
+  body("cooperation")
+  sec(2,"4.4",[Wissenschaftler*innen, mit denen in den letzten drei Jahren wissenschaftlich zusammengearbeitet wurde],[Researchers with whom you have collaborated scientifically within the past three years])
+  body("past-collaboration")
+  sec(2,"4.5",[Vorhabenrelevante Zusammenarbeit mit erwerbswirtschaftlichen Unternehmen],[Project-relevant cooperation with commercial enterprises])
+  body("commercial-cooperation")
+  sec(2,"4.6",[Relevante Beteiligungen an erwerbswirtschaftlichen Unternehmen],[Relevant participation in commercial enterprises])
+  body("commercial-participation")
+  sec(2,"4.7",[Weitere Antragstellungen],[Other submissions])
+  body("other-submissions")
+  sec(2,"4.8",[Weitere Angaben],[Other information])
+  body("other-information")
+  sec(1,"5",[Beantragte Module/Mittel],[Requested modules/funds])
+  sec(2,"5.1",[Walter Benjamin-Stipendium],[Walter Benjamin fellowship])
+  body("fellowship")
+  sec(2,"5.2",[Walter Benjamin-Stelle],[Walter Benjamin position])
+  body("position")
+  sec(2,"5.3",[Rotationsstelle im Walter Benjamin-Programm],[Temporary substitute clinician under the Walter Benjamin Programme])
+  body("clinician-substitute")
+  sec(2,"5.4",[Erhöhte Publikationskosten],[High publication costs])
+  body("publication-costs")
+}

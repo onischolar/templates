@@ -1,0 +1,84 @@
+{
+  "id": "aom-annual-meeting-paper",
+  "name": {
+    "zh": "AOM 年会论文",
+    "en": "AOM Annual Meeting Paper"
+  },
+  "description": {
+    "zh": "适用于 AOM Annual Meeting 研究论文投稿（匿名、投稿号、页码）。",
+    "en": "For the Academy of Management Annual Meeting paper submission."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "academy-of-management-journal",
+  "reference": {
+    "label": "AOM Annual Meeting Paper Submission Guidelines and official Sample Paper Submission",
+    "url": "https://www.aom.org/events/annual-meeting/submitting/submission-guidelines/"
+  },
+  "params": {
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper size"
+      },
+      "default": "letter",
+      "options": [
+        "letter",
+        "a4"
+      ],
+      "optionLabels": {
+        "letter": {
+          "zh": "Letter",
+          "en": "US Letter"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "setup": true
+    },
+    "submission_id": {
+      "type": "string",
+      "label": {
+        "zh": "投稿编号",
+        "en": "Submission ID"
+      },
+      "description": "Electronic ID assigned by AOM."
+    },
+    "reference_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "文献行距",
+        "en": "Reference spacing"
+      },
+      "default": "single",
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": []
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

@@ -1,0 +1,95 @@
+{
+  "id": "quarterly-journal-of-economics-submission",
+  "name": {
+    "zh": "Quarterly Journal of Economics 投稿稿",
+    "en": "Quarterly Journal of Economics Manuscript"
+  },
+  "description": {
+    "zh": "适用于 The Quarterly Journal of Economics 完整研究论文投稿。",
+    "en": "For complete research submissions to The Quarterly Journal of Economics."
+  },
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "the-quarterly-journal-of-economics",
+  "reference": {
+    "label": "QJE Manuscript Preparation Instructions, accessed 2026-12-27",
+    "url": "https://academic.oup.com/qje/pages/Instructions_To_Authors"
+  },
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "default": "manuscript",
+      "options": [
+        "manuscript",
+        "supplement",
+        "review-copy"
+      ],
+      "optionLabels": {
+        "manuscript": {
+          "zh": "完整投稿稿",
+          "en": "Complete manuscript"
+        },
+        "supplement": {
+          "zh": "独立补充材料",
+          "en": "Separate supplementary material"
+        },
+        "review-copy": {
+          "zh": "含补充材料核对稿",
+          "en": "Complete review copy (with supplement)"
+        }
+      },
+      "description": "Submit manuscript and supplement separately. Complete review copy keeps all content together for author review.",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Total manuscript word count."
+    },
+    "jel_codes": {
+      "type": "string",
+      "label": {
+        "zh": "JEL 分类码",
+        "en": "JEL codes"
+      },
+      "description": "Enter classification codes, e.g., C23, D12."
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "appendix",
+    "bibliography",
+    "contact-details",
+    "author-note",
+    "acknowledgements",
+    "funding",
+    "conflicts",
+    "author-contributions",
+    "data-availability",
+    "ethics",
+    "ai-declaration",
+    "supplement",
+    "notes"
+  ],
+  "review": {
+    "privateSlots": [
+      "author-note",
+      "acknowledgements",
+      "funding",
+      "conflicts",
+      "author-contributions",
+      "data-availability",
+      "ethics"
+    ]
+  },
+  "requires": "0.18.4",
+  "class": "article"
+}

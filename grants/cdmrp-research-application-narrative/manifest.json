@@ -1,0 +1,87 @@
+{
+  "id": "cdmrp-research-application-narrative",
+  "name": {
+    "zh": "CDMRP 医学研究基金独立附件",
+    "en": "CDMRP research application attachments"
+  },
+  "description": {
+    "zh": "适用于 CDMRP 2026 医学研究项目叙述、支持文件及公众/技术摘要附件。",
+    "en": "For CDMRP 2026 biomedical project narrative, supporting documents and technical/public abstract attachments."
+  },
+  "category": "report",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "CD26_01 General Submission Instructions, Appendix 2 and Attachments Form",
+    "url": "https://cdmrp.health.mil/funding/pa/GSI%20CD26_01.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "narrative",
+    "background",
+    "objectives",
+    "design",
+    "impact",
+    "support",
+    "technical",
+    "public",
+    "budget",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "文档部分"
+      },
+      "description": "Export the selected attachment alone. Draft includes all sections for editing; follow the specific call limits.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "narrative",
+        "support",
+        "technical",
+        "public",
+        "budget"
+      ],
+      "optionLabels": {
+        "draft": {
+          "en": "Combined draft",
+          "zh": "Combined draft"
+        },
+        "narrative": {
+          "en": "Project Narrative",
+          "zh": "Project Narrative"
+        },
+        "support": {
+          "en": "Supporting Documentation",
+          "zh": "Supporting Documentation"
+        },
+        "technical": {
+          "en": "Technical Abstract",
+          "zh": "Technical Abstract"
+        },
+        "public": {
+          "en": "Public Abstract",
+          "zh": "Public Abstract"
+        },
+        "budget": {
+          "en": "Budget Justification",
+          "zh": "Budget Justification"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

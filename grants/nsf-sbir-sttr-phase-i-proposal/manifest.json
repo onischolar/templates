@@ -1,0 +1,81 @@
+{
+  "id": "nsf-sbir-sttr-phase-i-proposal",
+  "name": {
+    "zh": "NSF Seed Fund 一期项目申请",
+    "en": "NSF SBIR/STTR seed fund Phase I"
+  },
+  "description": {
+    "zh": "适用于 NSF SBIR/STTR Phase I 项目说明、摘要及参考文献独立附件。",
+    "en": "For NSF SBIR/STTR Phase I Project Description, Summary and References Cited attachments."
+  },
+  "category": "report",
+  "lang": "en-US",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "NSF Seed Fund Phase I proposal instructions, 2026",
+    "url": "https://seedfund.nsf.gov/solicitation-project-description/"
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "overview",
+    "summary-merit",
+    "summary-impact",
+    "merit",
+    "team",
+    "impact",
+    "commercialization",
+    "budget",
+    "bibliography",
+    "appendix"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "en": "Document part",
+        "zh": "文档部分"
+      },
+      "description": "Export the selected attachment alone. Draft includes all sections for editing; follow the specific call limits.",
+      "setup": true,
+      "default": "draft",
+      "options": [
+        "draft",
+        "description",
+        "summary",
+        "references",
+        "budget"
+      ],
+      "optionLabels": {
+        "draft": {
+          "en": "Combined draft",
+          "zh": "Combined draft"
+        },
+        "description": {
+          "en": "Project Description (10–15 pages)",
+          "zh": "Project Description (10–15 pages)"
+        },
+        "summary": {
+          "en": "Project Summary (1 page)",
+          "zh": "Project Summary (1 page)"
+        },
+        "references": {
+          "en": "References Cited",
+          "zh": "References Cited"
+        },
+        "budget": {
+          "en": "Budget Justification",
+          "zh": "Budget Justification"
+        }
+      }
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  },
+  "class": "article"
+}

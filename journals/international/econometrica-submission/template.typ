@@ -11,7 +11,7 @@
     set text(font: mono-stack, size: 8.4pt, top-edge: 1em, bottom-edge: 0pt)
     grid(columns: 14pt, rows: 18.7pt, align: anchor + top, ..range(1,33).map(str))
   }))
-  set document(title: meta.title, author: authors.map(a => a.name), keywords: meta.keywords_list)
+  set document(title: if meta.title == "" { "Untitled manuscript" } else { meta.title }, author: authors.map(a => a.name), keywords: meta.keywords_list)
   set page(paper: "us-letter", margin: (x: 1.25in, top: 113pt, bottom: 1.25in), header-ascent: 15pt,
     background: [#rule-counter(right, 66pt)#rule-counter(left, 532pt)],
     header: context {

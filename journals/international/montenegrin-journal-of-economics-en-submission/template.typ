@@ -4,14 +4,14 @@
 #let oni-template(meta:(:),slots:(:))={
   let get(k,d:"")=meta.at(k,default:d)
   let has(v)=v not in (none,"",(),[])
-  let part=get("document_part",d:"manuscript")
+  let part=get("document_part",d:"anonymous")
   let blind=get("is_blind")==true or part=="anonymous"
   let au=if blind{()}else{get("authors",d:())}
   let names=au.map(a=>if has(a.at("name_en",default:"")){a.name_en}else{a.name})
   let own(a)=a.at("affiliation_list",default:()).filter(u=>has(u.name)).dedup(key:u=>u.name)
   let href(u,s)=link(u,s.replace(regex("[@._/+:-]"),m=>m.text+str(sym.zws)))
   let lead=1.65pt
-  set document(title:meta.title,author:names)
+  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:names)
   set page(paper:"a4",margin:1in,header:none,footer:none)
   set text(font:("Franklin Gothic Book",)+latin-sans,size:11pt,top-edge:11pt,bottom-edge:0pt,lang:"en")
   set par(leading:lead,spacing:lead,first-line-indent:0pt,justify:false)
@@ -42,7 +42,8 @@
           parbreak();if has(u.at("name_en",default:"")){u.name_en}else{u.name}
         }
         let e=a.at("email",default:"")
-        if has(e) and a.at("corresponding",default:false){parbreak();href("mailto:"+e,e)}
+        if has(e){parbreak();href("mailto:"+e,e)}
+        for k in ("address","phone","position"){let v=a.at(k,default:"");if has(v){parbreak();v}}
       })
     }
   }
@@ -52,6 +53,12 @@
     front()
   }else{
     if has(title){strong(title)}
+  }
+  if part=="title-page" and not blind{
+    for k in ("author-note","acknowledgements","funding","author-contributions"){
+      let v=slots.at(k,default:none)
+      if has(v){parbreak();v}
+    }
   }
   if part!="title-page"{
     let body-excluded(body)={
@@ -84,7 +91,7 @@
         link(e.location(),if has(n){n}else{e.body})
       }else{r}
     }
-    set figure(placement:none,gap:3pt)
+    set figure(placement:none,gap:6pt)
     show figure:set figure.caption(position:top)
     show figure.where(kind:table):set block(breakable:true)
     show figure.caption:c=>block(sticky:c.kind == table,width:100%,{

@@ -1,8 +1,51 @@
 {
-  "id":"plos-one-manuscript",
-  "name":{"zh":"PLOS ONE 单栏投稿稿","en":"PLOS ONE single-column manuscript"},
-  "description":{"zh": "适用于 PLOS ONE 的单栏投稿。","en": "For single-column submissions to PLOS ONE."},
-  "class":"article","category":"journal","lang":"en-US","citationStyle":"plos",
-  "reference":{"label":"PLOS ONE official initial submission guidance and v3.8 authoring kit","url":"https://journals.plos.org/plosone/s/latex"},
-  "params":{}
+  "id": "plos-one-manuscript",
+  "name": {
+    "zh": "PLOS 期刊单栏投稿稿",
+    "en": "PLOS Journals Single-column Manuscript"
+  },
+  "description": {
+    "zh": "适用于 PLOS ONE, PLOS Biology, PLOS Genetics, PLOS Pathogens, PLOS Computational Biology, PLOS Medicine, PLOS Global Public Health 的单栏研究论文投稿稿。",
+    "en": "Single-column research manuscripts for PLOS ONE, PLOS Biology, PLOS Genetics, PLOS Pathogens, PLOS Computational Biology, PLOS Medicine, PLOS Global Public Health."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "citationStyle": "plos",
+  "reference": {
+    "label": "PLOS official shared LaTeX manuscript kit v3.8 (April 2026)",
+    "url": "https://journals.plos.org/plosone/s/latex"
+  },
+  "params": {
+    "plos_submission": {
+      "type": "boolean",
+      "label": {
+        "zh": "独立提供图件",
+        "en": "Submit figures separately"
+      },
+      "description": "Enable to retain image captions without embedded images. Upload original figures separately; disable for a complete review PDF.",
+      "default": false,
+      "setup": true
+    },
+    "short_title": {
+      "type": "string",
+      "label": {
+        "zh": "短题",
+        "en": "Short title"
+      },
+      "description": "The short running title requested by the journal."
+    }
+  },
+  "slotOrder": [
+    "consortium-note",
+    "author-note",
+    "abstract",
+    "author-summary",
+    "body",
+    "acknowledgements",
+    "ai-declaration",
+    "bibliography",
+    "supporting-information",
+    "appendix"
+  ]
 }

@@ -1,0 +1,113 @@
+{
+  "id": "rgc-collaborative-research-fund-proposal",
+  "name": {
+    "zh": "香港研資局 CRF 研究計劃附件",
+    "en": "Hong Kong RGC CRF Research Proposal Attachments"
+  },
+  "description": {
+    "zh": "適用香港研資局CRF初步及正式研究計劃、影響路徑、甘特圖等研究附件。",
+    "en": "For Hong Kong RGC CRF preliminary and full research proposal narrative and independent research attachments."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "en-GB",
+  "citationStyle": "american-sociological-association",
+  "reference": {
+    "label": "2026/27 CRF Jan/June 2026 GR&R & YCRG application forms and guidance",
+    "url": "https://www.ugc.edu.hk/eng/rgc/funding_opport/crf/how_to_apply.html"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "stage": {
+      "type": "string",
+      "label": {
+        "zh": "申請階段",
+        "en": "Application stage"
+      },
+      "description": "Preliminary and full narrative forms have different section requirements.",
+      "options": [
+        "full",
+        "preliminary"
+      ],
+      "optionLabels": {
+        "full": {
+          "zh": "正式",
+          "en": "Full"
+        },
+        "preliminary": {
+          "zh": "初步",
+          "en": "Preliminary"
+        }
+      },
+      "default": "full",
+      "setup": true
+    },
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "導出部分",
+        "en": "Export part"
+      },
+      "description": "Working copy is for review only. Select the individual attachment for RGC upload.",
+      "options": [
+        "working",
+        "objectives",
+        "impact",
+        "research",
+        "timetable",
+        "figures",
+        "references",
+        "transfer"
+      ],
+      "optionLabels": {
+        "working": {
+          "zh": "全部研究正文預覽",
+          "en": "Working copy (all sections)"
+        },
+        "objectives": {
+          "zh": "研究目標",
+          "en": "Project Objectives"
+        },
+        "impact": {
+          "zh": "影響路徑",
+          "en": "Pathways to Impact"
+        },
+        "research": {
+          "zh": "研究計劃",
+          "en": "Research plan"
+        },
+        "timetable": {
+          "zh": "甘特圖",
+          "en": "Gantt chart"
+        },
+        "figures": {
+          "zh": "圖表附件",
+          "en": "Figures / tables"
+        },
+        "references": {
+          "zh": "參考文獻",
+          "en": "References"
+        },
+        "transfer": {
+          "zh": "技術轉移計劃",
+          "en": "Technology Transfer Plan"
+        }
+      },
+      "default": "working",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "objectives",
+    "impact",
+    "background",
+    "body",
+    "collaboration",
+    "timetable",
+    "figures",
+    "bibliography",
+    "transfer"
+  ],
+  "updatedAt": "2026-12-29",
+  "status": "stable"
+}

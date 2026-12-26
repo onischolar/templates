@@ -1,0 +1,62 @@
+{
+  "id": "spe-technical-paper-submission",
+  "name": {
+    "zh": "SPE 技术论文",
+    "en": "SPE Technical Paper Manuscript"
+  },
+  "description": {
+    "zh": "适用于 SPE 采用官方 v2.2 技术论文样式的会议投稿，支持论文编号及作者单位。",
+    "en": "For SPE technical papers using the v2.2 manuscript template, including conference paper ID and author affiliations."
+  },
+  "class": "article",
+  "category": "journal",
+  "lang": "en-US",
+  "reference": {
+    "label": "SPE 2026 author kit manuscript template v2.2 and manuscript template instructions",
+    "url": "https://www.spe-events.org/apogce2026/author-kit"
+  },
+  "citationStyle": "chicago-author-date",
+  "requires": "0.18.4",
+  "params": {
+    "event_name": {
+      "type": "string",
+      "label": {
+        "zh": "会议名称",
+        "en": "Event name"
+      },
+      "description": "Use the meeting or conference title from the author kit."
+    },
+    "paper_code": {
+      "type": "string",
+      "label": {
+        "zh": "论文编号",
+        "en": "Paper number"
+      },
+      "description": "SPE assigned identifier, e.g. SPE-123456-MS."
+    }
+  },
+  "review": {
+    "privateFields": [
+      "author_note",
+      "speaker",
+      "corresponding_author"
+    ],
+    "privateSlots": [
+      "acknowledgements",
+      "funding",
+      "author-note",
+      "author-contact",
+      "contact-information",
+      "author-biography",
+      "teaser"
+    ]
+  },
+  "slotOrder": [
+    "abstract",
+    "body",
+    "acknowledgements",
+    "nomenclature",
+    "appendix",
+    "bibliography"
+  ]
+}

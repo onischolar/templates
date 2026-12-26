@@ -1,0 +1,106 @@
+#import "/__oni__/prelude.typ": *
+#import "/__oni__/bib.typ": render-bib
+#let oni-template(meta: (:), slots: (:)) = {
+  show: oni-academic-defaults
+  let g(k,d:"")=meta.at(k,default:d)
+  let s(k)=slots.at(k,default:none)
+  let has(x)=x not in (none,[],[ ],"")
+  let available(k)=has(s(k))
+  let aff(a)=a.at("affiliation_list",default:()).map(u=>if has(u.at("name_en",default:"")){u.name_en}else{u.at("name",default:"")}).filter(has).dedup().join("; ")
+  let authors=if meta.is_blind{()}else{meta.authors}
+  let describe-a(a)={
+    strong(a.name)
+    for field in (aff(a),a.at("address",default:""),a.at("email",default:"")){if has(field){linebreak();field}}
+  }
+  let section(c,k)={
+    if available(k){heading(numbering:none,c);s(k);parbreak()}
+  }
+  let refs(lead:12pt,gap:12pt)={
+    if available("bibliography"){
+      pagebreak(weak:true)
+      heading(numbering:none)[References]
+      render-bib(slots.bibliography,size:12pt,leading:lead,entry-spacing:gap)
+    }
+  }
+  let first-title(..args)={
+    let c=args.pos().first(default:meta.title)
+    if has(c){block(width:100%,above:0pt,below:12pt,sticky:true,align(center,strong(c)))}
+  }
+  let flow(x,levels:())={
+    if has(x){if levels.len()>0{oni-run-in-headings(x,levels:levels)}else{x}}
+  }
+  set text(font:latin-serif,size:12pt,lang:meta.lang_code,top-edge:1em,bottom-edge:0pt)
+  set page(paper:"us-letter",margin:1in,numbering:none)
+  set par(first-line-indent:(amount:.5in,all:true),leading:12pt,spacing:12pt,justify:false)
+  set heading(numbering:none)
+  show heading:set par(first-line-indent:0pt,justify:false,leading:6pt)
+  show heading:set block(width:100%,above:18pt,below:6pt,sticky:true)
+  show heading:set text(size:12pt,weight:"bold")
+  set math.equation(numbering:"(1)",number-align:right)
+  set figure(gap:7pt)
+  show figure.caption:set par(first-line-indent:0pt,leading:4pt,spacing:4pt,justify:false)
+  show figure.caption:set block(width:100%,below:4pt)
+  show figure.where(kind:table):set figure.caption(position:top)
+  set table(align:left+top,inset:(x:4pt,y:4pt),stroke:(x,y)=>(top:if y==0{.5pt},bottom:if y==0{.5pt}))
+  show table:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
+  show table:set text(size:11pt)
+  show footnote.entry:set text(size:10pt)
+  show footnote.entry:set par(first-line-indent:0pt,leading:4pt,spacing:4pt)
+  show raw.where(block:true):oni-raw-block
+
+  let part=g("output_part",d:"manuscript")
+  let markers=false
+  set document(title:if meta.title==""{"Untitled manuscript"}else{meta.title},author:())
+  set page(numbering:"1",number-align:bottom+center)
+  first-title()
+  if part=="abstract"{
+    if available("abstract"){s("abstract")}
+    return
+  }
+
+  let fnum(f)=counter(figure.where(kind:f.kind)).at(f.location()).first()
+  let flabel(f)=numbering(f.numbering,fnum(f))
+  let dest(k,n)=label("final-display-"+(if k==table{"table"}else{"image"})+"-"+str(n))
+  show ref:r=>context{
+    let f=r.element
+    if f!=none and f.func()==figure and f.kind in (image,table) and query(<deferred-display>).any(x=>x.value.origin==f.location()){
+      let name=if r.supplement==auto{f.supplement}else{r.supplement}
+      link(dest(f.kind,fnum(f)),[#if name!=none{[#name ]}#flabel(f)])
+    }else{r}
+  }
+  let mark(f)=context{
+    let parts=oni-parts(f)
+    if parts==none{return f}
+    let n=fnum(f)
+    if markers{
+      block(width:100%,above:12pt,below:12pt,align(center,link(dest(f.kind,n),[Insert #f.supplement #flabel(f) about here])))
+    }
+    [#metadata((origin:f.location(),kind:f.kind,n:n,lab:flabel(f),body:parts.body,title:parts.title,translated:parts.translated,note:parts.note,supplement:f.supplement))<deferred-display>]
+  }
+  let deferred(k)=context{
+    for item in query(<deferred-display>).map(x=>x.value).filter(x=>x.kind==k){
+      pagebreak(weak:true)
+      let content-caption=if item.title==none{none}else{[ #item.title ]}
+      if content-caption!=none{
+        block(width:100%,above:0pt,below:7pt,sticky:true,align(center,strong([#item.supplement #item.lab])))
+        block(width:100%,below:7pt,sticky:true,align(center,item.title))
+      }
+      [#metadata(none)#dest(k,item.n)]
+      item.body
+      if item.translated!=none{block(above:6pt,item.translated)}
+      if item.note!=none{block(above:5pt,text(size:10pt,item.note))}
+    }
+  }
+
+  {
+    show figure.where(kind:image):set figure(alt:"See the figure after the references.")
+    show figure.where(kind:table):set figure(alt:"See the table after the references.")
+    show figure.where(kind:image):mark
+    show figure.where(kind:table):mark
+    flow(s("body"))
+    if available("appendix"){heading(numbering:none)[Appendix];flow(s("appendix"))}
+  }
+  refs()
+  deferred(table)
+  deferred(image)
+}
