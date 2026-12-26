@@ -1,0 +1,121 @@
+{
+  "id": "uqac-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr-CA",
+  "name": {
+    "zh": "魁北克大学希库蒂米分校学位论文",
+    "en": "Université du Québec à Chicoutimi Graduate Thesis (French)"
+  },
+  "description": {
+    "zh": "适用于魁北克大学希库蒂米分校法语硕士、博士学位论文。OniScholar 社区模板。",
+    "en": "For Université du Québec à Chicoutimi French-language master’s and doctoral theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Université du Québec à Chicoutimi, Gabarit de rédaction du Décanat des études (current general French DOCX)",
+    "url": "https://www.uqac.ca/de-docs/mth-outil-aide-redaction/gabarit-memoire-these.docx"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Example: Biological Sciences.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter a year to include the copyright page. Leave blank to omit.",
+      "setup": false
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Type de document"
+      },
+      "description": "Sélectionner le type de mémoire ou thèse.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Mémoire"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Thèse"
+        }
+      },
+      "default": "thesis"
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Sous-titre"
+      },
+      "description": "Sous-titre de la recherche, si nécessaire.",
+      "setup": false
+    },
+    "concentration": {
+      "type": "string",
+      "label": {
+        "zh": "方向",
+        "en": "Concentration"
+      },
+      "description": "Ex. ressources biologiques.",
+      "setup": false
+    },
+    "partner_university": {
+      "type": "string",
+      "label": {
+        "zh": "合作院校",
+        "en": "Université partenaire"
+      },
+      "description": "Nom de l’université s’il y a extension ou collaboration.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "symbols",
+    "abbreviations",
+    "dedication",
+    "acknowledgements",
+    "preface",
+    "introduction",
+    "body",
+    "conclusion",
+    "bibliography",
+    "ethics_statement",
+    "appendix",
+    "index"
+  ],
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

@@ -62,7 +62,7 @@
       }
     }
     v(if inner{1.4fr}else{2.5fr})
-    centerline([Huế, năm #get("year")],size:14pt,bold:false)
+    centerline([Huế#if get("year")!=""{[, năm #get("year")]}],size:14pt,bold:false)
   }
   cover()
   fresh()
@@ -99,6 +99,7 @@
     if has("abbreviations") or has("symbols"){
       heading-title([DANH MỤC CÁC CHỮ VIẾT TẮT],outlined:true)
       s("abbreviations")
+      if has("abbreviations") and has("symbols"){parbreak()}
       s("symbols")
       fresh()
     }

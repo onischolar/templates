@@ -1,0 +1,258 @@
+{
+  "id": "lhu-graduate-thesis",
+  "name": {
+    "zh": "龍華科技大學碩士學位論文與技術報告",
+    "en": "Lunghwa University of Science and Technology Master’s Thesis and Technical Report"
+  },
+  "description": {
+    "zh": "適用於龍華科技大學碩士學位論文及替代技術報告。OniScholar 社群範本",
+    "en": "For master’s theses and technical reports at Lunghwa University of Science and Technology. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "龍華科技大學碩士學位論文撰寫規範書，43頁規範及附件（校方PDF更新2025-06-05）",
+    "url": "https://mg.lhu.edu.tw/var/file/3/1003/img/109/573733859.pdf"
+  },
+  "params": {
+    "work": {
+      "type": "string",
+      "label": {
+        "zh": "作品類別",
+        "en": "Work type"
+      },
+      "description": "選擇碩士學位論文或替代技術報告。",
+      "setup": true,
+      "options": [
+        "thesis",
+        "technical"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "碩士論文",
+          "en": "Master’s thesis"
+        },
+        "technical": {
+          "zh": "技術報告",
+          "en": "Technical report"
+        }
+      },
+      "default": "thesis"
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "輸出版本",
+        "en": "Edition"
+      },
+      "description": "電子版省略裝訂空白頁。校徽與浮水印圖請放對應區塊。",
+      "setup": true,
+      "options": [
+        "digital",
+        "print"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "電子版",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "紙本",
+          "en": "Print"
+        }
+      },
+      "default": "digital"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "如多媒體與遊戲發展科學系碩士班。",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系所",
+        "en": "Department in English"
+      },
+      "description": "如 Department of Multimedia and Game Science。",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "填姓名及學位，如王明博士。",
+      "setup": true
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文指導教授",
+        "en": "Advisor in English"
+      },
+      "description": "如 Ming Wang, Ph.D.",
+      "setup": false
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "研究生英文名",
+        "en": "Author English name"
+      },
+      "description": "如 Wang Yi-long。",
+      "setup": false
+    },
+    "roc_date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC date"
+      },
+      "description": "如 115 年 7 月。",
+      "setup": true
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文年月",
+        "en": "English date"
+      },
+      "description": "如 July 2026。",
+      "setup": false
+    },
+    "academic_term": {
+      "type": "string",
+      "label": {
+        "zh": "畢業學期",
+        "en": "Graduation term"
+      },
+      "description": "如 115 學年度第 2 學期。",
+      "setup": false
+    },
+    "numbering_style": {
+      "type": "string",
+      "label": {
+        "zh": "圖表編號",
+        "en": "Figure and table numbering"
+      },
+      "description": "選擇分章編號或全文依序編號。",
+      "setup": true,
+      "options": [
+        "chapter",
+        "serial"
+      ],
+      "optionLabels": {
+        "chapter": {
+          "zh": "分章",
+          "en": "By chapter"
+        },
+        "serial": {
+          "zh": "連續",
+          "en": "Sequential"
+        }
+      },
+      "default": "chapter"
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Defense date"
+      },
+      "description": "如中華民國115年7月15日。",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "口試委員",
+        "en": "Committee"
+      },
+      "description": "每行填寫一位口試委員姓名。",
+      "setup": false
+    },
+    "chair": {
+      "type": "string",
+      "label": {
+        "zh": "系主任",
+        "en": "Department head"
+      },
+      "description": "填系主任或所長姓名。",
+      "setup": false
+    },
+    "abstract_pages": {
+      "type": "string",
+      "label": {
+        "zh": "論文頁數",
+        "en": "Thesis pages"
+      },
+      "description": "按最終論文填寫頁數。",
+      "setup": false
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "本文語言",
+        "en": "Language"
+      },
+      "description": "選擇中文（原則）或英文。",
+      "setup": true,
+      "options": [
+        "chinese",
+        "english"
+      ],
+      "optionLabels": {
+        "chinese": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "chinese"
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿的中文題名。",
+      "setup": false
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿中文摘要的關鍵詞，如金融、地區、研究。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "cover-logo",
+    "watermark",
+    "approval",
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "symbols",
+    "biography"
+  ],
+  "class": "thesis"
+}

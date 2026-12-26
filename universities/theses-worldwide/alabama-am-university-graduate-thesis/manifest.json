@@ -1,0 +1,145 @@
+{
+  "id": "alabama-am-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "阿拉巴马农工大学学位论文",
+    "en": "Alabama A&M University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于阿拉巴马农工大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For Alabama A&M University master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Alabama A&M University School of Graduate Studies Thesis and Dissertation Guidelines, currently linked official manual, pp. 9–17 and Appendices D–H, N",
+    "url": "https://www.aamu.edu/admissions-aid/graduate-admissions/_documents/aamu-thesis-guidelines.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Choose the degree manuscript type.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Example: Biological Sciences.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Graduation date"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full name of your thesis advisor.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter one member per line, including role or credentials when required.",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Graduate school dean’s name if required.",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter a year to include the copyright page. Leave blank to omit.",
+      "setup": false
+    },
+    "degree_abbreviation": {
+      "type": "string",
+      "label": {
+        "zh": "学位简称",
+        "en": "Degree abbreviation"
+      },
+      "description": "Example: M.S., Ph.D.",
+      "setup": false
+    },
+    "pages": {
+      "type": "string",
+      "label": {
+        "zh": "总页数",
+        "en": "Total pages"
+      },
+      "description": "Enter the document page count if required.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography",
+    "vita"
+  ],
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

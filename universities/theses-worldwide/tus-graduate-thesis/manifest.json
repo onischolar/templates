@@ -1,0 +1,160 @@
+{
+  "id": "tus-graduate-thesis",
+  "name": {
+    "zh": "香农理工大学研究学位论文",
+    "en": "Technological University of the Shannon Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于香农理工大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at Technological University of the Shannon. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "TUS Submission Specifications for PhD and Master’s Theses 2024–2026, approved 18 October 2024, §§4–14 (current Graduate School PDF)",
+    "url": "https://tus.ie/app/uploads/RDI/GradSchool/TUS-Submission-Specifications-for-PhD-and-Masters-Theses-2024-2026.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "acknowledgements",
+    "abstract",
+    "contribution",
+    "preface",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "masters",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "masters": {
+          "zh": "研究型硕士",
+          "en": "Master’s by Research"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      },
+      "default": "phd"
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位名称",
+        "en": "Other degree title"
+      },
+      "description": "Enter the official degree name if Other is selected.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交日期",
+        "en": "Submission date"
+      },
+      "description": "Use dd/mm/yyyy, for example 15/12/2026.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "TUS permits 1.2–1.5 line spacing.",
+      "setup": true,
+      "options": [
+        "one-half",
+        "one-two"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "one-two": {
+          "zh": "1.2倍",
+          "en": "1.2 lines"
+        }
+      },
+      "default": "one-half"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系",
+        "en": "Department"
+      },
+      "description": "Department in the official title page.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Faculty in the official title page.",
+      "setup": true
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisors"
+      },
+      "description": "Full title and names of supervisors.",
+      "setup": true
+    },
+    "affiliated_centre": {
+      "type": "string",
+      "label": {
+        "zh": "研究所",
+        "en": "Research institute"
+      },
+      "description": "If applicable, name of research institute.",
+      "setup": false
+    },
+    "qualifications": {
+      "type": "string",
+      "label": {
+        "zh": "已有学位",
+        "en": "Qualifications"
+      },
+      "description": "Previous qualifications, optional.",
+      "setup": false
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "分卷",
+        "en": "Volume"
+      },
+      "description": "For example, Volume 1 of 2, if applicable.",
+      "setup": false
+    }
+  }
+}

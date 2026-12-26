@@ -236,7 +236,11 @@
     if ("nomenclature","abbreviations","symbols").any(k=>has(s(k))){
       major-start()
       major-title([Nomenclature],listed:true)
-      for k in ("nomenclature","abbreviations","symbols"){if has(s(k)){s(k)}}
+      let filled-lists=("nomenclature","abbreviations","symbols").filter(k=>has(s(k)))
+      for (i,k) in filled-lists.enumerate(){
+        if i>0{parbreak()}
+        s(k)
+      }
       fresh()
     }
     set page(numbering:"1",footer:folio("1"))

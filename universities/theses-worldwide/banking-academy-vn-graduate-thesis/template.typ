@@ -123,6 +123,7 @@
       fresh()
       heading-title([DANH MỤC TỪ VIẾT TẮT],outlined:true)
       s("abbreviations")
+      if has("abbreviations") and has("symbols"){parbreak()}
       s("symbols")
     }
   }

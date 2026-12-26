@@ -66,7 +66,10 @@
     let cite = if named and self-name != "" { [#self-name [1]] } else { [] }
     let ref = if named and authors.len() > 0 {
       if field("self_reference") != "" { field("self_reference") }
-      else { [#authors.join(", "), “#meta.title”, #if master { [Tesis de maestría] } else { [Tesis doctoral] }, #programme, Universidad de Antioquia, #field("city"), Colombia, #field("year").] }
+      else {
+        let ref-items=(authors.join(", "),[“#meta.title”],if master {[Tesis de maestría]}else{[Tesis doctoral]},programme,[Universidad de Antioquia],field("city"),[Colombia],field("year")).filter(x=>x not in (none,"",[],[ ]))
+        [#ref-items.join([, ]).]
+      }
     } else { [] }
     if named and authors.len() > 0 {
       table(columns: (32mm, 1fr), inset: (x: 5pt, y: 5pt), align: (center + top, left + top),

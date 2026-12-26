@@ -52,7 +52,7 @@
       v(40.3pt)
       align(center,text(names(false),font:zh-kai,size:14pt,top-edge:14pt,bottom-edge:0pt))
     }
-    if not blind and affiliations(false)!=[] {
+    if not blind and has(affiliations(false)) {
       v(27.8pt)
       align(center,text([（#affiliations(false)）],font:serif,size:9pt,top-edge:9pt,bottom-edge:0pt))
     }

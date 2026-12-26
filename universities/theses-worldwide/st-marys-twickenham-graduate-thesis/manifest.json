@@ -1,0 +1,135 @@
+{
+  "id": "st-marys-twickenham-graduate-thesis",
+  "name": {
+    "zh": "圣玛丽大学（特威克纳姆）研究学位论文",
+    "en": "St Mary’s University, Twickenham Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于圣玛丽大学（特威克纳姆）研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at St Mary’s University, Twickenham. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Guidelines for Doctoral and MPhil Thesis Submission v1 July 2021 §§1–8 and Appendix 1 (current official submission page)",
+    "url": "https://www.stmarys.ac.uk/research/docs/submission-of-thesis-and-viva-voce/guidelines-for-doctoral-mphil-thesis-submission.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "edd",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      },
+      "default": "phd"
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位名称",
+        "en": "Other degree title"
+      },
+      "description": "Enter the official degree name if Other is selected.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, December 2026.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty or Institute"
+      },
+      "description": "Official Faculty or Institute name.",
+      "setup": true
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "分卷",
+        "en": "Volume"
+      },
+      "description": "For example, Volume I of III, if applicable.",
+      "setup": false
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter words including in-text references and notes but excluding bibliography and appendices.",
+      "setup": false
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select 1.5 or double line spacing.",
+      "setup": true,
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "one-half"
+    }
+  }
+}

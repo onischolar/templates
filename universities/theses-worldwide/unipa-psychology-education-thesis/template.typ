@@ -69,12 +69,12 @@
   }
   v(if phd{2.2fr}else{.7fr})
   if phd{
-    c([CICLO #p("cycle")],size:11pt)
-    c([ANNO CONSEGUIMENTO TITOLO #p("exam_year")],size:11pt)
+    if has(p("cycle")){c([CICLO #p("cycle")],size:11pt)}else{hide(c([CICLO],size:11pt))}
+    if has(p("exam_year")){c([ANNO CONSEGUIMENTO TITOLO #p("exam_year")],size:11pt)}else{hide(c([ANNO CONSEGUIMENTO TITOLO],size:11pt))}
     if has(p("funding")){c(p("funding"),size:10pt)}
   }else{
     if has(p("session")){c(p("session"),size:11pt)}
-    c([ANNO ACCADEMICO #p("academic_year")],size:11pt)
+    if has(p("academic_year")){c([ANNO ACCADEMICO #p("academic_year")],size:11pt)}else{hide(c([ANNO ACCADEMICO],size:11pt))}
     line(length:100%,stroke:.4pt+gray)
     c(degree-caption,size:8pt,weight:"bold",fill:rgb("#156596"))
   }

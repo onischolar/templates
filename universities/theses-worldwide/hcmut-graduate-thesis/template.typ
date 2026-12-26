@@ -43,7 +43,7 @@
     v(1fr)
     cent(kind, size: if doctor { 14pt } else { 20pt }, bold: not doctor)
     v(1fr)
-    cent(if doctor { [TP. HỒ CHÍ MINH - NĂM #get("year")] } else { [Thành phố Hồ Chí Minh, tháng #get("month") năm #get("year")] }, size: if doctor { 14pt } else { 13pt })
+    cent(if doctor { [TP. HỒ CHÍ MINH#if get("year")!=""{[ \- NĂM #get("year")]}] } else { [Thành phố Hồ Chí Minh#if get("month")!=""{[, tháng #get("month")]}#if get("year")!=""{if get("month")==""{[, năm #get("year")]}else{[ năm #get("year")]}}] }, size: if doctor { 14pt } else { 13pt })
   }
   outer()
   fresh()

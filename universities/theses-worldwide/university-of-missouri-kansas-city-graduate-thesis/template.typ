@@ -126,7 +126,7 @@
     next()
     front([APPROVAL PAGE],listed:false)
     if not meta.is_blind and filled(author){
-      [The faculty listed below, appointed by the Dean of #field("school"), have examined a #lower(typ) titled “#meta.title,” presented by #author, candidate for the #degree degree, and certify that in their opinion it is worthy of acceptance.]
+      [The faculty listed below, appointed by the Dean#if filled(field("school")){[ of #field("school")]}, have examined a #lower(typ) titled “#meta.title,” #if filled(author){[presented by #author, ]}candidate for the #degree degree, and certify that in their opinion it is worthy of acceptance.]
       parbreak()
       if filled(field("committee")){
         set par(leading:single,spacing:single,first-line-indent:0pt)

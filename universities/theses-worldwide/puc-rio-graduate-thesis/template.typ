@@ -188,7 +188,7 @@
     {set text(size:12pt)
       if author!="" {[#author. ]}
       text(weight:"bold",if (english==en) or g("translated_title")=="" {meta.title} else {g("translated_title")})
-      [. #city, #date. #if g("page_count")!="" {[#g("page_count") p. ]} #form – #school.]
+      [. #city#if date!=""{[, #date]}. #if g("page_count")!="" {[#g("page_count") p. ]} #form – #school.]
     }
     v(18pt)
     if english {text(font:latin-serif,lang:"en",s(k))} else {text(font:latin-serif,lang:"pt",region:"BR",s(k))}

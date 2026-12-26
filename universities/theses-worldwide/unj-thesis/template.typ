@@ -162,9 +162,9 @@
       if ug{front(if en{[ABSTRACT]}else{[ABSTRAK]})}
       set par(leading:single,spacing:single,first-line-indent:0pt,justify:true)
       if ug{
-        if named{strong([#upper(names). #id. ])}
+        if named{strong([#if has(names){[#upper(names). ]}#if has(id){[#id. ]}])}
         strong(upper(if en{title-en}else{meta.title}))
-        [ . #if en{[Undergraduate Thesis. #program-en Study Program, Faculty of Economics and Business, State University of Jakarta, #year.]}else{[#work. Program Studi #program, Fakultas Ekonomi dan Bisnis, Universitas Negeri Jakarta, #year.]}]
+        [ . #if en{[Undergraduate Thesis. #if has(program-en){[#program-en Study Program, ]}Faculty of Economics and Business, State University of Jakarta#if has(year){[, #year]}.]}else{[#work. #if has(program){[Program Studi #program, ]}Fakultas Ekonomi dan Bisnis, Universitas Negeri Jakarta#if has(year){[, #year]}.]}]
         parbreak()
       }else{
         ctr(upper(if en{title-en}else{meta.title}),bold:true)

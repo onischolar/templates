@@ -1,0 +1,62 @@
+{
+  "id": "arc-linkage-projects-narrative",
+  "name": {
+    "zh": "ARC Linkage Projects 项目说明书",
+    "en": "ARC Linkage Projects Project Description"
+  },
+  "description": {
+    "zh": "适用于澳大利亚研究委员会 LP26 的 B1 项目说明与 B2 能力陈述草稿。",
+    "en": "Draft the LP26 B1 Project Description or separate B2 Capability Statement for the Australian Research Council."
+  },
+  "class": "article",
+  "category": "report",
+  "lang": "en-AU",
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "ARC Linkage Projects 2026 Instructions to Applicants, §2.5 and Part B1–B2 pp.7–8; LP26 Sample Application Form",
+    "url": "https://sites.research.unimelb.edu.au/__data/assets/pdf_file/0003/5463039/LP26-Instructions-to-Applicants.pdf"
+  },
+  "slotOrder": [
+    "project-quality",
+    "impact",
+    "research-alliance",
+    "communication",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "capability"
+  ],
+  "params": {
+    "document_part": {
+      "type": "string",
+      "label": {
+        "zh": "文档用途",
+        "en": "Document part"
+      },
+      "description": "B1 is at most 7 A4 pages incl. references; B2 capability is a separate 3,000-character RMS field (not included in B1).",
+      "setup": true,
+      "options": [
+        "description",
+        "capability"
+      ],
+      "optionLabels": {
+        "description": {
+          "zh": "项目说明",
+          "en": "Project Description (B1)"
+        },
+        "capability": {
+          "zh": "能力陈述",
+          "en": "Capability Statement (B2)"
+        }
+      },
+      "default": "description"
+    }
+  },
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": []
+  }
+}

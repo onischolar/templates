@@ -137,6 +137,7 @@
     if has("abbreviations") or has("symbols"){
       section([Acronyms and Symbols])
       if has("abbreviations"){slot("abbreviations")}
+      if has("abbreviations") and has("symbols"){parbreak()}
       if has("symbols"){slot("symbols")}
       next()
     }

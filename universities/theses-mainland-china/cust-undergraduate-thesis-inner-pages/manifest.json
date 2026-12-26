@@ -1,0 +1,83 @@
+{
+  "id": "cust-undergraduate-thesis-inner-pages",
+  "name": {
+    "zh": "长春理工大学本科毕业设计（论文）内页",
+    "en": "Changchun University of Science and Technology Undergraduate Thesis Manuscript"
+  },
+  "description": {
+    "zh": "适用于长春理工大学理工与经管、外语、文法类本科毕业设计（论文）的装订内页。OniScholar 社区模板。",
+    "en": "For the inner undergraduate thesis manuscript pages at Changchun University of Science and Technology. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "长理工教字〔2010〕27号《长春理工大学本科毕业设计（论文）规范化要求》（学校2020年公布，生命科学技术学院及学生手册所载）",
+    "url": "https://sls.cust.edu.cn/docs/2020-04/20200413145356932099.pdf"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科类别",
+        "en": "Discipline"
+      },
+      "description": "按学校表2-1至2-3所列类别选择。",
+      "setup": true,
+      "default": "stem",
+      "options": [
+        "stem",
+        "languages",
+        "humanities"
+      ],
+      "optionLabels": {
+        "stem": {
+          "zh": "理工、经管类",
+          "en": "Science, engineering, economics and management"
+        },
+        "languages": {
+          "zh": "外语类",
+          "en": "Foreign languages"
+        },
+        "humanities": {
+          "zh": "文法类",
+          "en": "Humanities and law"
+        }
+      }
+    },
+    "work_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Work type"
+      },
+      "description": "按毕业设计（论文）实际类型选择。",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "design"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "毕业论文",
+          "en": "Thesis"
+        },
+        "design": {
+          "zh": "毕业设计",
+          "en": "Design project"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ]
+}

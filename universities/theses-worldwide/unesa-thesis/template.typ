@@ -85,7 +85,7 @@
       {
         set par(leading:one,spacing:one,first-line-indent:0pt,justify:true)
         if named{
-          [#names. #emph(if en and has(g("title_en")){g("title_en")}else{meta.title}). #work. Surabaya: #faculty, #year.]
+          [#if has(names){[#names. ]}#emph(if en and has(g("title_en")){g("title_en")}else{meta.title}). #work. Surabaya#if has(faculty) or has(year){[: #(faculty,year).filter(has).join(", ")]}.]
           parbreak()
         }
         a

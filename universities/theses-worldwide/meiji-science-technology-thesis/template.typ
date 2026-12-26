@@ -37,7 +37,7 @@
     show heading: set text(size: 12pt, weight: "bold")
     show heading: set par(first-line-indent: 0pt)
     show heading: set block(sticky: true, above: sl, below: sl)
-    c(text(size: 16pt, weight: "bold", j([#g("academic_year") 年度 理工学研究科])))
+    c(text(size: 16pt, weight: "bold", j([#if g("academic_year")!=""{[#g("academic_year") 年度 ]}理工学研究科])))
     v(8pt)
     c(text(size: 16pt, weight: "bold", j([博士学位請求論文（要旨）])))
     v(24pt)
@@ -63,7 +63,7 @@
         v(47pt)
         c(text(size: 20pt, j([明治大学大学院 理工学研究科])))
         v(11pt)
-        c(text(size: 20pt, j([#g("academic_year") 年度])))
+        if g("academic_year")!=""{c(text(size:20pt,j([#g("academic_year") 年度])))}else{hide(c(text(size:20pt,j([年度]))))}
         v(11pt)
         c(text(size: 20pt, j([博士学位請求論文])))
         v(30pt)
@@ -92,14 +92,14 @@
           v(10pt)
           pad(x: -40pt, c(text(size: 20pt, [Graduate School of Science and Technology])))
           v(10pt)
-          c([AY #g("academic_year")])
+          if g("academic_year")!=""{c([AY #g("academic_year")])}else{hide(c([AY]))}
           v(10pt)
           c([Master's Thesis])
         } else {
           set text(size: 16pt)
           c(j([明治大学大学院 理工学研究科]))
           v(20pt)
-          c(j([#g("academic_year") 年度]))
+          if g("academic_year")!=""{c(j([#g("academic_year") 年度]))}else{hide(c(j([年度])))}
           v(20pt)
           c(j([修士学位請求論文]))
         }

@@ -42,7 +42,7 @@
     if has(get("degree_name")){linebreak();get("degree_name")}
     v(3*(sz+single))
     [Durham]
-    if has(get("graduation")){linebreak();get("graduation")}
+    if has(get("graduation")){linebreak();str(get("graduation"))}
     v(2*(sz+single))
     if not meta.is_blind{
       let members=get("committee").split("\n").filter(x=>x!="")
@@ -77,8 +77,16 @@
     if has(at("abstract")){
       major([ABSTRACT],{
         set par(first-line-indent:0pt,leading:single,spacing:single)
-        if has(get("abstract_name")){upper(get("abstract_name"))}else if has(name){upper(name)}
-        if has(get("degree_abbreviation")){[, #get("degree_abbreviation"). ]}
+        let abstract-author=if has(get("abstract_name")){upper(get("abstract_name"))}else if has(name){upper(name)}else{""}
+        let abstract-degree=get("degree_abbreviation")
+        if has(abstract-author){
+          abstract-author
+          if has(abstract-degree){[, ]}
+        }
+        if has(abstract-degree){abstract-degree}
+        if has(abstract-degree){
+          if str(abstract-degree).ends-with("."){[ ]}else{[. ]}
+        }else if has(abstract-author){[. ]}
         meta.title
         if has(get("graduation")){[ (#get("graduation"))]}
         if has(get("advisor")){[ Under the direction of #get("advisor").]}

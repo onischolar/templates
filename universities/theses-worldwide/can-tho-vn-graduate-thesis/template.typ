@@ -48,7 +48,7 @@
       for ad in (private("supervisor"),private("supervisor2")).filter(x=>x!=""){centerline(upper(ad),size:13pt)}
     }
     v(if inner{.8fr}else{2.5fr})
-    centerline([NĂM #get("year")],size:14pt)
+    if get("year")!=""{centerline([NĂM #get("year")],size:14pt)}else{hide(centerline([NĂM],size:14pt))}
   }
   cover()
   fresh()
@@ -143,6 +143,7 @@
       fresh()
       heading-title([DANH MỤC TỪ VIẾT TẮT],outlined:true)
       s("abbreviations")
+      if has("abbreviations") and has("symbols"){parbreak()}
       s("symbols")
     }
   }

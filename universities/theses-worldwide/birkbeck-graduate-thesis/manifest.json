@@ -1,0 +1,96 @@
+{
+  "id": "birkbeck-graduate-thesis",
+  "name": {
+    "zh": "伦敦大学伯贝克学院研究学位论文",
+    "en": "Birkbeck, University of London Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于伦敦大学伯贝克学院研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at Birkbeck, University of London. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Birkbeck Graduate Research School, Instructions and notes on formatting your thesis (7 July 2021), §§1–8; Research Degree Regulations 2026",
+    "url": "https://www.bbk.ac.uk/documents/submission-binding-and-formatting-notes-for-phd-thesis.pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "other-materials",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "dpsych"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "dpsych": {
+          "zh": "心理治疗博士",
+          "en": "Doctor of Psychotherapy"
+        }
+      },
+      "default": "phd"
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "分卷",
+        "en": "Volume"
+      },
+      "description": "If applicable, enter volume number.",
+      "setup": false
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the permitted 1.5 or double line spacing.",
+      "setup": true,
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "one-half"
+    }
+  }
+}

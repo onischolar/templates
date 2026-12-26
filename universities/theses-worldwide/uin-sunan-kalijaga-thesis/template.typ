@@ -152,7 +152,7 @@
     if has(a){
       front(if en{[ABSTRACT]}else if ar{[#set text(lang:"ar");الملخص]}else{[ABSTRAK]},listed:true)
       set par(leading:single,spacing:single,first-line-indent:0pt,justify:true)
-      if named and has(names){[#names. #strong(if ar and has(g("title_ar")){g("title_ar")}else if en and has(title-en){title-en}else{meta.title}). #work, #faculty, #year.]}
+      if named and has(names){[#names. #strong(if ar and has(g("title_ar")){g("title_ar")}else if en and has(title-en){title-en}else{meta.title}). #(work,faculty,year).filter(has).join(", ").]}
       else{strong(if ar and has(g("title_ar")){g("title_ar")}else if en and has(title-en){title-en}else{meta.title})}
       parbreak()
       if ar{set text(lang:"ar",dir:rtl,top-edge:"bounds",bottom-edge:"bounds");a;parbreak();if has(g("keywords_ar")){[الكلمات المفتاحية: #g("keywords_ar")]}}else{

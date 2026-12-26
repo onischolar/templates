@@ -1,0 +1,162 @@
+{
+  "id": "university-of-louisiana-at-monroe-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "路易斯安那大学门罗分校学位论文",
+    "en": "University of Louisiana at Monroe Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于路易斯安那大学门罗分校硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For University of Louisiana at Monroe master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "ULM Guidelines for the Preparation of Field Studies, Theses, and Dissertation, revised 2017-04-11, current ETD resources",
+    "url": "https://www.ulm.edu/grad/documents/etd_guidelines_4112017.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Example: Biological Sciences.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Graduation date"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full name of your thesis advisor.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter one member per line, including role or credentials when required.",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter a year to include the copyright page. Leave blank to omit.",
+      "setup": false
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References heading"
+      },
+      "description": "Use the heading required by your discipline.",
+      "setup": false,
+      "options": [
+        "References",
+        "Bibliography",
+        "Works Cited"
+      ],
+      "optionLabels": {
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "Works Cited": {
+          "zh": "引用作品",
+          "en": "Works Cited"
+        }
+      },
+      "default": "References"
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Example: College of Arts, Education, and Sciences.",
+      "setup": true
+    },
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Manuscript type"
+      },
+      "description": "Choose thesis, dissertation or field study.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation",
+        "field-study"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        },
+        "field-study": {
+          "zh": "实地研究",
+          "en": "Field study"
+        }
+      },
+      "default": "thesis"
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "preface",
+    "symbols",
+    "body",
+    "appendix",
+    "bibliography",
+    "vita"
+  ],
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "acknowledgements",
+      "vita"
+    ]
+  }
+}

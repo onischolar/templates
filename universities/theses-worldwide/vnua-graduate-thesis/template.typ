@@ -119,6 +119,7 @@
     if has("abbreviations") or has("symbols"){
       heading-title([DANH MỤC CHỮ VIẾT TẮT],outlined:true)
       s("abbreviations")
+      if has("abbreviations") and has("symbols"){parbreak()}
       s("symbols")
       fresh()
     }

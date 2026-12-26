@@ -94,7 +94,7 @@
       parbreak()
       [系（所）別：#g("department")]
       parbreak()
-      [畢業時間及摘要別：#g("academic_year") 學年度第 #g("semester") 學期#degree 學位論文摘要]
+      [畢業時間及摘要別：#if g("academic_year")!=""{[#g("academic_year") 學年度]}#if g("semester")!=""{[第 #g("semester") 學期]}#degree 學位論文摘要]
       parbreak()
       if not meta.is_blind{
         grid(columns:(1fr,1fr),align:left+top,column-gutter:6pt,[研究生：#candidate],[指導教授：#g("supervisor")])

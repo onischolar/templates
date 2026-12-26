@@ -200,7 +200,7 @@
       {
         set par(leading:1.8pt,spacing:1.8pt,first-line-indent:0pt,justify:true)
         if named{
-          [#names. #g("student_id"). #if advisors.len()>0{[#if en{[Supervisor:]}else{[Pembimbing:]} #advisors.join("; ").]} #strong(if ug{upper(title)}else{emph(title)}). #degree, #faculty, Universitas Sebelas Maret. #g("date").]
+          [#if has(names){[#names. ]}#if has(g("student_id")){[#g("student_id"). ]}#if advisors.len()>0{[#if en{[Supervisor:]}else{[Pembimbing:]} #advisors.join("; "). ]}#strong(if ug{upper(title)}else{emph(title)}). #(degree,faculty,"Universitas Sebelas Maret").filter(has).join(", ").#if has(g("date")){[ #g("date").]}]
           parbreak()
         }
         if not ug{ctr(if en{[ABSTRACT]}else{[ABSTRAK]},bold:true)}

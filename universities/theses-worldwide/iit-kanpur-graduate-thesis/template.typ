@@ -69,7 +69,7 @@
     },start:false)
     prelim([DECLARATION],{
       if present(part("declaration")){part("declaration")}
-      else {[This thesis, titled #emph(meta.title), was authored by me and presents research conducted under the supervision of #field("supervisor").];parbreak();[To the best of my knowledge the research and text are original, have not been submitted elsewhere for a degree, and all relevant scholarship and collaboration are properly acknowledged.]}
+      else {[This thesis, titled #emph(meta.title), was authored by me and presents research conducted#if field("supervisor")!=""{[ under the supervision of #field("supervisor")]}.];parbreak();[To the best of my knowledge the research and text are original, have not been submitted elsewhere for a degree, and all relevant scholarship and collaboration are properly acknowledged.]}
       v(22mm)
       align(right,{set par(first-line-indent:0pt,leading:4pt,spacing:4pt);line(length:60mm,stroke:.5pt);parbreak();[Signature];parbreak();[Name: #candidate];parbreak();[Roll No.: #field("roll_no")];parbreak();[Programme: #programme];parbreak();field("department");parbreak();[Indian Institute of Technology Kanpur];parbreak();[Kanpur 208016]})
     })

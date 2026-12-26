@@ -1,0 +1,226 @@
+{
+  "id": "uppa-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr",
+  "name": {
+    "zh": "波城与阿杜尔大学博士学位论文",
+    "en": "Université de Pau et des Pays de l’Adour Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于波城与阿杜尔大学博士学位论文。OniScholar 社区模板。",
+    "en": "For doctoral dissertations at Université de Pau et des Pays de l’Adour. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "UPPA, Rédiger sa thèse (ED SEA, 24 November 2026; doctoral requirements also published by ED SSH), 2024 deposited doctoral manuscript",
+    "url": "https://ed-sea.univ-pau.fr/fr/pendant-la-these/rediger-sa-these.html"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "description": "French or English; the approved French cover is retained.",
+      "setup": true,
+      "options": [
+        "fr",
+        "en"
+      ],
+      "optionLabels": {
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "fr"
+    },
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter the full doctoral school name and number.",
+      "setup": true
+    },
+    "research_unit": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Research unit"
+      },
+      "description": "Laboratory or research team name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Enter the official doctoral discipline.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the defence date in French.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor names, with surnames in capitals.",
+      "setup": false
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会",
+        "en": "Jury"
+      },
+      "description": "Enter role | name | institutional affiliation; separate members with semicolons. Preserve surname capitals.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the optional subtitle.",
+      "setup": false
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文题名",
+        "en": "French title"
+      },
+      "description": "Enter the French title if the principal thesis title is English.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English translation if the principal thesis title is French.",
+      "setup": false
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文关键词",
+        "en": "French keywords"
+      },
+      "description": "Enter French keywords separated by commas.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords separated by commas.",
+      "setup": false
+    },
+    "author_display": {
+      "type": "string",
+      "label": {
+        "zh": "作者姓名",
+        "en": "Author display"
+      },
+      "description": "Enter birth given name(s), then surname in capitals, preserving accents.",
+      "setup": false
+    },
+    "joint_institution": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学校",
+        "en": "Cotutelle institution"
+      },
+      "description": "If applicable, enter the partner institution.",
+      "setup": false
+    },
+    "joint_discipline": {
+      "type": "string",
+      "label": {
+        "zh": "联合培养学科",
+        "en": "Cotutelle discipline"
+      },
+      "description": "If applicable, enter the discipline at the partner institution.",
+      "setup": false
+    },
+    "abstract_position": {
+      "type": "string",
+      "label": {
+        "zh": "摘要位置",
+        "en": "Abstract position"
+      },
+      "description": "The school permits the bilingual summary after the title page or at the end.",
+      "setup": true,
+      "options": [
+        "front",
+        "back"
+      ],
+      "optionLabels": {
+        "front": {
+          "zh": "前置",
+          "en": "Front"
+        },
+        "back": {
+          "zh": "文末",
+          "en": "Back"
+        }
+      },
+      "default": "front"
+    },
+    "running_title": {
+      "type": "string",
+      "label": {
+        "zh": "短页眉",
+        "en": "Running title"
+      },
+      "description": "Enter a short thesis title for the optional running header.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "abstract",
+    "abstract-fr",
+    "abstract-en",
+    "extended-abstract",
+    "abbreviations",
+    "body",
+    "primary-sources",
+    "bibliography",
+    "appendix",
+    "index"
+  ],
+  "review": {
+    "privateParams": [
+      "supervisor",
+      "jury",
+      "author_display"
+    ]
+  }
+}

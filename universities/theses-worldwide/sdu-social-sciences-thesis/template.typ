@@ -94,7 +94,7 @@
   cl([DANIŞMAN],bold:true)
   cl(private("advisor"),bold:true)
   v(1fr)
-  cl([ISPARTA – #info("year")],bold:true)
+  cl([ISPARTA#if info("year")!=""{[ – #info("year")]}],bold:true)
   fresh()
   counter(page).update(2)
   set page(numbering:"i",number-align:center+bottom)
@@ -153,7 +153,7 @@
     set par(first-line-indent:(amount:1.25cm,all:true),leading:single,spacing:single,justify:true)
     block(width:100%,{
       set par(first-line-indent:0pt,leading:5.25pt,justify:false)
-      strong([#student, #if en{info("title_en")}else{meta.title}, #if en{degree-en}else{degree}, Isparta, #info("year").])
+      strong([#(student,if en and info("title_en")!=""{info("title_en")}else{meta.title},if en{degree-en}else{degree},"Isparta",info("year")).filter(x=>x not in (none,"",[],[ ])).join([, ]).])
     })
     v(12pt)
     title(if en{[ABSTRACT]}else{[ÖZET]})
@@ -210,6 +210,7 @@
     title([KISALTMALAR DİZİNİ])
     set par(first-line-indent:0pt,leading:single,spacing:single)
     s("symbols")
+    if has("abbreviations") and has("symbols"){parbreak()}
     s("abbreviations")
   }
   fresh()

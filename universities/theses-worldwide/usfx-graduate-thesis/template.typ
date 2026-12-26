@@ -150,6 +150,7 @@
     odd()
     top-title(tr([Lista de abreviaturas y símbolos],[List of abbreviations and symbols]))
     if has(s("abbreviations")){s("abbreviations")}
+    if has(s("abbreviations")) and has(s("symbols")){parbreak()}
     if has(s("symbols")){s("symbols")}
   }
   if has(s("abstract")){

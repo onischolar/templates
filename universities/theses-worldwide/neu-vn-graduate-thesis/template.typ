@@ -138,6 +138,7 @@
       fresh()
       title([DANH MỤC TỪ VIẾT TẮT])
       s("abbreviations")
+      if has("abbreviations") and has("symbols"){parbreak()}
       s("symbols")
     }
   }

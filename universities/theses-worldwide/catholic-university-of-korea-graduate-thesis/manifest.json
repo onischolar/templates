@@ -1,0 +1,228 @@
+{
+  "id": "catholic-university-of-korea-graduate-thesis",
+  "name": {
+    "zh": "韩国天主教大学（圣心校区）硕士与博士学位论文",
+    "en": "Catholic University of Korea Graduate Thesis and Dissertation (Seongsim Campus)"
+  },
+  "description": {
+    "zh": "适用于韩国天主教大学（圣心校区）一般大学院韩英文学位论文。OniScholar 社区模板。",
+    "en": "For Korean and English master’s and doctoral theses at Catholic University of Korea (Seongsim Campus). A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "2026년 3월 성심교정 일반대학원 학위 청구논문 체계 (2026년 8월 이후)",
+    "url": "https://gs.catholic.ac.kr/gs/graduate/notice.do?articleNo=269652&attachNo=219573&mode=download#page=1"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "description": "Degree",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "description": "Manuscript language",
+      "setup": true,
+      "options": [
+        "korean",
+        "english"
+      ],
+      "optionLabels": {
+        "korean": {
+          "zh": "韩文",
+          "en": "Korean"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "korean"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系名",
+        "en": "Department"
+      },
+      "description": "Enter the department in the manuscript language.",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree field"
+      },
+      "description": "Enter the degree field, e.g. 공학 or Engineering.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s name.",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Enter the degree conferral year and month.",
+      "setup": true
+    },
+    "submit_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Enter the actual submission year and month.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批年月",
+        "en": "Approval date"
+      },
+      "description": "Enter the approval year and month.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "Enter one name per line, chair first, then members.",
+      "setup": false
+    },
+    "degree_name_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位名称",
+        "en": "English degree title"
+      },
+      "description": "Enter the full English award, e.g. Master of Science.",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系名",
+        "en": "English department"
+      },
+      "description": "Enter the English department name.",
+      "setup": false
+    },
+    "author_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文姓名",
+        "en": "English name"
+      },
+      "description": "Enter the candidate’s English name.",
+      "setup": false
+    },
+    "numbering_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "description": "Heading numbering",
+      "setup": true,
+      "options": [
+        "humanities",
+        "decimal"
+      ],
+      "optionLabels": {
+        "humanities": {
+          "zh": "人文社科",
+          "en": "Humanities"
+        },
+        "decimal": {
+          "zh": "理工数字",
+          "en": "Decimal"
+        }
+      },
+      "default": "humanities"
+    },
+    "signature": {
+      "type": "string",
+      "label": {
+        "zh": "审批页版本",
+        "en": "Approval page"
+      },
+      "description": "Approval page",
+      "setup": true,
+      "options": [
+        "digital",
+        "print"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子版",
+          "en": "Digital"
+        },
+        "print": {
+          "zh": "签章版",
+          "en": "Print"
+        }
+      },
+      "default": "digital"
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean title"
+      },
+      "description": "Enter the Korean title for a non-Korean manuscript.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ko",
+    "acknowledgements",
+    "glossary",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ]
+}

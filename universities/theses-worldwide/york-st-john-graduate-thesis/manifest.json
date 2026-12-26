@@ -1,0 +1,126 @@
+{
+  "id": "york-st-john-graduate-thesis",
+  "name": {
+    "zh": "约克圣约翰大学研究学位论文",
+    "en": "York St John University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于约克圣约翰大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at York St John University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Guide to the examination process for research degrees, September 2026, §§3.5–3.16 and current Sample Title Pages",
+    "url": "https://www.yorksj.ac.uk/media/content-assets/registry/research-degrees/thesis-submission-and-examination/Guide-to-the-examination-process-for-research-degrees-(2).pdf"
+  },
+  "slotOrder": [
+    "declaration",
+    "contribution",
+    "copyright-statement",
+    "ai_declaration",
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "mbr",
+        "edd",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "mbr": {
+          "zh": "研究型硕士",
+          "en": "Master by Research"
+        },
+        "edd": {
+          "zh": "教育博士",
+          "en": "Doctor of Education"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      },
+      "default": "phd"
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位名称",
+        "en": "Other degree title"
+      },
+      "description": "Enter the official degree name if Other is selected.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, December 2026.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "School"
+      },
+      "description": "Official school name; list both for joint supervision.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the permitted 1.5 or double line spacing.",
+      "setup": true,
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "one-half"
+    }
+  }
+}

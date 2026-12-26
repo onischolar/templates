@@ -1,0 +1,146 @@
+{
+  "id": "de-montfort-graduate-thesis",
+  "name": {
+    "zh": "德蒙福特大学研究学位论文",
+    "en": "De Montfort University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于德蒙福特大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at De Montfort University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "DMU Research Degree and Higher Doctorate Regulations 2025 §§23.2–23.6.9 (pp.41–43)",
+    "url": "https://www.dmu.ac.uk/Documents/current-students/student-support/exams-deferrals-policies/regulations/DMU-Research-Degree-and-Higher-Doctorate-Regulations-2025.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "publications",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "ma",
+        "msc",
+        "dba",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "ma": {
+          "zh": "研究型文学硕士",
+          "en": "Master of Arts by Research"
+        },
+        "msc": {
+          "zh": "研究型理学硕士",
+          "en": "Master of Science by Research"
+        },
+        "dba": {
+          "zh": "工商管理博士",
+          "en": "Doctor of Business Administration"
+        },
+        "other": {
+          "zh": "其他研究学位",
+          "en": "Other research degree"
+        }
+      },
+      "default": "phd"
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位名称",
+        "en": "Other degree title"
+      },
+      "description": "Enter the official degree name if Other is selected.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, December 2026.",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助方",
+        "en": "Research sponsor"
+      },
+      "description": "Sponsor name, if applicable.",
+      "setup": false
+    },
+    "collaboration": {
+      "type": "string",
+      "label": {
+        "zh": "合作单位",
+        "en": "Collaborating establishment"
+      },
+      "description": "Enter the collaborating institution, if any.",
+      "setup": false
+    },
+    "volume": {
+      "type": "string",
+      "label": {
+        "zh": "分卷",
+        "en": "Volume"
+      },
+      "description": "For example, Volume 1 of 2, only if applicable.",
+      "setup": false
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the permitted 1.5 or double line spacing.",
+      "setup": true,
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "one-half"
+    }
+  }
+}

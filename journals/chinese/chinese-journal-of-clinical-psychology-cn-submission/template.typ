@@ -55,7 +55,7 @@
     row(meta.title,fs:18pt,font:zh-sans,weight:"bold",where:center,gap:14pt)
     if authors.len()>0{
       row(names(),fs:12pt,where:center,gap:5pt,l:5pt)
-      if unit-line()!=[]{row([（#unit-line()）],font:zh-kai,where:center,gap:2pt,l:4pt)}
+      if unit-line() not in (none,[],[ ],""){row([（#unit-line()）],font:zh-kai,where:center,gap:2pt,l:4pt)}
     }
     if has("abstract"){row([#strong[【摘要】] #s("abstract")],fs:9pt,gap:4pt,l:4.3pt)}
     if meta.keywords_list.len()>0{row([#strong[【关键词】] #meta.keywords_list.join("；")],fs:9pt,gap:2pt,l:4.3pt)}
@@ -65,8 +65,8 @@
     }
     if g("title_en")!=""{row(g("title_en"),fs:12pt,font:latin-serif,weight:"bold",where:center,gap:6pt,l:4pt)}
     if authors.len()>0{
-      if names(en:true)!=[]{row(names(en:true),font:latin-serif,where:center,gap:3pt,l:3pt)}
-      if unit-line(en:true)!=[]{row(unit-line(en:true),font:latin-serif,where:center,gap:2pt,l:3pt)}
+      if names(en:true) not in (none,[],[ ],""){row(names(en:true),font:latin-serif,where:center,gap:3pt,l:3pt)}
+      if unit-line(en:true) not in (none,[],[ ],""){row(unit-line(en:true),font:latin-serif,where:center,gap:2pt,l:3pt)}
     }
     if has("abstract-en"){row([#strong[【Abstract】] #s("abstract-en")],fs:9pt,font:latin-serif,gap:3pt,l:4.3pt)}
     if meta.keywords_en_list.len()>0{row([#strong[【Key words】] #meta.keywords_en_list.join("; ")],fs:9pt,font:latin-serif,gap:2pt,l:4.3pt)}

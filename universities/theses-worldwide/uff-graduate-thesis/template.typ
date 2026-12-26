@@ -98,7 +98,7 @@
       identifying()
     }))
     v(24pt)
-    [Aprovada em #value("defense_date").]
+    if value("defense_date")!=""{[Aprovada em #value("defense_date").]}else{[Aprovada em #box(line(length:30mm,stroke:.4pt))]}
     v(24pt)
     centered([BANCA EXAMINADORA])
     if value("committee") != "" {

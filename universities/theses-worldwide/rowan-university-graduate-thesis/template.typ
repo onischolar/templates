@@ -242,7 +242,9 @@
         counter(figure.where(kind:image)).update(0)
         h
       }
-      oni-run-in-headings(slot("appendix"),levels:(4,5,6,7,8,9))
+      if has(slot("appendix")){
+        oni-run-in-headings(slot("appendix"),levels:(4,5,6,7,8,9))
+      }
       if has(slot("abbreviations")){
         heading([Nomenclature and Symbols])
         slot("abbreviations")

@@ -1,0 +1,247 @@
+{
+  "id": "hansung-university-graduate-thesis",
+  "name": {
+    "zh": "汉城大学硕士与博士学位论文",
+    "en": "Hansung University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于汉城大学韩文、英文学位论文的硕士及博士版式。OniScholar 社区模板。",
+    "en": "For master’s and doctoral theses in Korean or English at Hansung University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "학위논문 작성 지침 및 작성 샘플, 2026-04-15; 2026-2학기 온라인 제출 체크리스트",
+    "url": "https://hansung.ac.kr/bbs/gshansung/1898/221565/artclView.do"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "description": "Select thesis or dissertation.",
+      "default": "master",
+      "setup": true
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "options": [
+        "korean",
+        "english"
+      ],
+      "optionLabels": {
+        "korean": {
+          "zh": "韩文",
+          "en": "Korean"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "description": "The main abstract comes first; the other language appears last.",
+      "default": "korean",
+      "setup": true
+    },
+    "numbering_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "options": [
+        "chapters",
+        "decimal"
+      ],
+      "optionLabels": {
+        "chapters": {
+          "zh": "章 节",
+          "en": "Chapter/section"
+        },
+        "decimal": {
+          "zh": "罗马数字与小数",
+          "en": "Roman/decimal"
+        }
+      },
+      "description": "Use the same numbering throughout the manuscript.",
+      "default": "chapters",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree field"
+      },
+      "description": "Enter the Korean award field, e.g. 문학 or 공학.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系名",
+        "en": "Department"
+      },
+      "description": "Enter the Korean department name, e.g. 경영학과.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the Korean major name, e.g. 경영학전공.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the Korean supervisor name.",
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the conferral year, e.g. 2027.",
+      "setup": true
+    },
+    "submit_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Use Korean year and month with blank day, e.g. 2026년 12월　일.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批年月",
+        "en": "Approval date"
+      },
+      "description": "Use the official approval year and month; if blank, uses the submission date.",
+      "setup": false
+    },
+    "graduate_school": {
+      "type": "string",
+      "label": {
+        "zh": "大学院",
+        "en": "Graduate school"
+      },
+      "description": "General Graduate School is the default. Special master’s programs enter e.g. 경영대학원.",
+      "setup": false
+    },
+    "graduate_school_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文大学院",
+        "en": "English graduate school"
+      },
+      "description": "Enter the official English school name for special master’s programs.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the optional Korean subtitle.",
+      "setup": false
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean title"
+      },
+      "description": "For English manuscripts, enter the Korean title used on the cover and abstract.",
+      "setup": false
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名译名",
+        "en": "Translated name"
+      },
+      "description": "For Korean manuscripts use the English name; for English use Korean.",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系名",
+        "en": "English department"
+      },
+      "description": "Enter the official English department name.",
+      "setup": false
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English major"
+      },
+      "description": "Enter the official English major name.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员会",
+        "en": "Review committee"
+      },
+      "description": "One name per line; chair first, then two master’s or four doctoral examiners. Advisor cannot chair.",
+      "setup": false
+    },
+    "keywords_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文关键词",
+        "en": "Korean keywords"
+      },
+      "description": "For English manuscripts enter Korean keywords separated by commas.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-ko",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "requires": "0.18.4",
+  "class": "thesis"
+}

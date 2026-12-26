@@ -122,7 +122,7 @@
     if value("supervisor") != "" { centered(value("supervisor")) }
     centered([Orientador(a)])
     v(1fr)
-    centered([#city, #year.])
+    centered([#city#if year!=""{[, #year]}.])
     next()
   }
   if named and has("dedication") {

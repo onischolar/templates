@@ -1,0 +1,263 @@
+{
+  "id": "ntua-graduate-thesis",
+  "name": {
+    "zh": "國立臺灣藝術大學博碩士學位論文（校級格式）",
+    "en": "National Taiwan University of Arts Graduate Thesis (University Format)"
+  },
+  "description": {
+    "zh": "適用於國立臺灣藝術大學博碩士學位論文的圖書館共通版式。OniScholar 社群範本",
+    "en": "For master’s theses and doctoral dissertations under the common library format at National Taiwan University of Arts. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國立臺灣藝術大學圖書館博碩士論文繳交說明（2024年6月），研究生碩博士論文全校統一規定",
+    "url": "https://acpm.ntua.edu.tw/uploads/root/NTUAPhDandMaster.pdf"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "選擇碩士或博士。",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "default": "master",
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "論文語言",
+        "en": "Language"
+      },
+      "description": "選擇主要論文寫作語言。",
+      "setup": true,
+      "options": [
+        "chinese",
+        "english"
+      ],
+      "default": "chinese",
+      "optionLabels": {
+        "chinese": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      }
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "輸出版本",
+        "en": "Edition"
+      },
+      "description": "電子版僅書名頁，紙本另印封面；電子版浮水印可加入對應區塊。",
+      "setup": true,
+      "options": [
+        "digital",
+        "print"
+      ],
+      "default": "digital",
+      "optionLabels": {
+        "digital": {
+          "zh": "電子版",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "紙本",
+          "en": "Print"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "填與學位考試審定書相同的系所全名。",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "填指導教授姓名及稱謂，如王明教授。",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成年月",
+        "en": "Date"
+      },
+      "description": "填實際論文上傳年月，例如中華民國一一五年六月。",
+      "setup": true
+    },
+    "cover_layout": {
+      "type": "string",
+      "label": {
+        "zh": "書名頁樣式",
+        "en": "Title-page style"
+      },
+      "description": "依系所範例選擇三行或單行校系學位。",
+      "setup": false,
+      "options": [
+        "expanded",
+        "compact"
+      ],
+      "default": "expanded",
+      "optionLabels": {
+        "expanded": {
+          "zh": "三行",
+          "en": "Expanded"
+        },
+        "compact": {
+          "zh": "單行",
+          "en": "Compact"
+        }
+      }
+    },
+    "roman_style": {
+      "type": "string",
+      "label": {
+        "zh": "前置頁頁碼",
+        "en": "Preliminary numbering"
+      },
+      "description": "圖書館允許大寫或小寫羅馬數字。",
+      "setup": false,
+      "options": [
+        "upper",
+        "lower"
+      ],
+      "default": "upper",
+      "optionLabels": {
+        "upper": {
+          "zh": "大寫",
+          "en": "Uppercase"
+        },
+        "lower": {
+          "zh": "小寫",
+          "en": "Lowercase"
+        }
+      }
+    },
+    "chinese_font": {
+      "type": "string",
+      "label": {
+        "zh": "中文字型",
+        "en": "Chinese typeface"
+      },
+      "description": "依系所規則選標楷或新細明體。",
+      "setup": false,
+      "options": [
+        "ming",
+        "kai"
+      ],
+      "default": "ming",
+      "optionLabels": {
+        "ming": {
+          "zh": "新細明體",
+          "en": "Ming"
+        },
+        "kai": {
+          "zh": "標楷體",
+          "en": "Kai"
+        }
+      }
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "依系所選單倍或1.5倍行距。",
+      "setup": false,
+      "options": [
+        "onehalf",
+        "single"
+      ],
+      "default": "onehalf",
+      "optionLabels": {
+        "onehalf": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "single": {
+          "zh": "單倍",
+          "en": "Single"
+        }
+      }
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿填入中文題名，與審定書一致。",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "系所主管",
+        "en": "Director"
+      },
+      "description": "填所長或系主任姓名。",
+      "setup": false
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "口試日期",
+        "en": "Review date"
+      },
+      "description": "填正式審定書日期；簽署文件由學校系統取得。",
+      "setup": false
+    }
+  },
+  "review": {
+    "privateSlots": [
+      "approval"
+    ]
+  },
+  "slotOrder": [
+    "watermark",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "preface",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ]
+}

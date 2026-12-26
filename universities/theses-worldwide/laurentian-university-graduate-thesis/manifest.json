@@ -1,0 +1,144 @@
+{
+  "id": "laurentian-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "劳伦森大学学位论文",
+    "en": "Laurentian University Graduate Thesis (English)"
+  },
+  "description": {
+    "zh": "适用于劳伦森大学英文硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For Laurentian University English-language master’s and doctoral theses. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Laurentian University Faculty of Graduate Studies, Thesis Template ETD EN, October 2025 (official Word original)",
+    "url": "https://laurentian.ca/sites/default/files/2025-10/Thesis-Template-ETD-EN.doc"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Choose the degree manuscript type.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Example: Biological Sciences.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Graduation date"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter a year to include the copyright page. Leave blank to omit.",
+      "setup": false
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References heading"
+      },
+      "description": "Use the heading required by your discipline.",
+      "setup": false,
+      "options": [
+        "References",
+        "Bibliography",
+        "Works Cited"
+      ],
+      "optionLabels": {
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "Works Cited": {
+          "zh": "引用作品",
+          "en": "Works Cited"
+        }
+      },
+      "default": "References"
+    },
+    "surname": {
+      "type": "string",
+      "label": {
+        "zh": "姓氏",
+        "en": "Surname"
+      },
+      "description": "Enter the surname to underline on the title page.",
+      "setup": false
+    },
+    "given_name": {
+      "type": "string",
+      "label": {
+        "zh": "名字",
+        "en": "Given name"
+      },
+      "description": "Enter the given name(s) when the name needs separate formatting.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "contribution",
+    "acknowledgements",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

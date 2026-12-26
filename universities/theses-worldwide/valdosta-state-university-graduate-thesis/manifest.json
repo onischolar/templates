@@ -1,0 +1,170 @@
+{
+  "id": "valdosta-state-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "瓦尔多斯塔州立大学学位论文",
+    "en": "Valdosta State University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于瓦尔多斯塔州立大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For Valdosta State University master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Valdosta State University Graduate School current Thesis and Dissertation Word templates, Pre-Submission and Formatting Guidelines",
+    "url": "https://www.valdosta.edu/academics/graduate-school/_files/thesis_template_mixed1.docx"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Choose the degree manuscript type.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Example: Biological Sciences.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Graduation date"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full name of your thesis advisor.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter one member per line, including role or credentials when required.",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Graduate school dean’s name if required.",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter a year to include the copyright page. Leave blank to omit.",
+      "setup": false
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既有学位",
+        "en": "Previous degrees"
+      },
+      "description": "List earlier degrees and institutions as requested.",
+      "setup": false
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Example: Department of Biology.",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Example: College of Science and Mathematics.",
+      "setup": true
+    },
+    "research_member": {
+      "type": "string",
+      "label": {
+        "zh": "研究委员会成员",
+        "en": "Research member"
+      },
+      "description": "Name and degree of designated research member.",
+      "setup": false
+    },
+    "defense_date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defense date"
+      },
+      "description": "Example: February 12, 2027.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "fair_use",
+    "abstract",
+    "abstract-en",
+    "acknowledgements",
+    "dedication",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements",
+      "dedication"
+    ]
+  }
+}

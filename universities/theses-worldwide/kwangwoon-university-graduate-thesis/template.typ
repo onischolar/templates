@@ -37,10 +37,14 @@
     if m("subtitle")!=""{v(5pt);c(m("subtitle"),z:14pt)}
   }
   page(..size,margin:(top:20mm,bottom:40mm,x:20mm),numbering:none,header:none,footer:none,{
-    set par(first-line-indent:0pt,justify:false,leading:4pt,spacing:0pt)
-    text(degree-name,size:14pt)
-    parbreak()
-    [#m("academic_year") #if not english{[학년도]}]
+    set par(first-line-indent:0pt,justify:false,leading:7pt,spacing:0pt)
+    block(width:100%,height:34pt,{
+      text(degree-name,size:14pt)
+      if m("academic_year")!=""{
+        linebreak()
+        [#m("academic_year")#if not english{[학년도]}]
+      }
+    })
     v(20mm)
     block(width:100%,inset:(x:20mm),full-title())
     v(1fr)

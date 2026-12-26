@@ -1,0 +1,107 @@
+{
+  "id": "horizon-europe-csa-part-b",
+  "class": "article",
+  "category": "report",
+  "lang": "en",
+  "name": {
+    "zh": "欧盟 Horizon Europe CSA Part B 技术申请书",
+    "en": "Horizon Europe CSA Technical Proposal Part B"
+  },
+  "description": {
+    "zh": "适用于“地平线欧洲”协调与支持行动（CSA）标准技术申请书 Part B 完整申请。",
+    "en": "For standard Horizon Europe Coordination and Support Action (CSA) full technical proposals (Part B)."
+  },
+  "reference": {
+    "label": "EU Grants HE CSA application form (Part B) V5.1 – 22 January 2026; single stage or second-stage full proposal",
+    "url": "https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/temp-form/af/af_he-csa_en.pdf"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "params": {
+    "funding_type": {
+      "type": "string",
+      "label": {
+        "zh": "资助类型",
+        "en": "Funding type"
+      },
+      "description": "Choose normal or lump sum. For call-specific limits, enter the applicable limit separately.",
+      "setup": true,
+      "default": "standard",
+      "options": [
+        "standard",
+        "lump-sum"
+      ],
+      "optionLabels": {
+        "standard": {
+          "zh": "常规（25页）",
+          "en": "Standard (25 pages)"
+        },
+        "lump-sum": {
+          "zh": "总额资助（28页）",
+          "en": "Lump sum (28 pages)"
+        }
+      }
+    },
+    "call_id": {
+      "type": "string",
+      "label": {
+        "zh": "征集编号",
+        "en": "Call identifier"
+      },
+      "description": "Enter the Funding & Tenders call identifier.",
+      "setup": true,
+      "default": ""
+    },
+    "call_name": {
+      "type": "string",
+      "label": {
+        "zh": "征集名称",
+        "en": "Call name"
+      },
+      "description": "Enter the actual call title.",
+      "setup": false,
+      "default": ""
+    },
+    "page_limit": {
+      "type": "string",
+      "label": {
+        "zh": "页数上限",
+        "en": "Page limit"
+      },
+      "description": "If the call-specific form specifies a different limit, enter it here.",
+      "setup": false,
+      "default": ""
+    }
+  },
+  "slotOrder": [
+    "participants",
+    "abstract",
+    "objectives",
+    "methodology",
+    "body",
+    "impact-pathways",
+    "dissemination",
+    "impact-summary-1",
+    "impact-summary-2",
+    "work-plan",
+    "consortium-capacity",
+    "work-packages",
+    "work-package-description",
+    "deliverables",
+    "milestones",
+    "critical-risks",
+    "staff-effort",
+    "subcontracting",
+    "purchase-costs",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateFields": [
+      "authors"
+    ],
+    "privateSlots": [
+      "participants"
+    ]
+  }
+}

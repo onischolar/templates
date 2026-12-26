@@ -1,0 +1,137 @@
+{
+  "id": "queen-margaret-graduate-thesis",
+  "name": {
+    "zh": "玛格丽特女王大学研究学位论文",
+    "en": "Queen Margaret University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于玛格丽特女王大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at Queen Margaret University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "PhD and MPhil Regulations §9 and Appendix Two; Professional Doctorate Regulations §11 and Appendix 2, current official web regulations",
+    "url": "https://www.qmu.ac.uk/study-here/postgraduate-research-study/graduate-school-and-doctoral-research/phd-and-mphil-regulations"
+  },
+  "slotOrder": [
+    "abstract",
+    "acknowledgements",
+    "declaration",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy"
+        },
+        "other": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate"
+        }
+      },
+      "default": "phd"
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位名称",
+        "en": "Other degree title"
+      },
+      "description": "Enter the official degree name if Other is selected.",
+      "setup": false
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Year of submission for examination or year of award for final version.",
+      "setup": true
+    },
+    "cc_license": {
+      "type": "string",
+      "label": {
+        "zh": "许可协议",
+        "en": "Creative Commons licence"
+      },
+      "description": "For the final version, enter the chosen Creative Commons licence.",
+      "setup": false
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "description": "Choose one of the two recommended typefaces.",
+      "setup": true,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        },
+        "sans": {
+          "zh": "Arial",
+          "en": "Arial"
+        }
+      },
+      "default": "serif"
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Select 1.5 or double line spacing.",
+      "setup": true,
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "one-half"
+    }
+  }
+}

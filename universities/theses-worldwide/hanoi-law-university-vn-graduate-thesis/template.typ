@@ -72,7 +72,7 @@
       }))
     }
     v(1.4fr)
-    centerline(if doctor{[Hà Nội – #get("year")]}else{[HÀ NỘI, NĂM #get("year")]},size:14pt)
+    centerline(if doctor{[Hà Nội#if get("year")!=""{[ – #get("year")]}]}else{[HÀ NỘI#if get("year")!=""{[, NĂM #get("year")]}]},size:14pt)
   }
   cover()
   fresh()
@@ -110,6 +110,7 @@
     if has("abbreviations") or has("symbols"){
       heading-title([DANH MỤC TỪ VIẾT TẮT],outlined:true)
       s("abbreviations")
+      if has("abbreviations") and has("symbols"){parbreak()}
       s("symbols")
       fresh()
     }

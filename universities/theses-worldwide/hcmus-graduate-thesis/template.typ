@@ -43,7 +43,7 @@
     v(1fr)
     center-line(if en{[Doctoral Thesis]}else{degree},size:14pt,bold:true)
     v(1.6fr)
-    center-line(if en{[Ho Chi Minh City – Year #get("year")]}else{[TP. Hồ Chí Minh – Năm #get("year")]},size:12pt,bold:en)
+    center-line(if en{[Ho Chi Minh City#if get("year")!=""{[ – Year #get("year")]}]}else{[TP. Hồ Chí Minh#if get("year")!=""{[ – Năm #get("year")]}]},size:12pt,bold:en)
   }
   cover()
   fresh()
@@ -83,7 +83,7 @@
       }
     }
     v(1fr)
-    center-line([TP. Hồ Chí Minh – Năm #get("year")],size:12pt,bold:doctor)
+    center-line([TP. Hồ Chí Minh#if get("year")!=""{[ – Năm #get("year")]}],size:12pt,bold:doctor)
   }
   fresh()
   counter(page).update(1)

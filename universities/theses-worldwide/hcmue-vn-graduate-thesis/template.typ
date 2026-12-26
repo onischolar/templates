@@ -68,7 +68,7 @@
       }
     }
     v(if inner{1.3fr}else{2fr})
-    centerline([Thành phố Hồ Chí Minh - Năm #get("year")],size:16pt)
+    centerline([Thành phố Hồ Chí Minh#if get("year")!=""{[ \- Năm #get("year")]}],size:16pt)
   }
   cover()
   fresh()
@@ -133,6 +133,7 @@
     fresh()
     heading-title([DANH MỤC CÁC TỪ VIẾT TẮT])
     s("abbreviations")
+    if has("abbreviations") and has("symbols"){parbreak()}
     s("symbols")
   }
   context{

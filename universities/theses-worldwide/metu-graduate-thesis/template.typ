@@ -41,15 +41,15 @@
         v(27.6pt)
         cl(upper(meta.title),weight:"bold")
         v(27.6pt)
-        [submitted by #strong(names) in partial fulfillment of the requirements for the degree of #strong[#degree in #g("department") Department], #strong[Middle East Technical University] by,]
+        [submitted by #strong(names) in partial fulfillment of the requirements for the degree of #strong[#degree#if g("department")!=""{[ in #g("department") Department]}], #strong[Middle East Technical University] by,]
         let sign(who,role)=grid(columns:(1fr,35mm),column-gutter:8mm,align:left+top,stack(dir:ttb,spacing:1.8pt,who,role),align(bottom,line(length:35mm,stroke:.35pt)))
         v(14pt)
         sign(g("dean"),[Dean, Graduate School of Natural and Applied Sciences])
         v(14pt)
-        sign(g("chair"),[Head of Department, #g("department")])
+        sign(g("chair"),[Head of Department#if g("department")!=""{[, #g("department")]}])
         v(14pt)
-        sign(g("advisor"),[Supervisor, #g("department"), METU])
-        if g("coadvisor")!=""{v(14pt);sign(g("coadvisor"),[Co-Supervisor, #g("coadvisor_institution")])}
+        sign(g("advisor"),[Supervisor,#if g("department")!=""{[ #g("department"),]} METU])
+        if g("coadvisor")!=""{v(14pt);sign(g("coadvisor"),[Co-Supervisor#if g("coadvisor_institution")!=""{[, #g("coadvisor_institution")]}])}
         v(14pt)
         strong[Examining Committee Members:]
         v(10pt)
@@ -110,7 +110,7 @@
     v(2*line-height)
     if tr{set text(lang:"tr");s("abstract-tr")}else{s("abstract")}
     let kw=if tr{g("keywords_tr")}else{meta.keywords_list.join(", ")}
-    if kw!=""{block([#if tr{[Anahtar Kelimeler:]}else{[Keywords:]} #kw])}
+    if kw not in (none,"",[],[ ]){block([#if tr{[Anahtar Kelimeler:]}else{[Keywords:]} #kw])}
   }
   if has("abstract"){abs()}
   if has("abstract-tr"){abs(tr:true)}

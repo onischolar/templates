@@ -1,0 +1,134 @@
+{
+  "id": "southeastern-louisiana-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "东南路易斯安那大学学位论文",
+    "en": "Southeastern Louisiana University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于东南路易斯安那大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For Southeastern Louisiana University master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Southeastern Louisiana University Standards for Thesis and Dissertations, revised February 2024",
+    "url": "https://www.southeastern.edu/wp-content/uploads/omni-misc-files/acad_research/programs/grad_school/current-students/publications/assets/thesis_and_dissertation_standards_Revised_February_2024.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Choose the degree manuscript type.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Example: Biological Sciences.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Graduation date"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full name of your thesis advisor.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter one member per line, including role or credentials when required.",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Graduate school dean’s name if required.",
+      "setup": false
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既有学位",
+        "en": "Previous degrees"
+      },
+      "description": "List earlier degrees and institutions as requested.",
+      "setup": false
+    },
+    "pages": {
+      "type": "string",
+      "label": {
+        "zh": "总页数",
+        "en": "Total pages"
+      },
+      "description": "Enter the document page count if required.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

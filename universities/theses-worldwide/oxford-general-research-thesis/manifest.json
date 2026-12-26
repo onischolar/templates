@@ -1,0 +1,88 @@
+{
+  "id": "oxford-general-research-thesis",
+  "name": {
+    "zh": "牛津大学研究学位论文",
+    "en": "University of Oxford Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于牛津大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at University of Oxford. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "General Regulations Governing Research Degrees, Part 7 §2 (2025–26); GSO.20a from Michaelmas Term 2025, section B; 2026 Oxford Research Archive title pages",
+    "url": "https://examregs.admin.ox.ac.uk/Regulation?code=grgrdp7eogradresestud"
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mlitt",
+        "msc"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy"
+        },
+        "mlitt": {
+          "zh": "文学硕士",
+          "en": "Master of Letters"
+        },
+        "msc": {
+          "zh": "研究型理学硕士",
+          "en": "Master of Science by Research"
+        }
+      },
+      "default": "phd"
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, December 2026.",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "Name of your registered Oxford college.",
+      "setup": true
+    },
+    "word_count": {
+      "type": "string",
+      "label": {
+        "zh": "字数",
+        "en": "Word count"
+      },
+      "description": "Enter the approximate word count if required by your board.",
+      "setup": false
+    }
+  }
+}

@@ -174,6 +174,7 @@
     front-h([LIST OF SYMBOLS AND ABBREVIATIONS])
     set par(first-line-indent:0pt,leading:lead,spacing:lead,justify:false)
     if has(s("symbols")){s("symbols")}
+    if has(s("abbreviations")) and has(s("symbols")){parbreak()}
     if has(s("abbreviations")){s("abbreviations")}
     next()
   }

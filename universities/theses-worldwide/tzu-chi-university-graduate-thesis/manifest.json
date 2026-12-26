@@ -1,0 +1,176 @@
+{
+  "id": "tzu-chi-university-graduate-thesis",
+  "name": {
+    "zh": "慈濟大學博碩士學位論文",
+    "en": "Tzu Chi University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於慈濟大學博碩士學位論文的校級版式。OniScholar 社群範本",
+    "en": "For master’s theses and doctoral dissertations at Tzu Chi University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "慈濟大學研究生畢業論文暨摘要格式（110年3月15日修訂；現行註冊組法規要點）",
+    "url": "https://mi.tcu.edu.tw/wp-content/uploads/2024/02/%E7%95%A2%E6%A5%AD%E8%AB%96%E6%96%87%E6%9A%A8%E6%91%98%E8%A6%81%E6%A0%BC%E5%BC%8F.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "選擇碩士或博士。",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "default": "master",
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "論文語言",
+        "en": "Language"
+      },
+      "description": "選擇主要寫作語言。",
+      "setup": true,
+      "options": [
+        "chinese",
+        "english"
+      ],
+      "default": "chinese",
+      "optionLabels": {
+        "chinese": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      }
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "學院",
+        "en": "College"
+      },
+      "description": "例如醫學院。",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "例如醫學研究所。",
+      "setup": true
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文學院",
+        "en": "College (English)"
+      },
+      "description": "例如 College of Medicine。",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系所",
+        "en": "Department (English)"
+      },
+      "description": "例如 Graduate Institute of Medical Sciences。",
+      "setup": true
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "作者譯名",
+        "en": "Author translation"
+      },
+      "description": "依論文語言填寫作者的另一語言姓名。",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "中文姓名及學位，如王明博士。",
+      "setup": true
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文指導教授",
+        "en": "Advisor (English)"
+      },
+      "description": "英文姓名及學位，如 Ming Wang, Ph.D.。",
+      "setup": true
+    },
+    "roc_date": {
+      "type": "string",
+      "label": {
+        "zh": "民國日期",
+        "en": "ROC date"
+      },
+      "description": "例如中華民國一一五年六月。",
+      "setup": true
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文日期",
+        "en": "English date"
+      },
+      "description": "例如 June 2026。",
+      "setup": false
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿的中文對照題名。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "authorization",
+    "approval",
+    "acknowledgements",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "authorization",
+      "approval"
+    ]
+  }
+}

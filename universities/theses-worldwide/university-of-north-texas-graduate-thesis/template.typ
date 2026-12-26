@@ -122,8 +122,32 @@
      }
    }
  }
+ // Keep legacy text fields and writable manuscript slots. Plain duplicate text is printed once.
+ let plain(c)={
+   if c==none or c==[]{""}
+   else if c==[ ] or c.func() in (parbreak,linebreak){" "}
+   else if c.func()==text{c.text}
+   else if c.func()==metadata or c.func()==(context none).func(){""}
+   else if c.has("children"){
+     let pieces=c.children.map(plain)
+     if pieces.any(x=>x==none){none}else{pieces.join()}
+   }else{none}
+ }
+ let norm(x)=x.replace(regex("\s+")," ").replace(regex("^ +| +$"),"")
  for (k,h) in (("abbreviations",[LIST OF ABBREVIATIONS]),("symbols",[LIST OF SYMBOLS])){
-   if m(k)!=""{flip();head(h);m(k)}
+   let legacy=m(k)
+   let content=s(k)
+   if legacy!="" or has(k){
+     flip()
+     head(h)
+     let slot-text=if has(k){plain(content)}else{none}
+     let duplicate=legacy!="" and slot-text!=none and norm(legacy)==norm(slot-text)
+     if legacy!="" and not duplicate{legacy}
+     if has(k){
+       if legacy!="" and not duplicate{parbreak()}
+       content
+     }
+   }
  }
  set page(numbering:"1",footer:front("1"))
  [#metadata(none)<unt-body>]

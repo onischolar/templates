@@ -1,0 +1,99 @@
+{
+  "id": "soas-graduate-thesis",
+  "name": {
+    "zh": "伦敦大学亚非学院研究学位论文",
+    "en": "SOAS University of London Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于伦敦大学亚非学院研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at SOAS University of London. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "SOAS Examinations Handbook, thesis format pp.18–19; official thesis title page Word and March 2026 declaration forms",
+    "url": "https://www.soas.ac.uk/doctoral-school/examinations"
+  },
+  "slotOrder": [
+    "declaration",
+    "abstract",
+    "acknowledgements",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "PhD"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "MPhil"
+        }
+      },
+      "default": "phd"
+    },
+    "submission_year": {
+      "type": "string",
+      "label": {
+        "zh": "年份",
+        "en": "Year"
+      },
+      "description": "Submission year, for example 2026.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系或中心",
+        "en": "Department or Centre"
+      },
+      "description": "Official SOAS department or centre.",
+      "setup": true
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose the permitted 1.5 or double line spacing.",
+      "setup": true,
+      "options": [
+        "one-half",
+        "double"
+      ],
+      "optionLabels": {
+        "one-half": {
+          "zh": "1.5倍",
+          "en": "1.5 lines"
+        },
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        }
+      },
+      "default": "one-half"
+    }
+  }
+}

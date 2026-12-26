@@ -55,7 +55,7 @@
     v(1fr)
     align(center,block(width:60%,[
       #line(length:100%,stroke:.55pt)
-      #c([Esame Finale #p("exam_year")])
+      #if has(p("exam_year")){c([Esame Finale #p("exam_year")])}else{hide(c([Esame Finale]))}
       #line(length:100%,stroke:.55pt)
     ]))
   }else{
@@ -82,11 +82,11 @@
         p("co_supervisor")
       }
       v(18pt)
-      align(right,block(width:47%,align(left,text([Laureando/a: #author #linebreak() Matricola: #p("student_id")],size:12pt))))
+      align(right,block(width:47%,align(left,text([Laureando/a: #author #linebreak() #if has(p("student_id")){[Matricola: #p("student_id")]}],size:12pt))))
     }
     v(.6fr)
     line(length:100%,stroke:.6pt)
-    c([Anno Accademico #p("academic_year")],weight:"bold")
+    if has(p("academic_year")){c([Anno Accademico #p("academic_year")],weight:"bold")}else{hide(c([Anno Accademico],weight:"bold"))}
   }
   pagebreak(weak:true)
   set page(margin:margin,numbering:none,number-align:center,footer-descent:1em)

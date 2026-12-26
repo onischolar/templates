@@ -1,0 +1,116 @@
+{
+  "id": "jou-undergraduate-thesis",
+  "name": {
+    "zh": "江苏海洋大学本科毕业设计（论文）",
+    "en": "Jiangsu Ocean University Undergraduate Thesis"
+  },
+  "description": {
+    "zh": "适用于江苏海洋大学全日制本科毕业设计与毕业论文。OniScholar 社区模板。",
+    "en": "For full-time undergraduate theses and graduation projects at Jiangsu Ocean University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "gb-t-7714-2015-numeric",
+  "reference": {
+    "label": "江海大〔2025〕105号《江苏海洋大学本科生毕业设计（论文）管理办法》及2022届官方工作手册（详细式样）",
+    "url": "https://mre.jou.edu.cn/info/1350/4991.htm"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "College"
+      },
+      "description": "例如：海洋工程学院。",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "填写专业全称。",
+      "setup": true
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      },
+      "description": "填写班级名称。",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "填写学号。",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "填写姓名及职称，如陈某（教授）。",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      },
+      "description": "例如：2026年6月。",
+      "setup": true
+    },
+    "foreign_major": {
+      "type": "string",
+      "label": {
+        "zh": "摘要顺序",
+        "en": "Abstract order"
+      },
+      "description": "外语类专业按学校规定先列外文摘要。",
+      "setup": true,
+      "default": "regular",
+      "options": [
+        "regular",
+        "foreign"
+      ],
+      "optionLabels": {
+        "regular": {
+          "zh": "中文、外文",
+          "en": "Chinese then foreign-language"
+        },
+        "foreign": {
+          "zh": "外文、中文",
+          "en": "Foreign-language then Chinese"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "declaration",
+    "authorization",
+    "abstract",
+    "abstract-en",
+    "body",
+    "conclusion",
+    "acknowledgements",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "authorization"
+    ]
+  }
+}

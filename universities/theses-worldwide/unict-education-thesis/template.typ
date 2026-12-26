@@ -58,7 +58,7 @@
     }
     v(.55fr)
     rule()
-    c([#tr("Anno Accademico","Academic Year") #p("academic_year")],size:14pt)
+    if has(p("academic_year")){c([#tr("Anno Accademico","Academic Year") #p("academic_year")],size:14pt)}else{hide(c([Academic Year],size:14pt))}
   }else{
     c(smallcaps([Università degli Studi di Catania]),size:23pt,weight:"bold")
     c(smallcaps(p("department")),size:18pt)
@@ -82,7 +82,7 @@
     }
     v(.68fr)
     rule(double:true)
-    c([Anno Accademico #p("academic_year")],size:17pt)
+    if has(p("academic_year")){c([Anno Accademico #p("academic_year")],size:17pt)}else{hide(c([Anno Accademico],size:17pt))}
   }
   pagebreak(weak:true)
   let margin=if varrasi{(left:35mm,right:30mm,top:35mm,bottom:40mm)}else if psych{(left:30mm,right:25mm,top:25mm,bottom:25mm)}else{(x:25mm,y:30mm)}

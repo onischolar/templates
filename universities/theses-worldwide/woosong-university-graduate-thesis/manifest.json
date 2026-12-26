@@ -1,0 +1,271 @@
+{
+  "id": "woosong-university-graduate-thesis",
+  "name": {
+    "zh": "又松大学硕士与博士学位论文",
+    "en": "Woosong University Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于又松大学韩文、英文硕士与博士学位论文。OniScholar 社区模板。",
+    "en": "For Korean and English master’s and doctoral theses and dissertations at Woosong University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "석·박사 학위논문 작성지침 전부개정, 2025-11-05 시행; 2025-11-06 공지, 제4장 및 예시 1–10",
+    "url": "https://pt.wsu.ac.kr/board/read.jsp?code=n_pt0108&id=263820"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "description": "Select the graduate degree.",
+      "default": "master",
+      "setup": true
+    },
+    "manuscript_language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Manuscript language"
+      },
+      "options": [
+        "korean",
+        "english"
+      ],
+      "optionLabels": {
+        "korean": {
+          "zh": "韩文",
+          "en": "Korean"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "description": "Chooses the matching cover, submission, and approval forms.",
+      "default": "korean",
+      "setup": true
+    },
+    "numbering_style": {
+      "type": "string",
+      "label": {
+        "zh": "标题编号",
+        "en": "Heading numbering"
+      },
+      "options": [
+        "roman",
+        "chapter"
+      ],
+      "optionLabels": {
+        "roman": {
+          "zh": "罗马章号",
+          "en": "Roman chapters"
+        },
+        "chapter": {
+          "zh": "章 节",
+          "en": "Chapter/section"
+        }
+      },
+      "description": "Use the same heading system throughout.",
+      "default": "roman",
+      "setup": true
+    },
+    "print_flyleaf": {
+      "type": "string",
+      "label": {
+        "zh": "输出方式",
+        "en": "Output mode"
+      },
+      "options": [
+        "digital",
+        "print"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "电子稿",
+          "en": "Digital manuscript"
+        },
+        "print": {
+          "zh": "装订稿",
+          "en": "Binding copy"
+        }
+      },
+      "description": "Binding copy adds the rear flyleaf specified for printing.",
+      "default": "digital",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系名",
+        "en": "Department"
+      },
+      "description": "Enter the department in Korean, e.g. 컴퓨터공학과.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the Korean major, e.g. 정보학전공.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s name in the language of the cover.",
+      "setup": true
+    },
+    "graduation_year": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年份",
+        "en": "Graduation year"
+      },
+      "description": "Enter the award year, e.g. 2027.",
+      "setup": true
+    },
+    "submit_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Enter the submission year and month, e.g. 2026년 12월 or December 2026.",
+      "setup": true
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "审批年月",
+        "en": "Approval date"
+      },
+      "description": "Enter official approval year and month; defaults to submission date.",
+      "setup": false
+    },
+    "graduate_school": {
+      "type": "string",
+      "label": {
+        "zh": "大学院",
+        "en": "Graduate school"
+      },
+      "description": "For a special graduate school enter its official Korean name; otherwise leave blank.",
+      "setup": false
+    },
+    "graduate_school_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文大学院",
+        "en": "English graduate school"
+      },
+      "description": "Enter the official English graduate school name.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the optional subtitle.",
+      "setup": false
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean title"
+      },
+      "description": "Enter the translated Korean title for English manuscripts.",
+      "setup": false
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名译名",
+        "en": "Translated name"
+      },
+      "description": "Enter the author’s name in the other language.",
+      "setup": false
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系名",
+        "en": "English department"
+      },
+      "description": "Enter the official English department name.",
+      "setup": false
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English major"
+      },
+      "description": "Enter the official English major name.",
+      "setup": false
+    },
+    "degree_name_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文学位",
+        "en": "English degree"
+      },
+      "description": "Enter the full award name, e.g. Doctor of Philosophy.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员会",
+        "en": "Review committee"
+      },
+      "description": "Enter one name per line, chair first; English approval prints the advisor separately.",
+      "setup": false
+    },
+    "keywords_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文关键词",
+        "en": "Korean keywords"
+      },
+      "description": "For English manuscripts, enter the Korean terms separated by commas.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "abstract-ko",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "requires": "0.18.4",
+  "class": "thesis"
+}

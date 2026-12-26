@@ -36,7 +36,7 @@
           black([#title#if has(sub){linebreak();[——#sub]}],size:16pt))
       ]
       #context {
-        let fields=(([教学单位：],m("department")),([专　　业：],m("major")),([班　　级：],m("class_group")),([学生姓名(学号)：],[#names.join("、") (#m("student_id"))]),([指导教师：],m("supervisor")),([完成日期：],if has(m("completion_date")){m("completion_date")}else{[　年　月　日]}))
+        let fields=(([教学单位：],m("department")),([专　　业：],m("major")),([班　　级：],m("class_group")),([学生姓名(学号)：],[#names.join("、")#if has(m("student_id")){[ (#m("student_id"))]}]),([指导教师：],m("supervisor")),([完成日期：],if has(m("completion_date")){m("completion_date")}else{[　年　月　日]}))
         let nominal(i)=if i==3{130pt}else if i>3{105pt}else{114pt}
         let wide=fields.enumerate().any(pair=>measure(cover-field(pair.last().last())).width > nominal(pair.first())+2pt)
         v(if wide{45pt}else{67pt})

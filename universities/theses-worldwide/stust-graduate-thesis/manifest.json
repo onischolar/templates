@@ -1,0 +1,203 @@
+{
+  "id": "stust-graduate-thesis",
+  "name": {
+    "zh": "南臺科技大學博碩士學位論文",
+    "en": "Southern Taiwan University of Science and Technology Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於南臺科技大學中文及國際學生英文博碩士學位論文。OniScholar 社群範本",
+    "en": "For Chinese and English master’s theses and doctoral dissertations at Southern Taiwan University of Science and Technology. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "ieee",
+  "requires": "0.18.4",
+  "reference": {
+    "label": "南臺科技大學論文規範及範例（107年3月5日修訂），國際學生英文論文格式",
+    "url": "https://academic.stust.edu.tw/tc/node/paper"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "選擇碩士或博士學位。",
+      "setup": true,
+      "options": [
+        "master",
+        "doctoral"
+      ],
+      "default": "master",
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master"
+        },
+        "doctoral": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "論文語言",
+        "en": "Thesis language"
+      },
+      "description": "依中文或國際學生英文格式排版。",
+      "setup": true,
+      "options": [
+        "chinese",
+        "english"
+      ],
+      "default": "chinese",
+      "optionLabels": {
+        "chinese": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      }
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "印裝形式",
+        "en": "Edition"
+      },
+      "description": "紙本依校規加裝訂空白頁，電子版省略。",
+      "setup": true,
+      "options": [
+        "digital",
+        "print"
+      ],
+      "default": "digital",
+      "optionLabels": {
+        "digital": {
+          "zh": "電子版",
+          "en": "Digital"
+        },
+        "print": {
+          "zh": "紙本",
+          "en": "Print"
+        }
+      }
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "例如電機工程系碩士班，英文稿請填英文系所。",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "填指導教授全名；英文稿請填英文姓名。",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "論文日期",
+        "en": "Date"
+      },
+      "description": "中文如中華民國一一五年六月，英文如 June 2026。",
+      "setup": true
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿填寫中文對照題名。",
+      "setup": false
+    },
+    "approval_date": {
+      "type": "string",
+      "label": {
+        "zh": "審定日期",
+        "en": "Approval date"
+      },
+      "description": "依學位考試系統審定書填寫；正式審定書須由校方系統取得。",
+      "setup": false
+    },
+    "chinese_font": {
+      "type": "string",
+      "label": {
+        "zh": "中文字型",
+        "en": "Chinese typeface"
+      },
+      "description": "規範允許新細明體、標楷體，選擇對應字型。",
+      "setup": false,
+      "options": [
+        "kai",
+        "ming"
+      ],
+      "default": "kai",
+      "optionLabels": {
+        "kai": {
+          "zh": "標楷體",
+          "en": "Kai"
+        },
+        "ming": {
+          "zh": "新細明體",
+          "en": "Ming"
+        }
+      }
+    },
+    "object_numbering": {
+      "type": "string",
+      "label": {
+        "zh": "圖表編號",
+        "en": "Figure and table numbers"
+      },
+      "description": "可採分章編號或全文連續編號。",
+      "setup": false,
+      "options": [
+        "chapter",
+        "serial"
+      ],
+      "default": "chapter",
+      "optionLabels": {
+        "chapter": {
+          "zh": "分章",
+          "en": "Chapter"
+        },
+        "serial": {
+          "zh": "連續",
+          "en": "Continuous"
+        }
+      }
+    }
+  },
+  "slotOrder": [
+    "approval",
+    "abstract",
+    "abstract-zh",
+    "abstract-en",
+    "acknowledgements",
+    "body",
+    "bibliography",
+    "appendix",
+    "vita"
+  ],
+  "review": {
+    "privateSlots": [
+      "approval"
+    ]
+  }
+}

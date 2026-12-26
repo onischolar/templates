@@ -1,0 +1,214 @@
+{
+  "id": "kyungnam-university-graduate-thesis",
+  "name": {
+    "zh": "庆南大学硕博士学位论文及研究报告",
+    "en": "Kyungnam University Graduate Thesis, Dissertation and Research Report"
+  },
+  "description": {
+    "zh": "适用于庆南大学一般大学院韩文或英文硕博士学位论文及硕士研究报告。OniScholar 社区模板。",
+    "en": "For Korean or English graduate theses, dissertations and master’s research reports at Kyungnam University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "대학원 학위청구논문 작성에 관한 내규 (2020-06-23; official current graduate download)",
+    "url": "https://www.kyungnam.ac.kr/sites/grad/down/2020_yangsik.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s thesis, doctorate or master’s research report.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor",
+        "report"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        },
+        "report": {
+          "zh": "研究报告",
+          "en": "Research report"
+        }
+      },
+      "default": "master"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "description": "Select the language of the degree manuscript.",
+      "setup": true,
+      "options": [
+        "korean",
+        "english"
+      ],
+      "optionLabels": {
+        "korean": {
+          "zh": "韩文",
+          "en": "Korean"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "korean"
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Page size"
+      },
+      "description": "Choose final 190 × 260 mm or A4 editing paper.",
+      "setup": true,
+      "options": [
+        "b5",
+        "a4"
+      ],
+      "optionLabels": {
+        "b5": {
+          "zh": "190×260 毫米",
+          "en": "190 × 260 mm"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "default": "b5"
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree title"
+      },
+      "description": "Enter the official degree name, e.g. 경제학 or Doctor of Philosophy in Economics.",
+      "setup": true
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the department in the manuscript language.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the thesis supervisor name.",
+      "setup": true
+    },
+    "grant_date": {
+      "type": "string",
+      "label": {
+        "zh": "日期",
+        "en": "Submission date"
+      },
+      "description": "Enter June for August awards, or December of the preceding year for February awards.",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter if formally appointed; adds one committee signature."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee members"
+      },
+      "description": "Enter each member on its own line, chair first."
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名译名",
+        "en": "Translated author name"
+      },
+      "description": "Enter author’s name in the other abstract language."
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean title"
+      },
+      "description": "Enter the Korean title for an English manuscript."
+    },
+    "department_translation": {
+      "type": "string",
+      "label": {
+        "zh": "院系译名",
+        "en": "Translated department"
+      },
+      "description": "Enter department for the other language abstract."
+    },
+    "supervisor_translation": {
+      "type": "string",
+      "label": {
+        "zh": "导师译名",
+        "en": "Translated supervisor"
+      },
+      "description": "Enter supervisor for the other language abstract."
+    },
+    "line_spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "English manuscripts allow double or 1.5 spacing; Korean always double.",
+      "options": [
+        "double",
+        "onehalf"
+      ],
+      "optionLabels": {
+        "double": {
+          "zh": "双倍",
+          "en": "Double"
+        },
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "double"
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abstract-ko",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "class": "thesis"
+}

@@ -158,6 +158,7 @@
     set par(first-line-indent:0pt,justify:false)
     set table(align:left+top)
     if has("abbreviations"){slot("abbreviations")}
+    if has("abbreviations") and has("symbols"){parbreak()}
     if has("symbols"){slot("symbols")}
     next()
   }

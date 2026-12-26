@@ -69,7 +69,7 @@
   center-line([ORCID : #private("orcid")])
   v(1.4cm)
   center-line([Karadeniz Teknik Üniversitesi Fen Bilimleri Enstitüsünce])
-  center-line(if phd{["DOKTOR (#up(info("department")))"]}else{["YÜKSEK LİSANS (#up(info("department")))"]})
+  center-line(["#if phd{[DOKTOR]}else{[YÜKSEK LİSANS]}#if info("department")!=""{[ (#up(info("department")))]}"])
   center-line([Unvanı Verilmesi İçin Kabul Edilen Tezdir.])
   v(1.1cm)
   align(center,block(width:13cm,{
@@ -178,6 +178,7 @@
     front([SEMBOLLER VE KISALTMALAR DİZİNİ])
     set par(first-line-indent:0pt)
     s("symbols")
+    if has("abbreviations") and has("symbols"){parbreak()}
     s("abbreviations")
   }
   fresh()

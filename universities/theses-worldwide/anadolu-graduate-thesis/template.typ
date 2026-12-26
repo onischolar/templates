@@ -78,7 +78,7 @@
     heading(level:1)[JÜRİ VE ENSTİTÜ ONAYI]
     if has("approval"){s("approval")}else{
       v(36pt)
-      [#who’nın “#meta.title” başlıklı tezi #g("defense_date") tarihinde aşağıdaki jüri tarafından değerlendirilerek Anadolu Üniversitesi Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği’nin ilgili maddeleri uyarınca, #g("department"), #g("program") programında #deg olarak kabul edilmiştir.]
+      [#if who not in (none,"",[],[ ]){[#who’nın ]}“#meta.title” başlıklı tezi #if g("defense_date")!=""{[#g("defense_date") tarihinde ]}aşağıdaki jüri tarafından değerlendirilerek Anadolu Üniversitesi Lisansüstü Eğitim-Öğretim ve Sınav Yönetmeliği’nin ilgili maddeleri uyarınca,#if g("department")!=""{[ #g("department"),]}#if g("program")!=""{[ #g("program") programında]} #deg olarak kabul edilmiştir.]
       v(34pt)
       let members=g("committee").split("\n").filter(x=>x!="")
       let cells=range(if degree=="master"{3}else{5}).map(i=>{

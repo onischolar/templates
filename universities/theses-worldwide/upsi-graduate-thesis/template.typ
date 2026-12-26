@@ -207,6 +207,7 @@
     front-h(tr([SENARAI SINGKATAN],[LIST OF ABBREVIATIONS]))
     set par(first-line-indent:0pt,leading:single,spacing:single,justify:false)
     if has(s("abbreviations")){s("abbreviations")}
+    if has(s("abbreviations")) and has(s("symbols")){parbreak()}
     if has(s("symbols")){s("symbols")}
     next()
   }

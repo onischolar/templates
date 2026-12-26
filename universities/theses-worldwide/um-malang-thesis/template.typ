@@ -160,7 +160,8 @@
       single({
         let title=if en and has(g("title_en")){g("title_en")}else{meta.title}
         if named{
-          [#g("author_reference",d:names). #g("year"). #emph(title). #degree, #program, #faculty, Universitas Negeri Malang. #if advisors.len()>0{[#if en{[Advisors:]}else{[Pembimbing:]} #advisors.join("; ").]}]
+          let author-ref=g("author_reference",d:names)
+          [#if has(author-ref){[#author-ref. ]}#if has(g("year")){[#g("year"). ]}#emph(title). #(degree,program,faculty,"Universitas Negeri Malang").filter(has).join(", "). #if advisors.len()>0{[#if en{[Advisors:]}else{[Pembimbing:]} #advisors.join("; ").]}]
           parbreak()
         }
         let keys=if en{meta.keywords_en_list}else{meta.keywords_list}

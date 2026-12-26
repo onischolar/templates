@@ -228,6 +228,7 @@
     title([SİMGE VE KISALTMALAR DİZİNİ])
     set par(first-line-indent:0pt,leading:1.8pt,spacing:1.8pt)
     s("symbols")
+    if has("abbreviations") and has("symbols"){parbreak()}
     s("abbreviations")
   }
   fresh()

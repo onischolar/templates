@@ -1,0 +1,212 @@
+{
+  "id": "baekseok-university-graduate-thesis",
+  "name": {
+    "zh": "白石大学硕博士学位论文",
+    "en": "Baekseok University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于白石大学韩文及英文学位论文硕博共用版式。OniScholar 社区模板。",
+    "en": "For Korean- and English-language master’s theses and doctoral dissertations at Baekseok University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "chicago-notes-bibliography",
+  "reference": {
+    "label": "대학원 논문작성 지침 (개정 2025-01-16)",
+    "url": "https://www.bu.ac.kr/bbs/graduateschool/1107/48435/download.do"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位类别",
+        "en": "Degree"
+      },
+      "description": "Degree",
+      "setup": true,
+      "default": "master",
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master’s"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Language"
+      },
+      "description": "Language",
+      "setup": true,
+      "default": "korean",
+      "options": [
+        "korean",
+        "english"
+      ],
+      "optionLabels": {
+        "korean": {
+          "zh": "韩文",
+          "en": "Korean"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      }
+    },
+    "graduate_school": {
+      "type": "string",
+      "label": {
+        "zh": "研究生院",
+        "en": "Graduate school"
+      },
+      "description": "Enter the Korean name, e.g. 대학원.",
+      "setup": true
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "Enter the official Korean major name.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the supervisor’s name in Korean.",
+      "setup": true
+    },
+    "graduation_date": {
+      "type": "string",
+      "label": {
+        "zh": "毕业年月",
+        "en": "Graduation date"
+      },
+      "description": "Enter the year and February or August, e.g. 2027년 2월.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "Enter one name per line; chair first, then 2 or 4 members.",
+      "setup": false
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "另一语言姓名",
+        "en": "Translated name"
+      },
+      "description": "Enter the candidate’s name in the other language.",
+      "setup": false
+    },
+    "major_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文专业",
+        "en": "English major"
+      },
+      "description": "Enter the official English major name.",
+      "setup": false
+    },
+    "graduate_school_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文研究生院",
+        "en": "English graduate school"
+      },
+      "description": "Enter the official English school name, e.g. The Graduate School.",
+      "setup": false
+    },
+    "academic_year": {
+      "type": "string",
+      "label": {
+        "zh": "学年度",
+        "en": "Academic year"
+      },
+      "description": "Enter the degree academic year, e.g. 2025 for a February or August 2026 award.",
+      "setup": true
+    },
+    "degree_field": {
+      "type": "string",
+      "label": {
+        "zh": "学位学科",
+        "en": "Degree field"
+      },
+      "description": "Enter the Korean degree field before the degree type, e.g. 교육학.",
+      "setup": true
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission date"
+      },
+      "description": "Enter the year and month of submission.",
+      "setup": false
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "稿件版本",
+        "en": "Edition"
+      },
+      "description": "University submission excludes acknowledgements. The personal bound edition includes them.",
+      "setup": true,
+      "default": "submission",
+      "options": [
+        "submission",
+        "personal"
+      ],
+      "optionLabels": {
+        "submission": {
+          "zh": "学校提交版",
+          "en": "University submission"
+        },
+        "personal": {
+          "zh": "个人装订版",
+          "en": "Personal bound edition"
+        }
+      }
+    },
+    "keywords_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文关键词",
+        "en": "Korean keywords"
+      },
+      "description": "Enter Korean keywords separated by commas.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "abstract-ko",
+    "abstract-en",
+    "glossary",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ]
+}

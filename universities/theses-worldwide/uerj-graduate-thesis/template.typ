@@ -117,7 +117,7 @@
       identifying()
     }))
     v(24pt)
-    [Aprovada em #value("defense_date").]
+    if value("defense_date")!=""{[Aprovada em #value("defense_date").]}else{[Aprovada em #box(line(length:30mm,stroke:.4pt))]}
     v(12pt)
     if value("advisor_on_committee", default: "yes") == "no" {
       if value("supervisor") != "" { [Orientador(a): #value("supervisor")]; parbreak() }
@@ -165,10 +165,10 @@
   }
   let abstract-ref(title) = context if named and authors.len() > 0 {
     let a = authors.first().split(" ")
-    let author-ref = if value("citation_author") != "" { value("citation_author") } else { [#upper(a.last()), #a.slice(0,-1).join(" ")] }
+    let author-ref = if value("citation_author") != "" { value("citation_author") } else { [#upper(a.last())#if a.len()>1{[, #a.slice(0,-1).join(" ")]}] }
     let n = counter(page).final().first()
     set par(first-line-indent: 0pt, leading: 1.8pt, justify: false, spacing: 1.8pt)
-    [#author-ref. #emph(title). #year. #n f. #kind (#if degree in ("Doutor", "Doutora") { [Doutorado] } else { [Mestrado] }#if programme != "" { [ em #programme] }) – #if value("department") != "" { [#value("department"), ] }Universidade do Estado do Rio de Janeiro, #city, #year.]
+    [#author-ref. #emph(title). #if year!=""{[#year. ]}#n f. #kind (#if degree in ("Doutor", "Doutora") { [Doutorado] } else { [Mestrado] }#if programme != "" { [ em #programme] }) – #if value("department") != "" { [#value("department"), ] }Universidade do Estado do Rio de Janeiro, #city#if year!=""{[, #year]}.]
   }
   if has("abstract") {
     page-title([RESUMO])

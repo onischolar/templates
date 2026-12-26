@@ -131,6 +131,7 @@
       fresh()
       heading-title([DANH MỤC CÁC TỪ VIẾT TẮT],outlined:not doctor)
       s("abbreviations")
+      if has("abbreviations") and has("symbols"){parbreak()}
       s("symbols")
     }
   }

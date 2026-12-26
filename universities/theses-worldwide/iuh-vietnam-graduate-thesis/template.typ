@@ -71,7 +71,7 @@
       v(1.5fr)
       centerline(degree,size:14pt)
       v(1.5fr)
-      centerline([THÀNH PHỐ HỒ CHÍ MINH, NĂM #get("year")],size:14pt)
+      centerline([THÀNH PHỐ HỒ CHÍ MINH#if get("year")!=""{[, NĂM #get("year")]}],size:14pt)
     }
   }
   cover()
@@ -183,6 +183,7 @@
     if has("abbreviations") or has("symbols"){
       heading-title([DANH MỤC TỪ VIẾT TẮT],outlined:true)
       s("abbreviations")
+      if has("abbreviations") and has("symbols"){parbreak()}
       s("symbols")
       fresh()
     }

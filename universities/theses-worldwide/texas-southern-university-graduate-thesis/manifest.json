@@ -1,0 +1,180 @@
+{
+  "id": "texas-southern-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "德州南方大学学位论文",
+    "en": "Texas Southern University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于德州南方大学硕士及博士论文，摘要可单独导出。OniScholar 社区模板。",
+    "en": "For Texas Southern University master’s theses and doctoral dissertations, with separate abstract export. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Texas Southern University Graduate School Thesis Guidelines updated 2016-04; Dissertation Guidelines updated 2014-09 (currently hosted official PDFs)",
+    "url": "https://tsu.edu/academics/colleges-and-schools/graduate-school/pdf/thesis-guidelines.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Choose the degree manuscript type.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Graduation date"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full name of your thesis advisor.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter one member per line, including role or credentials when required.",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Graduate school dean’s name if required.",
+      "setup": false
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter a year to include the copyright page. Leave blank to omit.",
+      "setup": false
+    },
+    "previous_degrees": {
+      "type": "string",
+      "label": {
+        "zh": "既有学位",
+        "en": "Previous degrees"
+      },
+      "description": "List earlier degrees and institutions as requested.",
+      "setup": false
+    },
+    "references_title": {
+      "type": "string",
+      "label": {
+        "zh": "文献标题",
+        "en": "References heading"
+      },
+      "description": "Use the heading required by your discipline.",
+      "setup": false,
+      "options": [
+        "References",
+        "Bibliography",
+        "Works Cited"
+      ],
+      "optionLabels": {
+        "References": {
+          "zh": "参考文献",
+          "en": "References"
+        },
+        "Bibliography": {
+          "zh": "书目",
+          "en": "Bibliography"
+        },
+        "Works Cited": {
+          "zh": "引用作品",
+          "en": "Works Cited"
+        }
+      },
+      "default": "References"
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Write the abstract in its slot and select the separate abstract export. Main PDF excludes it.",
+      "setup": true,
+      "options": [
+        "main",
+        "abstract"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "论文正文（不含摘要）",
+          "en": "Main manuscript (excludes abstract)"
+        },
+        "abstract": {
+          "zh": "独立摘要",
+          "en": "Separate abstract"
+        }
+      },
+      "default": "main"
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "vita",
+    "dedication",
+    "acknowledgements",
+    "body",
+    "appendix",
+    "bibliography"
+  ],
+  "review": {
+    "privateSlots": [
+      "vita",
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

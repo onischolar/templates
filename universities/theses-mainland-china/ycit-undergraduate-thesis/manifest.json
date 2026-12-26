@@ -1,0 +1,161 @@
+{
+  "id": "ycit-undergraduate-thesis",
+  "name": {
+    "zh": "盐城工学院本科毕业设计（论文）",
+    "en": "Yancheng Institute of Technology Undergraduate Thesis and Design Report"
+  },
+  "description": {
+    "zh": "适用于盐城工学院本科毕业论文、毕业设计说明书和毕业设计报告。OniScholar 社区模板。",
+    "en": "For undergraduate theses and design reports at Yancheng Institute of Technology. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "zh-CN",
+  "citationStyle": "chinese-gb7714-2005-numeric",
+  "reference": {
+    "label": "《盐城工学院毕业设计（论文）教学工作规范》校方公开67页手册（附录格式及封面示例，2007年样张；2026届教务通知沿用工作手册）",
+    "url": "https://hjxy.ycit.edu.cn/__local/7/AE/3B/FF3A43D76D7D323BE9EE1DCAFFA_E61FE310_A003D.pdf"
+  },
+  "requires": "0.18.4",
+  "params": {
+    "work_type": {
+      "type": "string",
+      "label": {
+        "zh": "论文类型",
+        "en": "Work type"
+      },
+      "description": "按实际毕业材料选择。",
+      "setup": true,
+      "default": "thesis",
+      "options": [
+        "thesis",
+        "design",
+        "report"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "毕业论文",
+          "en": "Thesis"
+        },
+        "design": {
+          "zh": "毕业设计说明书",
+          "en": "Design specification"
+        },
+        "report": {
+          "zh": "毕业设计报告",
+          "en": "Design report"
+        }
+      }
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科类别",
+        "en": "Discipline"
+      },
+      "description": "理工类采用分级数字，文科经管类采用汉字序号。",
+      "setup": true,
+      "default": "stem",
+      "options": [
+        "stem",
+        "humanities"
+      ],
+      "optionLabels": {
+        "stem": {
+          "zh": "理工类",
+          "en": "Science and engineering"
+        },
+        "humanities": {
+          "zh": "文科、经管类",
+          "en": "Humanities and management"
+        }
+      }
+    },
+    "print_mode": {
+      "type": "string",
+      "label": {
+        "zh": "印装方式",
+        "en": "Print mode"
+      },
+      "description": "单面页码居中；双面页码靠外侧。",
+      "setup": true,
+      "default": "single",
+      "options": [
+        "single",
+        "double"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单面",
+          "en": "Single sided"
+        },
+        "double": {
+          "zh": "双面",
+          "en": "Double sided"
+        }
+      }
+    },
+    "major": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Major"
+      },
+      "description": "填写本科专业全称。",
+      "setup": true
+    },
+    "class_name": {
+      "type": "string",
+      "label": {
+        "zh": "班级",
+        "en": "Class"
+      },
+      "description": "例如：机械设计2301。",
+      "setup": true
+    },
+    "student_id": {
+      "type": "string",
+      "label": {
+        "zh": "学号",
+        "en": "Student ID"
+      },
+      "description": "填写学生学号。",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "填写指导教师姓名。",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "完成日期",
+        "en": "Completion date"
+      },
+      "description": "例如：2026年6月。",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "页眉年份",
+        "en": "Header year"
+      },
+      "description": "填写毕业年份，如2026；无则留空。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "body",
+    "bibliography",
+    "acknowledgements",
+    "appendix"
+  ]
+}

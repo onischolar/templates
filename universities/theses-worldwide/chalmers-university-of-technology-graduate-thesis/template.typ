@@ -95,7 +95,7 @@
       if names.len()>0 {
         block(upper(names.join(", ")))
         v(12pt)
-        block([© #upper(names.join(", ")), #val("year").])
+        block([© #upper(names.join(", "))#if val("year")!=""{[, #val("year")]}.])
       }
       if named and val("supervisor")!="" {v(12pt);block([#tr([Handledare],[Supervisor]): #val("supervisor")])}
       if named and val("examiner")!="" {block([#tr([Examinator],[Examiner]): #val("examiner")])}

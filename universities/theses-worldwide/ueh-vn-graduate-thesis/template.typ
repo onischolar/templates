@@ -65,7 +65,7 @@
       }
     }
     v(if inner{1.5fr}else{3.4fr})
-    centerline(if doctor{[TP HỒ CHÍ MINH - NĂM #get("year")]}else{[Thành phố Hồ Chí Minh – Năm #get("year")]},size:14pt)
+    centerline(if doctor{[TP HỒ CHÍ MINH#if get("year")!=""{[ \- NĂM #get("year")]}]}else{[Thành phố Hồ Chí Minh#if get("year")!=""{[ – Năm #get("year")]}]},size:14pt)
   }
   cover()
   fresh()
@@ -124,6 +124,7 @@
     fresh()
     title([DANH MỤC CÁC TỪ VIẾT TẮT])
     s("abbreviations")
+    if has("abbreviations") and has("symbols"){parbreak()}
     s("symbols")
   }
   context{

@@ -118,7 +118,7 @@
       align(center,[THE UNIVERSITY OF ARIZONA#linebreak()GRADUATE COLLEGE])
       v(14pt)
       if doctor{
-        [As members of the Dissertation Committee, we certify that we have read the dissertation prepared by: #author, titled: #meta.title and recommend that it be accepted as fulfilling the dissertation requirement for the Degree of #degree.]
+        [As members of the Dissertation Committee, we certify that we have read the dissertation prepared by: #author, titled: #meta.title and recommend that it be accepted as fulfilling the dissertation requirement#if has(degree){[ for the Degree of #degree]}.]
       }else{
         [As members of the Master’s Committee, we certify that we have read the thesis prepared by #author, titled #meta.title and recommend that it be accepted as fulfilling the requirements for the Master’s Degree.]
       }

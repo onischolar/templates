@@ -196,7 +196,7 @@
   }
   list(tr(if fee{[Zoznam ilustrácií]}else{[Zoznam obrázkov]},[List of figures]),figure.where(kind:image))
   list(tr([Zoznam tabuliek],[List of tables]),figure.where(kind:table))
-  if has(s("abbreviations")) or has(s("symbols")){section(tr([Zoznam skratiek a značiek],[List of abbreviations and symbols]),{s("abbreviations");s("symbols")})}
+  if has(s("abbreviations")) or has(s("symbols")){section(tr([Zoznam skratiek a značiek],[List of abbreviations and symbols]),{s("abbreviations");if has(s("abbreviations")) and has(s("symbols")){parbreak()};s("symbols")})}
   if has(s("glossary")){section(tr([Slovník termínov],[Glossary]),s("glossary"))}
   if has(s("errata")){section([Errata],s("errata"))}
   if has(s("introduction")){section(tr([Úvod],[Introduction]),s("introduction"),owned-heading:true)}

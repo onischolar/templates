@@ -1,0 +1,234 @@
+{
+  "id": "daegu-catholic-university-graduate-thesis",
+  "name": {
+    "zh": "大邱天主教大学硕博士学位论文",
+    "en": "Daegu Catholic University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于大邱天主教大学一般大学院韩文或英文硕博士学位论文。OniScholar 社区模板。",
+    "en": "For master’s theses and doctoral dissertations at Daegu Catholic University General Graduate School. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "ko-KR",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "대구가톨릭대학교 일반대학원 학위논문 작성요령 (2026-2 official guide v2.4)",
+    "url": "https://graduate.cu.ac.kr/sub05/sub07.htm"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s or doctoral degree.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "正文语言",
+        "en": "Language"
+      },
+      "description": "Choose Korean or English; approval and covers are Korean.",
+      "setup": true,
+      "options": [
+        "korean",
+        "english"
+      ],
+      "optionLabels": {
+        "korean": {
+          "zh": "韩文",
+          "en": "Korean"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "korean"
+    },
+    "paper_size": {
+      "type": "string",
+      "label": {
+        "zh": "纸张",
+        "en": "Paper"
+      },
+      "description": "Select finished 190 × 260 mm or A4 editing paper.",
+      "setup": true,
+      "options": [
+        "b5",
+        "a4"
+      ],
+      "optionLabels": {
+        "b5": {
+          "zh": "190×260 mm",
+          "en": "190×260 mm"
+        },
+        "a4": {
+          "zh": "A4",
+          "en": "A4"
+        }
+      },
+      "default": "b5"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "院系",
+        "en": "Department"
+      },
+      "description": "Enter the Korean department name, e.g. 경제학과.",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文院系",
+        "en": "Department in English"
+      },
+      "description": "Use the graduate school’s official English department name.",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Enter the Korean advisor name, e.g. 김민준.",
+      "setup": true
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文导师",
+        "en": "Advisor in English"
+      },
+      "description": "Enter the English advisor name.",
+      "setup": false
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-advisor"
+      },
+      "description": "Enter only the officially appointed co-advisor.",
+      "setup": false
+    },
+    "cosupervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文共同导师",
+        "en": "Co-advisor in English"
+      },
+      "description": "Enter the approved co-advisor’s English name.",
+      "setup": false
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "作者译名",
+        "en": "Author translation"
+      },
+      "description": "Enter the author name in the other language.",
+      "setup": false
+    },
+    "grant_date": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Conferral month"
+      },
+      "description": "Enter the conferral year and month, e.g. 2027년 2월.",
+      "setup": true
+    },
+    "committee_chair": {
+      "type": "string",
+      "label": {
+        "zh": "审查主席",
+        "en": "Committee chair"
+      },
+      "description": "Enter the lead examiner; the advisor signs last.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "审查委员",
+        "en": "Examiners"
+      },
+      "description": "One secondary examiner per line; exclude chair and advisor.",
+      "setup": false
+    },
+    "doctor_examiners": {
+      "type": "string",
+      "label": {
+        "zh": "博士委员数",
+        "en": "Doctoral examiners"
+      },
+      "description": "Select the approved number of doctoral examiners.",
+      "setup": false,
+      "options": [
+        "5",
+        "4"
+      ],
+      "optionLabels": {
+        "5": {
+          "zh": "5名",
+          "en": "Five"
+        },
+        "4": {
+          "zh": "4名",
+          "en": "Four"
+        }
+      },
+      "default": "5"
+    },
+    "title_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文题名",
+        "en": "Korean title"
+      },
+      "description": "Korean translated title for an English manuscript.",
+      "setup": false
+    },
+    "keywords_ko": {
+      "type": "string",
+      "label": {
+        "zh": "韩文关键词",
+        "en": "Korean keywords"
+      },
+      "description": "Korean keywords for the Korean abstract of an English thesis.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "abstract-ko",
+    "body",
+    "bibliography",
+    "appendix",
+    "acknowledgements"
+  ],
+  "class": "thesis"
+}

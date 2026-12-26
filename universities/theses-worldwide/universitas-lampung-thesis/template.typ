@@ -12,9 +12,9 @@
   let qualification=g("degree_name",d:if ug{"Sarjana"}else if phd{"Doktor"}else{"Magister"})
   let named=not meta.is_blind
   let names=if named{meta.authors.map(a=>a.name).join(", ")}else{""}
-  let id=if named{g("student_id")}else{""}
+  let id=if named{str(g("student_id"))}else{""}
   let program=g("program")
-  let year=g("year")
+  let year=str(g("year"))
   let city=g("city",d:"Bandar Lampung")
   let department=g("department")
   let lines(x)=if has(x){x.split("\n").filter(has)}else{()}
@@ -111,7 +111,13 @@
       next()
     }
   }
-  if has(s("watermark")){metadata("unnumbered");show figure:f=>f.body;align(horizon+center,s("watermark"));next()}
+  if has(s("watermark")){
+    metadata("unnumbered")
+    show figure:set figure(numbering:none,outlined:false)
+    show figure:f=>f.body
+    align(horizon+center,s("watermark"))
+    next()
+  }
   summary()
   summary(en:true)
   let approve(exam:false)={
@@ -201,40 +207,17 @@
     })
   }
   show figure:set block(above:29.4pt,below:29.4pt)
-  set table(align:left+top)
+  show: oni-academic-defaults.with(continued: (page, last) => {
+    if page == 0 { return none }
+    let f = query(selector(figure.where(kind: table)).before(here())).last(default: none)
+    if f == none { return none }
+    let num = counter(figure.where(kind: table)).at(f.location()).first()
+    block(width:100%, inset:(bottom:4pt), align(left, compact([Tabel #num (lanjutan)])))
+  }, table-align: left)
+  set table(align:left+top, stroke:(x,y)=>if y==0 {(top:.5pt,bottom:.45pt)}else{none})
   show table.cell:set text(size:fs)
   show table.cell:set par(first-line-indent:0pt,leading:single,spacing:single,justify:false)
-  show figure.where(kind:table):f=>context{
-    let t=f.body.fields().at("children",default:(f.body,)).first()
-    let hd=t.fields().at("children",default:()).first(default:none)
-    if f.caption!=none and hd!=none and hd.func()==table.header{
-      let n=t.columns.len()
-      let equal=t.columns.all(x=>x==auto)
-      let available=140mm
-      let tw=if equal{available}else{measure(t,width:available).width}
-      set table(stroke:(x,y)=>(top:none,bottom:if y==0{.45pt}else{none}))
-      show table:t2=>{let attrs=t2.fields();let children=attrs.remove("children");if children.any(c=>c.func()==table.footer){t2}else{table(..attrs,..children,table.footer(repeat:false,table.cell(colspan:n,inset:0pt,stroke:(top:.5pt),[])))}}
-      
-      show table.cell:c=>context{
-        let head=c.y==0
-        let continued=head and here().page()>f.location().page()
-        let cap=if continued{
-          let num=f.caption.counter.at(f.location()).first()
-          let chap=counter(heading).at(f.location()).first()
-          let appendix=query(metadata.where(value:"appendix-start")).any(m=>m.location().page()<=f.location().page())
-          let prefix=""
-          block(width:tw+2pt,above:0pt,below:0pt,fill:white,inset:(bottom:6pt),align(left,compact([Tabel #num (lanjutan)])))
-        }else{[]}
-        let gap=if continued{measure(cap,width:tw).height}else{0pt}
-        block(width:if equal{tw*c.colspan/n}else{auto},above:0pt,below:0pt,{
-          if head and c.x==0{if continued{place(top+left,dx:-1pt,cap)};place(top+left,dy:gap,line(length:tw,stroke:.5pt))}
-          if continued{v(gap,weak:false)}
-          block(width:100%,inset:2pt,align(if head{center+top}else{left+top},c.body))
-        })
-      }
-      f
-    }else{f}
-  }
+  show table.cell.where(y:0):set align(center+top)
   set math.equation(numbering:n=>[(#n)],supplement:[Persamaan])
   show quote.where(block:true):set par(leading:single,spacing:single)
   set enum(numbering:"1.a.")

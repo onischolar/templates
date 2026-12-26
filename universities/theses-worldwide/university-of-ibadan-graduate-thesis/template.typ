@@ -143,6 +143,7 @@
   if has(s("abbreviations")) or has(s("symbols")){
     front-h([LIST OF ABBREVIATIONS])
     if has(s("abbreviations")){s("abbreviations")}
+    if has(s("abbreviations")) and has(s("symbols")){parbreak()}
     if has(s("symbols")){s("symbols")}
     next()
   }

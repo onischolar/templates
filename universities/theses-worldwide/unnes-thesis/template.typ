@@ -157,7 +157,7 @@
       front(if en{[ABSTRACT]}else{[ABSTRAK]})
       {
         set par(leading:1.8pt,spacing:1.8pt,first-line-indent:0pt,justify:true)
-        if named{[#names. #g("year"). #emph(if en and has(g("title_en")){g("title_en")}else{meta.title}). #degree, #program, #faculty, Universitas Negeri Semarang. #if advisors.len()>0{[#if en{[Advisors:]}else{[Pembimbing:]} #advisors.join("; ").]}];parbreak()}
+        if named{[#if has(names){[#names. ]}#if has(g("year")){[#g("year"). ]}#emph(if en and has(g("title_en")){g("title_en")}else{meta.title}). #(degree,program,faculty,"Universitas Negeri Semarang").filter(has).join(", "). #if advisors.len()>0{[#if en{[Advisors:]}else{[Pembimbing:]} #advisors.join("; ").]}];parbreak()}
         content
         parbreak()
         let keys=if en{meta.keywords_en_list}else{meta.keywords_list}

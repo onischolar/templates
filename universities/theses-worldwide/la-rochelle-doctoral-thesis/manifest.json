@@ -1,0 +1,221 @@
+{
+  "id": "la-rochelle-doctoral-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "fr",
+  "name": {
+    "zh": "拉罗谢尔大学博士学位论文",
+    "en": "La Rochelle Université Doctoral Thesis"
+  },
+  "description": {
+    "zh": "适用于拉罗谢尔大学博士学位论文。OniScholar 社区模板。",
+    "en": "For doctoral dissertations at La Rochelle Université. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "La Rochelle Université — De la rédaction à la soutenance de thèse (16 June 2025), official title/back templates and Ministry thesis-presentation guide",
+    "url": "https://www.univ-larochelle.fr/recherche/doctorat-et-hdr/doctorat/de-redaction-a-soutenance-de-these/"
+  },
+  "requires": "0.18.4",
+  "citationStyle": "apa",
+  "params": {
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "稿件语言",
+        "en": "Manuscript language"
+      },
+      "description": "French or English; the approved French cover is retained.",
+      "setup": true,
+      "options": [
+        "fr",
+        "en"
+      ],
+      "optionLabels": {
+        "fr": {
+          "zh": "法语",
+          "en": "French"
+        },
+        "en": {
+          "zh": "英语",
+          "en": "English"
+        }
+      },
+      "default": "fr"
+    },
+    "doctoral_school": {
+      "type": "string",
+      "label": {
+        "zh": "博士学院",
+        "en": "Doctoral school"
+      },
+      "description": "Enter the full doctoral school name and number.",
+      "setup": true
+    },
+    "research_unit": {
+      "type": "string",
+      "label": {
+        "zh": "研究单位",
+        "en": "Research unit"
+      },
+      "description": "Laboratory or research team name.",
+      "setup": true
+    },
+    "discipline": {
+      "type": "string",
+      "label": {
+        "zh": "学科",
+        "en": "Discipline"
+      },
+      "description": "Enter the official doctoral discipline.",
+      "setup": true
+    },
+    "date": {
+      "type": "string",
+      "label": {
+        "zh": "答辩日期",
+        "en": "Defence date"
+      },
+      "description": "Enter the defence date in French.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisor"
+      },
+      "description": "Use the format: name | position and institution. Separate persons with semicolons.",
+      "setup": false
+    },
+    "jury": {
+      "type": "string",
+      "label": {
+        "zh": "答辩委员会",
+        "en": "Jury"
+      },
+      "description": "Enter name | position, institution and role; separate each juror with a semicolon.",
+      "setup": false
+    },
+    "subtitle": {
+      "type": "string",
+      "label": {
+        "zh": "副标题",
+        "en": "Subtitle"
+      },
+      "description": "Enter the optional subtitle.",
+      "setup": false
+    },
+    "title_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文题名",
+        "en": "French title"
+      },
+      "description": "Enter the French title if the principal thesis title is English.",
+      "setup": false
+    },
+    "title_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文题名",
+        "en": "English title"
+      },
+      "description": "Enter the English translation if the principal thesis title is French.",
+      "setup": false
+    },
+    "keywords_fr": {
+      "type": "string",
+      "label": {
+        "zh": "法文关键词",
+        "en": "French keywords"
+      },
+      "description": "Enter French keywords separated by commas.",
+      "setup": false
+    },
+    "keywords_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文关键词",
+        "en": "English keywords"
+      },
+      "description": "Enter English keywords separated by commas.",
+      "setup": false
+    },
+    "font_mode": {
+      "type": "string",
+      "label": {
+        "zh": "正文字体",
+        "en": "Body typeface"
+      },
+      "description": "Choose a readable serif or sans serif face as advised by the ministry.",
+      "setup": false,
+      "options": [
+        "serif",
+        "sans"
+      ],
+      "optionLabels": {
+        "serif": {
+          "zh": "衬线",
+          "en": "Serif"
+        },
+        "sans": {
+          "zh": "无衬线",
+          "en": "Sans serif"
+        }
+      },
+      "default": "serif"
+    },
+    "spacing": {
+      "type": "string",
+      "label": {
+        "zh": "正文行距",
+        "en": "Line spacing"
+      },
+      "description": "Choose single or enlarged line spacing.",
+      "setup": false,
+      "options": [
+        "single",
+        "onehalf"
+      ],
+      "optionLabels": {
+        "single": {
+          "zh": "单倍",
+          "en": "Single"
+        },
+        "onehalf": {
+          "zh": "1.5 倍",
+          "en": "1.5 lines"
+        }
+      },
+      "default": "single"
+    },
+    "laboratory_address": {
+      "type": "string",
+      "label": {
+        "zh": "实验室地址",
+        "en": "Laboratory address"
+      },
+      "description": "Enter laboratory address for the back cover.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "dedication",
+    "acknowledgements",
+    "extended-abstract",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "index",
+    "abstract",
+    "abstract-fr",
+    "abstract-en"
+  ],
+  "review": {
+    "privateParams": [
+      "supervisor",
+      "jury"
+    ]
+  }
+}

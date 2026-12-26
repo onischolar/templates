@@ -1,0 +1,126 @@
+{
+  "id": "texas-am-university-kingsville-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "德州农工大学金斯维尔分校学位论文",
+    "en": "Texas A&M University-Kingsville Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于德州农工大学金斯维尔分校硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For Texas A&M University-Kingsville master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Texas A&M University–Kingsville Basic Thesis and Dissertation Manuscript Template, adopted 2026-10-02, revised 2026-10-13 (Fall 2026)",
+    "url": "https://www.tamuk.edu/grad/_files/Basic-Thesis-and-Dissertation-Manuscript-Template-TAMUK-10-13-26.docx"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Choose the degree manuscript type.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Example: Biological Sciences.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Graduation date"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Advisor"
+      },
+      "description": "Full name of your thesis advisor.",
+      "setup": true
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Enter one member per line, including role or credentials when required.",
+      "setup": false
+    },
+    "dean": {
+      "type": "string",
+      "label": {
+        "zh": "院长",
+        "en": "Dean"
+      },
+      "description": "Graduate school dean’s name if required.",
+      "setup": false
+    },
+    "graduate_representative": {
+      "type": "string",
+      "label": {
+        "zh": "研究生代表",
+        "en": "Graduate council representative"
+      },
+      "description": "Name and credentials of the representative.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "dedication",
+    "acknowledgements",
+    "contribution",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "dedication",
+      "acknowledgements"
+    ]
+  }
+}

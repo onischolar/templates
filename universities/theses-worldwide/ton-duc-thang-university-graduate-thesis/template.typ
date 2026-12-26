@@ -68,7 +68,7 @@
     centerline(degree,size:if inner{20pt}else{22pt})
     centerline(upper(get("major")),size:if inner{20pt}else{22pt},lines:7pt)
     v(1.8fr)
-    centerline([#tr([THÀNH PHỐ HỒ CHÍ MINH, NĂM],[HO CHI MINH CITY, YEAR]) #get("year")],size:14pt,bold:true)
+    centerline([#tr([THÀNH PHỐ HỒ CHÍ MINH],[HO CHI MINH CITY])#if get("year")!=""{[#tr([, NĂM ],[, YEAR ])#get("year")]}],size:14pt,bold:true)
   }
   cover()
   fresh()
@@ -164,6 +164,7 @@
     if has("abbreviations") or has("symbols"){
       heading-title(tr([DANH MỤC CÁC CHỮ VIẾT TẮT],[ABBREVIATIONS]),outlined:true)
       s("abbreviations")
+      if has("abbreviations") and has("symbols"){parbreak()}
       s("symbols")
       fresh()
     }

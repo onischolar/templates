@@ -1,0 +1,253 @@
+{
+  "id": "ntue-graduate-thesis",
+  "name": {
+    "zh": "國立臺北教育大學博碩士學位論文",
+    "en": "National Taipei University of Education Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "適用於國立臺北教育大學博碩士學位論文之電子及紙本版。OniScholar 社群範本",
+    "en": "For master’s theses and doctoral dissertations at the National Taipei University of Education. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "lang": "zh-TW",
+  "citationStyle": "apa",
+  "reference": {
+    "label": "國立臺北教育大學學位論文格式規範，115年4月22日修正",
+    "url": "https://spe.ntue.edu.tw/p/406-1025-16677%2Cr767.php"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "學位",
+        "en": "Degree"
+      },
+      "description": "選擇碩士或博士學位。",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "碩士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctoral"
+        }
+      },
+      "default": "master"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "本文語言",
+        "en": "Language"
+      },
+      "description": "中文12pt、1.5倍行距；英文12pt、雙倍行距。",
+      "setup": true,
+      "options": [
+        "chinese",
+        "english"
+      ],
+      "optionLabels": {
+        "chinese": {
+          "zh": "中文",
+          "en": "Chinese"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "chinese"
+    },
+    "edition": {
+      "type": "string",
+      "label": {
+        "zh": "輸出版本",
+        "en": "Edition"
+      },
+      "description": "電子版自書名頁起；紙本另印封面及簽名表件。",
+      "setup": true,
+      "options": [
+        "digital",
+        "print"
+      ],
+      "optionLabels": {
+        "digital": {
+          "zh": "電子論文",
+          "en": "Electronic"
+        },
+        "print": {
+          "zh": "紙本論文",
+          "en": "Print"
+        }
+      },
+      "default": "digital"
+    },
+    "duplex": {
+      "type": "string",
+      "label": {
+        "zh": "正文印刷",
+        "en": "Body printing"
+      },
+      "description": "本文至附錄超過80頁須雙面印刷，章節由奇數頁開始。",
+      "setup": true,
+      "options": [
+        "simplex",
+        "duplex"
+      ],
+      "optionLabels": {
+        "simplex": {
+          "zh": "單面（80頁內）",
+          "en": "Single-sided (up to 80 pages)"
+        },
+        "duplex": {
+          "zh": "雙面",
+          "en": "Double-sided"
+        }
+      },
+      "default": "simplex"
+    },
+    "zh_font": {
+      "type": "string",
+      "label": {
+        "zh": "中文字體",
+        "en": "Chinese typeface"
+      },
+      "description": "依規範選標楷體或新細明體。",
+      "setup": true,
+      "options": [
+        "kai",
+        "serif"
+      ],
+      "optionLabels": {
+        "kai": {
+          "zh": "楷體",
+          "en": "Kai"
+        },
+        "serif": {
+          "zh": "明體",
+          "en": "Ming"
+        }
+      },
+      "default": "kai"
+    },
+    "department": {
+      "type": "string",
+      "label": {
+        "zh": "系所",
+        "en": "Department"
+      },
+      "description": "中文系所或學位學程全名。",
+      "setup": true
+    },
+    "college": {
+      "type": "string",
+      "label": {
+        "zh": "學院",
+        "en": "College"
+      },
+      "description": "中文學院名稱。",
+      "setup": true
+    },
+    "department_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文系所",
+        "en": "Department in English"
+      },
+      "description": "如 Department of Special Education。",
+      "setup": false
+    },
+    "college_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文學院",
+        "en": "College in English"
+      },
+      "description": "如 College of Education。",
+      "setup": false
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授",
+        "en": "Advisor"
+      },
+      "description": "填姓名及學位或職稱，如王明博士。",
+      "setup": true
+    },
+    "supervisor_en": {
+      "type": "string",
+      "label": {
+        "zh": "指導教授英文名",
+        "en": "Advisor in English"
+      },
+      "description": "如 Cho-Sho Ke, Ph.D.",
+      "setup": false
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "研究生譯名",
+        "en": "Author translation"
+      },
+      "description": "填另一語言姓名；英文拼音須與護照一致。",
+      "setup": true
+    },
+    "roc_date": {
+      "type": "string",
+      "label": {
+        "zh": "民國年月",
+        "en": "ROC date"
+      },
+      "description": "例如 115 年 7 月。",
+      "setup": true
+    },
+    "date_en": {
+      "type": "string",
+      "label": {
+        "zh": "英文年月",
+        "en": "English date"
+      },
+      "description": "如 July 2026。",
+      "setup": false
+    },
+    "title_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文題名",
+        "en": "Chinese title"
+      },
+      "description": "英文稿填中文題名。",
+      "setup": false
+    },
+    "keywords_zh": {
+      "type": "string",
+      "label": {
+        "zh": "中文關鍵詞",
+        "en": "Chinese keywords"
+      },
+      "description": "英文稿的中文摘要關鍵詞，如教育、資源、教學。",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "watermark",
+    "authorization",
+    "approval",
+    "declaration",
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "abstract-zh",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "class": "thesis"
+}

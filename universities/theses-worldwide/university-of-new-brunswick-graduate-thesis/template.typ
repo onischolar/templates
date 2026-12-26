@@ -138,6 +138,7 @@
     if present("symbols") or present("abbreviations"){
       heading-title([List of Symbols, Nomenclature, or Abbreviations])
       if present("symbols"){content("symbols")}
+      if present("abbreviations") and present("symbols"){parbreak()}
       if present("abbreviations"){content("abbreviations")}
       next()
     }

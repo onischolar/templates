@@ -68,7 +68,7 @@
       })))
     }
     v(if inner{1.4fr}else{2.5fr})
-    centerline([Đà Nẵng – Năm #get("year")],size:14pt,bold:false)
+    centerline([Đà Nẵng#if get("year")!=""{[ – Năm #get("year")]}],size:14pt,bold:false)
   }
   cover()
   fresh()
@@ -148,6 +148,7 @@
       fresh()
       heading-title([DANH MỤC TỪ VIẾT TẮT],outlined:true)
       s("abbreviations")
+      if has("abbreviations") and has("symbols"){parbreak()}
       s("symbols")
     }
   }

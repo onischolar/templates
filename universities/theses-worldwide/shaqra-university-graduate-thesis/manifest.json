@@ -1,0 +1,183 @@
+{
+  "id": "shaqra-university-graduate-thesis",
+  "category": "thesis",
+  "lang": "ar-SA",
+  "citationStyle": "apa",
+  "name": {
+    "zh": "沙格拉大学硕博士学位论文",
+    "en": "Shaqra University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于沙格拉大学阿拉伯语或英语硕博士学位论文。OniScholar 社区模板。",
+    "en": "For Arabic or English master’s theses and doctoral dissertations at Shaqra University. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "عمادة الدراسات العليا، الدليل الإجرائي لكتابة الرسائل العلمية في جامعة شقراء، 1442هـ/2021م (official university document, republished copy; 2026 regulations cite the guide)",
+    "url": "https://alinsafacademic.com/library/shaqra-university-thesis-writing-guide.pdf"
+  },
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Select master’s or doctorate.",
+      "setup": true,
+      "options": [
+        "master",
+        "doctor"
+      ],
+      "optionLabels": {
+        "master": {
+          "zh": "硕士",
+          "en": "Master"
+        },
+        "doctor": {
+          "zh": "博士",
+          "en": "Doctor"
+        }
+      },
+      "default": "master"
+    },
+    "language": {
+      "type": "string",
+      "label": {
+        "zh": "语言",
+        "en": "Language"
+      },
+      "description": "Select Arabic or English, according to the approved language of the thesis.",
+      "setup": true,
+      "options": [
+        "arabic",
+        "english"
+      ],
+      "optionLabels": {
+        "arabic": {
+          "zh": "阿拉伯语",
+          "en": "Arabic"
+        },
+        "english": {
+          "zh": "英文",
+          "en": "English"
+        }
+      },
+      "default": "arabic"
+    },
+    "specialty": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Specialization"
+      },
+      "description": "Enter the specialization approved by your department.",
+      "setup": true
+    },
+    "supervisor": {
+      "type": "string",
+      "label": {
+        "zh": "指导教师",
+        "en": "Supervisor"
+      },
+      "description": "Enter the name of the supervisor.",
+      "setup": true
+    },
+    "year": {
+      "type": "string",
+      "label": {
+        "zh": "学年",
+        "en": "Academic year"
+      },
+      "description": "Enter the academic year, e.g. 1448 هـ / 2026–2027.",
+      "setup": true
+    },
+    "cosupervisor": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师",
+        "en": "Co-supervisor"
+      },
+      "description": "Enter co-supervisor name, if appointed."
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "评审委员",
+        "en": "Committee"
+      },
+      "description": "One committee member per line; supply signed official report in the approval slot."
+    },
+    "author_translation": {
+      "type": "string",
+      "label": {
+        "zh": "姓名译名",
+        "en": "Translated author"
+      },
+      "description": "Enter the author’s name in the translated abstract language."
+    },
+    "supervisor_translation": {
+      "type": "string",
+      "label": {
+        "zh": "导师译名",
+        "en": "Translated supervisor"
+      },
+      "description": "Enter the supervisor’s name in the translated abstract language."
+    },
+    "cosupervisor_translation": {
+      "type": "string",
+      "label": {
+        "zh": "共同导师译名",
+        "en": "Translated co-supervisor"
+      },
+      "description": "Enter the co-supervisor in the translated abstract language."
+    },
+    "title_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿文题名",
+        "en": "Arabic title"
+      },
+      "description": "Enter the Arabic title for an English-language thesis."
+    },
+    "keywords_ar": {
+      "type": "string",
+      "label": {
+        "zh": "阿文关键词",
+        "en": "Arabic keywords"
+      },
+      "description": "Enter translated keywords separated by commas."
+    }
+  },
+  "slotOrder": [
+    "authorization",
+    "approval",
+    "abstract",
+    "abstract-en",
+    "abstract-ar",
+    "dedication",
+    "acknowledgements",
+    "verses",
+    "body",
+    "bibliography",
+    "appendix",
+    "index"
+  ],
+  "review": {
+    "privateFields": [
+      "authors",
+      "supervisor",
+      "cosupervisor",
+      "committee",
+      "author_translation",
+      "supervisor_translation",
+      "cosupervisor_translation"
+    ],
+    "privateSlots": [
+      "authorization",
+      "approval",
+      "dedication",
+      "acknowledgements"
+    ]
+  },
+  "class": "thesis"
+}

@@ -150,7 +150,9 @@
       set text(style:if en{"italic"}else{"normal"})
       if named{
         set par(first-line-indent:0pt)
-        [#strong(upper(names)), #if en{g("program_en",d:dept)}else{dept}, #if en{[Faculty of Engineering, Universitas Brawijaya]}else{[Fakultas Teknik Universitas Brawijaya]}, #g("date"). #emph(if en{g("title_en",d:meta.title)}else{meta.title}). #if en{[Academic supervisor:]}else{[Dosen Pembimbing:]} #g("advisor_short",d:advisors.join("; ")).]
+        let info=(if has(names){strong(upper(names))}else{none},if en{g("program_en",d:dept)}else{dept},if en{[Faculty of Engineering, Universitas Brawijaya]}else{[Fakultas Teknik Universitas Brawijaya]},g("date")).filter(has)
+        let advisor-info=g("advisor_short",d:advisors.join("; "))
+        [#info.join([, ]). #emph(if en{g("title_en",d:meta.title)}else{meta.title}).#if has(advisor-info){[ #if en{[Academic supervisor:]}else{[Dosen Pembimbing:]} #advisor-info.]}]
       }
       parbreak()
       s(if en{"abstract-en"}else{"abstract"})

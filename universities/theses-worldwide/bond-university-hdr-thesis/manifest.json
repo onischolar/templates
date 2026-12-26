@@ -1,0 +1,176 @@
+{
+  "id": "bond-university-hdr-thesis",
+  "name": {
+    "zh": "邦德大学研究学位论文",
+    "en": "Bond University Research Degree Thesis"
+  },
+  "description": {
+    "zh": "适用于邦德大学研究型硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "Research master’s and doctoral theses at Bond University. A community template by OniScholar."
+  },
+  "category": "thesis",
+  "class": "thesis",
+  "lang": "en-GB",
+  "requires": "0.18.4",
+  "citationStyle": "harvard-cite-them-right",
+  "reference": {
+    "label": "Higher Degree by Research Handbook, Version 2026_3 (August 2026), pp.45–55 General Presentation, Preliminary Section, Title Page Example",
+    "url": "https://bond.edu.au/sites/default/files/2025-07/HDR%20Handbook%20V6%20updated%2020250627.pdf"
+  },
+  "slotOrder": [
+    "abstract",
+    "declaration",
+    "contribution",
+    "publications",
+    "ethics-declaration",
+    "copyright-statement",
+    "acknowledgements",
+    "diagrams",
+    "abbreviations",
+    "body",
+    "bibliography",
+    "appendix",
+    "glossary",
+    "index"
+  ],
+  "params": {
+    "degree": {
+      "type": "string",
+      "label": {
+        "zh": "学位",
+        "en": "Degree"
+      },
+      "description": "Choose the registered research award.",
+      "setup": true,
+      "options": [
+        "phd",
+        "mphil",
+        "llm",
+        "prior",
+        "sjd",
+        "other"
+      ],
+      "optionLabels": {
+        "phd": {
+          "zh": "哲学博士",
+          "en": "Doctor of Philosophy (PhD)"
+        },
+        "mphil": {
+          "zh": "哲学硕士",
+          "en": "Master of Philosophy (MPhil)"
+        },
+        "llm": {
+          "zh": "研究型法学硕士",
+          "en": "Master of Law (by Research)"
+        },
+        "prior": {
+          "zh": "发表成果博士",
+          "en": "Doctor of Philosophy by Prior Publication"
+        },
+        "sjd": {
+          "zh": "法学博士",
+          "en": "Doctor of Legal Science (Research)"
+        },
+        "other": {
+          "zh": "专业博士",
+          "en": "Professional Doctorate Degree"
+        }
+      },
+      "default": "phd"
+    },
+    "degree_title": {
+      "type": "string",
+      "label": {
+        "zh": "其他学位名称",
+        "en": "Other degree title"
+      },
+      "description": "Enter the official degree name if Other is selected.",
+      "setup": false
+    },
+    "submission_date": {
+      "type": "string",
+      "label": {
+        "zh": "提交年月",
+        "en": "Submission month and year"
+      },
+      "description": "For example, December 2026.",
+      "setup": true
+    },
+    "school": {
+      "type": "string",
+      "label": {
+        "zh": "学院",
+        "en": "Faculty"
+      },
+      "description": "Choose the faculty in which candidature was undertaken.",
+      "setup": true,
+      "options": [
+        "business",
+        "health",
+        "law",
+        "society"
+      ],
+      "optionLabels": {
+        "business": {
+          "zh": "商学院",
+          "en": "Bond Business School"
+        },
+        "health": {
+          "zh": "健康科学与医学学院",
+          "en": "Faculty of Health Sciences and Medicine"
+        },
+        "law": {
+          "zh": "法学院",
+          "en": "Faculty of Law"
+        },
+        "society": {
+          "zh": "社会与设计学院",
+          "en": "Faculty of Society and Design"
+        }
+      },
+      "default": "society"
+    },
+    "supervisors": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Supervisors"
+      },
+      "description": "Full titles and names of all supervisors.",
+      "setup": true
+    },
+    "funding": {
+      "type": "string",
+      "label": {
+        "zh": "资助声明",
+        "en": "Funding acknowledgement"
+      },
+      "description": "Enter the required federal funding acknowledgement if applicable.",
+      "setup": false
+    },
+    "font": {
+      "type": "string",
+      "label": {
+        "zh": "字体",
+        "en": "Font"
+      },
+      "description": "Official recommendations: Arial 12 or Times New Roman 12.",
+      "setup": true,
+      "options": [
+        "sans",
+        "serif"
+      ],
+      "optionLabels": {
+        "sans": {
+          "zh": "Arial",
+          "en": "Arial"
+        },
+        "serif": {
+          "zh": "Times New Roman",
+          "en": "Times New Roman"
+        }
+      },
+      "default": "sans"
+    }
+  }
+}

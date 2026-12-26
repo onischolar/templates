@@ -65,7 +65,7 @@
       set par(first-line-indent:0pt,leading:single,spacing:single)
       align(center,strong[#type-name Approval Form])
       v(lead)
-      [The signatories of the committee #if doc{[members ]}below indicate that they have read and approved the #lower(type-name) #if has(name){[of #name ]}in partial fulfillment of the requirements for the degree of #get("degree_name").]
+      [The signatories of the committee #if doc{[members ]}below indicate that they have read and approved the #lower(type-name) #if has(name){[of #name ]}in partial fulfillment of the requirements for the degree#if has(get("degree_name")){[ of #get("degree_name")]}.]
       if not meta.is_blind{
         let members=if committee.len()>0{committee}else{if doc{("","","","")}else{("","","")}}
         for (i,member) in members.enumerate(){

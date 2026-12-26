@@ -1,0 +1,92 @@
+{
+  "id": "jacksonville-state-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "杰克逊维尔州立大学学位论文",
+    "en": "Jacksonville State University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于杰克逊维尔州立大学硕士及博士学位论文。OniScholar 社区模板。",
+    "en": "For Jacksonville State University master’s theses and doctoral dissertations. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "JSU Graduate Studies Thesis and Dissertation: official current Master’s Thesis and Dissertation Word templates (accessed 2026-12-27)",
+    "url": "https://www.jsu.edu/graduate/thesis-dissertation/index.html"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Choose the degree manuscript type.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "program": {
+      "type": "string",
+      "label": {
+        "zh": "专业",
+        "en": "Program"
+      },
+      "description": "Example: Biological Sciences.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Graduation date"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    }
+  },
+  "slotOrder": [
+    "abstract",
+    "abstract-en",
+    "declaration",
+    "ai_statement",
+    "editorial_assistance",
+    "ethics_statement",
+    "acknowledgements",
+    "preface",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "declaration",
+      "acknowledgements"
+    ]
+  }
+}

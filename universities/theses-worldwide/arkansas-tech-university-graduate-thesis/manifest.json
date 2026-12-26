@@ -1,0 +1,138 @@
+{
+  "id": "arkansas-tech-university-graduate-thesis",
+  "class": "thesis",
+  "category": "thesis",
+  "lang": "en-US",
+  "name": {
+    "zh": "阿肯色理工大学学位论文",
+    "en": "Arkansas Tech University Graduate Thesis and Dissertation"
+  },
+  "description": {
+    "zh": "适用于阿肯色理工大学硕士及博士学位论文，审批页可单独导出。OniScholar 社区模板。",
+    "en": "For Arkansas Tech University master’s theses and doctoral dissertations, with a separate approval page export. A community template by OniScholar."
+  },
+  "reference": {
+    "label": "Arkansas Tech University Thesis and Dissertation Preparation Guide 2023–2024 (current Graduate College Forms and Resources link)",
+    "url": "https://www.atu.edu/orgs/gradcollege/docs/Preperation%20Guide%2023-2024.pdf"
+  },
+  "citationStyle": "apa",
+  "requires": "0.18.4",
+  "params": {
+    "document_kind": {
+      "type": "string",
+      "label": {
+        "zh": "文稿类型",
+        "en": "Document type"
+      },
+      "description": "Choose the degree manuscript type.",
+      "setup": true,
+      "options": [
+        "thesis",
+        "dissertation"
+      ],
+      "optionLabels": {
+        "thesis": {
+          "zh": "硕士论文",
+          "en": "Thesis"
+        },
+        "dissertation": {
+          "zh": "博士论文",
+          "en": "Dissertation"
+        }
+      },
+      "default": "thesis"
+    },
+    "degree_name": {
+      "type": "string",
+      "label": {
+        "zh": "学位名称",
+        "en": "Degree name"
+      },
+      "description": "Example: Master of Science.",
+      "setup": true
+    },
+    "graduation": {
+      "type": "string",
+      "label": {
+        "zh": "授予年月",
+        "en": "Graduation date"
+      },
+      "description": "Example: May 2027.",
+      "setup": true
+    },
+    "copyright_year": {
+      "type": "string",
+      "label": {
+        "zh": "版权年份",
+        "en": "Copyright year"
+      },
+      "description": "Enter a year to include the copyright page. Leave blank to omit.",
+      "setup": false
+    },
+    "export_part": {
+      "type": "string",
+      "label": {
+        "zh": "导出文件",
+        "en": "Export file"
+      },
+      "description": "Choose Approval page to export the separate signature form. Main manuscript follows the official pagination order.",
+      "options": [
+        "main",
+        "approval"
+      ],
+      "optionLabels": {
+        "main": {
+          "zh": "学位论文正文",
+          "en": "Main thesis or dissertation"
+        },
+        "approval": {
+          "zh": "独立审批页",
+          "en": "Separate approval page"
+        }
+      },
+      "default": "main",
+      "setup": true
+    },
+    "advisor": {
+      "type": "string",
+      "label": {
+        "zh": "导师",
+        "en": "Committee chair"
+      },
+      "description": "Enter full name, degree and academic rank for the approval page.",
+      "setup": false
+    },
+    "committee": {
+      "type": "string",
+      "label": {
+        "zh": "委员会成员",
+        "en": "Committee members"
+      },
+      "description": "Approval page: one full name, degree and academic rank per line.",
+      "setup": false
+    },
+    "director": {
+      "type": "string",
+      "label": {
+        "zh": "项目主任",
+        "en": "Program director"
+      },
+      "description": "Full name, degree and academic rank for the approval page.",
+      "setup": false
+    }
+  },
+  "slotOrder": [
+    "acknowledgements",
+    "abstract",
+    "abstract-en",
+    "symbols",
+    "body",
+    "bibliography",
+    "appendix"
+  ],
+  "review": {
+    "privateSlots": [
+      "acknowledgements"
+    ]
+  }
+}

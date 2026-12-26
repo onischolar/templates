@@ -200,6 +200,7 @@
           jump()
           heading(level:1)[Nomenclature and Symbols]
           if present("abbreviations"){src("abbreviations")}
+          if present("abbreviations") and present("symbols"){parbreak()}
           if present("symbols"){src("symbols")}
         }
         if present("glossary"){
